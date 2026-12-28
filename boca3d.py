@@ -398,7 +398,7 @@ def flag_material(revealed=True):
     return m
 
 
-def flag(loc, size=(3.2, 2.0), rot_z=0.0, revealed=True, amp=0.22, speed=1.0):
+def flag(loc, size=(3.2, 2.0), rot_z=0.0, revealed=True, amp=0.42, speed=1.0):
     me = bpy.data.meshes.new('flag'); bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=40, y_segments=24, size=0.5)
     bm.to_mesh(me); bm.free()
@@ -413,10 +413,24 @@ def flag(loc, size=(3.2, 2.0), rot_z=0.0, revealed=True, amp=0.22, speed=1.0):
     # waving: two wave modifiers + a weight so the hoist stays still
     vg = o.vertex_groups.new(name='free')
     for v in me.vertices: vg.add([v.index], min(1.0, v.co.x * 1.6), 'REPLACE')
-    for i, (f, h, w, sp) in enumerate([(0.0, amp, 0.9, 0.26 * speed), (0.4, amp * 0.45, 0.45, 0.4 * speed)]):
-        wm = o.modifiers.new(f'wave{i}', 'WAVE'); wm.use_y = False; wm.use_normal = False
-        wm.height = h; wm.width = w; wm.speed = sp; wm.narrowness = 1.2; wm.vertex_group = 'free'
-        wm.start_position_x = -0.3 - f; wm.time_offset = -40
+    for i, (scale_, h, sp) in enumerate([(0.55, amp, 1.0), (0.26, amp * 0.45, 1.6), (0.15, amp * 0.22, 2.3)]):
+        tex = bpy.data.textures.new(f'flagwave{i}', 'WOOD'); tex.wood_type = 'BANDS'; tex.noise_basis_2 = 'SIN'
+        tex.noise_scale = scale_; tex.turbulence = 0.0
+        drv = bpy.data.objects.new(f'flagwind{i}', None); C.scene.collection.objects.link(drv)
+        drv.parent = o; drv.rotation_euler = (0, 0, math.radians(8 * i))
+        drv.location = (0, 0, 0); drv.keyframe_insert('location', frame=0)
+        drv.location = (-60 * sp * speed, 0, 0); drv.keyframe_insert('location', frame=2400)
+        try:
+            for fc in drv.animation_data.action.fcurves:
+                for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+        except Exception:
+            try:
+                for cb in drv.animation_data.action.layers[0].strips[0].channelbags:
+                    for fc in cb.fcurves:
+                        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+            except Exception: pass
+        dm = o.modifiers.new(f'wave{i}', 'DISPLACE'); dm.texture = tex; dm.texture_coords = 'OBJECT'; dm.texture_coords_object = drv
+        dm.direction = 'Z'; dm.strength = h; dm.mid_level = 0.5; dm.vertex_group = 'free'
     o.modifiers.new('sub', 'SUBSURF').levels = 1
     for p in me.polygons: p.use_smooth = True
     sol = o.modifiers.new('solid', 'SOLIDIFY'); sol.thickness = 0.004
@@ -470,6 +484,38 @@ def ship(x=0, y=0, rot_z=0.0, flag_revealed=True, L=58.0, W=9.0, H=6.5):
             parts.append(rod('shroud', (mx, 0, top), (mx - 1.5, s * W / 2, H + 0.3), 0.03, rig))
     parts.append(rod('stay', (L * 0.25, 0, H + 18.5), (L / 2 + 1, 0, H + 1.6), 0.03, rig))
     parts.append(rod('stay2', (L * 0.25, 0, H + 18.5), (-L * 0.25, 0, H + 16.5), 0.03, rig))
+    stripe = mat('sheer', '#cfc6b2', 0.5)
+    for sd in (-1, 1):
+        for k in range(nx):
+            xa, hwa, ta = prof[k]; xb, hwb, tb = prof[k + 1]
+            parts.append(rod('sheerline', (xa, sd * (hwa + 0.03), ta - 0.35), (xb, sd * (hwb + 0.03), tb - 0.35), 0.09, stripe))
+        for k in range(4, nx - 5):
+            xx, hw, top = prof[k]
+            for j in (0, 1):
+                p = cyl('porthole', 0.22, 0.12, (xx + j * L / nx / 2, sd * (hw + 0.02), top - 1.6), mat('glass', '#20262a', 0.1), (math.radians(90), 0, 0), seg=10)
+                parts.append(p)
+    railm = mat('rail', '#e6dfd0', 0.6)
+    for sd in (-1, 1):
+        for k in range(1, nx):
+            xa, hwa, ta = prof[k]; xb, hwb, tb = prof[k + 1] if k + 1 <= nx else prof[k]
+            parts.append(rod('rail', (xa, sd * hwa * 0.98, ta + 1.0), (xb, sd * hwb * 0.98, tb + 1.0), 0.03, railm))
+            parts.append(rod('stanchion', (xa, sd * hwa * 0.98, ta), (xa, sd * hwa * 0.98, ta + 1.0), 0.025, railm))
+    for sd in (-1, 1):
+        for bx in (-L * 0.14, L * 0.0):
+            parts.append(box('lifeboat', (6.0, 1.7, 1.0), (bx, sd * W * 0.36, H + 3.9), mat('boat', '#ece6da', 0.5)))
+            for dx in (-2.4, 2.4):
+                parts.append(rod('davit', (bx + dx, sd * W * 0.32, H + 0.1), (bx + dx, sd * W * 0.38, H + 4.6), 0.06, rig))
+    parts.append(cyl('anchor', 0.5, 0.25, (L * 0.44, -W * 0.22, H - 1.2), mat('ironm', PAL['iron'], 0.5, 0.6), (math.radians(90), 0, 0), seg=12))
+    smoke = bpy.data.materials.new('smoke'); smoke.use_nodes = True; snt = smoke.node_tree; sb = snt.nodes['Principled BSDF']
+    sb.inputs['Base Color'].default_value = hexc('#5e5852'); sb.inputs['Alpha'].default_value = 0.35; sb.inputs['Roughness'].default_value = 1
+    smoke['fogged'] = 0
+    rnd_ = random.Random(3)
+    for k in range(9):
+        r = 1.2 + k * 0.55
+        sp = bpy.data.meshes.new('puff'); bm_ = bmesh.new(); bmesh.ops.create_icosphere(bm_, subdivisions=2, radius=r); bm_.to_mesh(sp); bm_.free()
+        for p in sp.polygons: p.use_smooth = True
+        o_ = obj('puff', sp, smoke, (-L * 0.06 - k * 2.2 + rnd_.uniform(-0.5, 0.5), rnd_.uniform(-0.6, 0.6), H + 8.5 + k * 1.1 + rnd_.uniform(-0.3, 0.3)))
+        o_.scale = (1.3, 1.0, 0.8); parts.append(o_)
     plate = box('nameplate', (6, 0.06, 0.8), (L * 0.33, -W * 0.33, H - 0.5), mat('plate', '#d8cfbd', 0.5), (0, 0, math.radians(-14)))
     parts.append(plate)
     pole = rod('ensign_pole', (-L / 2 + 0.6, 0, H + 0.8), (-L / 2 - 1.2, 0, H + 6.2), 0.07, rig); parts.append(pole)
@@ -847,9 +893,9 @@ def S_name(aspect):         # s15: which ship? a blank name on the bow
 def S_flagclose(aspect):    # s16: nobody ever forgot the flag
     sc = reset(fog_density=0.0, fog='#e7d2ad', sun_elev=12, sun_az=120, sun_energy=3.0, world=1.0)
     n = frames('s16', pad=0.8)
-    flag((0, 0, 3), (4.2, 2.6), 0, True, amp=0.26)
+    flag((0, 0, 3), (4.2, 2.6), 0, True, amp=0.65)
     rod('pole', (0, 0, 0), (0, 0, 5.2), 0.06, mat('rig', '#1a1816', 0.6, 0.3))
-    camera([(0, (2.6, -5.0, 2.6), (2.1, 0, 3.0)), (n, (1.9, -4.4, 2.8), (2.1, 0, 3.0))], 40, aspect)
+    camera([(0, (3.2, -7.2, 2.4), (2.2, 0, 3.0)), (n, (2.4, -6.2, 2.7), (2.2, 0, 3.0))], 40, aspect)
     return n
 
 
