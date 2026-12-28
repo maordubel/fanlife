@@ -160,6 +160,13 @@ const cloth = (k: Sheet | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G;
 const kitCloth = (): G => { const g = new THREE.PlaneGeometry(1, 1.12, 18, 16).translate(0, -0.4, 0), P = g.getAttribute('position') as THREE.BufferAttribute
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, 0.1 * Math.cos(Math.PI * Math.min(1, Math.abs(x) * 1.7) / 2) - 0.05 + Math.sin(x * 15 + y * 4) * 0.012 * (0.4 - y)); P.setY(i, y - Math.max(0, Math.abs(x) - 0.3) * 0.35) }
   g.computeVertexNormals(); return g }
+/** the same shirt folded for a drawer: the chest of it on top, soft at its edges, and the rest of it under (28.12.2026: what he gave back looked like a box) */
+const FOLD = {w: 0.27, h: 0.27, d: 0.046, u: [0.26, 0.74], v: [0.5, 0.985]} as const
+const foldedKit = (): {front: G; under: G} => { const soft = (g: G, z0: number) => { const P = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const x = P.getX(i) / FOLD.w * 2, y = P.getY(i) / FOLD.h * 2, e = Math.max(Math.abs(x), Math.abs(y)) ** 6
+    P.setZ(i, P.getZ(i) * (1 - 0.55 * e) + z0 * (1 - 0.55 * e) + Math.sin(x * 5 + y * 3) * 0.0025) } g.computeVertexNormals(); return g }
+  const front = new THREE.PlaneGeometry(FOLD.w, FOLD.h, 14, 14), U = front.getAttribute('uv') as THREE.BufferAttribute
+  for (let i = 0; i < U.count; i++) U.setXY(i, FOLD.u[0] + U.getX(i) * (FOLD.u[1] - FOLD.u[0]), FOLD.v[0] + U.getY(i) * (FOLD.v[1] - FOLD.v[0]))
+  return {front: soft(front, FOLD.d / 2 + 0.002), under: soft(new THREE.BoxGeometry(FOLD.w, FOLD.h, FOLD.d, 10, 10, 2), 0)} }
 /** a paper packet, small: its torn top is a second piece */
 const PK = {w: 0.105, h: 0.14, top: 0.022}
 const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.top, g = new THREE.BoxGeometry(PK.w, h, top ? 0.004 : 0.009, 14, 1, 1), P = g.getAttribute('position') as THREE.BufferAttribute, U = g.getAttribute('uv') as THREE.BufferAttribute
@@ -179,7 +186,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   // the shirt, and the packet with the card in it: made when a film asks for them
-  let kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
+  let folded: {front: THREE.Mesh; under: THREE.Mesh} | null = null, kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
   const c = new THREE.Vector3(), basis = (m: THREE.Mesh, face: THREE.Vector3, lean = 0) => { z.copy(face).normalize(); x.crossVectors(y.set(0, 1, 0), z).normalize(); y.crossVectors(z, x); m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); if (lean) m.rotateX(lean) }
   const mesh = (g: G, m: THREE.Material) => { const o1 = new THREE.Mesh(o.keep(g), o.keep(m)); o1.castShadow = true; o1.visible = false; o.scene.add(o1); return o1 }
   const packet = (pic: ShownPic) => { if (!pk) { const print = o.keep(packetPrint(o.club, pic.name ?? '')), mat = new THREE.MeshStandardMaterial({map: print, roughness: 0.55}); pk = {body: mesh(packetPiece(false), mat), top: mesh(packetPiece(true), mat), card: mesh(new THREE.BoxGeometry(0.086, 0.115, 0.0016), new THREE.MeshStandardMaterial({color: '#f6f1e4', roughness: 0.4}))} }
@@ -188,6 +195,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
   return {place(thing, palm, eye, pic = {}, tall = 1.76) {
     for (const [k, q] of made) if (k !== thing?.id) q.m.visible = false
     if (kit && thing?.id !== 'kit') kit.visible = false
+    if (folded && !(thing?.id === 'shirt' && pic.kit)) folded.front.visible = folded.under.visible = false
     if (pk && thing?.id !== 'packet') pk.body.visible = pk.top.visible = pk.card.visible = false
     if (!thing) return
     if (thing.id === 'kit') { if (!pic.kit) { if (kit) kit.visible = false; return }
@@ -206,6 +214,12 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       if (out <= 0.02) p.card.position.copy(p.body.position)
       else { c.subVectors(eye, a); basis(p.card, c); c.copy(p.body.position); p.card.position.copy(a).addScaledVector(z, 0.03).addScaledVector(y, 0.045); p.card.position.lerp(c, 1 - Math.min(1, out * 1.6)) }
       return }
+    // the season's own shirt, folded, on his two hands
+    if (thing.id === 'shirt' && pic.kit && !thing.at) { const g0 = made.get('shirt'); if (g0) g0.m.visible = false
+      if (!folded) { const g = foldedKit(); folded = {front: mesh(g.front, new THREE.MeshStandardMaterial({roughness: 0.95, alphaTest: 0.35})), under: mesh(g.under, new THREE.MeshStandardMaterial({color: o.club.a, roughness: 1}))} }
+      const fm = folded.front.material as THREE.MeshStandardMaterial; if (fm.map !== pic.kit) { fm.map = pic.kit; fm.needsUpdate = true }
+      const ok = palm('r', a), two = palm('l', b); folded.front.visible = folded.under.visible = ok; if (!ok) return
+      if (two) a.lerp(b, 0.5); c.subVectors(eye, a); basis(folded.under, c, -0.35); folded.under.position.copy(a).addScaledVector(y, 0.085).addScaledVector(z, 0.035); folded.front.quaternion.copy(folded.under.quaternion); folded.front.position.copy(folded.under.position); return }
     const q = get(thing.id)
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
     if (thing.at) { q.m.visible = true; q.m.position.set(thing.at.x, thing.at.y, thing.at.z)
