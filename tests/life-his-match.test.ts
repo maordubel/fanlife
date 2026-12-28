@@ -8,6 +8,7 @@ import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
 import {accept, nextMissions, nextOfMorning, resolve, visitNow} from '@/lib/life/hood/story/director'
 import {missionById} from '@/lib/life/hood/story'
 import {startAt} from '@/lib/life/hood/story/play'
+import {filmFrame} from '@/lib/life/hood/film'
 import {TURN_FILMS} from '@/lib/life/hood/turns'
 import {answerFilm} from '@/lib/life/hood/answers'
 import {missionStart} from '@/lib/life/hood/daylight'
@@ -31,5 +32,9 @@ describe('the morning he plays himself', () => {
   })
   it('every one of them is seen when it asks, and every answer is done', () => {
     for (const id of HIS_MATCH) { expect(TURN_FILMS[id], id).toBeTruthy(); for (const c of missionById(id)!.complication!.choices) expect(answerFilm(id, `story:answer:${c.id}`), `${id} ${c.id}`).toBeTruthy() }
+  })
+  it('the one in the picture is the one it is about, whoever walks with him that day', () => {
+    const w = {by: 'mate', won: {thing: null, up: false, mood: 'warm' as const, pals: 0, first: null, line: '', tall: 1.7, v: 0}, hero: {x: 0, z: 0}, who: {x: 0, z: -2}, toward: {x: 5, z: 0}}
+    for (const [id, who] of [['md20-bench', 'coach'], ['md21-first-touch', 'coach'], ['md23-defend', 'big'], ['md24-shirt-after', 'barry']] as const) expect(filmFrame(TURN_FILMS[id]!, 0.5, w).cast[0]?.who, id).toBe(who)
   })
 })

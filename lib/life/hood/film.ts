@@ -14,6 +14,7 @@ import {dawnAt, duskAt, laterAt, roomAt as nightInRoom, type Hours} from './dayT
 import {FIRST_TIME, firstTimeScore} from './firstTime'
 import type {OpenSky, TwoFaces} from './kept-shots'
 import {FIRST_FILMS, FIRST_FILM_IDS, type FirstFilmId} from './firsts'
+import {castEntry} from './castBook'
 import {TURN_SHOTS, TURN_FILM_IDS, type TurnFilmId} from './turns'
 import {isMood, MOOD_FILMS, type FilmLips, type MoodFilmId, type MoodNow} from './mood'
 import {ANSWER_FILMS, ANSWER_IDS, type AnswerFilmId} from './answers'
@@ -731,6 +732,8 @@ export const filmLength = (id: FilmId): number => FILMS[id].shots.reduce((n, s) 
 /** the sounds of a film, by the second each one opens at */
 export const filmCues = (id: FilmId): {at: number; cue: string}[] => { const p = paperOfFilm(id); if (p) return paperCues(paperOf(p)); let t = 0; const out: {at: number; cue: string}[] = []; for (const s of FILMS[id].shots) { if (s.cue) out.push({at: t, cue: s.cue}); for (const m of s.marks ?? []) if (m.cue) out.push({at: t + m.at, cue: m.cue}); t += s.dur } return out }
 
+/** a man a film is about is nobody else: whoever walks with him that day stood in for the coach on his own bench (28.12.2026: Ofir, with the coach's notebook) */
+const own = (who: string): boolean => who === 'big' || !!castEntry(who)
 /** the frame at second `t` (clamped to the film); `prevShot` is the shot the last frame was in, so a cut is told once */
 function geoOf(w: FilmWorld): Geo {
   const u = unit(w.hero, w.toward, {x: 0, z: -1}), d = unit(w.hero, w.who, u)
@@ -747,7 +750,7 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   // reduced motion: a held frame, so nobody walks on the spot in it
   const held = (a: FilmActor): FilmActor => (w.still ? {...a, pose: {...a.pose, speed: 0, celebrate: false}} : a)
   const sec = tt - t0, roar = (s.marks ?? []).reduce<number | undefined>((r, m) => (m.roar !== undefined && sec >= m.at ? m.roar : r), s.roar)
-  return {...(isBridge(id) && !s.street && !s.glide ? {span: i !== prevShot && !w.still ? [f.cam, shotAt(0.5).cam, shotAt(1).cam] : [f.cam]} : {}), sec, street: s.street, glide: s.glide, ...(s.glide && i !== prevShot && !w.still ? {sky: [shotAt(0.5).cam, shotAt(1).cam].reduce((x, y) => (y.ly - y.y > x.ly - x.y ? y : x))} : {}), flood: s.flood?.(w.still ? 0.5 : k), air: s.air, roar, empty: s.empty, open: s.open, fx: s.fx ?? null, id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: held(f.hero), cast: [...(w.listening || film.with === null ? [] : [{...held(f.other), who: w.by ?? film.with}]), ...(f.more ?? []).filter(m => !m.who || !w.absent?.includes(m.who)).map(m => ({...held(m), who: m.who}))], thing: f.thing ?? null, mood: f.mood ?? null, lips: f.lips, shirtOn: f.shirtOn, glow: f.glow, lens: s.lens, mark: s.mark, clock: typeof s.clock === 'function' ? s.clock(k, geo) : s.clock, caption: (s.captionBy ? s.captionBy(geo) : s.caption) ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
+  return {...(isBridge(id) && !s.street && !s.glide ? {span: i !== prevShot && !w.still ? [f.cam, shotAt(0.5).cam, shotAt(1).cam] : [f.cam]} : {}), sec, street: s.street, glide: s.glide, ...(s.glide && i !== prevShot && !w.still ? {sky: [shotAt(0.5).cam, shotAt(1).cam].reduce((x, y) => (y.ly - y.y > x.ly - x.y ? y : x))} : {}), flood: s.flood?.(w.still ? 0.5 : k), air: s.air, roar, empty: s.empty, open: s.open, fx: s.fx ?? null, id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: held(f.hero), cast: [...(w.listening || film.with === null ? [] : [{...held(f.other), who: (own(film.with) ? null : w.by) ?? film.with}]), ...(f.more ?? []).filter(m => !m.who || !w.absent?.includes(m.who)).map(m => ({...held(m), who: m.who}))], thing: f.thing ?? null, mood: f.mood ?? null, lips: f.lips, shirtOn: f.shirtOn, glow: f.glow, lens: s.lens, mark: s.mark, clock: typeof s.clock === 'function' ? s.clock(k, geo) : s.clock, caption: (s.captionBy ? s.captionBy(geo) : s.caption) ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
 }
 
 /** where a film leaves his body when it hands him back (null: where it found him) */

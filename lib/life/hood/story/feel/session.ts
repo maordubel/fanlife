@@ -19,7 +19,7 @@ import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {HoodClub} from '../../level'
 import {closingOwed} from '../closing'
-import {applyEffects, missionById, nextMissions} from '../director'
+import {applyEffects, missionById, nextMissions, nextOfMorning} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
 import {MATCHDAY, type Effect, type Mission, type StoryEvent} from '../types'
 import {startChallenge, tickChallenge, outcomeOf, playOutcome, type ChallengeRun, type ChallengeNote, type PlayAsk, findSpots} from '../challenge/run'
@@ -219,11 +219,12 @@ export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in g
   for (const k of o.delta.kept) notes.push(note('reveal', 'feel.kept', {vars: {what: `story.keep.${k}`}, show: 'major', sound: 'box-lid'}))
   if (m.id === 'first-noise') notes.push(note('voice', 'feel.mate.named', {vars: {nick: nickOf(play.state)}, show: 'major'}))
   if (o.events.some(e => e.k === 'midweek')) notes.push(note('voice', 'feel.v.midweek', {show: 'caption'}))
-  if (play.state.day === MATCHDAY - 1) notes.push(note('voice', 'feel.v.eve', {show: 'caption'}))
+  const morning = nextOfMorning(play.state) !== null // (the match he plays goes on: nobody says tomorrow in the middle of it, story/his-match.ts)
+  if (play.state.day === MATCHDAY - 1 && !morning) notes.push(note('voice', 'feel.v.eve', {show: 'caption'}))
   // the next thing is offered at the high: whoever has it calls him over (a chapter first; he can always say not now)
   const offers = nextMissions(play.state), next = offers.find(x => x.why === 'main') ?? offers[0]
   let talk: TalkScript | null = null
-  if (next) { talk = storyTalk(play, next.mission.giver); if (!o.stays) notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
+  if (next) { talk = storyTalk(play, next.mission.giver); if (!o.stays && !morning) notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
   return {play, cards, notes, talk}
 }
 
