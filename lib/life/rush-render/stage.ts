@@ -1686,13 +1686,22 @@ export function createStage(o: {/** the whole street is too much for this comput
   let heroWas: {x: number; z: number} | null = null
   let actFar = false, filmed = false, wasFilm = false, gateMan: THREE.Group | null = null
   const watchers: THREE.Group[] = []
+  /** a person of the cast book in his own body, face, height and clothes (castWear.ts), the colours through the club's policy: the one who stands in the street, and the same one when a film asks for him */
+  const bookFig = (id: string, look: Look, off?: number, work?: string): THREE.Group => {
+    // a friend of his own age is a child while he is (character audit 18.12.2026: Amit stood 1.76 m beside a boy of eight)
+    const cw = youngBody(castWear(id)!, heroAgeNow() + (off ?? 30))
+    return lookFig({...look, cap: cw.cap ?? look.cap, beard: cw.beard ?? look.beard, scarf: cw.scarf ?? look.scarf, grey: false,
+      hex: {...look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
+    {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: id, glasses: !!cw.glasses, pack: false, who: id, years: () => heroAgeNow() + (off ?? 30),
+      // his tic is how he stands while he waits (story/givers.ts: a want, a tic and a voice; the cast book's `hands`)
+      idle: signatureIdle(id, work ?? CAST_BOOK.find(c => c.id === id)?.motion, streetYear())})
+  }
   /** the bodies a scene or a turn asks for by name and the street does not keep: the big one, the men of the street, the yard's other boys */
   const summon = (who: string): void => {
     // Mum, on her feet in her own home (acts3d, hood/turns.ts)
     if (who === 'mum' && troupe && !named.has('mum')) { const g = sceneFig('rachel', MOTHER.body, {top: MOTHER.top ?? '#8a5a4a', pants: MOTHER.pants, hair: MOTHER.hair, height: MOTHER.height, face: 'rachel', scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, lookOf('mum') ?? null) }
-    // the man on the touchline of the boys' own match (hood/team-turns.ts)
-    if (who === 'coach' && troupe && !named.has('coach')) { const c = CAST_WEAR.coach!, top = bannedColour(c.top!, skin) ? '#3b414c' : c.top!, pants = bannedColour(c.pants ?? top, skin) ? '#3b414c' : c.pants ?? top
-      const g = sceneFig('coach', c.body, {top, pants, hair: c.hair, height: c.height, face: 'coach', scarf: null, pack: false, rank: 1, seed: 88, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top, longSleeves: true, pants, hair: HAIR[0], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('coach', g); watchers.push(g); troupe.wear(g, lookOf('coach') ?? null) }
+    // the coach and the man with the bag, on the boys' own match (hood/team-turns.ts): the very men of the street
+    if ((who === 'coach' || who === 'barry') && troupe && !named.has(who)) { const c = CAST_BOOK.find(q => q.id === who); if (c) { const k = c.look, g = bookFig(who, people.find(q => q.cast?.id === who)?.look ?? {tone: 0, hair: 0, top: 0, pants: 0, kit: false, cap: !!k.cap, scarf: !!k.scarf, beard: !!k.beard, size: 0.98, grey: !!k.grey, hex: Object.fromEntries(Object.entries({skin: k.skin, hair: k.hair, top: k.top, pants: k.pants}).filter(([, h]) => !bannedColour(h, skin)))}, c.off); scene.add(g); named.set(who, g); watchers.push(g); const row = lookRows.length ? lookOf(who) : null; if (row) troupe.wear(g, row) } }
     // the big one on the second roof (acts3d/roof.ts), and he who takes the ball (hood/turns.ts): fourteen, a coat that was somebody else's first
     if (who === 'big' && troupe && !named.has(who)) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', /* a head over him and no more: beside a boy of eleven he was a grown man, and the line says two boys */ height: heroAgeNow() < 14 ? 1.58 : 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
     // men of the street a window, a queue or a crossing asks for (acts3d/panes.ts): three in the club's colour, two in nobody's
@@ -1933,6 +1942,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // one mother (seen 28.12.2026: she came to take the aerial from him, and stood at the kitchen counter too): whoever a film or a scene has taken is not at her own place as well
+      // (one coach, one Barry: the one in the picture is not standing behind it as well)
+      if (p.cast && view.film?.cast.some(c => c.who === p.cast!.id)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.cast && isMother(p.cast.id) && (view.film?.cast.some(c => c.who === 'mum') || named.get('mum')?.visible)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
       if (p.mode === 'walk' && onStand) { const gone = extras[i]; if (gone) gone.visible = false; continue }
@@ -1973,14 +1984,8 @@ export function createStage(o: {/** the whole street is too much for this comput
         let xf = extras[i]
         // a small one is a child in a child's body (the school yard, the school gate): never a short grown man
         // a person of the cast book stands in his own body, face, height and clothes (castWear.ts); the colours through the club's policy
-        if ((d2 < 110 || p.away) && !xf) { const cw0 = p.cast ? castWear(p.cast.id) : null
-          // a friend of his own age is a child while he is (character audit 18.12.2026: Amit stood 1.76 m beside a boy of eight)
-          const cw = cw0 && p.cast ? youngBody(cw0, heroAgeNow() + (p.cast.off ?? 30)) : cw0
-          xf = extras[i] = cw ? lookFig({...p.look, cap: cw.cap ?? p.look.cap, beard: cw.beard ?? p.look.beard, scarf: cw.scarf ?? p.look.scarf, grey: false,
-              hex: {...p.look.hex, ...Object.fromEntries(Object.entries({hair: cw.hair, top: cw.top, pants: cw.pants}).filter(([, hx]) => hx && !bannedColour(hx, skin)))}},
-            {rank: 1, cast: cw.body, own: {square: cw.specs === 'square', moustache: cw.moustache, hair2: cw.hair2}, female: /^(mother|grandmother|girl)/.test(cw.body), scale: cw.height / 1.87, face: p.cast!.id, glasses: !!cw.glasses, pack: false, who: p.cast!.id, years: () => heroAgeNow() + (p.cast!.off ?? 30),
-              // his tic is how he stands while he waits (story/givers.ts: a want, a tic and a voice; the cast book's `hands`)
-              idle: signatureIdle(p.cast!.id, p.work?.kind ?? CAST_BOOK.find(c => c.id === p.cast!.id)?.motion, streetYear())})
+        if ((d2 < 110 || p.away) && !xf) {
+          xf = extras[i] = p.cast && castWear(p.cast.id) ? bookFig(p.cast.id, p.look, p.cast.off, p.work?.kind)
             : lookFig(p.look, {rank: 3, child: p.look.size < 0.86 || undefined, pack: false, ...(p.idle ? {idle: p.idle} : {})}); if (p.sit) xf.userData.onPave = true; scene.add(xf) }
         if (xf) {
           if(p.cast && d2 < 110 && lookRows.length){

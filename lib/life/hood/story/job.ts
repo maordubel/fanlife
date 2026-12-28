@@ -16,6 +16,8 @@ import type {Mission, StoryStep} from './types'
 import {HELD_STATIONS} from './title-night'
 import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
 import {SLICES, type Slice} from './slice'
+import {HIS_MATCH, ON_THE_GRASS, saysIt} from './his-match'
+import {byOf} from './givers'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
 export type StoryJob = HoodJob & {approach: string}
@@ -109,6 +111,9 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
   all.forEach((s, i) => {
     if (later && s.do === 'talk' && s.say === later) return // (said at the rail: `sliceLine`)
     if (s.do === 'talk') {
+      // (in the morning he plays himself everybody who speaks to him is on the grass: his-match.ts)
+      const by = saysIt(m.id, s.who, m.giver, byOf(m)), mid = HIS_MATCH.includes(m.id) ? hood.places.find(q => q.id === 'pitch') : null, off = ON_THE_GRASS[by ?? s.who]
+      if (mid && off) { const q = walkableNear(level, mid.x + off.x, mid.z + off.z); steps.push({...BASE, kind: 'talk', x: q.x, z: q.z, r: 2.6, key: by ? `story.o.talk.${by}` : objectiveKey(s), say: s.say, who: s.who} as Step); return }
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)
       steps.push({...BASE, kind: 'talk', x: p.x, z: p.z, r: p.r, key: objectiveKey(s), say: s.say, who: s.who} as Step)

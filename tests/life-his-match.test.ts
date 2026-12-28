@@ -4,7 +4,8 @@
  */
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
-import {accept, HIS_MATCH, nextMissions, nextOfMorning, resolve, visitNow} from '@/lib/life/hood/story/director'
+import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
+import {accept, nextMissions, nextOfMorning, resolve, visitNow} from '@/lib/life/hood/story/director'
 import {missionById} from '@/lib/life/hood/story'
 import {startAt} from '@/lib/life/hood/story/play'
 import {TURN_FILMS} from '@/lib/life/hood/turns'

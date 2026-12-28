@@ -10,6 +10,7 @@
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
 import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
+import {HIS_MATCH} from './his-match'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {byOf, giverHere, STREET_GIVERS} from './givers'
@@ -133,9 +134,6 @@ export function nextMissions(state: StoryState): Offer[] {
   const plays = nextOfMorning(state), on = plays ? all.find(o => o.mission.id === plays) : goes
   return on ? [on, ...all.filter(o => o !== on)] : all
 }
-/** THE MORNING HE PLAYS: five chapters that are one match of the boys (28.12.2026: he sat on the bench on a Monday, the ball came to him on a
- *  Tuesday, and the shirt was given back on the Friday). One bus, one bench, one bag at the end of it: no day goes by inside it. */
-export const HIS_MATCH: readonly string[] = ['md20-bench', 'md21-first-touch', 'md22-three-passes', 'md23-defend', 'md24-shirt-after']
 const MORNING_ON = 'day:his-match'
 /** he is in it: one of its moments is open, or the next of them is what comes now */
 export const inMorning = (s: StoryState): boolean => (s.open ? HIS_MATCH.includes(s.open.id) : nextOfMorning(s) !== null)

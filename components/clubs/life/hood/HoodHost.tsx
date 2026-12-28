@@ -23,6 +23,9 @@ import {busLanes, laneAt} from '@/lib/life/hood/district/footprints'
 import {beside, cumOf, drive, droneK, lineOf as busWay, passed, shelterOf, rideClock, rideFrom, rideTo, stopNear} from '@/lib/life/hood/district/bus'
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
+import {offGrass, onGrass as gatherGrass, type OnGrass} from '@/lib/life/hood/district/grass'
+import {saysIt} from '@/lib/life/hood/story/his-match'
+import {byOf} from '@/lib/life/hood/story/givers'
 import {canCome, COMES, comesStep, homeward, letGo, putBack, setOff, staysWith, whoComes, type Comes} from '@/lib/life/hood/district/comes'
 import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
@@ -833,7 +836,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return () => { live = false; window.clearTimeout(cloudT.current) }
   }, [club.id, pushCloud])
   const freshRun = useCallback((p: StoryPlay = newPlay()) => {
-    putBack(comesRef.current);comesRef.current=null;cameRef.current=new Set();errandRef.current=null;idleRef.current=0;noWayRef.current=null;leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
+    putBack(comesRef.current);comesRef.current=null;grassRef.current=offGrass(grassRef.current);cameRef.current=new Set();errandRef.current=null;idleRef.current=0;noWayRef.current=null;leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
     runRef.current = startHood(level)
     gateCutAt.current = -1e9; gateNights.current.clear(); turnAt.current = -1e9
     routeRef.current = null; setRouteNow(null); standMode.current = 'family'; awayAt.current = null
@@ -1039,8 +1042,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a step's line that opens a real act (story/script): the act opens when this talk ends
     sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
+    const pm = playRef.current.plan ? missionById(playRef.current.plan.split('/')[0]!) : null, voiced = key.startsWith('story.s.') && pm ? saysIt(pm.id, who, pm.giver, byOf(pm)) : null
     let script = key.startsWith('story.s.') ? endSaid(talkScript(who, key, {job: 'active', giver: who, offerKey: ''}), key, playRef.current.choice) : storyTalk(playRef.current, who, hereNow)
     // THE MATCH STAYS WITH HIM (story/match-stays.ts, rule life-football-is-the-spine): the days after a night he lived, whoever he meets speaks of it first
+    if (voiced) script = {...script, cast: voiced, nodes: Object.fromEntries(Object.entries(script.nodes).map(([k, n]) => [k, {...n, speaker: voiced}]))}
     const echo = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? matchEcho(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
     // The street knows (streetTalk.ts): before anybody offers him anything he talks about the club, from its own record
     // for the year this life is in. A mission is reached through a conversation, not picked off a list.
@@ -1097,7 +1102,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    * out first, and a question he walked away from comes back). `night`: the end asks its leader whether he is on tonight.
    */
   /** who is walking over to him, whose errand has already been brought to him, and how long he has been left to himself (comes.ts) */
-  const comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), sentRef = useRef(false), /** what the one who is walking over is about to say, and what he had open when they set off: a yes said to somebody else on the way, and they keep it for another time */ errandRef = useRef<{t: TalkScript; plan: string | null} | null>(null)
+  const grassRef = useRef<OnGrass | null>(null), comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), sentRef = useRef(false), /** what the one who is walking over is about to say, and what he had open when they set off: a yes said to somebody else on the way, and they keep it for another time */ errandRef = useRef<{t: TalkScript; plan: string | null} | null>(null)
   const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; /** he left it once: it is put to him again */ again?: true; night?: string} | null>(null), tonightRef = useRef(false)
   /** the QA stand only: the scene an act is opened in */
   const qaV = useRef<string | undefined>(undefined)
@@ -2763,6 +2768,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       }
       // the day turns only while he is in the street: a menu, a card or a conversation never costs him the light
       const ticks = (): number => { const was = clockRef.current, to = clockAfter(was, real), Ls = sliceRef.current, rn = runRef.current; return Ls && rn && !upRef.current ? matchHour(Ls.s, sliceSec(Ls, rn.sim.t), was, to) : to }
+      // the morning he plays himself: everybody of it is at the pitch (district/grass.ts)
+      if (runRef.current && !filmRef.current) grassRef.current = gatherGrass(grassRef.current, runRef.current, inMorning(playRef.current.state), scr === 'story', comesRef.current?.who ?? null)
       if (playing && clockAt === undefined) clockRef.current = heldClock(clockRef.current, (Lk => (Lk && Lk.t0 !== null && !matchEnd.current && runRef.current && runRef.current.sim.t - Lk.t0 < Lk.tl.seconds ? wrapDay(matchClock(clockRef.current, real, Lk.tl.seconds, Lk.tl.long)) : ticks()))(liveM.current), midDay.current !== null, midDay.current ?? DAY_HOLD)
       // (a bridge's shot of another hour: last night, in `morning-after`)
       { const f = filmRef.current?.frame; if (f?.clock !== undefined && filmRef.current?.world.hours && clockAt === undefined) clockRef.current = f.clock }
@@ -2849,7 +2856,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               else { const moving = Math.hypot(run.sim.vx, run.sim.vz) > 0.4; turnIdle.current += STEP * (moving ? TURN.still / TURN.roam : 1)
                 idleRef.current = 0; if (turnIdle.current >= TURN.still) { playTurnRef.current(t, inR); acc = 0; break } } }
             if (!comesRef.current) { const first = wokeRef.current && !!feelRef.current.pending && free && !cameRef.current.has('first')
-              const who = first ? fm?.giver ?? 'dad' : wokeRef.current || later ? null : whoComes({free, plan: pl.plan, giver: fm && ON_THE_LINE.has(fm.id) ? null : bringer(pl), mission: fm?.id, came: cameRef.current, idle: idleRef.current})
+              const who = first ? fm?.giver ?? 'dad' : wokeRef.current || later ? null : whoComes({free, plan: pl.plan, giver: fm && ON_THE_LINE.has(fm.id) ? null : bringer(pl), mission: fm?.id, came: cameRef.current, idle: idleRef.current + (nextOfMorning(pl.state) ? COMES.rest - 1.2 : 0) /* (they are on the grass with him, and the match goes on) */})
               if (who && (first ? idleRef.current > 0.9 : true)) { cameRef.current.add(first ? 'first' : fm!.id); if (first && fm) cameRef.current.add(fm.id); comesRef.current = setOff(run, who); if (!comesRef.current && fm && who !== fm.giver) { noWayRef.current = {id: fm.id, who}; cameRef.current.delete(fm.id) } } }
             if (comesRef.current && playing_) { const cs = comesStep(comesRef.current, run, STEP, askedOrPlaying() || staysWith(pl, comesRef.current.who, run.job === 'active' ? level.steps[run.sim.step] : null, focusOf(pl)?.giver)), was = comesRef.current.leg; comesRef.current = cs.c
               // he was too far or too quick for them: nothing was said, so they come again a little later, and the chapter behind them is not kept waiting for good

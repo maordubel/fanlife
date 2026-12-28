@@ -10,8 +10,6 @@ export type TeamTurnId = 'turn-bench' | 'turn-first' | 'turn-again' | 'turn-stop
 export const TEAM_TURN_IDS: readonly TeamTurnId[] = ['turn-bench', 'turn-first', 'turn-again', 'turn-stop', 'turn-loan']
 /** how far ahead of him each needs ground (metres) */
 export const TEAM_ROOM: Readonly<Record<TeamTurnId, number>> = {'turn-bench': 3.9, 'turn-first': 3.5, 'turn-again': 4.2, 'turn-stop': 3.3, 'turn-loan': 1.6}
-/** people of the cast book who come into these pictures in their own bodies, and who they are there (rush-render/stage.ts → summon) */
-export const TEAM_CAST: Readonly<Record<string, string>> = {coach: 'coach', elder: 'barry'}
 
 type More = FilmActor & {who: string}
 const BALL_R = 0.11
@@ -85,7 +83,7 @@ const STOP: readonly Shot[] = [
 /* ── the shirt is in his hands, and the bag is open ── */
 export const KITMAN = (g: Geo): V => spot(g, 1.2, 0.12)
 export const shirtHeld = (g: Geo, y = 0.66, out = 0.24): FilmPose => { const f = faceTo(g.H, KITMAN(g)), T = tallOf(g); return {handR: hand(g.H, f, out, 0.1, y * T), handL: hand(g.H, f, out, -0.1, y * T), grip: 0.6} }
-export const kitman = (g: Geo, pose: FilmPose): More => { const p = KITMAN(g); return {who: 'elder', ...p, face: faceTo(p, g.H), pose: {mood: 'neutral', look: at3(g.H, 0.92 * tallOf(g)), ...pose}} }
+export const kitman = (g: Geo, pose: FilmPose): More => { const p = KITMAN(g); return {who: 'barry', ...p, face: faceTo(p, g.H), pose: {mood: 'neutral', look: at3(g.H, 0.92 * tallOf(g)), ...pose}} }
 const open = (g: Geo, k: number): FilmPose => { const p = KITMAN(g), f = faceTo(p, g.H); return {handR: hand(p, f, mix(0.2, 0.36, k), 0.16, mix(0.82, 1.0, k)), palm: true} }
 const LOAN: readonly Shot[] = [
   {dur: 2.4, glide: true, caption: 'sp.md24-shirt-after.turn.1', at: (k, g) => ({thing: {id: 'shirt', up: 0}, cam: eye(g, mix(1.25, 1.1, ease(k)), 0.62, 1.02, spot(g, 0.75, 0.06), 1.2, 58), hero: {...g.H, face: faceTo(g.H, KITMAN(g)), pose: {mood: 'neutral', look: at3(spot(g, 0.3, 0), 1.0), ...shirtHeld(g)}}, other: NOBODY(g), more: [kitman(g, {...open(g, ease(k / 0.5)), speak: k > 0.1 && k < 0.6 ? 0.6 : 0, look: at3(spot(g, 0.24, 0), 1.1)})]})},

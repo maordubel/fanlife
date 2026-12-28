@@ -497,11 +497,11 @@ const SHOTS = {
       other: does(p.other, {mood: 'surprised', speed: over1 > 0.02 && over1 < 0.97 ? 1.2 : 0, joy: 0.2, bend: 0.1, look: at3(b, 0.2)}, {...M, face: turned(p.other.face, faceTo(M, end), 0.8 * q)})} }, {marks: [{at: 0.3, cue: 'thud'}, {at: 1.1, cue: 'bounce'}]}),
   /* a loan */
   // over it goes; the hand that takes it is slower than it has to be
-  'turn-loan/loan': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'elder'), f = m0.face, out = ease(k / 0.34), his = k > 0.46, kept = ease((k - 0.5) / 0.35), hers = (r: number) => hand(E, f, mix(0.44, 0.24, kept), r, mix(0.72 * T, 1.12, kept))
+  'turn-loan/loan': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'barry'), f = m0.face, out = ease(k / 0.34), his = k > 0.46, kept = ease((k - 0.5) / 0.35), hers = (r: number) => hand(E, f, mix(0.44, 0.24, kept), r, mix(0.72 * T, 1.12, kept))
     return {cam: swing(p.cam, eye(g, 1.2, 0.72, 1.03, spot(g, 0.72, 0.06), 1.22, 58), k / 0.5), thing: {id: 'shirt', up: 0, of: his ? 'other' : 'hero'}, hero: does(p.hero, {mood: kept > 0.5 ? 'warm' : 'neutral', look: at3(his ? E : spot(g, 0.5, 0.05), his ? 1.6 : 1.1), ...(his ? {handR: null, handL: null} : shirtHeld(g, mix(0.66, 0.72, out), mix(0.24, 0.44, out)))}),
       more: put(p, does(m0, {mood: 'warm', look: kept > 0.6 ? at3(g.H, 0.92 * T) : at3(spot(g, 0.6, 0.06), 1.1), lookDown: 0, handR: hers(0.1), handL: k > 0.3 ? hers(-0.1) : null, grip: his ? 0.6 : 0.1, palm: false}))} }),
   // he does not let go of it, and he asks with his face; the other one looks at the shirt a long time
-  'turn-loan/keep': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'elder'), near = ease(k / 0.35), low = ease((k - 0.25) / 0.3), up = ease((k - 0.74) / 0.2)
+  'turn-loan/keep': done('turn-loan', 2.5, (p, k, g) => { const E = KITMAN(g), T = tallOf(g), m0 = who(p, 'barry'), near = ease(k / 0.35), low = ease((k - 0.25) / 0.3), up = ease((k - 0.74) / 0.2)
     return {cam: swing(p.cam, eye(g, 1.05, 0.68, 1.03, spot(g, 0.85, 0.08), 1.28, 56), k / 0.5), thing: {id: 'shirt', up: 0}, hero: does(p.hero, {mood: up > 0.5 ? 'smile' : 'worried', look: at3(E, 1.62), ...shirtHeld(g, mix(0.66, 0.74, near), mix(0.24, 0.17, near))}),
       more: put(p, does(m0, {mood: up > 0.4 ? 'warm' : 'neutral', look: up > 0.3 ? at3(g.H, 0.92 * T) : at3(spot(g, 0.2, 0), 1.2), handR: low > 0.6 ? null : m0.pose.handR ?? null, palm: low <= 0.6, gesture: up > 0.2 ? 'shrug' : null}))} }),
 } satisfies Readonly<Record<string, Shot>>
