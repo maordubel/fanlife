@@ -38,7 +38,7 @@
    "url": "https://webws.365scores.com/web/game/?gameId=4755358",
    "publisher": "365Scores",
    "access": "available",
-   "checkedAt": "2026-11-22"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "s365-4847275",
@@ -183,9 +183,269 @@
    "publisher": "LiveScore",
    "access": "available",
    "checkedAt": "2026-11-22"
+  },
+  {
+   "id": "s365-4755302",
+   "title": "365Scores: Union Berlin 1-5 Hoffenheim, 2026-12-20",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755302",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "ls-lu-1812787",
+   "title": "LiveScore: Union Berlin 1-5 Hoffenheim, 2026-12-20 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812787",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "s365-4755316",
+   "title": "365Scores: Stuttgart 2-1 Union Berlin, 2026-12-12",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755316",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "ls-lu-1812795",
+   "title": "LiveScore: Stuttgart 2-1 Union Berlin, 2026-12-12 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812795",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "s365-4755320",
+   "title": "365Scores: Union Berlin 1-2 Hamburger SV, 2026-12-05",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755320",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "ls-lu-1812773",
+   "title": "LiveScore: Union Berlin 1-2 Hamburger SV, 2026-12-05 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812773",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "s365-4755331",
+   "title": "365Scores: Mainz 05 2-1 Union Berlin, 2026-11-28",
+   "url": "https://webws.365scores.com/web/game/?gameId=4755331",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-28"
+  },
+  {
+   "id": "ls-lu-1812756",
+   "title": "LiveScore: Mainz 05 2-1 Union Berlin, 2026-11-28 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1812756",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-28"
   }
  ],
  "matches": [
+  {
+   "id": "a-m-2026-12-20-union-berlin-hoffenheim",
+   "value": {
+    "name": "Union Berlin 1-5 Hoffenheim",
+    "on": "2026-12-20",
+    "competition": "Bundesliga",
+    "score": "1-5",
+    "venue": null,
+    "lineup": [
+     "Frederik Ronnow",
+     "Marvin Friedrich",
+     "Leopold Querfeld",
+     "Zeno Van Den Bosch",
+     "Tom Rothe",
+     "Aljoscha Kemlein",
+     "Michel Aebischer",
+     "Woo-Yeong Jeong",
+     "Christopher Trimmel",
+     "Emmanuel Latte Lath",
+     "Andrej Ilić"
+    ],
+    "bench": [
+     "Janik Haberer",
+     "Andras Schafer",
+     "Livan Burcu",
+     "Oliver Burke",
+     "Tim Skarke",
+     "Matheo Raab",
+     "Linus Güther",
+     "Mekhi Gray",
+     "Marin Ljubicic"
+    ],
+    "scorers": [
+     "Leopold Querfeld"
+    ]
+   },
+   "sources": [
+    "s365-4755302",
+    "ls-lu-1812787"
+   ],
+   "researchedAt": "2026-12-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-28",
+   "approvedBy": "automated:cross-source-review-league-lineups-union-berlin"
+  },
+  {
+   "id": "a-m-2026-12-12-stuttgart-union-berlin",
+   "value": {
+    "name": "Stuttgart 2-1 Union Berlin",
+    "on": "2026-12-12",
+    "competition": "Bundesliga",
+    "score": "2-1",
+    "venue": null,
+    "lineup": [
+     "Frederik Ronnow",
+     "Tom Rothe",
+     "Leopold Querfeld",
+     "Marvin Friedrich",
+     "Derrick Kohn",
+     "Andras Schafer",
+     "Michel Aebischer",
+     "Woo-Yeong Jeong",
+     "Janik Haberer",
+     "Emmanuel Latte Lath",
+     "Andrej Ilić"
+    ],
+    "bench": [
+     "Zeno Van Den Bosch",
+     "Aljoscha Kemlein",
+     "Livan Burcu",
+     "Oliver Burke",
+     "Tim Skarke",
+     "Matheo Raab",
+     "Christopher Trimmel",
+     "Linus Güther",
+     "Marin Ljubicic"
+    ],
+    "scorers": [
+     "Tom Rothe"
+    ]
+   },
+   "sources": [
+    "s365-4755316",
+    "ls-lu-1812795"
+   ],
+   "researchedAt": "2026-12-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-28",
+   "approvedBy": "automated:cross-source-review-league-lineups-union-berlin"
+  },
+  {
+   "id": "a-m-2026-12-05-union-berlin-hamburger-sv",
+   "value": {
+    "name": "Union Berlin 1-2 Hamburger SV",
+    "on": "2026-12-05",
+    "competition": "Bundesliga",
+    "score": "1-2",
+    "venue": null,
+    "lineup": [
+     "Frederik Ronnow",
+     "Tom Rothe",
+     "Leopold Querfeld",
+     "Zeno Van Den Bosch",
+     "Derrick Kohn",
+     "Andras Schafer",
+     "Michel Aebischer",
+     "Janik Haberer",
+     "Andrej Ilić",
+     "Woo-Yeong Jeong",
+     "Emmanuel Latte Lath"
+    ],
+    "bench": [
+     "Christopher Trimmel",
+     "Kastriot Imeri",
+     "Livan Burcu",
+     "Oliver Burke",
+     "Marin Ljubicic",
+     "Matheo Raab",
+     "Marvin Friedrich",
+     "Aljoscha Kemlein",
+     "Tim Skarke"
+    ],
+    "scorers": [
+     "Andrej Ilić"
+    ]
+   },
+   "sources": [
+    "s365-4755320",
+    "ls-lu-1812773"
+   ],
+   "researchedAt": "2026-12-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-28",
+   "approvedBy": "automated:cross-source-review-league-lineups-union-berlin"
+  },
+  {
+   "id": "a-m-2026-11-28-mainz-05-union-berlin",
+   "value": {
+    "name": "Mainz 05 2-1 Union Berlin",
+    "on": "2026-11-28",
+    "competition": "Bundesliga",
+    "score": "2-1",
+    "venue": null,
+    "lineup": [
+     "Frederik Ronnow",
+     "Derrick Kohn",
+     "Marvin Friedrich",
+     "Leopold Querfeld",
+     "Janik Haberer",
+     "Woo-Yeong Jeong",
+     "Andras Schafer",
+     "Michel Aebischer",
+     "Kastriot Imeri",
+     "Andrej Ilić",
+     "Oliver Burke"
+    ],
+    "bench": [
+     "Christopher Trimmel",
+     "Aljoscha Kemlein",
+     "Mekhi Gray",
+     "Marin Ljubicic",
+     "Tim Skarke",
+     "Matheo Raab",
+     "Tom Rothe",
+     "Linus Güther",
+     "Emmanuel Latte Lath"
+    ],
+    "scorers": [
+     "Janik Haberer"
+    ]
+   },
+   "sources": [
+    "s365-4755331",
+    "ls-lu-1812756"
+   ],
+   "researchedAt": "2026-12-28",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-28",
+   "approvedBy": "automated:cross-source-review-league-lineups-union-berlin"
+  },
   {
    "id": "a-m-2026-11-21-union-berlin-rb-leipzig",
    "value": {
@@ -319,7 +579,7 @@
    "sources": [
     "s365-4755358"
    ],
-   "researchedAt": "2026-11-22",
+   "researchedAt": "2026-12-28",
    "parserCertainty": "high",
    "conflictFree": true,
    "notes": "One publisher only — LiveScore has no full eleven for this match.",
