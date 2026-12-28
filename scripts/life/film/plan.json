@@ -1,4 +1,4 @@
-{"take": 2, "club": "panathinaikos", "shots": [
+{"take": 3, "club": "panathinaikos", "shots": [
   {"shot": "pacro", "wide": 1, "from": 0, "to": 130, "parts": 3, "scale": 75, "samples": 24},
   {"shot": "pdive", "wide": 1, "from": 0, "to": 180, "parts": 4, "scale": 75, "samples": 24},
   {"shot": "pring", "wide": 1, "from": 0, "to": 150, "parts": 3, "scale": 75, "samples": 24},
@@ -11,6 +11,10 @@
   {"shot": "p2014", "wide": 1, "from": 0, "to": 111, "parts": 2, "scale": 75, "samples": 32},
   {"shot": "p2022", "wide": 1, "from": 0, "to": 111, "parts": 2, "scale": 75, "samples": 32},
   {"shot": "p2027", "wide": 1, "from": 0, "to": 126, "parts": 3, "scale": 75, "samples": 32},
+  {"shot": "pmavro", "wide": 1, "from": 0, "to": 48, "parts": 1, "scale": 100, "samples": 32},
+  {"shot": "pmavro", "wide": 0, "from": 0, "to": 48, "parts": 1, "scale": 75, "samples": 32},
+  {"shot": "psunny", "wide": 1, "from": 0, "to": 48, "parts": 1, "scale": 100, "samples": 32},
+  {"shot": "psunny", "wide": 0, "from": 0, "to": 48, "parts": 1, "scale": 75, "samples": 32},
   {"shot": "p2027", "from": 0, "to": 126, "parts": 3, "scale": 67, "samples": 24},
   {"shot": "p1986", "from": 0, "to": 100, "parts": 2, "scale": 67, "samples": 24},
   {"shot": "p2014", "from": 0, "to": 70, "parts": 2, "scale": 67, "samples": 24},
