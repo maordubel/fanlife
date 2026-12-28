@@ -129,3 +129,23 @@ export function photoPrint(): THREE.CanvasTexture {
   g.strokeStyle = 'rgba(120,104,80,.4)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(330, 0); g.lineTo(W, 74); g.stroke()
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
+
+/** a sticker of the album: a white edge, the stand behind him, a man of ours with his arms up, his back to us (nobody's face), and the bar with a name too small to read */
+export function stickerPrint(club: {a: string; b: string}): THREE.CanvasTexture {
+  const W = 192, H = 256, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
+  g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(12, 12, W - 24, H - 58); g.clip()
+  const sky = g.createLinearGradient(0, 0, 0, 90); sky.addColorStop(0, '#7fb0cf'); sky.addColorStop(1, '#cfe2ea'); g.fillStyle = sky; g.fillRect(0, 0, W, H)
+  // the far stand, its people a grain of his club's colours; the grass
+  g.fillStyle = '#7d7f86'; g.beginPath(); g.moveTo(0, 74); g.lineTo(W, 62); g.lineTo(W, 142); g.lineTo(0, 142); g.fill()
+  for (let i = 0; i < 420; i++) { g.fillStyle = [club.a, club.b, '#d9b596', '#3a3a40'][i % 4]!; g.fillRect((i * 61.8) % W, 76 + ((i * 37.7) % 62), 4, 5) }
+  g.fillStyle = '#5f8f4a'; g.fillRect(0, 142, W, H); g.fillStyle = '#6d9e55'; g.fillRect(0, 160, W, 18)
+  // him, from behind: both arms up
+  g.lineCap = 'round'; g.strokeStyle = club.a; g.lineWidth = 24; g.beginPath(); g.moveTo(70, 112); g.lineTo(44, 70); g.moveTo(122, 112); g.lineTo(148, 70); g.stroke()
+  g.strokeStyle = '#c99873'; g.lineWidth = 15; g.beginPath(); g.moveTo(44, 70); g.lineTo(38, 34); g.moveTo(148, 70); g.lineTo(154, 34); g.stroke()
+  g.fillStyle = club.a; g.beginPath(); g.moveTo(60, 104); g.quadraticCurveTo(96, 90, 132, 104); g.lineTo(126, 188); g.lineTo(66, 188); g.fill()
+  g.fillStyle = club.b; g.fillRect(64, 186, 64, 30); g.fillRect(78, 95, 36, 5)
+  g.fillStyle = '#c99873'; g.fillRect(87, 80, 18, 17); g.fillStyle = '#2c231d'; g.beginPath(); g.ellipse(96, 64, 18, 22, 0, 0, Math.PI * 2); g.fill()
+  g.restore()
+  g.fillStyle = club.a; g.fillRect(12, H - 40, W - 24, 28); g.fillStyle = club.b; g.fillRect(24, H - 30, 74, 8); g.beginPath(); g.arc(W - 30, H - 26, 9, 0, Math.PI * 2); g.fill()
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+}

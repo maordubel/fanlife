@@ -42,9 +42,9 @@ const KICK: readonly Shot[] = [
   {dur: 2.4, glide: true, cue: 'crowd-hush', roar: 0.08, caption: 'sp.hta-sixteen-years.turn.1', at: (k, g) => { const T = tallOf(g)
     return {cam: behind(g, mix(2.6, 2.3, ease(k)), 0.33, 1.12 * T, 6, 0.33, 0.55 * T, 58), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 2 * ease((k - 0.5) / 0.45), {mood: 'worried', lookDown: 0.1 + 0.3 * ease((k - 0.5) / 0.45)})} }},
   {dur: 2.5, glide: true, roar: 0.08, caption: 'sp.hta-sixteen-years.turn.2', captionBy: g => (g.by === 'dad' ? 'sp.hta-sixteen-years.dad.1' : 'sp.hta-sixteen-years.turn.2'), at: (k, g) => { const T = tallOf(g), e = ease(k)
-    return {cam: behind(g, mix(2.3, 1.75, e), mix(0.33, 0.42, e), mix(1.12, 1.0, e) * T, mix(6, 0.2, ease(k / 0.7)), mix(0.33, 0.48, e), mix(0.55 * T, 0.82 * besideTall(g), e), mix(58, 50, e)), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 2, {mood: 'worried', lookDown: 0.42, ...(k > 0.3 ? sleeve(g) : {})})} }},
+    return {cam: behind(g, mix(2.3, 1.75, e), mix(0.33, 0.42, e), mix(1.12, 1.0, e) * T, mix(6, 0.2, ease(k / 0.7)), mix(0.33, 0.42, e), mix(0.55 * T, 0.82 * besideTall(g), e), mix(58, 55, e)), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 2, {mood: 'worried', lookDown: 0.42, ...(k > 0.3 ? sleeve(g) : {})})} }},
   {dur: 2.6, glide: true, roar: 0.05, caption: 'sp.hta-sixteen-years.turn.3', at: (k, g) => { const T = tallOf(g), e = ease(k), sway = 0.03 * Math.sin(k * 7)
-    return {cam: behind(g, mix(1.75, 1.45, e), 0.42, 1.0 * T, 0.2, mix(0.48, 0.42, e), 0.84 * besideTall(g), mix(50, 48, e)), hero: his(g, 0.12 * e, {mood: 'worried', lookDown: 0.05}), other: by(g, 2 + sway, {mood: 'worried', lookDown: 0.46, ...sleeve(g)})} }},
+    return {cam: behind(g, mix(1.75, 1.6, e), 0.42, 1.0 * T, 0.2, mix(0.42, 0.36, e), 0.84 * besideTall(g), 55), hero: his(g, 0.12 * e, {mood: 'worried', lookDown: 0.05}), other: by(g, 2 + sway, {mood: 'worried', lookDown: 0.46, ...sleeve(g)})} }},
 ]
 
 /* ── the word goes along the step, and it stops at him ── */
@@ -92,18 +92,20 @@ const ROWS: readonly Shot[] = [
   {dur: 2.7, glide: true, cue: 'murmur', roar: 0.3, caption: 'sp.pao-dads-seat.turn.1', at: (k, g) => { const e = ease(k), T = tallOf(g)
     return {cam: behind(g, 2.0, mix(-0.35, -0.55, e), 1.02 * T, 0.2, mix(1.1, 1.35, e), 1.28, 58), hero: his(g, 0.8 * ease(k / 0.4), {mood: 'surprised', look: k > 0.25 ? headOf(add(g.H, g.a, 1.12), MAN) : null}), other: g0(g), more: [...ROW(g, ease((k - 0.35) / 0.3)), ...LADS(g, false)]} }},
   {dur: 2.8, glide: true, cue: 'clap', roar: 0.5, caption: 'sp.pao-dads-seat.turn.2', at: (k, g) => { const e = ease(k / 0.7), T = tallOf(g)
-    return {cam: behind(g, mix(2.0, 2.2, e), mix(-0.55, 0.75, e), 1.02 * T, 0.2, mix(1.35, -2.1, e), mix(1.28, 1.2, e), 58), hero: his(g, mix(0.8, -0.8, ease((k - 0.1) / 0.4)), {mood: 'smile', look: k > 0.35 ? headOf(add(g.H, g.a, -2.75), T) : null}), other: g0(g), more: [...ROW(g, 1 - ease(k / 0.3)), ...LADS(g, true)]} }},
+    return {cam: behind(g, mix(2.0, 2.2, e), mix(-0.55, 0.75, e), 1.02 * T, 0.2, mix(1.35, -2.9, e), mix(1.28, 1.2, e), 58), hero: his(g, mix(0.8, -0.8, ease((k - 0.1) / 0.4)), {mood: 'smile', look: k > 0.35 ? headOf(add(g.H, g.a, -2.75), T) : null}), other: g0(g), more: [...ROW(g, 1 - ease(k / 0.3)), ...LADS(g, true)]} }},
 ]
 /** nobody: the film of a way he stands alone in */
 function g0(g: Geo): FilmActor { return {...g.K, face: 0, pose: {}} }
 
 /* ── the wrong end, a borrowed coat, and an old man who looks at it ── */
 export const chestOf = (g: Geo, q: number, y: number, out = 0.17) => { const f = facing(g, q); return at3(add(g.H, {x: Math.sin(f), z: Math.cos(f)}, out), y * tallOf(g)) }
+/** how far along the step the old man stands: near enough for a phone held upright to hold them both */
+export const OLD_A = -0.74
 const COAT: readonly Shot[] = [
-  {dur: 2.5, glide: true, cue: 'murmur', roar: 0.25, caption: 'sp.pao-other-side.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), t = ease((k - 0.15) / 0.3), O = man(g, 'man:6', -0.92, 0, 0.95 * t, {})
-    return {cam: behind(g, mix(2.2, 1.85, e), 0.2, 1.0 * T, 0.2, -0.42, 0.8 * T, 54), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 0, {mood: 'worried', lookDown: 0.05}), more: [{...O, pose: {mood: 'neutral', look: t > 0.4 ? at3(g.H, mix(0.4, 0.95, ease((k - 0.55) / 0.35)) * T) : null}}]} }},
-  {dur: 2.5, glide: true, roar: 0.25, caption: 'sp.pao-other-side.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), q = -0.6 * ease((k - 0.35) / 0.3), O = man(g, 'man:6', -0.92, 0, 0.95, {})
-    return {cam: behind(g, mix(1.85, 1.4, e), mix(0.2, 0.1, e), 1.0 * T, 0.15, mix(-0.42, -0.44, e), mix(0.8, 0.86, e) * T, mix(54, 50, e)), hero: his(g, q, {mood: 'worried', look: k > 0.45 ? headOf(O, MAN) : null, ...(k > 0.4 ? {handR: chestOf(g, q, 0.76), grip: 0.8} : {})}), other: by(g, -0.3 * e, {mood: 'worried', look: headOf(O, MAN)}), more: [{...O, pose: {mood: 'warm', bend: 0.1 * ease(k / 0.3), speak: k > 0.15 && k < 0.5 ? 0.7 : 0, look: headOf(g.H, T)}}]} }},
+  {dur: 2.5, glide: true, cue: 'murmur', roar: 0.25, caption: 'sp.pao-other-side.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), t = ease((k - 0.15) / 0.3), O = man(g, 'man:6', OLD_A, 0, 0.95 * t, {})
+    return {cam: behind(g, mix(2.4, 2.15, e), 0.1, 1.0 * T, 0.2, -0.36, 0.8 * T, 56), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 0, {mood: 'worried', lookDown: 0.05}), more: [{...O, pose: {mood: 'neutral', look: t > 0.4 ? at3(g.H, mix(0.4, 0.95, ease((k - 0.55) / 0.35)) * T) : null}}]} }},
+  {dur: 2.5, glide: true, roar: 0.25, caption: 'sp.pao-other-side.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), q = -0.6 * ease((k - 0.35) / 0.3), O = man(g, 'man:6', OLD_A, 0, 0.95, {})
+    return {cam: behind(g, mix(2.15, 1.95, e), mix(0.1, -0.2, e), 1.0 * T, 0.1, mix(-0.36, -0.37, e), mix(0.8, 0.84, e) * T, 56), hero: his(g, q, {mood: 'worried', look: k > 0.45 ? headOf(O, MAN) : null, ...(k > 0.4 ? {handR: chestOf(g, q, 0.76), grip: 0.8} : {})}), other: by(g, -0.3 * e, {mood: 'worried', look: headOf(O, MAN)}), more: [{...O, pose: {mood: 'warm', bend: 0.1 * ease(k / 0.3), speak: k > 0.15 && k < 0.5 ? 0.7 : 0, look: headOf(g.H, T)}}]} }},
 ]
 
 /* ── everybody stands, and one of them cannot see ── */
@@ -112,7 +114,7 @@ const RISE: readonly Shot[] = [
   {dur: 2.5, glide: true, cue: 'swell', roar: 0.8, caption: 'sp.pao-first-look.turn.1', at: (k, g) => { const T = tallOf(g)
     return {cam: behind(g, mix(2.5, 2.3, ease(k)), 0.3, 1.05 * T, 5, 0.33, 0.6 * T, 58), hero: his(g, 0, {mood: 'laugh', joy: 0.8, lookDown: -0.05}), other: by(g, 0, {mood: 'neutral', bend: 0.18, lookDown: -0.2}), more: RISEN(g, k)} }},
   {dur: 2.7, glide: true, roar: 0.5, caption: 'sp.pao-first-look.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), C = beside(g), sag = 0.32 * ease(k / 0.5), to = ease((k - 0.3) / 0.35)
-    return {cam: behind(g, mix(2.3, 1.55, e), mix(0.3, -0.1, e), mix(1.05, 0.96, e) * T, mix(5, 0.15, ease(k / 0.75)), mix(0.33, 0.42, e), mix(0.6, 0.74, e) * T, mix(58, 54, e)), hero: his(g, 0.9 * to, {mood: to > 0.4 ? 'worried' : 'neutral', look: to > 0.3 ? at3(C, 0.8 * T) : null}), other: {...C, face: facing(g, -0.25 * to), pose: {mood: 'worried', kneel: sag, bend: 0.2, lookDown: 0.2}}, more: RISEN(g, 1).map(m => ({...m, pose: {...m.pose, celebrate: k < 0.5}}))} }},
+    return {cam: behind(g, mix(2.3, 1.75, e), mix(0.3, 0.15, e), mix(1.05, 0.98, e) * T, mix(5, 0.15, ease(k / 0.75)), mix(0.33, 0.34, e), mix(0.6, 0.76, e) * T, 58), hero: his(g, 0.9 * to, {mood: to > 0.4 ? 'worried' : 'neutral', look: to > 0.3 ? at3(C, 0.8 * T) : null}), other: {...C, face: facing(g, -0.25 * to), pose: {mood: 'worried', kneel: sag, bend: 0.2, lookDown: 0.2}}, more: RISEN(g, 1).map(m => ({...m, pose: {...m.pose, celebrate: k < 0.5}}))} }},
 ]
 
 /* ── the same coat, and it has not grown ── */
@@ -121,7 +123,7 @@ const BUTTON: readonly Shot[] = [
   {dur: 2.4, glide: true, roar: 0.25, caption: 'sp.pao-same-coat.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), q = 0.95 * ease(k / 0.35), pull = 0.03 * Math.abs(Math.sin(k * 9))
     return {cam: behind(g, mix(2.1, 1.8, e), 0.1, 1.0 * T, 0.05, 0.3, 0.78 * T, 52), hero: his(g, q, {mood: 'worried', lookDown: 0.45, ...(k > 0.35 ? tugging(g, q, 0.1 - pull) : {})}), other: by(g, -0.95 * ease((k - 0.2) / 0.35), {mood: 'smile', look: at3(g.H, mix(0.92, 0.6, ease((k - 0.45) / 0.3)) * T)})} }},
   {dur: 2.5, glide: true, marks: [{at: 1.5, cue: 'click'}], roar: 0.25, caption: 'sp.pao-same-coat.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), gap = 0.07 + 0.05 * ease((k - 0.55) / 0.15)
-    return {cam: behind(g, mix(1.8, 1.35, e), 0.1, mix(1.0, 0.92, e) * T, 0.05, mix(0.3, 0.26, e), mix(0.78, 0.72, e) * T, mix(52, 48, e)), hero: his(g, 0.95, {mood: k > 0.6 ? 'surprised' : 'worried', lookDown: 0.5, ...tugging(g, 0.95, gap)}), other: by(g, -0.95, {mood: k > 0.65 ? 'laugh' : 'smile', look: at3(g.H, 0.62 * T)})} }},
+    return {cam: behind(g, mix(1.8, 1.7, e), mix(0.1, 0.2, e), mix(1.0, 0.95, e) * T, 0.05, mix(0.3, 0.33, e), mix(0.78, 0.76, e) * T, mix(52, 57, e)), hero: his(g, 0.95, {mood: k > 0.6 ? 'surprised' : 'worried', lookDown: 0.5, ...tugging(g, 0.95, gap)}), other: by(g, -0.95, {mood: k > 0.65 ? 'laugh' : 'smile', look: at3(g.H, 0.62 * T)})} }},
 ]
 
 /* ── the whistle, and two ends of one ground ── */

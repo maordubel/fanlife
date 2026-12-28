@@ -1924,6 +1924,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (crewOf[i] && !crewHere(crewOf[i], crewDay)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // the cast book's people are there in their own years only (castBook.ts)
       if (p.cast && (heroAgeNow() < p.cast.from || heroAgeNow() > p.cast.to)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
+      // one mother (seen 28.12.2026: she came to take the aerial from him, and stood at the kitchen counter too): whoever a film or a scene has taken is not at her own place as well
+      if (p.cast && isMother(p.cast.id) && (view.film?.cast.some(c => c.who === 'mum') || named.get('mum')?.visible)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
       if (p.mode === 'walk' && onStand) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
