@@ -15,6 +15,12 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     for (const bad of [{reached: false}, {frames: []}, {held: 191}, {errors: ['x']}, {sorry: true}, {wasLost: true}, {frames: [frame({pictures: 23e6})]}]) expect(judge(run(bad)).length, JSON.stringify(bad)).toBeGreaterThan(0)
     expect(judge(run({wasLost: true, lost: 5000}))).toEqual([])
   })
+  it('the films he sees on the way are measured too: one that never opened, or was too much, refuses the update', () => {
+    const four = ['won', 'packet', 'mood', 'day'].map(name => ({name, film: name, mb: 97, textures: 200}))
+    expect(judge(run({films: four}))).toEqual([]); expect(judge(run({films: four.slice(1)}))).toHaveLength(1)
+    expect(judge(run({films: four.map((f, i) => (i ? f : {...f, film: null}))}))).toHaveLength(1)
+    expect(readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')).toContain("{name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}")
+  })
   it('the limits only go down, and the gate stands before every merge', () => {
     expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(14e6); expect(LIMITS.pictures).toBeLessThanOrEqual(22e6); expect(LIMITS.held).toBeLessThanOrEqual(190)
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
