@@ -2658,7 +2658,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       if (goRef.current && (filmRef.current || arenaRef.current || actOpen.current)) goRef.current = null // a film or a game took him from there: the walk a tap began is over
-      const real = Math.min((now - last) / 1000, 0.25); last = now
+      const real = Math.max(0, Math.min((now - last) / 1000, 0.25)); last = now // (a frame's own time can lie a hair before the clock it is held against: time never runs back, or the lens is nowhere and the picture white)
       const stage = stageRef.current, run = runRef.current!
       if (!stage) return
       const {sim} = run, scr = shellRef.current.screen

@@ -2408,6 +2408,8 @@ export function createStage(o: {/** the whole street is too much for this comput
         for (const c of film.cast) { const f = named.get(c.who); if (f && c.crowd) { f.visible = troupe.here(f); continue } if (f && filmWait > 0 && (!troupe.here(f) || (!filmCalm && troupe.coming(f)))) { late = true; f.visible = false } }
         if (late) filmWait -= dt; else filmCalm = true
         film.wait.on = late && filmWait > 0 }
+      // (the picture he is asked in waits for nobody: whoever is not here yet is not in it, and nobody is there in a plain figure)
+      else if (troupe) for (const c of film.cast) { const f = named.get(c.who); if (f && !troupe.here(f)) f.visible = false }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
@@ -2587,6 +2589,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) { const y = af ? f.userData.seatY as number | undefined : undefined; if (y !== undefined) { f.position.y = y; stood.delete(f) } else standOn(f, dt) } }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased
     { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
+    // (and the child on HIS shoulders: only the one who is played was ever lifted, and his own child stood hidden inside him, 28.12.2026)
+    if (level.hood) for (const m of view.film?.cast ?? []) if (m.up) { const f = named.get(m.who), c = f && stood.get(f); if (f && c) f.position.y = c.y + m.up }
     if (!busRide) busSeen = false
     clipTop.constant = 1e6 // (the chase sets the flat's cutaway below; a film, an act or the eyes never cut)
     if (film && !film.street) {

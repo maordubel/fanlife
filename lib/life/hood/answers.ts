@@ -26,13 +26,13 @@ const swing = (was: FilmCam, to: FilmCam, k: number): FilmCam => {
   // (a lens that was on something far off is taken as looking just as far as it will: the same picture, and a short way round)
   const far = Math.hypot(was.lx - was.x, was.lz - was.z), near = Math.min(1, Math.hypot(to.lx - to.x, to.lz - to.z) / (far || 1)), from = {...was, lx: mix(was.x, was.lx, near), ly: mix(was.y, was.ly, near), lz: mix(was.z, was.lz, near)}
   const e = ease(k), l = {x: mix(from.lx, to.lx, e), z: mix(from.lz, to.lz, e)}, a0 = Math.atan2(from.x - from.lx, from.z - from.lz), a1 = Math.atan2(to.x - to.lx, to.z - to.lz), r = mix(Math.hypot(from.x - from.lx, from.z - from.lz), Math.hypot(to.x - to.lx, to.z - to.lz), e), a = a0 + spin(a0, a1) * e
-  return {...from, x: l.x + Math.sin(a) * r, y: mix(from.y, to.y, e), z: l.z + Math.cos(a) * r, lx: l.x, ly: mix(from.ly, to.ly, e), lz: l.z, fov: mix(from.fov, to.fov, e)} }
+  return {...from, x: l.x + Math.sin(a) * r, y: mix(from.y, to.y, e), z: l.z + Math.cos(a) * r, lx: l.x, ly: mix(from.ly, to.ly, e), lz: l.z, fov: mix(from.fov, to.fov, e), ...(to.near ? {near: mix(from.near ?? 0.05, to.near, e * e)} : {})} }
 /** over his shoulder, and he is in the picture: `b` behind him, `s` to the lens's side */
 const wide = (g: Geo, b: number, s: number, y: number, out: number, ly: number, fov: number): FilmCam => { const p = add(add(g.H, g.d, -b), g.a, s), l = add(g.H, g.d, out); return {x: p.x, y: y * tallOf(g), z: p.z, lx: l.x, ly, lz: l.z, fov: g.tall ? fov : fov - 15} }
 /** beside the two of them, `d` apart, with the hands between them open to it */
 const duo = (g: Geo, d: number, y: number, ly: number, fov = 58): FilmCam => { const l = add(g.H, g.d, d / 2), p = add(add(l, g.a, 1.3), g.d, -1.45); return {x: p.x, y, z: p.z, lx: l.x, ly, lz: l.z, fov: g.tall ? fov : fov - 15} }
-/** in the flat, from the side the light comes in: her down by him, and both faces */
-const atHome = (g: Geo, out: number, y: number, ly: number): FilmCam => { const l = add(g.H, g.d, out), p = add(add(l, g.a, 1.5), g.d, -0.4); return {x: p.x, y, z: p.z, lx: l.x, ly, lz: l.z, fov: g.tall ? 58 : 44} }
+/** in the flat, from the side the light comes in: her down by him, and both faces. A room is full: the chair between the lens and them is not in the picture (seen 28.12.2026: her face behind the back of a chair) */
+const atHome = (g: Geo, out: number, y: number, ly: number): FilmCam => { const l = add(g.H, g.d, out), p = add(add(l, g.a, 1.5), g.d, -0.4); return {x: p.x, y, z: p.z, lx: l.x, ly, lz: l.z, fov: g.tall ? 58 : 44, near: 1.1} }
 /** on his face, as he looks that way */
 const face1 = (g: Geo, u: V, out: number, side1: number, fov = 44): FilmCam => { const T = tallOf(g), p = add(add(g.H, u, out), {x: -u.z, z: u.x}, side1); return {x: p.x, y: 0.92 * T, z: p.z, lx: g.H.x, ly: 0.78 * T, lz: g.H.z, fov: g.tall ? fov : fov - 12} }
 /** the lens leans in on whom it is about */
@@ -94,8 +94,8 @@ const SHOTS = {
 
   /* half a loaf: he tells her, and she is down by his knee */
   'turn-loaf/all-of-it': done('turn-loaf', 2.4, (p, k, g) => { const M = who(p, 'mum'), e = ease((k - 0.35) / 0.4), T = tallOf(g), near = add(g.H, dir(g.H, M), mix(1.65, 0.72, ease((k - 0.25) / 0.35))), cheek = add(g.H, dir(g.H, M), 0.1)
-    return {cam: swing(p.cam, atHome(g, 0.36, 1.05, 0.9), k / 0.6), hero: does(p.hero, {speak: k < 0.5 ? 0.7 : 0, mood: k > 0.6 ? 'warm' : 'worried', look: at3(near, mix(0.93 * MUM, 0.66 * MUM, e))}),
-      more: put(p, does(M, {speed: k > 0.25 && k < 0.6 ? 1.2 : 0, kneel: e, mood: 'warm', look: at3(g.H, 0.88 * T), handL: null, handR: e > 0.5 ? at3(add(cheek, {x: -g.d.z, z: g.d.x}, 0.09), 0.88 * T) : null}, near))} }),
+    return {cam: swing(p.cam, atHome(g, 0.36, 1.05, 0.9), k / 0.6), hero: does(p.hero, {speak: k < 0.5 ? 0.7 : 0, mood: k > 0.6 ? 'warm' : 'worried', look: at3(near, mix(0.93 * MUM, 0.82 * MUM, e))}),
+      more: put(p, does(M, {speed: k > 0.25 && k < 0.6 ? 1.2 : 0, /* she bends to him: down on her knees her skirt stood out round her like a sail (seen 28.12.2026) */ bend: 0.34 * e, mood: 'warm', look: at3(g.H, 0.88 * T), handL: null, handR: e > 0.5 ? at3(add(cheek, {x: -g.d.z, z: g.d.x}, 0.09), 0.88 * T) : null}, near))} }),
 
   /* the news, and her brow: the radio is his to give */
   'turn-news/release': done('turn-news', 2.4, (p, k, g) => { const T = tallOf(g), M = {...who(p, 'mum'), ...add(g.H, g.d, mix(1.65, 1.02, ease(k / 0.4)))}, r = {x: -g.d.z, z: g.d.x}, a = add(g.H, g.d, 0.26 + 0.2 * ease(k / 0.35)), b = add(M, g.d, -0.26), q = ease((k - 0.42) / 0.28), c = {x: mix(a.x, b.x, q), z: mix(a.z, b.z, q)}, y = mix(0.72 * T, 0.68 * MUM, q), held = k > 0.42
@@ -103,10 +103,10 @@ const SHOTS = {
       more: put(p, does(M, {speed: k < 0.38 ? 1.1 : 0, mood: k > 0.55 ? 'smile' : 'neutral', look: at3(k < 0.75 ? c : g.H, k < 0.75 ? y : 0.9 * T), handR: held ? at3(add(c, r, -0.09), y) : null, handL: held ? at3(add(c, r, 0.09), y - 0.03) : null, grip: 0.6}))} }),
   // one finger: one sentence, and it is in his face (from her side of the room: it is her he says it to)
   'turn-news/last-line': done('turn-news', 2.4, (p, k, g) => { const T = tallOf(g), r = {x: -g.d.z, z: g.d.x}, c = add(add(g.H, g.d, 0.2), r, 0.17)
-    return {cam: swing(p.cam, face1(g, g.d, 1.25, (g.a.x * -g.d.z + g.a.z * g.d.x > 0 ? 1 : -1) * 0.75, 46), k / 0.66), hero: does(p.hero, {mood: 'smile', speak: k > 0.3 && k < 0.75 ? 0.8 : 0, handR: at3(c, mix(0.7, 0.96, ease(k / 0.35)) * T), handL: null, grip: 0.6}), more: put(p, does(who(p, 'mum'), {mood: k > 0.6 ? 'smile' : 'neutral'}))} }),
+    return {cam: swing(p.cam, {...face1(g, g.d, 1.25, (g.a.x * -g.d.z + g.a.z * g.d.x > 0 ? 1 : -1) * 0.75, 46), near: 0.9}, k / 0.66), hero: does(p.hero, {mood: 'smile', speak: k > 0.3 && k < 0.75 ? 0.8 : 0, handR: at3(c, mix(0.7, 0.96, ease(k / 0.35)) * T), handL: null, grip: 0.6}), more: put(p, does(who(p, 'mum'), {mood: k > 0.6 ? 'smile' : 'neutral'}))} }),
   // both of them on the one radio while the man on it is still talking
   'turn-news/together': done('turn-news', 2.4, (p, k, g) => { const M = who(p, 'mum'), T = tallOf(g), near = add(g.H, dir(g.H, M), mix(1.65, 0.74, ease(k / 0.45))), mid = add(g.H, dir(g.H, M), 0.36), e = ease((k - 0.35) / 0.35)
-    return {cam: swing(p.cam, atHome(g, 0.36, 1.05, 0.9), k / 0.6), thing: {id: 'radio', up: 0, at: at3(mid, 0.8 * T)}, hero: does(p.hero, {mood: 'smile', joy: 0.4, look: at3(mid, 0.85 * T), handR: at3(add(mid, dir(M, g.H), 0.08), 0.78 * T), handL: at3(add(mid, dir(M, g.H), 0.08), 0.74 * T), grip: 0.8}), more: put(p, does(M, {speed: k < 0.45 ? 1.2 : 0, kneel: e, mood: 'warm', look: at3(mid, 0.85 * T), handL: null, handR: e > 0.6 ? at3(add(mid, dir(g.H, M), 0.08), 0.8 * T) : null}, near))} }, {cue: 'murmur'}),
+    return {cam: swing(p.cam, atHome(g, 0.36, 1.05, 0.9), k / 0.6), thing: {id: 'radio', up: 0, at: at3(mid, 0.8 * T)}, hero: does(p.hero, {mood: 'smile', joy: 0.4, look: at3(mid, 0.85 * T), handR: at3(add(mid, dir(M, g.H), 0.08), 0.78 * T), handL: at3(add(mid, dir(M, g.H), 0.08), 0.74 * T), grip: 0.8}), more: put(p, does(M, {speed: k < 0.45 ? 1.2 : 0, bend: 0.32 * e, mood: 'warm', look: at3(mid, 0.85 * T), handL: null, handR: e > 0.6 ? at3(add(mid, dir(g.H, M), 0.08), 0.8 * T) : null}, near))} }, {cue: 'murmur'}),
 
   /* what fell out of the drawer */
   'turn-drawer/hold': done('turn-drawer', 2.2, (p, k, g) => { const T = tallOf(g), h = p.other.pose.handR!, mine = add(g.H, dir(g.H, p.other), 0.24), q = ease((k - 0.3) / 0.35), at = carried({x: h.x, z: h.z}, h.y, mine, 0.66 * T, q, 0.03)
