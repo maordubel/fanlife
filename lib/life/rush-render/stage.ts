@@ -3184,7 +3184,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // where he got off, it waits on its stand until he is far from it
     if (bicycle) { bicycle.visible = parked && !view.film && !view.arena && Math.hypot(bicycle.position.x - cam.position.x, bicycle.position.z - cam.position.z) < 60; if (parked) bicycle.rotation.z += (-0.09 - bicycle.rotation.z) * Math.min(1, dt * 7) }
     hero.rotation.z = 0
-    pets?.update({x: sim.x, z: sim.z, view: viewYaw(), matchday: !!view.hood?.matchday}, dt, sim.t)
+    pets?.update({x: sim.x, z: sim.z, view: viewYaw(), matchday: !!view.hood?.matchday}, dt, sim.t, view.film ? cam.position : null)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }

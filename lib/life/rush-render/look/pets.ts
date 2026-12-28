@@ -13,7 +13,7 @@ import {DUBEL, TUL, type Pet} from '@/lib/life/hood/pets'
 import {catSpot, kickBall, newPets, petsStep, strokeCat, strokeDog, type HeroAt, type Pets} from '@/lib/life/hood/petMind'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-export type PetsDress = {update(hero: HeroAt | null, dt: number, t: number): void; dog(): Pets['dog']; now(): Pets; /** he does something with them (hood/petMind.ts) */ play(what: 'stroke-dog' | 'stroke-cat' | 'kick', hero: {x: number; z: number; face: number}): void; group: THREE.Group}
+export type PetsDress = {update(hero: HeroAt | null, dt: number, t: number, /** a film is on: where its lens is */ lens?: {x: number; z: number} | null): void; dog(): Pets['dog']; now(): Pets; /** he does something with them (hood/petMind.ts) */ play(what: 'stroke-dog' | 'stroke-cat' | 'kick', hero: {x: number; z: number; face: number}): void; group: THREE.Group}
 
 const mat = (keep: Keep, hex: string, rough = 0.86) => keep(new THREE.MeshStandardMaterial({color: hex, roughness: rough, metalness: 0}))
 
@@ -119,7 +119,7 @@ export function dressPets(c: {parent: THREE.Object3D; plan: HomePlan; keep: Keep
     group,
     dog: () => s, now: () => all,
     play(what, hero) { all = what === 'kick' ? kickBall(all, c.plan, hero, hero.face) : what === 'stroke-dog' ? strokeDog(all) : strokeCat(all); s = all.dog },
-    update(hero, dt, t) {
+    update(hero, dt, t, lens) {
       dt = Math.min(dt, 0.1)
       if (hero && inHome(c.plan, hero.x, hero.z, 9)) { real.dog.ask(1); real.cat.ask(1) }
       if (hero && inHome(c.plan, hero.x, hero.z, 1)) { real.dog.ask(2); real.cat.ask(2) }
@@ -127,6 +127,8 @@ export function dressPets(c: {parent: THREE.Object3D; plan: HomePlan; keep: Keep
       all = petsStep(all, c.plan, hero, dt); s = all.dog
       // he gets up before he goes: no dog slides along the floor lying down
       if (body && dogPlay.down > 0 && s.mode !== 'lie') { s = {...s, x: was.x, z: was.z}; all = {...all, dog: s} }
+      // a film: he does not come into the lens (seen 28.12.2026: his back filled the foot of the picture while Dad spoke), and where the lens comes to him he is not in it
+      if (lens) { const d = Math.hypot(s.x - lens.x, s.z - lens.z); if (d < 1.7 && d < Math.hypot(was.x - lens.x, was.z - lens.z)) { s = {...s, x: was.x, z: was.z}; all = {...all, dog: s} } dogAt.visible = d > 1.15 } else dogAt.visible = true
       ball.position.set(all.ball.x, c.plan.y + all.ball.y, all.ball.z); { const m = Math.hypot(all.ball.x - rolled.x, all.ball.z - rolled.z); if (m > 0 && !all.ball.held) ball.rotation.x += m / 0.062 }
       const metres = Math.hypot(s.x - was.x, s.z - was.z)
       still = metres > 0.0005 ? 0 : still + dt

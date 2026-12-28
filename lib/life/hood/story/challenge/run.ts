@@ -13,7 +13,7 @@ import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {StoryLevel} from '../play'
 import type {Mission} from '../types'
-import {assist, challengeFor, CHALLENGES, clockOf, type Challenge, type PlayResult} from './table'
+import {assist, challengeFor, CHALLENGES, clockOf, IN_THE_END, type Challenge, type PlayResult} from './table'
 import type {PaceWho} from '../../pace'
 
 export type ChallengeRun = {
@@ -94,6 +94,13 @@ export function startChallenge(run: HoodRun, m: Mission, approach: string, age: 
   return {key: `${m.id}/${approach}`, c, age, t: 0, limit: clock ? clock.seconds * a.time : null, late: false, warned: false, seen: false, knocks: 0, promise, asked: false, answer: null, found: false, played: null}
 }
 
+/** where its game is played: at its place; a game of the end (table.ts → IN_THE_END) at the rail inside, with the match on in front of him, where the ground has an inside */
+function playedAt(ch: ChallengeRun, level: Level): {x: number; z: number; r: number} | undefined {
+  const c = ch.c, st = level.hood!.stand
+  if (c.kind !== 'play') return undefined
+  return st && IN_THE_END.has(ch.key) ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.6} : level.hood!.places.find(q => q.id === c.at)
+}
+
 export type ChallengeNote = {k: 'warn' | 'late' | 'seen' | 'knock' | 'spilt' | 'found' | 'kept' | 'broke'; who?: PersonId}
 
 /** one step of the street with the mission open: what the challenge noticed, and a talk to open when he got there */
@@ -118,7 +125,7 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
   // a PLAY: a pace is the whole walk (it opens with the mission); anything else opens when he is at its place
   let play: PlayAsk | null = null
   if (c.kind === 'play' && !ch.asked) {
-    const place = level.hood!.places.find(q => q.id === c.at)!
+    const place = playedAt(ch, level)!
     // (a pace sets off once he has spoken to the one he walks with, if this way has him speak to them first)
     if (c.skill === 'pace' ? sim.step > paceAfter(level, c.who) : Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6)) { ch.asked = true; play = c }
   }
@@ -132,7 +139,7 @@ export function tickChallenge(ch: ChallengeRun, run: HoodRun, events: readonly {
 export function playOwed(ch: ChallengeRun | null, level: Level, sim: {x: number; z: number}, up: boolean): 'open' | 'wait' | null {
   if (!ch || ch.c.kind !== 'play' || ch.c.skill === 'pace' || ch.played !== null) return null
   if (ch.asked) return up ? 'wait' : null
-  const at = ch.c.at, place = level.hood!.places.find(q => q.id === at)
+  const place = playedAt(ch, level)
   return place && Math.hypot(place.x - sim.x, place.z - sim.z) < Math.min(place.r, 6) ? 'open' : null
 }
 /** the last step of the open job that is a talk with `who` (−1: none; the walk sets off at once) */

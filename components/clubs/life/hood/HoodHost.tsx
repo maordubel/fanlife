@@ -2902,7 +2902,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           if (sp && groundFull({matchday: ps.day === 6, clock: clockRef.current}) && inG && (!busy || (ownNight && !chantRef.current && !askedOrPlaying() && (!pgNow || pgNow.skill === 'pace'))) && !atBarrier(sp, sim.x, sim.z) && sim.z < sp.tunnel.z0 + 0.7 /* at the mouth, the stairs behind him: that is where it opens */ && ps.flags['stand:kick-off'] !== key && ps.flags['bridge:gate'] !== key) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'bridge:gate': key}}}); window.setTimeout(persist, 0); if (ownNight) gateAt.current = sim.t; playBridgeRef.current({id: 'street-to-stand'}) }
           else { const q = bridgeQ.current, i = bridgeDue(q, {x: sim.x, z: sim.z, inGround: inG, inRoom: !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null, morning: part === 'dawn' || part === 'morning', busy, since: sim.t - filmEnd.current})
             if (i >= 0) { const [b] = q.splice(i, 1); playBridgeRef.current(b!) } } }
-        if (sp && fno % 10 === 0 && scr === 'playing' && !pgStood.current && ps.day === 6 && ps.flags['stand:kick-off'] !== key && !(sliceRef.current && !sliceRef.current.s.kick) && !gateFresh() && !actOpen.current && (groundFull({matchday: true, clock: clockRef.current}) || clockRef.current % 1440 >= GATES_FILL && !!tonight()) && atBarrier(sp, sim.x, sim.z)) { // (late is late, but it is never a morning, and an evening with no match in it is over when the ground empties)
+        if (sp && fno % 10 === 0 && scr === 'playing' && !pgStood.current && ps.day === 6 && ps.flags['stand:kick-off'] !== key && !(sliceRef.current && (!sliceRef.current.s.kick || (feelRef.current.ch?.key === COUNTS_IT_IN && feelRef.current.ch.played === null))) && !gateFresh() && !actOpen.current && (groundFull({matchday: true, clock: clockRef.current}) || clockRef.current % 1440 >= GATES_FILL && !!tonight()) && atBarrier(sp, sim.x, sim.z)) { // (late is late, but it is never a morning, and an evening with no match in it is over when the ground empties)
           setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; cue('whistle'); cue('swell'); { const vw = vowLine(ps.flags, {scarf: hasThing(ps, 'scarf') && wearRef.current}); if (vw) { const p1 = playRef.current; setPlay({...p1, state: {...p1.state, flags: {...p1.state.flags, [MATCH_VOW]: ''}}}); window.setTimeout(() => showBanner('minor', w(vw)), 600) }
             const lk = !vw && wardRef.current ? luckyLine(wardRef.current.view, {when: 'turn'}) : null; if (lk) window.setTimeout(() => showBanner('minor', hoodWord(lk)), 600) }
           // (straight from the film of the gate to the barrier: the whistle is enough, one film does not follow another)
@@ -3068,13 +3068,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           if (L && inG && L.came === null) { L.came = sim.t
             // (a match that is already on is not begun again for him: its whistle was before he came)
             if (!L.s.kick && L.s.from !== null) { const key = `w${pl.state.week}d${pl.state.day}`; if (pl.state.flags['stand:kick-off'] !== key) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, 'stand:kick-off': key}}}) } }
+          const game = !!pgRef.current || !!pgStood.current || playOwed(feelRef.current.ch, run.level, sim, !!pgRef.current) !== null
+          // (the end counts the first ball in: it does not roll before they have)
+          if (L && L.t0 !== null && L.s.kick && game) { L.t0 = sim.t; L.base = 0 }
           if (L && L.t0 !== null) { const sec = sliceSec(L, sim.t), at = sliceAge({...L, t0: L.t0}, sim.t), goal = L.tl.events.find(e => e.kind === 'goal'), half = L.tl.events.find(e => e.kind === 'half')!, end = L.tl.seconds
             const passed = (t: number) => sec !== null && L.heard < t && sec >= t
             if (passed(half.t) || passed(end)) { cue('whistle'); if (passed(end)) window.setTimeout(() => cue('swell'), 500) }
             const up = !!goal && passed(goal.t); if (sec !== null) L.heard = sec
             const now = sec === null ? 'soon' as const : sec >= end ? 'after' as const : L.s.rest && sec >= half.t ? 'break' as const : 'now' as const; setSliceNow(v => (v === now ? v : now))
-            if (up && inG && !filmRef.current) { againRef.current = 2; playFilm('goal-again', null, holdRef.current) }
-            else if (mm && holdRef.current === mid && !filmRef.current && !askedOrPlaying() && shellRef.current.screen === 'playing') {
+            if (up && inG && !filmRef.current && !game) { againRef.current = 2; playFilm('goal-again', null, holdRef.current) }
+            else if (mm && holdRef.current === mid && !game && !filmRef.current && !askedOrPlaying() && shellRef.current.screen === 'playing') {
               if (inG) outSince.current = null; else if (outSince.current === null) outSince.current = sim.t
               const left = outSince.current !== null && sim.t - outSince.current >= LEAVE_AFTER
               if (!left && !pl.choice && mm.complication) { if (!pl.asked && at >= L.s.ask && sim.t >= turnAgain.current) { setPlay({...pl, asked: true}); putTurnRef.current(mm) } }

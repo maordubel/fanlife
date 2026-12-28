@@ -8,6 +8,8 @@ import {newLife} from '@/lib/life/hood/story'
 import {climbs, sliceOf} from '@/lib/life/hood/story/job'
 import {finishStory, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
 import {LEAD, SLICES, comingSec, onGrass, secondOf, sliceAge, sliceHour, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
+import {IN_THE_END} from '@/lib/life/hood/story/challenge/table'
+import {playOwed, startChallenge, tickChallenge} from '@/lib/life/hood/story/challenge/run'
 import type {HoodRun} from '@/lib/life/hood/run'
 
 const END = MATCH_SECONDS, HALF = END / 2, all = Object.entries(SLICES)
@@ -60,6 +62,13 @@ describe('LIFE · a small moment of a matchday happens in a match', () => {
     const a = pitchAt(p, END + 0.5), b = pitchAt(p, END + 60)
     expect(a.men.every(m => m.z > r.z0 - 4)).toBe(true); expect(b.men.every(m => m.z < r.z0 - 100)).toBe(true)
     let was = a; for (let t = END + 0.6; t < END + 60; t += 0.1) { const f = pitchAt(p, t); f.men.forEach((m, i) => { const w = was.men[i]!; if (m.z > r.z0 - 50) expect(Math.hypot(m.x - w.x, m.z - w.z)).toBeLessThan(0.4) }); was = f }
+  })
+  it('a game of the end is played in the end while its match is on, never at the gate', () => {
+    for (const k of IN_THE_END) { const [id, way] = k.split('/') as [string, string]; expect(sliceOf(missionById(id)!, way), k).not.toBeNull()
+      const m = missionById(id)!, gate = {id: 'ground', x: 0, z: -80, r: 8}, stand = {walkway: {z0: -120}}
+      const run = (x: number, z: number) => ({level: {steps: [], hood: {stand, places: [gate], people: [], jobs: [{from: 0, steps: 3}]}, searches: [], pickups: []}, sim: {x, z, vx: 0, vz: 0, t: 0, step: 2, searched: []}}) as unknown as HoodRun
+      const at = (x: number, z: number) => { const r = run(x, z), ch = startChallenge(r, m, way, 9)!; return [playOwed(ch, r.level, r.sim, false), tickChallenge(ch, r, [], 1).play !== null] }
+      expect(at(0, -80), k).toEqual([null, false]); expect(at(0, -119), k).toEqual(['open', true]) }
   })
   it('one who left the stand before it was asked is not answered for', () => {
     expect(finishStory.toString()).toContain('sliceOf')
