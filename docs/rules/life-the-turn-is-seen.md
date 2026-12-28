@@ -11,6 +11,8 @@ What it means in the code:
 - Where there is no ground for it (a doorway, a room with no scene of its own yet) the turn is told and asked as before. A turn is never lost for want of a picture.
 - The scene never answers for him: nothing in it shows how it will end.
 
+- **What the match asks him is seen too.** The question of a held night (`lived.turn`) happens on the step he stands on, beside whoever the night says is with him: the last kick and a friend with his back to it, a word that travels along the step and stops at him, a tall man between Dad and the grass. `lib/life/hood/stand-turns.ts`; one lens from behind them, by the barrier, never across the stand. No face, arm or roar in it tells how it goes. Each answer has its act in `answers.ts` as in the street.
+
 A new turn is a row in `TURN_FILMS` and its shots. People who are not kept by the street are called by name (`stage.ts → summon`).
 
-Guard: `tests/life-turn-seen.test.ts`.
+Guard: `tests/life-turn-seen.test.ts`, `tests/life-match-asks.test.ts`.
