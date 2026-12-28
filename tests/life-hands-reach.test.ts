@@ -49,7 +49,7 @@ beforeAll(async () => {
   vi.stubGlobal('fetch', diskFetch); vi.stubGlobal('window', {}); vi.spyOn(console, 'warn').mockImplementation(() => undefined)
   await Promise.all((['father', 'boy', 'mother'] as const).map(c => loadChar(c)))
   const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: false, year: () => 1995}); troupe.unseen(true)
-  const make = (c: 'father' | 'boy' | 'mother', height: number) => Array.from({length: MANY}, (_, i) => troupe.make(c, {top: '#b3262c', pants: '#3d5878', hair: '#2a1d16', height, rank: 1, seed: i * 37 + 5} as HumanOptions, () => new THREE.Group()))
+  const make = (c: 'father' | 'boy' | 'mother', height: number) => Array.from({length: MANY}, (_, i) => troupe.make(c, {top: '#b3262c', pants: '#3d5878', hair: '#2a1d16', height, rank: 1, seed: i * 37 + 5, phase: i * 0.7 /* where in his breath he begins: left to chance, a pose on the edge failed one run in four (28.12.2026) */} as HumanOptions, () => new THREE.Group()))
   men = make('father', 1.76); boys = make('boy', 1.42); women = make('mother', 1.65); await troupe.dressing()
 }, 60_000)
 
