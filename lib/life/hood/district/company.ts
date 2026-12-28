@@ -43,7 +43,7 @@ export function walkTogether(c:Company|null,run:HoodRun,plan:string|null,dt:numb
 }
 
 /** a step off his shoulder, across the way he faces (along the barrier, or along the step he stands on) */
-export const besideOf=(sim:{x:number;z:number;heading:number})=>({x:sim.x+Math.cos(sim.heading)*COMPANION.side,z:sim.z-Math.sin(sim.heading)*COMPANION.side})
+export const besideOf=(sim:{x:number;z:number;heading:number},/** 1 or -1: which shoulder. In the stand it is -1, where the match's own films have them, so a film and the game are one picture */side:1|-1=1)=>({x:sim.x+Math.cos(sim.heading)*COMPANION.side*side,z:sim.z-Math.sin(sim.heading)*COMPANION.side*side})
 
 /**
  * The one beside him on a held night (story/title-night.ts → besideNow): the hood's own person is taken to his shoulder
@@ -52,14 +52,14 @@ export const besideOf=(sim:{x:number;z:number;heading:number})=>({x:sim.x+Math.c
  */
 export type Beside={run:HoodRun;who:string;actor:Carrier;trail:Companion}
 const markBeside=(run:HoodRun,who:string,on:boolean)=>{ const p=run.level.hood?.people.find(q=>q.id===who); if(p) p.beside=on||undefined }
-export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number):Beside|null{
+export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number,side:1|-1=1):Beside|null{
   if(c && (c.run!==run || c.who!==who)){ leaveBeside(c); c=null }
   if(!who) return null
   const {level,sim}=run
   if(!c){
     const actor=carry(who,level.hood?.people??[],level.standers)
     if(!actor) return null
-    const at=besideOf(sim)
+    const at=besideOf(sim,side)
     c={run,who,actor,trail:{...companionStart(at),heading:sim.heading}}
     // at his shoulder they are company, not a conversation: the press stays his (the cards, the chant, the camera)
     markBeside(run,who,true)

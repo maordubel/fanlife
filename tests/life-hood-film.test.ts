@@ -42,8 +42,7 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
     expect(Math.hypot(last.hero.x - W.hero.x, last.hero.z - W.hero.z)).toBeLessThan(0.01)
     for (const f of fs) { const d = Math.hypot(f.cast[0]!.x - f.hero.x, f.cast[0]!.z - f.hero.z); expect(d).toBeGreaterThan(0.4); expect(d).toBeLessThan(0.8) }
   })
-  it('shows the real shirt and the recorded night as inserts, each once', () => {
-    expect([...new Set(frames('first-shirt').map(f => f.insert).filter(Boolean))]).toEqual(['shirt'])
+  it('shows the recorded night as an insert, once', () => {
     expect([...new Set(frames('with-dad').map(f => f.insert).filter(Boolean))]).toEqual(['night'])
   })
   it('takes the gate again at sixteen from where the eight-year-old stood, a head higher', () => {
@@ -63,7 +62,7 @@ describe('LIFE · film moments (lib/life/hood/film.ts)', () => {
   })
   it('belongs to a real chapter, with its giver in it, and none of the old ones is played (owner, 27.12.2026)', () => {
     for (const id of FILM_IDS) {
-      const m = missionById(Object.entries({'the-scarf': 'first-noise', 'first-shirt': 'six-short', 'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
+      const m = missionById(Object.entries({'with-dad': 'the-way-in', 'same-step': 'the-same-step', 'their-first': 'their-first'}).find(([k]) => k === id)![1])!
       expect(filmLive(id)).toBe(false); expect(filmAfter(m.id)).toBeNull()
       expect(m.giver).toBe(filmWith(id))
       expect(filmCues(id).every(c => c.at >= 0 && c.at < filmLength(id))).toBe(true)

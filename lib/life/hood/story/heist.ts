@@ -45,22 +45,26 @@ export type Heist = {
   /** who comes, when the night's story has already named him (the promise is to his mate): the only way of the
    *  "who comes" prep, said in the night's own line (`story.s.heist.<night>.people`); nobody answers for him */
   with?: PersonId
+  /** the ticket is already his when the night comes (Dad has them, his name is on the list, his mate holds it): the money is
+   *  then only money, and a night with no money is still a night INSIDE. A first match is never heard from outside the wall
+   *  (owner, 27.12.2026: the football moments are the most important thing; rule life-football-is-the-spine) */
+  ticket?: true
 }
 
 /** seasons one and two first (1.3 the way in, 1.7 no ticket, 2.3 first away, 2.5 too dear, 2.6 the end), then the rest */
 export const HEISTS: readonly Heist[] = [
   // the first time in: the night is who takes you (Dad's face says you're going): who comes
-  {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate', lead: 'people'},
+  {night: 'the-way-in', word: 'neighbour', hitch: 'mate', gaveUp: 'mate', lead: 'people', ticket: true},
   // not a ticket left in the street, so no money buys one: the mate who found the gap in the fence
   {night: 'no-ticket', word: 'kiosk', hitch: 'neighbour', gaveUp: 'neighbour', lead: 'people'},
   // the away list and the coach: who you travel with
-  {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour', lead: 'people'},
+  {night: 'first-away', word: 'kiosk', hitch: 'dad', gaveUp: 'neighbour', lead: 'people', ticket: true},
   // what they want for a ticket: the ticket money
   {night: 'too-dear', word: 'neighbour', hitch: 'mate', gaveUp: 'dad', lead: 'money'},
   // the flag comes out of the loft: what you bring
   {night: 'the-end', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'thing'},
   // abroad: "I've got your ticket, you've got mine" (the offer): who you go with
-  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people'},
+  {night: 'away-abroad', word: 'kiosk', hitch: 'neighbour', gaveUp: 'dad', lead: 'people', ticket: true},
   // the next one, we go together: who comes (the promise is to the mate, so Dad's seat goes to him: Dad waits on Monday)
   {night: 'the-promise', word: 'mate', hitch: 'neighbour', gaveUp: 'dad', lead: 'people', with: 'mate'},
   // the new ground, nobody knows the way in: what you carry over from the old one
@@ -79,10 +83,10 @@ export const prepId = (night: string, need: Need) => `${night}-${need}`
  *  lived on some night of every life (`VERSION_NIGHTS`). The table says why this one comes first (`story.heist.<night>.first`). */
 export const LEAD: Need = 'thing'
 export const leadOf = (night: string): Need => heistOf(night)?.lead ?? LEAD
-/** the versions a night can still be lived in, given its lead: money required means no gate, who comes required means no radio */
+/** the versions a night can still be lived in, given its lead: money required, or a ticket already his, means no gate; who comes required means no radio */
 export const versionsFor = (night: string): HeistVersion[] => {
-  const lead = leadOf(night)
-  return VERSIONS.filter(v => !(lead === 'money' && v === 'gate') && !(lead === 'people' && v === 'radio'))
+  const lead = leadOf(night), has = !!heistOf(night)?.ticket
+  return VERSIONS.filter(v => !((lead === 'money' || has) && v === 'gate') && !(lead === 'people' && v === 'radio'))
 }
 /** the nights each version can be lived on */
 export const VERSION_NIGHTS: Readonly<Record<HeistVersion, readonly string[]>> = Object.fromEntries(VERSIONS.map(v => [v, HEISTS.filter(h => versionsFor(h.night).includes(v)).map(h => h.night)])) as unknown as Record<HeistVersion, readonly string[]>
@@ -185,12 +189,13 @@ const prepDone = (s: S, night: string, need: Need) => !!s.flags[`story:done:${pr
 
 /**
  * The night he gets, from what he prepared: a shift for the money puts him behind the counter; no money, outside the
- * gate; nobody to go with, at the kiosk with the radio; all of it, inside. Null when he never sat at the table.
+ * gate (unless the ticket is already his); nobody to go with, at the kiosk with the radio; all of it, inside. Null when he never sat at the table.
  */
 export function versionOf(s: S, night: string): HeistVersion | null {
-  if (!heistOf(night) || !s.flags[tableFlag(night)]) return null
+  const h = heistOf(night)
+  if (!h || !s.flags[tableFlag(night)]) return null
   if (s.flags[`story:how:${prepId(night, 'money')}`] === 'shift') return 'witness'
-  if (!prepDone(s, night, 'money')) return 'gate'
+  if (!h.ticket && !prepDone(s, night, 'money')) return 'gate'
   if (!prepDone(s, night, 'people')) return 'radio'
   return 'inside'
 }

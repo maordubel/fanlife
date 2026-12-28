@@ -3,19 +3,19 @@
   "object": 13,
   "act": 342,
   "model": 250,
-  "nothing": 1927
+  "nothing": 1928
  },
  "now": {
   "object": 2043,
-  "act": 35,
-  "model": 119,
-  "nothing": 335
+  "act": 36,
+  "model": 120,
+  "nothing": 334
  },
  "open": {
   "radio": 13,
   "scarf": 17,
+  "ticket": 13,
   "photo": 16,
-  "ticket": 14,
   "coat": 20,
   "shirt": 8,
   "ball": 10,
@@ -25,14 +25,14 @@
   "bag": 4,
   "banner": 8,
   "key": 3,
-  "newspaper": 11,
   "pen": 7,
   "coin": 9,
+  "newspaper": 11,
   "drum": 9,
   "cup": 7,
   "shoes": 2,
-  "note": 6,
   "two-tickets": 6,
+  "note": 6,
   "album": 4,
   "phone": 5,
   "half-ticket": 5,

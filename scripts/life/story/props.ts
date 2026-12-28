@@ -71,7 +71,7 @@ function wayOf(k: string): Way {
   if (/^story\.call\..+\.(ask\d*|left|again|not-asked)$/.test(k) || /^feel\.(spend\..+\.line|bargain\.(price|no|ok|thanks))$/.test(k) || /^story\.heist\.(table|.+\.word)$/.test(k)) return 'bubble'
   if (/^story\.call\..+\.(yes|no)$/.test(k) || /^feel\.spend\./.test(k) || /^feel\.bargain\./.test(k)) return 'answer'
   // Dad's list and the last card (TableCard.tsx, EndCard.tsx)
-  if (/^story\.heist\.(q|a)\./.test(k) || /^story\.end\.(line|became|wealth|love|kids|company)\./.test(k)) return 'banner'
+  if (/^story\.heist\.((q|a)\.|[^.]+\.first$)/.test(k) || /^story\.end\.(line|became|wealth|love|kids|company)\./.test(k)) return 'banner'
   if (/^story\.(act|act3d)\./.test(k)) return 'game'
   return 'word'
 }
@@ -172,7 +172,7 @@ export const NOT_A_THING: Readonly<Record<string, string>> = {
   'places and what is built into them': 'corridor bottom hole corner table wall door doors window bus street gate gates seat seats ground hall room stand counter chair chairs pitch bench road drawer fence car rail stop kitchen stairs shelf terrace roof square van floor fridge yard cupboard flat desk rows row stall station shop school home workshop bar barrier hook bed doorway shutter touchline place spot side front top middle edge end stop bell board clock steps step queue case frame glass address balcony caf',
   'time and the match': 'age days year years rain lights life night evening day week time moment minute minutes morning hour date saturday match game goal whistle shift final double song score meeting trip season half ride plan roar number set while clean count',
   'hands, faces, sleeves': 'foot hand hands finger fingers thumb mouth face eyes knees arm shoulder shoulders head ear voice sleeve collar pocket breath knot seam fold knee legs',
-  'words, sums and feelings': 'message move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
+  'words, sums and feelings': 'message news move way choice name names story word page promise answer question truth sentence line signature argument role job call source memory favour order price copy pass change start point light noise quiet beat pace touch dial swap run turn walk step gap pile piece part bit lot pair thing things colours kit cans press circle rest record paper cup phone letter watch picture',
   // (the word table names these too; every line left here was read, 24.12.2026: the commentary box and the penalty box, the ring that closes on a press, the ticket office, a ticket he has not got, a radio he does without)
   'the same word for something else': 'box ring ticket screen radio',
   'describing the word after it': 'one first old own whole last other back same next second of new is small little long more big was away wrong two empty right real short good third left different far best older late young only open hundred isn’t slow spare few full goes ordinary bare till to for in on by and the you at too times folded money a',

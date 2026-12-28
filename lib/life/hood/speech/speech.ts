@@ -21,6 +21,7 @@ export type Beat = {
   /** it is cut off by the next one */ cut?: true
   /** a thing held out with the line, drawn beside it instead of described */ prop?: Prop
   /** how big a chant has grown */ loud?: 1 | 2 | 3
+  /** an act with nothing said over it (a thing passing from hand to hand, him reading it): how long the talk stands still, ms */ still?: number
 }
 export type Prop = 'ticket' | 'scarf' | 'radio' | 'coin' | 'ball'
 /** an answer that is something he does, not something he says */
@@ -83,7 +84,8 @@ export const voiceOf = (who: string, s: string): Voice => who === 'n' ? 'aside' 
 export const beatsOf = (who: string, text: string): Beat[] => splitLine(unquote(text)).map(s => ({who, text: s, as: voiceOf(who, s)}))
 
 /** how long a beat stays before the next one comes, at speaking pace */
-export function paceMs(text: string, b: Pick<Beat, 'as' | 'cut'>): number {
+export function paceMs(text: string, b: Pick<Beat, 'as' | 'cut' | 'still'>): number {
+  if (b.still) return b.still
   const n = wordsOf(text), ms = SPEECH.base + n * SPEECH.perWord + (/[.!?…]$/.test(plain(text)) ? SPEECH.full : 0)
   const v = b.as === 'whisper' || b.as === 'thought' ? ms * 1.12 : b.as === 'chant' ? Math.max(1500, ms) : ms
   return Math.round(Math.max(SPEECH.min, Math.min(SPEECH.max, v)) * (b.cut ? SPEECH.cut : 1))

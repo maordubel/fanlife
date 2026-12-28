@@ -9,8 +9,8 @@
  * nothing reads `keeps` for itself to decide whether a thing is on screen. A thing given away is gone from every
  * surface the same frame (the scarf over the steps at eighteen), and comes back with the chapter that returns it.
  *
- * And the moment itself: a sound and the stamp, once per thing in a life. It had a small film (a push-in on his hands, once
- * round him); the owner took every such film out on 27.12.2026: the game does not stop for a thing he is given.
+ * And the moment itself: a sound and the stamp, once per thing in a life. What he gets for the first time is
+ * seen before it, live (firsts.ts, owner, 27.12.2026), and then shown once in its own place (guide-first.ts).
  */
 import type {StoryEvent, StoryState} from './story/types'
 

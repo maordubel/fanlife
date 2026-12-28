@@ -135,7 +135,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +14 |
+| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +17 |
 | `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +19 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |
@@ -207,18 +207,18 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +39 |
-| `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +7 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +43 |
+| `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +8 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, papers +4 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
-| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, panes, petMind +19 |
+| `props/bed` | bed | any | every club | 5356 | 447 | 0.9 · 1.2 · 2 | chapterFriends, panes, petMind +20 |
 | `props/bench` | bench, changing room | any | every club | 630 | 220 | 1.16 · 0.89 · 0.5 | HoodHost, adultQuestsB, flight +32 |
 | `props/binder` | binder | any | every club | 1759 | 194 | 0.58 · 0.02 · 0.2 | venueDress, homeStory |
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | engine, films, venueDress +1 |
 | `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +14 |
 | `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
-| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +47 |
+| `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +49 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | venueDress, canon, hapoel-tel-aviv +1 |
 | `props/cabinet-painted` | cabinet, painted | any | every club | 966 | 220 | 1 · 2.57 · 0.73 | venueDress |
 | `props/caged-lamp` | caged, lamp | any | every club | 2217 | 281 | 1.16 · 0.75 · 0.31 | venueDress, panes |
@@ -264,7 +264,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/hydrant` | hydrant | any | every club | 2914 | 498 | 0.87 · 0.8 · 0.32 | **not named in code** |
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | panes, home |
-| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | home, where, worker-talks.gen +5 |
+| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | fixtures, home, where +6 |
 | `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | keepArt, venueDress, hapoel-tel-aviv +7 |
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | keepArt, thingWords, home +3 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
@@ -305,7 +305,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/shutter-door` | shutter, door | any | every club | 1104 | 265 | 3.08 · 2.4 · 0.3 | **not named in code** |
 | `props/shutter-window` | shutter, window | any | every club | 1104 | 249 | 5.1 · 1.85 · 0.3 | **not named in code** |
 | `props/side-table` | side, table | any | every club | 2100 | 212 | 0.55 · 0.55 · 0.45 | venueDress, homeStory, venue |
-| `props/sofa` | sofa | any | every club | 4101 | 378 | 1.57 · 0.8 · 0.66 | chapter2012growth, chapter2015newhall, goals +22 |
+| `props/sofa` | sofa | any | every club | 4101 | 378 | 1.57 · 0.8 · 0.66 | chapter2012growth, chapter2015newhall, goals +23 |
 | `props/sofa-3` | sofa | any | every club | 4499 | 380 | 2.73 · 1.12 · 0.92 | **not named in code** |
 | `props/sofa-leather` | sofa, leather | any | every club | 2728 | 325 | 1.81 · 0.71 · 0.82 | venue |
 | `props/spectacles` | spectacles | any | every club | 1598 | 246 | 0.16 · 0.05 · 0.15 | **not named in code** |
@@ -313,7 +313,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venueDress, venue |
 | `props/steel-shelves` | steel, shelves | any | every club | 4348 | 212 | 10.97 · 21.41 · 5.02 | venueDress |
 | `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | panes, town |
-| `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | home, venueDress, panes +4 |
+| `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | fixtures, home, venueDress +5 |
 | `props/street-lamp` | street, lamp | any | every club | 3795 | 197 | 0.7 · 3.87 · 0.39 | panes |
 | `props/street-lamp-2` | street, lamp | any | every club | 3189 | 205 | 0.38 · 1.67 · 0.81 | **not named in code** |
 | `props/suitcase` | suitcase, bag, away day, carry | any | every club | 2708 | 418 | 1.61 · 0.57 · 0.23 | checklist, keepArt, venueDress +2 |
@@ -351,7 +351,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/way-leo` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5856 | 137 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-new` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5492 | 129 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-old` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 7740 | 172 | 8.1 · 6.48 · 11.72 | roomKit |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +192 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +194 |
 
 ## Grounds
 
@@ -396,7 +396,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | flight, papers, set +1 |
 | `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | flight, last, panes +5 |
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
-| `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +4 |
+| `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +5 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
 | `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |

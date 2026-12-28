@@ -452,6 +452,15 @@ export const TURN_ON_THE_WAY: ReadonlySet<string> = new Set([
   'home-a-sentence/say-it-now', 'draw-the-window/the-holder', 'intl-scarf/the-shift-lead', 'r-story-s3/ask-someone', 'local-uni/ask', 'found-morning/trained-hand',
   'r-comm-s3/open-the-tin', 'move-down/the-mates-sofa',
 ])
+/**
+ * The turns that happen in the ground itself: the queue closing round him at the gate, the crew waving across the terrace, no
+ * step that is his yet, a small hand on his sleeve under the noise. A night lived inside has one step more, the rail
+ * (`job.ts → barrierSpot`), and these are asked between the two: he has arrived. The small chapters of the matchday the same
+ * (`job.ts → climbs`). A night lived outside asks them where it always did, before its last step.
+ */
+export const TURN_INSIDE: ReadonlySet<string> = new Set(['the-way-in', 'the-same-step', 'the-new-gate', 'their-first'])
+/** the turn is asked past the gate (a chapter's, or a club's own night that says so: story/lived.ts) */
+export const asksInside = (m: Pick<Mission, 'id' | 'lived'>): boolean => TURN_INSIDE.has(m.id) || m.lived?.turn === 'gate'
 /** the step after which a way's turn is asked, of the `steps` the way is written with, its end counted (never before its game) */
 export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string, steps: number): number {
   const last = Math.max(0, steps - 2), early = TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(`${m.id}/${approachId}`)

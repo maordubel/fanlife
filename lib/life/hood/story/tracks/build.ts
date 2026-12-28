@@ -20,7 +20,13 @@ const stageAt = (age: number): StageId => (STAGES.find(x => age >= x.ages[0] && 
 export function trackMissions(t: Track): Mission[] {
   return t.stations.map((s, i): Mission => {
     const id = stationId(t, s), /* (a station that closes with childhood never holds up the one after it) */ before = t.stations.slice(0, i).reverse().find(x => x.until === undefined), prev = before ? stationId(t, before) : null, who = s.giver[1], age = stationAge(t, s)
-    const approaches: Approach[] = s.ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), ...(w.stays ? {stays: true as const} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
+    // a night lived in the stand: a word written after the ground is reached is said there, by the one beside him (story/lived.ts)
+    const meet: Record<string, string> = {}
+    const ways = !s.lived ? s.ways : s.ways.map(w => { const g = w.stays ? -1 : w.steps.findIndex(x => x.do === 'reach' && x.at === s.place), after = g < 0 ? [] : w.steps.slice(g + 1)
+      if (!after.length || !after.every(x => x.do === 'talk')) return w
+      const first = after[0]!; meet[w.id] = first.do === 'talk' && first.say ? first.say : `story.s.${id}.${w.id}`
+      return {...w, steps: w.steps.slice(0, g + 1)} })
+    const approaches: Approach[] = ways.map(w => ({id: w.id, ...(w.needs ? {needs: w.needs} : {}), ...(w.stays ? {stays: true as const} : {}), effects: [...(w.fx ?? []), {flag: `track:${id}:way`, v: w.id}],
       // a talk written with no line says the station's own line for that way
       // two people asked on one way: the second says it in his own words (`<way>.2`), never the first one's line again
       steps: w.steps.map((st, i) => st.do === 'talk' && !st.say ? {...st, say: `story.s.${id}.${w.id}${w.steps.slice(0, i).some(x => x.do === 'talk') ? '.2' : ''}`} : st)}))
@@ -30,8 +36,9 @@ export function trackMissions(t: Track): Mission[] {
       approaches,
       complication: {choices: s.choices.map(c => ({id: c, effects: [{flag: `track:${id}`, v: c}]}))},
       // a station held at the barrier to the whistle ends at its ground (the live match follows), not with a word at home
-      converge: HELD_STATIONS.has(id) ? {do: 'reach', at: s.place} : {do: 'talk', who, say: `story.s.${id}.end`},
+      converge: HELD_STATIONS.has(id) || s.lived?.end === 'stand' ? {do: 'reach', at: s.place} : {do: 'talk', who, say: `story.s.${id}.end`},
       aftermath: [...(s.keep ? [{keep: s.keep}] : []), ...(s.flags ?? []).map(f => ({flag: f})), {bond: who, n: 1}, {flag: `track:${id}:where`, v: s.where}],
+      ...(s.lived ? {lived: {...s.lived, ...(Object.keys(meet).length ? {meet} : {})}, ...(s.lived.turn === 'whistle' ? {turnAtWhistle: true as const} : {})} : {}),
       template: null, episode: null, ...(s.turnAfterGame ? {turnAfterGame: true as const} : {}), ...(s.until === undefined ? {} : {until: s.until}),
       fail: s.fail === 'none' ? {kind: 'none', words: ''} : {kind: s.fail, words: `story.miss.${id}`, hint: `story.miss.${id}.hint`},
     }

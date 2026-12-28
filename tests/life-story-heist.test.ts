@@ -7,7 +7,7 @@
  */
 import {describe, expect, it} from 'vitest'
 import {accept, ahead, applyEffects, missionById, MISSIONS, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
-import {HEISTS, LEAD, NEEDS, leadOf, tableWho, tableView, isMonday, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
+import {HEISTS, LEAD, NEEDS, leadOf, tableWho, tableView, isMonday, VERSIONS, VERSION_HOW, heistBeat, mondayId, prepId, streetAfter, tableFlag, versionOf, versionsFor, wasOf, wordFlag} from '@/lib/life/hood/story/heist'
 import {fastForward, storyTalk, newPlay} from '@/lib/life/hood/story/play'
 import {STORY_WORDS as WORDS} from '@/lib/life/hood/story/words'
 import {HEIST_WORDS} from '@/lib/life/hood/story/heist-words'
@@ -85,7 +85,8 @@ describe('the big night is a heist', () => {
     for (const h of HEISTS) {
       const s = sit(eve(h.night), h.night)
       // (before anything is done the table reads short of everything; the night itself waits for its lead: rule life-matchday-day B)
-      expect(versionOf(s, h.night), 'no money: the gate').toBe('gate')
+      // (a night whose ticket is already his never leaves him outside the wall: with nobody asked yet it reads the radio)
+      expect(versionOf(s, h.night), 'no money: the gate').toBe(h.ticket ? 'radio' : 'gate')
       const paid = play(s, prepId(h.night, 'money'), 'coupon')
       expect(versionOf(paid, h.night), 'no ride: the radio').toBe('radio')
       const shift = play(s, prepId(h.night, 'money'), 'shift')
@@ -103,6 +104,15 @@ describe('the big night is a heist', () => {
     expect(versionOf(at('the-way-in'), 'the-way-in')).toBeNull()
   })
 
+  it('a night whose ticket is already his is lived inside, whatever he earned: his first match is never a wall', () => {
+    expect(HEISTS.filter(h => h.ticket).map(h => h.night)).toEqual(['the-way-in', 'first-away', 'away-abroad'])
+    for (const h of HEISTS.filter(x => x.ticket)) {
+      expect(versionsFor(h.night), h.night).not.toContain('gate')
+      const s = play(sit(eve(h.night), h.night), prepId(h.night, 'people'))
+      expect(versionOf(s, h.night), h.night).toBe('inside')
+    }
+  })
+
   it('on Monday the street talks, and the one he gave up waits with a talk of two answers', () => {
     for (const h of HEISTS) {
       const m = missionById(mondayId(h.night))!
@@ -113,11 +123,12 @@ describe('the big night is a heist', () => {
     const o = nextMissions(s).find(x => x.mission.id === 'the-way-in')!
     expect(LEAD).toBe('thing')
     const after = resolve(accept(s, 'the-way-in', o.approaches[0]!.id)).state
-    expect(streetAfter(after)).toBe('gate')
+    // Dad has the tickets: the first time in is INSIDE, money or no money (27.12.2026)
+    expect(streetAfter(after)).toBe('inside')
     // (somebody with nothing to offer him today: since the shared chapters are lived at their age, the kiosk may have one, story/order.ts)
     const free = (['kiosk', 'neighbour', 'mate', 'dad'] as const).find(p => !nextMissions(after).some(x => x.mission.giver === p))!
     const idle = storyTalk(newPlay(after), free)
-    expect(idle.nodes[idle.start]!.line).toBe('story.heist.street.gate')
+    expect(idle.nodes[idle.start]!.line).toBe('story.heist.street.inside')
     expect(nextMissions(after).some(x => x.mission.id === mondayId('the-way-in'))).toBe(true)
     const done = play(after, mondayId('the-way-in'))
     expect(streetAfter(done)).toBeNull()
@@ -138,7 +149,7 @@ describe('the big night is a heist', () => {
     // the first time in, the night is who takes you (rule life-matchday-day B): who comes is the lead
     expect(v.items.map(i => [i.need, i.lead])).toEqual([['people', true], ['money', false], ['thing', false]])
     expect(v.why).toBe('story.heist.the-way-in.first'); expect(WORDS[v.why]).toBeTruthy()
-    expect(v.items.map(i => i.state)).toEqual(['open', 'open', 'open']); expect(v.version).toBe('gate')
+    expect(v.items.map(i => i.state)).toEqual(['open', 'open', 'open']); expect(v.version).toBe('radio')
     expect(v.items[1]!.ways.map(w => w.effect)).toContain(`story:accept:${prepId('the-way-in', 'money')}:coupon`)
     const s1 = play(s0, prepId('the-way-in', 'money'), 'coupon'), v1 = tableView(s1, ahead(s1), nextMissions(s1))!
     expect(v1.items[1]).toMatchObject({state: 'done', way: 'coupon'}); expect(v1.version).toBe('radio')

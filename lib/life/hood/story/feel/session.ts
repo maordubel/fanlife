@@ -95,6 +95,9 @@ export function feelVars(fs: FeelState, play: StoryPlay): Record<string, string>
   return {nick: storyWord(nickOf(play.state)), ...(fs.name.trim() ? {name: fs.name} : {}), money: say(1), p0: say((offers[0]?.units ?? 0) + 1), p1: say((offers[1]?.units ?? 0) + 1)}
 }
 
+/** he is in his place and the match is on: whatever clock brought him here has done its work (“kick-off in 1:15” ran on under the match itself) */
+export const feelInside = (fs: FeelState): void => { if (fs.ch) fs.ch.limit = null }
+
 export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null; /** a PLAY way opens now: the host puts its glass up and answers with `playDone` */ ask?: PlayAsk | null} {
   const {run, play} = o, notes: FeelNote[] = []
   let talk: TalkScript | null = null, ask: PlayAsk | null = null
@@ -142,8 +145,9 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
       notes.push(note('screen', 'feel.home.after', {show: 'major'}))
     }
   }
-  // a long walk has the era in it: one texture line, once a mission, when nothing else has been said for a while
-  if (st && !fs.textured && sim.t - fs.lastVoice > 12 && Math.hypot(st.x - sim.x, st.z - sim.z) > 90) {
+  // a long walk has the era in it: one texture line, once a mission, when nothing else has been said for a while (and once he
+  // is on it: the pay phone on the corner was spoken of while he stood in the stairwell)
+  if (st && !fs.textured && Math.hypot(sim.x - run.level.start.x, sim.z - run.level.start.z) > 30 && sim.t - fs.lastVoice > 12 && Math.hypot(st.x - sim.x, st.z - sim.z) > 90) {
     const year = yearAt(fs.born, play.state.age), pool = year === null ? [] : texture(year)
     if (pool.length) { fs.textured = true; fs.lastVoice = sim.t; const k = pool[(play.state.done.length + Math.floor(sim.t)) % pool.length]!; notes.push(note('voice', k, {show: 'caption'})) }
   }

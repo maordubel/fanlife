@@ -8,6 +8,7 @@
  *   · the acts of `acts/paths.ts`: the real verb, the tap way, determinism, words, no colour literal.
  */
 import {isLead} from '@/lib/life/hood/story/heist'
+import {isStation} from '@/lib/life/hood/story/order'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import '@/lib/life/hood/acts/acts'
@@ -165,7 +166,7 @@ function live(seed: number, code: string | null, club: string | null, target?: s
     const mains = offers.filter(o => o.why === 'main')
     // (a big night waits for its one prep, heist.ts → LEAD: a life that plays only the chapters plays that too)
     const pick = offers.find(o => need.has(o.mission.id)) ?? offers.find(o => o.mission.shared) ?? offers.find(o => o.mission.id.startsWith('bio-') && leadsTo(o.mission.aftermath, w))
-      ?? offers.find(o => byId.has(o.mission.id) && leadsTo(effectsOf(o.mission), w)) ?? mains.find(o => leadsTo(effectsOf(o.mission), w)) ?? mains[0] ?? offers.find(o => isLead(o.mission)) ?? (code || target ? null : offers.find(o => o.why === 'side' && r() < 0.5))
+      ?? offers.find(o => byId.has(o.mission.id) && leadsTo(effectsOf(o.mission), w)) ?? mains.find(o => leadsTo(effectsOf(o.mission), w)) ?? mains[0] ?? offers.find(o => isLead(o.mission) || isStation(o.mission)) ?? (code || target ? null : offers.find(o => o.why === 'side' && r() < 0.5))
     if (!pick) { s = endDay(s).state; continue }
     const m = pick.mission
     // what the target scenes themselves ask for comes first, then anything that leads toward them

@@ -9,3 +9,8 @@ it('the slab before the front door is ground too: nobody comes out of his house 
   const {homePlan} = await import('@/lib/life/hood/places/home'), h = homePlan({x: 27.3, z: 0.7}, 27.5)
   const f = roomFloors({home: h}); expect(f(h.wallX + 0.6, h.door.z)).toBe(h.y); expect(f(h.wallX + 1.2, h.door.z)).toBe(0); expect(f(h.wallX + 0.6, h.door.z + 1)).toBe(0)
 })
+
+it('LIFE · the ground in a doorway, which is no room, carries him too: he does not stand in the step', () => {
+  const g = roomFloors({home: {y: 0.16, rooms: {hall: {x0: 0, x1: 2, z0: 0, z1: 2}}, floor: [{x0: 1.8, x1: 2.9, z0: 0.5, z1: 1.5}]}})
+  expect(g(2.4, 1)).toBe(0.16); expect(g(2.4, 1.8)).toBe(0)
+})
