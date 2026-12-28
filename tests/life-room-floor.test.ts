@@ -4,3 +4,8 @@ it('LIFE · a room’s floor carries him whether or not its picture is built yet
   const f = roomFloors({home: {y: 0.16, rooms: {hall: {x0: 0, x1: 2, z0: 0, z1: 2}}}, venues: {cafe: {y: 0.2, rooms: [{x0: 10, x1: 14, z0: 0, z1: 5}]}}})
   expect(f(1, 1)).toBe(0.16); expect(f(12, 3)).toBe(0.2); expect(f(5, 5)).toBe(0)
 })
+
+it('the slab before the front door is ground too: nobody comes out of his house into the stone', async () => {
+  const {homePlan} = await import('@/lib/life/hood/places/home'), h = homePlan({x: 27.3, z: 0.7}, 27.5)
+  const f = roomFloors({home: h}); expect(f(h.wallX + 0.6, h.door.z)).toBe(h.y); expect(f(h.wallX + 1.2, h.door.z)).toBe(0); expect(f(h.wallX + 0.6, h.door.z + 1)).toBe(0)
+})

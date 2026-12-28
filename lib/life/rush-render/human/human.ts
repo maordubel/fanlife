@@ -62,6 +62,8 @@ import {shadeBeard} from './shadeBeard'
 import {beardFor, groomFor, groomOf, hairBones, hairMaterial, phoneGroom} from './groom'
 import {makeSwing, swing, type Swing} from './hairSwing'
 import {newStance, stand, type Stance, seatFeet} from './stance'
+import {GAZE, lookOn, newLook, type Face, type Look} from './gaze'
+import {footGround, keptFloor, liftGround, newGround, SOLE, type FloorAt, type Ground} from './ground'
 import {goToward, newToward, type Toward} from './toward'
 import {ballsFor} from '../look/balls'
 
@@ -141,6 +143,8 @@ export type Human = {
   lod?: THREE.SkinnedMesh | null; lodOn?: boolean
   /** his skeleton as the hands and feet see it, his two arms and his feet on the ground (rig.ts, arms.ts, stance.ts) */
   rig?: Rig | null; arms?: Arms; stance?: Stance; /** how he bends to what is further than his arm (toward.ts) */ toward?: Toward
+  /** each sole on the ground under it (ground.ts), and the ground */ ground?: Ground; floor?: FloorAt
+  /** whom he looks at (gaze.ts), himself as somebody to look at, and everybody there is */ look?: Look; self?: Face; faces?: readonly Face[]
   s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when he was made, seconds (swap.ts `fresh`) */ madeAt?: number; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
@@ -369,8 +373,8 @@ function scarfRing(keep: <T extends {dispose(): void}>(g: T) => T): {ring: THREE
     const g = whole.clone(), out: number[] = []; for (let f = 0; f < ix.count; f += 6) if (((f / 6) % N % 5 > 2) === second) for (let k = 0; k < 6; k++) out.push(ix.getX(f + k)); g.setIndex(out); return keep(g) }
   const r = {ring: cut(false), ringB: cut(true)}; whole.dispose(); return r
 }
-export function createTroupe(x: {/** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; /** his own face and hair, where the street's light is not (a film; rule life-one-face-every-club) */ ownFaces?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
-  const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = []
+export function createTroupe(x: {/** the height of the ground at a point: each sole finds its own (ground.ts) */ ground?: FloorAt; /** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; /** his own face and hair, where the street's light is not (a film; rule life-one-face-every-club) */ ownFaces?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
+  const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = [], faces: Face[] = [], floor = x.ground ? keptFloor(x.ground, () => performance.now()) : undefined
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
   const characterShapes=new Map<string,Map<THREE.BufferGeometry,THREE.BufferGeometry>>()
@@ -652,7 +656,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
     if(a.look)accessories(model,a.id,x.lite,period(a.id),dressed,!!o.scarf)
     else if(o.sceneAccessories && (!dressed || who && (SHADES.has(who)||['melanie','gur-katamin','crowd-aliza','crowd-limor'].includes(who))) && who && signature && o.rank!==0)accessories(model,who,x.lite,0,dressed,!!o.scarf)
     else if(who && FACE_GEAR.has(who))accessories(model,who,x.lite,0,true,!!o.scarf) // his glasses and her earrings are theirs in every scene
-    { const A0 = anatomyOf(a.scene), A = A0 && h.identity ? builtAnatomy(A0, own ?? portraitId) : A0; h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward()
+    { const A0 = anatomyOf(a.scene), A = A0 && h.identity ? builtAnatomy(A0, own ?? portraitId) : A0; h.rig = A ? rigOf(model, A) : null; if (A && h.rig) h.rig.hands = handsOf(h.b, A); h.arms = newArms(); h.stance = newStance(stableSeed(h), !!o.hero); h.toward = newToward(); h.floor = floor; h.ground = newGround()
       const mouth = A && h.mouth.length ? mouthOf(a.scene, A) : null
       if (mouth) { if (mouth.welded) { for (const m of h.mouth) m.removeFromParent(); h.fine = h.fine.filter(m => !h.mouth.includes(m)); h.mouth = [] } h.b.head!.add(mouth.mesh); h.mouth.push(mouth.mesh); h.fine.push(mouth.mesh) } }
     h.root.add(model)
@@ -874,7 +878,8 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
         skinned: (o.rank ?? 2) <= 1, dist: 0, tR: new THREE.Vector3(), tL: new THREE.Vector3(), scale: 1, dead: false}
       root.userData = {human: h, J: new Proxy({}, {get: () => DUMMY}), scarf: [], meshes: [], materials: [], face: {eyes: [], irises: [], brows: [], tails: []}, blink: 0, phase: 0, child: !!o.child, tall: o.height / 1.87,
         pose: (fig: THREE.Object3D, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void) => poseHuman(h, st, t, dt, classicPose)}
-      h.madeAt = performance.now() / 1000; all.push(h)
+      h.madeAt = performance.now() / 1000; all.push(h); h.look = newLook(h.s.seed); h.faces = faces
+      faces.push(h.self = {root, says: false, get shown() { return !h.dead && h.dist < 1e8 }, eyes: out => eyesOf(h, out)})
       // a phone downloads five bodies: whoever is not among them is played by his stand-in
       const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
       if (now) build(h, now)
@@ -1021,7 +1026,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       for(const cache of characterShapes.values())cache.forEach(g=>g.dispose())
       characterShapes.clear()
       olderPortraits.forEach(g => g.dispose()); olderPortraits.clear()
-      shadows.removeFromParent(); shadows.dispose(); farPool.dispose(); (farPool.mesh.material as THREE.Material).dispose(); farPool.mesh.geometry.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0
+      shadows.removeFromParent(); shadows.dispose(); farPool.dispose(); (farPool.mesh.material as THREE.Material).dispose(); farPool.mesh.geometry.dispose(); mats.forEach(m => m.dispose()); own.forEach(d => d.dispose()); all.length = 0; faces.length = 0
     },
   }
 }
@@ -1192,6 +1197,21 @@ function gripBars(h: Human, s: 'l' | 'r', w: number): void {
 }
 const LEGS = [['l', 1, 0], ['r', -1, Math.PI]] as const
 
+/** the middle of his eyes in the world: his own, or where the eyes of somebody his height are while a simpler body stands for him */
+function eyesOf(h: Human, out: THREE.Vector3): THREE.Vector3 {
+  const l = h.b.eye_l, r = h.b.eye_r
+  if (h.model && h.skinned && l && r) return out.setFromMatrixPosition(l.matrixWorld).lerp(EYE.setFromMatrixPosition(r.matrixWorld), 0.5)
+  return out.setFromMatrixPosition(h.root.matrixWorld).setY(out.y + h.o.height * 0.93)
+}
+const EYE = new THREE.Vector3(), THERE = new THREE.Vector3()
+/** the turn (down, to his left) that lays one eye on `at`, from where his head has got to */
+function eyeOn(h: Human, eye: 'eye_l' | 'eye_r' | 'head', at: THREE.Vector3, out: {x: number; y: number}): void {
+  const b = h.b[eye]!; b.updateWorldMatrix(true, false)
+  EYE.copy(at).sub(eye === 'head' ? eyesOf(h, v1) : v1.setFromMatrixPosition(b.matrixWorld)).normalize().applyQuaternion(b.getWorldQuaternion(q1).multiply(h.qi[eye]!).invert())
+  out.y = Math.atan2(EYE.x, EYE.z); out.x = Math.atan2(-EYE.y, Math.hypot(EYE.x, EYE.z))
+}
+const TWO = {x: 0, y: 0}, EYES = [['eye_l', 0], ['eye_r', 2]] as const
+
 /** a hand from the lens the neck of a shirt lies over the skin (a centimetre toward us): the two were cut to be seen from across a road */
 function nearFace(h: Human, on: boolean): void {
   if (!h.model) return
@@ -1235,6 +1255,12 @@ function ridesHands(h: Human, st: Pose, cy: NonNullable<Pose['cycle']>, R: Pose[
     const mounting = (cy.on ?? 1) < 1; if (mounting) readRig(h.rig)
     remember(h.rig, h.arms, dt, live && mounting) }
   if (h.stance) { h.stance.w = 0; h.stance.set = false }
+}
+
+/** a skirt goes with the knee that is ahead (cloth.ts) */
+function skirtStep(h: Human, sit: boolean | undefined): void {
+  if (h.lap.length && h.b.thigh_l && h.b.thigh_r) { const z = (t: THREE.Object3D, c?: THREE.Object3D) => c ? LEG.copy(c.position).applyQuaternion(t.quaternion).applyQuaternion(t.parent!.quaternion).applyQuaternion(t.parent!.parent!.quaternion).normalize().z : 0
+    const gap = z(h.b.thigh_l, h.b.calf_l) - z(h.b.thigh_r, h.b.calf_r); for (const l of h.lap) { l.inf[l.l] = sit ? 0 : Math.max(0, gap); l.inf[l.r] = sit ? 0 : Math.max(0, -gap) } }
 }
 
 function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: THREE.Object3D, st: Pose, t: number, dt: number) => void): void {
@@ -1334,7 +1360,16 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   turn(h, 'spine_02', lean * 0.5 - laugh * 0.03 + carry * 0.5 - chest * 0.5, -hips * 0.6, 0)
   // what his idle looks down at: the phone, the paper, the coins, his watch
   const idleDown = !idleK ? 0 : (idleK === 'watch' ? 0.42 * idleBeat(tb, phase0, 9, 0.22) : idleK === 'camera' ? -0.05 : IDLE_DOWN[idleK] ?? 0) * still
-  const wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp((st.lookDown ?? 0) + idleDown, -0.6, 0.7)
+  let wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp((st.lookDown ?? 0) + idleDown, -0.6, 0.7)
+  // whom he looks at, and for how long (gaze.ts): an act's people, a held face and a lens that waits for his eyes are directed already
+  const LK = h.look, says = talking || (st.speak ?? 0) > 0.05, directed = st.palm || (st.lookDown ?? 0) > 0.12 || st.eyeX !== undefined || st.eyeY !== undefined || h.o.hero && HELD_FACE.left > 0 || !!st.cycle || st.ride || !!st.stumble || cheer
+  if (h.self) h.self.says = says
+  const sees = !!LK && !!h.faces && !directed && h.dist < GAZE.dist, met = sees && !LK.on, on = sees && lookOn(LK, h.faces!, h.root, t, {yaw: st.gaze ? wantY : null, how: says ? 'speaks' : st.talk || (h.o.rank ?? 2) <= 1 || h.dist < 0 ? 'hears' : 'passes', fixed: !!st.awake || !!h.o.hero || !live,
+    free: !h.o.hero && !gest && !upName && !st.busy && !st.lookY && !st.lookDown && !idleDown && run < 0.3 && kneel < 0.05})
+  if (on) { LK.who!.eyes(THERE); eyesOf(h, v1); v1.subVectors(THERE, v1); const far = Math.hypot(v1.x, v1.z), m = h.root.matrixWorld.elements, a = Math.atan2(v1.x, v1.z) - Math.atan2(m[8]!, m[10]!)
+    wantY = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.2, 1.2) * 0.92; if ((st.lookDown ?? 0) <= 0) wantX = clamp(Math.atan2(-v1.y, Math.max(0.3, far)), -GAZE.up, GAZE.down) * 0.92
+    if (met && live && Math.abs(wantY - S.hy) > 0.35) S.blink = Math.min(S.blink, 0.02) }
+  else if (sees && LK.asked) { const back = says || (h.o.rank ?? 2) <= 1 || h.dist < 0; wantY = back ? clamp(wantY + LK.ax * 0.3, -1.2, 1.2) : 0; wantX += back ? LK.ay * 0.35 : 0 }
   S.hy += (wantY - S.hy) * ez(5.5); S.hx += (wantX - S.hx) * ez(5)
   const micro = (st.gaze ? 0.3 : 1) * still
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
@@ -1377,16 +1412,22 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     CIN.walk = moving * (1 - run); CIN.still = still; CIN.t = t; CIN.seed = S.seed; CIN.dt = dt; CIN.live = live
     CIN.busy = !!(gest || talking || upName || st.gaze); CIN.on = !sit && !kneel && !cy && !st.carry && !cheer
     heroCarriage(h, CIN, turnHero); turning = null }
+  // what he reads, his years or his walk hold his head down: before a face it comes up (or goes down) to it, and goes back after
+  if (LK && (on || Math.abs(LK.nod) > 0.004)) { let goal = 0; if (on) { eyeOn(h, 'head', THERE, TWO); goal = clamp(TWO.x * 0.88, -0.75, 0.6) }
+    LK.nod += (goal - LK.nod) * ez(on ? 6 : 4); turn(h, 'neck_01', LK.nod * 0.4, 0, 0); turn(h, 'head', LK.nod * 0.6, 0, 0) } else if (LK) LK.nod = 0
   // the eyes get there before the head, and are never quite still
   if (live) { S.sac -= dt; if (S.sac < 0) { S.sac = 0.5 + Math.random() * (st.gaze ? 2.4 : 1.5); const r = st.gaze ? 0.12 : 0.45; S.sx = (Math.random() - 0.5) * 2 * r; S.sy = (Math.random() - 0.5) * r } }
   // the act where he holds his own face straight: a lens waits for his eyes, and parts of his face are held (face.ts HELD_FACE)
   const wired = h.o.hero && HELD_FACE.left > 0; if (wired) HELD_FACE.left--
   const ex = clamp((wired ? HELD_FACE.eyeX : st.eyeX ?? 0) + S.sx + clamp((wantY - S.hy) * 2.2, -1, 1), -1, 1) * 0.42, ey = clamp(-(wired ? HELD_FACE.eyeY : st.eyeY ?? 0) + S.sy + clamp((wantX - S.hx) * 2, -0.8, 0.8), -1, 1) * 0.3
-  turn(h, 'eye_l', ey, ex, 0); turn(h, 'eye_r', ey, ex, 0)
+  if (on) { // the two eyes finish what the head began, each from its own place, with the small moves of eyes that read a face
+    const E = LK!.e, near = Math.min(1, 0.9 / Math.max(0.3, THERE.distanceTo(eyesOf(h, v2)))), k = ez(24)
+    for (const [e, i] of EYES) { eyeOn(h, e, THERE, TWO); E[i] = E[i]! + (clamp(TWO.x + S.sy * 0.18 * near, -GAZE.eyeY, GAZE.eyeY) - E[i]!) * k; E[i + 1] = E[i + 1]! + (clamp(TWO.y + S.sx * 0.24 * near, -GAZE.eyeX, GAZE.eyeX) - E[i + 1]!) * k; turn(h, e, E[i]!, E[i + 1]!, 0) }
+  } else { const away = sees && LK.asked, k = ez(16)
+    for (const [e, i] of EYES) { if (LK) { LK.e[i] = LK.e[i]! + ((away ? clamp(ey + LK.ay, -GAZE.eyeY, GAZE.eyeY) : ey) - LK.e[i]!) * k; LK.e[i + 1] = LK.e[i + 1]! + ((away ? clamp(ex + LK.ax, -GAZE.eyeX, GAZE.eyeX) : ex) - LK.e[i + 1]!) * k; turn(h, e, LK.e[i]!, LK.e[i + 1]!, 0) } else turn(h, e, ey, ex, 0) } }
 
   for (const l of h.lap) l.inf[l.i] = l.inf[l.i]! + ((sit ? 1 : 0) - l.inf[l.i]!) * ez(6)
-  if (h.lap.length && h.b.thigh_l && h.b.thigh_r) { const z = (t: THREE.Object3D, c?: THREE.Object3D) => c ? LEG.copy(c.position).applyQuaternion(t.quaternion).applyQuaternion(t.parent!.quaternion).applyQuaternion(t.parent!.parent!.quaternion).normalize().z : 0
-    const gap = z(h.b.thigh_l, h.b.calf_l) - z(h.b.thigh_r, h.b.calf_r); for (const l of h.lap) { l.inf[l.l] = sit ? 0 : Math.max(0, gap); l.inf[l.r] = sit ? 0 : Math.max(0, -gap) } }
+  skirtStep(h, sit)
   /* the feet on the ground, the hands where they belong, and nothing of him inside himself */
   const R = st.reach, L = st.reachL, rig = h.rig
   if (!cy) { S.ikR -= S.ikR * ez(6); S.ikL -= S.ikL * ez(6) } // (off the bicycle his hands forget its grips: the next ride reaches for them again)
@@ -1395,6 +1436,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (cy) ridesHands(h, st, cy, R, L, dt, live)
   else if (rig) {
     h.root.updateWorldMatrix(true, false); h.model.updateWorldMatrix(false, false)
+    if (h.floor) liftGround(rig, h.ground!)
     readRig(rig)
     const onFeet = sit || kneel > 0 || kickClip || gest === 'kick' || st.stumble ? 0 : still
     stand(rig, h.stance!, h.root, onFeet > 0.35 ? 1 : 0, dt, live)
@@ -1402,6 +1444,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
       if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live, st.palm ? 0.6 * rig.A.hand : 0) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
+    if (h.floor && h.dist < SOLE.near) { footGround(rig, h.ground!, h.floor, !st.palm && !sit && kneel < 0.05 && !kickClip && !h.root.userData.hop && !h.root.userData.noFloor && h.root.userData.seatY === undefined, moving > 0.25, dt, live); if (h.lap.length) skirtStep(h, sit) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel
     let hold: HoldName | undefined = gest ? GEST_HOLD[gest] : idleK && calm ? IDLE_HOLD[idleK] : calm && !upName && !talking && !st.busy ? CLIP_HOLD[idleName] : undefined
