@@ -141,10 +141,17 @@ const laterToday = (n: Mission, m: Mission): boolean => n.day === 'matchday' && 
 export const toMatchday = (s: StoryState): StoryState => (s.day < MATCHDAY ? {...s, day: MATCHDAY, flags: {...s.flags, [WENT_BY]: s.done.length}} : s)
 /** how much he had lived when a week's days went by for a matchday thing */
 const WENT_BY = 'day:went-by'
-/** a night went by over his street before the next scene (its hour was already behind the clock): it is a night of his week, whatever came before it cost. A chapter of the matchday is then the next Saturday's */
+/** a night went by over his street before the next scene (its hour was already behind the clock): it is a night of his week, whatever came before it cost. When what waits for him then is a thing of the matchday, the days before it go by with it */
 export function nightWent(s: StoryState): StoryState {
   if (s.open) return s
-  const n = endDay(s).state; return nextMissions(n)[0]?.mission.day === 'matchday' && visitNow(n) === null ? toMatchday(n) : n
+  const n = endDay(s).state; return inFront(n)?.day === 'matchday' ? toMatchday(n) : n
+}
+/** what is in front of him: whoever comes over with a thing of his own, else the first offer */
+const inFront = (s: StoryState): Mission | null => visitNow(s) ?? nextMissions(s)[0]?.mission ?? null
+/** the day the light lands on before the scene in front of him: a thing of the matchday, a chapter's or a visitor's, is said on its Saturday and never before it. `night`: a night goes by and no day of the story has gone by with it */
+export function landsOn(s: StoryState, night: boolean): StoryState {
+  const on = inFront(s)?.day === 'matchday' ? toMatchday(s) : s
+  return night ? nightWent(on) : on
 }
 
 /** the flag a visit leaves: how many things he had lived when somebody came with theirs, so nobody comes twice before the next one */

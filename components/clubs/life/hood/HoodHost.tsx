@@ -176,7 +176,7 @@ import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, keptBack, keptFlag, 
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {COUNTS_IT_IN, IN_THE_END} from '@/lib/life/hood/story/challenge/table'
 import {barrierSpot} from '@/lib/life/hood/story/job'
-import {ahead as aheadOf, applyEffects, midMatchday, nextMissions as offersOf, nightWent, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
+import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
 import {homeUse, radioIn, roomAt, type HomeUse} from '@/lib/life/hood/places/home'
@@ -1504,21 +1504,25 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return {x: at.x, z: at.z, to: yaw === null ? {x: at.x, z: at.z + (Math.sign(level.goal.z - at.z) || -1) * 60} : {x: at.x + Math.sin(yaw) * sg * 60, z: at.z + Math.cos(yaw) * sg * 60}}
   }
   /** the scene the day goes by for: when it is a matchday's, the one that is in front of him once it IS matchday (a chapter that waited for it comes first) */
-  const sceneAhead = (): {fm: ReturnType<typeof focusOf>; onMatchday: boolean} => { const pl = playRef.current, f0 = pl.plan ? null : focusOf(pl), onMatchday = f0?.day === 'matchday' && visitNow(pl.state)?.id !== f0.id // (whoever only brings a thing of Saturday says it today: the days go by at his yes, and a "later" costs him none)
+  const sceneAhead = (): {fm: ReturnType<typeof focusOf>; onMatchday: boolean} => { const pl = playRef.current, f0 = pl.plan ? null : focusOf(pl), onMatchday = f0?.day === 'matchday'
     return {fm: onMatchday && pl.state.day < 6 ? focusOf({...pl, state: toMatchday(pl.state)}) ?? f0 : f0, onMatchday} }
+  /** the life as the light leaves it: its Saturday, or the next day of his week when a night falls and no day of the story had gone by (director.ts → landsOn). The hour, the line and the save all read this one */
+  const landed = (night: boolean): typeof playRef.current.state => { const st = playRef.current.state; if (playRef.current.plan) return st
+    const on = landsOn(st, false), today = dayIndex(on.week, on.day); return night && today === (daySeenRef.current ?? daySeen(on.flags, today)) ? landsOn(st, true) : on }
   /** what has to go by before the scene in front of him (dayTurn.ts); null while nothing has to, or while something is open */
   const turnWant = (): Turn | null => { const pl = playRef.current, st = pl.state, today = dayIndex(st.week, st.day); if (clockAt !== undefined || pl.plan) return null
     daySeenRef.current ??= daySeen(st.flags, today); const {fm, onMatchday} = sceneAhead()
     // (what happens on a matchday happens on the matchday: the days before it go by)
-    return turnTo({clock: clockRef.current, hour: fm ? missionStart(fm) : null, seen: daySeenRef.current, today: today + (onMatchday ? 6 - st.day : 0), onDay: st.day === 6 && fm?.day === 'matchday'}) }
+    const t = turnTo({clock: clockRef.current, hour: fm ? missionStart(fm) : null, seen: daySeenRef.current, today: today + (onMatchday ? 6 - st.day : 0), onDay: st.day === 6 && fm?.day === 'matchday'})
+    // (a night can put something else in front of him: it lands on the hour of that)
+    if (t?.k !== 'night') return t
+    const f = focusOf({...pl, state: landed(true)}); return f?.id === fm?.id ? t : {...t, to: turnTo({clock: clockRef.current, hour: f ? missionStart(f) : null, seen: 0, today: 1})!.to} }
   /** the hour it is now, and the morning he has seen, written with the life */
-  const landDay = (to: number | null, night = false): void => { const was = playRef.current.state, on = sceneAhead().onMatchday ? toMatchday(was) : was
-    // (a night over the street is a night of his week, also when no day of the story had gone by)
-    const cur = night && dayIndex(on.week, on.day) === (daySeenRef.current ?? daySeen(on.flags, dayIndex(on.week, on.day))) ? nightWent(on) : on, today = dayIndex(cur.week, cur.day)
+  const landDay = (to: number | null, night = false): void => { const was = playRef.current.state, cur = landed(night), today = dayIndex(cur.week, cur.day)
     if (to !== null && clockAt === undefined) clockRef.current = to
     daySeenRef.current = today; if (cur !== was || cur.flags[DAY_SEEN] !== today) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [DAY_SEEN]: today}}}); window.setTimeout(persist, 0) } }
   /** what is in the air before the next scene: its own line, once; else what the grown man remembers of such a morning */
-  const leadIn = (): {key: string; text: string} | null => { const pl = playRef.current, st = pl.state, {fm} = sceneAhead(), k = fm ? leadKey(fm.id) : null
+  const leadIn = (night = false): {key: string; text: string} | null => { const pl = playRef.current, st = landed(night), fm = pl.plan ? null : focusOf({...pl, state: st}), k = fm ? leadKey(fm.id) : null
     if (fm && k && !leadSaid.current.has(fm.id)) { leadSaid.current.add(fm.id); return {key: k, text: w(k)} }
     const today = dayIndex(st.week, st.day), ld = lastDone.current, yest = st.day !== 6 && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
     const n = narrate({moment: st.day === 6 ? 'matchday-morning' : 'new-day', age: st.age, day: st.day, week: st.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
@@ -1547,7 +1551,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (isDayTurn(b.id) || (b.hours && (b.id === 'new-day' || b.id === 'matchday-morning'))) {
       // (what is in the air is the new day's: over a night it waits for the first light)
       leadRead.current = 0
-      const say = () => { const l = playRef.current.plan && (b.id === 'later-turn' || (b.hours?.to ?? 0) >= 12 * 60) ? null /* (he is on his way already, and it is no morning) */ : leadIn(); if (l) { leadRead.current = (b.id === 'day-turn' ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; leadRead.current = Math.min(BRIDGE_MAX, leadRead.current); setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
+      const say = () => { const l = playRef.current.plan && (b.id === 'later-turn' || (b.hours?.to ?? 0) >= 12 * 60) ? null /* (he is on his way already, and it is no morning) */ : leadIn(b.night); if (l) { leadRead.current = (b.id === 'day-turn' ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; leadRead.current = Math.min(BRIDGE_MAX, leadRead.current); setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
       if (b.id === 'day-turn') dawnSay = say; else say() }
     else if (b.id !== 'act-child' && !pid && speaksOver(b.id)) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
       const n = narrate({moment: b.id, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key

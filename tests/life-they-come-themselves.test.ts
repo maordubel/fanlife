@@ -18,7 +18,7 @@ import {roomAt} from '@/lib/life/hood/places/home'
 import {startHood} from '@/lib/life/hood/run'
 import {CAST_BOOK, castEntry} from '@/lib/life/hood/castBook'
 import {GIVERS, STREET_GIVERS, byOf, giverKeys} from '@/lib/life/hood/story/givers'
-import {accept, missionById, newLife, nightWent, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
+import {accept, missionById, newLife, landsOn, nightWent, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
 import {bringTalk, bringerOf, focusOf, giversOf, newPlay, storyTalk, type StoryPlay} from '@/lib/life/hood/story/play'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import type {StoryState} from '@/lib/life/hood/story/types'
@@ -98,14 +98,19 @@ describe('whoever the thing belongs to brings it', () => {
     expect(n).toBeGreaterThan(5); expect(on, 'the chain of a matchday goes on after a visit').toBeGreaterThan(0)
   }, 60_000)
 
-  it('whoever is told "later" costs him no day, and a night that falls is a night of his week', () => {
-    let s: StoryState = withTrack(newLife(), 'hapoel-tel-aviv'), n = 0
+  it('a thing of Saturday is said on Saturday, a "later" said today costs no day, and a night that falls is a night of his week', () => {
+    let s: StoryState = withTrack(newLife(), 'hapoel-tel-aviv'), n = 0, sat = 0
     for (let t = 0; t < 200 && s.age < 40; t++) { const v = visitNow(s), o = nextMissions(s)
-      if (v) { const h = visitHeard(s); expect([h.day, h.week]).toEqual([s.day, s.week]); s = h; n++; continue }
+      if (v) { const l = landsOn(s, false)
+        // a thing of Saturday is said on Saturday, by the same person; any other visit is said today
+        if (v.day === 'matchday') { sat++; expect(l.day, v.id).toBe(6); expect(visitNow(l)?.id).toBe(v.id) } else expect(l).toBe(s)
+        const h = visitHeard(s); expect([h.day, h.week]).toEqual([s.day, s.week]); s = h; n++; continue }
       const w = nightWent(s); expect(w.week * 7 + w.day).toBeGreaterThan(s.week * 7 + s.day)
       if (!o[0]) break
       s = accept(s, o[0].mission.id, o[0].approaches[0]!.id); expect(nightWent(s), 'never under something open').toBe(s); s = resolve(s, o[0].mission.complication?.choices[0]?.id).state }
-    expect(n).toBeGreaterThan(5)
+    expect(n).toBeGreaterThan(5); expect(sat).toBeGreaterThan(0)
+    // the host lands the hour, the line and the save on that one state
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(host).toContain('cur = landed(night)'); expect(host).toContain('leadIn(b.night)'); expect(host).toContain('st = landed(night), fm = pl.plan ? null : focusOf({...pl, state: st})')
   })
 
   it('the road his own choices opened comes before any other small job', () => {
