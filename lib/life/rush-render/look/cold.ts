@@ -38,7 +38,7 @@ export type ColdDeps = {
 export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
-  const reach = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
+  const reach: {-readonly [K in keyof typeof COLD]: number} = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
   const seen = new Map<Held, number>(), cold = new Set<THREE.Texture>(), waiting = new Map<THREE.Mesh, THREE.Sphere>(), worn = new WeakMap<THREE.Texture, readonly THREE.Material[]>()
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere(), rim = new THREE.Sphere(), tex: THREE.Texture[] = []
   /** each body carries a small sheet of where its bones are, and nothing ever took one off the card: 68 of them when the street
