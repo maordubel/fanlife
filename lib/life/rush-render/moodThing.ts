@@ -24,7 +24,7 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), m = new THREE.Vector3(), n = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), M = new THREE.Matrix4(), q = new THREE.Quaternion()
   const fire = {at: new THREE.Vector3(), k: 0}
   type Main = {body: THREE.Object3D; cap?: THREE.Object3D | null; /** the second of two */ twin?: THREE.Object3D}
-  const MODEL = {mavro: 'mavro-pack', sunny: 'sunny-bottle', leah: 'leah-bottle', seeds: 'gate5-seeds'} as const
+  const MODEL = {mavro: 'mavro-pack', sunny: 'sunny-bottle', leah: 'leah-bottle', seeds: 'gate5-seeds', /* nobody's product: painted below */ wave: null} as const
   const got = new Map<MoodNow['of'], Main | 'wait' | 'none'>()
   let bits: {cig: THREE.Mesh; ember: THREE.Sprite; match: THREE.Mesh; flame: THREE.Mesh; core: THREE.Mesh; glow: THREE.Sprite; puffs: THREE.Sprite[]; key: THREE.Mesh; seed: THREE.Mesh; shells: THREE.Mesh[]} | null = null
   const each = (g: THREE.Object3D, f: (m: THREE.Mesh) => void) => g.traverse(v => { if ((v as THREE.Mesh).isMesh) f(v as THREE.Mesh) })
@@ -41,7 +41,8 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
     g.setIndex(tri); const r = new THREE.Mesh(o.keep(g), s.material); r.castShadow = true; return r }
   const ask = (of: MoodNow['of']): void => { if (got.has(of)) return
     got.set(of, 'wait')
-    void loadProp(productProp(MODEL[of])).then(src => {
+    const model = MODEL[of]; if (!model) { got.set(of, {body: transistor()}); return }
+    void loadProp(productProp(model)).then(src => {
       if (!src) { got.set(of, 'none'); return }
       const body = src.clone(true); let cap: THREE.Object3D | null = null; body.visible = false; body.name = `mood:${of}`
       each(body, s => { s.castShadow = true; s.frustumCulled = false
@@ -58,6 +59,18 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
       const twin = of === 'leah' ? body.clone(true) : undefined; if (twin) o.scene.add(twin)
       o.scene.add(body); got.set(of, {body, cap, twin}) })
   }
+  /** the small set: a cream case with a cloth of holes, a lit window with its needle, the wheel at its side, and a rod that runs out of its corner */
+  let wave: {needle: THREE.Mesh; rod: THREE.Mesh; tip: THREE.Mesh; window: THREE.MeshStandardMaterial} | null = null
+  const transistor = (): THREE.Object3D => { const g = new THREE.Group(); g.visible = false; g.name = 'mood:wave'
+    const add = (q: THREE.BufferGeometry, mt: THREE.Material) => { const r = new THREE.Mesh(o.keep(q), o.keep(mt)); r.castShadow = true; r.frustumCulled = false; g.add(r); return r }, box = (w: number, h: number, d: number, px = 0, py = 0, pz = 0) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
+    const holes: [THREE.BufferGeometry, string][] = []; for (let i = 0; i < 7; i++) for (let j = 0; j < 6; j++) holes.push([new THREE.CylinderGeometry(0.0021, 0.0021, 0.0012, 8).rotateX(Math.PI / 2).translate(-0.024 + i * 0.008, -0.042 + j * 0.008, 0.0147), '#2a2521'])
+    add(paintedParts([[box(0.074, 0.118, 0.026), '#d9cdb2'], [box(0.066, 0.056, 0.0012, 0, -0.022, 0.0135), '#8d6b4a'], ...holes, [box(0.066, 0.026, 0.0012, 0, 0.036, 0.0134), '#3a342e'], [box(0.066, 0.0025, 0.0016, 0, 0.0135, 0.0135), '#b9a26c'],
+      [new THREE.CylinderGeometry(0.0125, 0.0125, 0.005, 20).rotateZ(Math.PI / 2).translate(-0.0378, 0.03, 0.004), '#2c2824'], [new THREE.CylinderGeometry(0.0032, 0.0032, 0.004, 10).translate(-0.03, 0.061, -0.006), '#b8bcc2']]), new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55}))
+    const window = new THREE.MeshStandardMaterial({color: '#e9dcb8', emissive: '#ffb45c', emissiveIntensity: 0, roughness: 0.4}); add(box(0.058, 0.016, 0.0008, 0, 0.036, 0.0143), window)
+    const marks: [THREE.BufferGeometry, string][] = []; for (let i = 0; i < 13; i++) marks.push([box(0.0007, i % 3 ? 0.004 : 0.0075, 0.0004, -0.025 + i * 0.00417, 0.0395, 0.0149), '#3a342e']); add(paintedParts(marks), new THREE.MeshStandardMaterial({vertexColors: true}))
+    const needle = add(box(0.0013, 0.0145, 0.0007, 0, 0.036, 0.0153), new THREE.MeshStandardMaterial({color: '#a5331f', roughness: 0.5})), steel = new THREE.MeshStandardMaterial({color: '#c3c8ce', roughness: 0.25, metalness: 0.8})
+    const rod = add(new THREE.CylinderGeometry(0.0013, 0.0019, 1, 8).translate(0, 0.5, 0), steel), tip = add(new THREE.SphereGeometry(0.0032, 10, 8), steel)
+    wave = {needle, rod, tip, window}; o.scene.add(g); return g }
   const small = () => { if (bits) return bits
     const mesh = (g: THREE.BufferGeometry, mt: THREE.Material) => { const r = new THREE.Mesh(o.keep(g), o.keep(mt)); r.visible = false; r.frustumCulled = false; o.scene.add(r); return r }, paint = (rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({vertexColors: true, roughness: rough, metalness: metal})
     const soft = o.keep(round()), sprite = (color: string, add: boolean) => { const r = new THREE.Sprite(o.keep(new THREE.SpriteMaterial({map: soft, color, transparent: true, opacity: 0, depthWrite: false, fog: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending}))); r.visible = false; o.scene.add(r); return r }
@@ -108,6 +121,13 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
           p.glow.visible = true; p.glow.position.copy(fire.at).addScaledVector(up, 0.012); p.glow.scale.setScalar(0.2 * f); p.glow.material.opacity = 0.26 * f }
         if (now.puff > 0) cloud(p.puffs, now.puff, m, n, 1, 0.32)
         return }
+      if (now.of === 'wave') { const w = wave! // held by its foot, its window to the lens; at his ear it is the same hand
+        faceLens(main.body, a, eye, 0.1 * (1 - now.ear), -0.12 - 0.5 * now.ear); z.set(0, 0, 1).applyQuaternion(main.body.quaternion); y.set(0, 1, 0).applyQuaternion(main.body.quaternion); main.body.position.copy(a).addScaledVector(z, 0.02).addScaledVector(y, 0.028); main.body.visible = true
+        w.needle.position.x = -0.026 + 0.052 * now.dial; w.window.emissiveIntensity = 0.9 * now.glow
+        // the rod: where it stands when it is out, and while it is drawn as far as his two fingers have it
+        const k = Math.min(1, now.rod); x.set(-0.29 * k, 0.957, 0).normalize().multiplyScalar(0.012 + 0.195 * k)
+        if (k > 0 && k < 1 && grip('tr', b, n)) { main.body.updateMatrixWorld(true); c.copy(b); main.body.worldToLocal(c).sub(m.set(-0.03, 0.06, -0.006)); if (c.y > 0.004 && c.length() < 0.26) x.lerp(c, Math.min(1, 6 * k, 6 * (1 - k))) }
+        const long = x.length(); w.rod.position.set(-0.03, 0.06, -0.006); w.rod.scale.set(1, long, 1); w.tip.position.copy(w.rod.position).add(x); w.rod.quaternion.setFromUnitVectors(up, x.normalize()); return }
       if (now.of === 'leah') { // both of them his friend's to bring; then one each
         const twin = main.twin!; if (grip('r', b, n)) bottleIn(main.body, b, grip, eye, 0.07, 0.1, now.sip)
         if (!now.mine) bottleIn(twin, a, grip, eye, 0.07, -0.1, false); else if (his?.('r', a, n)) bottleIn(twin, a, his, eye, 0.07, -0.1, now.sip)

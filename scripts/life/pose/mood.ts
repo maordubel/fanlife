@@ -20,7 +20,7 @@ async function run(o: {id: MoodFilmId; w: number; h: number; ink: string | null;
   scene.add(new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: '#8b8a86', roughness: 1})))
   const lamp = new T.PointLight('#ff9d4d', 0, 3); scene.add(lamp)
   const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: false, year: () => 1988, cloth: hx => hx}); scene.add(troupe.shadows); troupe.unseen(true)
-  const old = o.id === 'later-mavro', pal = o.id === 'later-leah', man = troupe.make(old ? 'grandfather' : pal ? 'boy' : o.id === 'later-seeds' ? 'father_heavy' : 'father', {top: pal ? '#8a6f4a' : '#e3e1da', pants: '#3b414c', ...(old ? {hair: '#8c8682'} : {}), height: old || o.id === 'later-seeds' ? 1.77 : pal ? 1.25 : 1.8, child: pal, rank: 2, seed: old ? 66 : o.id === 'later-seeds' ? 63 : 64, drop: ['Acc_glasses_round']}, () => new T.Group())
+  const old = o.id === 'later-mavro', pal = o.id === 'later-leah', man = troupe.make(old ? 'grandfather' : pal ? 'boy' : o.id === 'later-seeds' ? 'father_heavy' : 'father', {top: pal ? '#8a6f4a' : '#e3e1da', pants: '#3b414c', ...(old ? {hair: '#8c8682'} : {}), height: old || o.id === 'later-seeds' ? 1.77 : pal ? 1.25 : o.id === 'later-wave' ? 1.83 : 1.8, child: pal, rank: 2, seed: old ? 66 : o.id === 'later-seeds' ? 63 : 64, drop: ['Acc_glasses_round']}, () => new T.Group())
   const boy = troupe.make('boy', {top: '#2c5f8a', pants: '#3d5878', hair: '#2a1d16', height: 1.3, child: true, rank: 1, seed: 5}, () => new T.Group())
   scene.add(man, boy); await troupe.dressing(); await picturesHere(20000)
   const keep = <D extends {dispose(): void}>(d: D) => d, mood = createMood({scene, keep, ink: o.ink}); while (!mood.ready(o.id.slice(6) as never)) await wait(30)

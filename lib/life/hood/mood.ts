@@ -11,7 +11,7 @@ import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {ahead, laterAt} from './dayTurn'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 
-export const MOOD_IDS = ['later-mavro', 'later-leah', 'later-sunny', 'later-seeds'] as const
+export const MOOD_IDS = ['later-mavro', 'later-leah', 'later-sunny', 'later-seeds', 'later-wave'] as const
 export type MoodFilmId = (typeof MOOD_IDS)[number]
 export const isMood = (id: string): id is MoodFilmId => (MOOD_IDS as readonly string[]).includes(id)
 /** what the close thing is doing in this frame (rush-render/moodThing.ts draws it into the palms as they are) */
@@ -19,6 +19,7 @@ export type MoodNow = {/** the packet in his left hand, one cigarette drawn out 
   | {/** the bottle in his left hand, the opener in his right on its cap */ of: 'sunny'; /** how far the lever has gone (0 … 1) */ lever: number; /** the cap is off, and this far on its way */ off: number; /** the bottle's own breath */ mist: number; /** his right hand has nothing in it any more */ away: boolean}
   | {/** two bottles: both in his friend's hands, then one with each of them */ of: 'leah'; mine: boolean; /** they drink */ sip: boolean}
   | {/** the bag in his left hand; one seed between his fingers; it has cracked, and its shell is this far on its way down */ of: 'seeds'; seed: boolean; fall: number}
+  | {/** a small transistor in his left hand: its aerial is this far out, its needle this far along (0 … 1), and its window glows */ of: 'wave'; rod: number; dial: number; glow: number; /** at his ear, its cloth to it */ ear: number}
 
 /** a close-up is on somebody's lips: where the film means them, whose they are, and whether the lens turns with his face. Every body
  *  stands a little its own way (a hand's breadth, a quarter of a turn): the stage measures where they are and `onLips` moves the shot there */
@@ -33,9 +34,9 @@ export function onLips<P extends {x: number; y: number; z: number}>(q: P, l: Fil
 }
 
 /** who does it: one of the men of the street (stage.ts → summon), in nobody's colours; with the soft drink, a friend his own age */
-export const MOOD_MAN: Readonly<Record<MoodFilmId, string>> = {'later-mavro': 'man:6', 'later-leah': 'boy:0', 'later-sunny': 'man:4', 'later-seeds': 'man:3'}
+export const MOOD_MAN: Readonly<Record<MoodFilmId, string>> = {'later-mavro': 'man:6', 'later-leah': 'boy:0', 'later-sunny': 'man:4', 'later-seeds': 'man:3', 'later-wave': 'man:5'}
 /** his height, metres */
-const TALL = {'later-mavro': 1.77, 'later-sunny': 1.8, 'later-seeds': 1.77} as const
+const TALL = {'later-mavro': 1.77, 'later-sunny': 1.8, 'later-seeds': 1.77, 'later-wave': 1.83} as const
 /** how far from the hero he stands */
 const FAR = 2.1
 
@@ -127,8 +128,24 @@ const SEEDS: readonly Shot[] = [
       more: man(G, g, {handR: lerp3(lerp3(by(g, 0.36, 0.1, TEETH.y - 0.2), by(g, TEETH.n + 0.085, TEETH.s + 0.01, TEETH.y - 0.055), to), by(g, 0.3, 0.2, TEETH.y - 0.36), off), handL: by(g, 0.3, -0.12, BAG_Y - 0.08), grip: 0.75, pinch: 1 - 0.6 * off, mood: k > 0.6 ? 'smile' : 'warm', look: k < 0.4 ? by(g, 2, 0.1, TEETH.y - 0.1) : by(g, 3, 1, TEETH.y + 0.25)})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]
+
+/* ── THE WAVE: the aerial out, the needle along, and somebody else's ground at his ear while the light goes ── */
+const W = 'later-wave', SET_Y = 0.7 * TALL[W], EAR = {n: 0.09, s: -0.145, y: 0.905 * TALL[W]}
+const set = (g: Geo, k = 1) => lerp3(by(g, 0.14, -0.24, 0.5 * TALL[W]), by(g, 0.35, -0.04, SET_Y), ease(k))
+const WAVE: readonly Shot[] = [
+  {dur: 1.9, lens: 'dolly', glide: true, clock: (_k, g) => from(g), at: (k, g) => ({cam: seen(g, k), hero: boy(g), other: NOBODY(g), mood: {of: 'wave', rod: 0, dial: 0.12, glow: 0, ear: 0},
+    more: man(W, g, {handL: set(g, (k - 0.05) / 0.5), handR: lerp3(by(g, 0.06, 0.27, 0.47 * TALL[W]), by(g, 0.36, 0.03, SET_Y + 0.105), ease((k - 0.3) / 0.6)), grip: 0.7, pinch: ease((k - 0.5) / 0.4), mood: 'neutral', look: set(g)})})},
+  // two fingers draw it out; then the thumb on the wheel, and the needle runs until it stands
+  {dur: 2.5, lens: 'close', cue: 'click', marks: [{at: 1.45, cue: 'radio'}], clock: (_k, g) => from(g), at: (k, g) => { const e = ease(k), p = set(g), rod = ease((k - 0.06) / 0.34), turn = ease((k - 0.44) / 0.14), run = ease((k - 0.58) / 0.34)
+    return {cam: lens(by(g, mix(1.3, 1.18, e), mix(-0.24, -0.14, e), SET_Y + mix(0.2, 0.15, e)), {...p, y: p.y + mix(0.075, 0.05, e)}, 27), hero: boy(g), other: NOBODY(g), mood: {of: 'wave', rod, dial: mix(0.12, 0.66, run) - 0.05 * Math.sin(run * 9) * (1 - run), glow: turn, ear: 0},
+      more: man(W, g, {handL: p, handR: lerp3(lerp3(by(g, 0.37, 0.0, SET_Y + 0.102), by(g, 0.37, 0.05, SET_Y + 0.285), rod), by(g, 0.378, 0.004, SET_Y + 0.062 + 0.007 * Math.sin(run * 7)), turn), grip: 0.7, pinch: 1 - 0.4 * turn, mood: 'neutral', look: p})} }},
+  {dur: 2.6, lens: 'close', clock: pass(0.2, 0.95), at: (k, g) => { const up = ease(k / 0.24), e = ease(k), hears = k > 0.6
+    return {cam: lens(by(g, mix(1.42, 1.3, e), mix(-0.5, -0.4, e), EAR.y - 0.05), by(g, 0.12, -0.06, EAR.y - 0.015), 28), hero: boy(g), other: NOBODY(g), lips: {...by(g, 0.17, -0.04, 0.89 * TALL[W]), of: 'cast', turn: false}, mood: {of: 'wave', rod: 1, dial: 0.66, glow: 1, ear: up},
+      more: man(W, g, {handL: lerp3(by(g, 0.26, -0.25, EAR.y - 0.27), by(g, EAR.n, EAR.s, EAR.y - 0.015), up), handR: by(g, 0.06, 0.27, 0.47 * TALL[W]), grip: 0.7, mood: hears ? 'smile' : 'neutral', lookDown: hears ? 0 : 0.16, look: hears ? by(g, 3, 0.5, EAR.y + 0.35) : null})} }},
+  {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
+]
 const film = (shots: readonly Shot[]): Film => ({kind: 'bridge', with: null, after: null, shots: [...shots]})
-export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': film(MAVRO), 'later-leah': film(LEAH), 'later-sunny': film(SUNNY), 'later-seeds': film(SEEDS)}
+export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': film(MAVRO), 'later-leah': film(LEAH), 'later-sunny': film(SUNNY), 'later-seeds': film(SEEDS), 'later-wave': film(WAVE)}
 
 /** kept with the life: this one has been seen */
 export const moodCutSeen = (id: MoodFilmId): string => `mood:${id}`
@@ -139,7 +156,7 @@ export function moodDue(o: {flags: Readonly<Record<string, unknown>>; hours: {fr
   if (o.quiet || ahead(o.hours.from, o.hours.to) < 60) return null
   const last = o.flags[MOOD_DAY]; if (typeof last === 'number' && o.day - last < MOOD_REST) return null
   // (a match is seen by the light it goes out in, and a beer is the end of a day)
-  const fits: Readonly<Record<MoodFilmId, boolean>> = {'later-mavro': o.hours.to >= 16 * 60, 'later-sunny': o.hours.to >= 17 * 60, /* daylight, for two boys and a bottle each */ 'later-leah': o.hours.from >= 9 * 60 && o.hours.to > o.hours.from && o.hours.to <= 18.5 * 60, 'later-seeds': o.hours.to >= 12 * 60}
+  const fits: Readonly<Record<MoodFilmId, boolean>> = {'later-mavro': o.hours.to >= 16 * 60, 'later-sunny': o.hours.to >= 17 * 60, /* daylight, for two boys and a bottle each */ 'later-leah': o.hours.from >= 9 * 60 && o.hours.to > o.hours.from && o.hours.to <= 18.5 * 60, 'later-seeds': o.hours.to >= 12 * 60, 'later-wave': o.hours.to >= 14 * 60}
   return MOOD_IDS.find(id => fits[id] && !o.flags[moodCutSeen(id)]) ?? null
 }
 /** ground for it: he and the man, and the lens beside them; which way it is, or null */
