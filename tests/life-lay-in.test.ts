@@ -50,7 +50,7 @@ describe('LIFE · the street is handed to a phone’s card in portions (28.12.20
   })
   it('a game whose place goes up in portions waits with its film, from the frame that begins it to the last (28.12.2026: the film ran on behind a still of the street)', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(s).toMatch(/if \(resting\) \{ if \(view\.arena\?\.hold\) view\.arena\.hold\.on = true; return \}/)
+    expect(s).toMatch(/if \(resting && view\.arena\?\.hold\) view\.arena\.hold\.on = true\n\s+if \(resting\) return/)
     expect(s).toMatch(/view\.arena\.hold\.on = true; void layNow\(\); return/)
     // (and never for longer than this, whatever the card says)
     expect(readFileSync('components/clubs/life/hood/acts3d/ActWorld.tsx', 'utf8')).toMatch(/hold\.current\.on && held\.current < 5/)

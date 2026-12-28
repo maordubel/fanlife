@@ -1772,7 +1772,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let gaitX = 0, gaitZ = 0, gait = 0
   function render(sim: Sim, view: View, dtReal: number) {
     // (a game whose place is still going up in portions waits with its film: it ran on behind the last picture, 28.12.2026)
-    if (resting) { if (view.arena?.hold) view.arena.hold.on = true; return }
+    if (resting && view.arena?.hold) view.arena.hold.on = true
+    if (resting) return
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
     const vt = view.hood?.talk ?? null
     if ((vt?.key ?? '') !== talkKey) { talkKey = vt?.key ?? ''; talkT = 0; shotKey = '' }
