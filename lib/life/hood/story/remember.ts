@@ -247,6 +247,9 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'dads-stories', when: s => tallyOf(s.flags['club:road']).w >= 3, key: 'story.mem.cafe.road'},
   {mission: 'the-older-lot', when: s => tallyOf(s.flags['club:quiz']).w >= 3, key: 'story.mem.cafe.buzzer'},
   {mission: 'handed-on', when: s => tallyOf(s.flags['club:paper']).w >= 3, key: 'story.mem.cafe.string'},
+  // the fogged window (acts3d/fogged.ts): thirty years on it is his father who sits by it
+  {mission: 'dads-last-away', when: s => ['all', 'some', 'one', 'apart'].includes(String(s.flags['act:fogged:how'])), key: 'story.mem.fogged.two'},
+  {mission: 'dads-last-away', when: is('act:fogged:how', 'quiet'), key: 'story.mem.fogged.quiet'},
   {mission: 'dads-last-away', when: on('crew:day:convoy'), key: 'story.mem.ultra.convoy'},
   {mission: 'their-first', when: on('crew:day:eve'), key: 'story.mem.ultra.eve'},
   {mission: 'the-calendar', when: is('act:storeroom-raid:how', 'quiet'), key: 'story.mem.ultra.raid.quiet'},

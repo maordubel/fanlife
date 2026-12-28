@@ -377,6 +377,7 @@ export type Pose = {
   /** the skinned people only (`human/`): where the right and the left hand should arrive, in the world; down on one knee to a child (0 … 1) */
   reach?: {x: number; y: number; z: number} | null; reachL?: {x: number; y: number; z: number} | null; kneel?: number
   /** what he reaches for goes into his palm, not to his wrist (every act played in the street, acts/arena.ts) */ palm?: boolean
+  /** the first finger of this hand is out and its tip is where he reaches: he writes on it */ tip?: 'r' | 'l'
   /** what he reaches for is a surface: the hand is laid on it, palm down (a table, a counter); `under`: beneath what he carries, palm up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
   /** that hand is in somebody's: `over` closes on the other's from behind */ joins?: {hand: 'r' | 'l'; over: boolean}
   /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number
