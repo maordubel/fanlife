@@ -409,9 +409,10 @@
 @media (min-width: 900px) { .lgDream { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .lgDream > .lgNoteNone, .lgDream > .lgDreamOn { grid-column: 1 / -1; } .lgDreamOn { max-inline-size: 44rem; } }
 
 /* the match's clock on the glass: the minute only, never a score */
-.lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-end: 12px; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-5); letter-spacing: var(--ls-label); font-variant-numeric: tabular-nums; pointer-events: none; }
+/* (under the bar on its own side: at the other end it lay over the compass and the pause button) */
+.lgMatchClock { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-start: 12px; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-5); letter-spacing: var(--ls-label); font-variant-numeric: tabular-nums; pointer-events: none; }
 .lgMatchClock small { display: block; font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; border-block-start: 1px dashed currentColor; margin-block-start: 2px; padding-block-start: 2px; }
-@media (min-width: 900px) { .lgMatchClock { inset-block-start: 24px; inset-inline-end: 24px; } }
+.lgStandRoute + .lgMatchClock { inset-block-start: calc(96px + var(--lg-safe-t, 0px)); }
 /* the stand he came in by (standRoute.ts): top start, opposite the clock; the end's tag leans on the club's colour */
 .lgStandRoute { position: absolute; inset-block-start: calc(64px + var(--lg-safe-t, 0px)); inset-inline-start: 12px; max-inline-size: 60vw; padding: 4px 10px; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; pointer-events: none; }
 .lgStandRoute[data-stand='ultras'] { border-inline-start: 3px solid var(--lg-accent, currentColor); }

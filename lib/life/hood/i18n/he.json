@@ -1173,7 +1173,7 @@
 "hood.md.roar.us": "שאגה מתוך המגרש",
 "hood.md.seen.them": "המגרש שוקע. {opponent} הבקיעו.[ {tally}.]",
 "hood.md.seen.us.anon": "זה נכנס. כל היציע קופץ ביחד.[ {tally}.]",
-"hood.md.seen.us.part": "“{scorer}! זה {scorer}!” ידיים של זרים, כולן עליך.[ {tally}.]",
+"hood.md.seen.us.part": "“{scorer}! זה {scorer}!”[ {tally}.]",
 "hood.md.tally.behind": "{them}–{us} ל{opponent}",
 "hood.md.tally.lead": "{us}–{them} ל{club}",
 "hood.md.tally.level": "שוויון, {us}–{them}",

@@ -160,7 +160,7 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     zone: {kitchen: [flat.rooms.kitchen], corner: pav(mateAt.x, mateAt.z, mateAt.x > 0 ? 1 : -1), kiosk: pav(kiosk.x, kz, kiosk.x > 0 ? 1 : -1), yard: [yard.rooms.class], court: [court.lines], barrier: [plan.walkway],
       cafe: vz('cafe'), workshop: vz('workshop'), ticket: vz('ticket'), office: vz('office'), media: vz('media'), station: vz('station'), business: vz('business'), training: vz('training'), park: vz('park')},
     solid: [...flat.things, ...yard.things, ...court.walls, {x0: kiosk.x - 1.3, x1: kiosk.x + 1.3, z0: kz - 1.7, z1: kz + 1.7}, ...Object.values(venues).flatMap(vp => solidThings(vp!))],
-    keepOut: [...people.map(p => ({x: p.x, z: p.z, r: 1.9})), {x: flat.door.x, z: flat.door.z, r: 1.6}, {x: 0, z: (plan.walkway.z0 + plan.walkway.z1) / 2, r: 2.4},
+    keepOut: [...people.map(p => ({x: p.x, z: p.z, r: 1.9})), {x: flat.door.x, z: flat.door.z, r: 1.6}, {x: 0, z: (plan.walkway.z0 + plan.walkway.z1) / 2, r: 2.4}, /* his own place at the rail, and whoever is beside him there: nobody of the book stands between them (job.ts → barrierSpot) */ {x: 0, z: plan.walkway.z0 + 1, r: 3.4},
       ...Object.values(venues).map(vp => ({x: vp!.door.x, z: vp!.frontZ + vp!.dir * 0.9, r: 1.35})), ...Object.values(venues).flatMap(vp => vp!.spots.map(sp => ({x: sp.x, z: sp.z, r: 0.55}))), ...standers.map(s => ({x: s.x, z: s.z, r: 0.75}))],
   }
   // a real person of a club's own story stands on that club only (castBook `club`)

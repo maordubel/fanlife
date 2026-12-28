@@ -2353,7 +2353,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         const r = him ? p.reach === 'chest' ? {x: him.x, y: chest, z: him.z} : shoulderOf(him, heroBody(heroAgeNow()).height, a) : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
         // (a film's heights are over its own ground: the street's kerb under him is added)
         const gy = stood.get(fig)?.y ?? fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
-        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
+        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, up(r) ?? null) /* (his shoulder too is over that ground: in the stand, two metres up, Dad went down on his heels to find it) */
         // a cut opens on the pose the shot is in, never on the way to it from the last one
         if (cutNow) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
         pose(fig, fp, t, dt)
@@ -2370,6 +2370,8 @@ export function createStage(o: {/** the whole street is too much for this comput
         // the people were placed above, for the shot before: once more for the first picture of this one
         cam.position.set(film.cam.x, film.cam.y, film.cam.z); cam.lookAt(film.cam.lx, film.cam.ly, film.cam.lz); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, null, cam.position.x) }
       act(hero, film.hero, true); hero.visible = true
+      // (what he held up in the game is not in the film's hands)
+      showHeld(hero, (hero.userData as FigureData).J?.wristR, null, skin.p)
       // the scarf goes on IN the film of it: not there, and then there
       // (a film that does not say is played as the life has it: no scarf on him before the chapter that gives it, reveal.ts)
       { const on = film.scarf !== undefined ? !!film.scarf : !!view.hood?.scarf; (hero.userData as FigureData).scarf?.forEach(o => { o.visible = on }) }
@@ -2386,6 +2388,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
       const wa = arena.actors(af), seats = af.scene.k === 'cab' || af.scene.k === 'ride' || af.scene.k === 'roof', lifted = af.scene.k === 'up' || af.scene.k === 'bus' || af.scene.k === 'aerial', onSet = arena.floor(af) !== null, put = (fig: THREE.Object3D, a: typeof wa.hero) => { fig.position.set(a.x, fig.position.y, a.z); /* whoever the act puts on a step of his own stands on it, never on the hero's floor (25.12.2026: they waited for the ball down behind the wall) */ fig.userData.seatY = seats || (lifted && a.y > 0.25) || (onSet && Math.abs(a.y - wa.hero.y) > 0.1) ? a.y : undefined; fig.userData.noFloor = fig === hero && af.scene.k === 'roof' && (af.scene.phase === 'climb' || af.scene.phase === 'hang'); standers.add(fig); turnTo(fig, a.face, dt, 14, 12); pose(fig, {...a.pose, busy: true}, t, dt); if (a.roll || rolled.has(fig)) { fig.rotation.z = a.roll; if (a.roll) rolled.add(fig); else rolled.delete(fig) } }
       put(hero, wa.hero); hero.visible = true
+      showHeld(hero, (hero.userData as FigureData).J?.wristR, null, skin.p)
       // he is nobody's: the scarf is off his neck too (it is seen once, in the film, with his hand over it, and then it is inside)
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
       // the cloth of this act is the act's own, on him and in his father's hands (acts/wind.ts)
@@ -2478,7 +2481,7 @@ export function createStage(o: {/** the whole street is too much for this comput
           heroStood = sp < 0.15 && !sim.ride && mountK <= 0 && !view.hood?.talk ? heroStood + dt : 0
           const lit = !!view.hood?.smokes && heroStood > 8
           const hp = holdPose({roarK, raise: !!view.hood?.raise || surge.on, slow: sp < 0.6, stand: !!standDress, ride: !!sim.ride || mountK > 0})
-          showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp))
+          showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp), skin.p)
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
           // down to the dog, a hand on the cat, the inside of the foot to the ball: his own steps take him out of it
@@ -2964,7 +2967,8 @@ export function createStage(o: {/** the whole street is too much for this comput
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
         const farTalk = dR > 3.2, hx = farTalk ? talkFace.x - ax * 1.25 : sim.x, hz = farTalk ? talkFace.z - az * 1.25 : sim.z
-        const hh = child ? 1.16 : 1.58, mx = (hx + talkFace.x) / 2, mz = (hz + talkFace.z) / 2
+        // (his eyes are over the ground he stands on: up in the stand a talk with a boy was filmed from under the terrace, 28.12.2026)
+        const under = stood.get(hero)?.y ?? hero.position.y, hh = (child ? 1.16 : 1.58) + (under > 0.5 ? under : 0), mx = (hx + talkFace.x) / 2, mz = (hz + talkFace.z) / 2
         if (key !== shotKey) {
           shotKey = key; occluders = null
           talkFov = shot === 'close' ? 40 : 44

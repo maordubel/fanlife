@@ -97,17 +97,19 @@ export function archiveShown<T extends Asked>(q: T): T {
   if (!he && screenLang() !== 'el') return q
   return {...q, prompt: said(he ? PROMPTS : PROMPTS_EL, q.prompt), options: q.options.map(n), explain: said(he ? EXPLAINS : EXPLAINS_EL, q.explain)}
 }
+/** a score inside a line that may run right to left */
+const ran = (s: string): string => (screenLang() === 'he' ? goals(s) : s)
 /** a row's title as the archive writes it: "A 2-0 B (after extra time, 3-1 on penalties), Ramat Gan Stadium" */
 export function titleShown(title: string | null): string | null {
-  const m = screenLang() === 'he' && title ? title.match(/^(.+?) (\d+)\s*[-–]\s*(\d+) ([^(,]+?)(?: \((.+)\))?(?:, (.+))?$/) : null
-  return m ? `${n(m[1]!)} ${goals(`${m[2]}–${m[3]}`)} ${n(m[4]!)}${m[5] ? ` (${pieces(m[5])})` : ''}${m[6] ? `, ${pieces(m[6])}` : ''}` : title && pieces(title)
+  const m = screenLang() !== 'en' && title ? title.match(/^(.+?) (\d+)\s*[-–]\s*(\d+) ([^(,]+?)(?: \((.+)\))?(?:, (.+))?$/) : null
+  return m ? `${n(m[1]!)} ${ran(`${m[2]}–${m[3]}`)} ${n(m[4]!)}${m[5] ? ` (${pieces(m[5])})` : ''}${m[6] ? `, ${pieces(m[6])}` : ''}` : title && pieces(title)
 }
 /** a scoreline, the home side first: isolated, so a line that runs right to left keeps its order */
-export const scoreShown = (home: string, h: number, a: number, away: string): string => (screenLang() === 'he' ? `${n(home)} ${goals(`${h}–${a}`)} ${n(away)}` : `${home} ${h}–${a} ${away}`)
+export const scoreShown = (home: string, h: number, a: number, away: string): string => `${n(home)} ${ran(`${h}–${a}`)} ${n(away)}`
 /** who meets whom */
-export const sidesShown = (home: string, away: string): string => (screenLang() === 'he' ? `${n(home)} נגד ${n(away)}` : `${home} v ${away}`)
+export const sidesShown = (home: string, away: string): string => (screenLang() === 'he' ? `${n(home)} נגד ${n(away)}` : screenLang() === 'el' ? `${n(home)} – ${n(away)}` : `${home} v ${away}`)
 /** a Hebrew name that reached the archive letter by letter ("Lanedao" for לנדאו): how the man's name is written in English */
-const LATIN_NAME: Readonly<Record<string, string>> = {'Gili Lanedao': 'Gili Landau', Pilos: 'Yuval Pilus', 'Shimon Gareshon': 'Shimon Gershon', 'Gavor Holemai': 'Gábor Halmai'}
+const LATIN_NAME: Readonly<Record<string, string>> = {'Gili Lanedao': 'Gili Landau', Pilos: 'Yuval Pilus', 'Shimon Gareshon': 'Shimon Gershon', 'Gavor Holemai': 'Gábor Halmai', 'Eli Khn': 'Eli Cohen', 'Miki Ben Shaterit': 'Miki Ben Shitrit', 'Benny Rovin': 'Benny Rubin', 'David Sharevit': 'David Sharvit'}
 /** a man the archive names, as his name is written in the player's language (scripts/life/i18n/album-names.ts) */
 export const manShown = (name: string): string => tr('arc.' + name) ?? LATIN_NAME[name] ?? name.replace(/ \((?:athlete|footballer)[^)]*\)$/, '')
 /** a club's name on the screen: in his language where the table has it */

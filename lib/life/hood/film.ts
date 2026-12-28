@@ -150,12 +150,12 @@ const KICK_OFF: Film = {
       return {cam: cam(add(add(p, g.u, mix(-3.6, -2.9, ease(k))), g.r, 0.3), mix(2.5, 2.2, k), add(p, g.u, 26), -4.5, g.tall ? 56 : 48), hero: {...p, face: f, pose: {mood: 'surprised', lookDown: g.small ? -0.3 : 0.1}}, other: {...dad, face: f, pose: {mood: 'smile', celebrate: k > 0.5}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: f, pose: {mood: 'surprised', lookDown: -0.5}}] : []} }},
     // a child: nothing but backs, from his own eyes. a man: his own face at the barrier, singing
     {dur: 3.4, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u)
-      // (the lens is a hand in front of his face, never inside his head)
-      const c = g.small ? cam(add(add(p, g.u, 0.32), g.r, 0.02), 1.02, add(p, g.u, 20), -2.2, 54) : cam(add(add(p, g.u, 1.9), g.r, -0.8), 2.05, add(p, g.r, 0.3), 1.45, g.tall ? 44 : 36)
+      // (the lens is at the barrier, between its two rails, never behind them: a rail an arm away was a grey slab over half the picture)
+      const c = g.small ? cam(add(add(p, g.u, 0.7), g.r, 0.02), 0.88, add(p, g.u, 20), -2.2, 54) : cam(add(add(p, g.u, 1.9), g.r, -0.8), 2.05, add(p, g.r, 0.3), 1.45, g.tall ? 44 : 36)
       return {cam: c, hero: {...p, face: f, pose: g.small ? {mood: 'neutral', lookDown: -0.2} : {mood: 'laugh', celebrate: true, joy: 1}}, other: {...dad, face: f, pose: {mood: 'smile', celebrate: !g.small, lookDown: g.small ? 0.4 : 0}}} }},
     // Dad lifts him (the lens rises with him), or the whole end goes up; the night on the glass, as recorded
     {dur: 4.2, insert: 'night', cue: 'swell', caption: 'film.kick-off.3', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.5))
-      const c = g.small ? cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.02, 2.4, e), add(p, g.u, 24), mix(-2.2, -4.6, e), mix(54, 58, e)) : cam(add(add(p, g.u, mix(-4.2, -5, e)), g.r, 0), mix(2.6, 3.4, e), add(p, g.u, 30), -4.6, g.tall ? 60 : 52)
+      const c = g.small ? cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.5, 2.5, e), add(p, g.u, 24), mix(-2.2, -4.6, e), mix(54, 58, e)) : cam(add(add(p, g.u, mix(-4.2, -5, e)), g.r, 0), mix(2.6, 3.4, e), add(p, g.u, 30), -4.6, g.tall ? 60 : 52)
       return {cam: c, hero: {...p, face: f, pose: {mood: 'laugh', celebrate: !g.small, joy: 1}}, other: {...dad, face: g.small ? face(dad, p) : f, pose: g.small ? {mood: 'proud', reach: 'shoulder', bend: 0.3} : {mood: 'laugh', celebrate: true}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: f, pose: {mood: 'laugh', lookDown: -0.5, joy: 1}}] : []} }},
   ],
 }
@@ -182,9 +182,9 @@ const THE_GOAL: Film = {
     // what it was for him, that night
     {dur: 4, cue: 'swell', captionBy: g => g.small ? 'film.the-goal.small' : g.kid ? 'film.the-goal.kid' : g.listening ? 'film.the-goal.radio' : 'film.the-goal.man', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(Math.min(1, k * 1.7)), kid = kidAt(g, p)
       // a child: backs, then the air (the lens a hand in front of his face, rising as he is lifted)
-      if (g.small) return {cam: cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.02, 2.5, e), add(p, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: f, pose: {mood: 'laugh', joy: 1}}, other: {...dad, face: face(dad, p), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.3, joy: 1}}}
+      if (g.small) return {cam: cam(add(add(p, g.u, 0.32), g.r, 0.02), mix(1.5, 2.5, e), add(p, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: f, pose: {mood: 'laugh', joy: 1}}, other: {...dad, face: face(dad, p), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.3, joy: 1}}}
       // a father: the same rise, from his child's eyes — he is the one lifting now
-      if (g.kid) return {cam: cam(add(add(kid, g.u, 0.3), g.r, -0.02), mix(0.98, 2.4, e), add(kid, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: face(p, kid), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.35, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}},
+      if (g.kid) return {cam: cam(add(add(kid, g.u, 0.3), g.r, -0.02), mix(1.5, 2.4, e), add(kid, g.u, 24), mix(-2.0, -4.8, e), mix(54, 60, e)), hero: {...p, face: face(p, kid), pose: {mood: 'laugh', reach: 'shoulder', bend: 0.35, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}},
         more: [{...kid, who: FILM_KID, face: f, pose: {mood: 'laugh', joy: 1}}]}
       // a man: he turns to the one beside him; the year nobody is there, he turns all the same and the place is in the picture
       // (along the barrier again: the stand is what is behind them)
