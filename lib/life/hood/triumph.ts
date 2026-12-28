@@ -11,7 +11,7 @@ import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import type {HandThing} from './speech/handover'
 
 /** what is held up besides the things that pass between hands: a sheet two arms wide, theirs (no club's colours) and ours */
-export type WonThing = HandThing | 'loot' | 'banner'
+export type WonThing = HandThing | 'loot' | 'banner' | /** the sheet of two boys with one word on it */ 'shout' | /** the same, one letter the wrong way round */ 'shout-odd'
 export type WonMood = /** arms, noise, everybody round him */ 'cheer' | /** a hand on the shoulder, a smile */ 'warm' | /** somebody stands next to him */ 'quiet'
 export type Won = {/** it is his for the first time, and is filmed as that (firsts.ts) */ got?: Got; thing: WonThing | null; /** held high over his head in both hands (a cloth) */ up: boolean; mood: WonMood; /** friends of his own who come round (0 … 4) */ pals: number; /** which of them have ground to stand on here (wonRoom); absent: all */ room?: readonly number[]; /** what is said first (null: nothing) */ first: string | null; line: string; /** which of the ways it is filmed */ v: number; /** his height, metres */ tall: number}
 export type WonFilmId = 'won-up' | 'won-thing' | 'won-warm'
@@ -20,14 +20,14 @@ export type FilmThing = {id: WonThing | 'kit' | 'packet' | /** the other game's 
 
 /** the first of its kind in his life: put on him (a shirt, a scarf), or held to his chest */
 export type Got = 'shirt' | 'scarf' | 'dear'
-type Row = {got?: Got; thing?: WonThing; pals?: number; mood?: WonMood; first?: string; line?: string; /** only this way he went has it */ way?: string; /** it is shown before that evening's match, not after it */ before?: true; /** only this answer to the turn has it */ choice?: string}
+type Row = {got?: Got; thing?: WonThing; /** what it is after this answer to the turn */ or?: Readonly<Record<string, WonThing>>; pals?: number; mood?: WonMood; first?: string; line?: string; /** only this way he went has it */ way?: string; /** it is shown before that evening's match, not after it */ before?: true; /** only this answer to the turn has it */ choice?: string}
 /** the successes with something to show for them, or with friends to show it to */
 export const WON: Readonly<Record<string, Row>> = {
   // childhood
   'open-radio': {thing: 'aerial'}, 'open-wall': {mood: 'cheer', pals: 2}, 'first-noise': {thing: 'scarf', got: 'scarf'}, 'half-a-loaf': {}, 'm02-left-foot': {thing: 'ball', mood: 'cheer', pals: 3},
   'old-photo': {thing: 'photo'}, 'six-short': {thing: 'shirt', got: 'shirt'}, 'f01-drawer': {thing: 'photo', got: 'dear'}, 'f02-colour': {thing: 'scarf'}, 'lost-ball': {thing: 'ball', mood: 'cheer', pals: 2},
   'm05-gold': {thing: 'card'}, 'm06-double-knot': {thing: 'boots', mood: 'cheer', pals: 2}, 'the-way-in': {thing: 'stub', got: 'dear'}, 'monday-colours': {mood: 'cheer', pals: 3}, 'the-window': {thing: 'ball', pals: 2},
-  'missing-square': {thing: 'book', pals: 2}, 'm04-last-square': {thing: 'card', mood: 'cheer', pals: 3}, 'the-banner': {thing: 'banner', mood: 'cheer', pals: 3, before: true}, 'the-photo': {thing: 'photo', pals: 2}, 'the-box': {thing: 'box', got: 'dear'},
+  'missing-square': {thing: 'book', pals: 2}, 'm04-last-square': {thing: 'card', mood: 'cheer', pals: 3}, 'the-banner': {thing: 'shout', or: {'leave-it': 'shout-odd'}, mood: 'cheer', pals: 3, before: true}, 'the-photo': {thing: 'photo', pals: 2}, 'the-box': {thing: 'box', got: 'dear'},
   'kit-albums': {thing: 'book', pals: 1}, 'kit-practice-shirt': {thing: 'shirt', pals: 2}, 'train-third-run': {thing: 'ball', mood: 'cheer', pals: 2}, 'train-two-names': {thing: 'note', mood: 'cheer', pals: 2}, 'm08-dust-pitch': {thing: 'ball', pals: 2},
   'cup-school-bag': {pals: 2}, 'f07-holder': {thing: 'book', pals: 1}, 'radio-aerial': {thing: 'aerial'}, 'hta-how-many': {thing: 'stub', pals: 2}, 'hpt-scarf': {thing: 'scarf'}, 'pao-first-to-see': {thing: 'newspaper'},
   'street-the-name': {thing: 'card'}, 'draw-jackets-cup': {thing: 'cup', mood: 'cheer', pals: 3}, 'home-red-wall': {thing: 'brush', mood: 'cheer', pals: 3}, 'bio-maker': {thing: 'scarf', pals: 2},
@@ -55,12 +55,12 @@ export function wonAfter(a: WonAsk): Won | null {
   if ((row0 && !row) || (a.night && !row0?.before)) return null
   const line = row?.line ?? `story.m.${a.id}.done`
   if (!row?.line && !/^[“«„"]/.test(a.said ?? '')) return null
-  const mood: WonMood = QUIET.has(a.id) ? 'quiet' : row?.mood ?? 'warm', thing = row?.thing ?? null
+  const mood: WonMood = QUIET.has(a.id) ? 'quiet' : row?.mood ?? 'warm', thing = (a.choice ? row?.or?.[a.choice] : null) ?? row?.thing ?? null
   return {...(row?.got ? {got: row.got} : {}), thing, up: mood !== 'quiet' && isCloth(thing), mood, pals: mood === 'quiet' ? 0 : row?.pals ?? 0, first: row?.first ?? null, line, v: a.nth % 4, tall: a.tall}
 }
-export const isCloth = (t: WonThing | null): boolean => t === 'loot' || t === 'banner' || t === 'flag' || t === 'scarf'
+export const isCloth = (t: WonThing | null): boolean => isSheet(t) || t === 'flag' || t === 'scarf'
 /** as wide as he is: it is held out before him, not over his head */
-export const isSheet = (t: WonThing | null): boolean => t === 'loot' || t === 'banner'
+export const isSheet = (t: WonThing | null): boolean => t === 'loot' || t === 'banner' || t === 'shout' || t === 'shout-odd'
 /** a printed line's own spoken words: what stands round the quote marks is told, and here it is seen */
 export const saidOnly = (s: string): string => (s.match(/[“«„][^”»]*[”»]/g) ?? [s]).join(' ')
 /** how many successes have been shown in this life */

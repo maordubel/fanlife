@@ -7,7 +7,7 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {placed, behind, beside, besideTall, chestOf, facing, handBy, headOf, hush, MAN, tugging} from './stand-turns'
-import {goldIn, heldOut, holder, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
+import {goldIn, heldOut, holder, sheetBy, sheetIn, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing?: ReturnType<Shot['at']>['thing']}
@@ -123,6 +123,14 @@ const SHOTS = {
   // the square stays empty, and it is the other one who is left holding it
   'turn-swap/leave-it': done('turn-swap', 2.2, (p, k, g) => { const T = tallOf(g), q = ease((k - 0.45) / 0.4), low = ease((k - 0.5) / 0.35), c = heldOut(g, 0), at = {x: c.x, y: c.y - 0.16 * low, z: c.z}
     return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.06), hero: does(p.hero, {mood: k < 0.4 ? 'neutral' : 'smile', bend: 0, speak: k > 0.12 && k < 0.36 ? 0.7 : 0, look: k < 0.5 ? at3(holder(g), 0.92 * T) : null, gesture: k > 0.4 ? 'shrug' : null}, {face: p.hero.face + 0.9 * q * (handOn(g) ? 1 : -1)}), more: put(p, does(who(p, 'boy:4'), {mood: low > 0.4 ? 'surprised' : 'smile', joy: 0, look: at3(g.H, 0.92 * T), handR: at, speak: 0}))} }),
+
+  /* one letter that looks the other way */
+  // the sheet comes down between the two of them, and his hand goes over it the way it should have gone
+  'turn-sheet/start-again': done('turn-sheet', 2.4, (p, k, g) => { const T = tallOf(g), low = ease((k - 0.05) / 0.4), step = 0.42 * ease((k - 0.08) / 0.4), at = add(g.H, g.d, step), B = sheetBy(g), t = Math.max(0, k - 0.5) / 0.5, w = 0.15 * T, on = at3(add(add(B, g.d, -0.25 * T), g.a, w * Math.cos(t * 7)), mix(0.5, 0.42, ease(t)) * T)
+    return {thing: {id: 'shout-odd', up: 0, of: 'other'}, cam: swing(p.cam, wide(g, 0.75, 0.95, 0.98, 0.8, 0.62 * T, 56), k / 0.55), hero: does(p.hero, {mood: k > 0.55 ? 'smile' : 'neutral', bend: 0.22 * low, speed: k > 0.08 && k < 0.44 ? 0.9 : 0, look: on, [handOn(g) ? 'handR' : 'handL']: k > 0.42 ? on : null, grip: 0.4}, at), other: does(p.other, {mood: k > 0.6 ? 'smile' : 'worried', joy: 0.4 * ease((k - 0.6) / 0.3), bend: mix(0.12, 0.2, low), look: k < 0.42 ? at3(B, 0.6 * T) : on, ...sheetIn(g, 1 - low)})} }, {cue: 'page'}),
+  // a thumb, and up it goes again: it is theirs
+  'turn-sheet/leave-it': done('turn-sheet', 2.2, (p, k, g) => { const T = tallOf(g), yes = ease((k - 0.42) / 0.2), sway = 0.03 * T * Math.sin(k * 19) * yes
+    return {thing: {id: 'shout-odd', up: 0, of: 'other'}, cam: swing(p.cam, wide(g, 1.05, 0.75, 1.02, 0.9, 0.76 * T, 58), k / 0.6), hero: does(p.hero, {mood: 'laugh', joy: 0.5 + 0.4 * yes, bend: 0, speak: k > 0.1 && k < 0.34 ? 0.7 : 0, look: at3(sheetBy(g), 0.9 * T), gesture: k > 0.18 ? 'thumb' : null}), other: does(p.other, {mood: k > 0.4 ? 'laugh' : 'worried', joy: yes, bend: 0.12 * (1 - yes), look: at3(g.H, 0.92 * T), speak: k > 0.62 ? 0.7 : 0, ...sheetIn(g, 1 + 0.16 * yes, sway)})} }),
 
   /* where gold is hidden, and who was there */
   // two hands on one half of a ticket

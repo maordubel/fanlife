@@ -12,6 +12,7 @@ import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {createHandPass, createShown} from './handThing'
 import {createMood} from './moodThing'
+import {screenLang} from '../hood/lang'
 import {onLips, type LipsOff, type MoodNow} from '../hood/mood'
 import type {Handover} from '../hood/speech/handover'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
@@ -1733,7 +1734,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   wayArrow.renderOrder = 3; wayArrow.visible = false; dayFix(wayArrow); scene.add(wayArrow); let wayTurn = 0, /** how far the thing he is after was at the last frame */ aimOff = Infinity
   let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
-  const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
+  const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({tongue: screenLang, ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
   // the light of a first time (hood/firsts.ts → glow): soft behind him, never yellow, and specks that rise through it
   const AURA_MOTES = 26; let aura: {halo: THREE.Sprite; motes: THREE.Points; at: Float32Array; t: number; now: number} | null = null
   const auraAt = (g: number, x: number, y: number, z: number, tall: number, dt: number, live: boolean): void => { if (!aura && g <= 0) return

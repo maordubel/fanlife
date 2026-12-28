@@ -13,7 +13,7 @@ describe('LIFE · after it worked, he is seen having it (rule life-the-win-is-se
   it('every row and every quiet one is a mission, and what he shows has a form', () => {
     const ids = new Set(MISSIONS.map(m => m.id))
     for (const [id, r] of Object.entries(WON)) { expect(ids.has(id), id).toBe(true); const m = MISSIONS.find(q => q.id === id)!
-      if (r.thing && !['loot', 'banner'].includes(r.thing)) expect(HAND_FORMS as string[], `${id}: ${r.thing}`).toContain(r.thing)
+      if (r.thing && !['loot', 'banner', 'shout'].includes(r.thing)) expect(HAND_FORMS as string[], `${id}: ${r.thing}`).toContain(r.thing)
       if (r.way) expect(m.approaches.map(a => a.id), id).toContain(r.way)
       if (r.choice) expect(m.complication!.choices.map(c => c.id), id).toContain(r.choice)
       expect(QUIET.has(id), `${id} is told both ways`).toBe(false) }

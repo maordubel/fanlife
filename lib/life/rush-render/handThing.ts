@@ -140,8 +140,10 @@ const HOOP: Form = {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.11
 const SLIP: Form = {geo: () => paintedParts([[box(0.1, 0.062, 0.003).translate(0, 0.031, 0).rotateX(0.16).translate(0, -0.031, 0), '#f4efe2'], [box(0.1, 0.06, 0.003).translate(0, 0.03, 0).rotateX(-0.16).translate(0, -0.031, 0), '#e6dfcd']]), half: 0.045}
 const LOAF: Form = {geo: () => paintedParts([[new THREE.CapsuleGeometry(0.047, 0.065, 6, 16).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(0.008, 0, 0), '#a8703c'], [new THREE.CylinderGeometry(0.044, 0.044, 0.01, 18).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(-0.072, 0, 0), '#efe4cd'], ...[-0.024, 0.014, 0.05].map(x => [new THREE.BoxGeometry(0.006, 0.009, 0.052).rotateY(0.5).translate(x, 0.038, 0), '#d8b27c'] as const)]), half: 0.1}
 /** a sheet two arms wide, hung from two hands: theirs (nobody's colours, what it said crossed out), ours, a flag, a scarf held open */
-const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
-  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = k === 'loot' || k === 'banner', nx = k === 'scarf' ? 36 : 26, ny = 15
+type Sheet = 'loot' | 'banner' | 'shout' | 'shout-odd'
+const isPrinted = (k: string): k is Sheet => k === 'loot' || k === 'banner' || k === 'shout' || k === 'shout-odd'
+const cloth = (k: Sheet | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
+  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = isPrinted(k), nx = k === 'scarf' ? 36 : 26, ny = 15
   const flat = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0), g = print ? flat : flat.toNonIndexed(), P = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(P.count * 3).fill(1), q = new THREE.Color(), A = new THREE.Color(c.a), B = new THREE.Color(c.b)
   // (a stripe ends where it ends: a face of it is one colour, so no edge is a blur)
   if (!print) for (let i = 0; i < P.count; i += 3) { const x = (P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3 / w + 0.5, y = -(P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3 / h
@@ -164,12 +166,12 @@ const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.to
 export type ShownPic = {/** the shirt of the season, drawn */ kit?: THREE.Texture | null; /** what is printed on a packet */ name?: string; /** the face of the first sticker */ card?: THREE.Texture | null}
 export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: FilmThing | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3, pic?: ShownPic, /** his height, metres */ tall?: number): void}
 /** what he shows them after it worked (hood/triumph.ts) */
-export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
+export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** the alphabet of his street: what is painted on a sheet is in it */ tongue?: () => 'en' | 'he' | 'el'}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
-  const get = (id: HandThing | 'loot' | 'banner' | 'hoop' | 'loaf' | 'slip') => { let q = made.get(id)
+  const get = (id: HandThing | Sheet | 'hoop' | 'loaf' | 'slip') => { let q = made.get(id)
     if (!q && id === 'ball' && o.ball) { const m = o.ball(); m.visible = false; o.scene.add(m); q = {m, w: 0}; made.set(id, q) }
-    if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slip' ? SLIP : F[id as HandThing]
-      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+    if (!q) { const big = isPrinted(id) || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slip' ? SLIP : F[id as HandThing]
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(isPrinted(id) ? {map: o.keep(clothPrint(id, o.club, o.tongue?.())), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   // the shirt, and the packet with the card in it: made when a film asks for them
