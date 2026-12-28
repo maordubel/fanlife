@@ -12,7 +12,11 @@ describe('LIFE · the seated city (cafés and the beach)', () => {
     const base = hoodLevel({id, cast: {}, skin: {}} as unknown as HoodClub, 1)
     const l = cityLevel(base, raw, 1), seats = l.hood!.city!.seats!
     expect(seats.cafes.length).toBeGreaterThan(2)
-    const sitters = l.standers.filter(s => s.sit)
+    const benches = l.hood!.court!.benches
+    // (the court's three sit on its own benches: courtFolk.ts, life-court-folk.test.ts)
+    const onBench = (s: {x: number; z: number}) => benches.some(b => s.x > b.x0 && s.x < b.x1 && s.z > b.z0 && s.z < b.z1)
+    const sitters = l.standers.filter(s => s.sit && !onBench(s))
+    expect(l.standers.filter(s => s.sit && onBench(s))).toHaveLength(3)
     // (one chair is Dad's own, at the table by his door: he is the story's, not one of the crowd)
     expect(l.hood!.people.filter(p => p.seat)).toHaveLength(1)
     expect(sitters.length).toBe([...seats.cafes, ...seats.beach].reduce((n, t) => n + t.seats.length, 0) - 1)

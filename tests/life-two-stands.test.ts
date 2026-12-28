@@ -186,7 +186,7 @@ describe('review of #867: the scripted gate, a fresh run, and a gate that is not
 describe('no gate choice in the tunnel', () => {
   const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), bars = readFileSync('components/clubs/life/hood/StandBars.tsx', 'utf8')
   it('the concourse keeps meet, look and enter, and offers no stand', () => {
-    const conc = bars.slice(bars.indexOf('export function ConcourseBar'), bars.indexOf('export function PitchBar'))
+    const conc = bars.slice(bars.indexOf('export function ConcourseBar'))
     for (const k of ['hood-concourse-look', 'hood-concourse-meet', 'hood-concourse-enter']) expect(conc).toContain(k)
     for (const bad of ['onGate', 'hood-gate-', 'endName', 'Choose a stand', 'Family · Sideline', 'Ultras']) expect(conc, bad).not.toContain(bad)
   })
