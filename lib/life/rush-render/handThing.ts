@@ -161,7 +161,7 @@ const kitCloth = (): G => { const g = new THREE.PlaneGeometry(1, 1.12, 18, 16).t
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, 0.1 * Math.cos(Math.PI * Math.min(1, Math.abs(x) * 1.7) / 2) - 0.05 + Math.sin(x * 15 + y * 4) * 0.012 * (0.4 - y)); P.setY(i, y - Math.max(0, Math.abs(x) - 0.3) * 0.35) }
   g.computeVertexNormals(); return g }
 /** the same shirt folded for a drawer: the chest of it on top, soft at its edges, and the rest of it under (28.12.2026: what he gave back looked like a box) */
-const FOLD = {w: 0.27, h: 0.27, d: 0.046, u: [0.26, 0.74], v: [0.5, 0.985]} as const
+const FOLD = {w: 0.27, h: 0.27, d: 0.046, u: [0.26, 0.74], v: [0.455, 0.94]} as const
 const foldedKit = (): {front: G; under: G} => { const soft = (g: G, z0: number) => { const P = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const x = P.getX(i) / FOLD.w * 2, y = P.getY(i) / FOLD.h * 2, e = Math.max(Math.abs(x), Math.abs(y)) ** 6
     P.setZ(i, P.getZ(i) * (1 - 0.55 * e) + z0 * (1 - 0.55 * e) + Math.sin(x * 5 + y * 3) * 0.0025) } g.computeVertexNormals(); return g }
   const front = new THREE.PlaneGeometry(FOLD.w, FOLD.h, 14, 14), U = front.getAttribute('uv') as THREE.BufferAttribute
