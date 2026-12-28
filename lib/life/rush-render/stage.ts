@@ -3558,8 +3558,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       // the phone took the card in the middle of it: the loading card stays until the street is laid again (comeBack above)
       if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
       // his first whole picture is drawn here too, at its full size and with its shadows, and the card is asked whether it stands:
+      // (the way the street draws every frame, with all that he cannot see left out)
       // on High the phone took it 0.6 s after the loading had gone (report 20261228140648). If it falls it falls under the loading card
-      if (first && picCap && !stop()) { try { renderer.shadowMap.needsUpdate = true; composer.render(); await pause(); composer.render(); await pause() } catch { /* drawn on first use instead */ }
+      if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
         for (const till = performance.now() + STANDS_MS; !stop() && performance.now() < till;) await nextFrame()
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }
       lateLamps(lamps)
