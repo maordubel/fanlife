@@ -14,6 +14,8 @@ A night he lives is one line from the gate to the week after, and every part of 
 
 8. **The club's own nights are matches, not walks.** A station of a club's track at the ground (`Station.lived`) is held like a chapter's night: gate, his place, kick-off, the match as long as it really was (ninety, extra time, kicks), and the last word where the story says it: beside him in the stand, or at home. The next main chapter waits until it is lived. If he leaves early the card says so, with the minute.
 9. **A real night's threads come in the world's order.** What one man tells after a match is not told before the match (`drama/world-order.ts`).
+10. **The one beside him is the one the night says.** Dad on the late shift is not at his shoulder, and the hole in the fence is not shared with him: a night whose words name somebody, or say that somebody is missing, has a row in `match-stays.ts` → `BESIDE`, and the stand, its films, the card and the days after all read `besideOnNight`.
+11. **A question of the match comes back.** Looked away from inside the match or at its whistle, it is put to him again (`whistleOwed`, `turnAgain`), never lost.
 
 A new matchday scene is written into this line. A mission that happens after a match may lean on it, never restate it.
 

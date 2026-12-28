@@ -104,6 +104,20 @@ export function companyFor(o: {by: PersonId | null; age: number; dadHome: boolea
   if (o.by === 'neighbour' || (o.by === 'dad' && !o.dadHome)) return o.by
   return 'mate'
 }
+/**
+ * The nights whose own words say who is with him, or that somebody is not: Dad on the late shift is not at his son's shoulder, and
+ * the hole in the fence is not shared with him. By night; where it is not one person all the way, by his answer or by his way.
+ */
+export const BESIDE: Readonly<Record<string, PersonId | Readonly<Record<string, PersonId>>>> = {
+  'pao-dads-seat': {'his-card': 'mate', early: 'mate', 'his-row': 'neighbour', 'with-mates': 'mate'},
+  'first-away': 'mate', 'no-ticket': {fence: 'mate'}, 'hta-how-many': {board: 'mate', radio: 'mate'}, 'hta-sixteen-years': 'mate',
+  'the-same-step': 'dad', 'the-new-gate': 'dad', 'their-first': 'dad',
+}
+/** who stands with him on THIS night: what the night says first, then `companyFor` */
+export function besideOnNight(o: {mission: string; way?: string | null; choice?: string | null; by: PersonId | null; age: number; dadHome: boolean}): PersonId {
+  const n = BESIDE[o.mission], p = typeof n === 'string' ? n : n?.[o.choice ?? ''] ?? n?.[o.way ?? '']
+  return p && !(p === 'dad' && o.dadHome) ? p : companyFor(o)
+}
 
 /** the last minutes are filmed when it is still open: level, or one goal in it, as far as he has seen */
 export const CLOSING_FROM = 0.86

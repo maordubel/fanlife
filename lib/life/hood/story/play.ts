@@ -32,7 +32,7 @@ import {remembered} from './remember'
 import {STORY_WORDS} from './words'
 import {FLARE_OUT} from './flare'
 import {TURN_INSIDE, turnStep} from './way-acts'
-import {mayPass, turnInMatch} from './lived'
+import {livedAs, mayPass, turnInMatch} from './lived'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -319,6 +319,10 @@ export function turnNow(owed: Mission | null, o: {place: 'barrier' | 'radio' | n
   if (!owed?.turnAtWhistle) return owed ? 'ask' : null
   return o.place !== 'barrier' || o.end === 'left' ? null : o.end === 'full-time' ? 'ask' : 'match'
 }
+
+/** what the whistle asks on a night that ends at home, still unanswered though he lived the night to its end: it is put to him again on his way */
+export const whistleOwed = (m: Mission, play: StoryPlay): boolean =>
+  !!m.complication && !!m.turnAtWhistle && m.lived?.end === 'home' && !play.choice && !play.asked && livedAs(play.state.flags, m.id)?.end === 'full-time'
 
 /** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version; one that happens in the ground (`TURN_INSIDE`, `climbs`) is counted with it, and is asked past the gate. */
 const TURNS = new Map<string, number>()

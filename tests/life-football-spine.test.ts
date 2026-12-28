@@ -6,17 +6,20 @@ import {MATCH_FILMS, filmFrame, filmLength, filmShots, filmWords, type FilmId, t
 import {ECHO, HALF} from '@/lib/life/hood/story/match-data'
 import {STAND_TALK, standFlag, standKey, standLine, standWhen, type StandNow} from '@/lib/life/hood/story/match-stand'
 import {MATCH_FILM_WORDS, MATCH_WORDS} from '@/lib/life/hood/story/match-words'
-import {ECHO_DAYS, closingDue, companyFor, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho, type EchoWho, type MatchHow, type MatchOutcome} from '@/lib/life/hood/story/match-stays'
+import {ECHO_DAYS, closingDue, BESIDE, besideOnNight, companyFor, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho, type EchoWho, type MatchHow, type MatchOutcome} from '@/lib/life/hood/story/match-stays'
 import {advance, choose, scriptKeys, type TalkScript} from '@/lib/life/hood/talk'
 import {storyWord} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
 import {besideOf} from '@/lib/life/hood/district/company'
 import {hoodLevel} from '@/lib/life/hood/level'
 import type {HoodRun} from '@/lib/life/hood/run'
-import {MISSIONS} from '@/lib/life/hood/story/director'
-import {climbs, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
+import {MISSIONS, missionById} from '@/lib/life/hood/story/director'
+import {companyOn} from '@/lib/life/hood/story/title-night'
+import {TRACKS, stationId, withTrack} from '@/lib/life/hood/story/tracks'
+import {livedFlag, livedMark} from '@/lib/life/hood/story/lived'
+import {climbs, endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
 import {newLife} from '@/lib/life/hood/story'
-import {newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {newPlay, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
 import {TURN_INSIDE} from '@/lib/life/hood/story/way-acts'
 import {timeline} from '@/lib/life/hood/liveMatch'
 
@@ -79,6 +82,23 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     // on the shoulder where the match's own films have them: the film and the game are one picture
     const u = {x: 0, z: -1}, sim = {x: 3, z: 4, heading: Math.atan2(u.x, u.z)}, b = besideOf(sim, -1), r = {x: -u.z, z: u.x}
     expect((b.x - sim.x) * r.x + (b.z - sim.z) * r.z).toBeGreaterThan(0.5)
+  })
+  it('the one beside him is somebody the night itself puts there: who sent him, who speaks on his way, or who the night names', () => {
+    const at = (mission: string, way: string, choice: string | null = null) => { const m = missionById(mission)!; return besideOnNight({mission, way, choice, by: companyOn(m, way), age: m.age, dadHome: false}) }
+    // Dad is on the late shift: his chair is there and he is not, and his answer is who he stands with
+    expect(at('pao-dads-seat', 'early')).toBe('mate'); expect(at('pao-dads-seat', 'his-card', 'his-row')).toBe('neighbour'); expect(at('pao-dads-seat', 'his-card', 'with-mates')).toBe('mate')
+    for (const w of missionById('first-away')!.approaches) expect(at('first-away', w.id), w.id).toBe('mate')
+    expect(at('no-ticket', 'fence')).toBe('mate'); expect(at('no-ticket', 'ask-dad')).toBe('dad'); expect(at('the-new-gate', 'the-old-way')).toBe('dad'); expect(at('their-first', 'early-for-the-song')).toBe('dad')
+    expect(besideOnNight({mission: 'their-first', by: 'dad', age: 50, dadHome: true})).toBe('mate')
+    for (const m of [...MISSIONS, ...TRACKS.flatMap(t => t.stations.map(s => missionById(stationId(t, s))!))]) for (const a of m.approaches) { if (!holdsAtBarrier(m, a.id)) continue
+      for (const c of [null, ...(m.complication?.choices ?? []).map(x => x.id)]) { const by = at(m.id, a.id, c), row = BESIDE[m.id], named = typeof row === 'string' ? [row] : Object.values(row ?? {}), speaks = a.steps.flatMap(s => (s.do === 'talk' ? [s.who as string] : []))
+        // (whoever stays at his counter sends the friend)
+        expect([m.giver, ...speaks, ...named, ...(['kiosk'].some(k => [m.giver, ...speaks].includes(k as never)) ? ['mate'] : [])], `${m.id}/${a.id}/${c}: ${by}`).toContain(by) } }
+    for (const [id, row] of Object.entries(BESIDE)) { const m = missionById(id)!, known = [...m.approaches.map(a => a.id), ...(m.complication?.choices ?? []).map(c => c.id)]; if (typeof row !== 'string') for (const k of Object.keys(row)) expect(known, `${id}/${k}`).toContain(k) }
+  })
+  it('a question he looked away from at the whistle is still owed on his way home, and one he answered is not', () => {
+    const m = missionById('hta-two-gates')!, base = newPlay(withTrack(newLife(), 'hapoel-tel-aviv')), mark = (end: 'full-time' | 'left') => ({...base, plan: 'hta-two-gates/dads-gate', asked: false, choice: null, state: {...base.state, flags: {...base.state.flags, [livedFlag(m.id)]: livedMark({end, by: 'dad', minute: 90})}}})
+    expect(whistleOwed(m, mark('full-time'))).toBe(true); expect(whistleOwed(m, {...mark('full-time'), asked: true})).toBe(false); expect(whistleOwed(m, {...mark('full-time'), choice: 'stay-your-end'})).toBe(false); expect(whistleOwed(m, mark('left'))).toBe(false); expect(whistleOwed(missionById('hta-how-many')!, mark('full-time'))).toBe(false)
   })
   it('the last minutes are filmed only while it is open, late, and never on top of a goal', () => {
     const o = {seconds: 270, us: 0, them: 0, next: 270}
