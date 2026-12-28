@@ -383,6 +383,7 @@ export type Pose = {
   /** the elbow hangs under a raised hand (0 … 1; the skinned people only): a set held at the ear */ hang?: number
   /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */
   idle?: IdleKind | null
+  /** he is directed: his own habit puts nothing in his hands (his mate bounced a ball through a scene in which he had just kicked it away, 28.12.2026) */ empty?: boolean
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))

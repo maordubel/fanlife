@@ -14,7 +14,7 @@ export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 't
   'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub'}
 export const TURN_FILM_IDS: readonly TurnFilmId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub']
 /** how far ahead of him each one needs ground, metres */
-export const TURN_ROOM: Readonly<Record<TurnFilmId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 1.6, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2}
+export const TURN_ROOM: Readonly<Record<TurnFilmId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2}
 /** what happens between him and Mum or Dad happens in the flat; the rest is the street's, and nobody of the street stands in his room */
 export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer']
 /** those that need no more than a room: the lens is near, and he is alone or with one of his own */
@@ -108,13 +108,13 @@ const NEWS: readonly Shot[] = [
 ]
 
 /* ── something small out of the drawer, older than he is: Dad has it by its edge ── */
-const drawn = (g: Geo, up: number): FilmActor => { const p = add(g.H, g.d, 1.05), f = back(g.d), r = {x: -f.z, z: f.x}, h = add(add(p, f, 0.34), r, 0.06)
-  return {...p, face: Math.atan2(f.x, f.z), pose: {mood: 'warm', bend: mix(0.34, 0.2, up), look: at3(h, mix(0.6, 0.95, up)), handR: at3(h, mix(0.52, 0.9, up)), grip: 0.7}} }
+const drawn = (g: Geo, up: number): FilmActor => { const p = add(g.H, g.d, 1.05), f = back(g.d), r = {x: -f.z, z: f.x}, h = add(add(p, f, mix(0.34, 0.27, up)), r, 0.05)
+  return {...p, face: Math.atan2(f.x, f.z), pose: {mood: 'warm', bend: mix(0.34, 0.12, up), look: at3(h, mix(0.6, 1.1, up)), handR: at3(h, mix(0.52, 1.04, up)), grip: 0.7}} }
 const DRAWER: readonly Shot[] = [
   {dur: 2.5, glide: true, cue: 'click', caption: 'sp.drawer.turn.1', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, 1.4), g.d, -1.5)
-    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.15, z: p.z, lx: c.x, ly: 0.92, lz: c.z, fov: g.tall ? 60 : 44}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', look: at3(add(g.H, g.d, 0.7), mix(0.52, 0.9, ease(k)))}}, other: drawn(g, ease((k - 0.15) / 0.7))} }},
+    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.15, z: p.z, lx: c.x, ly: 0.92, lz: c.z, fov: g.tall ? 60 : 44}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', look: at3(add(g.H, g.d, 0.75), mix(0.52, 1.05, ease(k)))}}, other: drawn(g, ease((k - 0.15) / 0.7))} }},
   {dur: 2.7, glide: true, caption: 'sp.drawer.turn.2', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, mix(1.4, 1.05, ease(k))), g.d, mix(-1.5, -1.25, ease(k)))
-    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.2, z: p.z, lx: c.x - g.d.x * 0.06, ly: 0.98, lz: c.z - g.d.z * 0.06, fov: g.tall ? 54 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', bend: 0.12 * ease(k), look: at3(add(g.H, g.d, 0.7), 0.9)}}, other: drawn(g, 1)} }},
+    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.2, z: p.z, lx: c.x - g.d.x * 0.06, ly: 1.02, lz: c.z - g.d.z * 0.06, fov: g.tall ? 54 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', bend: 0.06 * ease(k), look: at3(add(g.H, g.d, 0.75), 1.05)}}, other: drawn(g, 1)} }},
 ]
 
 /* ── a boy and a knot, and nobody else about ── */
@@ -207,7 +207,17 @@ export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: n
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}
     if (!all(hero, d, [0.6, need * 0.5, need])) continue
     for (const s of [1, -1]) { const a = {x: -d.z * s, z: d.x * s}, behind = add(hero, d, NEAR.includes(id) ? -1 : -1.75)
-      if (id === 'turn-count' ? all(hero, a, [0.8, 1.6, 2.2]) : id === 'turn-small' ? all(hero, a, [0.62, 1.4, 2.1]) && all(add(hero, d, -1.6), a, [0.5, 1.0]) : id === 'turn-window' ? all(add(hero, d, 0.6), a, [1, 2, 2.7]) : id === 'turn-drawer' || id === 'turn-stub' ? all(add(hero, d, -0.95), a, [0, 0.7, 1.4]) : id === 'turn-ball' ? all(add(hero, d, 0.5), a, [1, 2, 3.1]) && stands(add(behind, a, 0.42).x, add(behind, a, 0.42).z) : all(behind, a, [0, 0.4]) && (id !== 'turn-loaf' && id !== 'turn-news' || all(hero, a, [0.8, 1.5]))) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
+      // each film's own ground: where its lens stands, in the scene and in its answers (answers.ts), and where somebody walks in it
+      const beside = () => all(add(hero, d, -0.95), a, [0, 0.7, 1.4]), over = () => all(behind, a, [0, 0.4])
+      const fits: Partial<Record<TurnFilmId, () => boolean>> = {
+        'turn-count': () => all(hero, a, [0.8, 1.6, 2.2]),
+        'turn-small': () => all(hero, a, [0.62, 1.4, 2.1]) && all(add(hero, d, -1.6), a, [0.5, 1.0]),
+        'turn-window': () => all(add(hero, d, 0.6), a, [1, 2, 2.7]),
+        'turn-drawer': beside, 'turn-stub': beside, 'turn-two': () => over() && all(add(hero, d, 1.35), a, [-0.7, 0.7]) && all(add(hero, d, 2.9), a, [-0.95, 0.95]), 'turn-left': () => over() && all(add(hero, d, 1.8), a, [-1.1, 1.1]), 'turn-stare': () => over() && beside() && all(add(hero, d, 1.2), a, [0.9, 1.5]), 'turn-note': () => over() && beside(), 'turn-lace': () => over() && all(add(hero, d, 0.2), a, [0.8, 1.7]),
+        'turn-ball': () => all(add(hero, d, 0.5), a, [1, 2, 3.1]) && all(behind, a, [0.42]) && all(add(hero, d, 0.9), a, [1.3]),
+        'turn-jam': () => over() && all(hero, a, [-1.6, -0.8, 0.8, 1.6]) && all(add(hero, d, 1.6), a, [-1.6, 1.6]),
+        'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5])}
+      if ((fits[id] ?? over)()) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
   }
   return null
 }

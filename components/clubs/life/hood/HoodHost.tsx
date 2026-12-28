@@ -1478,7 +1478,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void) => {
     const run = runRef.current!, id = TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
-    const room = id && filmCan() && TURN_HOME.includes(id) === !!(level.hood?.home && roomAt(level.hood.home, here.x, here.z)) ? turnRoom(id, here, run.sim.heading, (x, z) => openGround(level, x, z)) : null
+    // (his own flat is no part of the street, though a body may stand in both: a boy of the street stood inside the wall, 28.12.2026)
+    const home = level.hood?.home, inside = (x: number, z: number) => !!home && roomAt(home, x, z) !== null, at = inside(here.x, here.z)
+    const ground = (x: number, z: number) => openGround(level, x, z) && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))
+    // (and nobody of the street, at a table or on his way, stands between the lens and them; where there is no such place, the ground will do)
+    const by = level.hood!.people.filter(q => (!id || q.id !== filmWith(id)) && !(id === 'turn-jam' && q.id === 'neighbour')), clear = (x: number, z: number) => ground(x, z) && !by.some(q => Math.hypot(q.x - x, q.z - z) < 0.8)
+    const room = id && filmCan() && TURN_HOME.includes(id) === at ? turnRoom(id, here, run.sim.heading, clear) ?? turnRoom(id, here, run.sim.heading, ground) : null
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0
