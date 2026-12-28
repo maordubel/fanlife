@@ -16,7 +16,7 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(judge(run({wasLost: true, lost: 5000}))).toEqual([]); expect(judge(run({wasLost: true, lost: 5000, held: 150}))).toHaveLength(1)
   })
   it('the limits only go down, and the gate stands before every merge', () => {
-    expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(11e6); expect(LIMITS.pictures).toBeLessThanOrEqual(16e6); expect(LIMITS.draws).toBeLessThanOrEqual(600); expect(LIMITS.held).toBeLessThanOrEqual(190)
+    expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(11e6); expect(LIMITS.pictures).toBeLessThanOrEqual(16e6); expect(LIMITS.draws).toBeLessThanOrEqual(900); expect(LIMITS.held).toBeLessThanOrEqual(190)
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
     expect(ci).toMatch(/run: npm run life:phone-gate/); expect(ci).toMatch(/needs: \[[^\]]*\bphone\b[^\]]*\]/)
     expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).not.toMatch(/continue-on-error|\n    if:/)

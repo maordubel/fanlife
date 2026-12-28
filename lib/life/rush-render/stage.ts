@@ -3560,6 +3560,10 @@ export function createStage(o: {/** the whole street is too much for this comput
       // his first whole picture is drawn here too, at its full size and with its shadows, and the card is asked whether it stands:
       // (the way the street draws every frame, with all that he cannot see left out)
       // on High the phone took it 0.6 s after the loading had gone (report 20261228140648). If it falls it falls under the loading card
+      // (what leaves out the unseen looks round a little at a time: it is let finish first, drawing nothing. Measured: 1,439 draws in this frame without it, 700 with it)
+      farAt.set(1e9, 0, 0); for (let i = 0; first && picCap && i < 16 && !stop(); i++) { aim(0.1); await nextFrame() }
+      // (and the lens has come to rest by then: what it shows from there goes up in portions too, before the picture is drawn whole)
+      if (first && picCap && !stop()) { await sendStreet(stop); if (!stop()) await lay.lay(null, stop) }
       if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
         for (const till = performance.now() + STANDS_MS; !stop() && performance.now() < till;) await nextFrame()
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }
