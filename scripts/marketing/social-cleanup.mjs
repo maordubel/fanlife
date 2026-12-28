@@ -38,6 +38,20 @@ async function main() {
   const live = await stored().catch(() => null)
   if (live?.token) { TOKEN = live.token; PAGE = live.page || PAGE; IG = live.ig || IG }
   if (!PAGE || !TOKEN) throw Error('META_PAGE_ID / META_PAGE_TOKEN missing')
+  const only = String(env.CLEANUP_IDS || '').split(',').map(s => s.trim()).filter(s => /^[0-9_]+$/.test(s))
+  if (only.length) { // the owner takes named posts down: exactly these, never the redundant ones as well
+    let left = 0
+    for (const id of only) {
+      const at = await get(id, {fields: 'permalink_url'}).catch(() => get(id, {fields: 'permalink'})).catch(e => ({gone: String(e.message).replace(TOKEN, '[token]')}))
+      if (at.gone) { console.log(`  ${id} · not there: ${at.gone}`); continue }
+      const u = new URL(G + id); u.searchParams.set('access_token', TOKEN)
+      const r = APPLY ? await fetch(u, {method: 'DELETE'}) : null, j = r ? await r.json().catch(() => ({})) : {}
+      if (r && !r.ok) left++
+      console.log(`  ${!r ? 'would delete' : r.ok ? 'deleted' : 'FAILED'} ${id} · ${at.permalink_url || at.permalink || ''} ${j.error ? String(j.error.message).replace(TOKEN, '[token]') : ''}`)
+    }
+    if (left) throw Error(`${left} still up`)
+    return
+  }
   const fb = (await all(`${PAGE}/posts`, {fields: 'id,message,created_time,full_picture,permalink_url', limit: 100})).map(p => ({id: p.id, t: p.created_time, text: p.message, pic: !!p.full_picture, link: p.permalink_url}))
   const fbFlags = flag(fb, x => x.text, x => x.pic)
   console.log(`Facebook: ${fb.length} posts, ${fbFlags.length} redundant`)
