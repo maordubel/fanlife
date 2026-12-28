@@ -8,20 +8,20 @@ import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {STAND_SHOTS, STAND_TURN_IDS, type StandTurnId} from './stand-turns'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub' | 'turn-hook' | 'turn-queue' | 'turn-wire' | 'turn-gold' | 'turn-swap' | 'turn-sheet' | StandTurnId
+export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub' | 'turn-hook' | 'turn-queue' | 'turn-wire' | 'turn-gold' | 'turn-swap' | 'turn-sheet' | 'turn-last' | StandTurnId
 /** the turn of a mission, and the picture it happens in */
 export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 'turn-ball', 'first-noise': 'turn-jam', 'six-short': 'turn-count', 'm02-left-foot': 'turn-left',
   'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace',
-  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub', 'hta-the-double': 'turn-hook', 'the-way-in': 'turn-queue', 'open-radio': 'turn-wire', 'm05-gold': 'turn-gold', 'her-seat': 'turn-place', 'missing-square': 'turn-swap', 'the-banner': 'turn-sheet',
+  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub', 'hta-the-double': 'turn-hook', 'the-way-in': 'turn-queue', 'open-radio': 'turn-wire', 'm05-gold': 'turn-gold', 'her-seat': 'turn-place', 'missing-square': 'turn-swap', 'the-banner': 'turn-sheet', 'm04-last-square': 'turn-last',
   // what the match asks him, on the step he stands on (stand-turns.ts)
   'hta-sixteen-years': 'turn-kick', 'hta-how-many': 'turn-word', 'hta-two-gates': 'turn-ends', 'pao-first-to-see': 'turn-tall', 'pao-dads-seat': 'turn-rows', 'pao-other-side': 'turn-coat', 'pao-first-look': 'turn-rise', 'pao-same-coat': 'turn-button'}
 /** those of the street and the flat, which look for ground of their own (turnRoom) */
 export type StreetTurnId = Exclude<TurnFilmId, StandTurnId>
-export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet']
+export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet', 'turn-last']
 export const TURN_FILM_IDS: readonly TurnFilmId[] = [...STREET_TURN_IDS, ...STAND_TURN_IDS]
 export const inTheStand = (id: TurnFilmId): id is StandTurnId => (STAND_TURN_IDS as readonly string[]).includes(id)
 /** how far ahead of him each one needs ground, metres */
-export const TURN_ROOM: Readonly<Record<StreetTurnId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2, 'turn-hook': 1.7, 'turn-queue': 2.0, 'turn-wire': 1.7, 'turn-gold': 1.1, 'turn-swap': 1.4, 'turn-sheet': 1.7}
+export const TURN_ROOM: Readonly<Record<StreetTurnId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2, 'turn-hook': 1.7, 'turn-queue': 2.0, 'turn-wire': 1.7, 'turn-gold': 1.1, 'turn-swap': 1.4, 'turn-sheet': 1.7, 'turn-last': 3.6}
 /** what happens between him and Mum or Dad happens in the flat; the rest is the street's, and nobody of the street stands in his room */
 export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer', 'turn-hook', 'turn-wire', 'turn-gold']
 /** those that need no more than a room: the lens is near, and he is alone or with one of his own */
@@ -291,11 +291,31 @@ const SHEET: readonly Shot[] = [
   {dur: 2.7, glide: true, caption: 'sp.sheet.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k / 0.75), p = sheetBy(g), saw = ease((k - 0.4) / 0.25)
     return {thing: {id: 'shout-odd', up: 0, of: 'other'}, cam: over(g, mix(1.1, 0.2, e), mix(0.46, 0.34, e), mix(1.04, 0.9, e), p, mix(0.72, 0.68, e) * T, g.tall ? mix(56, 52, e) : mix(42, 38, e)), hero: {...g.H, face: faceTo(g.H, p), pose: {mood: k > 0.3 ? 'surprised' : 'smile', bend: 0.1 * e, look: at3(p, 0.64 * T)}}, other: shows(g, 1, 0, {mood: saw > 0.3 ? 'worried' : 'smile', joy: 0.6 * (1 - saw), bend: 0.12 * saw, look: at3(add(p, g.d, -mix(0.9, 0.24, saw)), mix(0.92, 0.6, saw) * T)})} }},
 ]
+/* one card, two hands held out for it (m04-last-square) */
+/** is the lens's side his right? */
+export const nearHand = (g: Geo): boolean => -g.d.z * g.a.x + g.d.x * g.a.z > 0
+/** the friend in front of him; and the little one, who was told yesterday that he is first in line: `k` of the way from down the street */
+export const friendBy = (g: Geo): V => add(add(g.H, g.d, 1.35), g.a, -0.3)
+const littleBy = (g: Geo, k: number): V => add(add(g.H, g.d, mix(3.1, 0.78, k)), g.a, mix(0.62, 0.42, k))
+/** the last one he has, in his own hand between them */
+export const lastCard = (g: Geo): {x: number; y: number; z: number} => at3(add(g.H, g.d, 0.32), 0.74 * tallOf(g))
+const theirs = (g: Geo, from: V, out: number, y: number) => { const n = Math.hypot(g.H.x - from.x, g.H.z - from.z) || 1, u = {x: (g.H.x - from.x) / n, z: (g.H.z - from.z) / n}; return at3(add(from, u, out), y) }
+const LAST: readonly Shot[] = [
+  {dur: 2.4, glide: true, cue: 'page', caption: 'sp.last.turn.1', at: (k, g) => { const T = tallOf(g), c = lastCard(g), F = friendBy(g), ask = ease((k - 0.25) / 0.3), run = ease((k - 0.45) / 0.55) * 0.42, L = littleBy(g, run)
+    return {thing: {id: 'card', up: 0, at: c}, cam: over(g, mix(0.95, 1.05, ease(k)), mix(0.42, 0.5, ease(k)), 1.06, add(g.H, g.d, 0.9), 0.78 * T, g.tall ? 58 : 44), hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'smile', bend: 0.06, look: k < 0.6 ? c : at3(F, 0.92 * T), [nearHand(g) ? 'handR' : 'handL']: c, grip: 0.7}},
+      other: {...F, face: faceTo(F, g.H), pose: {mood: 'smile', joy: 0.4, look: c, handR: ask > 0.05 ? theirs(g, F, mix(0.2, 0.42, ask), mix(0.5, 0.68, ask) * T) : null, grip: 0.15}},
+      more: [{who: 'kid', ...L, face: faceTo(L, g.H), pose: {mood: 'smile', speed: k > 0.45 ? 2.2 : 0, look: at3(g.H, 0.8 * T)}}]} }},
+  // down to the little one's height: it is a long way up to that hand
+  {dur: 2.8, glide: true, caption: 'sp.last.turn.2', at: (k, g) => { const T = tallOf(g), c = lastCard(g), F = friendBy(g), run = mix(0.42, 1, ease(k / 0.4)), L = littleBy(g, run), up = ease((k - 0.4) / 0.25), e = ease(k / 0.7)
+    return {thing: {id: 'card', up: 0, at: c}, cam: over(g, mix(1.05, 0.85, e), mix(0.5, 0.86, e), mix(1.06, 0.98, e), {x: mix(add(g.H, g.d, 0.9).x, add(L, g.a, -0.2).x, e), z: mix(add(g.H, g.d, 0.9).z, add(L, g.a, -0.2).z, e)}, mix(0.78 * T, 0.88, e), g.tall ? 58 : 44), hero: {...g.H, face: Math.atan2(g.d.x, g.d.z) + turnTo(Math.atan2(g.d.x, g.d.z), faceTo(g.H, L)) * 0.6 * ease((k - 0.25) / 0.3), pose: {mood: k > 0.35 ? 'worried' : 'smile', bend: 0.06, look: k > 0.3 ? at3(L, 0.98) : at3(F, 0.92 * T), [nearHand(g) ? 'handR' : 'handL']: c, grip: 0.7}},
+      other: {...F, face: faceTo(F, g.H), pose: {mood: k > 0.5 ? 'surprised' : 'smile', look: k > 0.45 ? at3(L, 1.0) : c, handR: theirs(g, F, 0.42, 0.68 * T), grip: 0.15}},
+      more: [{who: 'kid', ...L, face: faceTo(L, g.H), pose: {mood: 'smile', joy: 0.5 * up, speed: k < 0.36 ? 2.2 : 0, panting: k > 0.4 && k < 0.95, look: k < 0.6 ? c : at3(g.H, 0.92 * T), handR: up > 0.05 ? theirs(g, L, mix(0.14, 0.24, up), mix(0.5, 0.86, up)) : null, grip: 0.1}}]} }},
+]
 export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
   'turn-ball': {with: 'big', after: null, shots: flow(TAKEN)}, 'turn-jam': {with: null, after: null, shots: flow(CROSSING)}, 'turn-count': {with: null, after: null, shots: flow(COUNT)}, 'turn-left': {with: 'big', after: null, shots: flow(LEFT)},
   'turn-loaf': {with: null, after: null, shots: flow(LOAF)}, 'turn-news': {with: null, after: null, shots: flow(NEWS)}, 'turn-drawer': {with: 'dad', after: null, shots: flow(DRAWER)}, 'turn-lace': {with: null, after: null, shots: flow(LACE)},
   'turn-note': {with: 'big', after: null, shots: flow(NOTE)}, 'turn-stare': {with: null, after: null, shots: flow(STARE)}, 'turn-small': {with: null, after: null, shots: flow(SMALL)}, 'turn-two': {with: null, after: null, shots: flow(TWO)}, 'turn-window': {with: 'mate', after: null, shots: flow(WINDOW)}, 'turn-stub': {with: 'dad', after: null, shots: flow(STUB)}, 'turn-hook': {with: null, after: null, shots: flow(HOOK)},
-  'turn-swap': {with: null, after: null, shots: flow(SWAP)}, 'turn-sheet': {with: 'mate', after: null, shots: flow(SHEET)}, 'turn-gold': {with: 'dad', after: null, shots: flow(GOLD)}, 'turn-wire': {with: 'dad', after: null, shots: flow(WIRE)}, 'turn-queue': {with: null, after: null, shots: flow(QUEUE)},
+  'turn-swap': {with: null, after: null, shots: flow(SWAP)}, 'turn-sheet': {with: 'mate', after: null, shots: flow(SHEET)}, 'turn-last': {with: 'mate', after: null, shots: flow(LAST)}, 'turn-gold': {with: 'dad', after: null, shots: flow(GOLD)}, 'turn-wire': {with: 'dad', after: null, shots: flow(WIRE)}, 'turn-queue': {with: null, after: null, shots: flow(QUEUE)},
   ...STAND_SHOTS,
 }
 
@@ -320,7 +340,7 @@ export function turnRoom(id: StreetTurnId, hero: V, heading: number, stands: (x:
         'turn-drawer': beside, 'turn-stub': beside, 'turn-two': () => over() && all(add(hero, d, 1.35), a, [-0.7, 0.7]) && all(add(hero, d, 2.9), a, [-0.95, 0.95]), 'turn-left': () => over() && all(add(hero, d, 1.8), a, [-1.1, 1.1]), 'turn-stare': () => over() && beside() && all(add(hero, d, 1.2), a, [0.9, 1.5]), 'turn-note': () => over() && beside(), 'turn-lace': () => over() && all(add(hero, d, 0.2), a, [0.8, 1.7]),
         'turn-ball': () => all(add(hero, d, 0.5), a, [1, 2, 3.1]) && all(behind, a, [0.42]) && all(add(hero, d, 0.9), a, [1.3]),
         'turn-jam': () => over() && all(hero, a, [-1.6, -0.8, 0.8, 1.6]) && all(add(hero, d, 1.6), a, [-1.6, 1.6]),
-        'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5]), 'turn-hook': () => over() && all(hero, a, [0.8, 1.5]), 'turn-swap': over, 'turn-sheet': over, 'turn-gold': () => beside() && all(add(hero, d, 0.66), a, [0.4, 0.8, 1.6]), 'turn-wire': () => over() && all(add(hero, d, 1.1), a, [0.7]) && all(hero, a, [0.8, 1.5]) && all(add(hero, d, 1.45), a, [-0.3]), 'turn-queue': () => over() && all(hero, a, [-0.6, 0.6, 1.2]) && all(add(hero, d, 1.1), a, [-0.5, 0.5]) && all(add(hero, d, 1.8), a, [-0.45, 0.45])}
+        'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5]), 'turn-hook': () => over() && all(hero, a, [0.8, 1.5]), 'turn-swap': over, 'turn-sheet': over, 'turn-last': () => over() && all(add(hero, d, 0.75), a, [0.5, 0.9]) && all(add(hero, d, 3.1), a, [0.5]), 'turn-gold': () => beside() && all(add(hero, d, 0.66), a, [0.4, 0.8, 1.6]), 'turn-wire': () => over() && all(add(hero, d, 1.1), a, [0.7]) && all(hero, a, [0.8, 1.5]) && all(add(hero, d, 1.45), a, [-0.3]), 'turn-queue': () => over() && all(hero, a, [-0.6, 0.6, 1.2]) && all(add(hero, d, 1.1), a, [-0.5, 0.5]) && all(add(hero, d, 1.8), a, [-0.45, 0.45])}
       const past = () => HOME_LENS.every(([u, s]) => [0.2, 0.4, 0.6, 0.8, 1].every(k => { const p = add(add(hero, d, mix(0.5, u, k)), a, s * k); return stands(p.x, p.z) }))
       if ((fits[id] ?? over)() && (!seen || !TURN_HOME.includes(id) || past())) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
   }

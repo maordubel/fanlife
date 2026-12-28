@@ -20,6 +20,7 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.pao-the-chair.c': [b('n', 'pao-the-chair.turn.1', {as: 'aside'}), b('n', 'pao-the-chair.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.hta-how-many.c': [b('n', 'hta-how-many.turn.1', {as: 'aside'}), b('n', 'hta-how-many.turn.2', {as: 'aside'}), b('n', 'hta-how-many.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.the-banner.c': [b('n', 'sheet.turn.1', {as: 'aside'}), b('n', 'sheet.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.m04-last-square.c': [b('n', 'last.turn.1', {as: 'aside'}), b('n', 'last.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.missing-square.c': [b('n', 'swap.turn.1', {as: 'aside'}), b('n', 'swap.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.her-seat.c': [b('n', 'seat.turn.1', {as: 'aside'}), b('n', 'seat.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.m05-gold.c': [b('n', 'gold.turn.1', {as: 'aside'}), b('n', 'gold.turn.2', {as: 'aside', shot: 'close'})],

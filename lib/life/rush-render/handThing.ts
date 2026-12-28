@@ -206,7 +206,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
     if (thing.at) { q.m.visible = true; q.m.position.set(thing.at.x, thing.at.y, thing.at.z)
       // (what goes from a hand to a hand does not roll: it is upright, and seen)
-      if (thing.id === 'photo' || thing.id === 'slip' || thing.id === 'radio') { basis(q.m, c.subVectors(eye, q.m.position)); return }
+      if (thing.id !== 'ball' && thing.id !== 'hoop') { basis(q.m, c.subVectors(eye, q.m.position)); return }
       q.m.rotation.set(thing.at.z / 0.11, 0, -thing.at.x / 0.11); return }
     const okR = palm('r', a)
     if (q.w) { const okL = palm('l', b); q.m.visible = okR && okL; if (!q.m.visible) return

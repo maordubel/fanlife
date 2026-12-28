@@ -7,7 +7,7 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {placed, behind, beside, besideTall, chestOf, facing, handBy, headOf, hush, MAN, tugging} from './stand-turns'
-import {goldIn, heldOut, holder, sheetBy, sheetIn, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
+import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing?: ReturnType<Shot['at']>['thing']}
@@ -46,7 +46,7 @@ const done = (id: TurnFilmId, dur: number, f: Say, o: Partial<Shot> = {}): Shot 
   return {...p, cam: lean(p.cam, k), ...f(p, k, g)} }})
 
 /** is the lens's side his right? */
-const handOn = (g: Geo): boolean => -g.d.z * g.a.x + g.d.x * g.a.z > 0
+const handOn = nearHand
 /* what a hand does, over and over */
 /** beside the two of them on the pavement */
 const laced = (g: Geo): FilmCam => { const l = add(g.H, g.d, 0.95), q = add(add(l, g.a, 1.7), g.d, -0.75); return {x: q.x, y: 0.95, z: q.z, lx: l.x, ly: 0.45, lz: l.z, fov: g.tall ? 58 : 42} }
@@ -123,6 +123,17 @@ const SHOTS = {
   // the square stays empty, and it is the other one who is left holding it
   'turn-swap/leave-it': done('turn-swap', 2.2, (p, k, g) => { const T = tallOf(g), q = ease((k - 0.45) / 0.4), low = ease((k - 0.5) / 0.35), c = heldOut(g, 0), at = {x: c.x, y: c.y - 0.16 * low, z: c.z}
     return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.06), hero: does(p.hero, {mood: k < 0.4 ? 'neutral' : 'smile', bend: 0, speak: k > 0.12 && k < 0.36 ? 0.7 : 0, look: k < 0.5 ? at3(holder(g), 0.92 * T) : null, gesture: k > 0.4 ? 'shrug' : null}, {face: p.hero.face + 0.9 * q * (handOn(g) ? 1 : -1)}), more: put(p, does(who(p, 'boy:4'), {mood: low > 0.4 ? 'surprised' : 'smile', joy: 0, look: at3(g.H, 0.92 * T), handR: at, speak: 0}))} }),
+
+  /* one card, two hands held out for it */
+  // to his friend: it goes across, and the little one's hand comes down
+  'turn-last/to-him': done('turn-last', 2.5, (p, k, g) => { const T = tallOf(g), F = friendBy(g), K = who(p, 'kid'), a = lastCard(g), q = ease((k - 0.2) / 0.32), b = at3(add(F, dir(F, g.H), 0.36), 0.7 * T), at = {x: mix(a.x, b.x, q), y: mix(a.y, b.y, q) + 0.04 * Math.sin(Math.PI * q), z: mix(a.z, b.z, q)}, sad = ease((k - 0.45) / 0.25), h = handOn(g) ? 'handR' : 'handL'
+    return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.05), hero: does(p.hero, {mood: k > 0.7 ? 'worried' : 'smile', look: k < 0.6 ? at : at3(K, 0.98), [h]: q < 0.96 ? at : null}), other: does(p.other, {mood: q > 0.6 ? 'laugh' : 'smile', joy: 0.8 * q, look: k < 0.62 ? at : at3(g.H, 0.92 * T), handR: at, grip: 0.7}), more: put(p, does(K, {mood: sad > 0.3 ? 'worried' : 'smile', joy: 0, bend: 0.14 * sad, look: sad > 0.6 ? at3(add(K, dir(K, g.H), 0.6), 0.2) : at, handR: sad > 0.7 ? null : at3(add(K, dir(K, g.H), mix(0.24, 0.14, sad)), mix(0.86, 0.5, sad))}))} }),
+  // his word: he bends down to him, and it is the best day of that one's week
+  'turn-last/to-the-kid': done('turn-last', 2.6, (p, k, g) => { const T = tallOf(g), K = who(p, 'kid'), a = lastCard(g), q = ease((k - 0.15) / 0.32), b = at3(add(K, dir(K, g.H), 0.22), 0.8), glad = ease((k - 0.5) / 0.2), y = mix(b.y, 1.0, glad), at = {x: mix(a.x, b.x, q), y: mix(a.y, y, q), z: mix(a.z, b.z, q)}, h = handOn(g) ? 'handR' : 'handL'
+    return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.14), hero: does(p.hero, {mood: 'smile', joy: 0.4 * glad, bend: 0.06 + 0.2 * ease(k / 0.35), look: k < 0.5 ? at : at3(K, 0.98), [h]: q < 0.96 ? at : null}, {face: round(p.hero.face, faceTo(g.H, K), ease(k / 0.35))}), other: does(p.other, {mood: k > 0.55 ? 'smile' : 'surprised', look: at3(K, 1.0), handR: k > 0.45 ? null : p.other.pose.handR}), more: put(p, does(K, {mood: glad > 0.3 ? 'laugh' : 'smile', joy: glad, look: k < 0.75 ? at : at3(g.H, 0.9 * T), handR: q > 0.4 ? at : K.pose.handR, grip: 0.7}))} }, {cue: 'page'}),
+  // against his own chest, and the two of them are left with their hands out
+  'turn-last/keep': done('turn-last', 2.2, (p, k, g) => { const T = tallOf(g), K = who(p, 'kid'), a = lastCard(g), q = ease((k - 0.12) / 0.35), at = {x: mix(a.x, add(g.H, g.d, 0.2).x, q), y: a.y + 0.02 * T * q, z: mix(a.z, add(g.H, g.d, 0.2).z, q)}, saw = ease((k - 0.4) / 0.25), h = handOn(g) ? 'handR' : 'handL', o = handOn(g) ? 'handL' : 'handR'
+    return {thing: {id: 'card', up: 0, at}, cam: lean(p.cam, k, 0.05), hero: does(p.hero, {mood: 'neutral', bend: 0, look: k < 0.55 ? at : at3(K, 0.98), [h]: at, [o]: k > 0.3 ? at3(add(add(g.H, g.d, 0.23), g.a, -0.05), at.y - 0.03) : null}), other: does(p.other, {mood: saw > 0.4 ? 'worried' : 'smile', joy: 0, look: at3(g.H, 0.92 * T), handR: saw > 0.8 ? null : at3(add(friendBy(g), dir(friendBy(g), g.H), mix(0.42, 0.2, saw)), mix(0.68, 0.5, saw) * T)}), more: put(p, does(K, {mood: saw > 0.4 ? 'worried' : 'smile', joy: 0, look: at3(g.H, 0.92 * T), handR: saw > 0.8 ? null : at3(add(K, dir(K, g.H), mix(0.24, 0.14, saw)), mix(0.86, 0.5, saw))}))} }),
 
   /* one letter that looks the other way */
   // the sheet comes down between the two of them, and his hand goes over it the way it should have gone
