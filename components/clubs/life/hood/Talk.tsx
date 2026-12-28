@@ -46,7 +46,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   useHoldLane()
   const line = w(node.line), staged = stagedBeats(node.line), speaker = node.speaker ?? (narration ? 'n' : node.who)
   const say = useCallback((b: Beat) => b.key ? w(b.key) : b.text ?? '', [w])
-  const own = useMemo<readonly Beat[]>(() => staged ? spokenBy(staged, speaker) : beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line])
+  const own = useMemo<readonly Beat[]>(() => node.told ? [] : staged ? spokenBy(staged, speaker) : beatsOf(speaker, line).map(q => q.who !== 'hero' && q.who !== 'n' && onPhone(node.line) ? {...q, as: 'phone' as const} : q), [staged, speaker, line, node.line, node.told])
   const choices = node.choices ?? []
   // his answer is said, and answered, before it takes effect: the run of beats that follows a pick
   const [answer, setAnswer] = useState<{i: number; beats: readonly Beat[]; act?: Act; key?: string} | null>(null), beats = answer?.beats ?? own

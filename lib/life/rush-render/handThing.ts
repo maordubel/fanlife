@@ -132,6 +132,10 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
   }
 }
 
+/** the ball of the other game: orange, its seams dark */
+const HOOP: Form = {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.118, 3), '#b9582c'], ...[0, 1, 2].map(i => { const t = new THREE.TorusGeometry(0.1175, 0.0028, 6, 36); return [i === 1 ? t.rotateX(Math.PI / 2) : i === 2 ? t.rotateY(Math.PI / 2) : t, '#2b1f1a'] as const })]), half: 0.1}
+/** half a loaf, its cut end white */
+const LOAF: Form = {geo: () => paintedParts([[new THREE.CapsuleGeometry(0.062, 0.09, 6, 16).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(0.01, 0, 0), '#a8703c'], [new THREE.CylinderGeometry(0.058, 0.058, 0.012, 18).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(-0.098, 0, 0), '#efe4cd'], ...[-0.03, 0.02, 0.07].map(x => [new THREE.BoxGeometry(0.008, 0.012, 0.07).rotateY(0.5).translate(x, 0.051, 0), '#d8b27c'] as const)]), half: 0.1}
 /** a sheet two arms wide, hung from two hands: theirs (nobody's colours, what it said crossed out), ours, a flag, a scarf held open */
 const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
   const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = k === 'loot' || k === 'banner', nx = k === 'scarf' ? 36 : 26, ny = 15
@@ -159,8 +163,8 @@ export type ShownThing = {/** what he has in his hands in this picture; after he
 /** what he shows them after it worked (hood/triumph.ts) */
 export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
-  const get = (id: HandThing | 'loot' | 'banner') => { let q = made.get(id)
-    if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : F[id as HandThing]
+  const get = (id: HandThing | 'loot' | 'banner' | 'hoop' | 'loaf') => { let q = made.get(id)
+    if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : F[id as HandThing]
       const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
@@ -192,7 +196,10 @@ export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose():
       if (out <= 0.02) p.card.position.copy(p.body.position)
       else { c.subVectors(eye, a); basis(p.card, c); c.copy(p.body.position); p.card.position.copy(a).addScaledVector(z, 0.03).addScaledVector(y, 0.045); p.card.position.lerp(c, 1 - Math.min(1, out * 1.6)) }
       return }
-    const q = get(thing.id), okR = palm('r', a)
+    const q = get(thing.id)
+    // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
+    if (thing.at) { q.m.visible = true; q.m.position.set(thing.at.x, thing.at.y, thing.at.z); q.m.rotation.set(thing.at.z / 0.11, 0, -thing.at.x / 0.11); return }
+    const okR = palm('r', a)
     if (q.w) { const okL = palm('l', b); q.m.visible = okR && okL; if (!q.m.visible) return
       // its two top corners are in his two fists: as wide as his arms are apart, and it hangs from them
       x.subVectors(b, a); const span = Math.max(0.12, x.length()); x.divideScalar(span); z.crossVectors(x, y.set(0, 1, 0)).normalize(); if (z.x * (eye.x - a.x) + z.z * (eye.z - a.z) < 0) { z.negate(); x.negate() } y.crossVectors(z, x)
