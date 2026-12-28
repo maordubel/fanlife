@@ -3382,8 +3382,10 @@ export function createStage(o: {/** the whole street is too much for this comput
   const pause = () => (picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
   const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
   let laidOnce = false, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
-  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; renderer.shadowMap.needsUpdate = true; composer.render() }
+  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await sendStreet(() => run !== restRun); await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; renderer.shadowMap.needsUpdate = true; composer.render() }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
+  /** the pictures of what is in reach that are not up yet, two at a time, before anything that wears them is drawn */
+  const sendStreet = async (stop: () => boolean): Promise<void> => { let n = 0; for (const t of streetPictures()) { if (stop()) return; if (upload(t) && ++n % 2 === 0) await pause() } }
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
@@ -3396,7 +3398,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     let n = 0
     cold?.look(performance.now() / 1000)
     // (again until nothing is new: the houses' own pictures may arrive while these go up)
-    for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 4 === 0) await pause() } } }
+    for (let more = true; more;) { more = false; for (const t of streetPictures()) { if (run !== restRun) return; if (upload(t)) { more = true; if (++n % 2 === 0) await pause() } } }
     await sharpen(run)
     // a card the phone took away has no programs either: made by the handful and drawn once in portions, never all of it in
     // the first frame (28.12.2026: 187 of them in one frame closed the page three seconds after the card was given back)
@@ -3538,6 +3540,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       warming = false; seenGen = -1; warmGap = 0
       for (let i = 0; first && i < 3 && !stop(); i++) { aim(1 / 60); await nextFrame() }
       for (const till = performance.now() + 5000; first && warmBusy && !stop() && performance.now() < till;) await nextFrame()
+      if (!stop()) { cold?.look(performance.now() / 1000); await sendStreet(stop) }
       if (!stop()) await lay.lay(near, stop, k => onProgress?.(0.95 + 0.05 * k))
       // the phone took the card in the middle of it: the loading card stays until the street is laid again (comeBack above)
       if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
