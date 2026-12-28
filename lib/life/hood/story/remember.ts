@@ -117,6 +117,8 @@ const GOLD_LATE: readonly {key: string; when: (s: S) => boolean; to: string}[] =
 
 /** a line that is said differently because of what he did: the first that holds wins */
 export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: string}[] = [
+  // what he saw over the hats is what he tells his father (acts3d/lift.ts)
+  ...(['net', 'scorer', 'keeper', 'man', 'dad'] as const).map(k => ({key: 'story.m.md08-goal.c.did-you', when: is('script:MD08:seen', k), to: `story.mem.md08.told.${k}`})),
   ...GOLD_MEMORIES,
   // the same thing, met a second time (the entry round, 7.12.2026): the scarf and the shirt are already his, so the chapter knows it
   {key: 'story.m.f02-colour.offer', when: s => s.keeps.includes('scarf'), to: 'story.mem.f02-colour.offer.scarf'},
@@ -220,6 +222,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'no-reserved-place', when: s => Number(s.flags['ultras:friend'] ?? 0) > 0, key: 'story.mem.ultra.friend'},
   // close to somebody (mini-games wave 5): the hand, the cab, the last minutes
   {mission: 'their-first', when: on('hand:let-go'), key: 'story.mem.close.let-go'},
+  // the one who threw him up remembers what he was told from up there, the day the boy carries his own; only if he told it
+  ...(['net', 'scorer', 'keeper', 'man', 'dad'] as const).map(k => ({mission: 'their-first', when: (s: S) => met(s, 'script:MD08:seen', k) && met(s, 'script:MD08:told', 'yes'), key: `story.mem.md08.later.${k}`})),
   {mission: 'their-first', when: on('hand:kept'), key: 'story.mem.close.kept'},
   {mission: 'the-way-home', when: on('hand:held-his'), key: 'story.mem.close.held-his'},
   {mission: 'nobody-went-home', when: s => typeof s.flags['taxi:left'] === 'string' && s.flags['taxi:left'] !== 'hero', key: 'story.mem.close.taxi-left'},

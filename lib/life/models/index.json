@@ -2276,6 +2276,7 @@
     "lib/life/rush-render/acts/face.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/lift.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/throng.ts"
    ]
@@ -6195,6 +6196,7 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/lift.ts",
     "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/human/human.ts",

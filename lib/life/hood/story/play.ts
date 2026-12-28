@@ -296,7 +296,7 @@ export function complicationTalk(m: Mission, state?: StoryState, plan?: string |
   if (!m.complication) return null
   const k = turnKey(m, plan)
   // the line may be said the way his life makes it (`remember.ts`: who is at the door, for one)
-  return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: state ? remembered(state, k) : k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
+  return {who: m.giver, start: 'c', narration: true, nodes: {c: {id: 'c', who: m.giver, line: state ? remembered(state, k) : k, mood: 'surprised', choices: m.complication.choices.map(c => ({key: state ? remembered(state, `${k}.${c.id}`) : `${k}.${c.id}`, to: null, effect: `story:answer:${c.id}` as const}))}}}
 }
 
 const playedIt = (m: Mission, play: StoryPlay): boolean => { const a = play.state.flags[`act:${m.id}`]; return a !== undefined && a !== 'left' }

@@ -26,6 +26,7 @@ import {FACE_ID} from '../acts3d/face'
 import {FLIGHT_ID} from '../acts3d/flight'
 import {HUSH_ID} from '../acts3d/hush'
 import {PANES_ID} from '../acts3d/panes'
+import {LIFT_ID} from '../acts3d/lift'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -67,6 +68,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   // “Bigger? How much bigger?”: he is on the table already, and the class comes in from the corridor
   'f05-after/bigger': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.f05-after.bigger', v: 'retell'},
   // the first goal he is inside of: the whole end moves, and he is as high as a coat; a year on he is late back to his step, and between them stand a hundred backs
+  // and on his father's arms he is over all of it: let go, and he flies (at the ground, wherever his father said it)
+  'md08-goal/arms': {act: LIFT_ID as unknown as ActId, go: 'ground'},
   'md08-goal/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.md08-goal.crowd', v: 'legs'}, 'md12-back/wait': {act: THRONG_ID as unknown as ActId, say: 'story.s.md12-back.wait', v: 'rows'},
   // the last bus of an away night: through their crowd as it comes the other way
   'm10-rival-bus/crowd': {act: THRONG_ID as unknown as ActId, say: 'story.s.m10-rival-bus.crowd', v: 'against'},
@@ -166,7 +169,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'md02-green': {stop: ['four-sightlines'], friend: l(FIND, 'spot-the-shirt')},
   // (watch the pitch: the end counts the kick-off in; hold steady: his scarf level while everybody jumps; the gap: he calls it on three; challenge/table.ts)
   'md05-kickoff': {dad: ['one-exposure'], terrace: ['terrace-echo', 'encore-beat']},
-  'md08-goal': {arms: l('encore-beat', 'terrace-echo', ANSWER), crowd: ['find-my-people', 'four-sightlines']},
+  'md08-goal': {crowd: ['find-my-people', 'four-sightlines']},
   'md16-whistle': {clap: ['drum-tempo'], together: l('concourse-walk', 'dads-pace', MOVE), quiet: ['who-was-there', 'four-sightlines']},
   'md18-way-out': {friends: l('four-journeys', 'platform-run', MOVE), meet: ['find-my-people', 'dads-pace']},
   'md19-morning': {read: ['programme-hunt', 'fanzine-deadline'], listen: ['radio-dial'], draw: ['chalk-goal']},
