@@ -5,7 +5,8 @@
  * stays English. The holes are filled after the translation, so a name sits where his own language puts it.
  */
 import {tr} from '../lang'
+import {fillLine} from './fill'
 
-export const made = (line: string, holes: Readonly<Record<string, string>> = {}): string => (tr(`mk.${line}`) ?? line).replace(/\{(\w+)\}/g, (whole, k: string) => holes[k] ?? whole)
+export const made = (line: string, holes: Readonly<Record<string, string>> = {}): string => fillLine(tr(`mk.${line}`) ?? line, k => holes[k])
 /** a name as his own archive writes it, else as it was recorded */
 export const nameOf = (name: string): string => tr(`arc.${name}`) ?? name
