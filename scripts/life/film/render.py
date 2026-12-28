@@ -185,6 +185,7 @@ def hall():
         if i < FULL: u = i / FULL; camera((4.6 - .5 * u, 4.55 + .3 * u, 15.3 - .8 * u), (-1.2, 4.3, -3), 27, 5.6, 14)
         else: u = (i - FULL) / (BACK - FULL); camera((ball[0] + .9 - .25 * u, .62 + .06 * u, ball[1] + 3.3 - .5 * u), (ball[0] - .15, 1.75, ball[1] - 3), 27, 2.8, 3.35 - .5 * u)
     cam = cam_
+S.cycles.use_light_tree = o.shot.startswith('air')  # the stands: the same picture a fifth faster without it
 if o.shot.startswith('air'):
     from air import FLY, town, fly
     N_, W_, C_, NT, SE, P_ = FLY[o.shot]; town(D(W_), (lambda: Crowd(C_)) if C_ != '0' else None, 'old' if W_ == 'strold' else 'new', NT); cam = lambda i, n: fly(i, n + 1, P_, SE)

@@ -1,6 +1,24 @@
 {"shots": [
-  {"shot": "airold", "to": 90, "parts": 3, "samples": 40},
-  {"shot": "airtlv", "to": 60, "parts": 2, "samples": 40},
-  {"shot": "airnew", "to": 90, "parts": 3, "samples": 40},
-  {"shot": "airend", "to": 135, "parts": 3, "samples": 40}
+  {"shot": "h1994", "from": 7, "to": 28, "samples": 12},
+  {"shot": "h1994", "from": 36, "to": 56, "samples": 12},
+  {"shot": "h1994", "from": 64, "to": 84, "samples": 12},
+  {"shot": "h1994", "from": 94, "to": 111, "samples": 12},
+  {"shot": "h2010", "from": 12, "to": 29, "samples": 12},
+  {"shot": "h2010", "from": 35, "to": 58, "samples": 12},
+  {"shot": "h2010", "from": 64, "to": 87, "samples": 12},
+  {"shot": "h2010", "from": 94, "to": 116, "samples": 12},
+  {"shot": "h2010", "from": 128, "to": 141, "samples": 12},
+  {"shot": "s2026", "from": 6, "to": 27, "samples": 12},
+  {"shot": "s2026", "from": 38, "to": 54, "samples": 12},
+  {"shot": "s2026", "from": 60, "to": 81, "samples": 12},
+  {"shot": "h2026", "from": 5, "to": 26, "samples": 12},
+  {"shot": "h2026", "from": 35, "to": 52, "samples": 12},
+  {"shot": "h2026", "from": 58, "to": 78, "samples": 12},
+  {"shot": "h2026", "from": 85, "to": 104, "samples": 12},
+  {"shot": "h2026", "from": 110, "to": 126, "samples": 12},
+  {"shot": "hall", "to": 195, "parts": 7, "samples": 16},
+  {"shot": "airold", "to": 90, "parts": 3, "samples": 20},
+  {"shot": "airtlv", "to": 60, "parts": 2, "samples": 20},
+  {"shot": "airnew", "to": 90, "parts": 3, "samples": 20},
+  {"shot": "airend", "to": 135, "parts": 4, "samples": 20}
 ]}

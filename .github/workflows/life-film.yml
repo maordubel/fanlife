@@ -42,7 +42,7 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.town.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: {fail-fast: false, max-parallel: 17, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
+    strategy: {fail-fast: false, max-parallel: 12, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
