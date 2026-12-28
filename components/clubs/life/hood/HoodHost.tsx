@@ -1503,6 +1503,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const yaw = level.hood?.city ? streetYawAt(level, at.x, at.z) : null, sg = yaw === null ? 1 : Math.sign(Math.sin(yaw) * (level.goal.x - at.x) + Math.cos(yaw) * (level.goal.z - at.z)) || 1
     return {x: at.x, z: at.z, to: yaw === null ? {x: at.x, z: at.z + (Math.sign(level.goal.z - at.z) || -1) * 60} : {x: at.x + Math.sin(yaw) * sg * 60, z: at.z + Math.cos(yaw) * sg * 60}}
   }
+  const nightTo = useRef<{st: StoryPlay['state']; seen: number; to: number} | null>(null)
   /** the scene the day goes by for: when it is a matchday's, the one that is in front of him once it IS matchday (a chapter that waited for it comes first) */
   const sceneAhead = (): {fm: ReturnType<typeof focusOf>; onMatchday: boolean} => { const pl = playRef.current, f0 = pl.plan ? null : focusOf(pl), onMatchday = f0?.day === 'matchday'
     return {fm: onMatchday && pl.state.day < 6 ? focusOf({...pl, state: toMatchday(pl.state)}) ?? f0 : f0, onMatchday} }
@@ -1516,7 +1517,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const t = turnTo({clock: clockRef.current, hour: fm ? missionStart(fm) : null, seen: daySeenRef.current, today: today + (onMatchday ? 6 - st.day : 0), onDay: st.day === 6 && fm?.day === 'matchday'})
     // (a night can put something else in front of him: it lands on the hour of that)
     if (t?.k !== 'night') return t
-    const f = focusOf({...pl, state: landed(true)}); return f?.id === fm?.id ? t : {...t, to: turnTo({clock: clockRef.current, hour: f ? missionStart(f) : null, seen: 0, today: 1})!.to} }
+    // (asked at every step of the street: one answer for one life and one last morning)
+    const c = nightTo.current, seen = daySeenRef.current; if (c && c.st === st && c.seen === seen) return {...t, to: c.to}
+    const f = focusOf({...pl, state: landed(true)}), to = f?.id === fm?.id ? t.to : turnTo({clock: clockRef.current, hour: f ? missionStart(f) : null, seen: 0, today: 1})!.to
+    nightTo.current = {st, seen, to}; return {...t, to} }
   /** the hour it is now, and the morning he has seen, written with the life */
   const landDay = (to: number | null, night = false): void => { const was = playRef.current.state, cur = landed(night), today = dayIndex(cur.week, cur.day)
     if (to !== null && clockAt === undefined) clockRef.current = to
