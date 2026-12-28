@@ -118,6 +118,7 @@ const EN = {
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
   'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}',
+  'hood.gone.later': 'Later that day', 'hood.gone.next': 'The next day', 'hood.gone.two': 'Two days later', 'hood.gone.days': '{n} days later', 'hood.gone.week': 'A week later', 'hood.gone.weeks': 'Weeks later',
   'hood.bridge.matchday': 'Matchday', 'hood.bridge.morning': 'Morning · age {age}', 'hood.bridge.act.child': 'Act One · Who gave it to you', 'hood.film.name.dad': 'Dad.', 'hood.film.name.me': 'Me. Six.', 'hood.bridge.floodlight': 'The lights are on over the roofs.', 'hood.bridge.stand': 'Through the dark. Then the green.', 'hood.bridge.after': 'The morning after · the paper is on the table',
   'hood.bridge.home.won': 'The whole street sang it home.', 'hood.bridge.home.lost': 'Nobody said much on the way back.', 'hood.bridge.home.drew': '“We’ll see them again.”', 'hood.bridge.shirt': 'The street saw it before he said a word.',
   

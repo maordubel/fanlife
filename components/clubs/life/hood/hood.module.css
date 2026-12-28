@@ -238,6 +238,7 @@
 .lgBars i:last-child { inset-block-end: 0; transform: translateY(101%); }
 .lgBars[data-on='true'] i { transform: none; }
 .lgSlate { position: absolute; inset-block-end: calc(206px + var(--lg-safe-b)); inset-inline-start: 16px; margin: 0; display: grid; gap: 3px; padding-inline: 12px 16px; border-radius: var(--r-1) var(--r-4) var(--r-4) var(--r-1); background: var(--lg-panel); border-inline-start: 3px solid var(--lg-accent); pointer-events: none; animation: lgSlateIn .6s var(--e-out) both, lgSlateOut .7s var(--e-out) 4.4s both; }
+.lgSlate[data-gone='true'] { animation: lgSlateIn .5s var(--e-out) both, lgSlateOut .5s var(--e-out) 2.9s both; }
 .lgSlate b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-8); line-height: 1; letter-spacing: var(--ls-label); text-transform: uppercase; }
 .lgSlate span { font-size: var(--fs-3); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream); }
 .lgSlate i { font-style: normal; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }
@@ -659,6 +660,12 @@
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q) { unicode-bidi: plaintext; }
 /* what is read (cards, screens, the before and after of a mini-game) is laid out from the right; the controls under the hands stay where the hands are */
 .lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) { direction: rtl; }
+/* a sentence is never guessed (owner, 28.12.2026: "the Hebrew is not in order"): one that opens with a Latin name, or whose words are
+   boxes of their own (a line being typed, a word in colour), has no Hebrew letter to be read from and was laid from the left.
+   What is read takes the language's direction, and every part of it stands inside that */
+.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], [dir='ltr'] *) { unicode-bidi: isolate; }
+:where(.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], [dir='ltr'] *)) { direction: rtl; }
+.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption, [dir='rtl'], [data-read], .lgScreen:not(.lgAct)) :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q):not([dir='auto']) { unicode-bidi: isolate; }
 .lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) svg[data-arrow] { transform: scaleX(-1); }
 
 /* ═════════ the screens over the street, one family (docs/rules/life-visual-target.md, section 6) ═════════
