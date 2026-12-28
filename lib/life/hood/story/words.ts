@@ -34,6 +34,7 @@ import {STREET_STORY_WORDS} from '../street-people-words'
 import {GROWN_WORDS} from './grownup-words'
 import {NARRATOR_WORDS} from './narrator-words'
 import {GIVER_WORDS} from './giver-words'
+import {fillLine} from '../i18n/fill'
 
 const EN = {
   // a way that is PLAYED: how it ended, clean and partial (never a failure)
@@ -245,5 +246,5 @@ export const storyKnown = (key: string): boolean => (tr(key) ?? STORY_WORDS[key]
 
 export function storyWord(key: StoryKey | string, vars: Record<string, string> = {}): string {
   const s = tr(key) ?? STORY_WORDS[key] ?? key
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
+  return fillLine(s, k => vars[k])
 }

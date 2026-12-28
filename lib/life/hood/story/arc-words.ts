@@ -1,4 +1,5 @@
 import {tr} from '@/lib/life/hood/lang'
+import {fillLine} from '../i18n/fill'
 /**
  * LIFE · the hood — every word the teens, the twenties and the adult years print (English; the interface default).
  *
@@ -558,5 +559,5 @@ export const ARC_WORDS: Record<string, string> = EN
 
 export function arcWord(key: ArcKey | string, vars: Record<string, string> = {}): string {
   const s = tr(key) ?? (EN as Record<string, string>)[key] ?? key
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`)
+  return fillLine(s, k => vars[k])
 }

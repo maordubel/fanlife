@@ -5,6 +5,7 @@
  * `i18n/el.json` carry them. Looked up straight through `tr` (no import of the story words: the acts load first).
  */
 import {tr} from '@/lib/life/hood/lang'
+import {fillLine} from '../i18n/fill'
 
 export const BOARD_WORDS: Record<string, string> = {
   // lost-child: the four places
@@ -23,5 +24,5 @@ export const BOARD_WORDS: Record<string, string> = {
 /** a board word in the player's language (English when the table has none) */
 export function boardWord(key: string, vars: Record<string, string | number> = {}): string {
   const s = tr(key) ?? BOARD_WORDS[key] ?? key
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`))
+  return fillLine(s, k => vars[k]?.toString())
 }
