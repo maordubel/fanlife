@@ -314,11 +314,11 @@ const SHOTS = {
   // a hand in the air: wait for them. And they finish it, and it holds
   'turn-early/finish': done('turn-early', 2.5, (p, k, g) => { const T = tallOf(g), f = facing(g, -0.75), up = ease(k / 0.25), n = {x: Math.sin(f), z: Math.cos(f)}, on = k > 0.45
     return {cam: swing(p.cam, along(g, 1.8, 2.0, 1.56, -0.8, 1.18), k / 0.8), hero: does(p.hero, {mood: on ? 'smile' : 'neutral', joy: 0.5, look: headOf(who(p, 'man:1'), 1.8), handR: k < 0.6 ? at3(add(g.H, n, 0.2), mix(0.7, 1.2, up) * T) : null, grip: 0}, {face: f}), other: does(p.other, {mood: 'smile', joy: 0.5}),
-      more: SONG_ROW.reduce<FilmFrame['more']>((all, m, i) => all!.map(q => (q.who === m.who ? does(q, {mood: on ? 'laugh' : 'neutral', joy: 0.8, look: null, speak: i === 2 ? (k > 0.25 ? 0.9 : 0) : on ? 0.7 : 0, celebrate: i === 2 ? k > 0.3 : k > 0.6}, {face: i === 2 ? round(q.face, facing(g, 0), ease((k - 0.1) / 0.3)) : round(q.face, facing(g, 0), ease((k - 0.5) / 0.35))}) : q)), p.more)} }, {roar: 0.5, cue: 'swell'}),
+      more: p.more.map(q => { const i = SONG_ROW.findIndex(m => m.who === q.who), late = i === 2; return i < 0 ? q : does(q, {mood: on ? 'laugh' : 'neutral', joy: 0.8, look: null, speak: late ? (k > 0.25 ? 0.9 : 0) : on ? 0.7 : 0, celebrate: late ? k > 0.3 : k > 0.6}, {face: round(q.face, facing(g, 0), late ? ease((k - 0.1) / 0.3) : ease((k - 0.5) / 0.35))}) })} }, {roar: 0.5, cue: 'swell'}),
   // both arms up, and the next one is on before anybody can be sorry for this one
   'turn-early/cut': done('turn-early', 2.4, (p, k, g) => { const t = ease(k / 0.3), row = SONG_ROW.map(m => m.who)
     return {cam: swing(p.cam, along(g, 2.15, 2.0, 1.66, -0.7, 1.12), k / 0.7), hero: does(p.hero, {mood: 'laugh', joy: 1, look: null, celebrate: k > 0.12, speak: k > 0.15 ? 1 : 0}, {face: facing(g, -0.75 * (1 - t))}), other: does(p.other, {mood: 'laugh', joy: 1, look: null, celebrate: k > 0.35, speak: k > 0.35 ? 0.8 : 0}, {face: round(p.other.face, facing(g, 0), ease((k - 0.2) / 0.3))}),
-      more: p.more!.map(q => { const i = row.indexOf(q.who), s = 0.3 + i * 0.12; return i < 0 ? q : does(q, {mood: 'laugh', joy: 1, look: null, celebrate: k > s + 0.1, speak: k > s ? 0.8 : 0}, {face: round(q.face, facing(g, 0), ease((k - s) / 0.25))}) })} }, {roar: 0.85, cue: 'swell'}),
+      more: p.more.map(q => { const i = row.indexOf(q.who), s = 0.3 + i * 0.12; return i < 0 ? q : does(q, {mood: 'laugh', joy: 1, look: null, celebrate: k > s + 0.1, speak: k > s ? 0.8 : 0}, {face: round(q.face, facing(g, 0), ease((k - s) / 0.25))}) })} }, {roar: 0.85, cue: 'swell'}),
 
   /* come, he waves */
   // he looks at him, his arms by his sides, and his mouth stays shut. The big one shrugs, and sings on
