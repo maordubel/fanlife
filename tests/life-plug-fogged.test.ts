@@ -111,7 +111,7 @@ describe('no radio today · the picture', () => {
     })
   }, 60_000)
   it('he smiles only when something was drawn by two, and nobody says a word', () => {
-    let smiled = false; ride({}, null, s => { smiled ||= D.cast!(s as never)[0]!.pose.mood === 'smile'; expect(D.says?.(s as never) ?? null).toBeNull() }); expect(smiled).toBe(false)
+    let smiled = false; ride({}, null, s => { smiled ||= D.cast!(s as never)[0]!.pose.mood === 'smile'; expect(D.say?.(s as never) ?? null).toBeNull() }); expect(smiled).toBe(false)
     ride({}, () => [heart], s => { smiled ||= D.cast!(s as never)[0]!.pose.mood === 'smile' }); expect(smiled).toBe(true)
   })
 })
