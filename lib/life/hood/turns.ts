@@ -5,20 +5,27 @@
  * thing it names, and only then the answers. Pure: which turn has a picture, who is in it, and where there is ground for it.
  */
 import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
+import {STAND_SHOTS, STAND_TURN_IDS, type StandTurnId} from './stand-turns'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub'
+export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' | 'turn-loaf' | 'turn-news' | 'turn-drawer' | 'turn-lace' | 'turn-note' | 'turn-stare' | 'turn-small' | 'turn-two' | 'turn-window' | 'turn-stub' | 'turn-hook' | StandTurnId
 /** the turn of a mission, and the picture it happens in */
 export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 'turn-ball', 'first-noise': 'turn-jam', 'six-short': 'turn-count', 'm02-left-foot': 'turn-left',
   'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace',
-  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub'}
-export const TURN_FILM_IDS: readonly TurnFilmId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub']
+  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub', 'hta-the-double': 'turn-hook',
+  // what the match asks him, on the step he stands on (stand-turns.ts)
+  'hta-sixteen-years': 'turn-kick', 'hta-how-many': 'turn-word', 'hta-two-gates': 'turn-ends', 'pao-first-to-see': 'turn-tall', 'pao-dads-seat': 'turn-rows', 'pao-other-side': 'turn-coat', 'pao-first-look': 'turn-rise', 'pao-same-coat': 'turn-button'}
+/** those of the street and the flat, which look for ground of their own (turnRoom) */
+export type StreetTurnId = Exclude<TurnFilmId, StandTurnId>
+export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook']
+export const TURN_FILM_IDS: readonly TurnFilmId[] = [...STREET_TURN_IDS, ...STAND_TURN_IDS]
+export const inTheStand = (id: TurnFilmId): id is StandTurnId => (STAND_TURN_IDS as readonly string[]).includes(id)
 /** how far ahead of him each one needs ground, metres */
-export const TURN_ROOM: Readonly<Record<TurnFilmId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2}
+export const TURN_ROOM: Readonly<Record<StreetTurnId, number>> = {'turn-ball': 3.2, 'turn-jam': 2.6, 'turn-count': 0.6, 'turn-left': 3.2, 'turn-loaf': 1.7, 'turn-news': 1.7, 'turn-drawer': 1.1, 'turn-lace': 1.6, 'turn-note': 2.6, 'turn-stare': 2.2, 'turn-small': 1.4, 'turn-two': 3.4, 'turn-window': 2.4, 'turn-stub': 1.2, 'turn-hook': 1.7}
 /** what happens between him and Mum or Dad happens in the flat; the rest is the street's, and nobody of the street stands in his room */
-export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer']
+export const TURN_HOME: readonly TurnFilmId[] = ['turn-loaf', 'turn-news', 'turn-drawer', 'turn-hook']
 /** those that need no more than a room: the lens is near, and he is alone or with one of his own */
-const NEAR: readonly TurnFilmId[] = ['turn-stub', 'turn-count', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace']
+const NEAR: readonly TurnFilmId[] = ['turn-stub', 'turn-count', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-hook']
 
 const NOBODY = (g: Geo): FilmActor => ({...g.K, face: 0, pose: {}})
 /** his own left, when he faces `f` */
@@ -191,10 +198,21 @@ const STUB: readonly Shot[] = [
     return {thing: {id: 'stub', up: 0, of: 'other'}, cam: {x: p.x, y: 1.25, z: p.z, lx: c.x, ly: 1.08, lz: c.z, fov: g.tall ? 56 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', look: at3(add(g.H, g.d, 0.7), 1.1)}}, other: {...stubOut(g, e), pose: {...stubOut(g, e).pose, ...(k > 0.6 ? {look: at3(g.H, 0.95 * tallOf(g))} : {})}}} }},
 ]
 
+/* the wall in the kitchen, and whose picture was there first */
+const HOOK: readonly Shot[] = [
+  {dur: 2.3, glide: true, caption: 'sp.hta-the-double.turn.1', at: (k, g) => { const T = tallOf(g), c = add(g.H, g.d, 0.24)
+    return {thing: {id: 'stub', up: 0}, cam: over(g, 1.05, 0.42, 1.0, add(g.H, g.d, 1.5), 1.2, g.tall ? 60 : 44),
+      hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'smile', look: at3(add(g.H, g.d, 1.65), 0.93 * MUM), handR: at3(c, mix(0.6, 0.68, ease(k)) * T), grip: 0.7}}, other: NOBODY(g), more: [folded(g, 1.65, 0)]} }},
+  {dur: 2.5, glide: true, caption: 'sp.hta-the-double.turn.2', at: (k, g) => { const T = tallOf(g), c = add(g.H, g.d, 0.24), e = ease((k - 0.15) / 0.3), wall = at3(add(add(g.H, g.d, 2.4), g.a, -1.1), 1.7), m = folded(g, 1.65, 0)
+    return {thing: {id: 'stub', up: 0}, cam: over(g, mix(1.05, 0.85, ease(k)), 0.42, 0.98, add(add(g.H, g.d, 1.5), g.a, mix(0, -0.12, ease(k))), 1.24, g.tall ? 60 : 44),
+      hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: e > 0.6 ? 'worried' : 'smile', look: k > 0.4 ? wall : at3(add(g.H, g.d, 1.65), 0.93 * MUM), handR: at3(c, mix(0.68, 0.6, e) * T), grip: 0.7}}, other: NOBODY(g), more: [{...m, pose: {...m.pose, look: k > 0.2 && k < 0.72 ? wall : at3(g.H, 0.93 * T)}}]} }},
+]
+
 export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
   'turn-ball': {with: 'big', after: null, shots: flow(TAKEN)}, 'turn-jam': {with: null, after: null, shots: flow(CROSSING)}, 'turn-count': {with: null, after: null, shots: flow(COUNT)}, 'turn-left': {with: 'big', after: null, shots: flow(LEFT)},
   'turn-loaf': {with: null, after: null, shots: flow(LOAF)}, 'turn-news': {with: null, after: null, shots: flow(NEWS)}, 'turn-drawer': {with: 'dad', after: null, shots: flow(DRAWER)}, 'turn-lace': {with: null, after: null, shots: flow(LACE)},
-  'turn-note': {with: 'big', after: null, shots: flow(NOTE)}, 'turn-stare': {with: null, after: null, shots: flow(STARE)}, 'turn-small': {with: null, after: null, shots: flow(SMALL)}, 'turn-two': {with: null, after: null, shots: flow(TWO)}, 'turn-window': {with: 'mate', after: null, shots: flow(WINDOW)}, 'turn-stub': {with: 'dad', after: null, shots: flow(STUB)},
+  'turn-note': {with: 'big', after: null, shots: flow(NOTE)}, 'turn-stare': {with: null, after: null, shots: flow(STARE)}, 'turn-small': {with: null, after: null, shots: flow(SMALL)}, 'turn-two': {with: null, after: null, shots: flow(TWO)}, 'turn-window': {with: 'mate', after: null, shots: flow(WINDOW)}, 'turn-stub': {with: 'dad', after: null, shots: flow(STUB)}, 'turn-hook': {with: null, after: null, shots: flow(HOOK)},
+  ...STAND_SHOTS,
 }
 
 /**
@@ -203,7 +221,7 @@ export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
  */
 /** where the lens stands at home (ahead of him, to its side), and it sees them past the chairs: nothing stands on the line between */
 const HOME_LENS: readonly (readonly [number, number])[] = [[0.1, 1.5], [-1, 1.3]]
-export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: number, z: number) => boolean, /** a first choice of ground: where nothing of the room is in the picture's way */ seen = false): {at: V; toward: V} | null {
+export function turnRoom(id: StreetTurnId, hero: V, heading: number, stands: (x: number, z: number) => boolean, /** a first choice of ground: where nothing of the room is in the picture's way */ seen = false): {at: V; toward: V} | null {
   const need = TURN_ROOM[id], all = (o: V, u: V, n: readonly number[]) => n.every(q => { const p = add(o, u, q); return stands(p.x, p.z) })
   for (const turn of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, Math.PI]) {
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}
@@ -218,7 +236,7 @@ export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: n
         'turn-drawer': beside, 'turn-stub': beside, 'turn-two': () => over() && all(add(hero, d, 1.35), a, [-0.7, 0.7]) && all(add(hero, d, 2.9), a, [-0.95, 0.95]), 'turn-left': () => over() && all(add(hero, d, 1.8), a, [-1.1, 1.1]), 'turn-stare': () => over() && beside() && all(add(hero, d, 1.2), a, [0.9, 1.5]), 'turn-note': () => over() && beside(), 'turn-lace': () => over() && all(add(hero, d, 0.2), a, [0.8, 1.7]),
         'turn-ball': () => all(add(hero, d, 0.5), a, [1, 2, 3.1]) && all(behind, a, [0.42]) && all(add(hero, d, 0.9), a, [1.3]),
         'turn-jam': () => over() && all(hero, a, [-1.6, -0.8, 0.8, 1.6]) && all(add(hero, d, 1.6), a, [-1.6, 1.6]),
-        'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5])}
+        'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5]), 'turn-hook': () => over() && all(hero, a, [0.8, 1.5])}
       const past = () => HOME_LENS.every(([u, s]) => [0.2, 0.4, 0.6, 0.8, 1].every(k => { const p = add(add(hero, d, mix(0.5, u, k)), a, s * k); return stands(p.x, p.z) }))
       if ((fits[id] ?? over)() && (!seen || !TURN_HOME.includes(id) || past())) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
   }

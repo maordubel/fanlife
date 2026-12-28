@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {TURN_FILMS, TURN_FILM_IDS, TURN_ROOM, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
+import {TURN_FILMS, STREET_TURN_IDS, TURN_FILM_IDS, TURN_ROOM, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
 import {FILM_IDS, filmCues, filmFrame, filmLength, filmLive, type FilmFrame, type FilmWorld} from '@/lib/life/hood/film'
 import type {Won} from '@/lib/life/hood/triumph'
 import {missionById} from '@/lib/life/hood/story'
@@ -34,7 +34,7 @@ describe('LIFE · the turn is seen (turns.ts)', () => {
       expect(missionById(m)?.complication, m).toBeTruthy(); expect(said, m).toEqual(beats); expect(complicationTalk(missionById(m)!)!.nodes.c!.choices!.length).toBeGreaterThan(1) }
   })
   it('happens only where there is ground for it', () => {
-    for (const id of TURN_FILM_IDS) { const r = turnRoom(id, {x: 0, z: 0}, 0, () => true)!; expect(Math.hypot(r.at.x, r.at.z)).toBeCloseTo(3); expect(turnRoom(id, {x: 0, z: 0}, 0, () => false)).toBeNull(); expect(TURN_ROOM[id]).toBeGreaterThan(0)
+    for (const id of STREET_TURN_IDS) { const r = turnRoom(id, {x: 0, z: 0}, 0, () => true)!; expect(Math.hypot(r.at.x, r.at.z)).toBeCloseTo(3); expect(turnRoom(id, {x: 0, z: 0}, 0, () => false)).toBeNull(); expect(TURN_ROOM[id]).toBeGreaterThan(0)
       // a wall ahead of him: it turns to where the street is open
       const w = turnRoom(id, {x: 0, z: 0}, 0, (_, z) => z < 1.2); if (w && TURN_ROOM[id] > 1.2) expect(w.at.z).toBeLessThan(3) }
   })

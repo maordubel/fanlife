@@ -1,0 +1,137 @@
+/**
+ * LIFE · the hood — WHAT THE MATCH ASKS HIM IS SEEN (rules life-the-turn-is-seen, life-football-is-the-spine; owner, 27.12.2026:
+ * "the whole experience of the match … is hardly felt in our story. And it is the most important"). The questions of a night were
+ * asked over a stand where none of it happened: he who swore not to look stood and looked. Now each is a few seconds on the same
+ * step, by one lens behind them: their faces when they turn to each other, and over their heads the crowd and the grass.
+ *
+ * The picture is laid by the pitch: `g.d` is toward the grass, `g.a` along the barrier to the one who stands beside him. Nothing
+ * in it tells what will happen: no goal, no result, nobody who knows.
+ */
+import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
+import {add, at3, ease, flow, mix, tallOf} from './triumph'
+
+export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends'
+export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends']
+/** the night's own words name him: with anybody else beside him it is told, not seen */
+export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad'}
+/** how far back from the barrier he stands for it, metres: somebody comes between them and the grass */
+export const STAND_BACK: Readonly<Partial<Record<StandTurnId, number>>> = {'turn-tall': 0.8, 'turn-rise': 0.8}
+
+type More = FilmActor & {who: string}
+export const MAN = 1.76
+const bearing = (d: V): number => Math.atan2(d.x, d.z)
+/** the one beside him, and how tall he is: a friend is of his own height */
+export const beside = (g: Geo): V => add(g.H, g.a, 0.66)
+export const besideTall = (g: Geo): number => (g.by === 'mate' || g.by === 'efi' ? tallOf(g) : MAN)
+/** the way he faces: 0 the grass, 1 the one beside him, 2 his back to it, −1 the other way along the step */
+export const facing = (g: Geo, q: number): number => { const f = bearing(g.d), to = bearing(g.a); return f + Math.sign(Math.sin(to - f)) * q * Math.PI / 2 }
+/** which of his hands is on that side of him */
+export const handBy = (face: number, from: V, to: V): 'handR' | 'handL' => { const f = {x: Math.sin(face), z: Math.cos(face)}, r = {x: -f.z, z: f.x}; return (to.x - from.x) * r.x + (to.z - from.z) * r.z >= 0 ? 'handR' : 'handL' }
+/** a hand at the mouth: what is said is for one */
+export const hush = (p: V, face: number, tall: number): Partial<FilmPose> => { const f = {x: Math.sin(face), z: Math.cos(face)}, r = {x: -f.z, z: f.x}; return {handR: at3(add(add(p, f, 0.16), r, 0.1), 0.88 * tall), grip: 0.2} }
+/** the lens behind them: `b` back, `s` to the side of the one beside him, on a point of the step (`out` toward the grass, `side` along) */
+export const behind = (g: Geo, b: number, s: number, y: number, out: number, side: number, ly: number, fov = 56): FilmCam => { const p = add(add(g.H, g.d, -b), g.a, s), l = add(add(g.H, g.d, out), g.a, side); return {x: p.x, y, z: p.z, lx: l.x, ly, lz: l.z, fov: g.tall ? fov : fov - 14} }
+const man = (g: Geo, who: string, a: number, d: number, q: number, pose: FilmPose): More => ({who, ...add(add(g.H, g.a, a), g.d, d), face: facing(g, q), pose})
+const his = (g: Geo, q: number, pose: FilmPose): FilmActor => ({...g.H, face: facing(g, q), pose})
+const by = (g: Geo, q: number, pose: FilmPose): FilmActor => ({...beside(g), face: facing(g, q), pose})
+const headOf = (p: V, tall: number) => at3(p, 0.92 * tall)
+
+/* ── the last kick, and one of them does not look ── */
+const sleeve = (g: Geo): Partial<FilmPose> => { const C = beside(g), at = add(g.H, g.a, 0.2); return {[handBy(facing(g, 2), C, g.H)]: at3(at, 0.6 * tallOf(g)), grip: 0.8} }
+const KICK: readonly Shot[] = [
+  {dur: 2.4, glide: true, cue: 'crowd-hush', roar: 0.08, caption: 'sp.hta-sixteen-years.turn.1', at: (k, g) => { const T = tallOf(g)
+    return {cam: behind(g, mix(2.6, 2.3, ease(k)), 0.33, 1.12 * T, 6, 0.33, 0.55 * T, 58), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 2 * ease((k - 0.5) / 0.45), {mood: 'worried', lookDown: 0.1 + 0.3 * ease((k - 0.5) / 0.45)})} }},
+  {dur: 2.5, glide: true, roar: 0.08, caption: 'sp.hta-sixteen-years.turn.2', captionBy: g => (g.by === 'dad' ? 'sp.hta-sixteen-years.dad.1' : 'sp.hta-sixteen-years.turn.2'), at: (k, g) => { const T = tallOf(g), e = ease(k)
+    return {cam: behind(g, mix(2.3, 1.75, e), mix(0.33, 0.42, e), mix(1.12, 1.0, e) * T, mix(6, 0.2, ease(k / 0.7)), mix(0.33, 0.48, e), mix(0.55 * T, 0.82 * besideTall(g), e), mix(58, 50, e)), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 2, {mood: 'worried', lookDown: 0.42, ...(k > 0.3 ? sleeve(g) : {})})} }},
+  {dur: 2.6, glide: true, roar: 0.05, caption: 'sp.hta-sixteen-years.turn.3', at: (k, g) => { const T = tallOf(g), e = ease(k), sway = 0.03 * Math.sin(k * 7)
+    return {cam: behind(g, mix(1.75, 1.45, e), 0.42, 1.0 * T, 0.2, mix(0.48, 0.42, e), 0.84 * besideTall(g), mix(50, 48, e)), hero: his(g, 0.12 * e, {mood: 'worried', lookDown: 0.05}), other: by(g, 2 + sway, {mood: 'worried', lookDown: 0.46, ...sleeve(g)})} }},
+]
+
+/* ── the word goes along the step, and it stops at him ── */
+const WORD: readonly Shot[] = [
+  {dur: 2.4, glide: true, cue: 'murmur', roar: 0.4, caption: 'sp.hta-how-many.turn.1', at: (k, g) => { const e = ease(k / 0.3), n = ease((k - 0.15) / 0.3), far = man(g, 'man:1', -1.62, 0.05, e, {}), near = man(g, 'man:0', -0.86, 0, -n, {})
+    return {cam: behind(g, 2.35, mix(-0.2, -0.35, ease(k)), 1.42, 0.5, -0.8, 1.2, 58), hero: his(g, 0, {mood: 'smile', joy: 0.4, look: at3(add(g.H, g.d, 9), 0.2)}), other: by(g, 0, {mood: 'smile', joy: 0.5, speak: 0.4}),
+      more: [{...far, pose: {mood: 'surprised', bend: 0.12 * e, speak: k > 0.25 ? 0.6 : 0, look: headOf(near, MAN), ...(k > 0.2 ? hush(far, far.face, MAN) : {})}}, {...near, pose: {mood: k > 0.6 ? 'surprised' : 'neutral', look: headOf(far, MAN)}}]} }},
+  {dur: 2.4, glide: true, roar: 0.4, caption: 'sp.hta-how-many.turn.2', at: (k, g) => { const e = ease(k / 0.35), T = tallOf(g), near = man(g, 'man:0', -0.86, 0, mix(-1, 1, e), {}), low = T < 1.6 ? 0.3 : 0.12
+    return {cam: behind(g, mix(2.35, 1.6, ease(k)), mix(-0.35, -0.3, ease(k)), mix(1.42, 1.3, ease(k)), mix(0.5, 0.1, ease(k)), mix(-0.8, -0.38, ease(k)), mix(1.2, 0.86 * T + 0.06, ease(k)), mix(58, 52, ease(k))), hero: his(g, -0.9 * ease((k - 0.3) / 0.3), {mood: k > 0.55 ? 'surprised' : 'neutral', look: k > 0.35 ? headOf(near, MAN - low) : null}), other: by(g, 0, {mood: 'smile', joy: 0.5, speak: 0.5}),
+      more: [man(g, 'man:1', -1.62, 0.05, mix(1, 0, e), {mood: 'smile', joy: 0.5}), {...near, pose: {mood: 'surprised', bend: low * e, speak: k > 0.35 ? 0.6 : 0, look: headOf(g.H, T), ...(k > 0.35 ? hush(near, near.face, MAN - low) : {})}}]} }},
+  {dur: 2.6, glide: true, cue: 'swell', roar: 0.85, caption: 'sp.hta-how-many.turn.3', at: (k, g) => { const e = ease(k), up = k > 0.25, T = tallOf(g)
+    return {cam: behind(g, mix(1.6, 2.3, e), mix(-0.3, 0, e), mix(1.3, 1.5, e), mix(0.1, 3, e), mix(-0.38, 0, e), mix(0.86 * T + 0.06, 0.9, e), mix(52, 58, e)), hero: his(g, mix(-0.9, 0.15, ease(k / 0.5)), {mood: 'worried', lookDown: 0.12}), other: by(g, 0, {mood: 'laugh', joy: 1, celebrate: up, speak: 0.7}),
+      more: [man(g, 'man:1', -1.62, 0.05, 0, {mood: 'laugh', joy: 1, celebrate: up, speak: 0.7}), man(g, 'man:0', -0.86, 0, mix(1, 0, ease(k / 0.3)), {mood: 'laugh', joy: 1, celebrate: k > 0.4, speak: 0.7})]} }},
+]
+
+/* ── somebody tall, between Dad and the grass ── */
+const tallAt = (g: Geo, k: number): V => add(add(g.H, g.a, mix(2.6, 0.7, ease(k))), g.d, 0.72)
+const TALL: readonly Shot[] = [
+  {dur: 2.6, glide: true, roar: 0.4, caption: 'sp.pao-first-to-see.turn.1', at: (k, g) => { const p = tallAt(g, k / 0.6), there = k > 0.58
+    return {cam: behind(g, mix(2.3, 2.1, ease(k)), 0.2, 1.4, 5, 0.35, 0.75, 58), hero: his(g, 0, {mood: 'neutral', look: at3(add(g.H, g.d, 9), 0.4)}), other: by(g, 0, {mood: there ? 'surprised' : 'neutral', lookDown: there ? -0.12 : 0.1}),
+      more: [{who: 'man:4', ...p, face: there ? facing(g, mix(-1, 0, ease((k - 0.58) / 0.2))) : facing(g, -1), pose: {speed: there ? 0 : 1.6, mood: 'laugh', joy: 0.8, celebrate: k > 0.8}}]} }},
+  {dur: 2.8, glide: true, roar: 0.4, caption: 'sp.pao-first-to-see.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), D = add(beside(g), g.a, 0.13 * Math.sin(k * 8) * (1 - ease((k - 0.6) / 0.3))), to = ease((k - 0.6) / 0.3)
+    return {cam: behind(g, mix(2.1, 1.6, e), mix(0.2, -0.3, e), mix(1.4, 1.25, e), mix(5, 0.4, ease(k / 0.8)), 0.35, mix(0.75, 1.12, e), mix(58, 56, e)), hero: his(g, 0.85 * to, {mood: to > 0.5 ? 'smile' : 'surprised', look: to > 0.4 ? headOf(D, MAN) : at3(add(g.H, g.d, 9), 0.3)}), other: {...D, face: facing(g, -0.3 * to), pose: {mood: 'worried', look: to > 0.5 ? headOf(g.H, T) : at3(add(add(g.H, g.d, 6), g.a, 3 * Math.sin(k * 8)), 1.2)}},
+      more: [{who: 'man:4', ...tallAt(g, 1), face: facing(g, 0), pose: {mood: 'laugh', joy: 0.8, celebrate: k < 0.5}}]} }},
+]
+
+/* ── his row on one side, his own on the other ── */
+export const GAP = 1.85
+const ROW = (g: Geo, point: number): More[] => { const N = man(g, 'neighbour', 1.12, 0.08, -0.8, {}), O = man(g, 'man:6', 2.6, 0.05, -0.9, {}), seat = add(g.H, g.a, GAP)
+  return [{...N, pose: {mood: 'warm', look: headOf(g.H, tallOf(g)), ...(point > 0.2 ? {[handBy(N.face, N, seat)]: at3(add(N, g.a, mix(0.2, 0.42, point)), 0.98)} : {})}}, {...O, pose: {mood: 'warm', gesture: point > 0.5 ? 'wave' : null, look: headOf(g.H, tallOf(g))}}] }
+const LADS = (g: Geo, on: boolean): More[] => [man(g, 'mate', -2.75, 0.1, 0.9, {mood: 'laugh', joy: 1, gesture: on ? 'wave' : null}), man(g, 'pal:1', -3.45, 0.3, 0.8, {mood: 'laugh', joy: 1, celebrate: on}), man(g, 'pal:2', -4.1, 0, 0.8, {mood: 'laugh', joy: 1, gesture: on ? 'wave' : null})]
+const ROWS: readonly Shot[] = [
+  {dur: 2.7, glide: true, cue: 'murmur', roar: 0.3, caption: 'sp.pao-dads-seat.turn.1', at: (k, g) => { const e = ease(k), T = tallOf(g)
+    return {cam: behind(g, 2.0, mix(-0.35, -0.55, e), 1.02 * T, 0.2, mix(1.1, 1.35, e), 1.28, 58), hero: his(g, 0.8 * ease(k / 0.4), {mood: 'surprised', look: k > 0.25 ? headOf(add(g.H, g.a, 1.12), MAN) : null}), other: g0(g), more: [...ROW(g, ease((k - 0.35) / 0.3)), ...LADS(g, false)]} }},
+  {dur: 2.8, glide: true, cue: 'clap', roar: 0.5, caption: 'sp.pao-dads-seat.turn.2', at: (k, g) => { const e = ease(k / 0.7), T = tallOf(g)
+    return {cam: behind(g, mix(2.0, 2.2, e), mix(-0.55, 0.75, e), 1.02 * T, 0.2, mix(1.35, -2.1, e), mix(1.28, 1.2, e), 58), hero: his(g, mix(0.8, -0.8, ease((k - 0.1) / 0.4)), {mood: 'smile', look: k > 0.35 ? headOf(add(g.H, g.a, -2.75), T) : null}), other: g0(g), more: [...ROW(g, 1 - ease(k / 0.3)), ...LADS(g, true)]} }},
+]
+/** nobody: the film of a way he stands alone in */
+function g0(g: Geo): FilmActor { return {...g.K, face: 0, pose: {}} }
+
+/* ── the wrong end, a borrowed coat, and an old man who looks at it ── */
+export const chestOf = (g: Geo, q: number, y: number, out = 0.17) => { const f = facing(g, q); return at3(add(g.H, {x: Math.sin(f), z: Math.cos(f)}, out), y * tallOf(g)) }
+const COAT: readonly Shot[] = [
+  {dur: 2.5, glide: true, cue: 'murmur', roar: 0.25, caption: 'sp.pao-other-side.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), t = ease((k - 0.15) / 0.3), O = man(g, 'man:6', -0.92, 0, 0.95 * t, {})
+    return {cam: behind(g, mix(2.2, 1.85, e), 0.2, 1.0 * T, 0.2, -0.42, 0.8 * T, 54), hero: his(g, 0, {mood: 'worried', lookDown: 0.05}), other: by(g, 0, {mood: 'worried', lookDown: 0.05}), more: [{...O, pose: {mood: 'neutral', look: t > 0.4 ? at3(g.H, mix(0.4, 0.95, ease((k - 0.55) / 0.35)) * T) : null}}]} }},
+  {dur: 2.5, glide: true, roar: 0.25, caption: 'sp.pao-other-side.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), q = -0.6 * ease((k - 0.35) / 0.3), O = man(g, 'man:6', -0.92, 0, 0.95, {})
+    return {cam: behind(g, mix(1.85, 1.4, e), mix(0.2, 0.1, e), 1.0 * T, 0.15, mix(-0.42, -0.44, e), mix(0.8, 0.86, e) * T, mix(54, 50, e)), hero: his(g, q, {mood: 'worried', look: k > 0.45 ? headOf(O, MAN) : null, ...(k > 0.4 ? {handR: chestOf(g, q, 0.76), grip: 0.8} : {})}), other: by(g, -0.3 * e, {mood: 'worried', look: headOf(O, MAN)}), more: [{...O, pose: {mood: 'warm', bend: 0.1 * ease(k / 0.3), speak: k > 0.15 && k < 0.5 ? 0.7 : 0, look: headOf(g.H, T)}}]} }},
+]
+
+/* ── everybody stands, and one of them cannot see ── */
+const RISEN = (g: Geo, k: number): More[] => [['man:0', -0.42, 0.74], ['man:1', 1.12, 0.72], ['man:2', -0.95, 0.02], ['man:5', 1.75, 0.06]].map(([who, a, d], i) => { const e = ease((k - 0.12 * i) / 0.3); return man(g, who as string, a as number, d as number, 0, {kneel: 0.75 * (1 - e), mood: 'laugh', joy: 1, celebrate: e > 0.9}) })
+const RISE: readonly Shot[] = [
+  {dur: 2.5, glide: true, cue: 'swell', roar: 0.8, caption: 'sp.pao-first-look.turn.1', at: (k, g) => { const T = tallOf(g)
+    return {cam: behind(g, mix(2.5, 2.3, ease(k)), 0.3, 1.05 * T, 5, 0.33, 0.6 * T, 58), hero: his(g, 0, {mood: 'laugh', joy: 0.8, lookDown: -0.05}), other: by(g, 0, {mood: 'neutral', bend: 0.18, lookDown: -0.2}), more: RISEN(g, k)} }},
+  {dur: 2.7, glide: true, roar: 0.5, caption: 'sp.pao-first-look.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), C = beside(g), sag = 0.32 * ease(k / 0.5), to = ease((k - 0.3) / 0.35)
+    return {cam: behind(g, mix(2.3, 1.55, e), mix(0.3, -0.1, e), mix(1.05, 0.96, e) * T, mix(5, 0.15, ease(k / 0.75)), mix(0.33, 0.42, e), mix(0.6, 0.74, e) * T, mix(58, 54, e)), hero: his(g, 0.9 * to, {mood: to > 0.4 ? 'worried' : 'neutral', look: to > 0.3 ? at3(C, 0.8 * T) : null}), other: {...C, face: facing(g, -0.25 * to), pose: {mood: 'worried', kneel: sag, bend: 0.2, lookDown: 0.2}}, more: RISEN(g, 1).map(m => ({...m, pose: {...m.pose, celebrate: k < 0.5}}))} }},
+]
+
+/* ── the same coat, and it has not grown ── */
+export const tugging = (g: Geo, q: number, apart: number, y = 0.63): Partial<FilmPose> => { const f = facing(g, q), v = {x: Math.sin(f), z: Math.cos(f)}, r = {x: -v.z, z: v.x}, c = add(g.H, v, 0.21); return {handR: at3(add(c, r, apart), y * tallOf(g)), handL: at3(add(c, r, -apart), y * tallOf(g)), grip: 0.9} }
+const BUTTON: readonly Shot[] = [
+  {dur: 2.4, glide: true, roar: 0.25, caption: 'sp.pao-same-coat.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), q = 0.95 * ease(k / 0.35), pull = 0.03 * Math.abs(Math.sin(k * 9))
+    return {cam: behind(g, mix(2.1, 1.8, e), 0.1, 1.0 * T, 0.05, 0.3, 0.78 * T, 52), hero: his(g, q, {mood: 'worried', lookDown: 0.45, ...(k > 0.35 ? tugging(g, q, 0.1 - pull) : {})}), other: by(g, -0.95 * ease((k - 0.2) / 0.35), {mood: 'smile', look: at3(g.H, mix(0.92, 0.6, ease((k - 0.45) / 0.3)) * T)})} }},
+  {dur: 2.5, glide: true, marks: [{at: 1.5, cue: 'click'}], roar: 0.25, caption: 'sp.pao-same-coat.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), gap = 0.07 + 0.05 * ease((k - 0.55) / 0.15)
+    return {cam: behind(g, mix(1.8, 1.35, e), 0.1, mix(1.0, 0.92, e) * T, 0.05, mix(0.3, 0.26, e), mix(0.78, 0.72, e) * T, mix(52, 48, e)), hero: his(g, 0.95, {mood: k > 0.6 ? 'surprised' : 'worried', lookDown: 0.5, ...tugging(g, 0.95, gap)}), other: by(g, -0.95, {mood: k > 0.65 ? 'laugh' : 'smile', look: at3(g.H, 0.62 * T)})} }},
+]
+
+/* ── the whistle, and two ends of one ground ── */
+const ENDS: readonly Shot[] = [
+  {dur: 2.2, glide: true, roar: 0.4, caption: 'sp.hta-two-gates.turn.1', at: (k, g) => { const T = tallOf(g)
+    return {cam: behind(g, mix(2.4, 2.6, ease(k)), 0.33, mix(1.12, 1.2, ease(k)) * T, 8, 0.33, 0.3 * T, 58), hero: his(g, 0, {mood: 'neutral', lookDown: 0.05}), other: by(g, 0, {mood: 'neutral', lookDown: 0.05})} }},
+  {dur: 2.4, glide: true, roar: 0.35, caption: 'sp.hta-two-gates.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k)
+    return {cam: behind(g, 2.6, mix(0.33, 0.6, e), 1.2 * T, 8, mix(0.33, -4.6, e), 0.35 * T, 58), hero: his(g, -0.6 * ease(k / 0.6), {mood: 'neutral', lookDown: 0}), other: by(g, 0, {mood: 'neutral', lookDown: 0.05})} }},
+  {dur: 2.6, glide: true, roar: 0.35, caption: 'sp.hta-two-gates.turn.3', at: (k, g) => { const T = tallOf(g), e = ease(k)
+    return {cam: behind(g, mix(2.6, 2.1, e), mix(0.6, 0.05, e), mix(1.2, 1.05, e) * T, mix(8, 1, e), mix(-4.6, 0.36, e), mix(0.35, 0.8, e) * T, mix(58, 54, e)), hero: his(g, mix(-0.6, 0.55, ease(k / 0.7)), {mood: 'neutral', look: k > 0.6 ? headOf(beside(g), besideTall(g)) : null}), other: by(g, -0.5 * ease((k - 0.45) / 0.35), {mood: 'warm', look: k > 0.6 ? headOf(g.H, T) : null})} }},
+]
+
+export const STAND_SHOTS: Readonly<Record<StandTurnId, Film>> = {
+  'turn-kick': {with: 'dad', after: null, shots: flow(KICK)}, 'turn-word': {with: 'dad', after: null, shots: flow(WORD)}, 'turn-tall': {with: 'dad', after: null, shots: flow(TALL)}, 'turn-rows': {with: null, after: null, shots: flow(ROWS)},
+  'turn-coat': {with: 'dad', after: null, shots: flow(COAT)}, 'turn-rise': {with: 'dad', after: null, shots: flow(RISE)}, 'turn-button': {with: 'dad', after: null, shots: flow(BUTTON)}, 'turn-ends': {with: 'dad', after: null, shots: flow(ENDS)},
+}
+export {by, headOf, his, man}
+
+/** where he stands for it: at the barrier, with room along it for everybody in the picture. Null: he is somewhere else in the ground, and it is told */
+export function standSpot(id: StandTurnId, sp: {railZ: number; walkway: {x0: number; x1: number; z0: number}}, x: number, z: number): V | null {
+  const at = {x: Math.max(sp.walkway.x0 + 4.7, Math.min(sp.walkway.x1 - 3.2, x)), z: sp.walkway.z0 + 0.7 + (STAND_BACK[id] ?? 0)}
+  return Math.hypot(at.x - x, at.z - z) <= STAND_WALK ? at : null
+}
+/** a step or two along the barrier, never across the stand */
+export const STAND_WALK = 3.4

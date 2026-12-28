@@ -6,6 +6,7 @@
  */
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
+import {behind, beside, besideTall, chestOf, facing, handBy, headOf, hush, MAN, tugging} from './stand-turns'
 import {TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
@@ -169,6 +170,74 @@ const SHOTS = {
   'turn-stub/truth': done('turn-stub', 2.6, (p, k, g) => { const T = tallOf(g), e = ease((k - 0.42) / 0.3), h = p.other.pose.handR!, near = add(g.H, g.d, mix(1.05, 0.72, ease((k - 0.35) / 0.3)))
     return {thing: k < 0.45 ? p.thing : null, hero: does(p.hero, {mood: k > 0.6 ? 'warm' : 'worried', look: at3(p.other, 1.6), speak: k < 0.45 ? 0.35 + 0.4 * Math.abs(Math.sin(k * 16)) : 0}),
       other: does(p.other, {mood: k > 0.5 ? 'warm' : 'neutral', look: at3(g.H, 0.95 * T), speed: k > 0.35 && k < 0.6 ? 0.8 : 0, handR: k < 0.45 ? {...h, y: mix(h.y, 1.0, ease((k - 0.25) / 0.2))} : null, reach: e > 0.1 ? 'shoulder' : null}, near)} }),
+
+  /* ── on the step, while the match goes on behind them (stand-turns.ts) ── */
+  /* the last kick: nothing in a face or a hand tells how it ended */
+  'turn-kick/tell-it': done('turn-kick', 2.3, (p, k, g) => { const T = tallOf(g), C = beside(g), q = mix(0.12, 0.85, ease(k / 0.35)), e = ease((k - 0.3) / 0.3)
+    return {cam: swing(p.cam, behind(g, 1.5, -0.1, 1.0 * T, 0.25, 0.36, 0.86 * besideTall(g), 50), k / 0.7), hero: does(p.hero, {mood: 'neutral', look: headOf(C, besideTall(g)), [handBy(facing(g, q), g.H, C)]: at3(mix2(g.H, C, mix(0.3, 0.72, e)), mix(0.6 * T, 0.8 * besideTall(g), e)), grip: 0.2, speak: k > 0.5 && k < 0.9 ? 0.7 : 0}, {face: facing(g, q)}), other: does(p.other, {lookDown: mix(0.46, 0.12, ease((k - 0.55) / 0.3))})} }, {roar: 0.05}),
+  'turn-kick/let-him-hear': done('turn-kick', 2.4, (p, k, g) => ({cam: swing(p.cam, behind(g, 1.9, 0.33, 1.05 * tallOf(g), 5, 0.33, 0.62 * tallOf(g), 56), k / 0.9), hero: does(p.hero, {mood: 'worried', look: null, lookDown: 0}, {face: facing(g, 0)}), other: does(p.other, {lookDown: mix(0.46, 0.05, ease((k - 0.35) / 0.4))})}), {roar: 0.03, cue: 'crowd-hush'}),
+  // two backs to it: the hands hold on to each other
+  'turn-kick/turn-away': done('turn-kick', 2.4, (p, k, g) => { const T = tallOf(g), q = mix(0.12, 2, ease(k / 0.5)), mid = mix2(g.H, beside(g), 0.5), e = ease((k - 0.5) / 0.3)
+    return {cam: swing(p.cam, behind(g, 1.75, 0.33, 1.02 * T, 0, 0.33, 0.84 * T, 54), k / 0.75), hero: does(p.hero, {mood: 'worried', look: null, lookDown: 0.3 * ease(k / 0.5), ...(e > 0 ? {[handBy(facing(g, 2), g.H, beside(g))]: at3(mix2(add(g.H, g.a, 0.2), mid, e), 0.52 * T), grip: 0.8} : {})}, {face: facing(g, q)}), other: does(p.other, {lookDown: 0.4})} }, {roar: 0.05}),
+
+  /* the word that stopped at him */
+  'turn-word/pass-it-now': done('turn-word', 2.2, (p, k, g) => { const T = tallOf(g), C = beside(g), q = mix(0.15, 0.9, ease(k / 0.35)), e = ease((k - 0.25) / 0.3)
+    return {cam: swing(p.cam, behind(g, 1.75, -0.1, 1.2, 0.3, 0.42, 0.86 * T + 0.06, 54), k / 0.6), hero: does(p.hero, {mood: 'surprised', lookDown: 0, look: headOf(C, besideTall(g)), speak: k > 0.4 ? 0.7 : 0, ...(e > 0.4 ? hush(g.H, facing(g, q), T) : {})}, {face: facing(g, q)}), other: does(p.other, {celebrate: false, joy: 1 - ease((k - 0.5) / 0.3), speak: k < 0.4 ? 0.6 : 0, mood: k > 0.6 ? 'surprised' : 'laugh', bend: (T < 1.6 ? 0.28 : 0.1) * e, look: k > 0.3 ? headOf(g.H, T) : null}, {face: facing(g, -0.85 * e)})} }, {cue: 'murmur', roar: 0.6}),
+  // he shuts his mouth on it, and looks at the grass
+  'turn-word/at-the-whistle': done('turn-word', 2.1, (p, k, g) => ({cam: swing(p.cam, behind(g, 2.3, 0.33, 1.3, 6, 0.33, 0.85, 58), k / 0.9), hero: does(p.hero, {mood: 'neutral', speak: 0, look: at3(add(g.H, g.d, 9), 0.3), handR: chestOf(g, 0, 0.72), handL: null, grip: 0.9}, {face: facing(g, 0)}), more: p.more.map(m => (m.who === 'man:0' && k < 0.6 ? does(m, {celebrate: true, look: null}) : m))}), {roar: 0.7}),
+  // a second radio, between two heads
+  'turn-word/check-it': done('turn-word', 2.4, (p, k, g) => { const T = tallOf(g), C = beside(g), e = ease((k - 0.1) / 0.35), q = mix(0.15, 0.75, ease(k / 0.35)), m = add(mix2(g.H, C, mix(0.75, 0.5, e)), g.d, 0.17), y = mix(0.55 * T, 0.88 * T, e), hand = handBy(facing(g, -0.75 * e), C, m)
+    return {cam: swing(p.cam, behind(g, 1.6, 0.3, 1.15, 0.2, 0.33, 0.85 * T, 52), k / 0.6), thing: {id: 'radio', up: 0, at: at3(m, y)}, hero: does(p.hero, {mood: k > 0.75 ? 'surprised' : 'neutral', lookDown: 0, look: at3(m, y)}, {face: facing(g, q)}), other: does(p.other, {celebrate: false, joy: 0.2, mood: 'neutral', bend: (T < 1.6 ? 0.3 : 0.08) * e, look: at3(m, y), [hand]: at3(m, y - 0.03), grip: 0.8}, {face: facing(g, -0.75 * e)})} }, {cue: 'murmur', roar: 0.45}),
+
+  /* he sees it for the two of them */
+  // Dad's finger, and the boy's hand that puts it there
+  'turn-tall/his-hand': done('turn-tall', 2.5, (p, k, g) => { const T = tallOf(g), D = beside(g), q = facing(g, 0.85), f = {x: Math.sin(q), z: Math.cos(q)}, c = add(add(g.H, f, 0.27), g.d, 0.02), e = ease((k - 0.25) / 0.35), y = 0.68 * T, mine = handBy(q, g.H, add(g.H, g.d, -1)), its = mine === 'handR' ? 'handL' : 'handR', palmR = 'handR'
+    return {cam: swing(p.cam, behind(g, 1.35, -0.05, 1.3, 0.05, 0.33, 0.86, 54), k / 0.55), thing: {id: 'note', up: 0}, hero: does(p.hero, {mood: 'smile', look: k < 0.7 ? at3(c, y) : headOf(D, MAN), [palmR]: at3(c, y), [its === palmR ? mine : its]: at3(mix2(c, D, 0.35), y + 0.04), grip: 0.6}, {face: q}),
+      other: does(p.other, {mood: e > 0.6 ? 'smile' : 'neutral', bend: 0.24 * e, look: at3(c, y), [handBy(facing(g, -0.8), D, add(D, g.d, 1))]: at3(mix2(D, c, mix(0.35, 0.86, e)), mix(1.0, y + 0.05, e)), grip: 0.3}, {face: facing(g, -0.8 * ease(k / 0.35))})} }, {roar: 0.45}),
+  'turn-tall/whole-page': done('turn-tall', 2.3, (p, k, g) => { const T = tallOf(g), D = beside(g), q = facing(g, 0.85), f = {x: Math.sin(q), z: Math.cos(q)}, qd = facing(g, -0.8), fd = {x: Math.sin(qd), z: Math.cos(qd)}, a = add(g.H, f, 0.24), b = add(D, fd, 0.24), m = mix2(a, b, 0.5), e = ease((k - 0.12) / 0.35), over1 = k > 0.5, u = ease((k - 0.5) / 0.35)
+    return {cam: swing(p.cam, behind(g, 1.4, 0.05, 1.3, 0.1, 0.34, 1.0, 54), k / 0.55), thing: {id: 'note', up: 0, of: over1 ? 'other' : 'hero'}, hero: does(p.hero, {mood: over1 ? 'smile' : 'neutral', look: over1 ? headOf(D, MAN) : at3(m, 0.9), handR: over1 ? null : at3(mix2(a, m, e), mix(0.68 * T, 0.9, e)), grip: 0.7}, {face: q}),
+      other: does(p.other, {mood: u > 0.6 ? 'warm' : 'neutral', bend: 0.18 * e * (1 - u), look: over1 && u > 0.7 ? at3(b, 1.2) : at3(m, 0.9), handR: over1 ? at3(mix2(m, b, u), mix(0.9, 1.2, u)) : at3(mix2(b, m, e), mix(1.0, 0.92, e)), grip: 0.7}, {face: facing(g, -0.8 * ease(k / 0.3))})} }, {roar: 0.45, marks: [{at: 1.15, cue: 'page'}]}),
+
+  /* his row, or his own */
+  'turn-rows/his-row': done('turn-rows', 2.7, (p, k, g) => { const T = tallOf(g), u = ease(k / 0.72), a = 1.86 * u, d = -0.62 * Math.sin(Math.PI * Math.min(1, a / 1.86)), at = add(add(g.H, g.a, a), g.d, d), N = who(p, 'neighbour'), there = ease((k - 0.72) / 0.25)
+    return {cam: swing(p.cam, behind(g, 2.35, 0.9, 1.05 * T, 0.4, 1.7, 0.72 * T, 58), k / 0.8), hero: does(p.hero, {speed: k < 0.7 ? 1.3 : 0, mood: 'smile', look: null}, {...at, face: facing(g, mix(0.95, 0, there))}), more: p.more.map(m => (m.who === 'neighbour' ? does(N, {mood: 'smile', look: headOf(at, T), handL: null, handR: null, gesture: there > 0.5 ? 'thumb' : null}, {face: facing(g, mix(-0.8, 0.7, ease((k - 0.3) / 0.4)))}) : m.who === 'man:6' ? does(m, {gesture: null, mood: 'smile', look: headOf(at, T)}) : m))} }, {cue: 'step', roar: 0.35}),
+  'turn-rows/with-mates': done('turn-rows', 2.5, (p, k, g) => { const T = tallOf(g), u = ease(k / 0.8), at = add(g.H, g.a, -2.05 * u)
+    return {cam: swing(p.cam, behind(g, 2.3, 0.3, 1.05 * T, 0.3, -2.4, 0.76 * T, 58), k / 0.8), hero: does(p.hero, {speed: k < 0.78 ? 2 : 0, mood: 'laugh', joy: 1, celebrate: k > 0.84, look: null}, {...at, face: facing(g, mix(-0.95, -0.7, ease((k - 0.75) / 0.2)))}), more: p.more.map(m => (m.who === 'mate' ? does(m, {gesture: k > 0.7 ? 'cheer' : 'wave', look: headOf(at, T)}) : m.who.startsWith('pal:') ? does(m, {celebrate: k > 0.6, look: headOf(at, T)}) : m))} }, {cue: 'step', roar: 0.6}),
+
+  /* an old man, and a coat on a warm night */
+  // he says he is ill, and looks it
+  'turn-coat/fever': done('turn-coat', 2.4, (p, k, g) => { const T = tallOf(g), q = -0.6, f = facing(g, q), brow = at3(add(g.H, {x: Math.sin(f), z: Math.cos(f)}, 0.13), 0.96 * T), e = ease((k - 0.05) / 0.3)
+    return {hero: does(p.hero, {mood: 'worried', bend: 0.12 * e, handR: e > 0.5 ? brow : chestOf(g, q, mix(0.76, 0.92, e)), grip: 0.2, speak: k > 0.3 && k < 0.6 ? 0.5 : 0, look: k < 0.6 ? headOf(add(g.H, g.a, -0.92), MAN) : null, lookDown: 0.25}), other: does(p.other, {mood: k > 0.55 ? 'laugh' : 'worried', look: null, lookDown: k > 0.55 ? 0.35 : 0}, {face: facing(g, mix(-0.3, 0.25, ease((k - 0.45) / 0.3)))}), more: p.more.map(m => (m.who === 'man:6' ? does(m, {mood: k > 0.4 ? 'surprised' : 'neutral', bend: 0, look: headOf(g.H, T)}, {...add(m, g.a, -0.28 * ease((k - 0.45) / 0.35))}) : m))} }, {roar: 0.25}),
+  // one, and no more than one
+  'turn-coat/one-button': done('turn-coat', 2.4, (p, k, g) => { const T = tallOf(g), q = -0.6, e = ease((k - 0.15) / 0.3), t = tugging(g, q, mix(0.03, 0.1, e), 0.74)
+    return {hero: does(p.hero, {mood: k > 0.65 ? 'smile' : 'worried', look: k < 0.55 ? null : headOf(add(g.H, g.a, -0.92), MAN), lookDown: 0.4, ...(k < 0.75 ? t : {handR: null, handL: null})}), more: p.more.map(m => (m.who === 'man:6' ? does(m, {mood: k > 0.55 ? 'smile' : 'neutral', bend: 0, look: k > 0.8 ? null : at3(g.H, 0.78 * T)}, {face: facing(g, mix(0.95, 0.1, ease((k - 0.72) / 0.28)))}) : m))} }, {roar: 0.25, marks: [{at: 0.7, cue: 'click'}]}),
+
+  /* he cannot see it */
+  // an arm under his, and he has their heads under him
+  'turn-rise/hold-on': done('turn-rise', 2.5, (p, k, g) => { const T = tallOf(g), C = beside(g), e = ease((k - 0.3) / 0.35), q = mix(0.9, 0.55, e), grip1 = mix2(C, g.H, 0.26)
+    return {cam: swing(p.cam, behind(g, 2.0, 0.2, 1.0 * T, 3, 0.4, 0.82 * T, 58), k / 0.8), hero: does(p.hero, {mood: e > 0.6 ? 'laugh' : 'neutral', kneel: 0.2 * ease(k / 0.2) * (1 - e), look: headOf(C, T), [handBy(facing(g, q), g.H, C)]: at3(grip1, mix(0.55, 0.66, e) * T), grip: 0.8}, {face: facing(g, q)}), other: does(p.other, {kneel: 0.32 * (1 - e), bend: 0.05, mood: e > 0.6 ? 'laugh' : 'surprised', joy: e, look: at3(add(C, g.d, 9), 0.6), lookDown: 0}, {up: 0.16 * e, face: facing(g, 0)})} }, {roar: 0.7, cue: 'swell'}),
+  // his own place at the rail, and the back of a friend who has never been to one
+  'turn-rise/give-place': done('turn-rise', 2.6, (p, k, g) => { const T = tallOf(g), C = beside(g), e = ease(k / 0.45), n = ease((k - 0.2) / 0.55), H = add(add(g.H, g.a, -0.12 * e), g.d, -0.62 * e), F = add(add(C, g.a, -0.5 * n), g.d, 0.22 * n)
+    return {cam: swing(p.cam, behind(g, 2.4, 0.42, 1.08 * T, 3, 0.12, 0.72 * T, 58), k / 0.7), hero: does(p.hero, {speed: k < 0.4 ? 0.9 : 0, mood: 'warm', look: headOf(F, T), gesture: k > 0.7 ? 'thumb' : null}, {...H, face: facing(g, mix(0.9, 0.2, n))}), other: does(p.other, {speed: k > 0.2 && k < 0.72 ? 0.9 : 0, kneel: 0.32 * (1 - ease(k / 0.35)), bend: 0, joy: n, mood: n > 0.7 ? 'laugh' : 'surprised', look: at3(add(F, g.d, 9), 0.6), lookDown: 0}, {...F, face: facing(g, 0)}), more: p.more.map(m => (m.who === 'man:0' ? {...m, ...add(m, g.a, -0.35 * n)} : m))} }, {roar: 0.7, cue: 'swell'}),
+
+  /* one button left */
+  'turn-button/hold-breath': done('turn-button', 2.3, (p, k, g) => { const T = tallOf(g), e = ease(k / 0.35)
+    return {hero: does(p.hero, {mood: 'neutral', look: null, lookDown: mix(0.5, -0.12, e), bend: -0.06 * e, ...(k < 0.6 ? tugging(g, 0.95, mix(0.12, 0.03, e)) : {handR: null, handL: null})}), other: does(p.other, {mood: 'laugh', joy: 0.8, look: k < 0.6 ? at3(g.H, 0.62 * T) : headOf(g.H, T), bend: 0.12 * ease((k - 0.5) / 0.3)})} }, {roar: 0.25}),
+  'turn-button/leave-open': done('turn-button', 2.3, (p, k, g) => { const T = tallOf(g), e = ease((k - 0.1) / 0.2)
+    return {hero: does(p.hero, {mood: k > 0.25 ? 'laugh' : 'surprised', joy: e, look: k > 0.3 ? headOf(beside(g), besideTall(g)) : null, lookDown: 0.4, ...(k < 0.5 ? tugging(g, 0.95, mix(0.12, 0.3, e)) : {handR: null, handL: null})}), other: does(p.other, {mood: 'laugh', joy: 1, look: at3(g.H, 0.62 * T), bend: 0.2 * ease((k - 0.25) / 0.3)})} }, {roar: 0.3, marks: [{at: 0.4, cue: 'coin'}]}),
+
+  /* two ends of one ground */
+  'turn-ends/stay-your-end': done('turn-ends', 2.3, (p, k, g) => ({cam: swing(p.cam, behind(g, 2.5, 0.33, 1.15 * tallOf(g), 7, 0.33, 0.5 * tallOf(g), 58), k / 0.9), hero: does(p.hero, {mood: 'warm', look: null, lookDown: 0.05}, {face: facing(g, mix(0.55, 0, ease(k / 0.5)))}), other: does(p.other, {mood: 'warm', look: null}, {face: facing(g, mix(-0.5, 0, ease((k - 0.2) / 0.5)))})}), {roar: 0.3}),
+  // along the barrier, and one look back
+  'turn-ends/cross-at-the-whistle': done('turn-ends', 2.6, (p, k, g) => { const T = tallOf(g), u = ease((k - 0.3) / 0.7), at = add(g.H, g.a, -1.9 * u), off = ease((k - 0.22) / 0.2)
+    return {cam: swing(p.cam, behind(g, 2.6, 0.55, 1.1 * T, 0.6, -1.3, 0.72 * T, 58), (k - 0.1) / 0.85), hero: does(p.hero, {speed: k > 0.32 ? 1.7 : 0, mood: 'smile', look: k < 0.3 ? headOf(beside(g), besideTall(g)) : null, gesture: k < 0.28 ? 'wave' : null}, {...at, face: facing(g, mix(0.55, -1, off))}), other: does(p.other, {mood: 'warm', look: headOf(at, T), gesture: k > 0.45 ? 'wave' : null}, {face: facing(g, -0.7)})} }, {cue: 'step', roar: 0.35}),
+
+  /* one corner of the kitchen */
+  'turn-hook/kitchen-wall': done('turn-hook', 2.4, (p, k, g) => { const T = tallOf(g), M = who(p, 'mum'), r = {x: -g.d.z, z: g.d.x}, wall = at3(add(add(g.H, g.d, 2.4), g.a, -1.1), 1.7), e = ease((k - 0.45) / 0.3), c = add(add(g.H, g.d, 0.36), r, 0.12)
+    return {cam: swing(p.cam, atHome(g, 0.75, 1.35, 1.24), k / 0.65), thing: {id: 'stub', up: 0}, hero: does(p.hero, {mood: k > 0.6 ? 'smile' : 'neutral', look: k < 0.35 ? wall : headOf(M, MUM), speak: k > 0.12 && k < 0.5 ? 0.7 : 0, handR: at3(c, mix(0.6, 0.76, ease(k / 0.3)) * T), grip: 0.7}), more: put(p, does(M, {mood: e > 0.5 ? 'smile' : 'neutral', look: k > 0.35 && k < 0.6 ? wall : headOf(g.H, T), ...(e > 0.3 ? {handR: null, handL: null} : {})}))} }),
+  // his own room, and hers stays where it was: her arms come undone
+  'turn-hook/his-room': done('turn-hook', 2.4, (p, k, g) => { const T = tallOf(g), M0 = who(p, 'mum'), M = add(g.H, g.d, mix(1.65, 0.78, ease((k - 0.25) / 0.4))), e = ease((k - 0.6) / 0.25), r = {x: -g.d.z, z: g.d.x}
+    return {cam: swing(p.cam, atHome(g, 0.5, 1.35, 1.24), k / 0.65), thing: {id: 'stub', up: 0}, hero: does(p.hero, {mood: 'warm', look: headOf(M, MUM), handR: at3(add(g.H, g.d, 0.17), mix(0.6, 0.72, ease(k / 0.3)) * T), grip: 0.8, speak: k > 0.1 && k < 0.35 ? 0.6 : 0}), more: put(p, does(M0, {speed: k > 0.25 && k < 0.62 ? 1.1 : 0, mood: 'warm', look: headOf(g.H, T), handL: null, handR: e > 0 ? at3(add(add(g.H, g.d, 0.1), r, -0.16), mix(0.7, 0.84, e) * T) : null, grip: 0.2}, M))} }),
 } satisfies Readonly<Record<string, Shot>>
 export type AnswerFilmId = keyof typeof SHOTS
 function mix2(a: V, b: V, k: number): V { return {x: mix(a.x, b.x, k), z: mix(a.z, b.z, k)} }
