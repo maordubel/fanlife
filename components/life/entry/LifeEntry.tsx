@@ -200,7 +200,7 @@ function NameBox({label, value, onChange}: {label: string; value: string; onChan
 
 function Settings({w, lang, s, onChange, onClose}: {w: W; lang: Lang; s: HoodSettings; onChange: (s: HoodSettings) => void; onClose: () => void}) {
   const ref = useRef<HTMLButtonElement | null>(null)
-  useEffect(() => { ref.current?.focus(); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
+  useEffect(() => { ref.current?.focus({preventScroll: true}); const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
   const row = (label: string, opts: {k: string; on: boolean; set: () => void}[]) => (
     <div className={css.setRow}><span className={css.label}>{w(label)}</span>
       <div className={css.seg} role="radiogroup" aria-label={w(label)}>{opts.map(o => <button key={o.k} type="button" role="radio" aria-checked={o.on} className={cx(css.segBtn)} onClick={o.set}>{w(o.k)}</button>)}</div></div>)
@@ -208,7 +208,12 @@ function Settings({w, lang, s, onChange, onClose}: {w: W; lang: Lang; s: HoodSet
   return (
     <div className={css.scrim} onClick={onClose}>
       <section className={css.sheet + ' z-[70]'} role="dialog" aria-modal="true" aria-labelledby="entry-set" onClick={e => e.stopPropagation()} data-life="entry-settings-sheet">
-        <h2 id="entry-set" className={css.sheetTitle}>{w('hood.entry.settings')}</h2>
+        <header className={css.sheetHead}>
+          <h2 id="entry-set" className={css.sheetTitle}>{w('hood.entry.settings')}</h2>
+          <button ref={ref} type="button" className={cx(css.gear)} onClick={onClose} aria-label={w('hood.entry.close')} data-life="entry-settings-close">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+          </button>
+        </header>
         {row('hood.entry.lang', LANGS.map(l => ({k: `hood.entry.l.${l}`, on: l === lang, set: () => onChange({...s, lang: l})})))}
         <p className={css.note}>{w('hood.entry.lang.note')}</p>
         {row('hood.entry.sound', [{k: 'hood.entry.on', on: s.sound, set: () => onChange({...s, sound: true})}, {k: 'hood.entry.off', on: !s.sound, set: () => onChange({...s, sound: false})}])}
@@ -216,7 +221,7 @@ function Settings({w, lang, s, onChange, onClose}: {w: W; lang: Lang; s: HoodSet
         {row('hood.entry.quality', [{k: 'hood.entry.auto', on: s.quality === null, set: () => onChange({...s, quality: null})}, {k: 'hood.entry.lite', on: s.quality === 'lite', set: () => onChange({...s, quality: 'lite'})}, {k: 'hood.entry.high', on: s.quality === 'high', set: () => onChange({...s, quality: 'high'})}])}
         {row('hood.entry.motion', [{k: 'hood.entry.on', on: s.reduced, set: () => onChange({...s, reduced: true})}, {k: 'hood.entry.off', on: !s.reduced, set: () => onChange({...s, reduced: false})}])}
         {row('hood.entry.captions', [{k: 'hood.entry.on', on: s.captions !== false, set: () => onChange({...s, captions: true})}, {k: 'hood.entry.off', on: s.captions === false, set: () => onChange({...s, captions: false})}])}
-        <button ref={ref} type="button" className={cx(css.primary)} onClick={onClose}><span>{w('hood.entry.close')}</span></button>
+        <button type="button" className={cx(css.primary)} onClick={onClose}><span>{w('hood.entry.close')}</span></button>
       </section>
     </div>
   )

@@ -8,13 +8,19 @@ The owner: "I still can't play and the game crashes on my iPhone!" and then: "Ma
 
 1. **Nothing big reaches the card in one frame.** Pictures, programs, shapes and the first draw go in portions (`rush-render/look/layIn.ts`), and the next portion waits until the card has finished the last (`breathe`).
 2. **Everything his first view shows is ready before the loading card goes**, including what came to the street during the loading.
-3. **A cut or a jump** that needs more than `BREATH` of new shapes is laid first; the picture before it stays until then.
+3. **A cut, a jump or a lens that glides over the town** that needs more than `BREATH` of new shapes and pictures together is laid first; the picture before it stays until then.
 4. **A card taken away is laid again the same way**, behind the loading card or the still picture; never by simply drawing on.
 5. **The phone gate decides, not an opinion.** `npm run life:phone-gate` opens LIFE as a phone on High for both clubs on every pull request, measures every frame, takes the card away on purpose, and refuses the update when a limit is passed. It is part of the required checks: no merge and no upload past it.
 6. **The limits only go down.** They live in `scripts/qa/life-phone-limits.mjs`. A round that does not fit is made lighter. A limit is never raised, and the gate never skipped, to let a round pass.
 7. **Lowering the quality is the backup, not the answer.** It did not stop this crash.
 8. **A crash report comes first.** Before any LIFE picture round is merged, the reports of the live version are read (`life-reports`). While an unexplained crash of that version is open, only its repair is merged.
 9. **A crash the gate did not catch adds a case to the gate**, in the same pull request as its repair.
+
+10. **His first whole picture is drawn behind the loading card**, and the card is watched for a moment (`STANDS_MS`) before the loading card goes.
+11. **A phone that fell once holds less from that second on**, not only at its next opening (`stream.hold`, `cold.tighten`): what is far gives first, what he stands beside keeps all of its own.
+12. **A place he leaves is given back in the dark of the night turn** (`stage.tidy`), before the next place comes.
+
+**28.12.2026, the same afternoon (report 20261228140648).** The first repair held the opening, and the page closed six minutes later, as a night went by. Three gaps: the portions counted shapes and not pictures, only a lens that jumped was asked, and a card that had fallen went on being filled to the full ceiling. Rules 3 and 10 to 12 close them; the gate plays a night turn, and its limits went down.
 
 What the gate cannot know: the memory of a real iPhone and its heat. It proves the amounts, not the phone; the live version's own reports (rule 8) are the second half.
 
