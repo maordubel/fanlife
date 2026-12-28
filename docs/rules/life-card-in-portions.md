@@ -1,0 +1,21 @@
+# LIFE: an update never crashes the phone (owner, 28.12.2026)
+
+The owner: "I still can't play and the game crashes on my iPhone!" and then: "Make clear rules that stop the crashes, because it is getting tiresome that every time there is an update there is also a crash."
+
+**What was found.** In the reports of 25, 26 and 28.12.2026 the phone took the graphics card away at the end of the loading or within two seconds of it, on High and on the softest picture alike. It was not only how much was held, it was how much was handed over at once: the first frame of the street sent 36 MB of shapes, 85 first uses of a program and 378 draws. When the phone gave the card back, everything was built again in one frame, and that closed the page. Each round had been checked for how it looks and how much it holds; nobody measured what one frame sends, so each round could bring the crash back.
+
+## The rules
+
+1. **Nothing big reaches the card in one frame.** Pictures, programs, shapes and the first draw go in portions (`rush-render/look/layIn.ts`), and the next portion waits until the card has finished the last (`breathe`).
+2. **Everything his first view shows is ready before the loading card goes**, including what came to the street during the loading.
+3. **A cut or a jump** that needs more than `BREATH` of new shapes is laid first; the picture before it stays until then.
+4. **A card taken away is laid again the same way**, behind the loading card or the still picture; never by simply drawing on.
+5. **The phone gate decides, not an opinion.** `npm run life:phone-gate` opens LIFE as a phone on High for both clubs on every pull request, measures every frame, takes the card away on purpose, and refuses the update when a limit is passed. It is part of the required checks: no merge and no upload past it.
+6. **The limits only go down.** They live in `scripts/qa/life-phone-limits.mjs`. A round that does not fit is made lighter. A limit is never raised, and the gate never skipped, to let a round pass.
+7. **Lowering the quality is the backup, not the answer.** It did not stop this crash.
+8. **A crash report comes first.** Before any LIFE picture round is merged, the reports of the live version are read (`life-reports`). While an unexplained crash of that version is open, only its repair is merged.
+9. **A crash the gate did not catch adds a case to the gate**, in the same pull request as its repair.
+
+What the gate cannot know: the memory of a real iPhone and its heat. It proves the amounts, not the phone; the live version's own reports (rule 8) are the second half.
+
+Held by `tests/life-lay-in.test.ts`, `tests/life-phone-gate.test.ts` and the `phone` job in `.github/workflows/ci.yml`. The ceiling on what is held: [life-phone-card](life-phone-card.md).
