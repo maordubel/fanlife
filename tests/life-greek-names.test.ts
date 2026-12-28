@@ -80,7 +80,7 @@ describe('LIFE · Greek names in their case', () => {
     expect(storyWord('story.mem.idle.kiosk.shirt', {name: 'Πέτρος'})).toMatch(/^«Πέτρο\. /)
     expect(storyWord('feel.mate.nick.1', {mate: 'Κώστας', nick: 'Μικρός'})).toBe('Κώστας: «Ε, Μικρέ! Εδώ!»')
     expect(storyWord('feel.mate.nick.3', {mate: 'Κώστας', nick: 'Κόμπος'})).toBe('Κώστας: «Άργησες, Κόμπο.»')
-    expect(storyWord('feel.recap.title', {name: 'Πέτρος', age: 9})).toMatch(/^Πέτρος, /)
+    expect(storyWord('feel.recap.title', {name: 'Πέτρος', age: '9'})).toMatch(/^Πέτρος, /)
     expect(storyWord('hook.line.callback.0', {name: 'Πέτρος'})).toContain('τώρα, Πέτρος θα το θυμάται')
     expect(hoodWord('hood.scene.cb-yaron.see', {name: 'Σταύρος'})).toMatch(/^Σταύρος, /)
   })
