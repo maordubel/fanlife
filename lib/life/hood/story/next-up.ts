@@ -8,7 +8,7 @@
 import {sliceLine, sliceOf} from './job'
 import {MATCH_SECONDS, minuteAt} from '../liveMatch'
 import {sliceMatch, SLICES} from './slice'
-import {sameMatchday, stepsOf} from './director'
+import {resolve, sameMatchday, stepsOf} from './director'
 import type {PersonId} from '../types'
 import type {Mission, StoryState} from './types'
 
@@ -59,3 +59,14 @@ export const upBreath = (up: NextUp): number => UP_BREATH + (hearsFrom(up) === n
 
 /** he sees where he is before anybody speaks (seconds) */
 const UP_BREATH = 2.6
+
+/**
+ * This was the last thing the afternoon asks of him, and the match is not over: the rest of it is seen, to the whistle and out
+ * through the passage (film.ts → MATCH_REST), and only then his street. A match he was in for one minute of the thirty-ninth, and
+ * then his own front door, was no match at all (seen 28.12.2026, the song played through). `sec`: where the match is; null: it
+ * has not begun (the warm-up).
+ */
+export function restOf(s: StoryState, was: Mission, way: string, choice: string | null, sec: number | null, focus: (after: StoryState) => Mission | null): boolean {
+  if (!sliceOf(was, way) || (sec !== null && sec >= MATCH_SECONDS)) return false
+  const after = resolve(s, choice).state; return nextUp(after, was, way, focus(after)) === null
+}

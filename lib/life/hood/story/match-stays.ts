@@ -25,7 +25,7 @@ export type HalfRow = {id: string; who: PersonId; from: number; to: number}
 type Flags = Readonly<Record<string, string | number | boolean>>
 type Out = Record<string, string | number | boolean>
 
-export const MATCH_LAST = 'match:last', MATCH_MIND = 'match:mind', MATCH_VOW = 'match:vow', MATCH_CLOSINGS = 'match:closings'
+export const MATCH_LAST = 'match:last', MATCH_MIND = 'match:mind', MATCH_VOW = 'match:vow', MATCH_CLOSINGS = 'match:closings', /** the matches he has seen out to the whistle after the last thing they asked of him */ MATCH_RESTS = 'match:rests'
 const said = (id: string) => `match:said:${id}`, told = (who: string) => `match:told:${who}`
 /** people speak of a match until the next one: a week and a day */
 export const ECHO_DAYS = 8

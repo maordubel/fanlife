@@ -1,10 +1,11 @@
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
 import {accept, endDay, missionById, resolve, stepsOf} from '@/lib/life/hood/story/director'
-import {hearsFrom, nextUp, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
+import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {sliceLine, sliceOf} from '@/lib/life/hood/story/job'
 import {SLICES, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
 import {focusOf, newPlay, startAt} from '@/lib/life/hood/story/play'
+import {filmCues, filmFrame, REST_WHISTLE, type FilmWorld} from '@/lib/life/hood/film'
 import type {StoryState} from '@/lib/life/hood/story/types'
 import {hoodWord} from '@/lib/life/hood/words'
 import he from '@/lib/life/hood/i18n/he.json'
@@ -25,6 +26,25 @@ describe.each(['hapoel-tel-aviv', 'panathinaikos'])('the match goes on (story/ne
   })
   it('and it ends: what belongs to another day is not said in the stand', () => {
     for (const id of ['md07-flag', 'md17-photo']) expect(live(startAt(club, id), id).up, id).toBeNull()
+  })
+})
+
+describe.each(['hapoel-tel-aviv', 'panathinaikos'])('he sees it out: %s', club => {
+  const rest = (id: string, sec: number | null) => { const m = missionById(id)!, w = m.approaches.find(a => sliceOf(m, a.id))!.id
+    return restOf(accept(startAt(club, id), id, w), m, w, m.complication?.choices[0]?.id ?? null, sec, st => focusOf(newPlay(st))) }
+  it('the last thing an afternoon asks of him is followed by the rest of the match, never by his front door', () => {
+    for (const id of ['md07-flag', 'ul01-wrong-song', 'md15-last-stretch', 'md10-other-end']) expect(rest(id, 120), id).toBe(true)
+  })
+  it('and nothing is put between two moments of one match, or after its whistle', () => {
+    for (const id of ['md05-kickoff', 'md08-goal', 'md03-warmup', 'md04-response', 'md06-run', 'md13-board']) expect(rest(id, 120), id).toBe(false)
+    for (const id of ['md16-whistle', 'md09-argument', 'md17-photo']) expect(rest(id, 275), id).toBe(false)
+  })
+  it('the film of it whistles once, goes home in the evening, and says nothing of how it stood', () => {
+    expect(filmCues('match-rest').filter(c => c.cue === 'whistle')).toEqual([{at: REST_WHISTLE, cue: 'whistle'}])
+    const W: FilmWorld = {hero: {x: 0, z: 0}, who: {x: 0.6, z: 0}, toward: {x: 0, z: -40}, by: 'mate', tall: true, hours: {from: 1060, to: 1122}}
+    expect(filmFrame('match-rest', 0, W).clock).toBe(1060); expect(filmFrame('match-rest', 5.5, W).clock).toBe(1122)
+    for (const nth of [0, 1]) for (const s of [0, 1, 2]) { const k = filmFrame('match-rest', [1, 3, 5][s]!, {...W, nth}).caption; if (k) for (const v of [hoodWord(k), (he as Record<string, string>)[k], (el as Record<string, string>)[k]]) { expect(v).toBeTruthy(); expect(v).not.toMatch(/\d/) } }
+    expect(filmFrame('match-rest', 1, {...W, nth: 2}).caption ?? null).toBeNull()
   })
 })
 

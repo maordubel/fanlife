@@ -25,7 +25,7 @@ import {PAPER_IDS, paperFor, paperOf, paperWords, type PaperId} from './paper/fi
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
 export type BridgeId = 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'day-turn' | 'later-turn' | MoodFilmId | 'act-child' | `paper-${PaperId}`
 /** the films of a night he lives in the stand (story/match-stays.ts): the last minutes, another goal of ours, the whistle by how it ended */
-export type MatchFilmId = 'closing-minutes' | 'goal-again' | 'whistle-won' | 'whistle-lost' | 'whistle-drew'
+export type MatchFilmId = 'closing-minutes' | 'goal-again' | 'whistle-won' | 'whistle-lost' | 'whistle-drew' | 'match-rest'
 export type FilmId = 'last-shot' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | MatchFilmId | 'cold-open' | 'first-arrival' | 'first-time' | WonFilmId | FirstFilmId | TurnFilmId | AnswerFilmId | BridgeId
 /** how a shot is taken: from the crane, on a dolly, close, long, a picture on the glass, or the SAME frame as an earlier shot (a match cut) */
 export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
@@ -282,7 +282,28 @@ const WHISTLE_DREW: Film = {
       return {cam: alongside(g, p, -2.8, -2.4, k), hero: {...p, face: g.listening ? f : mix(f, face(p, dad), e), pose: {mood: 'neutral', lookDown: g.small ? -0.4 : 0.05}}, other: {...dad, face: mix(f, face(dad, p), e), pose: {mood: 'warm', lookDown: g.small ? 0.35 : 0.05, gesture: k > 0.5 ? 'shrug' : null}}, more: kidThere(g, p, {mood: 'neutral'})} }},
   ],
 }
-export const MATCH_FILMS: ReadonlySet<FilmId> = new Set<FilmId>(['kick-off', 'the-goal', 'closing-minutes', 'goal-again', 'whistle-won', 'whistle-lost', 'whistle-drew'])
+/**
+ * The rest of a match whose last asked-for moment is behind him (story/next-up.ts → restOf): the evening comes down over the
+ * grass while they stand there, the whistle, and out through the passage with everybody. Nothing says how it ended: the match
+ * is an ordinary Saturday, and the picture is only that he stayed to the end of it (rule life-the-match-goes-on).
+ */
+export const REST_WHISTLE = 2.4
+const restLine = (n: 1 | 2 | 3) => (g: Geo): string | null => ((g.nth ?? 0) === 0 ? `film.rest.${n}` : (g.nth ?? 0) === 1 && n !== 2 ? `film.rest.again.${n}` : null)
+const MATCH_REST: Film = {
+  with: 'dad', after: null,
+  shots: [
+    // the light goes and nobody has moved: the lens lifts slowly behind the two of them until the whole ground is in it
+    {dur: REST_WHISTLE, cue: 'crowd', roar: 0.35, captionBy: restLine(1), clock: (k, g) => (g.hours ? mix(g.hours.from, g.hours.to, ease(k)) : undefined), at: (k, g) => { const p = g.H, by = add(p, g.r, 0.62), f = pitchward(g), sway = Math.sin(k * 5) * 0.14
+      return {cam: cam(add(add(p, g.u, mix(-2.9, -3.7, ease(k))), g.r, 0.3), mix(2.0, 2.7, ease(k)), add(p, g.u, 26), mix(-2.6, -4.4, ease(k)), g.tall ? 56 : 48), hero: {...p, face: f + sway, pose: {mood: 'worried', gesture: k > 0.55 ? 'hold' : null}}, other: {...by, face: f + sway, pose: {mood: 'worried'}}, more: kidThere(g, p, {mood: 'worried', lookDown: -0.4})} }},
+    // the whistle: two faces that have been holding their breath since somebody can remember
+    {dur: 1.6, cue: 'whistle', roar: 0.75, captionBy: restLine(2), clock: (_k, g) => g.hours?.to, at: (k, g) => { const p = g.H, by = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, Math.max(0, k - 0.3) * 2))
+      return {cam: cam(add(add(p, g.u, mix(2.5, 2.1, ease(k))), g.r, 0.31), g.small ? 1.4 : 1.7, add(p, g.r, 0.31), g.small ? 1.18 : 1.5, g.tall ? 54 : 40), hero: {...p, face: mix(f, face(p, by), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', lookDown: 0.05}}, other: {...by, face: mix(f, face(by, p), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', gesture: k > 0.45 ? 'shoulder' : null}}, more: kidThere(g, p, {mood: 'smile', lookDown: -0.3})} }},
+    // out with everybody, into the dark of the passage and the song in it
+    {dur: 1.9, cue: 'swell', roar: 0.4, captionBy: restLine(3), clock: (_k, g) => g.hours?.to, at: (k, g) => { const go = mix(-1.5, -3.8, k), p = add(g.H, g.u, go), by = add(p, g.r, 0.6), back = pitchward(g) + Math.PI
+      return {cam: cam(add(add(g.H, g.u, mix(0.15, -0.9, k)), g.r, 0.3), 1.55, add(add(g.H, g.u, -8), g.r, 0.3), 1.3, g.tall ? 52 : 44), hero: {...p, face: back, pose: {speed: 1.2, mood: 'smile'}}, other: {...by, face: back, pose: {speed: 1.2, mood: 'warm'}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: back, pose: {speed: 1.2, mood: 'smile'}}] : []} }},
+  ],
+}
+export const MATCH_FILMS: ReadonlySet<FilmId> = new Set<FilmId>(['kick-off', 'the-goal', 'closing-minutes', 'goal-again', 'whistle-won', 'whistle-lost', 'whistle-drew', 'match-rest'])
 
 /**
  * The picture under the cold open's two lines (`COLD_OPEN`, 2.6 s a line): Dad on his step with the radio, then the boy
@@ -669,7 +690,7 @@ const LAST_SHOT_FILM: Film = {
   ],
 }
 
-export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, ...TURN_SHOTS, ...ANSWER_FILMS, 'last-shot': LAST_SHOT_FILM, ...FIRST_FILMS, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'first-time': FIRST_TIME}
+export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, ...TURN_SHOTS, ...ANSWER_FILMS, 'last-shot': LAST_SHOT_FILM, ...FIRST_FILMS, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'match-rest': MATCH_REST, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, 'first-time': FIRST_TIME}
 export const FILM_IDS = Object.keys(FILMS) as FilmId[]
 /**
  * THE FILMS THAT ARE SHOWN (owner, 27.12.2026: every old transition film goes): the opening, the whistle and the goal of a

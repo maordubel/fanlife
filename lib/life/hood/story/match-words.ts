@@ -313,5 +313,10 @@ export const MATCH_FILM_WORDS: Record<string, string> = {
   'film.whistle.won': 'The whistle. Nobody goes home.',
   'film.whistle.lost': 'The whistle. The steps empty one by one.',
   'film.whistle.drew': 'The whistle. Some clap. Some look at their shoes.',
+  'film.rest.1': 'The rest of it goes by on your feet.',
+  'film.rest.2': 'The whistle. Nobody is in a hurry to leave.',
+  'film.rest.3': 'Out with everybody. The song goes on down the stairs.',
+  'film.rest.again.1': 'Your voice is gone before the match is.',
+  'film.rest.again.3': 'The whole passage tells it again, louder.',
   'film.goal-again.1': 'Again!',
 }
