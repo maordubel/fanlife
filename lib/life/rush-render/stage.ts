@@ -2593,16 +2593,18 @@ export function createStage(o: {/** the whole street is too much for this comput
           filmOn = who ? {who} : film.lens === 'close' && !near(hero.position) && roomAt(hmF, c.lx, c.lz) ? {who: null} : null }
         const him = filmOn?.who ? film.cast.find(a => a.who === filmOn!.who) : null, on = him ? {x: him.x, z: him.z, who: him.who as string | null} : filmOn && !filmOn.who ? {x: c.lx, z: c.lz, who: null} : null
         const H = on ? tmp3.set(on.x, hero.position.y, on.z).clone() : hero.position, chestY = on && !on.who ? H.y + c.ly : H.y + (child && !on ? 0.9 : 1.3), turn = (x: number, z: number, a: number) => { const dx = x - H.x, dz = z - H.z, cs = Math.cos(a), sn = Math.sin(a); return {x: H.x + dx * cs - dz * sn, z: H.z + dx * sn + dz * cs} }
+        // (a turn was given its place in the room with everybody in it: the lens stays where it was put, and looks where it was told: hood/turns.ts)
+        const placed = film.id.startsWith('turn-')
         if (film.cut) { let best = 0, bestK = -1
-          for (const a of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, Math.PI]) { const q = turn(c.x, c.z, a), k = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList).k
+          for (const a of placed ? [0] : [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, Math.PI]) { const q = turn(c.x, c.z, a), k = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList).k
             if (k > bestK + 0.08) { best = a; bestK = k } if (k >= 0.95) break }
           filmTurn = best }
         const q = turn(c.x, c.z, filmTurn), l = turn(c.lx, c.lz, filmTurn), A = armInFlat(hmF, {x: H.x, y: chestY, z: H.z}, {x: q.x, y: c.y, z: q.z}, flatWallList)
         // and it looks at HIM: in a room the picture is the boy, not the far side of a street that is not there
         const close = film.lens === 'close', ly = on && !on.who ? H.y + c.ly : H.y + (child && !on ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
-        c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
+        c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, ...(placed ? {lx: c.lx, ly: H.y + c.ly, lz: c.lz} : {lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04})} }
       // (a film that grows out of the game: its lens sets off from the picture he was playing in)
-      if (film.cut && film.glide && lensFam === 'street' && !hmF) { camPos.copy(prevPos); camLook.set(0, 0, -1).applyQuaternion(prevQ).multiplyScalar(12).add(prevPos); cam.fov = prevFov }
+      if (film.cut && film.glide && lensFam === 'street' && !hmF) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
       else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)

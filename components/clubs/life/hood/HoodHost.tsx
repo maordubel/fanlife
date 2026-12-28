@@ -27,7 +27,7 @@ import {canCome, COMES, comesStep, homeward, letGo, putBack, setOff, staysWith, 
 import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
-import {TURN_FILMS, TURN_SHOTS, turnRoom} from '@/lib/life/hood/turns'
+import {TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom} from '@/lib/life/hood/turns'
 import {guideFlag, guideNext, type GuideId} from '@/lib/life/hood/guide-first'
 import {WON_COUNT, wonAfter, wonFilm, wonRoom, saidOnly, type Won} from '@/lib/life/hood/triumph'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
@@ -1474,7 +1474,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void) => {
     const run = runRef.current!, id = TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
-    const room = id && filmCan() ? turnRoom(id, here, run.sim.heading, (x, z) => openGround(level, x, z)) : null
+    const room = id && filmCan() && TURN_HOME.includes(id) === !!(level.hood?.home && roomAt(level.hood.home, here.x, here.z)) ? turnRoom(id, here, run.sim.heading, (x, z) => openGround(level, x, z)) : null
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0

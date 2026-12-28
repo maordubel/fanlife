@@ -122,7 +122,7 @@ export const FIRST_WORDS: Record<string, string> = {
   'sp.loaf.road.1': 'One shot. The bread’s the *post*.',
   'sp.loaf.road.2': 'That’s *Mum’s* bread.',
   'sp.loaf.road.3': 'Then don’t hit the *post*.',
-  'sp.loaf.turn.1': 'Half a loaf. One bare *knee*.',
+  'sp.loaf.turn.1': 'Half a loaf. *Only* half.',
   'sp.loaf.turn.2': 'Mum doesn’t say a *word*.',
   'sp.left.turn.1': 'The big boy, *again*. Slow on his left.',
   'sp.left.turn.2': 'A boy pats his own calf. *There*.',
