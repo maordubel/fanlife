@@ -13,7 +13,7 @@ import type * as THREE from 'three'
 
 /** seconds (from, to): on a face while listening, while speaking, at a stranger; off it, the same three; a free man's look round */
 const HOLD = {hears: [2.6, 5.2], speaks: [1.6, 3.2], passes: [1.1, 2.6]} as const, OFF = {hears: [0.35, 0.9], speaks: [0.6, 1.4], passes: [2.6, 6.5]} as const, ROUND = [1.8, 4.6] as const
-export const GAZE = {near: 7.5, /** how far (radians) from where the scene turned him the face may be */ asked: 0.45, side: 1.15, up: 0.6, down: 0.75, eyeX: 0.42, eyeY: 0.3, dist: 15} as const
+export const GAZE = {near: 7.5, /** how far (radians) from where the scene turned him the face may be */ asked: 0.45, side: 1.15, up: 0.6, down: 0.75, eyeX: 0.42, eyeY: 0.3, /** a scene that lifts his eyes this much over the face means something else up there */ over: 0.28, dist: 15} as const
 type How = keyof typeof HOLD
 /** somebody who can be looked at */
 export type Face = {root: THREE.Object3D; /** he speaks now */ says: boolean; shown: boolean; /** the middle of his eyes in the world */ eyes(out: THREE.Vector3): THREE.Vector3}

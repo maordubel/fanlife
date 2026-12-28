@@ -85,6 +85,17 @@ describe('eyes that meet eyes', () => {
     expect(n).toBeGreaterThan(100); expect(up / n).toBeGreaterThan(0.7)
   })
   const face = (x: number, z: number, says = false): Face => { const root = new THREE.Object3D(); root.position.set(x, 0, z); root.updateMatrixWorld(true); return {root, says, shown: true, eyes: o => o.set(x, 1.6, z)} }
+  it('goes where the scene points him when nobody is there, or when it means the roof over their heads', async () => {
+    const [a, b] = await people(undefined, ['boy', 1.36], ['father', 1.4]), x = humanOf(a!)!; b!.position.set(0, 0, 4)
+    for (const [d, down, meets] of [[4, 0, true], [4, -0.4, false], [40, 0, false], [40, -0.25, false]] as const) { b!.position.z = d; b!.rotation.y = Math.PI; let on = 0, n = 0, out = 0, up = 0
+      for (let t = 0; t < 14; t += DT) { pose(a!, {speed: 0, gaze: true, lookDown: down}, t, DT); pose(b!, {speed: 0}, t, DT); a!.updateMatrixWorld(true); b!.updateMatrixWorld(true); if (t < 2) continue; n++; if (x.look!.on && x.look!.who) on++; out = Math.max(out, Math.abs(x.s.hy)); up = Math.max(up, Math.abs(x.s.hx - down)) }
+      if (meets) expect(on / n, `${d} ${down}`).toBeGreaterThan(0.5); else { expect(up, `${d} ${down} up`).toBeLessThan(0.03); expect(out, `${d} ${down} aside`).toBeLessThan(0.03) } }
+  })
+  it('keeps his feet and his eyes while a thing passes from hand to hand in a talk', async () => {
+    const [f] = await people(kerb, ['father', 1.78]); f!.position.set(0, KERB, 0.02); f!.rotation.y = Math.PI / 2; const reach = {x: 0.45, y: 1.1 + KERB, z: 0.02}
+    for (let t = 0; t < 2; t += DT) pose(f!, {speed: 0, palm: true, pass: true, reach}, t, DT)
+    for (const o of overs(f!)) expect(Math.abs(o), `${o}`).toBeLessThan(0.035)
+  })
   it('a stranger is looked at and let go; a last picture never looks away; whoever speaks is noticed first', () => {
     const me = new THREE.Object3D(), other = face(0, 3), L = newLook(3); let on = 0
     for (let t = 0; t < 60; t += DT) if (lookOn(L, [other], me, t, {yaw: 0, how: 'passes', fixed: false, free: false})) on++

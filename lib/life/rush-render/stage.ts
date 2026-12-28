@@ -2336,7 +2336,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (aside.size && !(af && arena)) { for (const [id, f] of aside) f.visible = !goneNow.includes(id); aside.clear() }
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
-    for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who || who.startsWith(c.who + '@'))
+    for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who || (who.startsWith(c.who + '@') && named.get(c.who) === f)) // (a friend has a small body and a grown one: the one he is now)
     if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
     if (!film && terraceHide) terraceHide = null
     if (film?.air) tickAir(film.air, film.cam, film.sec ?? 0); else if (filmAir) filmAir.root.visible = false
@@ -2375,8 +2375,10 @@ export function createStage(o: {/** the whole street is too much for this comput
         // (on the shoulder that is nearer, at its real height: aimed at the middle of a small one it lay on his cheek)
         const r = him ? p.reach === 'chest' ? {x: him.x, y: chest, z: him.z} : shoulderOf(him, heroBody(heroAgeNow()).height, a) : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
         // (a film's heights are over its own ground: the street's kerb under him is added)
-        const gy = stood.get(fig)?.y ?? fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
-        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, up(r) ?? null) /* (his shoulder too is over that ground: in the stand, two metres up, Dad went down on his heels to find it) */
+        const under = (f: THREE.Object3D) => stood.get(f)?.y ?? f.position.y, gy = under(fig), up = (q: import('../hood/film').FilmPoint | null | undefined, over = gy) => (q ? {x: q.x, y: q.y + over, z: q.z} : q)
+        // (what he reaches for stands on its own ground: one of them on the kerb and the other in the road)
+        const theirs = him ? under(hero) : kidA ? under(filmKid ?? fig) : gy
+        const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, up(r, theirs) ?? null) /* (his shoulder too is over that ground: in the stand, two metres up, Dad went down on his heels to find it) */
         // a cut opens on the pose the shot is in, never on the way to it from the last one
         if (cutNow) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
         pose(fig, fp, t, dt)
@@ -2404,6 +2406,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (troupe) for (const c of film.cast) if (c.who.startsWith('pal:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), key = `${c.who}@${b.child ? 'small' : 'grown'}`, tall = b.height * [1.02, 0.95, 1.05, 0.98][i % 4]!, top = [skin.p, BOYS[i % 4]!, BOYS[(i + 1) % 4]!, skin.p][i % 4]!; let g = named.get(key)
         if (!g) { g = sceneFig(c.who, b.cast, {top, pants: '#39414c', hair: HAIR[i % 3], height: tall, child: b.child, scarf: i % 2 ? scarfOf : null, pack: false, rank: 1, seed: 80 + i}, () => figOf({...heroOpts, kit: false, top, pants: '#39414c'}), b.child ? 'boy' : 'man'); g.visible = false; scene.add(g); named.set(key, g); filmExtras.set(key, g) }
         else if (film.cut && film.shot === 0) troupe.recast(g, b.cast, {height: tall, child: b.child})
+        const was = named.get(c.who); if (was && was !== g) was.visible = false
         named.set(c.who, g) }
       if (troupe) for (const c of film.cast) summon(c.who)
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
@@ -2481,7 +2484,7 @@ export function createStage(o: {/** the whole street is too much for this comput
           const tt = talkT, you: Mood = beat ? (tt < 1.7 ? 'surprised' : tt < 4.3 ? 'smile' : tt < 7 ? 'laugh' : 'proud') : talkDir.you ?? 'warm'
           const up = talkFace ? Math.atan2(talkFace.y - (child ? 1.12 : 1.55), Math.max(0.4, Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z))) : 0
           const hp = handPass.hands('hero')
-          pose(hero, {speed: 0, mood: you, gaze: !hp || hp.look < 0.5, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0) + (hp ? 0.6 * hp.look : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : hp ? null : vt?.hands ?? null, ...(hp ? {reach: hp.reach, reachL: hp.reachL, palm: true, grip: hp.grip} : {})}, t, dt)
+          pose(hero, {speed: 0, mood: you, gaze: !hp || hp.look < 0.5, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0) + (hp ? 0.6 * hp.look : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : hp ? null : vt?.hands ?? null, ...(hp ? {reach: hp.reach, reachL: hp.reachL, palm: true, pass: true, grip: hp.grip} : {})}, t, dt)
         } else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99

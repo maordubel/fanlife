@@ -20,13 +20,13 @@ export type FilmThing = {id: WonThing | 'kit' | 'packet' | /** the other game's 
 
 /** the first of its kind in his life: put on him (a shirt, a scarf), or held to his chest */
 export type Got = 'shirt' | 'scarf' | 'dear'
-type Row = {got?: Got; thing?: WonThing; pals?: number; mood?: WonMood; first?: string; line?: string; /** only this way he went has it */ way?: string; /** it is shown before that evening's match, not after it */ before?: true; /** only this answer to the turn has it */ choice?: string}
+type Row = {got?: Got; thing?: WonThing; pals?: number; mood?: WonMood; first?: string; line?: string; /** only this way he went has it */ way?: string; /** it is shown before that evening's match, not after it */ before?: true; /** only this answer to the turn has it */ choice?: string; /** the job itself ended without him in it: nobody comes running */ unless?: readonly [flag: string, value: string]}
 /** the successes with something to show for them, or with friends to show it to */
 export const WON: Readonly<Record<string, Row>> = {
   // childhood
   'open-radio': {thing: 'aerial'}, 'open-wall': {mood: 'cheer', pals: 2}, 'first-noise': {thing: 'scarf', got: 'scarf'}, 'half-a-loaf': {}, 'm02-left-foot': {thing: 'ball', mood: 'cheer', pals: 3},
   'old-photo': {thing: 'photo'}, 'six-short': {thing: 'shirt', got: 'shirt'}, 'f01-drawer': {thing: 'photo', got: 'dear'}, 'f02-colour': {thing: 'scarf'}, 'lost-ball': {thing: 'ball', mood: 'cheer', pals: 2},
-  'm05-gold': {thing: 'card'}, 'm06-double-knot': {thing: 'boots', mood: 'cheer', pals: 2}, 'the-way-in': {thing: 'stub', got: 'dear'}, 'monday-colours': {mood: 'cheer', pals: 3}, 'the-window': {thing: 'ball', pals: 2},
+  'm05-gold': {thing: 'card'}, 'm06-double-knot': {thing: 'boots', mood: 'cheer', pals: 2}, 'the-way-in': {thing: 'stub', got: 'dear'}, 'monday-colours': {mood: 'cheer', pals: 3, unless: ['act:colours:lit', 'none']}, 'the-window': {thing: 'ball', pals: 2},
   'missing-square': {thing: 'book', pals: 2}, 'm04-last-square': {thing: 'card', mood: 'cheer', pals: 3}, 'the-banner': {thing: 'banner', mood: 'cheer', pals: 3, before: true}, 'the-photo': {thing: 'photo', pals: 2}, 'the-box': {thing: 'box', got: 'dear'},
   'kit-albums': {thing: 'book', pals: 1}, 'kit-practice-shirt': {thing: 'shirt', pals: 2}, 'train-third-run': {thing: 'ball', mood: 'cheer', pals: 2}, 'train-two-names': {thing: 'note', mood: 'cheer', pals: 2}, 'm08-dust-pitch': {thing: 'ball', pals: 2},
   'cup-school-bag': {pals: 2}, 'f07-holder': {thing: 'book', pals: 1}, 'radio-aerial': {thing: 'aerial'}, 'hta-how-many': {thing: 'stub', pals: 2}, 'hpt-scarf': {thing: 'scarf'}, 'pao-first-to-see': {thing: 'newspaper'},
@@ -46,13 +46,14 @@ export const WON: Readonly<Record<string, Row>> = {
 /** what it cost is what it is about: nobody lifts his arms here, whatever the night was */
 export const QUIET: ReadonlySet<string> = new Set(['the-steps', 'stand-through-it', 'gang-after-loss', 'raj-after-a-loss', 'the-drift', 'the-far-job', 'the-empty-seat', 'dads-last-away', 'dads-cupboard', 'dads-stories', 'other-half', 'grounded', 'the-only-bus', 'f12-face', 'handed-on', 'the-shutters', 'hall-last-hands', 'the-news', 'badge-duty', 'scout-bad-day', 'rubber-band'])
 
-export type WonAsk = {id: string; kind: string; way: string; choice: string | null; /** its last line, in the player's language: said by somebody (in quotes), or a caption about it */ said: string | undefined; tall: number; /** its match is still to be played, or has just been lived: that night has its own films (match-stays.ts) */ night: boolean; /** how many have been shown (the pictures take turns) */ nth: number}
+export type WonAsk = {id: string; kind: string; way: string; choice: string | null; /** its last line, in the player's language: said by somebody (in quotes), or a caption about it */ said: string | undefined; tall: number; /** its match is still to be played, or has just been lived: that night has its own films (match-stays.ts) */ night: boolean; /** how many have been shown (the pictures take turns) */ nth: number; /** what his life holds by then */ flags?: Readonly<Record<string, unknown>>}
 /** what is shown after this success; null: nothing (a job of the week, a preparation, a line nobody says) */
 export function wonAfter(a: WonAsk): Won | null {
   if (a.kind === 'standing') return null
   const row0 = WON[a.id], row = row0 && (!row0.way || row0.way === a.way) && (!row0.choice || row0.choice === a.choice) ? row0 : null
   // (what he went for and did not bring is not shown, and nobody talks of it as if he had)
   if ((row0 && !row) || (a.night && !row0?.before)) return null
+  if (row?.unless && a.flags?.[row.unless[0]] === row.unless[1]) return null
   const line = row?.line ?? `story.m.${a.id}.done`
   if (!row?.line && !/^[“«„"]/.test(a.said ?? '')) return null
   const mood: WonMood = QUIET.has(a.id) ? 'quiet' : row?.mood ?? 'warm', thing = row?.thing ?? null

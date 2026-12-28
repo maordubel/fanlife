@@ -247,10 +247,6 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'dads-stories', when: s => tallyOf(s.flags['club:road']).w >= 3, key: 'story.mem.cafe.road'},
   {mission: 'the-older-lot', when: s => tallyOf(s.flags['club:quiz']).w >= 3, key: 'story.mem.cafe.buzzer'},
   {mission: 'handed-on', when: s => tallyOf(s.flags['club:paper']).w >= 3, key: 'story.mem.cafe.string'},
-  // the yard on a Monday (acts3d/colours.ts): two years on, the little one on the corner was in it
-  {mission: 'lead-the-way', when: is('act:colours:lit', 'wall'), key: 'story.mem.colours.wall'},
-  {mission: 'lead-the-way', when: is('act:colours:lit', 'half'), key: 'story.mem.colours.half'},
-  {mission: 'lead-the-way', when: is('act:colours:lit', 'few'), key: 'story.mem.colours.few'},
   // the fogged window (acts3d/fogged.ts): thirty years on it is his father who sits by it
   {mission: 'dads-last-away', when: s => ['all', 'some', 'one', 'apart'].includes(String(s.flags['act:fogged:how'])), key: 'story.mem.fogged.two'},
   {mission: 'dads-last-away', when: is('act:fogged:how', 'quiet'), key: 'story.mem.fogged.quiet'},
@@ -335,6 +331,11 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...CANON_AFTER,
   ...GOLD_AFTER,
   // the wall, the club's own chapter and the club's kept thing come back (payoff.ts)
+  // the yard on a Monday (acts3d/colours.ts): two years on, the little one on the corner was in it (after
+  // what he did alone at that gate at eight: that one is said nowhere else)
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'wall'), key: 'story.mem.colours.wall'},
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'half'), key: 'story.mem.colours.half'},
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'few'), key: 'story.mem.colours.few'},
   ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'

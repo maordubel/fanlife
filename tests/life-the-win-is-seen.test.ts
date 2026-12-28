@@ -10,6 +10,9 @@ const ask = (id: string, o: Partial<Parameters<typeof wonAfter>[0]> = {}) => { c
 const world = (w: Won, o: Partial<FilmWorld> = {}): FilmWorld => ({won: w, by: 'mate', hero: {x: 4, z: -10}, who: {x: 5.2, z: -10}, toward: {x: 4, z: -20}, tall: true, small: w.tall < 1.5, ...o})
 
 describe('LIFE · after it worked, he is seen having it (rule life-the-win-is-seen)', () => {
+  it('nobody comes running when he never held his up on the Monday', () => {
+    expect(ask('monday-colours', {flags: {'act:colours:lit': 'none'}})).toBeNull(); expect(ask('monday-colours', {flags: {'act:colours:lit': 'few'}})?.pals).toBe(3); expect(ask('monday-colours')).not.toBeNull()
+  })
   it('every row and every quiet one is a mission, and what he shows has a form', () => {
     const ids = new Set(MISSIONS.map(m => m.id))
     for (const [id, r] of Object.entries(WON)) { expect(ids.has(id), id).toBe(true); const m = MISSIONS.find(q => q.id === id)!

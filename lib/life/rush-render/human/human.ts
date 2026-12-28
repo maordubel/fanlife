@@ -1348,14 +1348,21 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   const idleDown = !idleK ? 0 : (idleK === 'watch' ? 0.42 * idleBeat(tb, phase0, 9, 0.22) : idleK === 'camera' ? -0.05 : IDLE_DOWN[idleK] ?? 0) * still
   let wantY = clamp(st.lookY ?? 0, -1.25, 1.25), wantX = clamp((st.lookDown ?? 0) + idleDown, -0.6, 0.7)
   // whom he looks at, and for how long (gaze.ts): an act's people, a held face and a lens that waits for his eyes are directed already
-  const LK = h.look, says = talking || (st.speak ?? 0) > 0.05, directed = st.palm || (st.lookDown ?? 0) > 0.12 || st.eyeX !== undefined || st.eyeY !== undefined || h.o.hero && HELD_FACE.left > 0 || !!st.cycle || st.ride || !!st.stumble || cheer
+  const LK = h.look, says = talking || (st.speak ?? 0) > 0.05, staged = !!st.palm && !st.pass, directed = staged || (st.lookDown ?? 0) > 0.12 || st.eyeX !== undefined || st.eyeY !== undefined || h.o.hero && HELD_FACE.left > 0 || !!st.cycle || st.ride || !!st.stumble || cheer
   if (h.self) h.self.says = says
-  const sees = !!LK && !!h.faces && !directed && h.dist < GAZE.dist, met = sees && !LK.on, on = sees && lookOn(LK, h.faces!, h.root, t, {yaw: st.gaze ? wantY : null, how: says ? 'speaks' : st.talk || (h.o.rank ?? 2) <= 1 || h.dist < 0 ? 'hears' : 'passes', fixed: !!st.awake || !!h.o.hero || !live,
+  const sees = !!LK && !!h.faces && !directed && h.dist < GAZE.dist, met = sees && !LK.on, found = sees && lookOn(LK, h.faces!, h.root, t, {yaw: st.gaze ? wantY : null, how: says ? 'speaks' : st.talk || (h.o.rank ?? 2) <= 1 || h.dist < 0 ? 'hears' : 'passes', fixed: !!st.awake || !!h.o.hero || !live,
     free: !h.o.hero && !gest && !upName && !st.busy && !st.lookY && !st.lookDown && !idleDown && run < 0.3 && kneel < 0.05})
-  if (on && Number.isFinite(LK.who!.eyes(THERE).x)) { eyesOf(h, v1); /* (a face that is nowhere is looked at by nobody: one broken body never breaks another) */ v1.subVectors(THERE, v1); const far = Math.hypot(v1.x, v1.z), m = h.root.matrixWorld.elements, a = Math.atan2(v1.x, v1.z) - Math.atan2(m[8]!, m[10]!)
-    wantY = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.2, 1.2) * 0.92; if ((st.lookDown ?? 0) <= 0) wantX = clamp(Math.atan2(-v1.y, Math.max(0.3, far)), -GAZE.up, GAZE.down) * 0.92
+  // (a face that is nowhere is looked at by nobody: one broken body never breaks another; and a scene that lifts his eyes well over
+  //  that face, to a roof or a lens, is asking for the roof)
+  let seen = sees && !!LK!.who && Number.isFinite(LK!.who.eyes(THERE).x), high = 0
+  if (seen) { eyesOf(h, v1); v1.subVectors(THERE, v1); high = Math.atan2(-v1.y, Math.max(0.3, Math.hypot(v1.x, v1.z))); if ((st.lookDown ?? 0) < Math.min(-0.15, high - GAZE.over)) seen = false }
+  const on = found && seen
+  if (on) { const m = h.root.matrixWorld.elements, a = Math.atan2(v1.x, v1.z) - Math.atan2(m[8]!, m[10]!)
+    wantY = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.2, 1.2) * 0.92; if ((st.lookDown ?? 0) <= 0) wantX = clamp(high, -GAZE.up, GAZE.down) * 0.92
     if (met && live && Math.abs(wantY - S.hy) > 0.35) S.blink = Math.min(S.blink, 0.02) }
-  else if (sees && LK.asked) { const back = says || (h.o.rank ?? 2) <= 1 || h.dist < 0; wantY = back ? clamp(wantY + LK.ax * 0.3, -1.2, 1.2) : 0; wantX += back ? LK.ay * 0.35 : 0 }
+  // off a face for a moment: only where there is one (told to look somewhere, with nobody there, he looks there)
+  const aside = seen && !found && LK!.asked
+  if (aside) { const back = says || (h.o.rank ?? 2) <= 1 || h.dist < 0; wantY = back ? clamp(wantY + LK!.ax * 0.3, -1.2, 1.2) : 0; wantX += back ? LK!.ay * 0.35 : 0 }
   S.hy += (wantY - S.hy) * ez(5.5); S.hx += (wantX - S.hx) * ez(5)
   const micro = (st.gaze ? 0.3 : 1) * still
   const nod = gest === 'nod' ? Math.sin(S.gT * 7.5) * 0.16 * Math.exp(-S.gT * 0.8) + 0.02 : 0
@@ -1409,8 +1416,8 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (on) { // the two eyes finish what the head began, each from its own place, with the small moves of eyes that read a face
     const E = LK!.e, near = Math.min(1, 0.9 / Math.max(0.3, THERE.distanceTo(eyesOf(h, v2)))), k = ez(24)
     for (const [e, i] of EYES) { eyeOn(h, e, THERE, TWO); E[i] = E[i]! + (clamp(TWO.x + S.sy * 0.18 * near, -GAZE.eyeY, GAZE.eyeY) - E[i]!) * k; E[i + 1] = E[i + 1]! + (clamp(TWO.y + S.sx * 0.24 * near, -GAZE.eyeX, GAZE.eyeX) - E[i + 1]!) * k; turn(h, e, E[i]!, E[i + 1]!, 0) }
-  } else { const away = sees && LK.asked, k = ez(16)
-    for (const [e, i] of EYES) { if (LK) { LK.e[i] = LK.e[i]! + ((away ? clamp(ey + LK.ay, -GAZE.eyeY, GAZE.eyeY) : ey) - LK.e[i]!) * k; LK.e[i + 1] = LK.e[i + 1]! + ((away ? clamp(ex + LK.ax, -GAZE.eyeX, GAZE.eyeX) : ex) - LK.e[i + 1]!) * k; turn(h, e, LK.e[i]!, LK.e[i + 1]!, 0) } else turn(h, e, ey, ex, 0) } }
+  } else { const k = ez(16)
+    for (const [e, i] of EYES) { if (LK) { LK.e[i] = LK.e[i]! + ((aside ? clamp(ey + LK.ay, -GAZE.eyeY, GAZE.eyeY) : ey) - LK.e[i]!) * k; LK.e[i + 1] = LK.e[i + 1]! + ((aside ? clamp(ex + LK.ax, -GAZE.eyeX, GAZE.eyeX) : ex) - LK.e[i + 1]!) * k; turn(h, e, LK.e[i]!, LK.e[i + 1]!, 0) } else turn(h, e, ey, ex, 0) } }
 
   for (const l of h.lap) l.inf[l.i] = l.inf[l.i]! + ((sit ? 1 : 0) - l.inf[l.i]!) * ez(6)
   skirtStep(h, sit)
@@ -1430,7 +1437,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
     if (!st.ride && !(wired && HELD_FACE.eyes)) { REACHES.r = R ? h.model.worldToLocal(REACH_R.set(R.x, R.y, R.z)) : null; REACHES.l = L ? h.model.worldToLocal(REACH_L.set(L.x, L.y, L.z)) : null
       if (REACHES.r || REACHES.l || h.toward!.w > 0) goToward(rig, h.toward!, REACHES, h.stance!.w > 0.6 ? h.stance! : null, !!sit, dt, live, st.palm ? 0.6 * rig.A.hand : 0) }
     if (sit && !st.ride) { const down = h.acts.get('sit.full')?.w ?? 0; if (down > 0.6) seatFeet(rig, (down - 0.6) / 0.4) }
-    if (h.floor && h.dist < SOLE.near) { footGround(rig, h.ground!, h.floor, !st.palm && !sit && kneel < 0.05 && !kickClip && !h.root.userData.hop && !h.root.userData.noFloor && h.root.userData.seatY === undefined, moving > 0.25, dt, live); if (h.lap.length) skirtStep(h, sit) }
+    if (h.floor && h.dist < SOLE.near) { footGround(rig, h.ground!, h.floor, !staged && !sit && kneel < 0.05 && !kickClip && !h.root.userData.hop && !h.root.userData.noFloor && h.root.userData.seatY === undefined, moving > 0.25, dt, live); if (h.lap.length) skirtStep(h, sit) }
     // what the arms are doing: a gesture's own pose, then his idle's, then what his standing clip was drawn as
     const calm = still > 0.4 && !sit && !kneel
     let hold: HoldName | undefined = gest ? GEST_HOLD[gest] : idleK && calm ? IDLE_HOLD[idleK] : calm && !upName && !talking && !st.busy ? CLIP_HOLD[idleName] : undefined
