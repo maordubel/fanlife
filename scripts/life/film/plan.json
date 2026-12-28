@@ -1,4 +1,5 @@
-{"people": 52265610129, "town": 52256071927, "shots": [
+{"people": 52265610129, "town": 52256071927,
+ "shots": [
   {"shot": "h1994", "wide": 1, "from": 11, "to": 111, "parts": 10, "samples": 12},
   {"shot": "hall", "wide": 1, "from": 60, "to": 128, "parts": 7, "samples": 12},
   {"shot": "h2026", "wide": 1, "from": 0, "to": 100, "parts": 10, "samples": 12},
