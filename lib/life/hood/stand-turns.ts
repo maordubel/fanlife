@@ -10,8 +10,8 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, flow, mix, tallOf} from './triumph'
 
-export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends' | 'turn-place' | 'turn-hat' | 'turn-stray' | 'turn-saw' | 'turn-loo' | 'turn-cough' | 'turn-next'
-export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends', 'turn-place', 'turn-hat', 'turn-stray', 'turn-saw', 'turn-loo', 'turn-cough', 'turn-next']
+export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends' | 'turn-place' | 'turn-hat' | 'turn-stray' | 'turn-saw' | 'turn-loo' | 'turn-cough' | 'turn-next' | 'turn-early' | 'turn-wave'
+export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends', 'turn-place', 'turn-hat', 'turn-stray', 'turn-saw', 'turn-loo', 'turn-cough', 'turn-next', 'turn-early', 'turn-wave']
 /** the night's own words name him: with anybody else beside him it is told, not seen */
 export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad', 'turn-place': 'neighbour', 'turn-saw': 'dad', 'turn-next': 'dad'}
 /** how far back from the barrier he stands for it, metres: somebody comes between them and the grass */
@@ -211,11 +211,41 @@ const NEXT: readonly Shot[] = [
       more: [{...man(g, 'man:1', 3.7 + 1.4 * k, 0.05, 1, {speed: 0.9, mood: 'neutral'})}, {...man(g, 'man:0', -3.5 - 1.4 * k, 0.05, -1, {speed: 0.9, mood: 'neutral'})}]} }},
 ]
 
+/* ── the third row comes in early, and the song falls over ── */
+/** the lens looks along the step, so they stand one behind the other on a tall glass and he is the nearest of them */
+export const along = (g: Geo, b: number, s: number, y: number, side: number, ly: number, fov = 60): FilmCam => behind(g, b, s, y, 0, side, ly, fov)
+/** the three along the step from him: how far, and how tall they are */
+export const SONG_ROW: readonly {who: string; a: number; d: number; tall: number}[] = [{who: 'man:0', a: -0.95, d: 0.12, tall: 1.77}, {who: 'man:3', a: -2.25, d: 0.34, tall: 1.77}, {who: 'man:1', a: -1.75, d: -0.34, tall: 1.8}]
+const EARLY: readonly Shot[] = [
+  {dur: 2.3, glide: true, cue: 'swell', roar: 0.75, caption: 'sp.md14-three-rows.turn.1', at: (k, g) => { const e = ease(k), beat = (o: number) => 0.5 + 0.5 * Math.sin(k * 22 + o)
+    return {cam: along(g, mix(2.6, 2.0, e), mix(0.7, 1.7, e), mix(1.6, 1.52, e), mix(-0.2, -0.75, e), mix(1.0, 1.18, e)), hero: his(g, 0, {mood: 'laugh', joy: 0.8, celebrate: true, speak: 0.7 * beat(2)}), other: by(g, 0, {mood: 'laugh', joy: 0.8, celebrate: true, speak: 0.7 * beat(1)}),
+      more: SONG_ROW.map((m, i) => man(g, m.who, m.a, m.d, 0, {mood: 'laugh', joy: 0.8, celebrate: true, speak: i === 2 ? (k > 0.45 ? 1 : 0) : 0.7 * beat(i)}))} }},
+  {dur: 1.9, glide: true, cue: 'crowd-hush', roar: 0.3, caption: 'sp.md14-three-rows.turn.2', at: (k, g) => { const e = ease(k)
+    return {cam: along(g, mix(2.0, 1.8, e), mix(1.7, 1.85, e), 1.52, mix(-0.75, -0.8, e), 1.18), hero: his(g, 0, {mood: k > 0.4 ? 'worried' : 'laugh', joy: 0.8 * (1 - e), celebrate: k < 0.45}), other: by(g, 0, {mood: k > 0.4 ? 'worried' : 'laugh', joy: 0.6 * (1 - e), celebrate: k < 0.5}),
+      more: SONG_ROW.map((m, i) => man(g, m.who, m.a, m.d, 0, {mood: i === 2 ? 'surprised' : k > 0.5 ? 'neutral' : 'laugh', joy: 0.8 * (1 - e), celebrate: k < 0.25 + i * 0.2, speak: i === 2 ? (k < 0.3 ? 1 : 0) : k < 0.35 ? 0.6 : 0}))} }},
+  {dur: 2.4, glide: true, roar: 0.1, caption: 'sp.md14-three-rows.turn.3', at: (k, g) => { const T = tallOf(g), e = ease(k), H = headOf(g.H, T)
+    return {cam: along(g, mix(1.8, 1.62, e), mix(1.85, 1.95, e), 1.52, -0.8, mix(1.18, 1.22, e)), hero: his(g, -0.6 * ease((k - 0.5) / 0.3), {mood: k > 0.45 ? 'surprised' : 'worried', look: k > 0.55 ? headOf(add(add(g.H, g.a, SONG_ROW[0]!.a), g.d, SONG_ROW[0]!.d), 1.77) : null}), other: by(g, -0.8 * ease((k - 0.35) / 0.3), {mood: 'neutral', look: k > 0.4 ? H : null}),
+      // one after another, and the one who did it last of all
+      more: SONG_ROW.map((m, i) => { const t = ease((k - 0.05 - i * 0.15) / 0.25); return man(g, m.who, m.a, m.d, t, {mood: i === 2 ? 'worried' : 'neutral', look: t > 0.4 ? H : null}) })} }},
+]
+
+/* ── the biggest of them turns round, still singing, and waves with his whole arm ── */
+export const BIG_AT = {a: -1.2, d: 0.05}, BIG = 1.86
+const WAVE: readonly Shot[] = [
+  {dur: 2.4, glide: true, cue: 'swell', roar: 0.8, caption: 'sp.ul01-wrong-song.turn.1', at: (k, g) => { const e = ease(k), t = ease((k - 0.35) / 0.4)
+    return {cam: along(g, mix(2.6, 1.9, e), mix(0.7, 1.75, e), mix(1.6, 1.5, e), mix(-0.2, -0.65, e), mix(1.0, 1.22, e)), hero: his(g, 0, {mood: 'smile'}), other: by(g, 0, {mood: 'smile', joy: 0.4}),
+      more: [man(g, 'big', BIG_AT.a, BIG_AT.d, t, {mood: 'laugh', joy: 1, celebrate: k < 0.5, speak: 0.9, look: t > 0.6 ? headOf(g.H, tallOf(g)) : null}), man(g, 'man:1', -2.2, 0.4, 0, {mood: 'laugh', joy: 1, celebrate: true, speak: 0.8})]} }},
+  {dur: 2.6, glide: true, roar: 0.7, caption: 'sp.ul01-wrong-song.turn.2', at: (k, g) => { const e = ease(k), at = add(add(g.H, g.a, BIG_AT.a), g.d, BIG_AT.d), w = Math.sin(k * 14), f = facing(g, 1), c = add(add(at, {x: Math.sin(f), z: Math.cos(f)}, 0.24 + 0.14 * w), g.d, -0.3), up = ease(k / 0.2)
+    return {cam: along(g, mix(1.9, 1.7, e), mix(1.75, 1.85, e), 1.5, mix(-0.65, -0.62, e), mix(1.22, 1.26, e)), hero: his(g, -0.7 * ease((k - 0.2) / 0.3), {mood: 'surprised', look: k > 0.25 ? headOf(at, BIG) : null}), other: by(g, 0, {mood: 'smile', joy: 0.4}),
+      more: [man(g, 'big', BIG_AT.a, BIG_AT.d, 1, {mood: 'laugh', joy: 1, speak: 0.8, look: headOf(g.H, tallOf(g)), [handBy(f, at, add(at, g.d, -1))]: at3(c, mix(1.1, 1.62 + 0.2 * w, up)), grip: 0.2}), man(g, 'man:1', -2.2, 0.4, 0, {mood: 'laugh', joy: 1, celebrate: true, speak: 0.8})]} }},
+]
+
 export const STAND_SHOTS: Readonly<Record<StandTurnId, Film>> = {
   'turn-place': {with: 'dad', after: null, shots: flow(PLACE)}, 'turn-kick': {with: 'dad', after: null, shots: flow(KICK)}, 'turn-word': {with: 'dad', after: null, shots: flow(WORD)}, 'turn-tall': {with: 'dad', after: null, shots: flow(TALL)}, 'turn-rows': {with: null, after: null, shots: flow(ROWS)},
   'turn-coat': {with: 'dad', after: null, shots: flow(COAT)}, 'turn-rise': {with: 'dad', after: null, shots: flow(RISE)}, 'turn-button': {with: 'dad', after: null, shots: flow(BUTTON)}, 'turn-ends': {with: 'dad', after: null, shots: flow(ENDS)},
   'turn-hat': {with: 'dad', after: null, shots: flow(HAT)}, 'turn-stray': {with: 'mate', after: null, shots: flow(STRAY)}, 'turn-saw': {with: 'dad', after: null, shots: flow(SAW)}, 'turn-loo': {with: 'dad', after: null, shots: flow(LOO)},
   'turn-cough': {with: 'neighbour', after: null, shots: flow(COUGHED)}, 'turn-next': {with: 'dad', after: null, shots: flow(NEXT)},
+  'turn-early': {with: 'mate', after: null, shots: flow(EARLY)}, 'turn-wave': {with: 'mate', after: null, shots: flow(WAVE)},
 }
 export {by, headOf, his, man}
 

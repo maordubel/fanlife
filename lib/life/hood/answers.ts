@@ -6,7 +6,7 @@
  */
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
-import {OLD_A, scarfUp, placed, behind, beside, besideTall, chestOf, facing, handBy, hatAt, hatOn, headOf, holds, hop, hush, MAN, sip, strayAt, tugging} from './stand-turns'
+import {along, BIG, OLD_A, SONG_ROW, scarfUp, placed, behind, beside, besideTall, chestOf, facing, handBy, hatAt, hatOn, headOf, holds, hop, hush, MAN, sip, strayAt, tugging} from './stand-turns'
 import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
@@ -309,6 +309,24 @@ const SHOTS = {
   // up again, higher: the man behind has two hands, and nothing to do with them
   'turn-cough/shrug': done('turn-cough', 2.4, (p, k, g) => { const T = tallOf(g), M = who(p, 'man:5'), t = ease((k - 0.18) / 0.35), q = -1.75 * (1 - t)
     return {thing: {id: 'scarf', up: 0}, hero: does(p.hero, {mood: 'smile', joy: 0.8, look: k < 0.2 ? headOf(M, 1.83) : null, bend: k < 0.2 ? 0.05 : 0, speak: k > 0.6 ? 0.6 : 0, ...scarfUp(g, g.H, q, mix(0.86, 1.2, t), 0.27, 0.1)}, {face: facing(g, q)}), more: put(p, does(M, {mood: k > 0.4 ? 'worried' : 'neutral', gesture: k > 0.45 ? 'shrug' : null, look: at3(g.H, 1.2 * T), lookDown: 0}))} }, {roar: 0.55}),
+
+  /* the song that fell over */
+  // a hand in the air: wait for them. And they finish it, and it holds
+  'turn-early/finish': done('turn-early', 2.5, (p, k, g) => { const T = tallOf(g), f = facing(g, -0.75), up = ease(k / 0.25), n = {x: Math.sin(f), z: Math.cos(f)}, on = k > 0.45
+    return {cam: swing(p.cam, along(g, 1.8, 2.0, 1.56, -0.8, 1.18), k / 0.8), hero: does(p.hero, {mood: on ? 'smile' : 'neutral', joy: 0.5, look: headOf(who(p, 'man:1'), 1.8), handR: k < 0.6 ? at3(add(g.H, n, 0.2), mix(0.7, 1.2, up) * T) : null, grip: 0}, {face: f}), other: does(p.other, {mood: 'smile', joy: 0.5}),
+      more: SONG_ROW.reduce<FilmFrame['more']>((all, m, i) => all!.map(q => (q.who === m.who ? does(q, {mood: on ? 'laugh' : 'neutral', joy: 0.8, look: null, speak: i === 2 ? (k > 0.25 ? 0.9 : 0) : on ? 0.7 : 0, celebrate: i === 2 ? k > 0.3 : k > 0.6}, {face: i === 2 ? round(q.face, facing(g, 0), ease((k - 0.1) / 0.3)) : round(q.face, facing(g, 0), ease((k - 0.5) / 0.35))}) : q)), p.more)} }, {roar: 0.5, cue: 'swell'}),
+  // both arms up, and the next one is on before anybody can be sorry for this one
+  'turn-early/cut': done('turn-early', 2.4, (p, k, g) => { const t = ease(k / 0.3), row = SONG_ROW.map(m => m.who)
+    return {cam: swing(p.cam, along(g, 2.15, 2.0, 1.66, -0.7, 1.12), k / 0.7), hero: does(p.hero, {mood: 'laugh', joy: 1, look: null, celebrate: k > 0.12, speak: k > 0.15 ? 1 : 0}, {face: facing(g, -0.75 * (1 - t))}), other: does(p.other, {mood: 'laugh', joy: 1, look: null, celebrate: k > 0.35, speak: k > 0.35 ? 0.8 : 0}, {face: round(p.other.face, facing(g, 0), ease((k - 0.2) / 0.3))}),
+      more: p.more!.map(q => { const i = row.indexOf(q.who), s = 0.3 + i * 0.12; return i < 0 ? q : does(q, {mood: 'laugh', joy: 1, look: null, celebrate: k > s + 0.1, speak: k > s ? 0.8 : 0}, {face: round(q.face, facing(g, 0), ease((k - s) / 0.25))}) })} }, {roar: 0.85, cue: 'swell'}),
+
+  /* come, he waves */
+  // he looks at him, his arms by his sides, and his mouth stays shut. The big one shrugs, and sings on
+  'turn-wave/crew': done('turn-wave', 2.4, (p, k, g) => { const B = who(p, 'big'), T = tallOf(g)
+    return {hero: does(p.hero, {mood: 'neutral', look: headOf(B, BIG), speak: 0}, {face: facing(g, -0.85)}), more: put(p, does(B, {mood: k > 0.35 ? 'smile' : 'laugh', joy: 0.6, look: k < 0.75 ? headOf(g.H, T) : null, handR: null, handL: null, gesture: k > 0.35 && k < 0.75 ? 'shrug' : null, speak: k > 0.7 ? 0.8 : 0}, {face: round(B.face, facing(g, 0.35), ease((k - 0.7) / 0.3))}))} }, {roar: 0.7}),
+  // his back to him, and the green in front
+  'turn-wave/others': done('turn-wave', 2.4, (p, k, g) => { const B = who(p, 'big'), t = ease((k - 0.05) / 0.4), low = ease((k - 0.35) / 0.3)
+    return {cam: swing(p.cam, along(g, 1.85, 1.7, 1.42, -0.55, 1.18), k / 0.8), hero: does(p.hero, {mood: 'neutral', look: null, lookDown: 0.06}, {face: facing(g, mix(-0.85, 0.12, t))}), more: put(p, does(B, {mood: low > 0.5 ? 'neutral' : 'laugh', joy: 0.8 * (1 - low), speak: low > 0.5 ? 0 : 0.7, handR: null, handL: null, look: headOf(g.H, tallOf(g))}))} }, {roar: 0.6}),
 
   /* the same place */
   // a hand on it
