@@ -11,17 +11,19 @@ import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {ahead, laterAt} from './dayTurn'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 
-export const MOOD_IDS = ['later-mavro', 'later-sunny'] as const
+export const MOOD_IDS = ['later-mavro', 'later-leah', 'later-sunny', 'later-seeds'] as const
 export type MoodFilmId = (typeof MOOD_IDS)[number]
 export const isMood = (id: string): id is MoodFilmId => (MOOD_IDS as readonly string[]).includes(id)
 /** what the close thing is doing in this frame (rush-render/moodThing.ts draws it into the palms as they are) */
 export type MoodNow = {/** the packet in his left hand, one cigarette drawn out of it (0 … 1) and then between his lips */ of: 'mavro'; drawn: number; lips: boolean; /** the match in his right hand burns this high */ flame: number; /** the end of it glows */ ember: number; /** what he breathes out (0 … 1 of its way) */ puff: number}
   | {/** the bottle in his left hand, the opener in his right on its cap */ of: 'sunny'; /** how far the lever has gone (0 … 1) */ lever: number; /** the cap is off, and this far on its way */ off: number; /** the bottle's own breath */ mist: number; /** his right hand has nothing in it any more */ away: boolean}
+  | {/** two bottles: both in his friend's hands, then one with each of them */ of: 'leah'; mine: boolean; /** they drink */ sip: boolean}
+  | {/** the bag in his left hand; one seed between his fingers; it has cracked, and its shell is this far on its way down */ of: 'seeds'; seed: boolean; fall: number}
 
-/** who does it: one of the men of the street (stage.ts → summon), in nobody's colours */
-export const MOOD_MAN: Readonly<Record<MoodFilmId, string>> = {'later-mavro': 'man:6', 'later-sunny': 'man:4'}
+/** who does it: one of the men of the street (stage.ts → summon), in nobody's colours; with the soft drink, a friend his own age */
+export const MOOD_MAN: Readonly<Record<MoodFilmId, string>> = {'later-mavro': 'man:6', 'later-leah': 'boy:0', 'later-sunny': 'man:4', 'later-seeds': 'man:3'}
 /** his height, metres */
-const TALL: Readonly<Record<MoodFilmId, number>> = {'later-mavro': 1.77, 'later-sunny': 1.8}
+const TALL = {'later-mavro': 1.77, 'later-sunny': 1.8, 'later-seeds': 1.77} as const
 /** how far from the hero he stands */
 const FAR = 2.1
 
@@ -77,7 +79,44 @@ const SUNNY: readonly Shot[] = [
       more: man(B, g, {handL: lerp3(by(g, 0.34, -0.12, LIP_Y - 0.26), by(g, 0.297, -0.055, LIP_Y + 0.018), up), handR: by(g, 0.06, 0.27, 0.47 * TALL[B]), grip: 0.85, mood: k > 0.7 ? 'smile' : 'warm', lookDown: -0.3 * up, look: up > 0.5 ? null : by(g, 3, -0.5, LIP_Y + (k > 0.6 ? 0.3 : -0.3))})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]
-export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': {kind: 'bridge', with: null, after: null, shots: [...MAVRO]}, 'later-sunny': {kind: 'bridge', with: null, after: null, shots: [...SUNNY]}}
+
+/* ── LEAH: "Ask for two." A friend comes with two of them; they touch, and the light goes over the first of it ── */
+const NEXT = 0.95, two = (g: Geo) => tallOf(g)
+/** his friend, `far` from him and turned to him */
+const pal = (g: Geo, far: number, pose: FilmActor['pose']) => { const p = add(g.H, g.d, far); return [{who: MOOD_MAN['later-leah'], ...p, face: faceTo(p, g.H), pose: {mood: 'smile' as const, palm: true, hang: 0.7, grip: 0.85, look: at3(g.H, 0.93 * two(g)), ...pose}}] }
+/** a point between them: `n` from him toward his friend, `s` to the lens, `y` of his height */
+const mid = (g: Geo, n: number, s: number, y: number) => at3(add(add(g.H, g.d, n), g.a, s), y * two(g))
+const LEAH: readonly Shot[] = [
+  {dur: 1.9, lens: 'dolly', glide: true, clock: (_k, g) => from(g), at: (k, g) => { const far = mix(2, NEXT, ease(k / 0.8)), n = (o: number) => far - o, give = ease((k - 0.55) / 0.4), p = add(add(g.H, g.d, mix(-1.5, -0.75, ease(k))), g.a, mix(0.5, 0.85, ease(k)))
+    return {cam: {x: p.x, y: mix(1.1, 1.02, ease(k)) * two(g), z: p.z, ...(({x, z}) => ({lx: x, lz: z}))(mid(g, 0.95, 0, 0)), ly: 0.78 * two(g), fov: g.tall ? mix(56, 48, ease(k)) : mix(40, 34, ease(k))}, hero: boy(g, {mood: 'smile', look: mid(g, far, 0, 0.9), palm: true, hang: 0.7, handR: mid(g, mix(0.08, 0.34, give), mix(-0.17, -0.06, give), mix(0.5, 0.66, give))}), other: NOBODY(g), mood: {of: 'leah', mine: false, sip: false},
+      more: pal(g, far, {speed: k < 0.75 ? 1.5 * (1 - ease((k - 0.45) / 0.3)) : 0, handL: mid(g, n(mix(0.24, 0.42, give)), mix(-0.12, -0.05, give), mix(0.64, 0.7, give)), handR: mid(g, n(0.24), 0.13, 0.64)})} }},
+  // the two of them, close: they touch
+  {dur: 2, lens: 'close', marks: [{at: 0.92, cue: 'clink'}], clock: (_k, g) => from(g), at: (k, g) => { const e = ease(k), to = ease(k / 0.46), back = 0.035 * ease((k - 0.48) / 0.3), gap = mix(0.13, 0.04, to) + back, up = mix(0.62, 0.7, ease(k / 0.5))
+    return {cam: {...mid(g, NEXT / 2, mix(1.12, 1, e), 0.74), ...(({x, y, z}) => ({lx: x, ly: y, lz: z}))(mid(g, NEXT / 2, 0, up + 0.02)), fov: 33, near: 0.04}, hero: boy(g, {mood: 'smile', look: mid(g, NEXT / 2, 0, up), palm: true, hang: 0.7, grip: 0.85, handR: mid(g, NEXT / 2 - gap, 0, up)}), other: NOBODY(g), mood: {of: 'leah', mine: true, sip: false},
+      more: pal(g, NEXT, {handR: mid(g, NEXT / 2 + gap, 0, up), look: mid(g, NEXT / 2, 0, up)})} }},
+  // over his friend's shoulder: him, and the first of it
+  {dur: 2.6, lens: 'close', clock: pass(0.2, 0.94), at: (k, g) => { const e = ease(k), up = ease((k - 0.04) / 0.26) * (1 - ease((k - 0.6) / 0.24)), sip = (n: number, q: number, y: number) => lerp3(mid(g, n < 0.5 ? 0.24 : NEXT - 0.24, q, 0.68), mid(g, n, q * 0.3, y), up)
+    return {cam: {...mid(g, mix(1.92, 1.8, e), mix(0.62, 0.54, e), 0.98), ...(({x, y, z}) => ({lx: x, ly: y, lz: z}))(mid(g, 0, 0.03, 0.84)), fov: g.tall ? 31 : 27, near: 0.04}, hero: boy(g, {mood: k > 0.68 ? 'smile' : 'warm', look: up > 0.5 ? null : mid(g, NEXT, 0, 0.92), lookDown: -0.25 * up, palm: true, hang: 0.7, grip: 0.85, handR: sip(0.21, -0.12, 0.875)}), other: NOBODY(g), mood: {of: 'leah', mine: true, sip: true},
+      more: pal(g, NEXT, {handR: sip(NEXT - 0.21, 0.12, 0.84), look: null})} }},
+  {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
+]
+
+/* ── GATE 5: one seed out of the bag, the crack of it, and its shell ── */
+const G = 'later-seeds', BAG_Y = 0.66 * TALL[G], TEETH = {n: 0.17, s: -0.04, y: 0.9 * TALL[G]}
+const bag = (g: Geo, k = 1) => lerp3(by(g, 0.14, -0.24, 0.5 * TALL[G]), by(g, 0.33, -0.05, BAG_Y), ease(k))
+const SEEDS: readonly Shot[] = [
+  {dur: 1.9, lens: 'dolly', glide: true, clock: (_k, g) => from(g), at: (k, g) => ({cam: seen(g, k), hero: boy(g), other: NOBODY(g), mood: {of: 'seeds', seed: false, fall: 0},
+    more: man(G, g, {handL: bag(g, (k - 0.05) / 0.5), handR: lerp3(by(g, 0.06, 0.27, 0.47 * TALL[G]), by(g, 0.33, 0.12, BAG_Y + 0.16), ease((k - 0.3) / 0.6)), grip: 0.75, mood: 'warm', look: bag(g)})})},
+  {dur: 2.1, lens: 'close', cue: 'page', clock: (_k, g) => from(g), at: (k, g) => { const e = ease(k), p = bag(g), dip = ease((k - 0.05) / 0.32), out = ease((k - 0.5) / 0.4)
+    return {cam: lens(by(g, mix(1.4, 1.28, e), mix(-0.12, -0.05, e), BAG_Y + 0.2), {...by(g, 0.33, -0.045, BAG_Y + mix(0.045, 0.085, e))}, 27), hero: boy(g), other: NOBODY(g), mood: {of: 'seeds', seed: k > 0.46, fall: 0},
+      more: man(G, g, {handL: p, handR: lerp3(lerp3(by(g, 0.33, 0.09, BAG_Y + 0.17), by(g, 0.36, -0.03, BAG_Y + 0.07), dip), by(g, 0.36, 0.02, BAG_Y + 0.24), out), grip: 0.75, pinch: dip, mood: 'warm', look: p})} }},
+  {dur: 2.6, lens: 'close', marks: [{at: 0.86, cue: 'crack'}], clock: pass(0.3, 0.95), at: (k, g) => { const to = ease(k / 0.3), off = ease((k - 0.42) / 0.26), e = ease(k)
+    return {cam: lens(by(g, mix(1.42, 1.32, e), mix(-0.5, -0.42, e), TEETH.y - 0.03), by(g, 0.18, -0.06, TEETH.y + 0.005), 27), hero: boy(g), other: NOBODY(g), mood: {of: 'seeds', seed: k < 0.33, fall: Math.max(0, (k - 0.33) / 0.3)},
+      more: man(G, g, {handR: lerp3(lerp3(by(g, 0.36, 0.1, TEETH.y - 0.2), by(g, TEETH.n + 0.085, TEETH.s + 0.01, TEETH.y - 0.055), to), by(g, 0.3, 0.2, TEETH.y - 0.36), off), handL: by(g, 0.3, -0.12, BAG_Y - 0.08), grip: 0.75, pinch: 1 - 0.6 * off, mood: k > 0.6 ? 'smile' : 'warm', look: k < 0.4 ? by(g, 2, 0.1, TEETH.y - 0.1) : by(g, 3, 1, TEETH.y + 0.25)})} }},
+  {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
+]
+const film = (shots: readonly Shot[]): Film => ({kind: 'bridge', with: null, after: null, shots: [...shots]})
+export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': film(MAVRO), 'later-leah': film(LEAH), 'later-sunny': film(SUNNY), 'later-seeds': film(SEEDS)}
 
 /** kept with the life: this one has been seen */
 export const moodCutSeen = (id: MoodFilmId): string => `mood:${id}`
@@ -88,7 +127,7 @@ export function moodDue(o: {flags: Readonly<Record<string, unknown>>; hours: {fr
   if (o.quiet || ahead(o.hours.from, o.hours.to) < 60) return null
   const last = o.flags[MOOD_DAY]; if (typeof last === 'number' && o.day - last < MOOD_REST) return null
   // (a match is seen by the light it goes out in, and a beer is the end of a day)
-  const fits: Readonly<Record<MoodFilmId, boolean>> = {'later-mavro': o.hours.to >= 16 * 60, 'later-sunny': o.hours.to >= 17 * 60}
+  const fits: Readonly<Record<MoodFilmId, boolean>> = {'later-mavro': o.hours.to >= 16 * 60, 'later-sunny': o.hours.to >= 17 * 60, /* daylight, for two boys and a bottle each */ 'later-leah': o.hours.from >= 9 * 60 && o.hours.to > o.hours.from && o.hours.to <= 18.5 * 60, 'later-seeds': o.hours.to >= 12 * 60}
   return MOOD_IDS.find(id => fits[id] && !o.flags[moodCutSeen(id)]) ?? null
 }
 /** ground for it: he and the man, and the lens beside them; which way it is, or null */

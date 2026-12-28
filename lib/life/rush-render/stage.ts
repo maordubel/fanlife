@@ -12,6 +12,7 @@ import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {createHandPass, createShown} from './handThing'
 import {createMood} from './moodThing'
+import type {MoodNow} from '../hood/mood'
 import type {Handover} from '../hood/speech/handover'
 import {crowdUp, heldShown, holdPose, showHeld, standSeen, surgeTick, SURGE0, type Held} from './held'
 import * as THREE from 'three'
@@ -2409,7 +2410,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         let late = false
         for (const c of film.cast) { const f = named.get(c.who); if (f && c.crowd) { f.visible = troupe.here(f); continue } if (f && filmWait > 0 && (!troupe.here(f) || (!filmCalm && troupe.coming(f)))) { late = true; f.visible = false } }
         // (and for the packet or the bottle itself)
-        if (MOOD_LIT.test(film.id) && filmWait > 0 && !moodThing.ready(film.id === 'later-mavro' ? 'mavro' : 'sunny')) late = true
+        if (MOOD_LIT.test(film.id) && filmWait > 0 && !moodThing.ready(film.id.slice(6) as MoodNow['of'])) late = true
         if (late) filmWait -= dt; else filmCalm = true
         film.wait.on = late && filmWait > 0 }
       // (the picture he is asked in waits for nobody: whoever is not here yet is not in it, and nobody is there in a plain figure)
@@ -3162,7 +3163,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     { const th = film?.thing ?? null, by = th?.of === 'other' ? named.get(film!.cast[0]?.who ?? '') ?? hero : hero
       // (a thing's height is over the film's own ground too, as the hands' are; what lies or rolls on the street keeps the street's)
       const under = th?.at ? stood.get(hero)?.y ?? hero.position.y : 0, over = under > 0.5 ? under : under * Math.min(1, Math.max(0, ((th?.at?.y ?? 0) - 0.2) / 0.4))
-      shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
+      shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn

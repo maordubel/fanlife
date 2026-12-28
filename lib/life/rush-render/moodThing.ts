@@ -12,20 +12,21 @@ import {loadProp} from './look/props'
 
 export type MoodGrip = (side: 'l' | 'r' | 'tr' | 'm', at: THREE.Vector3, axis: THREE.Vector3) => boolean
 export type MoodThing = {/** the models a mood cut needs: true once they are here (or are not to be had) */ ready(of: MoodNow['of']): boolean
-  place(now: MoodNow | null, grip: MoodGrip, eye: THREE.Vector3): void
+  place(now: MoodNow | null, grip: MoodGrip, eye: THREE.Vector3, /** the hero's own hands */ his?: MoodGrip): void
   /** how high a match burns in this frame (0: none), and its light on his face */ readonly fire: {at: THREE.Vector3; k: number}; shine(light: THREE.PointLight, eye: THREE.Vector3): void}
 /** the packet's own sizes (scripts/life/products/build.py → mavro): the one that stands out of the first row, and how the model sits on its pivot */
 const PACK = {x: 0.0074, z: 0.0201, top: 0.083, rest: 0.068, tall: 0.0765}
 /** the bottle's: where its cap begins, and its height */
-const CAP_FROM = 0.2145
+const CAP_FROM = 0.2145, LEAH_TOP = 0.1785
 const CIG = 0.084
 
 export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; /** a red and a blue nobody wears here go into the club's one ink (rule life-own-products 7) */ ink: string | null}): MoodThing {
   const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), m = new THREE.Vector3(), n = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), M = new THREE.Matrix4(), q = new THREE.Quaternion()
   const fire = {at: new THREE.Vector3(), k: 0}
-  type Main = {body: THREE.Object3D; cap?: THREE.Object3D | null}
+  type Main = {body: THREE.Object3D; cap?: THREE.Object3D | null; /** the second of two */ twin?: THREE.Object3D}
+  const MODEL = {mavro: 'mavro-pack', sunny: 'sunny-bottle', leah: 'leah-bottle', seeds: 'gate5-seeds'} as const
   const got = new Map<MoodNow['of'], Main | 'wait' | 'none'>()
-  let bits: {cig: THREE.Mesh; ember: THREE.Sprite; match: THREE.Mesh; flame: THREE.Mesh; core: THREE.Mesh; glow: THREE.Sprite; puffs: THREE.Sprite[]; key: THREE.Mesh} | null = null
+  let bits: {cig: THREE.Mesh; ember: THREE.Sprite; match: THREE.Mesh; flame: THREE.Mesh; core: THREE.Mesh; glow: THREE.Sprite; puffs: THREE.Sprite[]; key: THREE.Mesh; seed: THREE.Mesh; shells: THREE.Mesh[]} | null = null
   const each = (g: THREE.Object3D, f: (m: THREE.Mesh) => void) => g.traverse(v => { if ((v as THREE.Mesh).isMesh) f(v as THREE.Mesh) })
   const inked = (tex: THREE.Texture | null): THREE.Texture | null => { const im = tex?.image as (CanvasImageSource & {width: number; height: number}) | undefined; if (!tex || !im || !o.ink || typeof document === 'undefined') return tex
     const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d', {willReadFrequently: true}); if (!g) return tex
@@ -40,7 +41,7 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
     g.setIndex(tri); const r = new THREE.Mesh(o.keep(g), s.material); r.castShadow = true; return r }
   const ask = (of: MoodNow['of']): void => { if (got.has(of)) return
     got.set(of, 'wait')
-    void loadProp(productProp(of === 'mavro' ? 'mavro-pack' : 'sunny-bottle')).then(src => {
+    void loadProp(productProp(MODEL[of])).then(src => {
       if (!src) { got.set(of, 'none'); return }
       const body = src.clone(true); let cap: THREE.Object3D | null = null; body.visible = false; body.name = `mood:${of}`
       each(body, s => { s.castShadow = true; s.frustumCulled = false
@@ -48,10 +49,14 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
           const g = s.geometry.clone(), P = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) if (P.getY(i) > PACK.tall && P.getZ(i) > -0.012) P.setY(i, PACK.rest)
           s.geometry = o.keep(g); return }
         if (o.ink) { const mt = (s.material as THREE.MeshStandardMaterial).clone(); mt.map = inked(mt.map); s.material = o.keep(mt) }
+        // (an open bottle; and the bag without the seeds that lie round it on a table)
+        if (of === 'leah') { s.geometry = part(s, v => v <= LEAH_TOP).geometry; return }
+        if (of === 'seeds') { s.geometry = part(s, v => v > 0.008).geometry; return }
         const top = part(s, v => v > CAP_FROM), rest = part(s, v => v <= CAP_FROM); s.geometry = rest.geometry
         const hold = new THREE.Group(); top.position.set(0, -CAP_FROM, 0); hold.add(top); cap = hold })
       if (cap) { (cap as THREE.Object3D).visible = false; o.scene.add(cap) }
-      o.scene.add(body); got.set(of, {body, cap}) })
+      const twin = of === 'leah' ? body.clone(true) : undefined; if (twin) o.scene.add(twin)
+      o.scene.add(body); got.set(of, {body, cap, twin}) })
   }
   const small = () => { if (bits) return bits
     const mesh = (g: THREE.BufferGeometry, mt: THREE.Material) => { const r = new THREE.Mesh(o.keep(g), o.keep(mt)); r.visible = false; r.frustumCulled = false; o.scene.add(r); return r }, paint = (rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({vertexColors: true, roughness: rough, metalness: metal})
@@ -63,18 +68,24 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
     const flame = mesh(tongue(0.0068, 0.032), new THREE.MeshBasicMaterial({color: '#ff9a2e', transparent: true, opacity: 0.94, depthWrite: false, toneMapped: false})), core = mesh(tongue(0.0026, 0.013), new THREE.MeshBasicMaterial({color: '#fff1c4', transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false}))
     // the opener: a bar with an eye at its end
     const key = mesh(paintedParts([[new THREE.BoxGeometry(0.076, 0.0032, 0.014).translate(0.05, 0, 0), '#aab0b8'], [new THREE.TorusGeometry(0.0135, 0.0032, 8, 20).rotateX(Math.PI / 2), '#aab0b8'], [new THREE.BoxGeometry(0.03, 0.0042, 0.0155).translate(0.074, 0, 0), '#2c2f36']]), paint(0.35, 0.6))
-    return (bits = {cig, ember: sprite('#ff4412', true), match, flame, core, glow: sprite('#ff7a34', true), puffs: Array.from({length: 9}, () => sprite('#dfe2e6', false)), key}) }
-  const hide = () => { for (const g of got.values()) if (typeof g !== 'string') { g.body.visible = false; if (g.cap) g.cap.visible = false }
-    if (bits) for (const v of [bits.cig, bits.ember, bits.match, bits.flame, bits.core, bits.glow, bits.key, ...bits.puffs]) v.visible = false }
+    const husk = (half: number) => { const h = mesh(paintedParts([[new THREE.SphereGeometry(1, 10, 8, 0, Math.PI * 2, 0, Math.PI / half).scale(0.0036, 0.0022, 0.0072), '#26221f'], [new THREE.SphereGeometry(1, 6, 6, 0, Math.PI * 2, 0, Math.PI / half).scale(0.001, 0.00235, 0.0068), '#e9e4d8']]), new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.6, side: THREE.DoubleSide})); h.scale.setScalar(1.35); return h }
+    return (bits = {seed: husk(1), shells: [husk(2), husk(2)], cig, ember: sprite('#ff4412', true), match, flame, core, glow: sprite('#ff7a34', true), puffs: Array.from({length: 9}, () => sprite('#dfe2e6', false)), key}) }
+  const hide = () => { for (const g of got.values()) if (typeof g !== 'string') { g.body.visible = false; if (g.cap) g.cap.visible = false; if (g.twin) g.twin.visible = false }
+    if (bits) for (const v of [bits.cig, bits.ember, bits.match, bits.flame, bits.core, bits.glow, bits.key, bits.seed, ...bits.shells, ...bits.puffs]) v.visible = false }
   /** upright, its face to the lens, its top leaned `lean` to it */
   const faceLens = (t: THREE.Object3D, at: THREE.Vector3, eye: THREE.Vector3, lean: number, side = 0) => { z.subVectors(eye, at).setY(0).normalize(); x.crossVectors(up, z).normalize(); t.quaternion.setFromRotationMatrix(M.makeBasis(x, up, z)); t.rotateX(lean); if (side) t.rotateY(side) }
   const cloud = (list: THREE.Sprite[], k: number, from: THREE.Vector3, way: THREE.Vector3, size: number, dark: number) => list.forEach((s, i) => { const u = k * 1.6 - i * 0.075, on = u > 0 && u < 1; s.visible = on; if (!on) return
     s.position.copy(from).addScaledVector(way, (0.01 + 0.26 * u ** 0.75) * size).addScaledVector(up, (0.1 * u * u + 0.03 * u * Math.sin(i * 2.4)) * size); s.scale.setScalar((0.02 + 0.17 * u) * size); s.material.opacity = dark * Math.sin(Math.PI * Math.min(1, u * 0.76 + 0.24)) })
+  /** a bottle in a fist: upright, its name to the lens, its mouth to his lips when the hand has brought it there; `low` is how far its foot is under the palm */
+  const bottleIn = (t: THREE.Object3D, palm: THREE.Vector3, hand: MoodGrip, eye: THREE.Vector3, low: number, side: number, sips: boolean) => { faceLens(t, palm, eye, 0.04, side); t.visible = true
+    const k = sips && hand('m', m, n) ? 1 - Math.min(1, Math.max(0, (palm.distanceTo(m) - 0.2) / 0.16)) : 0
+    if (k > 0) { y.subVectors(m, palm).normalize(); const turn = q.setFromUnitVectors(up, y); t.quaternion.slerp(turn.multiply(t.quaternion.clone()), k) }
+    y.set(0, 1, 0).applyQuaternion(t.quaternion); t.position.copy(palm).addScaledVector(y, -low) }
   return {fire,
     // (the light stands off the flame, toward the lens: a hand's breadth from a face it would burn it white)
     shine(light, eye) { light.color.set('#ff9d4d'); light.distance = 3; light.intensity = 0.5 * fire.k; light.position.copy(fire.at).addScaledVector(z.subVectors(eye, fire.at).normalize(), 0.34).addScaledVector(up, -0.05) },
     ready(of) { ask(of); return got.get(of) !== 'wait' },
-    place(now, grip, eye) {
+    place(now, grip, eye, his) {
       fire.k = 0; hide(); if (!now) return
       ask(now.of); const main = got.get(now.of); if (!main || typeof main === 'string') return
       const p = small(); if (!grip('l', a, n)) return
@@ -97,11 +108,16 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
           p.glow.visible = true; p.glow.position.copy(fire.at).addScaledVector(up, 0.012); p.glow.scale.setScalar(0.2 * f); p.glow.material.opacity = 0.26 * f }
         if (now.puff > 0) cloud(p.puffs, now.puff, m, n, 1, 0.32)
         return }
+      if (now.of === 'leah') { // both of them his friend's to bring; then one each
+        const twin = main.twin!; if (grip('r', b, n)) bottleIn(main.body, b, grip, eye, 0.07, 0.1, now.sip)
+        if (!now.mine) bottleIn(twin, a, grip, eye, 0.07, -0.1, false); else if (his?.('r', a, n)) bottleIn(twin, a, his, eye, 0.07, -0.1, now.sip)
+        return }
+      if (now.of === 'seeds') { faceLens(main.body, a, eye, 0.12, -0.1); z.set(0, 0, 1).applyQuaternion(main.body.quaternion); y.set(0, 1, 0).applyQuaternion(main.body.quaternion); main.body.position.copy(a).addScaledVector(z, 0.066).addScaledVector(y, -0.07); main.body.visible = true
+        if (now.seed && grip('tr', b, n)) { p.seed.visible = true; p.seed.position.copy(b); p.seed.rotation.set(0.5, 0.8, 0.9) }
+        if (now.fall > 0 && now.fall < 1 && grip('m', m, n)) p.shells.forEach((h, i) => { const t = now.fall * 0.7, w = i ? 1 : -1; h.visible = true; x.crossVectors(up, n).normalize(); h.position.copy(m).addScaledVector(n, 0.02 + 0.28 * t).addScaledVector(x, w * (0.008 + 0.09 * t)).addScaledVector(up, 0.12 * t - 2.6 * t * t); h.rotation.set(9 * t * w, 5 * t, 7 * t) })
+        return }
       // the bottle: his fist is round its body
-      faceLens(main.body, a, eye, 0.04, -0.2); main.body.visible = true
-      const drinks = now.away && now.off >= 1 && grip('m', m, n) ? 1 - Math.min(1, Math.max(0, (a.distanceTo(m) - 0.2) / 0.16)) : 0
-      if (drinks > 0) { y.subVectors(m, a).normalize(); const t = q.setFromUnitVectors(up, y); y.set(0, 1, 0); main.body.quaternion.slerp(t.multiply(main.body.quaternion.clone()), drinks) }
-      y.set(0, 1, 0).applyQuaternion(main.body.quaternion); main.body.position.copy(a).addScaledVector(y, -0.085)
+      bottleIn(main.body, a, grip, eye, 0.085, -0.2, now.away && now.off >= 1)
       c.copy(main.body.position).addScaledVector(y, CAP_FROM)
       const cap = main.cap
       if (cap && now.off < 1) { cap.visible = true; cap.quaternion.copy(main.body.quaternion); cap.position.copy(c)

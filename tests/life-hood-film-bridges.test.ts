@@ -18,7 +18,7 @@ const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
   it('makes the new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'later-mavro', 'later-sunny', 'act-child'])
+    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'later-mavro', 'later-leah', 'later-sunny', 'later-seeds', 'act-child'])
     // and the 27 of the approved script, on paper (tests/life-paper-films.test.ts)
     expect(BRIDGE_IDS.filter(id => paperOfFilm(id))).toEqual(PAPER_IDS.map(id => `paper-${id}`)); expect(PAPER_IDS).toHaveLength(27)
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }
@@ -129,7 +129,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // a bridge with nobody in it casts nobody; the walk home is with Dad; the street's heads turn in the shirt's
     expect(filmWith('new-day')).toBe(''); expect(filmWith('walk-home-lost')).toBe('dad')
     expect(new Set(frames('shirt-in-street').flatMap(f => f.cast.map(c => c.who)))).toEqual(new Set(['mate', 'neighbour']))
-    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap', ...(isDayTurn(id) ? ['door', 'bell'] : []), .../* a mood cut's own sound: a match, a bottle's cap (mood.ts) */ (isMood(id) ? ['match', 'cap'] : [])], id).toContain(c.cue)
+    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap', ...(isDayTurn(id) ? ['door', 'bell'] : []), .../* a mood cut's own sound: a match, a bottle's cap (mood.ts) */ (isMood(id) ? ['match', 'cap', 'clink', 'crack'] : [])], id).toContain(c.cue)
   })
   it('a film ends where the game begins: his body is where the picture left it, and he is whole in it', () => {
     // he walks in it, so the game has him where he stopped (never thrown back to where the film found him)
