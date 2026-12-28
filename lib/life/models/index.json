@@ -6200,6 +6200,7 @@
     "lib/life/hood/speech/speech.ts",
     "lib/life/hood/speech/staged-first.ts",
     "lib/life/hood/spray.ts",
+    "lib/life/hood/stand-turns.ts",
     "lib/life/hood/story/call.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",

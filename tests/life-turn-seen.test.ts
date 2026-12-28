@@ -31,7 +31,7 @@ describe('LIFE · the turn is seen (turns.ts)', () => {
   })
   it('says the turn’s own beats, all of them, in their order, and then only asks', () => {
     for (const [m, id] of Object.entries(TURN_FILMS)) { const line = `story.m.${m}.c`, beats = (STAGED[line] ?? []).map(b => b.key), said = TURN_SHOTS[id].shots.map(s => s.caption).filter(Boolean)
-      expect(missionById(m)?.complication, m).toBeTruthy(); expect(said, m).toEqual(beats); expect(complicationTalk(missionById(m)!)!.nodes.c!.choices!.length).toBeGreaterThan(1) }
+      expect(missionById(m)?.complication, m).toBeTruthy(); expect(said, m).toEqual(beats); if ((STAGED[line] ?? []).some(b => b.who === 'them')) expect(TURN_SHOTS[id].with ?? missionById(m)!.giver, m).toMatch(/^(dad|mum|mate|neighbour|kiosk|big)/) /* (a name over it, never a key: seen 28.12.2026) */; expect(complicationTalk(missionById(m)!)!.nodes.c!.choices!.length).toBeGreaterThan(1) }
   })
   it('happens only where there is ground for it', () => {
     for (const id of STREET_TURN_IDS) { const r = turnRoom(id, {x: 0, z: 0}, 0, () => true)!; expect(Math.hypot(r.at.x, r.at.z)).toBeCloseTo(3); expect(turnRoom(id, {x: 0, z: 0}, 0, () => false)).toBeNull(); expect(TURN_ROOM[id]).toBeGreaterThan(0)

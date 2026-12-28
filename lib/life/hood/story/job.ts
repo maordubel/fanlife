@@ -7,7 +7,7 @@
  */
 import {streetObject} from '../district/direction'
 import type {Level, Pickup, Step} from '@/lib/life/rush/level'
-import type {HoodJob} from '../types'
+import type {HoodJob, PersonId} from '../types'
 import {stepsOf} from './director'
 import {hallVisit} from '../places/hallStory'
 import {filmAfter} from '../film'
@@ -77,6 +77,15 @@ export function climbs(m: Pick<Mission, 'id' | 'kind' | 'day' | 'place' | 'conve
 }
 /** the piece of a match this way comes up into (story/slice.ts), or null: a way that leaves the ground, a moment of the gate, a night of the archive */
 export const sliceOf = (m: Parameters<typeof climbs>[0] | null | undefined, approach?: string): Slice | null => (m && SLICES[m.id] && climbs(m, approach) ? SLICES[m.id]! : null)
+/**
+ * What is said in his ear in such a moment ("now look", "hold on to me when it goes in"), and by whom. It was said as he agreed to
+ * go, at the door of the house, and the game of the stand opened there and then (seen 28.12.2026, the first of them played through):
+ * it is said at the rail, in the match, and his game opens on it. Null: nobody has a word for him there.
+ */
+export const sliceLine = (m: Mission | null | undefined, approach: string): {who: PersonId; say: string} | null => {
+  const t = m && sliceOf(m, approach) ? stepsOf(m, approach).find(s => s.do === 'talk') : null
+  return t && t.do === 'talk' && t.say ? {who: t.who as PersonId, say: t.say} : null
+}
 /** where he stands at the barrier: in the way down from the tunnel, a body's width short of the rail */
 export const barrierSpot = (level: Level): {x: number; z: number; r: number} | null => { const st = level.hood?.stand; return st ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.5} : null }
 
@@ -96,7 +105,9 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
   const from = level.steps.length
   const steps: Step[] = [], pickups: Pickup[] = []
   const {steps: all, out} = stepsFor(m, approachId, version), up = !out && climbs(m, approachId), inside = !out && (up || endsInside(level, m, approachId)) ? barrierSpot(level) : null
+  const later = inside && !out && sliceOf(m, approachId) ? sliceLine(m, approachId)?.say : null
   all.forEach((s, i) => {
+    if (later && s.do === 'talk' && s.say === later) return // (said at the rail: `sliceLine`)
     if (s.do === 'talk') {
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)

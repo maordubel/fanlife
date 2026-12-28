@@ -5,7 +5,8 @@ import {MATCH_SECONDS, minuteAt} from '@/lib/life/hood/liveMatch'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {MISSIONS, missionById} from '@/lib/life/hood/story/director'
 import {newLife} from '@/lib/life/hood/story'
-import {climbs, sliceOf} from '@/lib/life/hood/story/job'
+import {climbs, sliceLine, sliceOf, toHoodJob} from '@/lib/life/hood/story/job'
+import {stepsOf} from '@/lib/life/hood/story/director'
 import {finishStory, newPlay, wantsComplication} from '@/lib/life/hood/story/play'
 import {LEAD, SLICES, comingSec, onGrass, secondOf, sliceAge, sliceHour, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
 import {IN_THE_END} from '@/lib/life/hood/story/challenge/table'
@@ -62,6 +63,17 @@ describe('LIFE · a small moment of a matchday happens in a match', () => {
     const a = pitchAt(p, END + 0.5), b = pitchAt(p, END + 60)
     expect(a.men.every(m => m.z > r.z0 - 4)).toBe(true); expect(b.men.every(m => m.z < r.z0 - 100)).toBe(true)
     let was = a; for (let t = END + 0.6; t < END + 60; t += 0.1) { const f = pitchAt(p, t); f.men.forEach((m, i) => { const w = was.men[i]!; if (m.z > r.z0 - 50) expect(Math.hypot(m.x - w.x, m.z - w.z)).toBeLessThan(0.4) }); was = f }
+  })
+  it('what is said to him in the match is said at the rail, never at the door as he agrees to go (seen 28.12.2026: "now look", in the street)', () => {
+    const spot = (id: string) => ({id, x: 0, z: 0, r: 4}), level = {steps: [], pickups: [], hood: {stand: {walkway: {z0: -120}}, places: ['ground', 'corner', 'kiosk', 'home'].map(spot), people: ['dad', 'mate', 'neighbour', 'kiosk', 'mum'].map(spot)}} as unknown as Parameters<typeof toHoodJob>[0]
+    let said = 0
+    for (const [id] of all) { const m = missionById(id)!
+      for (const a of m.approaches) { const l = sliceLine(m, a.id), talks = stepsOf(m, a.id).filter(s => s.do === 'talk'), k = `${id}/${a.id}`
+        if (!sliceOf(m, a.id)) { expect(l, k).toBeNull(); continue }
+        expect(talks.length, k).toBe(l ? 1 : 0); if (l) said++
+        const j = toHoodJob(level, m, a.id)
+        expect(j.steps.map(s => s.kind), k).toEqual(j.steps.map(() => 'reach')); expect(j.steps.at(-1)!.key, k).toBe('story.o.reach.barrier'); expect(j.steps[0]!.key, k).toBe('story.o.reach.ground') } }
+    expect(said).toBeGreaterThan(20)
   })
   it('a game of the end is played in the end while its match is on, never at the gate', () => {
     for (const k of IN_THE_END) { const [id, way] = k.split('/') as [string, string]; expect(sliceOf(missionById(id)!, way), k).not.toBeNull()
