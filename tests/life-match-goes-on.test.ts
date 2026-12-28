@@ -1,0 +1,52 @@
+import {describe, expect, it, vi} from 'vitest'
+vi.mock('server-only', () => ({}))
+import {accept, endDay, missionById, resolve, stepsOf} from '@/lib/life/hood/story/director'
+import {nextUp, stepsBehind, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
+import {sliceLine, sliceOf} from '@/lib/life/hood/story/job'
+import {SLICES} from '@/lib/life/hood/story/slice'
+import {focusOf, newPlay, startAt} from '@/lib/life/hood/story/play'
+import type {StoryState} from '@/lib/life/hood/story/types'
+import {hoodWord} from '@/lib/life/hood/words'
+import he from '@/lib/life/hood/i18n/he.json'
+import el from '@/lib/life/hood/i18n/el.json'
+
+/** a chapter of the matchday lived to its end, by its first way through the stand */
+const live = (s0: StoryState, id: string): {s: StoryState; up: NextUp | null} => { const m = missionById(id)!, w = m.approaches.find(a => sliceOf(m, a.id))!.id
+  const s = resolve(accept(s0, id, w), m.complication?.choices[0]?.id ?? null).state; return {s, up: nextUp(s, m, w, focusOf(newPlay(s)))} }
+
+describe.each(['hapoel-tel-aviv', 'panathinaikos'])('the match goes on (story/next-up.ts): %s', club => {
+  it.each([
+    [['md05-kickoff', 'md08-goal', 'md16-whistle', 'md18-way-out'], ['rail', 'rail', 'out']],
+    [['md03-warmup', 'md04-response', 'md11-halftime', 'md12-back', 'md07-flag'], ['rail', 'rail', 'under', 'rail']],
+    [['md06-run', 'md09-argument'], ['rail']], [['md13-board', 'md17-photo'], ['rail']],
+  ])('%s is one match, lived where he stands', (ids, at) => {
+    let s = startAt(club, ids[0]!)
+    ids.slice(0, -1).forEach((id, i) => { const r = live(s, id); expect(r.up, id).toEqual({id: ids[i + 1], who: missionById(ids[i + 1]!)!.giver, at: at[i]}); s = r.s })
+  })
+  it('and it ends: what belongs to another day is not said in the stand', () => {
+    for (const id of ['md07-flag', 'md17-photo']) expect(live(startAt(club, id), id).up, id).toBeNull()
+  })
+})
+
+describe('the next moment of a match', () => {
+  const s = startAt('hapoel-tel-aviv', 'md08-goal'), m = missionById('md05-kickoff')!
+  it('is never an earlier minute, never for one who left, never another day', () => {
+    const goal = missionById('md08-goal')!, way = goal.approaches[0]!.id, after = live(s, 'md08-goal').s
+    expect(nextUp(after, goal, way, focusOf(newPlay(after)))).not.toBeNull()
+    expect(nextUp(after, goal, way, null)).toBeNull(); expect(nextUp(after, goal, way, m)).toBeNull()
+    expect(nextUp(endDay(after).state, goal, way, missionById('md16-whistle')!)).toBeNull()
+    expect(nextUp(after, missionById('md15-last-stretch')!, 'early', missionById('md16-whistle')!)).toBeNull()
+  })
+  it('asks no step of him that he has behind him, and skips none he has not taken', () => {
+    for (const id of Object.keys(SLICES)) for (const a of missionById(id)!.approaches) { const q = missionById(id)!, n = stepsBehind(q, a.id), said = sliceLine(q, a.id)?.say
+      if (!sliceOf(q, a.id)) { expect(n, `${id}/${a.id}`).toBe(0); continue }
+      if (n) { expect(n).toBe(1); expect(stepsOf(q, a.id).filter(x => !(x.do === 'talk' && x.say === said)).every(x => x.do === 'reach' && x.at === 'ground'), `${id}/${a.id}`).toBe(true) } }
+    // the counter and the crush are under the stand: he walks down to them
+    expect(stepsBehind(missionById('md11-halftime')!, 'buy')).toBe(0); expect(stepsBehind(missionById('md11-halftime')!, 'concourse')).toBe(0)
+  })
+  it('the glass says how far the match has gone, never how it stands, in every language', () => {
+    for (const id of [...Object.keys(SLICES).filter(x => !SLICES[x]!.kick), 'md18-way-out']) for (const at of ['rail', 'under', 'out'] as NextUp['at'][]) { const u = upSlate({id, who: 'dad', at})
+      expect(hoodWord(u.key)).not.toBe(u.key); for (const book of [he, el] as Record<string, string>[]) { expect(book[u.key]).toBeTruthy(); expect(book[u.key]).not.toMatch(/\d/) }
+      if (u.minute !== null) { expect(u.minute).toBeGreaterThan(0); expect(u.minute).toBeLessThanOrEqual(90) } }
+  })
+})
