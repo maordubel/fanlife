@@ -185,12 +185,15 @@ def hall():
         if i < FULL: u = i / FULL; camera((4.6 - .5 * u, 4.55 + .3 * u, 15.3 - .8 * u), (-1.2, 4.3, -3), 27, 5.6, 14)
         else: u = (i - FULL) / (BACK - FULL); camera((ball[0] + .9 - .25 * u, .62 + .06 * u, ball[1] + 3.3 - .5 * u), (ball[0] - .15, 1.75, ball[1] - 3), 27, 2.8, 3.35 - .5 * u)
     cam = cam_
-if o.shot == 'hall': hall()
+if o.shot.startswith('air'):
+    from air import FLY, town, fly
+    N_, W_, C_, NT, SE, P_ = FLY[o.shot]; town(D(W_), (lambda: Crowd(C_)) if C_ != '0' else None, 'old' if W_ == 'strold' else 'new', NT); cam = lambda i, n: fly(i, n + 1, P_, SE)
+elif o.shot == 'hall': hall()
 elif o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'pair')
 elif o.shot == 'h2010': derby('h2010', 'crowd00', older, (.010, .014, .035), 'pair')
 elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'solo')
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
-n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195}[o.shot]
+n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
     f = os.path.join(o.out, f'{o.shot}-{i:04d}.png')
     if os.path.exists(f): continue

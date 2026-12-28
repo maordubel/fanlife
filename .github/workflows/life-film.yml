@@ -18,8 +18,28 @@ jobs:
         with: {persist-credentials: false}
       - id: p
         run: echo "jobs=$(node scripts/life/film/plan.mjs)" >> "$GITHUB_OUTPUT"
-  render:
+  # the town of the running game, written out once for the shots from the air (stage.patch: the camera and the scene handed to us; never merged)
+  town:
     needs: plan
+    if: contains(needs.plan.outputs.jobs, '"town":true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {FAN_LIFE_ADMIN_KEY: film-kit-local-only, FAN_LIFE_DATA_DIR: /tmp/data, NEXT_TELEMETRY_DISABLED: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: git apply scripts/life/film/stage.patch && npm run build
+      - run: |
+          mkdir -p /tmp/data /tmp/town && (npx next start -p 3218 > /tmp/srv.log 2>&1 &) && sleep 6
+          node scripts/life/film/town.mjs /tmp/town/strold born=1984 && node scripts/life/film/town.mjs /tmp/town/strnew born=2012
+      - uses: actions/upload-artifact@v4
+        with: {name: town, path: /tmp/town, retention-days: 3}
+  render:
+    needs: [plan, town]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.town.result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, max-parallel: 17, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
@@ -34,6 +54,9 @@ jobs:
       - run: npx playwright install --with-deps chromium && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6
       - run: pip install -q bpy==5.3.1 numpy
       - run: node scripts/life/film/dump.mjs /tmp/film ${{ matrix.job.scenes }}
+      - uses: actions/download-artifact@v4
+        if: matrix.job.town
+        with: {name: town, path: /tmp/film}
       - run: python scripts/life/film/render.py ${{ matrix.job.shot }} /tmp/film /tmp/out --from ${{ matrix.job.from }} --to ${{ matrix.job.to }} --step ${{ matrix.job.step }} --scale ${{ matrix.job.scale }} --samples ${{ matrix.job.samples }}
       - uses: actions/upload-artifact@v4
         if: always()

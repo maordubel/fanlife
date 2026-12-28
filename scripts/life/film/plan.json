@@ -1,7 +1,6 @@
 {"shots": [
-  {"shot": "h1994", "to": 111, "parts": 4, "samples": 26},
-  {"shot": "h2010", "to": 141, "parts": 5, "samples": 26},
-  {"shot": "s2026", "to": 81, "parts": 3, "samples": 26},
-  {"shot": "h2026", "to": 126, "parts": 5, "samples": 26},
-  {"shot": "hall", "to": 195, "parts": 6, "samples": 26}
+  {"shot": "airold", "to": 90, "parts": 3, "samples": 40},
+  {"shot": "airtlv", "to": 60, "parts": 2, "samples": 40},
+  {"shot": "airnew", "to": 90, "parts": 3, "samples": 40},
+  {"shot": "airend", "to": 135, "parts": 3, "samples": 40}
 ]}
