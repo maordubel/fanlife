@@ -107,11 +107,12 @@ class Scene:
             if o.hide_render: continue
             pos = self.f(F[i % len(F)]).reshape(-1, 3); me.vertices.foreach_set('co', np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], 1).ravel()); me.update()
 
+CLOSE = [] # a wide picture steps a little closer to its people
 def camera(pos, look, lens=50, fstop=None, focus=None, roll=0):
     c = bpy.data.objects.get('cam')
     if not c: c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.scene.collection.objects.link(c); bpy.context.scene.camera = c
     p, l = b(*pos), b(*look); c.location = p; c.rotation_euler = (l - p).to_track_quat('-Z', 'Y').to_euler(); c.rotation_euler.rotate_axis('Z', roll)
-    c.data.lens = lens; c.data.sensor_fit = 'VERTICAL'; c.data.sensor_height = 36; c.data.clip_end = 20000
+    c.data.lens = lens * (CLOSE[0] if CLOSE else 1); c.data.sensor_fit = 'VERTICAL'; c.data.sensor_height = 36; c.data.clip_end = 20000
     if fstop: c.data.dof.use_dof = True; c.data.dof.aperture_fstop = fstop; c.data.dof.focus_distance = focus or (l - p).length
     return c
 

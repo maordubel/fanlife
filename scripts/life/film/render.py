@@ -3,8 +3,8 @@ import sys, os, argparse, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import random
-A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A.add_argument('out'); A.add_argument('--from', dest='a', type=int, default=0); A.add_argument('--to', dest='b', type=int, default=0); A.add_argument('--step', type=int, default=1); A.add_argument('--scale', type=int, default=100); A.add_argument('--samples', type=int, default=48); o = A.parse_args()
-S = reset(samples=o.samples, scale=o.scale); D = lambda n: os.path.join(o.dump, n)
+A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A.add_argument('out'); A.add_argument('--from', dest='a', type=int, default=0); A.add_argument('--to', dest='b', type=int, default=0); A.add_argument('--step', type=int, default=1); A.add_argument('--wide', type=int, default=0); A.add_argument('--scale', type=int, default=100); A.add_argument('--samples', type=int, default=48); o = A.parse_args()
+S = reset(*((1920, 1080) if o.wide else (1080, 1920)), samples=o.samples, scale=o.scale); CLOSE.append(1.18 if o.wide and o.shot[0] == 'h' and o.shot != 'hall' else 1); D = lambda n: os.path.join(o.dump, n)
 os.makedirs(o.out, exist_ok=True); R = random.Random(7); ease = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0, min(1, x)))
 
 def calm(m, p, sat, val):
@@ -196,6 +196,6 @@ elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'sol
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
 n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
-    f = os.path.join(o.out, f'{o.shot}-{i:04d}.png')
+    f = os.path.join(o.out, f"{o.shot}{'w' if o.wide else ''}-{i:04d}.png")
     if os.path.exists(f): continue
     t = time.time(); [x.frame(i) for x in live]; cam(i, n - 1); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('frame', i, round(time.time() - t, 1), flush=True)
