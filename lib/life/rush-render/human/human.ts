@@ -152,7 +152,7 @@ export type Troupe = {
   wear(fig: THREE.Object3D, look: LookRow | null): void
   /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first); `cam` lets a
    *  waiting look be put on while he is out of the frame (swap.ts) */
-  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}, cam?: THREE.Camera): void
+  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number; /** whoever the shot is on stays in it, however near the lens */ keep?: (who: THREE.Object3D) => boolean}, cam?: THREE.Camera): void
   /** the picture is behind the boot card (`true`, the start: a look goes on at once) or open (it waits for an unseen moment) */
   unseen(on: boolean): void
   /** his look is on its way, or waits for a moment nobody sees */
@@ -955,7 +955,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       const near = x.lite && x.crowded?.() ? LOD_CROWD : LOD_BODY
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
-        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
+        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && !lens.keep?.(h.root) && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
           if (cut || lensHidden(h.root)) lensHide(h.root, cut) } else if (lensHidden(h.root)) lensHide(h.root, false)
         // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE

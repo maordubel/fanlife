@@ -7,7 +7,7 @@ import {CAST, loadChar} from '@/lib/life/rush-render/human/kit'
 import {filmPose} from '@/lib/life/rush-render/filmPose'
 import {createMood} from '@/lib/life/rush-render/moodThing'
 import {filmFrame, filmLength, type FilmActor} from '@/lib/life/hood/film'
-import type {MoodFilmId} from '@/lib/life/hood/mood'
+import {onLips, type MoodFilmId} from '@/lib/life/hood/mood'
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 let gl: T.WebGLRenderer | null = null
@@ -20,7 +20,7 @@ async function run(o: {id: MoodFilmId; w: number; h: number; ink: string | null;
   scene.add(new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: '#8b8a86', roughness: 1})))
   const lamp = new T.PointLight('#ff9d4d', 0, 3); scene.add(lamp)
   const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: false, year: () => 1988, cloth: hx => hx}); scene.add(troupe.shadows); troupe.unseen(true)
-  const old = o.id === 'later-mavro', pal = o.id === 'later-leah', man = troupe.make(old ? 'grandfather' : pal ? 'boy' : 'father', {top: pal ? '#8a6f4a' : '#e3e1da', pants: '#3b414c', hair: old ? '#8d8a86' : '#2a1d16', height: old || o.id === 'later-seeds' ? 1.77 : pal ? 1.25 : 1.8, child: pal, rank: 2, seed: old ? 66 : 64, drop: ['Acc_glasses_round']}, () => new T.Group())
+  const old = o.id === 'later-mavro', pal = o.id === 'later-leah', man = troupe.make(old ? 'grandfather' : pal ? 'boy' : o.id === 'later-seeds' ? 'father_heavy' : 'father', {top: pal ? '#8a6f4a' : '#e3e1da', pants: '#3b414c', ...(old ? {hair: '#8c8682'} : {}), height: old || o.id === 'later-seeds' ? 1.77 : pal ? 1.25 : 1.8, child: pal, rank: 2, seed: old ? 66 : o.id === 'later-seeds' ? 63 : 64, drop: ['Acc_glasses_round']}, () => new T.Group())
   const boy = troupe.make('boy', {top: '#2c5f8a', pants: '#3d5878', hair: '#2a1d16', height: 1.3, child: true, rank: 1, seed: 5}, () => new T.Group())
   scene.add(man, boy); await troupe.dressing(); await picturesHere(20000)
   const keep = <D extends {dispose(): void}>(d: D) => d, mood = createMood({scene, keep, ink: o.ink}); while (!mood.ready(o.id.slice(6) as never)) await wait(30)
@@ -30,7 +30,10 @@ async function run(o: {id: MoodFilmId; w: number; h: number; ink: string | null;
   const cv = document.createElement('canvas'); const every = o.every, frames = Math.floor((total - 1) / every); cv.width = o.w * Math.min(8, frames); cv.height = o.h * Math.ceil(frames / 8); const c2 = cv.getContext('2d')!
   for (let t = 0; t < total - 1; t += 1 / 30) { const f = filmFrame(o.id, t, world, shot); if (f.street) break; shot = f.shot
     place(man, f.cast[0] as never, pal ? 1.16 : 1.64, 5 + t, 1 / 30); place(boy, f.hero, 1.2, 5 + t, 1 / 30)
-    cam.position.set(f.cam.x, f.cam.y, f.cam.z); cam.fov = f.cam.fov; cam.lookAt(f.cam.lx, f.cam.ly, f.cam.lz); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); troupe.update(cam.position, null, undefined, cam)
+    // (as the stage does it: the shot goes where his lips are, hood/mood.ts → onLips)
+    let c = f.cam; if (f.lips) { const of = f.lips.of === 'hero' ? boy : man, act = f.lips.of === 'hero' ? f.hero : f.cast[0]!, p = new T.Vector3(), ax = new T.Vector3(); if (humanGrip(of, 'm', p, ax)) { const w = Math.atan2(ax.x, ax.z) - act.face, off = {x: p.x - f.lips.x, y: p.y - f.lips.y, z: p.z - f.lips.z, a: Math.max(-0.6, Math.min(0.6, Math.atan2(Math.sin(w), Math.cos(w))))}, to = onLips({x: c.lx, y: c.ly, z: c.lz}, f.lips, off); c = {...onLips(c, f.lips, off), lx: to.x, ly: to.y, lz: to.z}
+      for (const h of ['handL', 'handR'] as const) { const q = act.pose[h]; if (q) act.pose = {...act.pose, [h]: onLips(q, f.lips, off, 0.5)} } place(of, act as never, of === boy ? 1.2 : pal ? 1.16 : 1.64, 5 + t, 0); hands.push(`off ${t.toFixed(2)} ${off.x.toFixed(3)} ${off.y.toFixed(3)} ${off.z.toFixed(3)} a ${off.a.toFixed(2)}`) } }
+    cam.position.set(c.x, c.y, c.z); cam.fov = c.fov; cam.lookAt(c.lx, c.ly, c.lz); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); troupe.update(cam.position, null, undefined, cam)
     for (const g of [man, boy]) { const h = humanOf(g); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false }
     scene.updateMatrixWorld(true); mood.place(f.mood ?? null, (s, at, ax) => humanGrip(man, s, at, ax), cam.position, (s, at, ax) => humanGrip(boy, s, at, ax)); mood.shine(lamp, cam.position)
     if (t >= n * every - 1e-6 && n < frames) { const p = new T.Vector3(), ax = new T.Vector3(), a = f.cast[0]!, F = {x: Math.sin(a.face), z: Math.cos(a.face)}, say = (v: {x: number; y: number; z: number} | null | undefined) => v ? [(v.x - a.x) * F.x + (v.z - a.z) * F.z, -(v.x - a.x) * F.z + (v.z - a.z) * F.x, v.y].map(q => q.toFixed(3)).join(' ') : '-'

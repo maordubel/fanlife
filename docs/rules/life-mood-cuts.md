@@ -10,3 +10,5 @@ The owner: "Please use, in the transition films, all kinds of cuts that make the
 6. **Only where there is ground for it**: the man, the lens and the way to them stand on open pavement (`moodRoom`); otherwise the hours pass over the street, as before.
 7. **In another club's streets the print is in that club's ink** where its red or blue would be a rival's.
 8. **A new one is looked at on the bench first**: `node scripts/life/pose/mood.mjs <out.jpg> <film>` draws every third of a second of it in ten seconds; then in the game, on a tall phone.
+9. **The close-up goes where the face is.** Every body stands a hand's breadth its own way, so a shot on a face names whose lips it is on (`lips` in the film) and the stage brings the lens and the hand at the mouth to where they really are (`onLips`). Who is being filmed is never hidden for standing near the lens.
+10. **No words over it.** The line of the day is said over its last look, the street at the new hour.

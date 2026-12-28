@@ -198,7 +198,7 @@ import {Paper} from './paper/Paper'
 import {DAY_SEEN, daySeen, heldClock, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
-import {moodDue, moodCutSeen, moodRoom, MOOD_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
+import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
 import {turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
@@ -411,7 +411,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const clockRef = useRef<number>(clock0)
   /** THE DAY TURNS (dayTurn.ts): the last day whose morning he has seen, how long the street has been free since something ended,
    *  the turn a yes is waiting for, and the scenes whose lead he has already been told */
-  const daySeenRef = useRef<number | null>(null), turnIdle = useRef(0), yesTurn = useRef<Turn | null>(null), leadSaid = useRef<Set<string>>(new Set()), roadDone = useRef(''), loadedAt = useRef(false), /** the second of the film of a day going by at which its line has been read (17 letters a second) */ leadRead = useRef(0), /** the small moments of the matchday he is living are not over: the clock waits for them */ midDay = useRef(false)
+  const daySeenRef = useRef<number | null>(null), turnIdle = useRef(0), yesTurn = useRef<Turn | null>(null), leadSaid = useRef<Set<string>>(new Set()), roadDone = useRef(''), loadedAt = useRef(false), /** the second of the film of a day going by at which its line has been read (17 letters a second) */ leadRead = useRef(0), /** the line of a mood cut, said when its last look opens */ lineLate = useRef<(() => void) | null>(null), /** the small moments of the matchday he is living are not over: the clock waits for them */ midDay = useRef(false)
   const playTurnRef = useRef<(t: Turn, inRoom?: boolean) => void>(() => {}), turnWantRef = useRef<() => Turn | null>(() => null)
   const runRef = useRef<HoodRun | null>(null)
   if (!runRef.current || runRef.current.level !== level) runRef.current = startHood(level)
@@ -1672,8 +1672,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (isDayTurn(b.id) || (b.hours && (b.id === 'new-day' || b.id === 'matchday-morning'))) {
       // (what is in the air is the new day's: over a night it waits for the first light)
       leadRead.current = 0
-      const say = () => { const l = playRef.current.plan && (isLater(b.id) || (b.hours?.to ?? 0) >= 12 * 60) ? null /* (he is on his way already, and it is no morning) */ : leadIn(b.night); if (l) { leadRead.current = (b.id === 'day-turn' ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; leadRead.current = Math.min(BRIDGE_MAX, leadRead.current); setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
-      if (b.id === 'day-turn') dawnSay = say; else say() }
+      const say = () => { const l = playRef.current.plan && (isLater(b.id) || (b.hours?.to ?? 0) >= 12 * 60) ? null /* (he is on his way already, and it is no morning) */ : leadIn(b.night); if (l) { leadRead.current = (b.id === 'day-turn' || isMood(b.id) ? filmRef.current?.t ?? 0 : 0) + l.text.length / 17 + 0.4; if (!isMood(b.id)) leadRead.current = Math.min(BRIDGE_MAX, leadRead.current); setNarr({key: l.key, text: l.text}); cinemaRef.current?.hush(); voiceSay.current('narrator', l.key, l.text) } }
+      // (a mood cut is looked at: the line waits for its last look, the street again)
+      lineLate.current = null; if (b.id === 'day-turn') dawnSay = say; else if (isMood(b.id)) lineLate.current = say; else say() }
     else if (b.id !== 'act-child' && !pid && speaksOver(b.id)) { const today = dayIndex(ps.week, ps.day), ld = lastDone.current, yest = b.id === 'new-day' && ld && ld.day === today - 1 ? storyWord(`story.m.${ld.id}.title` as never, {}) : null
       const n = narrate({moment: b.id, age: ps.age, day: ps.day, week: ps.week, yesterday: yest, last: narrLast.current}); narrLast.current = n.key
       const text = storyWord(n.key as never, n.vars); setNarr({key: n.key, text, thing: shownOnce(n.key)}); cinemaRef.current?.hush(); voiceSay.current('narrator', n.key, text) }
@@ -3305,7 +3306,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         fr.wait = fm.wait ??= {on: false}
         if (fm.held && fm.t === 0) for (const a of [fr.hero, ...fr.cast]) a.pose = {...a.pose, speed: 0}
         fm.frame = fr
-        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; if (fr.fx?.say) narrate(fr.fx.say); setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot), touch: fm.id === 'first-time' && !!TOUCHES[fr.shot]}) }
+        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } if (fr.street && isMood(fm.id)) { lineLate.current?.(); lineLate.current = null } fm.shot = fr.shot; if (fr.fx?.say) narrate(fr.fx.say); setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot), touch: fm.id === 'first-time' && !!TOUCHES[fr.shot]}) }
         { const len = filmLength(fm.id)
           if (fm.t >= len && (speaking.current || ((!!fm.world?.hours || !!fm.world?.won) && fm.t < leadRead.current)) && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }

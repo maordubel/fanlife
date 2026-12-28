@@ -20,6 +20,18 @@ export type MoodNow = {/** the packet in his left hand, one cigarette drawn out 
   | {/** two bottles: both in his friend's hands, then one with each of them */ of: 'leah'; mine: boolean; /** they drink */ sip: boolean}
   | {/** the bag in his left hand; one seed between his fingers; it has cracked, and its shell is this far on its way down */ of: 'seeds'; seed: boolean; fall: number}
 
+/** a close-up is on somebody's lips: where the film means them, whose they are, and whether the lens turns with his face. Every body
+ *  stands a little its own way (a hand's breadth, a quarter of a turn): the stage measures where they are and `onLips` moves the shot there */
+export type FilmLips = {x: number; y: number; z: number; of: 'hero' | 'cast'; turn: boolean}
+/** how far his lips are from where the film means them, and how far his face is turned from his feet */
+export type LipsOff = {x: number; y: number; z: number; a: number}
+/** a point of the shot (the lens, what it looks at, a hand near his face), brought along with his face; `near` only what is this close to it */
+export function onLips<P extends {x: number; y: number; z: number}>(q: P, l: FilmLips, off: LipsOff | null, near = Infinity): P {
+  if (!off) return q
+  const x = q.x - l.x, z = q.z - l.z, far = Math.hypot(x, q.y - l.y, z), w = near === Infinity ? 1 : Math.max(0, Math.min(1, (near - far) / (near * 0.4))), a = l.turn ? off.a : 0, c = Math.cos(a), s = Math.sin(a)
+  return w ? {...q, x: q.x + (l.x + x * c + z * s + off.x - q.x) * w, y: q.y + off.y * w, z: q.z + (l.z - x * s + z * c + off.z - q.z) * w} : q
+}
+
 /** who does it: one of the men of the street (stage.ts → summon), in nobody's colours; with the soft drink, a friend his own age */
 export const MOOD_MAN: Readonly<Record<MoodFilmId, string>> = {'later-mavro': 'man:6', 'later-leah': 'boy:0', 'later-sunny': 'man:4', 'later-seeds': 'man:3'}
 /** his height, metres */
@@ -60,7 +72,7 @@ const MAVRO: readonly Shot[] = [
       more: man(M, g, {handL: p, handR: lerp3(lerp3(by(g, 0.3, 0.26, PACK_Y - 0.12), by(g, 0.435, -0.018, PACK_Y + 0.036), come), by(g, 0.4, 0.035, PACK_Y + 0.13), go), grip: 0.7, pinch: come, look: p})} }},
   // the match goes to it, and by the time he has breathed out the hours have gone
   {dur: 2.6, lens: 'close', cue: 'match', clock: pass(0.3, 0.96), at: (k, g) => { const lit = k < 0.12 ? k / 0.12 : k < 0.46 ? 1 : Math.max(0, 1 - (k - 0.46) / 0.08), to = ease(k / 0.2), off = ease((k - 0.48) / 0.24), e = ease(k), m = by(g, MOUTH.n, MOUTH.s, MOUTH.y)
-    return {cam: lens(by(g, mix(1.36, 1.24, e), mix(-0.62, -0.54, e), MOUTH.y - 0.02), {...by(g, MOUTH.n + 0.02, MOUTH.s - 0.035, m.y + 0.02)}, 25), hero: boy(g), other: NOBODY(g), mood: {of: 'mavro', drawn: 1, lips: true, flame: lit, ember: k < 0.2 ? 0 : k < 0.5 ? 1 : 0.55 + 0.25 * Math.sin(k * 20), puff: Math.max(0, (k - 0.56) / 0.44)},
+    return {cam: lens(by(g, mix(1.36, 1.24, e), mix(-0.62, -0.54, e), MOUTH.y - 0.02), {...by(g, MOUTH.n + 0.02, MOUTH.s - 0.035, m.y + 0.02)}, 25), lips: {...m, of: 'cast', turn: true}, hero: boy(g), other: NOBODY(g), mood: {of: 'mavro', drawn: 1, lips: true, flame: lit, ember: k < 0.2 ? 0 : k < 0.5 ? 1 : 0.55 + 0.25 * Math.sin(k * 20), puff: Math.max(0, (k - 0.56) / 0.44)},
       more: man(M, g, {handR: lerp3(lerp3(by(g, 0.4, 0.12, MOUTH.y - 0.2), by(g, MOUTH.n + 0.125, MOUTH.s + 0.02, MOUTH.y - 0.128), to), by(g, 0.3, 0.34, MOUTH.y - 0.5), off), handL: HANG(g, -0.3), grip: 0.5, pinch: 1 - off, look: k < 0.5 ? by(g, 1.2, 0.05, MOUTH.y - 0.12) : by(g, 3, 1.1, MOUTH.y + 0.4)})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]
@@ -75,7 +87,7 @@ const SUNNY: readonly Shot[] = [
     return {cam: lens(by(g, mix(1.38, 1.27, e), mix(-0.12, -0.05, e), HOLD_Y + mix(0.16, 0.13, e)), {...by(g, 0.33, mix(-0.045, -0.06, e), p.y + mix(0.045, 0.06, e))}, 25), hero: boy(g), other: NOBODY(g), mood: {of: 'sunny', lever, off: gone, mist: gone, away: false},
       more: man(B, g, {handL: p, handR: lerp3(lerp3(by(g, 0.35, 0.12, HOLD_Y + NECK + 0.03), by(g, 0.35, -0.01, HOLD_Y + NECK + 0.002 + 0.045 * lever), set), by(g, 0.3, 0.24, HOLD_Y + 0.02), aside), grip: 0.85, mood: 'warm', look: p})} }},
   {dur: 2.7, lens: 'close', clock: pass(0.22, 0.94), at: (k, g) => { const up = ease((k - 0.05) / 0.26) * (1 - ease((k - 0.62) / 0.24)), e = ease(k)
-    return {cam: lens(by(g, mix(1.4, 1.3, e), mix(0.24, 0.14, e), LIP_Y - 0.06), by(g, 0.2, mix(-0.045, -0.02, e), LIP_Y - 0.01), 27), hero: boy(g), other: NOBODY(g), mood: {of: 'sunny', lever: 1, off: 1, mist: 0, away: true},
+    return {cam: lens(by(g, mix(1.4, 1.3, e), mix(0.24, 0.14, e), LIP_Y - 0.06), by(g, 0.2, mix(-0.045, -0.02, e), LIP_Y - 0.01), 27), hero: boy(g), other: NOBODY(g), lips: {...by(g, 0.2, -0.03, LIP_Y - 0.02), of: 'cast', turn: true}, mood: {of: 'sunny', lever: 1, off: 1, mist: 0, away: true},
       more: man(B, g, {handL: lerp3(by(g, 0.34, -0.12, LIP_Y - 0.26), by(g, 0.297, -0.055, LIP_Y + 0.018), up), handR: by(g, 0.06, 0.27, 0.47 * TALL[B]), grip: 0.85, mood: k > 0.7 ? 'smile' : 'warm', lookDown: -0.3 * up, look: up > 0.5 ? null : by(g, 3, -0.5, LIP_Y + (k > 0.6 ? 0.3 : -0.3))})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]
@@ -96,7 +108,7 @@ const LEAH: readonly Shot[] = [
       more: pal(g, NEXT, {handR: mid(g, NEXT / 2 + gap, 0, up), look: mid(g, NEXT / 2, 0, up)})} }},
   // over his friend's shoulder: him, and the first of it
   {dur: 2.6, lens: 'close', clock: pass(0.2, 0.94), at: (k, g) => { const e = ease(k), up = ease((k - 0.04) / 0.26) * (1 - ease((k - 0.6) / 0.24)), sip = (n: number, q: number, y: number) => lerp3(mid(g, n < 0.5 ? 0.24 : NEXT - 0.24, q, 0.68), mid(g, n, q * 0.3, y), up)
-    return {cam: {...mid(g, mix(1.92, 1.8, e), mix(0.62, 0.54, e), 0.98), ...(({x, y, z}) => ({lx: x, ly: y, lz: z}))(mid(g, 0, 0.03, 0.84)), fov: g.tall ? 31 : 27, near: 0.04}, hero: boy(g, {mood: k > 0.68 ? 'smile' : 'warm', look: up > 0.5 ? null : mid(g, NEXT, 0, 0.92), lookDown: -0.25 * up, palm: true, hang: 0.7, grip: 0.85, handR: sip(0.21, -0.12, 0.875)}), other: NOBODY(g), mood: {of: 'leah', mine: true, sip: true},
+    return {cam: {...mid(g, mix(1.92, 1.8, e), mix(0.62, 0.54, e), 0.98), ...(({x, y, z}) => ({lx: x, ly: y, lz: z}))(mid(g, 0, 0.03, 0.84)), fov: g.tall ? 31 : 27, near: 0.04}, hero: boy(g, {mood: k > 0.68 ? 'smile' : 'warm', look: up > 0.5 ? null : mid(g, NEXT, 0, 0.92), lookDown: -0.25 * up, palm: true, hang: 0.7, grip: 0.85, handR: sip(0.21, -0.12, 0.875)}), other: NOBODY(g), lips: {...mid(g, 0.16, 0, 0.865), of: 'hero', turn: false}, mood: {of: 'leah', mine: true, sip: true},
       more: pal(g, NEXT, {handR: sip(NEXT - 0.21, 0.12, 0.84), look: null})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]
@@ -111,7 +123,7 @@ const SEEDS: readonly Shot[] = [
     return {cam: lens(by(g, mix(1.4, 1.28, e), mix(-0.12, -0.05, e), BAG_Y + 0.2), {...by(g, 0.33, -0.045, BAG_Y + mix(0.045, 0.085, e))}, 27), hero: boy(g), other: NOBODY(g), mood: {of: 'seeds', seed: k > 0.46, fall: 0},
       more: man(G, g, {handL: p, handR: lerp3(lerp3(by(g, 0.33, 0.09, BAG_Y + 0.17), by(g, 0.36, -0.03, BAG_Y + 0.07), dip), by(g, 0.36, 0.02, BAG_Y + 0.24), out), grip: 0.75, pinch: dip, mood: 'warm', look: p})} }},
   {dur: 2.6, lens: 'close', marks: [{at: 0.86, cue: 'crack'}], clock: pass(0.3, 0.95), at: (k, g) => { const to = ease(k / 0.3), off = ease((k - 0.42) / 0.26), e = ease(k)
-    return {cam: lens(by(g, mix(1.42, 1.32, e), mix(-0.5, -0.42, e), TEETH.y - 0.03), by(g, 0.18, -0.06, TEETH.y + 0.005), 27), hero: boy(g), other: NOBODY(g), mood: {of: 'seeds', seed: k < 0.33, fall: Math.max(0, (k - 0.33) / 0.3)},
+    return {cam: lens(by(g, mix(1.42, 1.32, e), mix(-0.5, -0.42, e), TEETH.y - 0.03), by(g, 0.18, -0.06, TEETH.y + 0.005), 27), hero: boy(g), other: NOBODY(g), lips: {...by(g, TEETH.n, TEETH.s, TEETH.y), of: 'cast', turn: true}, mood: {of: 'seeds', seed: k < 0.33, fall: Math.max(0, (k - 0.33) / 0.3)},
       more: man(G, g, {handR: lerp3(lerp3(by(g, 0.36, 0.1, TEETH.y - 0.2), by(g, TEETH.n + 0.085, TEETH.s + 0.01, TEETH.y - 0.055), to), by(g, 0.3, 0.2, TEETH.y - 0.36), off), handL: by(g, 0.3, -0.12, BAG_Y - 0.08), grip: 0.75, pinch: 1 - 0.6 * off, mood: k > 0.6 ? 'smile' : 'warm', look: k < 0.4 ? by(g, 2, 0.1, TEETH.y - 0.1) : by(g, 3, 1, TEETH.y + 0.25)})} }},
   {dur: 1, lens: 'match', street: true, clock: (_k, g) => g.hours?.to, at: (_k, g) => ({cam: street(g), hero: boy(g), other: NOBODY(g)})},
 ]

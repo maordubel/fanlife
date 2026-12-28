@@ -1,11 +1,11 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync, existsSync} from 'node:fs'
 import {filmFrame, filmLength, isDayTurn, isLater, filmWords, type FilmWorld} from '@/lib/life/hood/film'
-import {isMood, MOOD_DAY, MOOD_IDS, MOOD_MAN, MOOD_REST, moodCutSeen, moodDue, moodRoom} from '@/lib/life/hood/mood'
+import {isMood, MOOD_DAY, MOOD_IDS, MOOD_MAN, MOOD_REST, moodCutSeen, moodDue, moodRoom, onLips} from '@/lib/life/hood/mood'
 import {productProp} from '@/lib/life/products'
 
 const won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', v: 0} as const
-const world = (tall: number, aspect: number, turn = 0): FilmWorld => ({hours: {from: 15 * 60, to: 20 * 60}, hero: {x: 3, z: -5}, who: {x: 3 + 3 * Math.sin(turn), z: -5 + 3 * Math.cos(turn)}, toward: {x: 3 + 10 * Math.cos(turn), z: -5 - 10 * Math.sin(turn)}, tall, aspect, won: {...won, tall}} as FilmWorld)
+const world = (tall: number, aspect: number, turn = 0): FilmWorld => ({hours: {from: 15 * 60, to: 20 * 60}, hero: {x: 3, z: -5}, who: {x: 3 + 3 * Math.sin(turn), z: -5 + 3 * Math.cos(turn)}, toward: {x: 3 + 10 * Math.cos(turn), z: -5 - 10 * Math.sin(turn)}, tall: aspect < 0.8, won: {...won, tall}})
 const AT60 = 1 / 60
 
 describe('LIFE · mood cuts: a small thing somebody does while the hours go by (rule life-mood-cuts)', () => {
@@ -51,5 +51,18 @@ describe('LIFE · mood cuts: a small thing somebody does while the hours go by (
     for (const m of ['mavro-pack', 'sunny-bottle', 'leah-bottle', 'gate5-seeds'] as const) { expect(productProp(m)).toBe(`product:${m}`); for (const phone of ['', '-m']) expect(existsSync(`public/life/products/${m}${phone}.glb`)).toBe(true) }
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'); expect(stage).toContain('moodThing.place(film?.mood ?? null'); expect(stage).toContain('moodThing.ready(')
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(host).toContain('[moodCutSeen(mood.id)]: true')
+  })
+  it('a close-up on a face goes where the face is: the lens, what it looks at and the hand at his mouth move with his lips, a hand far from them stays', () => {
+    const l = {x: 1, y: 1.5, z: 2, of: 'cast' as const, turn: true}, off = {x: 0.05, y: -0.08, z: 0.02, a: 0.4}, at = {x: 1, y: 1.5, z: 2}, lens = {x: 1, y: 1.5, z: 3}
+    expect(onLips(lens, l, null)).toEqual(lens)
+    const to = onLips(at, l, off), from = onLips(lens, l, off); expect([to.x, to.y, to.z].map(v => +v.toFixed(3))).toEqual([1.05, 1.42, 2.02])
+    expect(Math.hypot(from.x - to.x, from.z - to.z)).toBeCloseTo(1, 5); expect(Math.atan2(from.x - to.x, from.z - to.z)).toBeCloseTo(0.4, 5)
+    const far = {x: 1, y: 0.8, z: 2}; expect(onLips(far, l, off, 0.5)).toEqual(far)
+    for (const id of MOOD_IDS) { const shot = Array.from({length: 78}, (_, i) => filmFrame(id, i / 10, world(1.3, 0.46))).filter(q => q.lips); expect(shot.length, id).toBeGreaterThan(15); expect(shot.every(q => q.lips!.of === (id === 'later-leah' ? 'hero' : 'cast'))).toBe(true) }
+  })
+  it('nobody who is being filmed is hidden for standing near the lens, and the line of the day waits for the last look', () => {
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toMatch(/keep: view\.film \? who => view\.film!\.cast\.some/)
+    for (const id of MOOD_IDS) { const last = filmFrame(id, filmLength(id) - 0.05, world(1.3, 0.46)); expect(last.street).toBe(true); expect(filmFrame(id, filmLength(id) - 1.5, world(1.3, 0.46)).street).toBeFalsy() }
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toContain('if (fr.street && isMood(fm.id)) { lineLate.current?.()')
   })
 })
