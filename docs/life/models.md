@@ -195,13 +195,13 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `products/coach-ticket` | ticket, coach, bus, away day, dad, SIX O’CLOCK | 1978– | every club | 32 | 10 | 0.15 · 0.01 · 0.06 | products |
-| `products/gate5-seeds` | sunflower seeds, bag, snack, terrace, kiosk, GATE 5 | 1978– | every club | 500 | 24 | 0.12 · 0.2 · 0.11 | products, hallBowl |
+| `products/gate5-seeds` | sunflower seeds, bag, snack, terrace, kiosk, GATE 5 | 1978– | every club | 500 | 24 | 0.12 · 0.2 · 0.11 | products, hallBowl, moodThing |
 | `products/kol-tin` | throat sweets, tin, gift, singing, KOL | 1978– | every club | 332 | 21 | 0.09 · 0.02 · 0.06 | products, hallBowl |
-| `products/leah-bottle` | bottle, soft drink, drink, kiosk, bench, LEAH | 1978– | every club | 1964 | 61 | 0.07 · 0.19 · 0.07 | products, hallBowl |
+| `products/leah-bottle` | bottle, soft drink, drink, kiosk, bench, LEAH | 1978– | every club | 1964 | 61 | 0.07 · 0.19 · 0.07 | products, hallBowl, moodThing |
 | `products/leah-crate` | crate, bottles, soft drink, kiosk, bench, carry, LEAH | 1978– | every club | 2272 | 111 | 0.4 · 0.2 · 0.3 | products |
 | `products/lucky-box` | shirt, box, gift, superstition, LUCKY | 1978– | every club | 12 | 10 | 0.26 · 0.34 · 0.04 | products |
-| `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, district, hallBowl |
-| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl |
+| `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, district, hallBowl +1 |
+| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl +1 |
 | `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |

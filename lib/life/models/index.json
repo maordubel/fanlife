@@ -5773,7 +5773,8 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -5842,7 +5843,8 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -5945,7 +5947,8 @@
    "usedIn": [
     "lib/life/products.ts",
     "lib/life/rush-render/look/district.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -5981,7 +5984,8 @@
    "usedIn": [
     "lib/life/products.ts",
     "lib/life/rush-render/look/district.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {

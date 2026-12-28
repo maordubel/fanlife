@@ -10,12 +10,12 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, flow, mix, tallOf} from './triumph'
 
-export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends' | 'turn-place'
-export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends', 'turn-place']
+export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends' | 'turn-place' | 'turn-hat' | 'turn-stray' | 'turn-saw' | 'turn-loo'
+export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends', 'turn-place', 'turn-hat', 'turn-stray', 'turn-saw', 'turn-loo']
 /** the night's own words name him: with anybody else beside him it is told, not seen */
-export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad', 'turn-place': 'neighbour'}
+export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad', 'turn-place': 'neighbour', 'turn-saw': 'dad'}
 /** how far back from the barrier he stands for it, metres: somebody comes between them and the grass */
-export const STAND_BACK: Readonly<Partial<Record<StandTurnId, number>>> = {'turn-tall': 0.8, 'turn-rise': 0.8, 'turn-place': 0.8}
+export const STAND_BACK: Readonly<Partial<Record<StandTurnId, number>>> = {'turn-tall': 0.8, 'turn-rise': 0.8, 'turn-place': 0.8, 'turn-hat': 0.8}
 
 type More = FilmActor & {who: string}
 export const MAN = 1.76
@@ -136,9 +136,60 @@ const ENDS: readonly Shot[] = [
     return {cam: behind(g, mix(2.6, 2.1, e), mix(0.6, 0.05, e), mix(1.2, 1.05, e) * T, mix(8, 1, e), mix(-4.6, 0.36, e), mix(0.35, 0.8, e) * T, mix(58, 54, e)), hero: his(g, mix(-0.6, 0.55, ease(k / 0.7)), {mood: 'neutral', look: k > 0.6 ? headOf(beside(g), besideTall(g)) : null}), other: by(g, -0.5 * ease((k - 0.45) / 0.35), {mood: 'warm', look: k > 0.6 ? headOf(g.H, T) : null})} }},
 ]
 
+/* ── the whistle, and a hat ── */
+/** he has it on for every match: rings of the club, as high as a loaf */
+export const HAT_MAN = 1.8
+export const hatAt = (g: Geo, k: number, sway = 0): V => add(add(g.H, g.a, mix(-1.75, -0.04, ease(k)) + sway), g.d, 0.72)
+export const hatOn = (p: V) => ({id: 'hat' as const, up: 0, at: at3(p, HAT_MAN - 0.055)})
+const HAT: readonly Shot[] = [
+  {dur: 2.5, glide: true, roar: 0.4, caption: 'sp.md-hat.turn.1', at: (k, g) => { const T = tallOf(g), p = hatAt(g, k / 0.62), there = k > 0.6
+    return {cam: behind(g, mix(2.4, 2.0, ease(k)), 0.2, 1.12 * T, mix(5, 1.2, ease((k - 0.4) / 0.6)), mix(0.3, 0.1, ease(k)), mix(0.75, 1.05, ease(k)), 58), thing: hatOn(p), hero: his(g, 0, {mood: there ? 'surprised' : 'smile', look: there ? headOf(p, 1.95) : at3(add(g.H, g.d, 9), 0.4)}), other: by(g, 0, {mood: 'smile', joy: 0.4, lookDown: 0.08}),
+      more: [{who: 'man:4', ...p, face: there ? facing(g, mix(-0.9, 0, ease((k - 0.6) / 0.2))) : facing(g, 0.9), pose: {speed: there ? 0 : 1.4, mood: 'smile', joy: 0.5}}]} }},
+  // he leans one way, and the hat leans that way
+  {dur: 2.7, glide: true, roar: 0.4, caption: 'sp.md-hat.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), w = Math.sin(k * 11) * (1 - ease((k - 0.75) / 0.2)), p = hatAt(g, 1, 0.11 * w), H = add(g.H, g.a, 0.1 * w)
+    return {cam: behind(g, mix(2.0, 1.55, e), mix(0.2, 0.16, e), mix(1.12, 1.08, e) * T, 1.2, mix(0.1, 0.24, e), mix(1.05, 1.2, e), 60), thing: hatOn(p), hero: {...H, face: facing(g, 0), pose: {mood: 'worried', look: headOf(p, 1.9)}}, other: by(g, -0.5 * ease((k - 0.55) / 0.3), {mood: k > 0.6 ? 'laugh' : 'smile', joy: 0.6, look: k > 0.6 ? headOf(g.H, T) : null}),
+      more: [{who: 'man:4', ...p, face: facing(g, 0), pose: {mood: 'smile', joy: 0.5}}]} }},
+]
+
+/* ── the warm-up, and one of theirs gets away ── */
+/** where the ball is on its way to him, 0 … 1: up off the grass, over the board, to his face */
+export const strayAt = (g: Geo, u: number) => at3(add(add(g.H, g.d, mix(13, 1.15, u)), g.a, 1.2 * (1 - u)), mix(0.2, 0.96 * tallOf(g), u) + 2.6 * 4 * u * (1 - u) * 0.62)
+const STRAY: readonly Shot[] = [
+  {dur: 2.4, glide: true, marks: [{at: 0.8, cue: 'kick'}], roar: 0.3, caption: 'sp.md-stray.turn.1', at: (k, g) => { const T = tallOf(g), u = 0.35 * Math.max(0, (k - 0.33) / 0.67), b = strayAt(g, u), up = ease((k - 0.33) / 0.5)
+    return {cam: behind(g, mix(2.4, 2.25, ease(k)), 0.33, 1.1 * T, 8, 0.33, mix(0.6, 1.7, up), 58), thing: {id: 'ball', up: 0, at: b}, hero: his(g, 0, {mood: up > 0.5 ? 'surprised' : 'smile', look: b}), other: by(g, 0, {mood: 'smile', joy: 0.4, look: b}), more: [man(g, 'man:1', 1.5, 0.05, 0, {mood: 'neutral', look: b})]} }},
+  // (all of them go down but him, and he has been asked)
+  {dur: 2.4, glide: true, cue: 'crowd-hush', roar: 0.15, caption: 'sp.md-stray.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), b = strayAt(g, 0.35 + 0.65 * k), low = ease((k - 0.35) / 0.4)
+    return {cam: behind(g, mix(2.25, 1.75, e), mix(0.33, 0.28, e), mix(1.1, 1.05, e) * T, mix(8, 1.2, ease(k / 0.9)), mix(0.33, 0.2, e), mix(1.7, 0.92 * T, ease(k / 0.9)), 58), thing: {id: 'ball', up: 0, at: b}, hero: his(g, 0, {mood: 'surprised', look: b}), other: by(g, 0, {mood: 'worried', kneel: 0.45 * low, bend: 0.3 * low, look: b}),
+      more: [man(g, 'man:1', 1.5, 0.05, 0, {mood: 'surprised', kneel: 0.4 * ease((k - 0.5) / 0.35), bend: 0.3 * low, look: b})]} }},
+]
+
+/* ── it went in, and Dad wants to know ── */
+/** his two hands on the boy's shoulders */
+export const holds = (g: Geo): Partial<FilmPose> => { const y = 0.8 * tallOf(g), c = add(g.H, g.a, 0.13), near = add(c, g.d, -0.14), far = add(c, g.d, 0.14), right = handBy(facing(g, -1), beside(g), add(beside(g), g.d, 1)) === 'handR'; return {handR: at3(right ? far : near, y), handL: at3(right ? near : far, y), grip: 0.5} }
+const MAD = (g: Geo, on: boolean): More[] => [man(g, 'man:0', -1.15, 0.05, 0, {mood: 'laugh', joy: 1, celebrate: on, speak: 0.7}), man(g, 'man:1', 1.75, 0.05, 0, {mood: 'laugh', joy: 1, celebrate: on, speak: 0.7})]
+const SAW: readonly Shot[] = [
+  {dur: 2.3, glide: true, roar: 0.85, caption: 'sp.md-saw.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), t = ease((k - 0.2) / 0.35)
+    return {cam: behind(g, mix(2.4, 1.95, e), 0.33, 1.1 * T, mix(5, 0.3, e), 0.33, mix(0.7, 1.05, e), 58), hero: his(g, 0.9 * ease((k - 0.45) / 0.35), {mood: 'laugh', joy: 1, celebrate: k < 0.42, look: k > 0.5 ? headOf(beside(g), MAN) : null}), other: by(g, -t, {mood: 'laugh', joy: 1, celebrate: k < 0.18, speak: k > 0.4 && k < 0.85 ? 0.7 : 0, look: k > 0.35 ? headOf(g.H, T) : null, bend: 0.12 * t}), more: MAD(g, true)} }},
+  {dur: 2.5, glide: true, roar: 0.6, caption: 'sp.md-saw.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), down = ease(k / 0.45), hands = k > 0.15
+    return {cam: behind(g, mix(1.95, 1.65, e), mix(0.33, 0.28, e), mix(1.1, 1.0, e) * T, mix(0.3, 0.05, e), mix(0.33, 0.24, e), mix(1.05, 0.96 * T, e), 58), hero: his(g, 0.9, {mood: 'smile', joy: 0.7, look: headOf(beside(g), mix(MAN, 1.5, down))}), other: by(g, -1, {mood: 'smile', joy: 0.6, kneel: (T < 1.5 ? 0.32 : 0) * down, bend: 0.12 + 0.12 * down, speak: k > 0.25 && k < 0.7 ? 0.6 : 0, look: headOf(g.H, T), ...(hands ? holds(g) : {})}), more: MAD(g, k < 0.6)} }},
+]
+
+/* ── the break is nearly over, and he has remembered something ── */
+/** a cup of something, at his mouth or by his chest */
+export const sip = (g: Geo, face: number, at: number, k: number): Partial<FilmPose> => { const f = {x: Math.sin(face), z: Math.cos(face)}, r = {x: -f.z, z: f.x}, C = add(g.H, g.a, at), T = besideTall(g); return {handR: at3(add(add(C, f, mix(0.26, 0.15, k)), r, mix(0.12, 0.03, k)), mix(0.68, 0.87, k) * T), grip: 0.7} }
+/** from one foot to the other */
+export const hop = (g: Geo, t: number, much = 1): V => add(g.H, g.a, 0.035 * much * Math.sin(t * 9))
+const LOO: readonly Shot[] = [
+  {dur: 2.3, glide: true, cue: 'murmur', roar: 0.3, caption: 'sp.md-loo.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), s = ease((k - 0.35) / 0.25) * (1 - ease((k - 0.8) / 0.2)), hit = k > 0.6
+    return {cam: behind(g, mix(2.4, 2.0, e), 0.33, 1.08 * T, mix(5, 0.6, e), 0.33, mix(0.65, 0.95, e), 58), thing: {id: 'cup', up: 0, of: 'other'}, hero: his(g, 0, {mood: hit ? 'surprised' : 'neutral', lookDown: hit ? 0 : 0.08}), other: by(g, -0.35, {mood: 'smile', ...sip(g, facing(g, -0.35), 0.66, s), lookDown: 0.05 - 0.15 * s}), more: [man(g, 'man:1', 1.65, 0.05, -0.2, {mood: 'neutral'})]} }},
+  {dur: 2.7, glide: true, roar: 0.3, caption: 'sp.md-loo.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), on = ease(k / 0.25), s = ease((k - 0.3) / 0.2) * (1 - ease((k - 0.85) / 0.15)), C = beside(g)
+    return {cam: behind(g, mix(2.0, 1.6, e), mix(0.33, 0.3, e), mix(1.08, 1.0, e) * T, 0.6, mix(0.33, 0.21, e), mix(0.95, 0.74 * T + 0.1, e), 58), thing: {id: 'cup', up: 0, of: 'other'}, hero: {...hop(g, k * 2.7, on), face: facing(g, 0.7 * ease((k - 0.25) / 0.3)), pose: {mood: 'worried', kneel: 0.1 * on + 0.03 * Math.sin(k * 2.7 * 9), bend: 0.1 * on, look: k > 0.4 ? at3(C, 0.86 * besideTall(g)) : null}}, other: by(g, -0.35, {mood: 'smile', ...sip(g, facing(g, -0.35), 0.66, s), lookDown: 0.05 - 0.15 * s}), more: [man(g, 'man:1', 1.65, 0.05, -0.2, {mood: 'neutral'})]} }},
+]
+
 export const STAND_SHOTS: Readonly<Record<StandTurnId, Film>> = {
   'turn-place': {with: 'dad', after: null, shots: flow(PLACE)}, 'turn-kick': {with: 'dad', after: null, shots: flow(KICK)}, 'turn-word': {with: 'dad', after: null, shots: flow(WORD)}, 'turn-tall': {with: 'dad', after: null, shots: flow(TALL)}, 'turn-rows': {with: null, after: null, shots: flow(ROWS)},
   'turn-coat': {with: 'dad', after: null, shots: flow(COAT)}, 'turn-rise': {with: 'dad', after: null, shots: flow(RISE)}, 'turn-button': {with: 'dad', after: null, shots: flow(BUTTON)}, 'turn-ends': {with: 'dad', after: null, shots: flow(ENDS)},
+  'turn-hat': {with: 'dad', after: null, shots: flow(HAT)}, 'turn-stray': {with: 'mate', after: null, shots: flow(STRAY)}, 'turn-saw': {with: 'dad', after: null, shots: flow(SAW)}, 'turn-loo': {with: 'dad', after: null, shots: flow(LOO)},
 }
 export {by, headOf, his, man}
 
