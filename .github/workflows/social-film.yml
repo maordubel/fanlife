@@ -1,0 +1,25 @@
+name: Social · Film
+# Puts one wide film on the business Facebook Page (scripts/marketing/page-film.mjs). Manual only: the owner approves each film.
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: 'The film sheet in the repository (json: title, text, comment, video, thumb)'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency: {group: social-film, cancel-in-progress: false}
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      META_PAGE_ID: ${{ vars.META_PAGE_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      FILM: ${{ inputs.film }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node scripts/marketing/page-film.mjs
