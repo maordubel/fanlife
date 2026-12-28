@@ -36,7 +36,7 @@ export const OUTDOOR_CELLS = {
   ...Object.fromEntries(HOUSE_ROOF.map((id, i): [RoofAd, Cell] => [id, [4 + (i % 3) * 681, 3480 + Math.floor(i / 3) * 294, 673, 286]])),
 } as unknown as Record<OutdoorAd, Cell>
 /** which sheet this is, for its address: written by ads.mjs, held by test */
-export const OUTDOOR_BUILD = '404ff393'
+export const OUTDOOR_BUILD = 'd958882e'
 export const outdoorSheet = (lite: boolean) => `/life/outdoor-ads/boards-${lite ? 1024 : 2048}.webp?v=${OUTDOOR_BUILD}`
 
 /** the printed boards and shelters came with the seats and the glass stops; before them a painter did it all */
