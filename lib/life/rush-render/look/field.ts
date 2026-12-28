@@ -18,7 +18,7 @@ import {onceDrawn} from './props'
  * lighter shapes, same map). One that does not arrive leaves whatever stood there before.
  */
 export type Model = {id: string; lods: THREE.BufferGeometry[]; tris: number[]; material: THREE.Material; size: THREE.Vector3; radius: number; /** times the field's own reach it is seen from (a tall thing) */ far?: number}
-export type Item = {kind: string; x: number; y?: number; z: number; ry?: number; s?: number; colour?: THREE.Color; /** set by the owner of a moving thing */ off?: boolean; /** stands only while this is on */ when?: {on: boolean}}
+export type Item = {kind: string; x: number; y?: number; z: number; ry?: number; /** nose down on its springs (radians; a car that brakes) */ dive?: number; s?: number; colour?: THREE.Color; /** set by the owner of a moving thing */ off?: boolean; /** stands only while this is on */ when?: {on: boolean}}
 export type FieldOptions = {lite: boolean; /** triangles the field may lay on the lens */ budget: number; /** metres each level reads to (the last one is where the thing leaves) */ reach: readonly number[]; shade?: boolean; contact?: boolean; name: string}
 type Keep = <T extends {dispose(): void}>(x: T) => T
 
@@ -98,7 +98,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
   const group = new THREE.Group(); group.name = o.name; group.matrixAutoUpdate = false; group.userData.noMirror = true
   const models = new Map<string, Model>(), still: Item[][] = [], moving: Item[] = [], seen: {item: Item; level: number; d: number}[] = []
   const pools = new Map<string, THREE.InstancedMesh>(), waits = new Map<string, () => void>()
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), WHITE = new THREE.Color('#ffffff')
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), SIDE = new THREE.Vector3(1, 0, 0), DIVE = new THREE.Quaternion(), WHITE = new THREE.Color('#ffffff')
   const fr = new THREE.Frustum(), ball = new THREE.Sphere(), eye = new THREE.Vector3(), was = new THREE.Matrix4()
   group.userData.standing = () => still.flat()
   let dirty = true, tris = 0, cleared: ((x: number, z: number) => boolean) | null = null
@@ -113,7 +113,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     const kind = key.slice(0, key.lastIndexOf(':')), told = waits.get(kind); if (told && !key.endsWith(':shade')) onceDrawn([im], () => { if (waits.delete(kind)) told() })
     return im
   }
-  const at = (it: Item) => M.compose(P.set(it.x, it.y ?? 0, it.z), Q.setFromAxisAngle(UP, it.ry ?? 0), S.setScalar(it.s ?? 1))
+  const at = (it: Item) => { Q.setFromAxisAngle(UP, it.ry ?? 0); if (it.dive) Q.multiply(DIVE.setFromAxisAngle(SIDE, it.dive)); return M.compose(P.set(it.x, it.y ?? 0, it.z), Q, S.setScalar(it.s ?? 1)) }
   const blob = o.contact ? contactMaterial(keep) : null, flat = o.contact ? keep(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)) : null
 
   function update(cam: THREE.Camera, force = false) {

@@ -42,7 +42,7 @@ export type Fleet = {
   /** cars that stand: resolves true once every kind has its real car, and only then are the drawn ones taken away */
   park(cars: readonly {x: number; z: number; ry: number; /** lifted on stands */ y?: number}[], replaces?: readonly THREE.Object3D[]): Promise<boolean>
   /** the i-th moving car's place this frame (nose toward +z at ry 0) */
-  drive(i: number, x: number, z: number, ry: number, colour?: THREE.Color): void
+  drive(i: number, x: number, z: number, ry: number, colour?: THREE.Color, /** nose down as it brakes (radians) */ dive?: number): void
   begin(): void
   /** one kind of car in one paint at given places, only while `when` is on (the police at the ground on a matchday) */
   guard(kind: string, places: readonly {x: number; z: number; ry: number}[], colour: string, when: {on: boolean}, replaces: readonly THREE.Object3D[]): Promise<void>
@@ -83,11 +83,11 @@ export function createFleet(o: {parent: THREE.Object3D; plates?: boolean; gone?:
       return true
     },
     begin() { for (const m of movers) if (m) m.off = true },
-    drive(i, x, z, ry, colour) {
+    drive(i, x, z, ry, colour, dive = 0) {
       if (!ready) return
       let m = movers[i]
       if (!m) { const c = carOf(i); m = movers[i] = {kind: c.id, x, z, ry, colour: colour ?? paint(c.paints[i % c.paints.length]!)}; field.moving.push(m) }
-      m.x = x; m.z = z; m.ry = ry; m.off = false; if (colour) m.colour = colour
+      m.x = x; m.z = z; m.ry = ry; m.dive = dive; m.off = false; if (colour) m.colour = colour
     },
     async guard(kind, places, colour, when, replaces) {
       if (!places.length || !STUDIO[kind]) return

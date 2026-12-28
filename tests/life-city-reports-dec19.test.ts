@@ -217,7 +217,8 @@ describe('a city car stands for him and never knocks him (playtest "a car stops 
       const a = lp.pts[k - 1]!, b = lp.pts[k]!, f = (u - lp.cum[k - 1]!) / ((lp.cum[k]! - lp.cum[k - 1]!) || 1)
       s.x = a[0] + (b[0] - a[0]) * f; s.z = a[1] + (b[1] - a[1]) * f; s.vx = 0; s.vz = 0
       for (let i = 0; i < Math.round(4 / STEP); i++) stepHood(r, {...IDLE})
-      expect(c.held ?? 0, `${id} t=${t0}`).toBeGreaterThan(0)
+      // (it stood for him, or it had already turned out of this street at its end: traffic.ts)
+      if (c.path === lp) expect(c.held ?? 0, `${id} t=${t0}`).toBeGreaterThan(0)
       expect(s.hits, `${id} t=${t0}`).toBe(0)
     }
   })

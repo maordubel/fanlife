@@ -11,6 +11,7 @@
  * singing, somebody walking with you who stops if you leave him behind, a bin that turns a steward's head.
  */
 import {carAt, cluesShown, FAVOUR_BONUS, inArea, patrolAt, routeMetres, SURGE_DAMP, viaPoint, walkerAt, type FavourKind, type Level, type PickupKind, type SearchKind} from './level'
+import {driveTraffic} from './traffic'
 import {behindFront, inGreen, kerbside, onRoad, openLand, solidAt, treeAt} from '../hood/district/footprints'
 import {isGroundLot} from '../hood/district/groundPlot'
 import {flatSight} from './flat'
@@ -431,14 +432,14 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   }
 
   // traffic: across a crossing, or in your lane
+  if (level.hood?.city) driveTraffic(level.cars, s.t, dt, s)
   for (const c of level.cars) {
     // a city car stands for him (and for whoever is in front of it), it never drives through a body (owner, 18.12.2026)
     if (c.path && level.hood?.city) {
-      const now = carAt(c, s.t), ahead = carAt({...c, held: (c.held ?? 0) - 0.25}, s.t)
-      const fx = ahead.x - now.x, fz = ahead.z - now.z, fl = Math.hypot(fx, fz) || 1, rx = s.x - now.x, rz = s.z - now.z
+      const now = carAt(c, s.t), fx = -Math.sin(now.head ?? 0), fz = -Math.cos(now.head ?? 0), fl = 1, rx = s.x - now.x, rz = s.z - now.z
       const along = (rx * fx + rz * fz) / fl, side = Math.abs(rx * fz - rz * fx) / fl
       const holding = along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9
-      if (holding) c.held = (c.held ?? 0) + dt
+      if (holding && c.v > 0) { c.held = (c.held ?? 0) + dt * (c.now ?? c.v) / c.v; c.now = 0; c.brake = 1 }
       // its body is a solid box along its lane, the same at rest and on the move: walking into it from any side (its tail,
       // a door) he is set back out across the nearest face, never knocked and never through it (review 20.12.2026). Only
       // its front half knocks, and only while it drives on: a car standing for him knocks nobody, its corners included

@@ -69,9 +69,14 @@ const ICON: Record<ActionId, IconName> = {talk: 'talk', sprint: 'sprint', cam: '
 
 /* ───────────── the host's brush: what moves, written onto the elements ───────────── */
 
+/** ms of walking on before the HUD goes quiet */
+const CALM_AFTER = 2600
+let wayFrom = 0
 /** paint the action bar and the breath meter from the sim; flashes a button the moment it comes back */
-export function paintActions(root: HTMLElement | null, input: ActionInput, label: (id: ActionId, s: ActionState) => string): void {
+export function paintActions(root: HTMLElement | null, input: ActionInput, label: (id: ActionId, s: ActionState) => string, /** he is on his way: after a few steps the buttons he is not using step back and the street has the screen */ onWay = false): void {
   if (!root) return
+  const now = performance.now(); if (!onWay) wayFrom = now
+  const calm = String(now - wayFrom > CALM_AFTER); if (root.dataset.calm !== calm) root.dataset.calm = calm
   root.querySelectorAll<HTMLElement>('[data-act]').forEach(el => {
     const id = el.dataset.act as ActionId, v = actionView(id, input), was = el.dataset.state as ActionState | undefined
     if (was !== v.state) {
