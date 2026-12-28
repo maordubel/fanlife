@@ -18,6 +18,8 @@ const browser = await chromium.launch({executablePath: process.env.BENCH_CHROME 
 await Promise.all(Array.from({length: Number(process.env.LANES || 2)}, async () => { for (let n; (n = names.shift());) {
   const page = await browser.newPage(), dir = path.join(out, n), t0 = Date.now(); mkdirSync(dir, {recursive: true})
   page.on('pageerror', e => console.log(n, 'page error', String(e).slice(0, 400))); page.on('console', m => { if (/image|no |skipped/.test(m.text())) console.log(n, m.text().slice(0, 200)) })
+  // every machine that renders a stretch of the same shot must write the same people: chance and the clock are fixed
+  await page.addInitScript(() => { let a = 20261227; Math.random = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } })
   await page.goto(`http://127.0.0.1:${server.address().port}/`)
   const meta = await page.evaluate(a => window.__dump(a), all[n]), fd = openSync(path.join(dir, 'geo.bin'), 'w')
   for (let a = 0; a < meta.size; a += 6e6) writeSync(fd, Buffer.from(await page.evaluate(([a, b]) => window.__part(a, b), [a, Math.min(meta.size, a + 6e6)]), 'base64'))

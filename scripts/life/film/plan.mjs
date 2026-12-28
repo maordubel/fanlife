@@ -6,4 +6,6 @@ export const NEEDS = {h1994: ['h1994', 'crowd90'], h2010: ['h2010', 'crowd00'], 
 const plan = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'plan.json'), 'utf8')), jobs = []
 for (const p of plan.shots) { const n = p.parts ?? 1, a = p.from ?? 0, len = Math.ceil((p.to - a) / n); for (let i = 0; i < n; i++) jobs.push({town: p.shot.startsWith('air'), shot: p.shot, scenes: NEEDS[p.shot].join(' '), from: a + i * len, to: Math.min(p.to, a + (i + 1) * len), step: p.step ?? 1, scale: p.scale ?? 100, samples: p.samples ?? 48}) }
 const which = process.argv[2]
-console.log(JSON.stringify(jobs.filter(j => !which || j.town === (which === 'air'))))
+if (which === 'town') console.log(plan.town ?? '')
+else if (which === 'scenes') console.log([...new Set(plan.shots.flatMap(p => NEEDS[p.shot]))].join(' '))
+else console.log(JSON.stringify(jobs.filter(j => !which || j.town === (which === 'air'))))
