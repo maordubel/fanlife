@@ -1,0 +1,10 @@
+# LIFE · a Greek name stands in the case its sentence asks for (28.12.2026)
+
+Seen on the Panathinaikos street: «κοίτα τον Κώστας Αντωνίου». The Greek tables hold a hole, the names arrive in the nominative, and nobody turned them.
+
+- **One place.** `lib/life/hood/i18n/fill.ts → fillLine` fills every word table of the game (`hoodWord`, `storyWord`, `arcWord`, `made`, `boardWord`, `watchWord`, the live match). It reads the word before the hole: τον / στον turn a name to the accusative, του / στου to the genitive, της to a woman's genitive, also in «τον γείτονα ({neighbour})». A new word table fills its lines with `fillLine`, never with its own `replace`.
+- **Names travel in the nominative.** Nobody passes a turned name in `vars`, and nobody writes a second hole for a case.
+- After με, σε, από, για, χωρίς, προς with no article, people and one-word clubs take the accusative («με Παναθηναϊκό»). A club of two words stays («Ρεάλ Μαδρίτης»: the town is already in the genitive).
+- Surnames that are genitives already (Αντωνίου), women's names after τον / του, and names in Latin letters stay as they are. So does a foreign name that only ends like a Greek one (Κάρλος, Ματίας, Λούκας): it is on the `FOREIGN` list, and `tests/life-greek-names.test.ts` fails on a new man of the archive until somebody decides.
+- A club never follows τον: ΑΕΚ is she, Παναθηναϊκός he. Write «με την ομάδα: {club}».
+- A new line writes the article («Ρώτα τον {mate}»), because a bare verb gives the case no sign.

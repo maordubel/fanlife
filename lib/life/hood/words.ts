@@ -30,6 +30,7 @@ import {BOARD_WORDS} from './acts/board-words'
 import {SPEECH_WORDS} from './speech/words'
 import {FLOOR_WORDS} from './floor-words'
 import {INK_WORDS} from './ink-words'
+import {fillLine} from './i18n/fill'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -559,5 +560,5 @@ export function hoodWord(key: HoodKey | string, vars: Record<string, string> = {
   const s = tr(key) ?? HOOD_WORDS[key] ?? key
   // inside a Hebrew line a season (1986–87) is one left-to-right thing, or it is read as 87–1986 (24.12.2026)
   const rtl = /[\u0590-\u05ff]/.test(s)
-  return s.replace(/\{(\w+)\}/g, (_, k: string) => { const v = vars[k]; return v === undefined ? `{${k}}` : rtl && /^\d{4}[–-]\d{2,4}$/.test(v) ? `\u2066${v}\u2069` : v })
+  return fillLine(s, k => { const v = vars[k]; return v !== undefined && rtl && /^\d{4}[–-]\d{2,4}$/.test(v) ? `\u2066${v}\u2069` : v })
 }
