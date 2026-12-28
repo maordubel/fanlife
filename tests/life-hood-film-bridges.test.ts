@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
-import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, isDayTurn, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
 import {initialShell, reduce, type Shell} from '@/lib/life/hood/shell'
@@ -15,7 +15,7 @@ const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
   it('makes the new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'act-child'])
+    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'act-child'])
     // and the 27 of the approved script, on paper (tests/life-paper-films.test.ts)
     expect(BRIDGE_IDS.filter(id => paperOfFilm(id))).toEqual(PAPER_IDS.map(id => `paper-${id}`)); expect(PAPER_IDS).toHaveLength(27)
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }
@@ -35,6 +35,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     for (const id of FILM_IDS) {
       if (id === 'cold-open') continue // (the picture under the cold open's own two lines)
       if (id === 'first-time') continue // (no caption: the narrator says its lines, held by tests/life-first-time.test.ts)
+      if (isDayTurn(id)) { expect(filmWords(id), id).toEqual([]); continue } // (the scene it leads into says its own line: tests/life-day-is-a-day.test.ts)
       const keys = filmWords(id); expect(keys.length, id).toBeGreaterThan(0)
       for (const k of keys) { const raw = hoodWord(k), said = hoodWord(k, VARS)
         expect(raw, k).not.toBe(k); expect(said.length, k).toBeLessThan(70)
@@ -123,7 +124,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // a bridge with nobody in it casts nobody; the walk home is with Dad; the street's heads turn in the shirt's
     expect(filmWith('new-day')).toBe(''); expect(filmWith('walk-home-lost')).toBe('dad')
     expect(new Set(frames('shirt-in-street').flatMap(f => f.cast.map(c => c.who)))).toEqual(new Set(['mate', 'neighbour']))
-    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap'], id).toContain(c.cue)
+    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap', ...(isDayTurn(id) ? ['door', 'bell'] : [])], id).toContain(c.cue)
   })
   it('a film ends where the game begins: his body is where the picture left it, and he is whole in it', () => {
     // he walks in it, so the game has him where he stopped (never thrown back to where the film found him)
@@ -148,7 +149,8 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     expect(fresh).toContain('stageWas.current = null; stageDue.current = null')
   })
   it('a bridge tells the stage where its lens goes at every cut, so a shot is never taken through a planter or a balcony', () => {
-    for (const id of BRIDGE_IDS) for (const f of frames(id)) { if (f.street) expect(f.span, id).toBeUndefined(); else { expect(f.span, id).toHaveLength(f.cut ? 3 : 1); expect(f.span![0], id).toEqual(f.cam) } }
+    for (const id of BRIDGE_IDS) for (const f of frames(id)) { if (f.street || f.glide) expect(f.span, id).toBeUndefined() // (a glide sets off from the game's own picture)
+      else { expect(f.span, id).toHaveLength(f.cut ? 3 : 1); expect(f.span![0], id).toEqual(f.cam) } }
     expect(filmFrame('the-goal', 0, W).span).toBeUndefined()
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     // the lens and the way he faces turn together, and the side holds until the next cut

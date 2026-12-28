@@ -360,7 +360,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/ground/floodlight-head` | stadium, floodlight, lamp, terrace | any | every club | 654 | 49 | 1.04 · 1.06 · 1 | district |
 | `bloomfield/inside-seats` | stadium, stand, terrace, pitch, floodlight, matchday | any | hapoel-tel-aviv | 76518 | 1424 | 181 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
 | `bloomfield/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday, chant | any | hapoel-tel-aviv | 62322 | 1103 | 184.58 · 45.82 · 275.23 | bloomfieldAsset, bloomfieldOld |
-| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +47 |
+| `bloomfield/matchday` | stadium, flags, banner, matchday | any | hapoel-tel-aviv | 16322 | 234 | 132.96 · 16.86 · 132.09 | HoodHost, arrival, daylight +48 |
 | `bloomfield/outside` | stadium, gate, matchday, approach | any | hapoel-tel-aviv | 46062 | 852 | 102.05 · 39.94 · 97.82 | hta-canon, chapter1996army, chapter2000double +18 |
 | `games/crowd-00s` | crowd, supporters, terrace, matchday, instanced | 1995–2014 | every club | 5117 | 115 | 0.7 · 2 · 0.43 | set |
 | `games/crowd-20s` | crowd, supporters, terrace, matchday, instanced | 2015– | every club | 5119 | 113 | 0.7 · 2 · 0.43 | set |

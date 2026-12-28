@@ -22,6 +22,7 @@ import {heistSides} from './heist'
 import {TRACK_MISSIONS} from './tracks'
 import {SCRIPT_MISSIONS, actAfterSay} from './script'
 import {pace, type KeepStep} from './pace'
+import {setHours} from './hours'
 import {wayAct} from './way-acts'
 import {challengeFor} from './challenge/table'
 import {hallVisit} from '../places/hallStory'
@@ -89,6 +90,8 @@ export const paceHold = (m: Mission, a: Mission['approaches'][number]): KeepStep
   return i => base(i) || said.includes(i)
 }
 pace(LIFE_MISSIONS, paceKeep, paceHold)
+// the hour of every scene (hours.ts; owner, 26.12.2026)
+setHours(LIFE_MISSIONS)
 
 export const stageById = (id: StageId): LifeStage => LIFE_STAGES.find(s => s.id === id)!
 /** the stage a given age is lived in (past forty-eight: the last one) */

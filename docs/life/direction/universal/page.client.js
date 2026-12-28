@@ -8,7 +8,7 @@ const H = (s) => esc(resolve(s ?? '', club)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b
 const talk = (l) => { const m = l.match(/^\{?([^}:"]{2,24})\}?: (.+)/); return m && !/^[*>]/.test(l) ? `<p class="talk"><b>${H(m[1])}</b>${H(m[2])}</p>` : `<p class="talk">${H(l)}</p>` }
 const out = (o) => { const t = H(o.t), i = t.indexOf(': '); return `<li>${i > 0 ? `<b>${t.slice(0, i)}</b>${t.slice(i + 2)}` : t}${o.f ? ` <i>(${o.f})</i>` : ''}</li>` }
 const seq = (s) => `<div class="seq"><h3>${H(s.title)}<small>${H(s.verb)}${s.time ? ` · ${H(s.time)}` : ''}</small></h3><p class="cam">${H(s.cam)}</p>${s.hands ? `<p class="hands"><b>הידיים:</b> ${H(s.hands)}</p>` : ''}${s.turns ? `<p class="turns"><b>מסתבך:</b> ${H(s.turns)}</p>` : ''}${s.talk.map(talk).join('')}${s.outs.length ? `<ul class="outs">${s.outs.map(out).join('')}${s.caught ? `<li class="no"><b>אם זה נכשל</b>${H(s.caught)}</li>` : ''}</ul>` : ''}</div>`
-const SIDE = [['feel', 'מה מרגישים'], ['risk', 'מה יש להפסיד'], ['head', 'השראה וצליל'], ['week', 'השבוע שלפני'], ['match', 'המשחק'], ['arch', 'מהארכיון'], ['ath', 'באתונה אחרת'], ['eng', 'מה כבר קיים במנוע']]
+const SIDE = [['feel', 'מה מרגישים'], ['risk', 'מה יש להפסיד'], ['head', 'השראה וצליל'], ['week', 'השבוע שלפני'], ['day', 'איך היום עובר'], ['match', 'המשחק'], ['arch', 'מהארכיון'], ['ath', 'באתונה אחרת'], ['eng', 'מה כבר קיים במנוע']]
 function draw() {
   document.documentElement.dataset.club = club; document.querySelectorAll('.club button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.club == club))
   let act = ''

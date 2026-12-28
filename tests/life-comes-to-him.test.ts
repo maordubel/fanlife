@@ -1,9 +1,14 @@
-import {describe, expect, it} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {COMES, roundTheCorner, staysWith, stride, whoComes} from '@/lib/life/hood/district/comes'
+import {COMES, comesStep, homeward, roundTheCorner, setOff, staysWith, stride, whoComes, type Comes} from '@/lib/life/hood/district/comes'
 import {besideHim} from '@/lib/life/hood/speech/view'
 
+// (the ground of a small street: a long house from z 20 to 30, and nothing else)
+vi.mock('@/lib/life/rush/sim', async o => ({...(await o<object>()), openGround: (_l: unknown, x: number, z: number) => !(z > 20 && z < 30 && Math.abs(x) < 60)}))
 const all = () => true
+const street = (spot: {x: number; z: number}) => ({level: {hood: {people: [{id: 'mate', ...spot} as {id: string; x: number; z: number; from?: unknown}]}, standers: [], steps: []}, sim: {x: 0, z: 0, heading: 0, speed: 0}}) as never
+const walk = (run: never, leg: 'to' | 'home' = 'to') => { let c: Comes | null = setOff(run, 'mate'), here = 0, t = 0; if (c && leg === 'home') c = {...c, leg}
+  const path: Comes[] = []; while (c && t < 120) { const s = comesStep(c, run, 1 / 30, false); if (s.here) here = t; c = s.c; t += 1 / 30; if (c) path.push(c) } return {here, t, path} }
 describe('they come to him (rule life-one-yes)', () => {
   it('walks straight over open ground and stops at the point', () => {
     let p = {x: 0, z: 0}
@@ -48,5 +53,21 @@ describe('they come to him (rule life-one-yes)', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('if (!playRef.current.state.done.length) return null')
     expect(src).toContain('!wokeRef.current && playRef.current.state.done.length > 0) window')
+  })
+  it('whoever came from across town goes back round the corner they came from, and is never left at a wall', () => {
+    const run = street({x: 0, z: 60}) as never, p = (run as {level: {hood: {people: {x: number; z: number; from?: unknown}[]}}}).level.hood.people[0]!
+    const w = walk(run); expect(w.here).toBeGreaterThan(1); expect(w.t).toBeLessThan(30)
+    expect(p).toMatchObject({x: 0, z: 60, from: undefined}); expect(Math.max(...w.path.map(c => c.z))).toBeLessThan(20)
+  })
+  it('a neighbour from down the street walks home the whole way, and one whose way is shut is home all the same', () => {
+    const near = street({x: 6, z: 8}) as never, a = walk(near); expect(a.t).toBeLessThan(20)
+    const last = a.path.at(-1)!; expect(Math.hypot(last.x - 6, last.z - 8)).toBeLessThan(0.3)
+    const shut = street({x: 0, z: 18}) as never, c = setOff(shut, 'mate')!; c.actor.home = {x: 0, z: 34}
+    let n: Comes | null = {...c, leg: 'home'}, t = 0; while (n && t < 90) { n = comesStep(n, shut, 1 / 30, false).c; t += 1 / 30 } expect(t).toBeLessThan(40)
+  })
+  it('the day waits for a talk and for the first steps away from it, not for the whole walk home', () => {
+    const c = {run: {sim: {x: 0, z: 0}}, x: 0, z: 2, t: 1, leg: 'home'} as unknown as Comes
+    expect(homeward(null)).toBe(true); expect(homeward(c)).toBe(false); expect(homeward({...c, z: 9})).toBe(true); expect(homeward({...c, t: 9})).toBe(true)
+    expect(homeward({...c, leg: 'to', z: 9})).toBe(false); expect(homeward({...c, leg: 'with', t: 9})).toBe(false)
   })
 })
