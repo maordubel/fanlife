@@ -155,6 +155,9 @@ export const MEMORIES: readonly {key: string; when: (s: S) => boolean; to: strin
   {key: 'story.idle.kiosk', when: s => s.keeps.includes('shirt'), to: 'story.mem.idle.kiosk.shirt'},
   {key: 'story.idle.neighbour', when: is('story:radio', 'next-door'), to: 'story.mem.idle.neighbour.radio'},
   {key: 'story.idle.neighbour', when: s => s.keeps.includes('scarf'), to: 'story.mem.idle.neighbour.scarf'},
+  // the papers round (acts3d/papers.ts): who was woken, and who never heard a thing
+  {key: 'story.idle.neighbour', when: s => met(s, 'act:papers:how', 'few') || met(s, 'act:papers:how', 'up'), to: 'story.mem.papers.neighbour'},
+  {key: 'story.idle.kiosk', when: is('act:papers:how', 'asleep'), to: 'story.mem.papers.kiosk'},
   // the empty seat let go: the night stayed in (4.5, quiet and skippable)
   {key: 'story.m.the-empty-seat.aftermath', when: is('story:how:the-empty-seat', 'skip'), to: 'story.m.the-empty-seat.skipped'},
   // the night at twelve, said back at seventeen
@@ -276,6 +279,7 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'dads-last-away', when: is('story:bus', 'searched'), key: 'story.mem.bus.searched'},
   {mission: 'the-armchair', when: on('story:hero-doubt'), key: 'story.mem.hero.doubt'},
   {mission: 'the-armchair', when: on('story:hero-both'), key: 'story.mem.hero.both'},
+  {mission: 'the-armchair', when: s => !!s.flags['act:papers:how'], key: 'story.mem.papers.dad'},
   {mission: 'nobody-went-home', when: is('story:seat-beside', 'empty'), key: 'story.mem.seat.empty'},
   {mission: 'nobody-went-home', when: is('story:seat-beside', 'scarf'), key: 'story.mem.seat.scarf'},
   {mission: 'nobody-went-home', when: is('story:seat-beside', 'child'), key: 'story.mem.seat.child'},

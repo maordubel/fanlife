@@ -170,7 +170,7 @@ export const CHILDHOOD_SIDES: Mission[] = [
 const standing = {stage: 'child', kind: 'standing', template: null, episode: null, complication: null, day: 'any', age: 6} as const
 /** the week's own work: always there when no chapter is ready, so there is always a mission in front of him */
 export const STANDING: Mission[] = [
-  {...standing, id: 'papers', giver: 'kiosk', place: 'kiosk', approaches: [a('round', [get('kiosk', 'paper', 2), go('corner'), go('home')], [{money: 2}]), a('counter', [get('kiosk', 'bag', 2)], [{money: 1}, {bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.papers.kiosk'), aftermath: []},
+  {...standing, id: 'papers', giver: 'kiosk', place: 'kiosk', approaches: [/* he takes the bundle, and the round is the game: from the kiosk to his father's step (acts3d/papers.ts) */ a('round', [get('kiosk', 'paper', 2)], [{money: 2}]), a('counter', [get('kiosk', 'bag', 2)], [{money: 1}, {bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.papers.kiosk'), aftermath: []},
   {...standing, id: 'kickabout', giver: 'mate', place: 'pitch', approaches: [a('play', [go('pitch')], [{bond: 'mate', n: 1}]), a('bring-all', [go('school'), go('pitch')], [{rep: 1}])], converge: talk('mate', 'story.s.kickabout.mate'), aftermath: []},
   {...standing, id: 'radio-check', age: 8, giver: 'dad', place: 'home', approaches: [a('batteries', [get('kiosk', 'battery')], [{money: -1}, {bond: 'dad', n: 2}], {money: 1}), a('listen', [go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.radio-check.dad'), aftermath: []},
 ]

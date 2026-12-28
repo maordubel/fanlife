@@ -33,7 +33,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.miss.the-banner': 'Dark came down before the paint was dry.', 'story.miss.the-banner.hint': '“Old sheets are in the cupboard by the stairs.”',
   'story.miss.the-box': 'Somebody waited longer than you said.', 'story.miss.the-box.hint': '“Go to the one who waits less patiently first.”',
   'story.miss.radio-aerial': 'The commentary dropped out right at the moment.', 'story.miss.radio-aerial.hint': '“Higher, and turn it toward the ground.”',
-  'story.miss.papers': 'The round finished without you.', 'story.miss.papers.hint': '“The long street first. The short one runs itself.”',
+  'story.miss.papers': 'The round finished without you.', 'story.miss.papers.hint': '“Watch the light, sir. Not the bins.”',
   'story.miss.kickabout': 'They had picked sides by the time you came.', 'story.miss.kickabout.hint': '“Bring the ball first. Nobody starts without a ball.”',
   'story.miss.their-banner': 'Their lookout saw you on the corner.', 'story.miss.their-banner.hint': '“Wait for the bus to cover you. Then walk, don’t run.”',
 

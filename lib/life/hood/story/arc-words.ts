@@ -505,6 +505,7 @@ const EN = {
   'story.mem.gang.gate': 'The one who’s always first is already at the front, saving your place.', 'story.mem.gang.results': 'The one with the notebook writes tonight down before the whistle.', 'story.mem.gang.joker': 'The joker has the whole end singing before it starts.',
   // what the crew's games left with him (ultras.ts), said by the people years later
   'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',
+  'story.mem.papers.neighbour': '“You’re the boy with the bin.”', 'story.mem.papers.kiosk': '“Nobody ever heard you, sir. Only my brakes.”', 'story.mem.papers.dad': 'Dad: “From the back page, always. You brought me one.”',
   'story.mem.md08.told.net': '“The ball was still spinning.”', 'story.mem.md08.told.scorer': '“He ran the wrong way.”', 'story.mem.md08.told.keeper': '“The keeper just sat down.”', 'story.mem.md08.told.man': '“A big man was crying.”',
   'story.mem.md08.told.dad': '“Only sky, and you down there.”', 'story.mem.md08.later.dad': 'Dad: “You told me: only sky, and me. I only saw you.”',
   'story.mem.md08.later.net': 'Dad: “You told me the ball was still spinning. I only saw you.”', 'story.mem.md08.later.scorer': 'Dad: “You told me he ran the wrong way. I only saw you.”',
