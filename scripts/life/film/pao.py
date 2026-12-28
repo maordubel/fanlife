@@ -57,13 +57,60 @@ def inside(o, D, Crowd, Flares, Smoke, Flag, live):
     F, K = Flares(), Smoke(); live.extend([F, K]); gate = [p for p in P if p[4] and abs(p[2]) < 24]
     for q in R.sample(gate, 5 if old else 11): F.put(q[0] + .3, q[1] + 2.15, q[2], 420)
     for q in R.sample(gate, 16): live.append(Flag(q[0], q[1] + 2.6, q[2], R.uniform(2.4, 3.6), R.uniform(1.6, 2.2), bands=((.012, .19, .07), (.84, .84, .8)), seed=R.random() * 6, kind=R.choice('vh')))
+LL = lambda lat, lon: (-3 - (37.9872 - lat) * 111000, -596 - (23.7539 - lon) * 87700) # a point of the map in the game's frame
+ROCK = LL(37.9715, 23.7262)
+def centre(F):
+    """the middle of Athens: the mapped footprints of the centre and Exarchia at their mapped heights, and the plain filled in between"""
+    V, P, near = [], [], set(); cell = lambda x, z: (round(x / 24), round(z / 24))
+    def block(ring, h):
+        n = len(V); k = len(ring); V.extend((x, -z, y) for y in (-6, h) for x, z in ring); P.append(tuple(range(n + k, n + 2 * k))); P.extend((n + i, n + (i + 1) % k, n + k + (i + 1) % k, n + k + i) for i in range(k))
+    for q, (a, A, c, C) in {'kentro': ('thiseio', (37.9767, 23.7207), 'syntagma', (37.9755, 23.7352)), 'exarchia': ('omonia', (37.9842, 23.7282), 'exarchia-square', (37.9864, 23.7348))}.items():
+        d = json.load(open(os.path.join(HERE, '../../../public/life/city/athens', q + '.json'))); at = {p['id']: complex(p['at']['x'], p['at']['z']) for p in d['places']}; A, C = complex(*LL(*A)), complex(*LL(*C)); w = (C - A) / (at[c] - at[a]); w /= abs(w); t = A - w * at[a]
+        for g in d['buildings']:
+            r = [w * complex(p['x'], p['z']) + t for p in g['p'][:-1]]; r = [(p.real, p.imag) for p in r]
+            if len(r) < 3 or cell(*r[0]) in near and False: continue
+            if sum(x * r[(i + 1) % len(r)][1] - r[(i + 1) % len(r)][0] * z for i, (x, z) in enumerate(r)) > 0: r.reverse()
+            block(r, g['h']); [near.add(cell(x, z)) for x, z in r]
+    for i in range(-215, 215): # the plain, street by street, on the slant of the town
+        for j in range(-215, 215):
+            if i % 5 == 0 or j % 3 == 0: continue
+            u, v = i * 21 + R.uniform(-1, 1), j * 19 + R.uniform(-1, 1); a = .5 + .5 * math.sin(i // 40) + .3 * math.cos(j // 50); x, z = -1900 + u, -2500 + v
+            if math.hypot(x + 574, z + 1562) < 430 or math.hypot((x - ROCK[0]) / 1.0, (z - ROCK[1]) / 1.35) < 250 or (abs(x + 3) < 700 and abs(z + 596) < 760) or any((cell(x, z)[0] + p, cell(x, z)[1] + q) in near for p in (-1, 0, 1) for q in (-1, 0, 1)): continue
+            if math.sin(x * .0045 + 1) * math.sin(z * .0052) > .82: continue # a park
+            w, l = R.uniform(8, 10.4), R.uniform(8, 9.4); c, s_ = math.cos(.32), math.sin(.32); block([(x + c * p - s_ * q, z + s_ * p + c * q) for p, q in ((-w, l), (w, l), (w, -l), (-w, -l))], R.choice((9.6, 12.7, 15.8, 15.8, 18.9, 18.9, 22, 25.1)))
+    me = bpy.data.meshes.new('centre'); me.from_pydata(V, [], P); me.materials.append(F); bpy.context.scene.collection.objects.link(bpy.data.objects.new('centre', me)); print('centre', len(P), flush=True)
+    e = flat('plain', (.06, .058, .054), .95, noise=.3); me = bpy.data.meshes.new('plain'); me.from_pydata([(-6600, -1100 + 0, -1.0), (900, -1100, -1.0), (900, 7200, -1.0), (-6600, 7200, -1.0)], [], [(0, 1, 2, 3)]); me.materials.append(e); bpy.context.scene.collection.objects.link(bpy.data.objects.new('plain', me)); return e
+def acropolis(night):
+    """the rock and the temple at their own size: 69.5 by 30.9 metres, eight columns by seventeen, 10.4 high"""
+    from mathutils import noise
+    ox, oz = ROCK; top = 62; stone = flat('rock', (.30, .25, .19), .95, noise=.5); mar = flat('marble', (.74, .66, .53), .7, noise=.18); V, P = [], []; U, W = 120, 34
+    for j in range(W + 1):
+        k = j / W
+        for i in range(U):
+            a = 2 * math.pi * i / U; n = noise.fractal(Vector((math.cos(a) * 2.2, math.sin(a) * 2.2, k * 1.6)), 1, 2, 6); r = 1 + .13 * n + (.42 * (1 - k / .45) ** 2 if k < .45 else 0) - .05 * k; r = r if k < .9 else r * (1 - (k - .9) * 9.99); V.append((ox + math.sin(a) * 78 * r, -(oz + math.cos(a) * 140 * r), -2 + top * min(1, k / .9) + n * 3 * (1 if k < .9 else .3)))
+    P = [(j * U + i, j * U + (i + 1) % U, (j + 1) * U + (i + 1) % U, (j + 1) * U + i) for j in range(W) for i in range(U)]; me = bpy.data.meshes.new('rock'); me.from_pydata(V, [], P); me.materials.append(stone); bpy.context.scene.collection.objects.link(bpy.data.objects.new('rock', me))
+    X, Z, y = ox - 18, oz + 30, top - 1.5; hx, hz = 15.4, 34.7 # the long side runs east and west (the frame's z)
+    for s_ in range(3): box(X - hx - 1.2 + s_ * .5, X + hx + 1.2 - s_ * .5, y + s_ * .5 - (3 if s_ == 0 else 0), y + .5 + s_ * .5, Z - hz - 1.2 + s_ * .5, Z + hz + 1.2 - s_ * .5, mar)
+    y += 1.5; cols = [(X - hx + 1 + (2 * hx - 2) * i / 7, Z + s_ * (hz - 1)) for i in range(8) for s_ in (-1, 1)] + [(X + s_ * (hx - 1), Z - hz + 1 + (2 * hz - 2) * i / 16) for i in range(1, 16) for s_ in (-1, 1) if not (s_ == 1 and 6 < i < 9)]
+    bpy.ops.mesh.primitive_cone_add(vertices=18, radius1=.95, radius2=.74, depth=10.4); c0 = bpy.context.object; c0.data.materials.append(mar); c0.location = (0, 0, -90)
+    for x, z in cols: e = bpy.data.objects.new('col', c0.data); e.location = b(x, y + 5.2, z); bpy.context.scene.collection.objects.link(e); box(x - 1.05, x + 1.05, y + 10.2, y + 10.7, z - 1.05, z + 1.05, mar)
+    for x0, x1, z0, z1 in ((X - hx, X - hx + 2, Z - hz, Z + hz), (X + hx - 2, X + hx, Z - hz, Z - 9), (X + hx - 2, X + hx, Z + 7, Z + hz), (X - hx, X + hx, Z - hz, Z - hz + 2), (X - hx, X + hx, Z + hz - 2, Z + hz)): box(x0, x1, y + 10.7, y + 14, z0, z1, mar)
+    for z in (Z - hz + 1, Z + hz - 1): # what stands of the gables
+        me = bpy.data.meshes.new('gable'); me.from_pydata([tuple(b(*p)) for d in (-.9, .9) for p in ((X - hx, y + 14, z + d), (X + hx * .55, y + 14, z + d), (X - 1, y + 17.6, z + d), (X - 4, y + 17.3, z + d))], [], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]); me.materials.append(mar); bpy.context.scene.collection.objects.link(bpy.data.objects.new('gable', me))
+    box(X - 7, X + 7, y, y + 8, Z - 20, Z - 19, mar); box(X - 7, X + 7, y, y + 8, Z + 19, Z + 20, mar)
+    box(ox + 42, ox + 52, top - 1, top + 9, oz - 10, oz + 12, mar); box(ox - 14, ox + 8, top - 6, top + 6, oz - 118, oz - 102, mar) # Erechtheion, Propylaia
+    if night > .1:
+        warm = (1, .62, .28); k = 1.0 * night
+        for x, z in ((X + 40, Z), (X - 34, Z), (X, Z - 58), (X, Z + 56)): area((x, y - 1, z), (X, y + 7, Z), 6, 42000 * k, warm, 120)
+        area((X, y + 1, Z), (X, y + 12, Z), 10, 16000 * k, warm, 170); area((ox + 60, top, oz), (ox + 46, top + 5, oz), 4, 9000 * k, warm)
+        for i in range(12): a = 2 * math.pi * i / 12; area((ox + math.sin(a) * 175, 16, oz + math.cos(a) * 260), (ox + math.sin(a) * 60, 40, oz + math.cos(a) * 115), 14, 230000 * k, warm, 110)
+    return stone, mar
 def round_athens(Q, night):
     """what stands round the ground in life, at its true bearing and distance (home frame: south is -x, west is -z): Lycabettus, the Acropolis, Hymettus, Penteli, Parnitha, Aigaleo"""
     from mathutils import noise
     s = bpy.context.scene
-    for q in Q.objs: # the game pulls the rock nearer; here it goes back to where it is
-        if 'skyline-acropolis' in q['path']: q.matrix_world = Matrix.Scale(1 / .43, 4) @ q.matrix_world
-        elif 'skyline' in q['path'] or 'wide-ground' in q['path'] and False: q.hide_render = True
+    for q in Q.objs: # the game's own far hills stand nearer; here they are where they are
+        if 'skyline' in q['path']: q.hide_render = True
     hill = flat('pine', (.028, .042, .02), .95, noise=.5); far = flat('range', (.075, .07, .075), 1)
     def grid(nu, nv, at, h, m):
         V = [b(*at(u / nu, v / nv)[:1], h(u / nu, v / nv), at(u / nu, v / nv)[1]) for v in range(nv + 1) for u in range(nu + 1)]; me = bpy.data.meshes.new('hill'); me.from_pydata([tuple(x) for x in V], [], [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.materials.append(m); s.collection.objects.link(bpy.data.objects.new('hill', me))
@@ -78,11 +125,9 @@ def round_athens(Q, night):
         def at(u, v, a0=a0, a1=a1, dist=dist): a = math.radians(a0 + (a1 - a0) * u); d = dist * (1 + (v - .5) * .5); return (math.cos(a) * d, math.sin(a) * d)
         def rise(u, v, peak=peak, seed=seed): e = math.sin(math.pi * u) ** .6 * math.sin(math.pi * v) ** .8; return -20 + peak * e * (.66 + .34 * noise.fractal(Vector((u * 7 + seed, v * 3, seed)), 1, 2, 7))
         grid(170, 40, at, rise, far)
+    F = next(m for m in bpy.data.materials if m.name.startswith('facade')); extra = (centre(F),) + acropolis(night)
     hz = tuple(p + (q - p) * min(1, night / .85) for p, q in zip((.62, .36, .25), (.09, .10, .17)))
-    for m in (hill, far, w): air.haze(m, hz if m is not far else tuple(c * 1.15 for c in hz), .00022)
-    if night > .2: # the rock is lit at night
-        x, z = -1700, -3122
-        for dx, dz in ((190, 120), (190, -120), (-60, 220)): area((x + dx, 60, z + dz), (x, 105, z), 40, 2600000 * night, (1, .66, .33), 120)
+    for m in (hill, far, w) + extra: air.haze(m, hz if m is not far else tuple(c * 1.15 for c in hz), .00022)
 def aerial(o, D, Crowd, live, town_, night):
     """the ground in its streets"""
     meta = json.load(open(os.path.join(D(town_), 'geo.json'))); M = np.array(next(m for m in meta['meshes'] if m['path'].endswith('shell.trim/'))['matrix']).reshape(4, 4).T
@@ -125,11 +170,13 @@ ROADS = {'pin': (150, [(38, 1.1, 5, -40, 6.5, 0, 58), (8, 1.5, 3, -60, 8, 0, 54)
          'pover': (120, [(-84, 17, -30, 0, 2, 0, 62), (-70, 15, -6, 10, 1, 4, 62), (-62, 12.5, 14, 20, 0, 0, 62)], .4),
          'pdive': (180, [(150, 62, -250, 20, 10, -60, 52), (96, 44, -150, 6, 8, -20, 54), (52, 33, -72, -20, 3, 4, 58), (18, 13, -20, -60, 7, 4, 62), (-14, 4.5, -2, -76, 9, 0, 60)], .3),
          'pring': (150, [(-170, 40, 96, 0, 6, 0, 46), (-186, 46, 10, 0, 6, 0, 46), (-160, 52, -84, 0, 6, 0, 46)], .3), 'pring80': (120, [(-150, 34, -96, 0, 6, 0, 46), (-104, 38, -146, 0, 6, 0, 46)], .3),
+         'pacro': (150, [(-1010, 185, -1560, -1600, 60, -2900, 40), (-1230, 150, -2180, -1690, 62, -2990, 40), (-1470, 112, -2700, -1745, 66, -2995, 44)], .3), # over the town, past Lycabettus, to the lit rock (the game's own frame)
          'pend': (150, [(-60, 26, 0, 10, 0, 0, 62), (-74, 60, 0, 0, 0, 0, 58), (-96, 120, 0, 0, 0, 0, 54)], .6)}
 def shoot(o, D, Crowd, Flares, Smoke, Flag, live):
     if o.shot in ('pmavro', 'psunny'): return product(o.shot[1:])
     n, path, sense = ROADS[o.shot]; place = lambda x, y, z: (x, y, z)
     if o.shot in ('pin', 'pold', 'pover'): inside(o, D, Crowd, Flares, Smoke, Flag, live)
     else: place = aerial(o, D, Crowd, live, 'paoold' if o.shot == 'pring80' else 'paonew', {'pring80': 0.0, 'pring': .3}.get(o.shot, .8))
+    if o.shot == 'pacro': place = lambda x, y, z: (x, y, z)
     pts = [(*place(*q[:3]), *place(*q[3:6]), q[6]) for q in path]
     return lambda i, _: air.fly(i, n, pts, sense)

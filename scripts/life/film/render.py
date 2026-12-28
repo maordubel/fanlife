@@ -191,7 +191,7 @@ def hall():
         def road_(i, n): u = i / 59; u = u * .8 + .2 * ease(u); m = lambda a, c: tuple(q + (w - q) * u for q, w in zip(a, c)); camera(m(p0, p1), m(l0, l1), f0 + (f1 - f0) * u, 5.6, 9)
         cam_ = road_
     cam = cam_
-S.cycles.use_light_tree = o.shot.startswith('air') or o.shot in ('pdive', 'pring', 'pring80', 'pend')  # the stands: the same picture a fifth faster without it
+S.cycles.use_light_tree = o.shot.startswith('air') or o.shot in ('pdive', 'pring', 'pring80', 'pend', 'pacro')  # the stands: the same picture a fifth faster without it
 if o.shot.startswith('air'):
     from air import FLY, town, fly
     N_, W_, C_, NT, SE, P_ = FLY[o.shot]; town(D(W_), (lambda: Crowd(C_)) if C_ != '0' else None, 'old' if W_ == 'strold' else 'new', NT); cam = lambda i, n: fly(i, n + 1, P_, SE)
@@ -204,7 +204,7 @@ elif o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'p
 elif o.shot == 'h2010': derby('h2010', 'crowd00', older, (.010, .014, .035), 'pair')
 elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'solo')
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
-n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135, 'p1986': 111, 'p2014': 111, 'p2022': 111, 'p2027': 126, 'pin': 150, 'pold': 90, 'pover': 120, 'pdive': 180, 'pring': 150, 'pring80': 120, 'pend': 150, 'pmavro': 48, 'psunny': 48}[o.shot]
+n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81, 'hall': 195, 'airold': 90, 'airnew': 90, 'airtlv': 60, 'airend': 135, 'p1986': 111, 'p2014': 111, 'p2022': 111, 'p2027': 126, 'pin': 150, 'pold': 90, 'pover': 120, 'pdive': 180, 'pring': 150, 'pring80': 120, 'pend': 150, 'pacro': 150, 'pmavro': 48, 'psunny': 48}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
     f = os.path.join(o.out, f"{o.shot}{'w' if o.wide else ''}{o.road}-{i:04d}.png")
     if os.path.exists(f): continue
