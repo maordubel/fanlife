@@ -282,4 +282,4 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 
 ## Words no table knows
 
-After an article, 12 times or more, neither a thing nor named as not one: says (13), button (12).
+None. Every word that stands after an article 12 times or more is a thing in the table or is named in `NOT_A_THING` (props.ts) with what it is.
