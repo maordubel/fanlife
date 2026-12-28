@@ -195,6 +195,7 @@ import {paperOf, type PaperId} from '@/lib/life/hood/paper/films'
 import {Paper} from './paper/Paper'
 import {DAY_SEEN, daySeen, heldClock, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
+import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {BRIDGE_MAX, AGE_FILM, MATCH_FILMS, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
@@ -1448,6 +1449,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const ps = playRef.current.state, lived = (m: string) => ps.done.includes(m) || of === m
       const m0 = of ? missionById(of) : null, by = m0 && of !== TITLE_NIGHT ? companyFor({by: companyOn(m0, playRef.current.plan?.split('/')[1]), age: ps.age, dadHome: lived('the-empty-seat')}) : undefined
       filmRef.current = {id, t: 0, world: {by, mind: of ? mindOf(ps.flags, of) : null, nth: id === 'closing-minutes' ? Number(ps.flags[MATCH_CLOSINGS] ?? 0) : id === 'goal-again' ? againRef.current : 0, hero: {x: run.sim.x, z: run.sim.z}, who: {x: run.sim.x + 0.62, z: run.sim.z}, toward: pitchCentre(st), floor: st.floor, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, kid: lived('their-first'), listening: lived('the-empty-seat')}, shot: -1, cues: filmCues(id), frame: null}
+      // (one of the four goals of a life that are two faces and one lens: kept-shots.ts)
+      { const pair = id === 'the-goal' ? twoFacesDue({age: ps.age, by, kid: lived('their-first'), listening: lived('the-empty-seat'), flags: ps.flags}) : null; if (pair) { filmRef.current.world.pair = pair; const c = playRef.current; setPlay({...c, state: {...c.state, flags: {...c.state.flags, [twoFacesFlag(pair)]: true}}}) } }
       afterFilm.current = then; startFilm(); return
     }
     const here = {x: run.sim.x, z: run.sim.z}
@@ -1652,6 +1655,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the day turns: he lies down where he is and gets up at his own door (his flat, or his parents'), looking up his street
     const home0 = b.id === 'day-turn' ? doorstep() : null
     filmRef.current = {id: b.id, t: 0, world: {hours: b.hours, place: home0 ?? undefined, placeTo: home0?.to, at: act ? radioIn(hm) : undefined, atOut: act ? {x: 1, z: 0} : undefined, hero: heroAt, who, toward: actToward ?? (b.id === 'street-to-stand' && st ? pitchCentre(st) : home ? level.start : upStreet ?? {x: level.goal.x, z: level.goal.z}), seenFrom: act ? inside : level.start, floor: b.id === 'street-to-stand' && st ? st.floor : undefined, tall: window.innerWidth < window.innerHeight * 0.8, small: (year?.from ?? ps.age) < 12, kid: lived('their-first'), listening: !dad || lived('the-empty-seat'), still: reducedRef.current, face: run.sim.heading, scarf: hasThing(ps, 'scarf') && wearRef.current && !underCoat(playRef.current.plan), door: hood.home?.door}, shot: -1, cues: reducedRef.current ? [] : filmCues(b.id).filter(c => c.cue !== 'hush'), frame: null}
+    // (twice in a life the lens goes on up over the ground: kept-shots.ts)
+    { const sky = b.id === 'street-to-stand' ? openSkyDue({age: ps.age, flags: ps.flags}) : null; if (sky) { filmRef.current.world.sky = sky; const c = playRef.current; setPlay({...c, state: {...c.state, flags: {...c.state.flags, [openSkyFlag(sky)]: true}}}); window.setTimeout(persist, 0) } }
     if (b.hours) { const h = b.hours; turnRef.current = () => { if (filmRef.current) dawnSay?.(); landDay(h.to, b.night); comesRef.current = letGo(comesRef.current); const rn = runRef.current; if (home0 && rn) { rn.sim.x = home0.x; rn.sim.z = home0.z; rn.sim.heading = Math.atan2(home0.to.x - home0.x, home0.to.z - home0.z); rn.sim.vx = 0; rn.sim.vz = 0 } } }
     // (a film that walks him: along the pavement he is on, never onto the road or into a house)
     filmRef.current.world = filmWay(b.id, filmRef.current.world, (x, z) => { const q = handBack(level, x, z); return Math.hypot(q.x - x, q.z - z) < 0.5 })
