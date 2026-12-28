@@ -47,6 +47,8 @@ export type Station = {
   /** the turn speaks of the game: asked after it. The last age its words fit (`Mission`) */
   turnAfterGame?: true
   until?: number
+  /** the night is lived in the stand to the whistle (`story/lived.ts`): when its turn is asked, and where its last line is said */
+  lived?: {turn: import('../lived').TurnAt; end: 'stand' | 'home'}
   /** the book's activities this station plays */
   verbs: QuestId[]
   /** what stays: a thing in the Box, and flags a later station or person reads */

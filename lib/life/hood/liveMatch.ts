@@ -15,7 +15,8 @@
  */
 import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
 
-export type LiveKind = 'goal' | 'against' | 'half' | 'end'
+/** `ninety`: the ninety are over and it goes on; `pens`: the hundred and twenty are over and it goes to the spot */
+export type LiveKind = 'goal' | 'against' | 'half' | 'ninety' | 'pens' | 'end'
 export type LiveEv = {
   kind: LiveKind
   /** seconds on the compressed clock */
@@ -33,7 +34,7 @@ export type LiveEv = {
    *  reads it gets a plain answer */
   staged?: false
 }
-export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null; /** how much of the night's order is on record: every goal minuted (`recorded`), some (`partial`), or the score alone (`result`); no goals is `recorded` */ order: 'recorded' | 'partial' | 'result'}
+export type Timeline = {events: LiveEv[]; seconds: number; ours: number; theirs: number; /** one side has every goal: the running score is certain */ certain: boolean; us: 'home' | 'away' | null; /** how much of the night's order is on record: every goal minuted (`recorded`), some (`partial`), or the score alone (`result`); no goals is `recorded` */ order: 'recorded' | 'partial' | 'result'; /** how long the night was: extra time, and the kicks after it, are lived too */ long: MatchLong}
 /** the whole match on the glass, kick-off to the whistle (seconds of play): the one constant of the clock; 45′ is half of it */
 /** 4.5 minutes: inside the GOLD bible's approved 4–7 minute compressed match (owner, 13.12.2026); it was 200 s */
 export const MATCH_SECONDS = 270
@@ -49,18 +50,36 @@ export function goalPlan(m: MatchFacts | null | undefined): {ours: number; their
   return {ours, theirs, scorers, clocked: theirs === 0 && ours > 0 && scorers.length === ours && scorers.every(x => x.minute !== null)}
 }
 
-/** the clock position of a recorded minute: 45′ is half-time, 90′ is just before the whistle */
-const atMinute = (min: number, S: number): number => { const m = Math.max(0, Math.min(90, min)); return m <= 45 ? S * 0.5 * (m / 45) : S * (0.5 + 0.46 * ((m - 45) / 45)) }
+/**
+ * HOW LONG THE NIGHT WAS (28.12.2026). A cup final with a goal on 115′ was squeezed into ninety minutes: the goal fell with
+ * the clock on 90′ and the whistle went straight after it. The row's own words say it (its note, its round), or a goal of
+ * ours on a minute no stoppage reaches. A night that went to extra time is lived to its hundred and twentieth minute, and
+ * one that went to the kicks has the kicks.
+ */
+export type MatchLong = 'ninety' | 'extra' | 'pens'
+export function longOf(night: ArchiveRef | null | undefined): MatchLong {
+  const m = night?.match; if (!m) return 'ninety'
+  const said = [m.note, night?.hint, night?.title].filter(Boolean).join(' · ')
+  if (/\bpenalt(?:y|ies)\b|shoot-?out/i.test(said) && m.homeGoals === m.awayGoals) return 'pens'
+  return /extra time|\ba\.?e\.?t\b/i.test(said) || (m.detail?.scorers ?? []).some(x => x.minute !== null && x.minute >= 100) ? 'extra' : 'ninety'
+}
+/** where the clock's marks stand on the whole of it: the break, the ninetieth minute, the last one; and how much longer the whole is */
+const MARKS: Readonly<Record<MatchLong, {half: number; full: number; last: number; more: number}>> = {
+  ninety: {half: 0.5, full: 0.96, last: 0.96, more: 1}, extra: {half: 0.36, full: 0.68, last: 0.97, more: 1.35}, pens: {half: 0.33, full: 0.62, last: 0.86, more: 1.5},
+}
+/** the clock position of a recorded minute: 45′ is half-time, the last minute is just before the whistle */
+const atMinute = (min: number, S: number, long: MatchLong): number => { const k = MARKS[long], m = Math.max(0, Math.min(long === 'ninety' ? 90 : 120, min))
+  return S * (m <= 45 ? k.half * (m / 45) : m <= 90 ? k.half + (k.full - k.half) * ((m - 45) / 45) : k.full + (k.last - k.full) * ((m - 90) / 30)) }
 
 export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: number} = {}): Timeline {
-  const S = o.seconds ?? MATCH_SECONDS, m = night?.match
-  if (!night || !m) return {events: [], seconds: S, ours: 0, theirs: 0, certain: false, us: null, order: 'result'}
+  const m = night?.match, long = longOf(night), S = (o.seconds ?? MATCH_SECONDS) * MARKS[long].more
+  if (!night || !m) return {events: [], seconds: S, ours: 0, theirs: 0, certain: false, us: null, order: 'result', long}
   const {ours, theirs, scorers} = goalPlan(m), certain = ours === 0 || theirs === 0
   type Raw = {kind: 'goal' | 'against'; t: number | null; minute: number | null; scorer: string | null; rank: number}
   const names = scorers.length === ours ? (scorers.every(x => x.minute !== null) ? [...scorers].sort((a, b) => a.minute! - b.minute!) : scorers) : []
   const raws: Raw[] = []
   for (let i = 0; i < ours; i++) { const g = names[i], minute = g?.minute ?? null
-    raws.push({kind: 'goal', t: minute === null ? null : atMinute(minute, S), minute, scorer: g?.name ?? null, rank: 0}) }
+    raws.push({kind: 'goal', t: minute === null ? null : atMinute(minute, S, long), minute, scorer: g?.name ?? null, rank: 0}) }
   for (let i = 0; i < theirs; i++) raws.push({kind: 'against', t: null, minute: null, scorer: null, rank: 0})
   // the goals with no recorded minute take evenly spaced places; which side takes which is decided by the row's id, so it
   // is the same every time (and, when one side has every goal, there is nothing to decide)
@@ -68,18 +87,21 @@ export function timeline(night: ArchiveRef | null | undefined, o: {seconds?: num
   // neutral match atmosphere and reveal the final result." A goal the archive gives no minute is not lived on the clock
   // at all: the crowd plays on, and the whistle tells the score the record holds.
   for (let i = raws.length - 1; i >= 0; i--) if (raws[i]!.t === null) raws.splice(i, 1)
-  raws.push({kind: 'goal', t: S * 0.5, minute: null, scorer: null, rank: 1}, {kind: 'goal', t: S, minute: null, scorer: null, rank: 2})
+  raws.push({kind: 'goal', t: S * MARKS[long].half, minute: null, scorer: null, rank: 1}, {kind: 'goal', t: S, minute: null, scorer: null, rank: 2})
+  if (long !== 'ninety') raws.push({kind: 'goal', t: S * MARKS[long].full + 1, minute: null, scorer: null, rank: 3})
+  if (long === 'pens') raws.push({kind: 'goal', t: S * MARKS[long].last + 2, minute: null, scorer: null, rank: 4})
   raws.sort((a, b) => a.t! - b.t! || a.rank - b.rank)
   const allMinuted = theirs === 0 && names.length === ours && names.every(x => x.minute !== null)
   let us = 0, them = 0
   const events: LiveEv[] = raws.map(r => {
     if (r.rank === 1) return {kind: 'half' as const, t: r.t!, minute: null, scorer: null, us, them, sure: theirs === 0 && (ours === 0 || allMinuted), staged: false as const}
     if (r.rank === 2) return {kind: 'end' as const, t: S, minute: null, scorer: null, us: ours, them: theirs, sure: true, staged: false as const}
+    if (r.rank === 3 || r.rank === 4) return {kind: r.rank === 3 ? 'ninety' as const : 'pens' as const, t: r.t!, minute: null, scorer: null, us, them, sure: false, staged: false as const}
     if (r.kind === 'goal') us++; else them++
     return {kind: r.kind, t: r.t!, minute: r.minute, scorer: r.scorer, us, them, sure: certain && allMinuted, staged: false as const}
   })
   const lived = events.filter(e => e.kind === 'goal' || e.kind === 'against').length
-  return {events, seconds: S, ours, theirs, certain, us: m.us, order: lived === ours + theirs ? 'recorded' : lived === 0 ? 'result' : 'partial'}
+  return {events, seconds: S, ours, theirs, certain, us: m.us, order: lived === ours + theirs ? 'recorded' : lived === 0 ? 'result' : 'partial', long}
 }
 
 /** the events that have happened by clock second `t` (inclusive) */
@@ -106,22 +128,29 @@ export function liveLine(e: LiveEv, o: {way: Way; club: string; rival: string; w
   const tally = !e.sure ? null : e.us > e.them ? word('hood.md.tally.lead') : e.us < e.them ? word('hood.md.tally.behind') : word('hood.md.tally.level')
   const v = {scorer: e.scorer, minute: ord, club: o.club, opponent: o.rival, us: String(e.us), them: String(e.them), tally: tally ? fill(tally, {us: String(e.us), them: String(e.them), club: o.club, opponent: o.rival}) : null}
   if (e.kind === 'half') return fill(word('hood.md.half'), v)
+  if (e.kind === 'ninety' || e.kind === 'pens') return word(`hood.md.${e.kind}`)
   if (e.kind === 'end') return fill(word(o.enough && o.result === 'drew' ? 'hood.md.end.title' : o.decided ? `hood.md.end.pens.${o.decided}` : `hood.md.end.${o.result ?? 'drew'}`), v)
   if (e.kind === 'against') return fill(word(`hood.md.${o.way}.them`), v)
   const base = `hood.md.${o.way}.us`, key = e.scorer && e.minute !== null && e.sure && o.has(`${base}.full`) ? `${base}.full` : e.scorer ? `${base}.part` : `${base}.anon`
   return fill(word(key), v)
 }
 
-/** the minute on the clock of the glass at second `t` of the match: 0 to 90, the minute only, never a score */
-export function minuteAt(t: number, seconds: number = MATCH_SECONDS): number {
-  const k = Math.max(0, t) / seconds
-  return Math.min(90, Math.floor(k <= 0.5 ? k / 0.5 * 45 : 45 + (k - 0.5) / 0.46 * 45))
+/** the minute on the clock of the glass at second `t` of the match: 0 to 90, or to 120 on a night that went on; the minute only, never a score */
+export function minuteAt(t: number, seconds: number = MATCH_SECONDS, long: MatchLong = 'ninety'): number {
+  const k = Math.max(0, t) / seconds, m = MARKS[long]
+  if (k <= m.half) return Math.floor(k / m.half * 45)
+  if (k <= m.full || long === 'ninety') return Math.min(90, Math.floor(45 + (k - m.half) / (m.full - m.half) * 45))
+  return Math.min(120, Math.floor(90 + (k - m.full) / (m.last - m.full) * 30))
 }
+/** the kicks: past the last minute of a night that went to them */
+export const KICKS = 121
+/** the moment of the match for the story: its minute, and `KICKS` once they are taken from the spot */
+export const momentAt = (tl: Pick<Timeline, 'seconds' | 'long' | 'events'>, sec: number): number => (tl.long === 'pens' && sec >= (tl.events.find(e => e.kind === 'pens')?.t ?? Infinity) ? KICKS : minuteAt(sec, tl.seconds, tl.long))
 
 /** a match takes this much of the day: two halves and the break */
 export const MATCH_OF_DAY = 107
 /** the street's clock while a match is on goes at the match's own pace, so the hour on the glass and the minute beside it tell the same story */
-export const matchClock = (was: number, real: number, seconds: number = MATCH_SECONDS): number => was + Math.max(0, real) * MATCH_OF_DAY / seconds
+export const matchClock = (was: number, real: number, seconds: number = MATCH_SECONDS, long: MatchLong = 'ninety'): number => was + Math.max(0, real) * (MATCH_OF_DAY + (long === 'ninety' ? 0 : long === 'extra' ? 37 : 50)) / seconds
 
 /** how long outside the ground (seconds of play) counts as having left it */
 export const LEAVE_AFTER = 1.5

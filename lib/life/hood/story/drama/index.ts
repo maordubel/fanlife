@@ -12,6 +12,7 @@
  * are never crowded out. THE WORKER's adult screenplay (`worker-adult.ts`) is THE WORKER's own canon and plays on its
  * club only; the restored scenes and the arcs are written for every club.
  */
+import {inWorldOrder} from './world-order'
 import {checkInWords} from './checkins'
 import type {StoryState, Effect, Cond} from '../types'
 import type {TalkChoice, TalkNode, TalkScript} from '../../talk'
@@ -84,7 +85,7 @@ export function dramaFor(o: {who: string; club: string; state: S & {week?: numbe
   // one conversation, once (twins.ts): on THE WORKER's club its own scene is played, and the one written from it only when
   // the years of the original have gone by unlived
   const twice = (d: Clubbed) => { const t = TWINS[d.id]; if (t) return !!s.flags[dramaFlag(t.of)]; const w = originalOf(d.id), o1 = w ? DRAMAS.find(x => x.id === w) : null; return !!o1 && o1.club === o.club && s.age <= o1.to }
-  return mine.filter(d => s.age >= d.from && s.age <= d.to && !s.flags[dramaFlag(d.id)] && !twice(d) && condOk(s, d.needs) && (d.after ?? []).every(m => s.done.includes(m)) && (d.first || metFirst))
+  return mine.filter(d => s.age >= d.from && s.age <= d.to && !s.flags[dramaFlag(d.id)] && !twice(d) && condOk(s, d.needs) && inWorldOrder(d, s.age, id => !!s.flags[dramaFlag(id)] || !!(TWINS[id] && s.flags[dramaFlag(TWINS[id]!.of)]) /* the same conversation, told by its twin */) && (d.after ?? []).every(m => s.done.includes(m)) && (d.first || metFirst))
     .sort((a, b) => a.from - b.from)[0] ?? ask()
 }
 

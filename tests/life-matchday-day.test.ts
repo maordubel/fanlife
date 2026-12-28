@@ -111,7 +111,8 @@ describe('A · every match scene: something to hold up, a challenge, a match vis
     expect(nightAtEnd(lvl, nt, 'radio')).toBe('radio')
     expect(nightAtEnd(lvl, nt, 'fence')).toBe('barrier')
     expect(nightAtEnd(lvl, nt, 'ask-dad')).toBe('barrier')
-    for (const m of MISSIONS) for (const a of m.approaches) if (nightAtEnd(lvl, m, a.id) === 'radio') expect(`${m.id}/${a.id}`).toBe('no-ticket/radio')
+    for (const m of MISSIONS) for (const a of m.approaches) if (nightAtEnd(lvl, m, a.id) === 'radio') expect(`${m.id}/${a.id}`)// (and the one night of the club he may choose to hear from far away)
+      .toMatch(/^(no-ticket\/radio|hta-sixteen-years\/elsewhere)$/)
     // on the radio every goal, half time and the whistle are heard; the last thing heard is the whistle, nothing is 'left'
     const tl = timeline({factId: 'f1', title: 'X', on: '1986-05-24', year: 1986, precision: 'day', hint: '', locale: 'en', sources: [], match: {home: 'Reds', away: 'Blues', homeGoals: 2, awayGoals: 1, us: 'home', result: 'won', note: null}} as never)
     const heard = onTheRadio(tl, 0)

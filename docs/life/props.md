@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19352 story lines read, 3530 name a thing a hand could hold, in 1290 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2515.
+19352 story lines read, 3532 name a thing a hand could hold, in 1291 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2517.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2031 (81%) |
+| an object drawn on the glass | 13 | 2034 (81%) |
 | the mini-game that is about it | 340 | 35 (1%) |
 | a model in the room, or in the street | 250 | 119 (5%) |
-| **nothing, the word alone** | 1912 | **330 (13%)** |
+| **nothing, the word alone** | 1914 | **329 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -80,7 +80,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | dramas | 32 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
 | his own voice | 14 | A second thing in the sentence, or a line on the edge of a card. |
-| told over a film, the way in, the ending, the plan | 19 | A second thing in the sentence, or a button. |
+| told over a film, the way in, the ending, the plan | 18 | A second thing in the sentence, or a button. |
 | the rest | 20 | Buttons, and a second thing in one line. |
 
 ### In the missions and the dramas, one by one
@@ -169,9 +169,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
 | radio | 127 | 105 | · | 9 | 13 |
+| ticket | 104 | 77 | 5 | 9 | 13 |
 | scarf | 104 | 81 | 3 | 4 | 16 |
 | photo | 104 | 81 | · | 7 | 16 |
-| ticket | 103 | 75 | 5 | 9 | 14 |
 | coat | 101 | 77 | · | 5 | 19 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
 | ball | 80 | 62 | 3 | 5 | 10 |
@@ -187,8 +187,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | drum | 47 | 36 | 1 | 1 | 9 |
 | cup | 47 | 38 | · | 2 | 7 |
 | shoes | 44 | 41 | · | 1 | 2 |
+| two-tickets | 43 | 34 | 1 | 2 | 6 |
 | note | 43 | 35 | · | 2 | 6 |
-| two-tickets | 42 | 33 | 1 | 2 | 6 |
 | album | 40 | 29 | 2 | 5 | 4 |
 | phone | 39 | 31 | 1 | 2 | 5 |
 | half-ticket | 38 | 33 | · | · | 5 |

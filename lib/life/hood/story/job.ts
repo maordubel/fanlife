@@ -57,9 +57,10 @@ export function endsInside(level: Level, m: Mission, approach?: string): boolean
   return !!level.hood?.stand && holdsAtBarrier(m, approach)
 }
 /** the same, for any ground with an inside: the chapter is held at the barrier for the live match (no level needed) */
-export function holdsAtBarrier(m: Pick<Mission, 'id' | 'kind' | 'day' | 'converge' | 'approaches'>, approach?: string): boolean {
-  if ((m.kind !== 'main' && !HELD_STATIONS.has(m.id)) || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
+export function holdsAtBarrier(m: Pick<Mission, 'id' | 'kind' | 'day' | 'converge' | 'approaches' | 'lived'>, approach?: string): boolean {
+  if ((m.kind !== 'main' && !HELD_STATIONS.has(m.id) && !m.lived) || m.day !== 'matchday' || AT_THE_GATE.has(m.id) || (filmAfter(m.id) && !WALK_IN_AT_GATE.has(m.id))) return false
   if (approach && m.approaches.find(a => a.id === approach)?.stays) return false
+  if (m.lived) return true
   const c = m.converge
   return c.do === 'reach' && c.at === 'ground'
 }
@@ -108,8 +109,10 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
     if (!place) throw new Error(`STORY_PLACE: ${s.at}`)
     // (the gate is still a step of its own: the knot of people outside is a moment, and the walk in is not a minute of nothing)
     // a held station's ways, and some of the small chapters', already reach its ground: the last step is then only the barrier inside it (no second arrival)
-    if (s.do === 'reach' && inside && i === all.length - 1 && (up || HELD_STATIONS.has(m.id)) && all[i - 1]?.do === 'reach' && (all[i - 1] as {at: string}).at === s.at) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
+    if (s.do === 'reach' && inside && i === all.length - 1 && (up || HELD_STATIONS.has(m.id) || !!m.lived) && all[i - 1]?.do === 'reach' && (all[i - 1] as {at: string}).at === s.at) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step, {...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
+    // (a night lived there and told at home: his place inside, the match, and then the way home: story/lived.ts)
+    if (s.do === 'reach' && inside && m.lived?.end === 'home' && s.at === 'ground') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step, {...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step); return }
     // the things lie a step apart beside the place, on the side its own steps have not used yet
     const n = s.n ?? 1, side = i % 2 ? 1 : -1

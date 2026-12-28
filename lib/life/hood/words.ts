@@ -440,6 +440,7 @@ const EN = {
   /* the live match (liveMatch.ts): every goal is said where he is; the opponent's goals have no name and no minute; a tally appears only where the order of goals is certain */
   'hood.md.ord.st': 'st', 'hood.md.ord.nd': 'nd', 'hood.md.ord.rd': 'rd', 'hood.md.ord.th': 'th',
   'hood.md.tally.lead': '{us}–{them} to {club}', 'hood.md.tally.behind': '{them}–{us} to {opponent}', 'hood.md.tally.level': 'all square, {us}–{them}',
+  'hood.md.ninety': 'Ninety minutes, and nothing is settled. Thirty more.', 'hood.md.pens': 'It goes to penalties. Nobody near you breathes.',
   'hood.md.half': 'Half-time. Nobody says what they think.[ {tally}.]',
   'hood.md.end.won': 'Full time. {us}–{them}. It is ours.', 'hood.md.end.drew': 'Full time. {us}–{them}. Nobody moves.', 'hood.md.end.title': 'Full time. {us}–{them}. It’s enough. It’s enough!', 'hood.md.end.pens.won': 'Full time. {us}–{them}. Then the penalties. Ours. Ours!', 'hood.md.end.pens.lost': 'Full time. {us}–{them}. Then the penalties. Not us.', 'hood.md.end.lost': 'Full time. {us}–{them}. Nobody says a word.',
   'hood.md.radio.us.full': 'Goal by {scorer}! {tally} in the {minute} minute!', 'hood.md.radio.us.part': 'Goal by {scorer}![ In the {minute} minute.][ {tally}.]', 'hood.md.radio.us.anon': 'A goal for {club}![ {tally}.]',

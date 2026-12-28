@@ -18,6 +18,7 @@ import {ULTRAS} from '@/lib/life/hood/story/ultras'
 import {actVariant} from '@/lib/life/hood/story/script'
 import {TURN_ACTS, turnAct} from '@/lib/life/hood/story/call'
 import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
+import {turnInMatch} from '@/lib/life/hood/story/lived'
 import {IN_FULL, IN_FULL_AT, TURN_ON_THE_WAY, wayAct, wayActVariant} from '@/lib/life/hood/story/way-acts'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 
@@ -146,7 +147,8 @@ describe('the six have a place in the story', () => {
       const id = `${m.id}/${a.id}`, play = {...newPlay({...newLife(), age: m.age, open: {id: m.id, approach: a.id}, flags: {[`act:${m.id}`]: 'clean'}}), plan: id}, run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps}]}}}) as unknown as HoodRun
       // the steps after which the question is due: never one before the game's own, and always at least one (a turn about the game waits for the game itself)
       const due = Array.from({length: steps}, (_, s) => s).filter(s => wantsComplication(run(s), play))
-      if (!due.length) { if (!((m.turnAtWhistle || m.turnAtEnd) && owesTurn(play)?.id === m.id)) lost.push(id) } else if (!m.turnAfterGame && !m.turnAtWhistle && ((due[0]! <= game && game + 1 < steps) || due[0]! < steps - (TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(id) ? 2 : 1))) early.push(id)
+      if (!due.length) { if (turnInMatch(m) !== null) continue /* a moment of the match asks it, in the stand (story/lived.ts) */
+        if (!((m.turnAtWhistle || m.turnAtEnd) && owesTurn(play)?.id === m.id)) lost.push(id) } else if (!m.turnAfterGame && !m.turnAtWhistle && ((due[0]! <= game && game + 1 < steps) || due[0]! < steps - (TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(id) ? 2 : 1))) early.push(id)
       // the last word waits for the answer
       if (m.close && dueNow(run(steps - 1), {...play, choice: m.complication.choices[0]!.id}) !== m) lost.push(`${id} (close)`)
     }

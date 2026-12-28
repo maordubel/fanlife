@@ -121,10 +121,13 @@ describe('LIFE · a matchday chapter ends inside the ground (story/job.ts → en
       // (a way that stays away from the ground is not held at the barrier: no-ticket's radio, on the kiosk's crate)
       for (const a of m.approaches) { if (!endsInside(level, m, a.id)) { expect(a.stays, `${id}/${a.id}`).toBe(true); expect(toHoodJob(level, m, a.id).steps.some(s => s.key === 'story.o.reach.barrier'), `${id}/${a.id}`).toBe(false); continue }
         const plan = toHoodJob(level, m, a.id), last = plan.steps[plan.steps.length - 1]!
-        expect(last.kind, id).toBe('reach'); expect(atBarrier(st, last.x, last.z), id).toBe(true); expect(inArea(level, last.x, last.z), id).toBe(true)
-        expect(last.key).toBe('story.o.reach.barrier'); expect(storyWord(last.key)).not.toBe(last.key)
-        // every earlier step is where it was: in the street
-        for (const s of plan.steps.slice(0, -1)) expect(inStand(st, s.x, s.z), `${id}/${a.id}`).toBe(false) } }
+        // (a night of the club that is told at home, story/lived.ts: his place, the match, and then the way home)
+        const home = m.lived?.end === 'home', at = plan.steps.filter(s => s.key === 'story.o.reach.barrier'), rail = at[0]!
+        expect(at.length, id).toBe(1); expect(plan.steps.indexOf(rail), id).toBe(plan.steps.length - (home ? 2 : 1)); if (home) expect(last.kind, id).toBe('talk')
+        expect(rail.kind, id).toBe('reach'); expect(atBarrier(st, rail.x, rail.z), id).toBe(true); expect(inArea(level, rail.x, rail.z), id).toBe(true)
+        expect(storyWord(rail.key)).not.toBe(rail.key)
+        // every other step is where it was: in the street
+        for (const s of plan.steps.filter(x => x !== rail)) expect(inStand(st, s.x, s.z), `${id}/${a.id}`).toBe(false) } }
   })
   it('leaves every chapter at the gate when the ground has no inside', () => {
     const flat = {...level, hood: {...level.hood!, stand: undefined}}

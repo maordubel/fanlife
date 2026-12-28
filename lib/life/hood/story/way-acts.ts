@@ -447,6 +447,8 @@ export const TURN_ON_THE_WAY: ReadonlySet<string> = new Set([
  * (`job.ts → climbs`). A night lived outside asks them where it always did, before its last step.
  */
 export const TURN_INSIDE: ReadonlySet<string> = new Set(['the-way-in', 'the-same-step', 'the-new-gate', 'their-first'])
+/** the turn is asked past the gate (a chapter's, or a club's own night that says so: story/lived.ts) */
+export const asksInside = (m: Pick<Mission, 'id' | 'lived'>): boolean => TURN_INSIDE.has(m.id) || m.lived?.turn === 'gate'
 /** the step after which a way's turn is asked, of the `steps` the way is written with, its end counted (never before its game) */
 export function turnStep(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>, approachId: string, steps: number): number {
   const last = Math.max(0, steps - 2), early = TURN_ON_THE_WAY.has(m.id) || TURN_ON_THE_WAY.has(`${m.id}/${approachId}`)

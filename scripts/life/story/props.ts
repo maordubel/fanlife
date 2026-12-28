@@ -71,7 +71,7 @@ function wayOf(k: string): Way {
   if (/^story\.call\..+\.(ask\d*|left|again|not-asked)$/.test(k) || /^feel\.(spend\..+\.line|bargain\.(price|no|ok|thanks))$/.test(k) || /^story\.heist\.(table|.+\.word)$/.test(k)) return 'bubble'
   if (/^story\.call\..+\.(yes|no)$/.test(k) || /^feel\.spend\./.test(k) || /^feel\.bargain\./.test(k)) return 'answer'
   // Dad's list and the last card (TableCard.tsx, EndCard.tsx)
-  if (/^story\.heist\.(q|a)\./.test(k) || /^story\.end\.(line|became|wealth|love|kids|company)\./.test(k)) return 'banner'
+  if (/^story\.heist\.((q|a)\.|[^.]+\.first$)/.test(k) || /^story\.end\.(line|became|wealth|love|kids|company)\./.test(k)) return 'banner'
   if (/^story\.(act|act3d)\./.test(k)) return 'game'
   return 'word'
 }
