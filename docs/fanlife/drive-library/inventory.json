@@ -1,6 +1,6 @@
 {
  "root": "1CNLhWlab7Irfq4jJw-QRGHI37tpJcucw",
- "built": "2026-12-27",
+ "built": "2026-12-28",
  "folders": [
   {
    "id": "1TH4WZ5ivHrxiKMiHB-BTCA0WnyfTvZEb",
@@ -41,6 +41,10 @@
   {
    "id": "1rzAJfmzOBJ7ykuL9ujhN1fA1pueyFj_e",
    "path": "08_Rendered_Films_and_Shorts"
+  },
+  {
+   "id": "1aKzx1zskF12mDlzujENsdBytn2rLpQkJ",
+   "path": "09_LIFE_Reference_by_Era"
   },
   {
    "id": "1gPb8Uw2FDbyv67hFy2G0ivv7pw2HZFxr",
@@ -265,6 +269,14 @@
   {
    "id": "1g1RqRrNpYOYE7IDGi8uJq9fXCtSJRCL-",
    "path": "07_SHARED_VISUAL_ASSETS/10_Weather_and_Effects"
+  },
+  {
+   "id": "1zrDI9zLH6AkbVjW40E7kEXbYts8zV3C3",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv"
+  },
+  {
+   "id": "1Qx1grea57mqft9mnhiS3W3llwuNPXqoK",
+   "path": "09_LIFE_Reference_by_Era/02_Video_Hapoel_Cup-1983_Ussishkin"
   },
   {
    "id": "1QIrUPgn8P8_8gbEFLQB4AI_gtuuMaL0a",
@@ -531,6 +543,14 @@
    "path": "06_Graphics_by_Project/THE WORKER/Video"
   },
   {
+   "id": "1acH63RQvDkfBSb7kQYixrG7OFeomI5rW",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv/1989_Bloomfield_street_gates_stands"
+  },
+  {
+   "id": "1wyIGrpPHyrJurthFYDO-jYp3N4nxdwMQ",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv/1990s_Bloomfield_match_goal"
+  },
+  {
    "id": "1fE5IVW73wxRV8T30qYxXzY2YAKM2uBOR",
    "path": "01_Football_Stories_Clubs_and_Matches/Hapoel_Tel_Aviv_FanLife_Complete_Graphic_Pack/05_Expanded_Story_Scenarios/01_Scenes_and_Backgrounds"
   },
@@ -649,10 +669,6 @@
   {
    "id": "1TdEukwci9TaKazaOtIJGNCCV4murXUbj",
    "path": "06_Graphics_by_Project/DUBID/Campaign/2026"
-  },
-  {
-   "id": "1fAL5wOD_vFY4PMoLCxcBe3rhw24Cf-rR",
-   "path": "06_Graphics_by_Project/DUBID/Campaign/97_PRIVATE_Review"
   },
   {
    "id": "1869BJSQsaSuAuIEymdFsIV_7wm3SPjRA",
@@ -867,10 +883,6 @@
    "path": "06_Graphics_by_Project/FAN LIFE/Images/06_Game_UI_Sheets"
   },
   {
-   "id": "1skKMS1j8wgu-2nXScymUz4cCU0X7nX-X",
-   "path": "06_Graphics_by_Project/FAN LIFE/Images/97_PRIVATE_Review"
-  },
-  {
    "id": "1eMxEEkbO6MRJfCsh68vorF9XS1Zh7OXc",
    "path": "06_Graphics_by_Project/FAN LIFE/Images/98_Review_Maybe_Delete"
   },
@@ -1067,10 +1079,6 @@
    "path": "06_Graphics_by_Project/Other/Images/15_Netaya_Pet_Marketing"
   },
   {
-   "id": "1KprrphQ5_MbhxKwz_IQGnfpQ2uu6XgBm",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review"
-  },
-  {
    "id": "1JW8szSCLhnI1OILDCmIV-q0nNxAaOTFF",
    "path": "06_Graphics_by_Project/Other/Images/98_Review_Maybe_Delete"
   },
@@ -1107,20 +1115,12 @@
    "path": "06_Graphics_by_Project/Other/Video/01_AI_Generated_Clips"
   },
   {
-   "id": "1zrDI9zLH6AkbVjW40E7kEXbYts8zV3C3",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference"
-  },
-  {
    "id": "1VliIRXn8r3ZRean3f8U6vKmEIAZdTDFw",
    "path": "06_Graphics_by_Project/Other/Video/03_Screen_Recordings"
   },
   {
    "id": "1EMmoiQFN1wAreyyKKg3-MGo35jqp1cjk",
    "path": "06_Graphics_by_Project/Other/Video/04_Edited_Exports_And_Ads"
-  },
-  {
-   "id": "1Qx1grea57mqft9mnhiS3W3llwuNPXqoK",
-   "path": "06_Graphics_by_Project/Other/Video/05_Hapoel_Fan_Clips"
   },
   {
    "id": "1t_ha5Bg2GFbzqdnsXMRMl5PfmmcqTE91",
@@ -1769,14 +1769,6 @@
   {
    "id": "12u76Q9VyM1rLZAZE9Bx-WeStdmRmcvbB",
    "path": "06_Graphics_by_Project/Other/Video/01_AI_Generated_Clips/Versions_Tests"
-  },
-  {
-   "id": "1acH63RQvDkfBSb7kQYixrG7OFeomI5rW",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference/Hapoel_Tel_Aviv_Archive"
-  },
-  {
-   "id": "1wyIGrpPHyrJurthFYDO-jYp3N4nxdwMQ",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference/YouTube_Downloads_General"
   },
   {
    "id": "1sPuQuY6K_HgIuciB-oappzI8WogHvhWp",
@@ -4483,6 +4475,13 @@
    "name": "hapoel-penalties-cold-open.mp4",
    "mime": "video/mp4",
    "bytes": 12976600
+  },
+  {
+   "id": "1YM5WmKIqfUGLlGxK6quwz1NwM12T4C3psdZGolg79JM",
+   "path": "09_LIFE_Reference_by_Era",
+   "name": "00_GUIDE Bloomfield and its streets by year",
+   "mime": "",
+   "bytes": null
   },
   {
    "id": "1MXTdWJUhUQG5KYx62P8zZ07ZZ5gbcxfv",
@@ -7880,6 +7879,90 @@
    "bytes": null
   },
   {
+   "id": "1xj0dCTks3OPtanQtnXwqYPEq9tz6qIr0",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "HAPOEL_bloomfield_reference-video_jaffa-sunset-drone-ben-peretz-1080p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1nNPvIbl8JDP_PtA7Os_zQqo8gqSnZH1U",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "HAPOEL_bloomfield_reference-video_stadium-king4fun4-360p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1blLMxgcrXRyO1XmxlsjuDhSOxw_jO24Z",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "HAPOEL_bloomfield_reference-video_stadium-shabtai-tal-1080p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1mxmClWgaTkn6RIxldL1iI1Dj1CS9d3hm",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "HAPOEL_bloomfield_reference-video_upgraded-for-champions-league-one-720p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1k0v0HYKUcHi-Aw02dPhDPwHvDzMe2bH9",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "OTHER_tel-aviv_reference-video_frishman-promenade-youtube-720p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1w5E4YBGAnXaRM1rP_1oSB8HjH5UCmCCU",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "OTHER_tel-aviv_reference-video_old-tel-aviv-1995-youtube-480p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1LPkAItpucj_ceQtqgjT2QG-Yxh-Bl3pC",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "OTHER_tel-aviv_reference-video_tel-aviv-1989-meir-mendelssohn-240p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "12gh1cbxyr0cjlqKfOUPLWyL8k9XTwA2Ci_tCttF8xtY",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "README - 02_Downloaded_Reference",
+   "mime": "",
+   "bytes": null
+  },
+  {
+   "id": "17YJ9SmS0AmGWV7zAdfpxZMzcFr2YmAsuV5PnXtrzVwI",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv",
+   "name": "README - 02_Downloaded_Reference (To Sort pass)",
+   "mime": "",
+   "bytes": null
+  },
+  {
+   "id": "13T7vP3tcTENCPjoounIDlsf8U6TG2fnk",
+   "path": "09_LIFE_Reference_by_Era/02_Video_Hapoel_Cup-1983_Ussishkin",
+   "name": "HAPOEL_hapoel-tel-aviv_reference-video_cup-83-footage_v1.mov",
+   "mime": "video/quicktime",
+   "bytes": null
+  },
+  {
+   "id": "17Jw4DLlu1nJhMZkQykLFzqxu-3D-_ENc",
+   "path": "09_LIFE_Reference_by_Era/02_Video_Hapoel_Cup-1983_Ussishkin",
+   "name": "HAPOEL_ussishkin_fan-clip_love-clip-for-ussishkin-weinstocka-480p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "19BFtO9ifM5LyxPO_6xCLO2lbtXg-sW9bXXepn4LBbkg",
+   "path": "09_LIFE_Reference_by_Era/02_Video_Hapoel_Cup-1983_Ussishkin",
+   "name": "README - 05_Hapoel_Fan_Clips (To Sort pass)",
+   "mime": "",
+   "bytes": null
+  },
+  {
    "id": "1H2pDsxMYiOgSQbzbwcF20FvK5iOECDO_",
    "path": "CLASSIFIED/Barbados v Grenada 1994",
    "name": "Blank_rule_sheet_with_paperclip_76ce118a.jpg",
@@ -11107,6 +11190,20 @@
    "bytes": null
   },
   {
+   "id": "1HzI_j3PkKwIQ7Mnnmukc-SiTWOsYWFXy",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv/1989_Bloomfield_street_gates_stands",
+   "name": "HAPOEL_hapoel-tel-aviv_reference-video_first-national-league-game-1989-90-takzirim_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
+   "id": "1fbJ2q_YlzVChTlGsMuTnDclHB7NjunIL",
+   "path": "09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv/1990s_Bloomfield_match_goal",
+   "name": "OTHER_ytdown_reference-video_dcvfpztrlao-240p_v1.mp4",
+   "mime": "video/mp4",
+   "bytes": null
+  },
+  {
    "id": "1pFJBxxggh_ZZNQ1xZ0A_waNyTDirFMNI",
    "path": "01_Football_Stories_Clubs_and_Matches/Hapoel_Tel_Aviv_FanLife_Complete_Graphic_Pack/05_Expanded_Story_Scenarios/01_Scenes_and_Backgrounds",
    "name": "01_Rainy_Terrace_Suspense.png",
@@ -13112,20 +13209,6 @@
    "id": "12n5ge18hs5g55l9fNyJapzSTKeESXZ1swWUrfiC3B_8",
    "path": "06_Graphics_by_Project/DUBID/Campaign/01_Fan_Ads_Static_Creatives",
    "name": "README - 01_Fan_Ads_Static_Creatives",
-   "mime": "",
-   "bytes": null
-  },
-  {
-   "id": "1xtcnY25MI2LUc4x8ERZY3S0cDjw9LbVo",
-   "path": "06_Graphics_by_Project/DUBID/Campaign/97_PRIVATE_Review",
-   "name": "20250211_184710_Bulgaria passport.heif",
-   "mime": "",
-   "bytes": null
-  },
-  {
-   "id": "1uo2jYhDpA_xUXiFFBZQydSlHXZiH8sgc3JtK6UIZoLM",
-   "path": "06_Graphics_by_Project/DUBID/Campaign/97_PRIVATE_Review",
-   "name": "README - 97_PRIVATE_Review",
    "mime": "",
    "bytes": null
   },
@@ -19157,27 +19240,6 @@
    "bytes": null
   },
   {
-   "id": "1bYT_Ud8nOnUQTI1LU5rbmCIe0jwN4YxC",
-   "path": "06_Graphics_by_Project/FAN LIFE/Images/97_PRIVATE_Review",
-   "name": "FANLIFE_maccabi-tel-aviv_collage_press-ticket-maccabi-vs-olympiacos-2024-03-14-PRIVATE-qr-barcodes.png",
-   "mime": "image/png",
-   "bytes": null
-  },
-  {
-   "id": "1pithEkuylwpe2LayiyTTzcwU3pswfMMg",
-   "path": "06_Graphics_by_Project/FAN LIFE/Images/97_PRIVATE_Review",
-   "name": "FANLIFE_olympiacos_collage_ticket-olympiacos-vs-maccabi-ta-2024-03-07-PRIVATE-personal-data.png",
-   "mime": "image/png",
-   "bytes": null
-  },
-  {
-   "id": "15imvioAA-DLnymbSLNthJSt-rG7zlEqrpqSC5uKK9t8",
-   "path": "06_Graphics_by_Project/FAN LIFE/Images/97_PRIVATE_Review",
-   "name": "README - 97_PRIVATE_Review (נצפה)",
-   "mime": "",
-   "bytes": null
-  },
-  {
    "id": "1FOq3uLYM-97AJ_1gYDgyMapi1sIDPlBm",
    "path": "06_Graphics_by_Project/FAN LIFE/Video/01_Full_Films",
    "name": "FANLIFE_2026-11-03_IWT-mostar-full-film.mp4",
@@ -21327,125 +21389,6 @@
    "bytes": null
   },
   {
-   "id": "1qHyC_a-gn8SDxJ0iEgI_9aTp4NhmpUAu",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "ARTHINA_person-photo_man-glasses-poster-2373_v1.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1m1RQsnCcy4rKV9fq5D3s0FD15pOOauIj",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "MISC_2025-01-08_DSC00441.png",
-   "mime": "image/png",
-   "bytes": null
-  },
-  {
-   "id": "1YhNEz_qdcFlMSdHQ4FSn0Mm8v2K1lExB",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "MISC_2026-05-12_abcdfaee-478f-4a2a-b96f-a0e1975f9d2b.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1-bMz2PuBYhWRzbxIdtlTDYXsHTM2hC-E",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "OTHER_person-photo_mauro-20260624_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1XRIbLe66vmgIEpZB3y7Rt_SM5WHIiOy3",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_bearded-man-bw-portrait_v1.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1QrjAgd8tuU05aM9M2oTx-Cm8ATnJU_ae",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_dj-in-cap-at-decks-photo_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "18NUFsJc5Kcbm6RIhAP0NInjzDDe30aDf",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_friends-at-pool-photo_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1UlzLGGz1gyf4tvN2fgr2AuTjp2Dwl_Ox",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_friends-at-rooftop-bar-photo_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1rCHkpuC88n-SL01A6SVrzXsd6IJr88an",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_gallery-opening-crowd-photo_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1tNsb6TE7w7COsyxK2gp4EiegzGDZQw-b",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_gallery-opening-crowd-photo_v2.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1JouCouUdCJKwvoTZ2CNAKhOV8Nxq7nCm",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_linkedin-opentowork-man-portrait_v1.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1fcZWaiY16R2qLZ-v6eB_3KNtxvLN5ZVO",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_man-portrait-studio-interview_v1.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1hPDX0YXJZP89wOrUihIVaKUQbf2TJCHQ",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_party-group-selfie-red-jacket_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1dvtXpWENgL_kQFKATg_bupBfKQXseP6p",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_three-friends-closeup-party_v1.jpeg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1uc88ZZNc0uQJHjzwVxNEmp0CJhzuKWFD",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_woman-hugging-dog-photo_v1.jpg",
-   "mime": "image/jpeg",
-   "bytes": null
-  },
-  {
-   "id": "1uWhmAeUdhcG0ES7gsVUPYZBSspY2dVTh",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "PRIVATE_person_woman-portrait-blue-top_v1.webp",
-   "mime": "image/webp",
-   "bytes": null
-  },
-  {
-   "id": "1WS-VFLQX9BZd1NJmxvA2mLL8CJCfKGqfH-iX13pshZ8",
-   "path": "06_Graphics_by_Project/Other/Images/97_PRIVATE_Review",
-   "name": "README - 97_PRIVATE_Review",
-   "mime": "",
-   "bytes": null
-  },
-  {
    "id": "1nbM2isyLP-vuOq29TWJTmbniZgm3vMQm",
    "path": "06_Graphics_by_Project/Other/Images/99_To_Sort",
    "name": "FANLIFE_game_art_living-pass-board_v1.png",
@@ -21663,69 +21606,6 @@
    "bytes": null
   },
   {
-   "id": "1xj0dCTks3OPtanQtnXwqYPEq9tz6qIr0",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "HAPOEL_bloomfield_reference-video_jaffa-sunset-drone-ben-peretz-1080p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1nNPvIbl8JDP_PtA7Os_zQqo8gqSnZH1U",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "HAPOEL_bloomfield_reference-video_stadium-king4fun4-360p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1blLMxgcrXRyO1XmxlsjuDhSOxw_jO24Z",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "HAPOEL_bloomfield_reference-video_stadium-shabtai-tal-1080p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1mxmClWgaTkn6RIxldL1iI1Dj1CS9d3hm",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "HAPOEL_bloomfield_reference-video_upgraded-for-champions-league-one-720p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1k0v0HYKUcHi-Aw02dPhDPwHvDzMe2bH9",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "OTHER_tel-aviv_reference-video_frishman-promenade-youtube-720p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1w5E4YBGAnXaRM1rP_1oSB8HjH5UCmCCU",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "OTHER_tel-aviv_reference-video_old-tel-aviv-1995-youtube-480p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1LPkAItpucj_ceQtqgjT2QG-Yxh-Bl3pC",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "OTHER_tel-aviv_reference-video_tel-aviv-1989-meir-mendelssohn-240p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "12gh1cbxyr0cjlqKfOUPLWyL8k9XTwA2Ci_tCttF8xtY",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "README - 02_Downloaded_Reference",
-   "mime": "",
-   "bytes": null
-  },
-  {
-   "id": "17YJ9SmS0AmGWV7zAdfpxZMzcFr2YmAsuV5PnXtrzVwI",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference",
-   "name": "README - 02_Downloaded_Reference (To Sort pass)",
-   "mime": "",
-   "bytes": null
-  },
-  {
    "id": "1m0xl-uHTVdFEJ8RAJm-d1WigzbQSuDoq",
    "path": "06_Graphics_by_Project/Other/Video/03_Screen_Recordings",
    "name": "OTHER_screen-recording_2026-07-30-091639_v1.mp4",
@@ -21750,27 +21630,6 @@
    "id": "1DC9s5fqvo972MgPoWbdVO46vHtp55ZaqvR_X4FFzotE",
    "path": "06_Graphics_by_Project/Other/Video/04_Edited_Exports_And_Ads",
    "name": "README - 04_Edited_Exports_And_Ads",
-   "mime": "",
-   "bytes": null
-  },
-  {
-   "id": "13T7vP3tcTENCPjoounIDlsf8U6TG2fnk",
-   "path": "06_Graphics_by_Project/Other/Video/05_Hapoel_Fan_Clips",
-   "name": "HAPOEL_hapoel-tel-aviv_reference-video_cup-83-footage_v1.mov",
-   "mime": "video/quicktime",
-   "bytes": null
-  },
-  {
-   "id": "17Jw4DLlu1nJhMZkQykLFzqxu-3D-_ENc",
-   "path": "06_Graphics_by_Project/Other/Video/05_Hapoel_Fan_Clips",
-   "name": "HAPOEL_ussishkin_fan-clip_love-clip-for-ussishkin-weinstocka-480p_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "19BFtO9ifM5LyxPO_6xCLO2lbtXg-sW9bXXepn4LBbkg",
-   "path": "06_Graphics_by_Project/Other/Video/05_Hapoel_Fan_Clips",
-   "name": "README - 05_Hapoel_Fan_Clips (To Sort pass)",
    "mime": "",
    "bytes": null
   },
@@ -38004,20 +37863,6 @@
    "id": "143gGKRoL1AZpfUquDlkX8EGnJUo_pOxn",
    "path": "06_Graphics_by_Project/Other/Video/01_AI_Generated_Clips/Versions_Tests",
    "name": "OTHER_ai-clip_vini-test-good_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1HzI_j3PkKwIQ7Mnnmukc-SiTWOsYWFXy",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference/Hapoel_Tel_Aviv_Archive",
-   "name": "HAPOEL_hapoel-tel-aviv_reference-video_first-national-league-game-1989-90-takzirim_v1.mp4",
-   "mime": "video/mp4",
-   "bytes": null
-  },
-  {
-   "id": "1fbJ2q_YlzVChTlGsMuTnDclHB7NjunIL",
-   "path": "06_Graphics_by_Project/Other/Video/02_Downloaded_Reference/YouTube_Downloads_General",
-   "name": "OTHER_ytdown_reference-video_dcvfpztrlao-240p_v1.mp4",
    "mime": "video/mp4",
    "bytes": null
   },
