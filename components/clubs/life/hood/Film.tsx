@@ -2,6 +2,7 @@
 /** LIFE · the game — a film moment on the glass: the frame closed, one short line, the insert (the club's real shirt, or the night as recorded), and a way out. The picture itself is the street (`View.film`). */
 import {langDir, lineDir, screenLang} from '@/lib/life/hood/lang'
 import type {Art} from '@/lib/life/hood/keepArt'
+import type {Voice} from '@/lib/life/hood/speech/speech'
 import {useHoldLane} from './card/bus'
 import {FilmSay} from './FilmSay'
 import {KeepObject} from './KeepObject'
