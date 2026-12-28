@@ -7,7 +7,7 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {behind, beside, besideTall, chestOf, facing, handBy, headOf, hush, MAN, tugging} from './stand-turns'
-import {TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
+import {goldIn, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing?: ReturnType<Shot['at']>['thing']}
@@ -92,6 +92,41 @@ const SHOTS = {
   'turn-left/his-left': done('turn-left', 1.9, (p, k, g) => { const from = p.thing!.at!, u = dir(g.H, {x: from.x, z: from.z}), go = ease(k / 0.45), at = add(g.H, u, 0.85 * go), back = ease((k - 0.5) / 0.4), mine = add(at, u, 0.36)
     return {cam: swing(p.cam, wide(g, 1.55, 0.3, 1.4, 1.5, 0.55, 60), k / 0.4), thing: {id: 'ball', up: 0, at: at3({x: mix(from.x, mine.x, back), z: mix(from.z, mine.z, back)}, BALL_R)}, hero: does(p.hero, {speed: k < 0.45 ? 2.4 : 0, bend: 0.16, mood: k > 0.6 ? 'smile' : 'neutral', look: at3({x: from.x, z: from.z}, 0.2)}, {...at, face: round(p.hero.face, Math.atan2(u.x, u.z), ease(k / 0.25))}), other: does(p.other, {mood: k > 0.5 ? 'surprised' : 'neutral', look: at3(at, 0.3)})} }, {marks: [{at: 0.9, cue: 'bounce'}]}),
   'turn-left/orange-ball': done('turn-left', 1.8, (p, k, g) => ({cam: swing(p.cam, wide(g, 1.6, 0.3, 1.25, 1.4, 0.75, 58), k / 0.5), hero: does(p.hero, {mood: 'warm', look: null, gesture: k > 0.3 && k < 0.8 ? 'wave' : null}, {face: round(p.hero.face, Math.atan2(g.a.x, g.a.z), ease((k - 0.45) / 0.5))}), more: put(p, does(who(p, 'boy:2'), {bend: 0, handR: null, gesture: k > 0.55 ? 'shrug' : null}))})),
+
+  /* the first queue: half a ticket */
+  // he keeps his place: both hands on what is left of it, and the queue takes him one step nearer
+  'turn-queue/wait': done('turn-queue', 2.3, (p, k, g) => { const T = tallOf(g), go = 0.34 * ease((k - 0.35) / 0.5), on = (v: V): V => add(v, g.d, go), h = add(add(g.H, g.d, 0.2 + go), g.a, 0.02), moves = k > 0.35 && k < 0.85
+    return {cam: swing(p.cam, {...face1(g, {x: g.a.x * 0.9 + g.d.x * 0.42, z: g.a.z * 0.9 + g.d.z * 0.42}, 1.3, 0, 52), lz: g.H.z + g.d.z * 0.34, lx: g.H.x + g.d.x * 0.34}, k / 0.8), hero: does(p.hero, {mood: 'neutral', speed: moves ? 0.6 : 0, look: at3(add(g.H, g.d, 4), 1.6), handR: at3(add(h, g.a, 0.05), 0.68 * T), handL: at3(add(h, g.a, -0.05), 0.68 * T), grip: 0.8}, on(g.H)),
+      more: p.more.map(m => (m.who === 'man:4' ? does(m, {handL: null, handR: null, look: at3(on(g.H), 0.9 * T), mood: 'worried'}) : does(m, {speed: moves ? 0.6 : 0, mood: 'neutral'}, on(m))))} }),
+  // a gap no grown man would see: down, and through it
+  'turn-queue/squeeze': done('turn-queue', 1.8, (p, k, g) => { const T = tallOf(g), go = 1.4 * ease((k - 0.15) / 0.8), at = add(g.H, g.d, go), low = ease(k / 0.3)
+    return {cam: swing(p.cam, over(g, 1.35, 0.3, 1.2, add(g.H, g.d, 1.7), 0.75 * T, g.tall ? 60 : 46), k / 0.55), hero: does(p.hero, {mood: 'smile', speed: k > 0.15 && k < 0.95 ? 2.2 : 0, bend: 0.32 * low, look: null, lookDown: 0.1}, at),
+      more: p.more.map(m => does(m, {handL: null, handR: null, ...(k > 0.45 ? {look: at3(at, 0.8 * T), mood: 'surprised' as const} : {})}))} }, {cue: 'step', open: true}),
+
+  /* the wire: his arm, her arm, or the ladder of the whole street outside */
+  // he is not letting go: the other hand comes up under the first, and it stops shaking
+  'turn-wire/higher': done('turn-wire', 2.2, (p, k, g) => { const T = tallOf(g), e = ease(k / 0.45), h = wireUp(g, k * 2.2, 1 - 0.95 * e), up = {...h, y: h.y + 0.05 * e}
+    return {cam: lean(p.cam, k, 0.16), hero: does(p.hero, {mood: k > 0.6 ? 'smile' : 'neutral', handR: up, handL: at3(add({x: h.x, z: h.z}, g.a, -0.05), mix(0.75 * T, up.y - 0.07, e)), look: up, joy: 0.5, grip: 1}), other: does(p.other, {mood: 'proud', gesture: k > 0.5 ? 'thumb' : null, look: at3(g.H, 0.95 * T)})} }),
+  // she has it, and he is where he wanted to be: beside him, over the voice
+  'turn-wire/mum-holds': done('turn-wire', 2.8, (p, k, g) => { const T = tallOf(g), h0 = wireUp(g, 0, 0.6), M = add(add(g.H, g.a, 0.6), g.d, mix(-1.7, -0.12, ease(k / 0.36))), q = ease((k - 0.32) / 0.16), hers = at3(add(M, g.d, 0.22), 1.5), at = carried({x: h0.x, z: h0.z}, h0.y, {x: hers.x, z: hers.z}, hers.y, q, 0.02), go = ease((k - 0.5) / 0.4), D = p.other, side1 = add(D, {x: -g.a.x, z: -g.a.z}, 0), to = add(add(side1, g.d, -0.72), g.a, -0.1), him = {x: mix(g.H.x, to.x, go), z: mix(g.H.z, to.z, go)}, free = k > 0.46
+    return {thing: {id: 'aerial', up: 0, at}, cam: swing(p.cam, over(g, 1.05, 0.95, 1.12, add(g.H, g.d, 0.9), 0.82 * T, g.tall ? 62 : 48), k / 0.45), hero: does(p.hero, {mood: free ? 'smile' : 'worried', speed: go > 0 && go < 1 ? 1.4 : 0, look: free ? at3(D, 1.5) : at, handR: free ? null : at3({x: h0.x, z: h0.z}, h0.y - 0.02), speak: k < 0.25 ? 0.9 : 0}, him),
+      other: does(D, {mood: 'warm', bend: 0.2 * go, look: at3(him, 0.92 * T), gesture: k > 0.4 && k < 0.75 ? 'open' : null}), more: [...p.more, {who: 'mum', ...M, face: Math.atan2(g.d.x, g.d.z) - 0.2 * q, pose: {speed: k < 0.34 ? 1.5 : 0, mood: 'warm', look: k < 0.5 ? at3(g.H, 0.95 * T) : at3(D, 1.5), handL: null, handR: k > 0.2 ? at3(mix2({x: M.x, z: M.z}, {x: at.x, z: at.z}, 1), q > 0 ? at.y : mix(1.1, at.y, ease((k - 0.2) / 0.12))) : null, grip: 1}}]} }),
+  // the whole street is out there: the wire goes to Dad, and he is gone
+  'turn-wire/save-it': done('turn-wire', 2.4, (p, k, g) => { const T = tallOf(g), D = p.other, h0 = wireUp(g, 0, 0.6), near = {x: mix(D.x, g.H.x + g.d.x * 0.68 - g.a.x * 0.1, ease(k / 0.3)), z: mix(D.z, g.H.z + g.d.z * 0.68 - g.a.z * 0.1, ease(k / 0.3))}, q = ease((k - 0.28) / 0.18), his = at3(add(near, dir(near, g.H), 0.2), 1.62), at = carried({x: h0.x, z: h0.z}, h0.y, {x: his.x, z: his.z}, his.y, q, 0.02), go = ease((k - 0.52) / 0.48), him = add(add(g.H, g.a, 0.5 * go), g.d, -0.75 * go)
+    return {thing: {id: 'aerial', up: 0, at}, cam: swing(p.cam, atHome(g, 0.3, 1.12, 0.95), k / 0.5), hero: does(p.hero, {mood: 'smile', joy: 0.6, speed: go > 0 && go < 1 ? 1.9 : 0, look: go > 0 ? null : at, handR: k < 0.46 ? at3({x: h0.x, z: h0.z}, h0.y - 0.02) : null, handL: null, speak: k < 0.3 ? 0.8 : 0}, {...him, face: round(p.hero.face, Math.atan2(-g.d.x + 0.6 * g.a.x, -g.d.z + 0.6 * g.a.z), go > 0 ? ease((k - 0.5) / 0.25) : 0)}),
+      other: does(D, {speed: k < 0.3 ? 1.4 : 0, mood: 'warm', bend: 0, look: k < 0.5 ? at : at3(him, 0.9 * T), handR: k > 0.12 ? at3({x: at.x, z: at.z}, q > 0 ? at.y : mix(1.1, at.y, ease((k - 0.12) / 0.14))) : null, grip: 1}, {...near, face: faceTo(near, g.H)})} }),
+
+  /* where gold is hidden, and who was there */
+  // two hands on one half of a ticket
+  'turn-gold/invite': done('turn-gold', 2.3, (p, k, g) => { const T = tallOf(g), c = goldIn(g), q = ease((k - 0.15) / 0.3), at = {x: c.x + g.d.x * 0.12 * q, y: c.y + 0.05 * q, z: c.z + g.d.z * 0.12 * q}
+    return {thing: {id: 'stub', up: 0, at}, cam: lean(p.cam, k, 0.14), hero: does(p.hero, {mood: k > 0.5 ? 'smile' : 'neutral', handR: {...at, x: at.x - g.d.x * 0.05, z: at.z - g.d.z * 0.05}, look: k < 0.7 ? at : at3(p.other, 1.5), speak: k > 0.1 && k < 0.35 ? 0.6 : 0}), other: does(p.other, {mood: k > 0.4 ? 'proud' : 'warm', handR: {x: at.x + g.d.x * mix(0.1, 0.045, q), y: at.y + 0.09 * (1 - q), z: at.z + g.d.z * mix(0.1, 0.045, q)}, grip: mix(0.25, 0.8, q), look: k < 0.7 ? at : at3(g.H, 0.92 * T)})} }, {cue: 'click'}),
+  // his, and nobody's business: it goes to his own chest, and the hand in the air goes home
+  'turn-gold/alone': done('turn-gold', 2.1, (p, k, g) => { const T = tallOf(g), c = goldIn(g), q = ease((k - 0.1) / 0.4), at = {x: c.x - g.d.x * 0.09 * q, y: c.y + 0.02 * q, z: c.z - g.d.z * 0.09 * q}, was = p.other.pose.handR!
+    return {cam: lean(p.cam, k, 0.08), hero: does(p.hero, {mood: 'neutral', handR: at, handL: k > 0.12 ? at3(add({x: at.x, z: at.z}, g.a, -0.06), at.y - 0.02) : null, grip: 0.9, look: k < 0.6 ? at : at3(p.other, 1.5)}, {face: p.hero.face + 0.35 * q * (handOn(g) ? -1 : 1)}), other: does(p.other, {bend: mix(0.3, 0.04, q), mood: k > 0.55 ? 'smile' : 'warm', handR: k > 0.7 ? null : {x: mix(was.x, p.other.x + g.d.x * -0.24, q), y: mix(was.y, 1.0, q), z: mix(was.z, p.other.z + g.d.z * -0.24, q)}, look: at3(g.H, 0.92 * T)})} }),
+  // she comes in with her hands still wet, and now three of them know
+  'turn-gold/tell-mum': done('turn-gold', 2.8, (p, k, g) => { const T = tallOf(g), c = goldIn(g), up = ease((k - 0.42) / 0.25), M = add(add(g.H, g.a, 0.72), g.d, mix(-1.75, 0.2, ease((k - 0.08) / 0.4))), at = {x: c.x + g.a.x * 0.12 * up, y: c.y + 0.1 * up, z: c.z + g.a.z * 0.12 * up}
+    return {cam: swing(p.cam, over(g, 1.0, -0.35, 1.18, add(add(g.H, g.d, 0.55), g.a, 0.35), 0.86 * T + 0.1, g.tall ? 62 : 48), k / 0.42), hero: does(p.hero, {mood: 'smile', handR: at, grip: 0.7, speak: k < 0.3 ? 0.9 : 0, look: at3(M, 1.5)}, {face: round(p.hero.face, faceTo(g.H, M), 0.6 * ease((k - 0.3) / 0.3))}), other: does(p.other, {bend: 0.1, handR: null, mood: k > 0.4 ? 'laugh' : 'warm', look: at3(M, 1.5)}),
+      more: [...p.more, {who: 'mum', ...M, face: round(Math.atan2(g.d.x, g.d.z), faceTo(M, g.H), 0.7 * ease((k - 0.45) / 0.25)), pose: {speed: k > 0.08 && k < 0.48 ? 1.6 : 0, mood: k > 0.6 ? 'smile' : 'warm', bend: 0.2 * up, look: k > 0.4 ? {x: at.x, y: at.y, z: at.z} : at3(g.H, 0.9 * T)}}]} }),
 
   /* half a loaf: he tells her, and she is down by his knee */
   'turn-loaf/all-of-it': done('turn-loaf', 2.4, (p, k, g) => { const M = who(p, 'mum'), e = ease((k - 0.35) / 0.4), T = tallOf(g), near = add(g.H, dir(g.H, M), mix(1.65, 0.72, ease((k - 0.25) / 0.35))), cheek = add(g.H, dir(g.H, M), 0.1)

@@ -66,6 +66,8 @@ export const LINE_WORDS: Record<string, string> = {
   'sp.hta-how-many.turn.1': 'News from the other ground.',
   'sp.hta-how-many.turn.2': 'And it stops at you.',
   'sp.hta-how-many.turn.3': 'The whole step is still singing.',
+  'sp.gold.turn.1': 'His hand stops in the air.',
+  'sp.gold.turn.2': 'He is waiting to be asked.',
   'sp.hta-two-gates.turn.1': 'Full time.',
   'sp.hta-two-gates.turn.2': 'Two stands of one ground.',
   'sp.hta-two-gates.turn.3': 'Both of them are yours to walk to.',
