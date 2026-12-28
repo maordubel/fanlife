@@ -311,10 +311,10 @@ const entry = (): FilmShot[] => [
   // his face, a paper going out of his hand to a balcony, and he is not even looking; and then the one that does not
   shot(1.3, [p3(-1.5, 1.35, 4.3), p3(0, 1.32, -0.2), 44], [p3(-1.15, 1.5, 3.7), p3(0, 1.36, -0.2), 44]),
   shot(1.4, [p3(-0.9, 2.5, -4.6), p3(0.7, 0.95, 4.4), 54], [p3(-0.2, 3.7, -6.6), p3(0.2, 0.7, 5.4), 57])]
-function exit(s: PapersS, _hero: L3, good: boolean): FilmShot[] {
-  // the lens stays in the lane (a look from the door would swing through the wall): the house comes up over the card, his father on the step and a paper in every window he earned
+function exit(s: PapersS): FilmShot[] {
+  // the lens stays in the lane (a look from the door would swing through the wall): the whole house over the card first, a paper in every window he earned, and then over their heads to his father on the step
   const tall = s.aspect < 1, v = RIDE.front - s.d
-  return [tall ? shot(7, [p3(0, 4.3, -6), p3(0, 0.5, v), 60], [p3(0, good ? 4.9 : 4.4, good ? -6.9 : -6.3), p3(0, good ? 0.45 : 0.4, v), 60]) : shot(7, [p3(0, 3.6, -5), p3(0, 2.7, v), 46], [p3(0, 4, -5.8), p3(0, 2.7, v), 46])]
+  return [tall ? shot(6, [p3(0, 4.9, -6.9), p3(0, 0.45, v), 60], [p3(0.45, 2.3, 0.9), p3(0, 1.3, v), 50]) : shot(6, [p3(0, 4, -5.8), p3(0, 2.7, v), 46], [p3(0.5, 2.5, 0.4), p3(0, 1.6, v), 42])]
 }
 
 const K = 'story.act3d.papers'
