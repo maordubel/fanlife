@@ -69,6 +69,8 @@ class Scene:
                 if a['emap']: t = N.new('ShaderNodeTexImage'); t.image = self.image(a['emap']); L.new(mul(t.outputs[0], a['emissive']), p.inputs['Emission Color'])
         if tex and (a['alpha'] > 0 or a['clear']): L.new(tex.outputs[1], p.inputs['Alpha'])
         elif a['opacity'] < 1: p.inputs['Alpha'].default_value = a['opacity']
+        if (a['name'] or '').startswith('outdoor-ads') and p.inputs['Base Color'].is_linked: # the game never draws a board's back; Cycles would show its words the wrong way round
+            g = N.new('ShaderNodeNewGeometry'); q = N.new('ShaderNodeMix'); q.data_type = 'RGBA'; L.new(g.outputs['Backfacing'], q.inputs[0]); L.new(p.inputs['Base Color'].links[0].from_socket, q.inputs[6]); q.inputs[7].default_value = (.012, .035, .016, 1); L.new(q.outputs[2], p.inputs['Base Color'])
         self.mats[key] = m; m['group'] = group
         if self.tweak: self.tweak(m, p, a, group)
         return m
