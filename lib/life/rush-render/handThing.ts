@@ -8,10 +8,10 @@
 import * as THREE from 'three'
 import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
 import type {FilmThing} from '@/lib/life/hood/triumph'
-import {clothPrint, newsprint, packetPrint, paintedParts} from './human/print'
+import {clothPrint, newsprint, packetPrint, paintedParts, photoPrint} from './human/print'
 
 type G = THREE.BufferGeometry
-type Form = {geo: () => G; map?: 'news'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
+type Form = {geo: () => G; map?: 'news' | 'photo'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
 const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z)
 const rod = (r0: number, r1: number, l: number, x = 0, y = 0, z = 0, n = 12) => new THREE.CylinderGeometry(r0, r1, l, n).rotateZ(Math.PI / 2).translate(x, y, z)
 /** a sheet with its printed lines, on both its faces */
@@ -31,7 +31,7 @@ const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> 
   ball: {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.108, 3), '#efeae0'], ...[[0, 0, 1], [0, 0, -1], [0.9, 0.4, 0], [-0.9, 0.4, 0], [0, 1, 0.1], [0, -1, 0.1], [0.55, -0.5, 0.65], [-0.55, -0.5, 0.65]].map(([x, y, z]) => { const v = new THREE.Vector3(x, y, z).normalize(), g = new THREE.CylinderGeometry(0.03, 0.03, 0.006, 5); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v)); g.translate(v.x * 0.106, v.y * 0.106, v.z * 0.106); return [g, '#26262a'] as const })]), half: 0.1, both: true},
   note: {geo: () => sheet(0.14, 0.1, '#f4efe2', '#5a5f70', 5), half: 0.065},
   card: {geo: () => sheet(0.11, 0.15, '#f4efe2', '#5a5f70', 4), half: 0.05},
-  photo: {geo: () => paintedParts([[box(0.14, 0.1, 0.004), '#f6f3ea'], [box(0.124, 0.076, 0.006, 0, 0.006), '#8f9aa0'], [box(0.03, 0.045, 0.007, -0.02, -0.008), '#4d4a48'], [box(0.024, 0.034, 0.007, 0.018, -0.014), '#6b5a4c']]), half: 0.065},
+  photo: {geo: () => new THREE.BoxGeometry(0.15, 0.107, 0.003), map: 'photo', half: 0.065, rough: 0.6},
   envelope: {geo: () => paintedParts([[box(0.18, 0.11, 0.01), '#d8c8a4'], [box(0.128, 0.003, 0.012, -0.04, 0.02).rotateZ(-0.5).translate(0, 0, 0), '#a8966f'], [box(0.08, 0.008, 0.012, 0.02, -0.02), '#6b6355']]), half: 0.085},
   key: {geo: () => paintedParts([[new THREE.TorusGeometry(0.017, 0.005, 8, 18).translate(-0.03, 0, 0), '#c5a35a'], [box(0.06, 0.008, 0.005, 0.016), '#c5a35a'], [box(0.007, 0.014, 0.005, 0.036, -0.009), '#c5a35a'], [box(0.007, 0.01, 0.005, 0.024, -0.008), '#c5a35a']]), half: 0.04, rough: 0.4},
   pen: {geo: () => paintedParts([[rod(0.005, 0.005, 0.12), '#24407c'], [rod(0.0052, 0.0052, 0.03, 0.06), '#e9e4d8'], [rod(0.001, 0.005, 0.014, 0.08), '#33353a']]), half: 0.06, rough: 0.4},
@@ -78,7 +78,7 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
   const vg = new THREE.Vector3(), vt = new THREE.Vector3(), vl = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
   const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion()
   const mesh = (k: HandThing): THREE.Mesh => { let m = made.get(k)
-    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
+    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
     return m }
   const drop = () => { cur = null; seen = false; for (const m of made.values()) m.visible = false }
   const giver = () => cur!.from === 'them' ? 'them' as const : 'hero' as const, taker = () => cur!.from === 'them' ? 'hero' as const : 'them' as const
@@ -161,7 +161,7 @@ export function createShown(o: {scene: THREE.Scene; keep: <T extends {dispose():
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
   const get = (id: HandThing | 'loot' | 'banner') => { let q = made.get(id)
     if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : F[id as HandThing]
-      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   // the shirt, and the packet with the card in it: made when a film asks for them

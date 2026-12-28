@@ -88,7 +88,7 @@ import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/plac
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
-import {keepFace, onShoulder, turned as lensTurned, type Head3} from '../hood/acts3d/project'
+import {keepFace, onShoulder, shoulderOf, turned as lensTurned, type Head3} from '../hood/acts3d/project'
 import {faceSide, landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal, toWorld} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
@@ -2334,13 +2334,15 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
-      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42, cutNow = film.cut && !film.street && !film.glide // (the game's own frame is not cut to: he turns in it)
+      const chest = child ? 0.82 : 1.2, cutNow = film.cut && !film.street && !film.glide // (the game's own frame is not cut to: he turns in it)
       const act = (fig: THREE.Object3D, a: import('../hood/film').FilmActor, isHero: boolean) => {
         fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); if (cutNow) standOn(fig, dt, true)
         if (cutNow) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
         // (a hand goes to the boy; HIS hand, in a film with his own child in it, goes to the child)
         const kidA = isHero ? film.cast.find(c => c.who === 'kid') : null
-        const p = a.pose, r = p.reach && !isHero ? {x: film.hero.x, y: p.reach === 'chest' ? chest : shoulder, z: film.hero.z} : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
+        const p = a.pose, him = p.reach && !isHero ? film.hero : null
+        // (on the shoulder that is nearer, at its real height: aimed at the middle of a small one it lay on his cheek)
+        const r = him ? p.reach === 'chest' ? {x: him.x, y: chest, z: him.z} : shoulderOf(him, heroBody(heroAgeNow()).height, a) : p.reach && kidA ? {x: kidA.x, y: 0.94, z: kidA.z} : null
         // (a film's heights are over its own ground: the street's kerb under him is added)
         const gy = stood.get(fig)?.y ?? fig.position.y, up = (q: import('../hood/film').FilmPoint | null | undefined) => (q ? {x: q.x, y: q.y + gy, z: q.z} : q)
         const fp = filmPose(p.handR || p.handL ? {...a, pose: {...p, handR: up(p.handR), handL: up(p.handL)}} : a, isHero ? heroBody(heroAgeNow()).height * 0.93 : 1.64, r)
