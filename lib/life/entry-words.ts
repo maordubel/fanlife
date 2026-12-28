@@ -142,7 +142,7 @@ export const ENTRY_WORDS: Readonly<Record<EntryLang, Readonly<Record<string, str
     "hood.entry.saved": "{name} · {age} χρονών",
     "hood.entry.new": "Ξεκίνα μια νέα ζωή",
     "hood.entry.new.over": "Από την αρχή",
-    "hood.entry.over.warn": "Μια νέα ζωή σβήνει αυτή που έχεις με τον {club}.",
+    "hood.entry.over.warn": "Μια νέα ζωή σβήνει αυτή που έχεις με την ομάδα: {club}.",
     "hood.entry.over.yes": "Ναι, από την αρχή",
     "hood.entry.over.no": "Κρατάω τη δική μου",
     "hood.entry.settings": "Ρυθμίσεις",

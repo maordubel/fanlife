@@ -14,6 +14,7 @@
  * The timeline ends exactly on the row's score. Same row, same timeline.
  */
 import type {ArchiveRef, MatchFacts} from '@/lib/life/universal/types'
+import {fillLine} from './i18n/fill'
 
 export type LiveKind = 'goal' | 'against' | 'half' | 'end'
 export type LiveEv = {
@@ -94,8 +95,8 @@ export const ordKey = (n: number): string => { const r = n % 100; return `hood.m
 
 /** `[ … {x} … ]` drops when any placeholder inside is empty; the first letter is capitalised */
 export function fill(tpl: string, v: Record<string, string | null | undefined>): string {
-  const sub = (s: string) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '')
-  const out = tpl.replace(/\[([^\]]*)\]/g, (_, inner: string) => ([...inner.matchAll(/\{(\w+)\}/g)].every(x => v[x[1]!]) ? sub(inner) : '')).replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '')
+  const sub = (s: string) => fillLine(s, k => v[k], () => '')
+  const out = sub(tpl.replace(/\[([^\]]*)\]/g, (_, inner: string) => ([...inner.matchAll(/\{(\w+)\}/g)].every(x => v[x[1]!]) ? sub(inner) : '')))
   const s = out.replace(/\s+/g, ' ').replace(/\s+([.!,])/g, '$1').trim()
   return s.charAt(0).toUpperCase() + s.slice(1)
 }

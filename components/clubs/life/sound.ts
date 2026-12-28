@@ -359,6 +359,12 @@ export class LifeSound implements VoiceOut {
       case 'paper-flap': this.hiss(0.14, 0.12, 700, 2600, 0.8); break
       case 'glass': for (const [d, k] of [[0, 1], [0.3, 0.6], [0.62, 0.35], [0.85, 0.2]] as const) { this.tone(2900, 0.2, 0.03 * k, 'triangle', 60, d); this.tone(4100, 0.16, 0.02 * k, 'triangle', -40, d); this.hiss(0.09, 0.14 * k, 5200, 3000, 1, d) } break
       case 'tin-lid': for (const [d, k] of [[0, 1], [0.42, 0.5], [0.68, 0.25]] as const) { this.tone(1180, 0.34, 0.05 * k, 'triangle', -30, d); this.tone(1730, 0.28, 0.035 * k, 'triangle', 20, d); this.hiss(0.05, 0.12 * k, 2600, 1400, 1.2, d) } break
+      // a fingertip on wet glass: it catches, and slides
+      case 'glass-squeak': case 'glass-squeak-low': { const f = (cue === 'glass-squeak' ? 1180 : 760) * (0.92 + Math.random() * 0.16); this.tone(f, 0.11, 0.022, 'sine', f * 0.35); this.hiss(0.2, 0.03, f * 1.6, f * 2.2, 5, 0.02); break }
+      case 'glass-breath': this.hiss(1.1, 0.1, 480, 1500, 0.7); break
+      case 'radio-knob': this.hiss(0.03, 0.12, 2400, 900, 1.4); this.tone(210, 0.05, 0.09, 'triangle', -90); break
+      // the engine lets go, shakes once, and it is quiet
+      case 'engine-off': this.tone(62, 0.7, 0.12, 'sawtooth', -34); this.hiss(0.6, 0.08, 320, 90, 0.8); this.tone(44, 0.12, 0.12, 'triangle', -14, 0.68); break
       // brakes with no oil on them: two reeds a hair apart, falling as the wheels stop
       case 'brakes': this.tone(1480, 1.25, 0.05, 'sawtooth', -360); this.tone(1507, 1.25, 0.04, 'sawtooth', -372); this.hiss(1.2, 0.05, 2600, 1300, 2.4); break
       // what a man whistles at six in the morning, a note a paper
