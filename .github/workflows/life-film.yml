@@ -1,0 +1,88 @@
+# LIFE · the film kit: renders the shots of scripts/life/film/plan.json in Blender (Cycles, CPU) from the game's own people and
+# grounds, in parallel on the free runners. Runs when a branch changes the plan, and by hand. Frames: artifacts, three days.
+# The people and the town are written out ONCE and shared: a stretch rendered from its own copy would jump at the seam.
+name: LIFE film
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['scripts/life/film/plan.json']
+permissions:
+  contents: read
+  actions: read
+concurrency: {group: 'life-film-${{ github.sha }}'}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}', air: '${{ steps.p.outputs.air }}', town: '${{ steps.p.outputs.town }}', people: '${{ steps.p.outputs.people }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: p
+        run: |
+          echo "jobs=$(node scripts/life/film/plan.mjs ground)" >> "$GITHUB_OUTPUT"
+          echo "air=$(node scripts/life/film/plan.mjs air)" >> "$GITHUB_OUTPUT"
+          echo "town=$(node scripts/life/film/plan.mjs town)" >> "$GITHUB_OUTPUT"
+          echo "people=$(node scripts/life/film/plan.mjs people)" >> "$GITHUB_OUTPUT"
+  people: # "people": <run id> in the plan takes the people of an earlier run
+    needs: plan
+    if: needs.plan.outputs.people == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund --ignore-scripts && npx playwright install --with-deps chromium
+      - run: node scripts/life/film/dump.mjs /tmp/film $(node scripts/life/film/plan.mjs scenes)
+      - uses: actions/upload-artifact@v4
+        with: {name: people, path: /tmp/film, retention-days: 3, compression-level: 1}
+  # the town of the running game, written out once for the shots from the air (stage.patch: the camera and the scene handed to us;
+  # never merged). "town": <run id> in the plan takes the town of an earlier run instead of building the game again.
+  town:
+    needs: plan
+    if: needs.plan.outputs.air != '[]' && needs.plan.outputs.town == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {FAN_LIFE_ADMIN_KEY: film-kit-local-only, FAN_LIFE_DATA_DIR: /tmp/data, NEXT_TELEMETRY_DISABLED: '1', NODE_OPTIONS: --max-old-space-size=9216}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - run: git apply scripts/life/film/stage.patch && npm run build
+      - run: |
+          mkdir -p /tmp/data /tmp/town && (npx next start -p 3218 > /tmp/srv.log 2>&1 &) && sleep 6
+          node scripts/life/film/town.mjs /tmp/town/strold born=1984 && node scripts/life/film/town.mjs /tmp/town/strnew born=2012
+      - uses: actions/upload-artifact@v4
+        with: {name: town, path: /tmp/town, retention-days: 3}
+  render:
+    needs: [plan, people]
+    if: always() && needs.plan.result == 'success' && needs.people.result != 'failure' && needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
+    steps: &shoot
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, sparse-checkout: scripts/life/film}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libxrender1 && pip install -q bpy==5.3.1 numpy
+      - uses: actions/download-artifact@v4
+        with: {name: people, path: /tmp/film, run-id: '${{ needs.plan.outputs.people || github.run_id }}', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: matrix.job.town
+        with: {name: town, path: /tmp/film, run-id: '${{ needs.plan.outputs.town || github.run_id }}', github-token: '${{ github.token }}'}
+      - run: python scripts/life/film/render.py ${{ matrix.job.shot }} /tmp/film /tmp/out --from ${{ matrix.job.from }} --to ${{ matrix.job.to }} --step ${{ matrix.job.step }} --scale ${{ matrix.job.scale }} --samples ${{ matrix.job.samples }} --wide ${{ matrix.job.wide }} --road '${{ matrix.job.road }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "film-${{ matrix.job.shot }}${{ matrix.job.wide && 'w' || '' }}${{ matrix.job.road }}-${{ matrix.job.from }}", path: /tmp/out, retention-days: 3, compression-level: 0}
+  air:
+    needs: [plan, people, town]
+    if: always() && needs.people.result != 'failure' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {job: '${{ fromJSON(needs.plan.outputs.air) }}'}}
+    steps: *shoot

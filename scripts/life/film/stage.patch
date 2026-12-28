@@ -1,0 +1,44 @@
+diff --git a/lib/life/rush-render/stage.ts b/lib/life/rush-render/stage.ts
+index 1fd6e976..f495f84f 100644
+--- a/lib/life/rush-render/stage.ts
++++ b/lib/life/rush-render/stage.ts
+@@ -327,7 +327,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
+   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
+   const sharp = lite && realCity ? !phone && !gpuHurt() ? deskCityLadder(window.devicePixelRatio, deskCard() === 'soft') : phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
+-  const dprMax = sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
++  const adDpr = Number((typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('addpr')) || 0), dprMax = adDpr ? adDpr : sharp ? sharp.max : Math.min(window.devicePixelRatio || 1, realCity ? 1.25 : lite ? 1.25 : 1.75)
+   renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
+   renderer.info.autoReset = false
+   // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
+@@ -1631,7 +1631,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+   const sharpGov = sharp ? sharpGovernor(sharp) : null
+   let slowT = 0, slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
+   duskDress?.mirrorEvery(mirrorN)
+-  const applyScale = () => { renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
++  const applyScale = () => { if (adDpr) gov = 0; renderer.setPixelRatio(dprMax * SCALES[gov]!); renderer.setSize(viewW, viewH, false); composer.setPixelRatio(dprMax * SCALES[gov]!); composer.setSize(viewW, viewH) }
+   const govern = (ms: number) => {
+     // a stall (a tab coming back, a shader compiling) is not the device's speed
+     // Three consecutive very slow frames are sustained overload. Previously the
+@@ -3122,6 +3122,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
+     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
+     cutPeople()
++    { (globalThis as any).__adStage = {scene, cam, renderer}; const A = (globalThis as unknown as {__adCam?: number[]}).__adCam; if (A) { cam.position.set(A[0]!, A[1]!, A[2]!); cam.lookAt(A[3]!, A[4]!, A[5]!); cam.fov = A[6]!; cam.far = A[7] ?? 2500; if (A[8] && scene.fog) (scene.fog as any).density = A[8]; cam.updateProjectionMatrix() } }
+     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
+     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
+     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
+@@ -3573,10 +3574,11 @@ export function createStage(o: {/** the whole street is too much for this comput
+   const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* who is in the scene has his look here before it opens: nobody changes in front of him */ if ((kind === 'hush' || kind === 'flight') && troupe && lookRows.length) for (const m of [kind === 'hush' ? motherLook() : null, storyLook('elder', 32, spec.skin, lookRows)]) if (m) void loadLook(m, !lite).catch(() => undefined)
+     void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
+   /** what he has on, put on him: every frame, and by hand while the street behind a screen stands still (`dress`) */
++  let adKw: any = null; { const id = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('adkit'); if (id) void import('../../kit/worn/book').then(m => m.loadKitBook('hapoel-tel-aviv')).then(b => { const k = (b as any)?.kits.find((x: any) => x.id === id); if (k) adKw = {key: 'ad' + id, worn: k, main: k.base, collar: k.collar, bare: false} }) }
+   const wearHim = (hood: {shirt?: boolean; wear?: import('../hood/kitWear').KitWear | null; ink?: HoodInk | null} | null | undefined, unknown: boolean, held: boolean): void => {
+-    const want = !unknown && (hood?.shirt !== false || !!shopping?.shot()?.wear) && !held
++    const want = !!adKw || !unknown && (hood?.shirt !== false || !!shopping?.shot()?.wear) && !held
+     // his own clothes (closet.ts) are on him whether or not he has a shirt yet
+-    const own = hood?.wear ?? null, kw = want ? shopping?.shot()?.wear ?? own : null, mine = unknown ? null : kw ? kw.outfit ?? null : own?.outfit?.parts ? own.outfit : null, kk = kw?.key ?? mine?.key ?? (unknown ? 'unknown' : '')
++    const own = adKw ?? hood?.wear ?? null, kw = adKw ? adKw : want ? shopping?.shot()?.wear ?? own : null, mine = unknown ? null : kw ? kw.outfit ?? null : own?.outfit?.parts ? own.outfit : null, kk = kw?.key ?? mine?.key ?? (unknown ? 'unknown' : '')
+     if (troupe && level.hood && (want !== shirtOn || kk !== wornKey)) { shirtOn = want; wornKey = kk; const over = mine, tex = kw && !kw.bare && !over?.print ? cloths.of(kw.worn, kw.print) : null, last = wornKit; wornKit = kw?.worn ?? null; troupe.recast(hero, heroCast, {top: want ? (kw ? (kw.bare && !over?.parts?.top ? PLAIN_TOP : kw.main) : skin.p) : unknown ? '#59636f' : PLAIN_TOP, outfit: over, jersey: tex && kw ? {neck: kw.worn.neck, tex} : null, kitKey: tex ? kk : '', trim: kw && tex ? kw.collar : pilotCity && !want && !unknown ? skin.p : undefined}); dressHero(); if (last && last.id !== wornKit?.id) cloths.forget(last) }
+     // his tattoos: looked at when they change and a few times a second besides, because a shirt that has just arrived is a new arm
+     { const ink = unknown || !level.hood ? null : hood?.ink ?? null, k = ink ? inkKey(ink.marks) : ''; if (k !== inkSaid || k && inkBeat++ % 12 === 0) { inkSaid = k; inked.wear(humanOf(hero)?.model, ink?.marks ?? [], ink?.facts ?? null) } }
