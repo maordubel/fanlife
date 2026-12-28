@@ -1114,6 +1114,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let lifeDress: LifeDress | null = null
   if (level.hood) { try { lifeDress = dressLife({scene, keep, level, lite, night, primary: skin.p, secondary: skin.s, glowTex, lookFig: (L, o) => lookFig(L, o), rlook}) } catch { lifeDress = null } }
   const named = new Map<string, THREE.Group>()
+  /** the scarves that are off their necks for now, and whether they were seen (acts/colours.ts) */
+  const inFist = new Map<THREE.Object3D, boolean>()
   let filmKid: THREE.Group | null = null
   /** the people round him in his row (acts3d/chant.ts): a handful of real bodies, each a person of his own, on their own steps */
   const rowFans = new Map<string, THREE.Group>()
@@ -2316,6 +2318,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         im.src = src }
       shirtProp.visible = !!pr && film?.insert !== 'shirt' && !!(shirtProp.material as THREE.MeshBasicMaterial).map
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
+    if (inFist.size && view.arena?.scene.k !== 'colours') { inFist.forEach((on, o) => { o.visible = on }); inFist.clear() }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
       const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42, cutNow = film.cut && !film.street && !film.glide // (the game's own frame is not cut to: he turns in it)
@@ -2359,6 +2362,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (af.plain && !((af.act as string) === 'through-crowd' && af.filmT !== undefined && af.filmT < 2.9)) (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
       // the cloth of this act is the act's own, on him and in his father's hands (acts/wind.ts)
       if (af.scene.k === 'wind') (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
+      // on a Monday it is in his fist and in his mate's, so it is at nobody's neck (acts/colours.ts); it is back when the act is over
+      if (af.scene.k === 'colours') for (const f of [hero, named.get('mate')]) (f?.userData as FigureData | undefined)?.scarf?.forEach(o => { if (!inFist.has(o)) inFist.set(o, o.visible); o.visible = false })
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
       if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = sceneFig('steward', castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
@@ -2378,11 +2383,11 @@ export function createStage(o: {/** the whole street is too much for this comput
       // the match and the practice ground (acts3d/ballback.ts): two teams, each in its own shirt and shorts and nothing else (25.12.2026: they played in jeans)
       for (const c of wa.cast) if (troupe && c.who.startsWith('play:') && !named.has(c.who)) { const i = Number(c.who.slice(5)), ours = i < 3, a = ours ? skin.p : '#e3e1da', b = ours ? '#f2efe8' : '#39414c', o2: Outfit = {id: c.who, key: `team-${ours}`, top: {cut: 'tee', a, b, c: b, long: false}, kit: null, bottom: {cut: 'shorts', a: b, b: a}, shoes: '#23272f', pieces: [], hat: false, scarf: false}
         const g = sceneFig(c.who, castFor({female: false, grey: false, heavy: false, pick: 2 + i}), {top: a, pants: b, height: 1.77 + 0.03 * (i % 3), hair: HAIR[i % 3], skin: SKIN_TONES[(i * 2) % 4], scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round', 'Acc_beanie', 'Acc_cap_flat'], outfit: o2}, () => figOf({kit: ours, top: a, pants: b, hair: HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
-      // the yard's other boys (acts3d/moves.ts): his own age whatever it is, in nobody's colours
-      for (const c of wa.cast) if (c.who.startsWith('boy:')) { const i = Number(c.who.slice(4)), b = heroBody(heroAgeNow()), was = named.get(c.who); if (was && was.userData.boyOf === b.height) continue; if (was) was.visible = false
+      // the yard's other boys and girls (acts3d/moves.ts, acts3d/colours.ts): his own age whatever it is, in nobody's colours
+      for (const c of wa.cast) if (c.who.startsWith('boy:') || c.who.startsWith('girl:')) { const her = c.who.startsWith('girl:'), i = Number(c.who.slice(c.who.indexOf(':') + 1)), mine = heroBody(heroAgeNow()), b = her ? {...mine, cast: mine.child ? 'girl' as const : 'mother' as const} : mine, was = named.get(c.who); if (was && was.userData.boyOf === b.height) continue; if (was) was.visible = false
         // one small body and one grown one each, for the whole life: he grows in it (a stage outlives many years)
         const key = `${c.who}@${b.child ? 'small' : 'grown'}`, tall = b.height * (0.96 + 0.03 * i), plain = () => figOf({...heroOpts, kit: false, top: BOYS[i % 4]!, pants: '#39414c'}); let g = named.get(key)
-        if (!g) { g = troupe ? sceneFig(c.who, b.cast, {top: BOYS[i % 4]!, pants: '#39414c', height: tall, child: b.child, scarf: null, pack: false, rank: 2, seed: 80 + i}, plain, b.child ? 'boy' : 'man') : plain(); scene.add(g); named.set(key, g); watchers.push(g) } else if (troupe) troupe.recast(g, b.cast, {height: tall, child: b.child})
+        if (!g) { g = troupe ? sceneFig(c.who, b.cast, {top: BOYS[i % 4]!, pants: '#39414c', height: tall, child: b.child, scarf: null, pack: false, rank: 2, seed: (her ? 180 : 80) + i}, plain, her ? (b.child ? 'girl' : 'woman') : b.child ? 'boy' : 'man') : plain(); scene.add(g); named.set(key, g); watchers.push(g) } else if (troupe) troupe.recast(g, b.cast, {height: tall, child: b.child})
         g.userData.boyOf = b.height; named.set(c.who, g) }
       // the small one who runs through the middle (acts3d/hand.ts): the film's child, made here if no film has asked yet
       if (!filmKid && troupe && wa.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); scene.add(filmKid); named.set('kid', filmKid) }

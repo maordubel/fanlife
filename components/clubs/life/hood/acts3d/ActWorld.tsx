@@ -12,7 +12,7 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, endsAt, frameOf, lensNow, newAct3d, placeSaid, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import {def3d, endsAt, frameOf, lensNow, newAct3d, placeSaid, shaped, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
 import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
@@ -99,7 +99,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   onDone: (r: ActResult, end: {x: number; z: number} | null) => void
 }) {
   const wrap = useRef<HTMLDivElement>(null)
-  const make = useCallback((sd: number, again?: {best?: number}) => newAct3d(act, {seed: sd, level, mode, v, coast, times, best: again?.best ?? best, ...(again ? {again: true} : {}), still: reduced}), [act, level, mode, v, coast, times, best, reduced])
+  const make = useCallback((sd: number, again?: {best?: number}) => shaped(newAct3d(act, {seed: sd, level, mode, v, coast, times, best: again?.best ?? best, ...(again ? {again: true} : {}), still: reduced}), typeof window === 'undefined' ? 0 : window.innerWidth / window.innerHeight), [act, level, mode, v, coast, times, best, reduced])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
   const hold = useRef({on: true}), held = useRef(0)
@@ -125,7 +125,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
       life.current += dt
       // the part of the glass the street is seen through (the shell's stub covers the rest): the act is framed in its middle
       const box = wrap.current, field = box?.querySelector('[data-life="act-field"]')
-      if (box) { const r = box.getBoundingClientRect(), f = field?.getBoundingClientRect(); if (r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}} }
+      if (box) { const r = box.getBoundingClientRect(), f = field?.getBoundingClientRect(); if (r.height > 0) { view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}; shaped(st.current, view.current.aspect) } }
       if(paused.current||document.hidden){if(st.current.kind==='kick')(st.current as KickS).charge=null;raf=requestAnimationFrame(loop);return}
       const ph = phase.current, j = juice.current
       let s = st.current

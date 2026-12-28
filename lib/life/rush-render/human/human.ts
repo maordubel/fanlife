@@ -1366,7 +1366,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   if (h.self) h.self.says = says
   const sees = !!LK && !!h.faces && !directed && h.dist < GAZE.dist, met = sees && !LK.on, on = sees && lookOn(LK, h.faces!, h.root, t, {yaw: st.gaze ? wantY : null, how: says ? 'speaks' : st.talk || (h.o.rank ?? 2) <= 1 || h.dist < 0 ? 'hears' : 'passes', fixed: !!st.awake || !!h.o.hero || !live,
     free: !h.o.hero && !gest && !upName && !st.busy && !st.lookY && !st.lookDown && !idleDown && run < 0.3 && kneel < 0.05})
-  if (on) { LK.who!.eyes(THERE); eyesOf(h, v1); v1.subVectors(THERE, v1); const far = Math.hypot(v1.x, v1.z), m = h.root.matrixWorld.elements, a = Math.atan2(v1.x, v1.z) - Math.atan2(m[8]!, m[10]!)
+  if (on && Number.isFinite(LK.who!.eyes(THERE).x)) { eyesOf(h, v1); /* (a face that is nowhere is looked at by nobody: one broken body never breaks another) */ v1.subVectors(THERE, v1); const far = Math.hypot(v1.x, v1.z), m = h.root.matrixWorld.elements, a = Math.atan2(v1.x, v1.z) - Math.atan2(m[8]!, m[10]!)
     wantY = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.2, 1.2) * 0.92; if ((st.lookDown ?? 0) <= 0) wantX = clamp(Math.atan2(-v1.y, Math.max(0.3, far)), -GAZE.up, GAZE.down) * 0.92
     if (met && live && Math.abs(wantY - S.hy) > 0.35) S.blink = Math.min(S.blink, 0.02) }
   else if (sees && LK.asked) { const back = says || (h.o.rank ?? 2) <= 1 || h.dist < 0; wantY = back ? clamp(wantY + LK.ax * 0.3, -1.2, 1.2) : 0; wantX += back ? LK.ay * 0.35 : 0 }

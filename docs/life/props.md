@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19489 story lines read, 3543 name a thing a hand could hold, in 1295 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2526.
+19527 story lines read, 3550 name a thing a hand could hold, in 1297 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2532.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2039 (81%) |
-| the mini-game that is about it | 341 | 35 (1%) |
+| an object drawn on the glass | 13 | 2043 (81%) |
+| the mini-game that is about it | 342 | 35 (1%) |
 | a model in the room, or in the street | 250 | 119 (5%) |
-| **nothing, the word alone** | 1922 | **333 (13%)** |
+| **nothing, the word alone** | 1927 | **335 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -75,12 +75,12 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | where | count | why |
 |---|---|---|
 | never printed | 45 | What a person wants, does with his hands and is like, and the note that ties two clubs' nights: written for whoever directs the scene. The player never reads it. |
-| the words of the mini-games | 145 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
+| the words of the mini-games | 146 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
 | missions | 44 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
 | dramas | 32 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
 | his own voice | 14 | A second thing in the sentence, or a line on the edge of a card. |
-| told over a film, the way in, the ending, the plan | 19 | A second thing in the sentence, or a button. |
+| told over a film, the way in, the ending, the plan | 20 | A second thing in the sentence, or a button. |
 | the rest | 20 | Buttons, and a second thing in one line. |
 
 ### In the missions and the dramas, one by one
@@ -169,7 +169,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | thing | nodes | object | game | model | nothing |
 |---|---|---|---|---|---|
 | radio | 127 | 105 | · | 9 | 13 |
-| scarf | 104 | 81 | 3 | 4 | 16 |
+| scarf | 108 | 84 | 3 | 4 | 17 |
 | photo | 104 | 81 | · | 7 | 16 |
 | ticket | 103 | 75 | 5 | 9 | 14 |
 | coat | 102 | 77 | · | 5 | 20 |
@@ -178,8 +178,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | box | 70 | 58 | · | 1 | 11 |
 | card | 68 | 53 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |
+| bag | 56 | 46 | 1 | 5 | 4 |
 | banner | 54 | 45 | · | 1 | 8 |
-| bag | 54 | 45 | 1 | 5 | 3 |
 | key | 53 | 48 | · | 2 | 3 |
 | newspaper | 50 | 34 | · | 5 | 11 |
 | pen | 50 | 43 | · | · | 7 |
