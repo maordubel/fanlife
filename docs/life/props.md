@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19405 story lines read, 3539 name a thing a hand could hold, in 1294 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2523.
+19455 story lines read, 3542 name a thing a hand could hold, in 1295 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2525.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2036 (81%) |
+| an object drawn on the glass | 13 | 2038 (81%) |
 | the mini-game that is about it | 341 | 35 (1%) |
 | a model in the room, or in the street | 250 | 119 (5%) |
-| **nothing, the word alone** | 1919 | **333 (13%)** |
+| **nothing, the word alone** | 1921 | **333 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -175,15 +175,15 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | coat | 102 | 77 | · | 5 | 20 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
 | ball | 83 | 65 | 3 | 5 | 10 |
-| box | 69 | 57 | · | 1 | 11 |
+| box | 70 | 58 | · | 1 | 11 |
 | card | 68 | 53 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |
 | banner | 54 | 45 | · | 1 | 8 |
 | bag | 54 | 45 | 1 | 5 | 3 |
 | key | 53 | 48 | · | 2 | 3 |
+| newspaper | 50 | 34 | · | 5 | 11 |
 | pen | 50 | 43 | · | · | 7 |
 | coin | 49 | 37 | 1 | 2 | 9 |
-| newspaper | 49 | 33 | · | 5 | 11 |
 | drum | 47 | 36 | 1 | 1 | 9 |
 | cup | 47 | 38 | · | 2 | 7 |
 | shoes | 44 | 41 | · | 1 | 2 |

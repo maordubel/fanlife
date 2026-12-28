@@ -19,6 +19,7 @@ import {palmOf} from '@/lib/life/rush-render/human/arms'
 import {readRig} from '@/lib/life/rush-render/human/rig'
 import {IN_WORLD, def3d, newAct3d} from '@/lib/life/hood/acts3d'
 import {GRASS, STEP} from '@/lib/life/hood/acts3d/lift'
+import {BOX, RIDE} from '@/lib/life/hood/acts3d/papers'
 import {changes} from '@/lib/life/hood/acts3d/handed'
 import {exitOf, filmCam} from '@/lib/life/hood/acts3d/film'
 import {glassOf} from '@/lib/life/hood/acts3d/project'
@@ -31,8 +32,8 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
   'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'],
 }
 /** played by a boy: the reach is held to on his body too */
-/** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass */
-const floorsOf = (id: string, who: string): readonly number[] => id === 'over-the-hats' ? [who.startsWith('play:') ? GRASS : who === 'guard:0' ? -2 * STEP : 0] : [0]
+/** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass; on the papers round he stands in the box of the cycle, and the street is on its steps and its balconies */
+const floorsOf = (id: string, who: string): readonly number[] => id === 'before-the-street' ? (who === 'hero' ? [BOX.floor] : who === 'kiosk' ? [0] : [0, RIDE.step, RIDE.deck, RIDE.loft]) : id === 'over-the-hats' ? [who.startsWith('play:') ? GRASS : who === 'guard:0' ? -2 * STEP : 0] : [0]
 const BOYS_OWN: ReadonlySet<string> = new Set(['roof-run', 'swap-wall', 'through-crowd', 'hold-tongue', 'first-touch', 'street-football', 'dads-hand'])
 /** the takes of those acts that nobody plays before he is a man */
 const GROWN: ReadonlySet<string> = new Set(['cafe', 'against'])

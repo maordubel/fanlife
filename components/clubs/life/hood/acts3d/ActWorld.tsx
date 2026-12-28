@@ -43,6 +43,7 @@ import type {UpS} from '@/lib/life/hood/acts3d/shoulders'
 import type {RideS} from '@/lib/life/hood/acts3d/drive'
 import type {BusS} from '@/lib/life/hood/acts3d/bus'
 import type {RoofS} from '@/lib/life/hood/acts3d/roof'
+import {takenHome, type Went} from '@/lib/life/hood/acts3d/plug'
 import {plugOf} from '@/lib/life/hood/acts3d/plugs'
 import {hud3d, stat3d, story3d, streak3d, wordOf} from '@/lib/life/hood/acts3d/shell3d'
 import {actSound, actStamp} from '@/lib/life/hood/acts/cue'
@@ -81,8 +82,10 @@ function ghostLine(s: KickS, lens: ArenaCam, aspect: number, k: number): {x: num
   return Array.from({length: n}, (_, i) => { const q = i / 23; return {x: a.x + (z.x - a.x) * q + 0.13 * Math.sin(Math.PI * q) * Math.sign(a.x - z.x), y: a.y + (z.y - a.y) * q} })
 }
 
-export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced = false, stage, anchor, from, frameRef, onDone}: {
+export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced = false, times, best, stage, anchor, from, frameRef, onDone}: {
   w: W; act: ActId; seed: number; mode?: string; v?: string; level?: number; reduced?: boolean
+  /** how often he has done this job, and the best he ever did at it (a plug's `record`) */
+  times?: number; best?: number
   /** the sea is a run away in this town (`city/index.ts → seaClose`) */
   coast?: boolean
   /** how tall he is today, in metres: what he says stands over his own head at six and at sixty */
@@ -96,7 +99,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   onDone: (r: ActResult, end: {x: number; z: number} | null) => void
 }) {
   const wrap = useRef<HTMLDivElement>(null)
-  const make = useCallback((sd: number) => newAct3d(act, {seed: sd, level, mode, v, coast}), [act, level, mode, v, coast])
+  const make = useCallback((sd: number, again?: {best?: number}) => newAct3d(act, {seed: sd, level, mode, v, coast, times, best: again?.best ?? best, ...(again ? {again: true} : {}), still: reduced}), [act, level, mode, v, coast, times, best, reduced])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
   const hold = useRef({on: true}), held = useRef(0)
@@ -110,7 +113,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const phase = useRef(flow.phase); phase.current = flow.phase
   const finish = useRef(flow.finish); finish.current = flow.finish
   const begin = useRef(flow.start); begin.current = flow.start
-  const d = def3d(act)
+  const d = def3d(act), own1 = plugOf(d.kind)
   const feel = (evs: ActCue[], src: 'touch' | 'step', at: {x: number; y: number} | null = null) => { if (evs.length) { actSound(evs); juiceCues(juice.current, evs, src, at) } }
 
   useEffect(() => {
@@ -214,8 +217,8 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   useEffect(()=>{if(flow.paused)letGo()},[flow.paused])
   const end = (): {x: number; z: number} | null => { const f = frameRef.current; return f ? endsAt(st.current.kind, f.anchor, f.hero.at) : null }
   /** what he already did stands: leaving in the middle of another go keeps the last one he finished */
-  const kept = useRef<ReturnType<typeof d.result> | null>(null)
-  const retry = () => { if (st.current.done) kept.current = d.result(st.current); st.current = make(seed + goes + 1); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
+  const kept = useRef<Went | null>(null), taken = () => takenHome(kept.current, {r: d.result(st.current), stars: d.stars(st.current) ?? 0}, {done: st.current.done, again: own1?.again, record: own1?.record})
+  const retry = () => { if (st.current.done) kept.current = taken(); const top = own1?.record ? kept.current?.r.flags[own1.record] : undefined; st.current = make(seed + goes + 1, typeof top === 'number' ? {best: top} : {}); juice.current = newJuice(); stamped.current = false; exitFilm.current = null; exitT.current = 0; setGoes(goes + 1); flow.retry() }
   const result = s.done ? d.result(s) : null
   const kind0 = s.kind
   const outcome = result && flow.phase === 'result' ? {tier: result.tier ?? 'missed', /* the stars he really won: one goal in five came home with two (26.12.2026) */ stars: starsWon(d.stars(s)), stat: stat3d(s), story: story3d(act, result), progress: d.meter(s), none: !!plugOf(kind0)?.none?.(s) || (kind0 === 'frisk' && (s as FriskS).found) || (kind0 === 'run' && (s as RunS).way === 'leave') || (kind0 === 'wake' && (s as WakeS).phase === 'caught') || (kind0 === 'sneak' && (s as SneakS).lost)} : null
@@ -242,9 +245,9 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const low = !!bark && bark.who !== 'hero' && !!frameRef.current?.cast.some(c => c.who === bark.who && (c.pose.sit || c.pose.knees)) // (who sits or kneels speaks from lower)
   const named = bark ? thingOnCard(null, bark.key) : undefined, barkThing = named?.id === 'bag' ? undefined : named // (the bag he shouts about is in the picture, in its own colour)
   const overHead = (y: number) => mateAt ? glassOf(lens, aspect, {u: mateAt.u, y: mateAt.y + y, v: mateAt.v}) : null, usual = bark ? overHead((bark.who === 'hero' && tall ? tall + 0.2 : undefined) ?? plugOf(kind)?.mouth?.(bark.who, s) ?? (kind === 'ride' ? 1.42 : /* he crouches over his pack, close: over his hair, never on the face of the card you judge (26.12.2026) */ kind === 'swap' && ['show', 'riffle', 'answer'].includes((s as SwapS).phase) ? ((s as SwapS).v === 'cafe' ? 1.49 : 1) : kind === 'hush' && low ? 1.55 : kind === 'up' && bark.who === 'kid' ? 0.98 : 2)) : null, /* no room for it up there: his own line hangs right over his hair, not at his feet */ close = bark?.who === 'hero' && tall && usual?.front && usual.y <= 0.2 ? overHead(tall + 0.04) : null
-  const mouth = close ?? usual, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = (kind === 'roof' && (s as RoofS).phase === 'line') || /* over the head of whoever rides behind him it lay across the one you steer (26.12.2026) */ (kind === 'convoy' && !s.done), heard = !feet && !roofLine && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
+  const mouth = close ?? usual, /* while he picks a place on himself, nothing is said over him: the line sits at his feet */ feet = kind === 'frisk' && ['pick', 'end'].includes((s as FriskS).phase), /* his thumb follows the voice: what is said there stands under it */ roofLine = (kind === 'roof' && (s as RoofS).phase === 'line') || /* over the head of whoever rides behind him it lay across the one you steer (26.12.2026) */ (kind === 'convoy' && !s.done), heard = !feet && !roofLine && !own1?.under?.(s as never) && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y > (cueUp ? 0.2 : 0.12) && mouth.y < 0.8
   // his head is at the top of the glass: the words go under the picture, never across it
-  const under = roofLine || (!heard && !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y <= 0.2)
+  const under = roofLine || (!!bark && !!own1?.under?.(s as never)) || (!heard && !feet && !!mouth?.front && mouth.x > 0.02 && mouth.x < 0.98 && mouth.y <= 0.2)
   // somebody out of the picture is a voice: it has no tail (it would point at him), and it comes from the side they are on
   const aside = !heard && !under && !feet && mouth?.front ? (mouth.x <= 0.02 ? '36%' : mouth.x >= 0.98 ? '64%' : null) : null
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
@@ -260,11 +263,11 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
 
   return (
     <div ref={wrap} className={css.wrap} data-life="hood-act3d" data-act={act} data-kind={kind} data-phase={flow.phase} data-done={s.done} data-tier={result?.tier}>
-      <GlassShell w={sw} keyOf={k => keyOf(k)} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={goes < WORLD_AGAIN && result?.tier !== 'clean'} reduced={reduced} arriving={flow.phase === 'intro' && hold.current.on && held.current < 5}
+      <GlassShell w={sw} keyOf={k => keyOf(k)} act={act} stage={placeSaid(d.kind) ? stage : undefined} flow={flow} cue={cue} teach={teach} onCommand={thumb} hud={hud3d(s)} streak={streak3d(s)} outcome={outcome} canRetry={!!own1?.again || (goes < WORLD_AGAIN && result?.tier !== 'clean')} reduced={reduced} arriving={flow.phase === 'intro' && hold.current.on && held.current < 5}
         playfield={<div className={css.surface} data-life="act3d-surface" onPointerDown={e => touch('down', e)} onPointerMove={e => touch('move', e)} onPointerUp={e => touch('up', e)} onPointerCancel={letGo} />}
         controls={controlsNow(s).map(c => ({id: c.id, label: w(c.label), hold: c.hold, value: controlValue(s as never, c.id), thumb: kind === 'run' || (kind === 'frisk' && c.id !== 'next') || (kind === 'sneak' && c.id !== 'walk') || (kind === 'march' && c.id === 'light') || (kind === 'capo' && c.id !== 'call') || (kind === 'roof' && c.id !== 'run')}))} onControl={(id, on, cancelled) => { if(shot && (cancelled || flow.paused)){shot.charge=null;return} if(s.kind==='caps'&&id==='push'&&!on&&(cancelled||flow.paused)){(s as CapsS).charge=null;return} if (!on && (cancelled || flow.paused)) { letGo(); return } if (playing) feel(actControl(s as never, id, on), 'touch', null) }}
         tapLabel={w(`story.act3d.tap.${kind}`)} onTap={() => { juiceTouch(juice.current, {x: 0.5, y: 0.5}); feel(d.tap(s), 'touch', null) }}
-        onRetry={retry} onContinue={() => onDone(d.result(s), end())} onLeave={() => onDone(!s.done && kept.current ? kept.current : d.result(s), end())}
+        onRetry={retry} onContinue={() => onDone(taken().r, end())} onLeave={() => onDone(taken().r, end())}
         hint={playing ? w(d.words(s).goal) : null} hintKey={d.words(s).goal} line={flow.phase === 'intro' && shotOn.current >= 0 ? sw(`story.act.${act}.${leads ? 'lead.' : ''}cut.${shotOn.current + 1}`) : null} />
       {/* the road rushing past: only as fast as he is */}
       {rush > 0.02 && <div className={css.rush} aria-hidden="true" style={{'--k': String(rush), '--a': `${Math.floor(life.current * 24) * 47 % 360}deg`} as CSSProperties} />}

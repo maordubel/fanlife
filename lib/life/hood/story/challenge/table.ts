@@ -100,7 +100,6 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   // small jobs and the week's work: a little play, never a chore
   'lost-ball/search': {kind: 'find'},
   'radio-aerial/fix': {kind: 'timed', clock: {reason: 'kickoff', seconds: 90}},
-  'papers/round': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 80}},
   'papers/counter': {kind: 'carry', knocks: 2},
   'kickabout/bring-all': {kind: 'timed', clock: {reason: 'tea', seconds: 70}},
   'kickabout/play': {kind: 'timed', clock: {reason: 'curfew', seconds: 60}},

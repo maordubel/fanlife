@@ -7,7 +7,7 @@
 import type {Cue} from '../acts/touchGuide'
 import type {Control} from '../acts/controls'
 import type {SetId} from '../acts/stage'
-import type {ActCue} from '../acts/acts'
+import type {ActCue, ActResult} from '../acts/acts'
 import type {Family} from '../cinema/families'
 import type {MusicTrack} from '../music'
 import type {FilmAir, FilmShot} from './film'
@@ -50,9 +50,26 @@ export type Plug<S extends Act3dState = Act3dState> = {
   demo: number
   /** how high over his feet a bubble hangs for this speaker (2 when absent) */
   mouth?(who: string, s?: S): number
+  /** he may have another go as often as he likes, and the flag his best is kept in (`start` is told it) */
+  again?: boolean; record?: string
+  /** what is said stands under the picture now, not over a head: the road is up there */
+  under?(s: S): boolean
   /** `[verb, touch, detail]`: the Play button, the line under the title, the pause card */
   guide: readonly [string, string, string]
   words: PlugWords
 }
 /** a plug as the registry keeps it */
 export const plug = <S extends Act3dState>(p: Plug<S>): Plug => p as unknown as Plug
+
+/** a go he has finished: what it writes, and its stars */
+export type Went = {r: ActResult; stars: number}
+/**
+ * What he takes home. A game he may play again as often as he likes never costs him what he already won: the better of the two goes
+ * is his, and its record is the best of them all. In any other game the last go he finished counts; one he left in the middle never does.
+ */
+export function takenHome(kept: Went | null, now: Went, o: {done: boolean; again?: boolean; record?: string}): Went {
+  if (!kept || (!o.again && o.done)) return now
+  const won = !o.done || kept.stars > now.stars ? kept : now; if (!o.record) return won
+  const top = (w: Went) => Number(w.r.flags[o.record!]) || 0
+  return {...won, r: {...won.r, flags: {...won.r.flags, [o.record]: Math.max(top(kept), top(now))}}}
+}
