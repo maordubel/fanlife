@@ -238,7 +238,7 @@ describe('wiring (source guards)', () => {
     expect(human).toMatch(/if \(hidden\) \{ strip\(h\); build\(h, a\) \} else waiting\.set/)
     expect(stage).toMatch(/troupe\?\.cut\(\)/)
     expect(stage).toMatch(/troupe\?\.unseen\(false\)/)
-    expect(stage).toMatch(/minRank: view\.film \? 2 : 1\}, cam\)/)
+    expect(stage).toMatch(/minRank: view\.film \? 2 : 1, keep: view\.film \?/); expect(stage).toMatch(/troupe\?\.update\(cam\.position, .*\}, cam\)/)
   })
   it('the full city is no longer built in one task 1.5 s after opening', () => {
     const w = src('lib/life/rush-render/look/wideCity.ts')
