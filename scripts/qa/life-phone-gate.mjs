@@ -47,14 +47,12 @@ async function login(browser) {
 /** a night goes by over his street, as it does several times in a quarter of an hour: the lens rises over the roofs and comes down
  *  at his door (the turn that closed the page on 28.12.2026). Talks and cards in the way are answered with their first button */
 async function dayTurns(p) {
-  const at = () => p.evaluate(() => window.__hoodShell?.screen)
-  for (let n = 0, s = await at(); s !== 'film'; s = await at()) {
-    if (++n > 200) throw new Error(`the night never came: ${s}`)
-    // (a talk is left the way he leaves one, never answered: a yes would open its game)
-    if (s === 'dialogue') await p.keyboard.press('Escape')
-    else await p.evaluate(() => { const h = window.__hoodShell; if (h.screen === 'playing') return void h.film('day-turn')
-      const b = [...document.querySelectorAll('button')].filter(x => x.getClientRects().length); (document.querySelector('[data-foot] button') || b.find(x => x.dataset.primary === 'true') || b[0])?.click() })
-    await p.waitForTimeout(300)
+  for (let n = 0; (await p.evaluate(() => window.__hoodShell?.screen)) !== 'film'; n++) {
+    if (n > 400) throw new Error('the night never came')
+    // the hour is set late, once: what waits for him belongs to another hour, so the day goes by to it by itself
+    await p.evaluate(() => { const h = window.__hoodShell; if (h.screen === 'playing') { if (!window.__late) { window.__late = true; window.__hoodDay(22 * 60) } return }
+      const b = [...document.querySelectorAll('button')].filter(x => x.getClientRects().length); (document.querySelector('[data-foot] button') || b.find(x => x.closest('[role=dialog]')) || b.find(x => x.dataset.primary === 'true') || b[0])?.click() })
+    await p.waitForTimeout(400)
   }
   await p.waitForFunction(() => window.__hoodShell?.screen !== 'film', null, {timeout: 240000, polling: 400}); await p.waitForTimeout(8000)
 }
