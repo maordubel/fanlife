@@ -209,16 +209,18 @@ describe('a city car stands for him and never knocks him (playtest "a car stops 
   // the playtest's own move: he is set on the first city car's lane where it will be in 1.5 s, and stands 4 s.
   // 6.5, 80.6 and 89.7 are the moments the next lane's car came round its loop with its tail over him in Athens
   for (const id of CLUBS) it(id, () => {
-    for (const t0 of [0, 6.5, 33, 80.6, 89.7]) {
+    // the first car, and one with road left before its street ends (there it has no turn to take and must stand for him)
+    for (const [t0, far] of [[0, false], [6.5, false], [33, false], [80.6, false], [89.7, false], [6.5, true], [89.7, true]] as [number, boolean][]) {
       const l = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: id === 'panathinaikos' ? 1963 : 1976} as never, 1), load(id), 1)
       const r = startHood(l), s = r.sim; s.t = t0
-      const c = l.cars.find(c => c.path)!, lp = c.path!, total = lp.cum[lp.cum.length - 1]!, u = ((c.p0 + c.v * (s.t + 1.5)) % total + total) % total
+      const left = (c: (typeof l.cars)[number]) => { const all = c.path!.cum[c.path!.cum.length - 1]!; return all - ((c.p0 + c.v * s.t) % all + all) % all }
+      const c = l.cars.find(c => c.path && (!far || c.v > 0 && left(c) > 60))!, lp = c.path!, total = lp.cum[lp.cum.length - 1]!, u = ((c.p0 + c.v * (s.t + 1.5)) % total + total) % total
       let k = 1; while (k < lp.cum.length - 1 && lp.cum[k]! < u) k++
       const a = lp.pts[k - 1]!, b = lp.pts[k]!, f = (u - lp.cum[k - 1]!) / ((lp.cum[k]! - lp.cum[k - 1]!) || 1)
       s.x = a[0] + (b[0] - a[0]) * f; s.z = a[1] + (b[1] - a[1]) * f; s.vx = 0; s.vz = 0
       for (let i = 0; i < Math.round(4 / STEP); i++) stepHood(r, {...IDLE})
       // (it stood for him, or it had already turned out of this street at its end: traffic.ts)
-      if (c.path === lp) expect(c.held ?? 0, `${id} t=${t0}`).toBeGreaterThan(0)
+      if (far || !c.turns) expect(c.held ?? 0, `${id} t=${t0}`).toBeGreaterThan(0)
       expect(s.hits, `${id} t=${t0}`).toBe(0)
     }
   })

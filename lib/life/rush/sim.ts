@@ -454,7 +454,10 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
           const outU = {x: s.x + hx * eu * ku, z: s.z + hz * eu * ku, nx: hx * ku, nz: hz * ku}, outV = {x: s.x + hz * ev * kv, z: s.z - hx * ev * kv, nx: hz * kv, nz: -hx * kv}
           const [first, second] = eu < ev ? [outU, outV] : [outV, outU], o = openGround(level, first.x, first.z) || !openGround(level, second.x, second.z) ? first : second
           s.x = o.x; s.z = o.z
-          const vn = s.vx * o.nx + s.vz * o.nz; if (vn < 0) { s.vx -= vn * o.nx; s.vz -= vn * o.nz }
+          const vn = s.vx * o.nx + s.vz * o.nz; if (vn < 0) { s.vx -= vn * o.nx; s.vz -= vn * o.nz
+            // walking on into its nose or its tail he goes round it, by the side he is nearer to: the car stands for him and
+            // he would stand for the car, nose to nose for ever (test life-set-off, 28.12.2026)
+            if (o === outU) for (const side of [kv, -kv]) { const x = s.x + 1.6 * dt * hz * side, z = s.z - 1.6 * dt * hx * side; if (openGround(level, x, z) && openGround(level, s.x + hz * side * ev, s.z - hx * side * ev)) { s.x = x; s.z = z; break } } }
         }
         continue
       }
