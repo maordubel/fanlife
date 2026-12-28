@@ -68,7 +68,11 @@
 .primary:hover { filter: brightness(1.08); }
 .scrim { position: fixed; inset: 0; z-index: 20; display: grid; align-items: end; background: color-mix(in srgb, var(--navy) 70%, transparent); animation: fade .2s ease both; }
 .sheet { display: grid; gap: 14px; inline-size: 100%; max-inline-size: 30rem; margin-inline: auto; padding: 20px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  max-block-size: calc(100dvh - 12px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain;
   border-start-start-radius: 22px; border-start-end-radius: 22px; background: var(--navy-2); border: 1px solid var(--line); animation: rise .3s var(--ease) both; }
+/* the way out is always on the glass: the sheet is never taller than the screen, its rows scroll under its head */
+.sheet:has(.sheetHead) { padding-block-start: 0; }
+.sheetHead { position: sticky; inset-block-start: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px 8px; background: var(--navy-2); }
 .sheetTitle { margin: 0; font-family: var(--head); font-weight: 400; font-size: 1.3rem; text-transform: uppercase; line-height: 1.15; }
 .setRow { display: grid; gap: 6px; }
 

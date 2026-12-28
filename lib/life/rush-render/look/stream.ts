@@ -114,9 +114,11 @@ export type Stream = {
   /** a round of the street is over: what is owed is reckoned */ plan(now: number): void
   /** a few of the changes, between two frames */ step(now: number, many?: number): void
   /** on the card at once, with the best that is in hand; false when it is there already */ put(t: THREE.Texture): boolean
+  /** bytes `put` would send for it now; 0 when it is up, or its picture has not arrived */ due(t: THREE.Texture): number
   /** somebody is about to be photographed near: asks this many texels of his picture, and says whether they are up (stills.ts) */ sharp(t: THREE.Texture, px: number): boolean
   off(t: THREE.Texture): void; reset(): void
   /** the nearest things that are still softer than they should be */ soft(metres: number): number
+  /** the card fell: from now on it holds no more than this */ hold(ceiling: number): void
   bytes(): number; stats(): {mb: number; want: number; less: number; owed: number; store: number}
 }
 
@@ -124,7 +126,7 @@ export function pictureStream(d: StreamDeps): Stream {
   const rows = new Map<object, Row>()
   /** what is owed, the nearest first */
   let queue: Row[] = []
-  let turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
+  let top = d.ceiling, turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
   const sizeOf = (t: THREE.Texture): [number, number] | null => { const own = t.userData.size as [number, number] | undefined; if (own) return own; const i = t.image as {width?: number; height?: number; naturalWidth?: number; naturalHeight?: number} | null; const w = i?.naturalWidth || i?.width, h = i?.naturalHeight || i?.height; return w && h ? [w, h] : null }
   const first = (r: Row) => r.t.values().next().value as THREE.Texture
   /** the sizes this picture may stand at, largest first; null: it has one size only (painted by the game, or small) */
@@ -161,7 +163,7 @@ export function pictureStream(d: StreamDeps): Stream {
   }
   /** the largest size, up to `at`, that still fits under the ceiling beside what is up */
   const fits = (r: Row, at: number): number => {
-    const t = first(r), room = d.ceiling - used + (r.now ? weigh(t, r.now) : 0), sides = sidesOf(t) ?? []; if (weigh(t, at) <= room) return at
+    const t = first(r), room = top - used + (r.now ? weigh(t, r.now) : 0), sides = sidesOf(t) ?? []; if (weigh(t, at) <= room) return at
     return sides.find(s => s < at && weigh(t, s) <= room) ?? sides[sides.findIndex(s => s <= TAIL)] ?? sides[sides.length - 1] ?? at
   }
   const has = (p: Pack, at: number) => p.sides.every((s, i) => s > at || !!p.mips[i])
@@ -178,9 +180,9 @@ export function pictureStream(d: StreamDeps): Stream {
         else if (!r.now) { const t = first(r), sides = sidesOf(t); if (sides) { const p = packOf(t); r.now = p ? side(tailOf(p)[0]!) : (t.userData.size && t.userData.at as number) || Math.max(...sizeOf(t)!) } }
       }
       const live = [...rows.values()], sum = (k: number) => live.reduce((n, r) => n + (r.turn === turn || r.now ? weigh(first(r), goal(r, k)) : 0), 0)
-      let k = 0; while (k < REACH.length - 1 && sum(k) > d.ceiling) k++
+      let k = 0; while (k < REACH.length - 1 && sum(k) > top) k++
       // less is given at once, and more again only after a while and with room to spare
-      if (k > less) { less = k; lessAt = now } else if (k < less && now - lessAt > CALM && sum(less - 1) < d.ceiling * 0.9) { less--; lessAt = now }
+      if (k > less) { less = k; lessAt = now } else if (k < less && now - lessAt > CALM && sum(less - 1) < top * 0.9) { less--; lessAt = now }
       wanted = sum(less); used = live.reduce((n, r) => n + (r.now || up(r) ? weigh(first(r), r.now) : 0), 0)
       queue = []
       for (const r of live) { const g = goal(r, less); r.over = g && r.now > g ? r.over || now : 0; if (g && r.now && g !== r.now) queue.push(r) }
@@ -220,6 +222,12 @@ export function pictureStream(d: StreamDeps): Stream {
       if (to >= at) letGo(p); else { bring(p, now()); if (!queue.includes(r)) queue.unshift(r) }
       return true
     },
+    due(t) {
+      if (d.onCard(t)) return 0
+      const r = rows.get(t.source); if (r?.now && up(r)) return 0
+      const sides = sidesOf(t); if (!sides) return weigh(t, 0)
+      return weigh(t, r && Number.isFinite(r.want) && r.want > 0 ? goal(r, less) : sides[sides.findIndex(s => s <= 512)] ?? sides[sides.length - 1]!)
+    },
     sharp(t, px) {
       this.ask(t, px, 1); const r = rowOf(t), sides = sidesOf(t); if (!sides || !r.now) return !sides || !t.source.data
       const at = enough(sides, Math.min(px, sides[0]!)); return r.now >= at || fits(r, at) !== at
@@ -227,6 +235,7 @@ export function pictureStream(d: StreamDeps): Stream {
     off(t) { const r = rows.get(t.source); if (!r) return; r.t.delete(t); if (!r.t.size) rows.delete(t.source); else if (!up(r)) { used -= r.now ? weigh(first(r), r.now) : 0; r.now = 0 } },
     reset() { for (const r of rows.values()) { r.now = 0; r.over = 0 } queue = []; used = 0 },
     soft: m => queue.reduce((n, r) => n + (r.far <= m && r.now < goal(r, less) ? 1 : 0), 0),
+    hold(ceiling) { top = Math.min(top, ceiling) },
     bytes: () => [...rows.values()].reduce((n, r) => n + (up(r) ? weigh(first(r), r.now || 0) : 0), 0),
     stats() { let owed = 0; for (const r of rows.values()) if (r.now && goal(r, less) > r.now) owed++; return {mb: Math.round(this.bytes() / 1048576), want: Math.round(wanted / 1048576), less, owed, store: Math.round(storeBytes() / 1048576)} },
   }

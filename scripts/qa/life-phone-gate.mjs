@@ -44,24 +44,37 @@ async function login(browser) {
   const k = await c.cookies(); await c.close(); return k
 }
 
-async function run(browser, cookies, {name, club, lose}) {
+/** a night goes by over his street, as it does several times in a quarter of an hour: the lens rises over the roofs and comes down
+ *  at his door (the turn that closed the page on 28.12.2026). Talks and cards in the way are answered with their first button */
+async function dayTurns(p) {
+  for (let n = 0; (await p.evaluate(() => window.__hoodShell?.screen)) !== 'film'; n++) {
+    if (n > 400) throw new Error('the night never came')
+    // the hour is set late, once: what waits for him belongs to another hour, so the day goes by to it by itself
+    await p.evaluate(() => { const h = window.__hoodShell; if (h.screen === 'playing') { if (!window.__late) { window.__late = true; window.__hoodDay(22 * 60) } return }
+      const b = [...document.querySelectorAll('button')].filter(x => x.getClientRects().length); (document.querySelector('[data-foot] button') || b.find(x => x.closest('[role=dialog]')) || b.find(x => x.dataset.primary === 'true') || b[0])?.click() })
+    await p.waitForTimeout(400)
+  }
+  await p.waitForFunction(() => window.__hoodShell?.screen !== 'film', null, {timeout: 240000, polling: 400}); await p.waitForTimeout(8000)
+}
+
+async function run(browser, cookies, {name, club, lose, turns}) {
   // (one drawn pixel per point: what is handed over is the same, and software draws it in a third of the time)
   const c = await browser.newContext({...devices['iPhone 14'], deviceScaleFactor: 1}), errors = []
   await c.addCookies(cookies); await c.addInitScript(watch, lose)
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message.slice(0, 200)))
   let reached = true
   try {
-    await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=play&clock=17:00`, {waitUntil: 'domcontentloaded', timeout: 240000})
+    await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=play${turns ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
     await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: 420000, polling: 500})
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
-    await p.waitForTimeout(12000)
+    if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
   const seen = await p.evaluate(() => ({frames: window.__frames, lost: window.__lost ?? null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
   await p.screenshot({path: path.join(out, `${name}.png`), timeout: 90000}).catch(() => undefined); await c.close()
   const r = {...seen, reached, errors, wasLost: !!lose}, bad = judge(r), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
   writeFileSync(path.join(out, `${name}.json`), JSON.stringify(r))
-  console.log(`${bad.length ? 'REFUSED' : 'ok     '} ${name}: most in one frame ${top('programs')} programs, ${(top('shapes') / 1e6).toFixed(1)} MB shapes, ${(top('pictures') / 1e6).toFixed(1)} MB pictures; card holds ${seen.held ?? '?'} MB`)
+  console.log(`${bad.length ? 'REFUSED' : 'ok     '} ${name}: most in one frame ${top('programs')} programs, ${(top('shapes') / 1e6).toFixed(1)} MB shapes, ${(top('pictures') / 1e6).toFixed(1)} MB pictures, ${top('draws')} draws; card holds ${seen.held ?? '?'} MB`)
   for (const b of bad) console.log(`        ${b}`)
   return bad.length
 }
@@ -70,6 +83,6 @@ let browser, bad = 0
 try {
   browser = await chromium.launch({executablePath: process.env.GATE_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
   const cookies = await login(browser), only = process.env.GATE_ONLY
-  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv'}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'panathinaikos-opens', club: 'panathinaikos'}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
+  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv'}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'panathinaikos-opens', club: 'panathinaikos'}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }
 if (bad) { console.log('\nThis update would strain a phone. It does not go up until the numbers are back under the limit (docs/rules/life-card-in-portions.md).'); process.exit(1) }

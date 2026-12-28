@@ -9,8 +9,10 @@ import type {Store} from './save'
 
 export const boxKey = 'fanlife.life.hood.box.v1'
 export const KEEP_STEPS = 40
+/** what it held, every so often: a card that fills shows here as a climb (28.12.2026: only the last beat was kept, and it could not say when it filled) */
+export const KEEP_TRAIL = 24, TRAIL_MS = 15_000
 export type BoxStep = {/** ms since this opening began */ t: number; s: string; n?: Record<string, unknown>}
-export type Box = {at: number; steps: BoxStep[]; /** what it held at the last beat */ last?: BoxStep}
+export type Box = {at: number; steps: BoxStep[]; /** what it held at the last beat */ last?: BoxStep; /** [seconds, pictures, MB of pictures, shapes, draws, film] */ trail?: [number, ...unknown[]][]}
 
 export function readBox(store: Store | null): Box | null {
   try { const b = JSON.parse(store?.getItem(boxKey) ?? 'null') as Partial<Box> | null; return b && Array.isArray(b.steps) && typeof b.at === 'number' ? b as Box : null } catch { return null }
@@ -22,12 +24,12 @@ export function openBox(store: Store | null, now: () => number = Date.now): {ste
   const make = (s: string, n?: Record<string, unknown>): BoxStep => ({t: now() - box.at, s: s.slice(0, 200), ...(n ? {n} : {})})
   return {
     step(s, n) { box.steps.push(make(s, n)); if (box.steps.length > KEEP_STEPS) box.steps.splice(1, 1); save() },
-    beat(s, n) { box.last = make(s, n); save() },
+    beat(s, n) { box.last = make(s, n); const tr = box.trail ??= []; if (n && (!tr.length || box.last.t - tr[tr.length - 1]![0] * 1000 >= TRAIL_MS)) { tr.push([Math.round(box.last.t / 1000), n.textures, n.mb, n.geometries, n.calls, n.film ?? '']); if (tr.length > KEEP_TRAIL) tr.shift() } save() },
   }
 }
 /** the report the owner's session sends about the page that died */
 export const boxReport = (club: string, why: string, box: Box | null, device: {ua: string; dpr: number; viewport: [number, number]}) => ({
-  club, screen: 'crash', note: `[black box] ${why}; last step: ${box?.steps.at(-1)?.s ?? 'none'}`, stats: box ? {last: box.last ?? null} : null, state: box ? {at: box.at, steps: box.steps} : null, ...device,
+  club, screen: 'crash', note: `[black box] ${why}; last step: ${box?.steps.at(-1)?.s ?? 'none'}`, stats: box ? {last: box.last ?? null, trail: box.trail ?? []} : null, state: box ? {at: box.at, steps: box.steps} : null, ...device,
 })
 /** how the street ran on the owner's own phone, once for each version after a minute of play: the pictures judged at the desk are
  *  drawn as that phone draws, never sharper (owner, 23.12.2026) */
