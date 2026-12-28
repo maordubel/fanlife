@@ -187,12 +187,16 @@ def glb(path, loc=(0, 0, 0), rot_z=0.0, scale=1.0, size=None, center=None):
 
 
 # ---------------------------------------------------------------- the LIFE cast
-def person(cid, loc, rot_z, clip, start=0, top='#d9cdb4', trim='#5a4330', speed=1.0, hide_extras=True, kit=None):
+def person(cid, loc, rot_z, clip, start=0, top='#d9cdb4', trim='#5a4330', speed=1.0, hide_extras=True, kit=None, acc=()):
     new, roots = glb(f'c_{cid}.glb', loc, rot_z)
     arm = next(o for o in new if o.type == 'ARMATURE')
     for o in new:
         n = o.name.lower()
         if hide_extras and ('flag' in n or 'scarf' in n or 'stick' in n): o.hide_render = True
+        base = o.name.split('.')[0]
+        if base.startswith('Acc_') or base.startswith('Look_'): o.hide_render = base not in acc
+        if base == 'Hair_hat': o.hide_render = 'Acc_cap_flat' not in acc
+        if base == 'Hair' and 'Acc_cap_flat' in acc: o.hide_render = True
     # costume: 1900s (no denim blue), tints
     for o in new:
         if o.type != 'MESH': continue
@@ -709,7 +713,7 @@ def S_kids(aspect):     # s04: the founders: teenagers kicking a ball in the str
     sc = reset(fog_density=0.01, fog='#d0c2ad', sun_elev=14, sun_az=60, world=0.85)
     street_set(); n = frames('s04')
     person('look-fan-teen-80s', (-1.6, -2, 0), math.radians(-80), 'kick_ball', 0, top='#e6dfd0', trim='#4a3a2c')
-    person('look-hero-15', (1.4, -0.4, 0), math.radians(60), 'cheer', 8, top='#cfc6b4', trim='#3b2e25')
+    person('teen', (1.4, -0.4, 0), math.radians(60), 'cheer', 8, top='#cfc6b4', trim='#3b2e25', acc=('Acc_cap_flat',))
     person('teen', (2.6, -3.4, 0), math.radians(40), 'laugh_body', 0, top='#ddd3bf', trim='#2f2a24')
     person('look-fan-teen-00s', (-3.6, 0.6, 0), math.radians(-60), 'talk_1', 0, top='#d6ccb8', trim='#3a3229')
     glb('prop_ball.glb', (-0.9, -1.4, 0.0), size=0.22, center='bottom')
@@ -720,7 +724,7 @@ def S_kids(aspect):     # s04: the founders: teenagers kicking a ball in the str
 def S_noclr(aspect):    # s05: they have a name, a ball... no colour (close on the ball, grey world)
     sc = reset(fog_density=0.01, fog='#c8c1b6', sun_elev=14, sun_az=60, world=0.8)
     street_set(); n = frames('s05')
-    person('look-hero-15', (0.6, 0.8, 0), math.radians(10), 'idle_3', 0, top='#9a958c', trim='#3b2e25')
+    person('teen', (0.6, 0.8, 0), math.radians(10), 'idle_3', 0, top='#9a958c', trim='#3b2e25', acc=('Acc_cap_flat',))
     person('look-fan-teen-80s', (-0.9, 1.2, 0), math.radians(-15), 'idle', 30, top='#a59f95', trim='#3b2e25')
     glb('prop_ball.glb', (0, -1.0, 0.0), size=0.22, center='bottom')
     camera([(0, (0.2, -4.5, 0.35), (0, -1, 0.3)), (n, (0.0, -3.4, 0.5), (0, 0.6, 1.2))], 32, aspect, dof=(3.2, 2.2))
@@ -775,7 +779,7 @@ def S_deal(aspect):         # s09: "whatever flag the first ship is flying..."
     sc = reset(fog_density=0.014, fog='#c9b9a3', sun_elev=10, sun_az=80, world=0.9)
     z = bridge_set(); n = frames('s09')
     person('look-fan-older-80s', (1.0, 0.4, z), math.radians(-50), 'talk_3', 0, top='#cbbfa8', trim='#33291f')
-    person('look-hero-15', (-0.6, -1.6, z), math.radians(141), 'idle_3', 0, top='#e1d9c8', trim='#3b2e25')
+    person('teen', (-0.6, -1.6, z), math.radians(141), 'idle_3', 0, top='#e1d9c8', trim='#3b2e25', acc=('Acc_cap_flat',))
     person('look-fan-teen-80s', (-1.5, -0.6, z), math.radians(115), 'idle', 50, top='#d8cfbd', trim='#3b2e25')
     camera([(0, (-1.9, -5.2, z + 1.5), (0.4, 0.2, z + 1.35)), (n, (-1.5, -4.3, z + 1.55), (0.5, 0.3, z + 1.4))], 32, aspect)
     fog_all(sc); return n
@@ -786,7 +790,7 @@ def S_wait(aspect):         # s10: dawn, the dock, waiting
     water(); la_boca_row(16, -40, 40, seed=31); z = dock(-40, 40, 9, 5)
     for i, (cid, x, r, st) in enumerate([('look-hero-15', -1.2, 190, 0), ('look-fan-teen-80s', 0.4, 175, 20), ('teen', 1.9, 160, 10), ('look-fan-teen-00s', -2.8, 200, 30)]):
         glb('prop_crate-wood.glb', (x, 9.35, z), 0, size=0.62, center='bottom')
-        person(cid, (x, 9.0, z + 0.0), math.radians(r - 180), 'sit', -170 + st, top='#d8cfbd', trim='#3b2e25')
+        person('teen' if cid == 'look-hero-15' else cid, (x, 9.0, z + 0.0), math.radians(r - 180), 'sit', -170 + st, top='#d8cfbd', trim='#3b2e25', acc=('Acc_cap_flat',) if cid == 'look-hero-15' else ())
     lamps([-6, 6], 10.6, z, math.radians(180))
     n = frames('s10')
     camera([(0, (0.3, 3.2, z + 0.9), (-0.3, 9.4, z + 0.8)), (n, (0.2, 4.3, z + 0.95), (-0.3, 9.4, z + 0.85))], 28, aspect)
@@ -826,7 +830,7 @@ def S_cheer(aspect):        # s14: blue and gold. Azul y oro.
     sc = reset(fog_density=0.01, fog='#e3cba3', sun_elev=9, sun_az=100, sun_energy=3.2, world=1.0)
     water(); la_boca_row(16, -40, 40, seed=31); z = dock(-40, 40, 9, 5)
     for cid, x, r, st in [('look-hero-15', -1.2, 185, 0), ('look-fan-teen-80s', 0.4, 175, 9), ('teen', 1.9, 165, 4), ('look-fan-teen-00s', -2.8, 195, 14)]:
-        person(cid, (x, 9.2, z), math.radians(r - 180), 'cheer', st, top='#d8cfbd', trim='#3b2e25')
+        person('teen' if cid == 'look-hero-15' else cid, (x, 9.2, z), math.radians(r - 180), 'cheer', st, top='#d8cfbd', trim='#3b2e25', acc=('Acc_cap_flat',) if cid == 'look-hero-15' else ())
     n = frames('s14', pad=0.8)
     camera([(0, (0, 2.5, z + 1.0), (0, 9.4, z + 1.5)), (n, (0, 4.0, z + 1.1), (0, 9.4, z + 1.6))], 32, aspect)
     fog_all(sc); return n
