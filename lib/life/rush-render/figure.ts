@@ -379,6 +379,7 @@ export type Pose = {
   /** what he reaches for goes into his palm, not to his wrist (every act played in the street, acts/arena.ts) */ palm?: boolean
   /** what he reaches for is a surface: the hand is laid on it, palm down (a table, a counter); `under`: beneath what he carries, palm up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
   /** that hand is in somebody's: `over` closes on the other's from behind */ joins?: {hand: 'r' | 'l'; over: boolean}
+  /** the thumb and the first finger of his right hand meet (0 … 1; the skinned people only) */ pinch?: number
   /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number
   /** the elbow hangs under a raised hand (0 … 1; the skinned people only): a set held at the ear */ hang?: number
   /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */

@@ -3,19 +3,22 @@ import {readFileSync} from 'node:fs'
 import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, isDayTurn, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {ANSWER_IDS} from '@/lib/life/hood/answers'
+import {isMood} from '@/lib/life/hood/mood'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
 import {initialShell, reduce, type Shell} from '@/lib/life/hood/shell'
 
 const W: FilmWorld = {hero: {x: 4, z: -10}, who: {x: 4, z: -10}, toward: {x: 0, z: -60}, seenFrom: {x: 8, z: -6}, door: {x: 9, z: -9}, scarf: true}
 const frames = (id: FilmId, w: FilmWorld = W) => { const out = []; let shot = -1; for (let t = 0; t <= filmLength(id) + 0.1; t += 1 / 30) { const f = filmFrame(id, t, w, shot); shot = f.shot; out.push(f) } return out }
+const isAnswer = (id: string): boolean => (ANSWER_IDS as readonly string[]).includes(id)
 /** a score, a minute or a scorer's line would need one of these */
 const SCORE = /\d\s*[-–:]\s*\d|\d\s*(?:st|nd|rd|th)\b|\bgoal\b|\bscore|\bwon\b|\blost\b|\bdrew\b|\bnil\b/i
 const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade: '1980', season: '1986', n: '1'}
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
   it('makes the new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'act-child'])
+    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'later-mavro', 'later-sunny', 'act-child'])
     // and the 27 of the approved script, on paper (tests/life-paper-films.test.ts)
     expect(BRIDGE_IDS.filter(id => paperOfFilm(id))).toEqual(PAPER_IDS.map(id => `paper-${id}`)); expect(PAPER_IDS).toHaveLength(27)
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }
@@ -36,6 +39,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
       if (id === 'cold-open') continue // (the picture under the cold open's own two lines)
       if (id === 'first-time') continue // (no caption: the narrator says its lines, held by tests/life-first-time.test.ts)
       if (/^(won|got)-/.test(id)) continue // (its line is the mission's own last word: tests/life-the-win-is-seen.test.ts and life-first-times.test.ts hold those)
+      if (isAnswer(id)) { expect(filmWords(id), id).toEqual([]); continue } // (what he does once he has answered: his own answer was the word, tests/life-answer-done.test.ts)
       if (isDayTurn(id)) { expect(filmWords(id), id).toEqual([]); continue } // (the scene it leads into says its own line: tests/life-day-is-a-day.test.ts)
       const keys = filmWords(id); expect(keys.length, id).toBeGreaterThan(0)
       for (const k of keys) { const raw = hoodWord(k), said = hoodWord(k, VARS)
@@ -125,7 +129,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
     // a bridge with nobody in it casts nobody; the walk home is with Dad; the street's heads turn in the shirt's
     expect(filmWith('new-day')).toBe(''); expect(filmWith('walk-home-lost')).toBe('dad')
     expect(new Set(frames('shirt-in-street').flatMap(f => f.cast.map(c => c.who)))).toEqual(new Set(['mate', 'neighbour']))
-    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap', ...(isDayTurn(id) ? ['door', 'bell'] : [])], id).toContain(c.cue)
+    for (const id of BRIDGE_IDS) if (!paperOfFilm(id)) for (const c of filmCues(id)) expect(['page', 'year', 'click', 'radio', 'crowd', 'murmur', 'swell', 'clap', ...(isDayTurn(id) ? ['door', 'bell'] : []), .../* a mood cut's own sound: a match, a bottle's cap (mood.ts) */ (isMood(id) ? ['match', 'cap'] : [])], id).toContain(c.cue)
   })
   it('a film ends where the game begins: his body is where the picture left it, and he is whole in it', () => {
     // he walks in it, so the game has him where he stopped (never thrown back to where the film found him)

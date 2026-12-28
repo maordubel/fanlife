@@ -134,7 +134,7 @@ describe('LIFE · a day is a day', () => {
   it('a day going by that is skipped, or written down half way, is at the hour it lands on', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), end = src.slice(src.indexOf('const endFilm = '), src.indexOf("go({t: 'filmDone'})"))
     expect(end).toContain('const hours = filmRef.current?.world?.hours'); expect(end.trimEnd().endsWith('clockRef.current = hours.to')).toBe(true)
-    expect(src).toMatch(/\(!turnRef\.current \|\| filmRef\.current\?\.id === 'later-turn'\) && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
+    expect(src).toMatch(/\(!turnRef\.current \|\| isLater\(filmRef\.current\?\.id \?\? ''\)\) && filmRef\.current\?\.world\?\.hours\?\.to\) \|\| clockRef\.current, cardsRef/)
   })
   it('the moments of one matchday are one day at the ground, never a week each', () => {
     let s: StoryState = {...newLife(), age: 8, day: 2, done: ['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'], flags: Object.fromEntries(['open-radio', 'open-wall', 'first-noise', 'six-short', 'the-way-in'].map(x => [`story:done:${x}`, true]))}

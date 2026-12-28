@@ -1,0 +1,53 @@
+import {describe, expect, it} from 'vitest'
+import {readFileSync, existsSync} from 'node:fs'
+import {filmFrame, filmLength, isDayTurn, isLater, filmWords, type FilmWorld} from '@/lib/life/hood/film'
+import {isMood, MOOD_DAY, MOOD_IDS, MOOD_MAN, MOOD_REST, moodCutSeen, moodDue, moodRoom} from '@/lib/life/hood/mood'
+import {productProp} from '@/lib/life/products'
+
+const won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', v: 0} as const
+const world = (tall: number, aspect: number, turn = 0): FilmWorld => ({hours: {from: 15 * 60, to: 20 * 60}, hero: {x: 3, z: -5}, who: {x: 3 + 3 * Math.sin(turn), z: -5 + 3 * Math.cos(turn)}, toward: {x: 3 + 10 * Math.cos(turn), z: -5 - 10 * Math.sin(turn)}, tall, aspect, won: {...won, tall}} as FilmWorld)
+const AT60 = 1 / 60
+
+describe('LIFE · mood cuts: a small thing somebody does while the hours go by (rule life-mood-cuts)', () => {
+  it('is the passing of the hours and nothing on top of it: no word, no result, eight seconds at most', () => {
+    for (const id of MOOD_IDS) { expect(isMood(id) && isDayTurn(id) && isLater(id)).toBe(true); expect(filmLength(id)).toBeLessThanOrEqual(8); expect(filmWords(id)).toEqual([]) }
+    expect(isLater('later-turn')).toBe(true); expect(isLater('day-turn')).toBe(false); expect(isMood('later-turn')).toBe(false)
+  })
+  it('a grown man does it, and the boy\'s hands stay where they are', () => {
+    for (const id of MOOD_IDS) for (let t = 0; t < filmLength(id); t += 0.1) { const f = filmFrame(id, t, world(1.3, 0.46)); expect(f.cast.every(c => c.who === MOOD_MAN[id])).toBe(true); expect(MOOD_MAN[id]).toMatch(/^man:/)
+      expect(f.hero.pose.handL ?? f.hero.pose.handR ?? null).toBeNull(); expect(f.thing ?? null).toBeNull() }
+  })
+  it('nothing jumps: the lens, his feet and his two hands go their way in small steps, on every screen and whichever way it lies', () => {
+    for (const id of MOOD_IDS) for (const tall of [1.16, 1.4, 1.78]) for (const aspect of [0.46, 1.8]) for (const turn of [0, 1.1, -2.4]) { const w = world(tall, aspect, turn); let was: ReturnType<typeof filmFrame> | null = null
+      for (let t = 0; t < filmLength(id); t += AT60) { const f = filmFrame(id, t, w, was?.shot ?? -1); if (was && was.shot === f.shot && !f.street) {
+        expect(Math.hypot(f.cam.x - was.cam.x, f.cam.y - was.cam.y, f.cam.z - was.cam.z), `${id} lens ${t}`).toBeLessThan(0.09)
+        const a = f.cast[0]!, b = was.cast[0]!; expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeLessThan(0.001)
+        for (const h of ['handL', 'handR'] as const) { const p = a.pose[h], q = b.pose[h]; expect(!!p, `${id} ${h} ${t}`).toBe(!!q); if (p && q) expect(Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z), `${id} ${h} ${t}`).toBeLessThan(0.06) } }
+        expect(f.cam.y).toBeGreaterThan(0.3); was = f } }
+  })
+  it('the packet is a packet until one is drawn, the match is lit before it glows, and the cap goes once the opener has gone up', () => {
+    let lit = 0, glow = 0, up = 0, off = 0, drawn = 0
+    for (let t = 0; t < filmLength('later-mavro'); t += AT60) { const m = filmFrame('later-mavro', t, world(1.3, 0.46)).mood; if (m?.of !== 'mavro') continue; if (!m.lips) { expect(m.flame + m.ember + m.puff).toBe(0); expect(m.drawn).toBeGreaterThanOrEqual(drawn - 1e-9); drawn = m.drawn } if (m.flame > 0.9 && !lit) lit = t; if (m.ember > 0 && !glow) glow = t; if (m.puff > 0) expect(m.flame).toBeLessThan(0.05) }
+    expect(drawn).toBeGreaterThan(0.95); expect(lit).toBeGreaterThan(0); expect(glow).toBeGreaterThan(lit)
+    for (let t = 0; t < filmLength('later-sunny'); t += AT60) { const m = filmFrame('later-sunny', t, world(1.3, 0.46)).mood; if (m?.of !== 'sunny') continue; if (m.lever > 0.99 && !up) up = t; if (m.off > 0 && !off) off = t }
+    expect(up).toBeGreaterThan(0); expect(off).toBeGreaterThanOrEqual(up - AT60)
+  })
+  it('each is seen once in a life, days apart, at its own hour, and never over a night that hurts', () => {
+    const day = 40, h = (to: number) => ({from: 12 * 60, to: to * 60})
+    expect(moodDue({flags: {}, hours: h(20), day})).toBe('later-mavro'); expect(moodDue({flags: {}, hours: h(20), day, quiet: true})).toBeNull()
+    expect(moodDue({flags: {}, hours: h(14), day})).toBeNull(); expect(moodDue({flags: {}, hours: {from: 19 * 60, to: 19 * 60 + 40}, day})).toBeNull()
+    const one = {[moodCutSeen('later-mavro')]: true, [MOOD_DAY]: day}; expect(moodDue({flags: one, hours: h(20), day: day + 1})).toBeNull(); expect(moodDue({flags: one, hours: h(20), day: day + MOOD_REST})).toBe('later-sunny'); expect(moodDue({flags: one, hours: h(16.5), day: day + MOOD_REST})).toBeNull()
+    expect(moodDue({flags: {...one, [moodCutSeen('later-sunny')]: true}, hours: h(20), day: day + 99})).toBeNull()
+  })
+  it('it is played only where there is ground for him, for the lens and for the way between them', () => {
+    const open = moodRoom({x: 0, z: 0}, 0, () => true)!; expect(open).toBeTruthy(); expect(Math.hypot(open.at.x, open.at.z)).toBeCloseTo(3)
+    expect(moodRoom({x: 0, z: 0}, 0, () => false)).toBeNull(); expect(moodRoom({x: 0, z: 0}, 0, x => Math.abs(x) < 0.4)).toBeNull()
+    // a wall before him: he turns his head along it
+    const along = moodRoom({x: 0, z: 0}, 0, (_x, z) => z < 1.2)!; expect(along).toBeTruthy(); expect(along.at.z).toBeLessThan(1.2)
+  })
+  it('our own things, their models are here for both pictures, and the thing goes into the hand', () => {
+    for (const m of ['mavro-pack', 'sunny-bottle'] as const) { expect(productProp(m)).toBe(`product:${m}`); for (const phone of ['', '-m']) expect(existsSync(`public/life/products/${m}${phone}.glb`)).toBe(true) }
+    const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8'); expect(stage).toContain('moodThing.place(film?.mood ?? null'); expect(stage).toContain('moodThing.ready(')
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(host).toContain('[moodCutSeen(mood.id)]: true')
+  })
+})

@@ -1,0 +1,41 @@
+/** LIFE · the mood cuts' bench page (scripts/life/pose/mood.mjs): the two men and the boy on a bare floor, the film's own frames through the film's own lens. */
+import * as T from 'three'
+import {picturesHere} from '@/lib/life/rush-render/human/pictures'
+import {pose} from '@/lib/life/rush-render/figure'
+import {createTroupe, humanGrip, humanOf} from '@/lib/life/rush-render/human/human'
+import {CAST, loadChar} from '@/lib/life/rush-render/human/kit'
+import {filmPose} from '@/lib/life/rush-render/filmPose'
+import {createMood} from '@/lib/life/rush-render/moodThing'
+import {filmFrame, filmLength, type FilmActor} from '@/lib/life/hood/film'
+import type {MoodFilmId} from '@/lib/life/hood/mood'
+
+const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
+let gl: T.WebGLRenderer | null = null
+async function run(o: {id: MoodFilmId; w: number; h: number; ink: string | null; every: number; dusk?: boolean}): Promise<{n: number; hands: string[]}> {
+  for (const c of CAST) await loadChar(c)
+  if (!gl) { gl = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); gl.toneMapping = T.ACESFilmicToneMapping; document.body.append(gl.domElement) }
+  gl.setSize(o.w, o.h)
+  const scene = new T.Scene(); scene.background = new T.Color(o.dusk ? '#5b5f78' : '#b9bfc6')
+  scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', o.dusk ? 0.7 : 1.9)); const sun = new T.DirectionalLight('#fff3e0', o.dusk ? 0.8 : 2.4); sun.position.set(2, 5, 4); scene.add(sun)
+  scene.add(new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: '#8b8a86', roughness: 1})))
+  const lamp = new T.PointLight('#ff9d4d', 0, 3); scene.add(lamp)
+  const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: false, year: () => 1988, cloth: hx => hx}); scene.add(troupe.shadows); troupe.unseen(true)
+  const old = o.id === 'later-mavro', man = troupe.make(old ? 'grandfather' : 'father', {top: '#e3e1da', pants: '#3b414c', hair: old ? '#8d8a86' : '#2a1d16', height: old ? 1.77 : 1.8, rank: 2, seed: old ? 66 : 64, drop: ['Acc_glasses_round']}, () => new T.Group())
+  const boy = troupe.make('boy', {top: '#2c5f8a', pants: '#3d5878', hair: '#2a1d16', height: 1.3, child: true, rank: 1, seed: 5}, () => new T.Group())
+  scene.add(man, boy); await troupe.dressing(); await picturesHere(20000)
+  const keep = <D extends {dispose(): void}>(d: D) => d, mood = createMood({scene, keep, ink: o.ink}); while (!mood.ready(old ? 'mavro' : 'sunny')) await wait(30)
+  const total = filmLength(o.id), cam = new T.PerspectiveCamera(45, o.w / o.h, 0.03, 60), world = {hours: {from: 15 * 60, to: 20 * 60}, hero: {x: 0, z: 0}, who: {x: 0, z: 3}, toward: {x: 10, z: 0}, tall: 1.3, aspect: o.w / o.h, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: 1.3, v: 0}} as never
+  const hands: string[] = []; let shot = -1, n = 0
+  const place = (g: T.Group, a: FilmActor, eye: number, t: number, dt: number) => { g.position.set(a.x, 0, a.z); g.rotation.y = a.face; pose(g, filmPose(a, eye, null), t, dt) }
+  const cv = document.createElement('canvas'); const every = o.every, frames = Math.floor((total - 1) / every); cv.width = o.w * Math.min(8, frames); cv.height = o.h * Math.ceil(frames / 8); const c2 = cv.getContext('2d')!
+  for (let t = 0; t < total - 1; t += 1 / 30) { const f = filmFrame(o.id, t, world, shot); if (f.street) break; shot = f.shot
+    place(man, f.cast[0] as never, 1.64, 5 + t, 1 / 30); place(boy, f.hero, 1.2, 5 + t, 1 / 30)
+    cam.position.set(f.cam.x, f.cam.y, f.cam.z); cam.fov = f.cam.fov; cam.lookAt(f.cam.lx, f.cam.ly, f.cam.lz); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); troupe.update(cam.position, null, undefined, cam)
+    for (const g of [man, boy]) { const h = humanOf(g); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false }
+    scene.updateMatrixWorld(true); mood.place(f.mood ?? null, (s, at, ax) => humanGrip(man, s, at, ax), cam.position); mood.shine(lamp, cam.position)
+    if (t >= n * every - 1e-6 && n < frames) { const p = new T.Vector3(), ax = new T.Vector3(), a = f.cast[0]!, F = {x: Math.sin(a.face), z: Math.cos(a.face)}, say = (v: {x: number; y: number; z: number} | null | undefined) => v ? [(v.x - a.x) * F.x + (v.z - a.z) * F.z, -(v.x - a.x) * F.z + (v.z - a.z) * F.x, v.y].map(q => q.toFixed(3)).join(' ') : '-'
+      hands.push([t.toFixed(2), 'L', say(a.pose.handL), '→', humanGrip(man, 'l', p, ax) && say(p), ' R', say(a.pose.handR), '→', humanGrip(man, 'tr', p, ax) && say(p), ' mouth', humanGrip(man, 'm', p, ax) && say(p)].join(' ')); gl.render(scene, cam); c2.drawImage(gl.domElement, (n % 8) * o.w, Math.floor(n / 8) * o.h); c2.fillStyle = '#fff'; c2.font = '16px sans-serif'; c2.fillText(`${t.toFixed(2)} · ${f.shot + 1}`, (n % 8) * o.w + 8, Math.floor(n / 8) * o.h + 20); n++ } }
+  gl.domElement.remove(); document.body.append(cv); cv.id = 'sheet'; (window as unknown as {__sheet: string}).__sheet = cv.toDataURL('image/jpeg', 0.9)
+  return {n, hands}
+}
+Object.assign(window, {__mood: {run}})

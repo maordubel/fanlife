@@ -50,7 +50,8 @@ const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> 
   rope: {geo: () => paintedParts([0, 1, 2].map(i => [new THREE.TorusGeometry(0.085 - i * 0.006, 0.011, 8, 26).translate(0, 0, (i - 1) * 0.02), i % 2 ? '#b89a68' : '#c9ab78'] as const)), half: 0.09, both: true},
   microphone: {geo: () => paintedParts([[rod(0.013, 0.017, 0.15, -0.02), '#2b2d33'], [new THREE.SphereGeometry(0.027, 14, 10).translate(0.07, 0, 0), '#8d929b']]), half: 0.08, rough: 0.45},
   tin: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.052, 0.052, 0.1, 18), club.a], [new THREE.CylinderGeometry(0.054, 0.054, 0.014, 18).translate(0, 0.052, 0), '#c9ccd2']]), half: 0.045, rough: 0.4},
-  aerial: {geo: () => paintedParts([[rod(0.0035, 0.0035, 0.32, 0.03), '#c8ccd2'], [rod(0.006, 0.006, 0.1, -0.12), '#a8adb6'], [new THREE.SphereGeometry(0.008, 8, 6).translate(0.19, 0, 0), '#c8ccd2']]), half: 0.12, rough: 0.3},
+  // (held by its foot, and it stands up out of the hand: lying across, it was a line over everybody's face)
+  aerial: {geo: () => paintedParts(([[rod(0.0035, 0.0035, 0.32, 0.2), '#c8ccd2'], [rod(0.006, 0.006, 0.1, 0.05), '#a8adb6'], [new THREE.SphereGeometry(0.008, 8, 6).translate(0.36, 0, 0), '#c8ccd2']] as const).map(([q, c]) => [q.rotateZ(1.15), c] as const)), half: 0.02, rough: 0.3},
   box: {geo: () => paintedParts([[box(0.24, 0.16, 0.16), '#b98f5c'], [box(0.24, 0.004, 0.03, 0, 0.081), '#dcc48f'], [box(0.03, 0.162, 0.162), '#dcc48f']]), half: 0.11, both: true},
 })
 /** which things there is a form for (the test holds it to the hood's list) */

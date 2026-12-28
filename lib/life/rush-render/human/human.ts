@@ -257,9 +257,12 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
  */
 const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
 /** a palm, the crown of his head, or a wrist: what a hand holds, what a head wears, what is wound round an arm */
-export type GripAt = 'l' | 'r' | 'h' | 'n' | 'wl' | 'wr' | 'kl' | 'kr'
+export type GripAt = /** where the thumb and the first finger of his right hand meet */ 'tr' | /** his lips, and the way he faces */ 'm' | 'l' | 'r' | 'h' | 'n' | 'wl' | 'wr' | 'kl' | 'kr'
 export function humanGrip(fig: THREE.Object3D | null | undefined, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3): boolean {
   const h = humanOf(fig); if (!h?.model || !h.skinned) return false
+  if (side === 'm') { const rig = h.rig; if (!rig) return false; h.root.updateWorldMatrix(true, false); h.model.updateWorldMatrix(false, false); h.model.localToWorld(lips(rig, at)); h.b.head!.getWorldQuaternion(LIP_Q); axis.set(0, 0, 1).applyQuaternion(rig.j.head.q.clone().multiply(rig.A.q.head!.clone().invert())).transformDirection(h.model.matrixWorld); return true }
+  if (side === 'tr') { const i = h.model.getObjectByName('index_03_r'), t = h.model.getObjectByName('thumb_03_r'), w = h.b.hand_r; if (!i || !t || !w) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
+    i.getWorldPosition(at); t.getWorldPosition(axis); at.lerp(axis, 0.5); w.getWorldPosition(g1); axis.subVectors(at, g1).normalize(); at.addScaledVector(axis, 0.018 * h.scale); return true }
   // the crown of his head, and which way it is up: a hat goes where the head goes
   if (side === 'h') { const hd = h.b.head; if (!hd) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); hd.getWorldPosition(at); axis.set(0, 1, 0); at.y += 0.115 * h.scale; return true }
   // the foot of his neck, over the shoulders, and the way his chest looks: what is laid round him goes with him (acts/wind.ts)
@@ -1422,6 +1425,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
       else if (s === 'l' && h.carries && !sit && !kneel) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
       if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.86 : 0.34); else if (st.grip && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
+      if (s === 'r' && st.pinch && to) W.shape = mixShape(SHAPES.rest, SHAPES.pinch, st.pinch)
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)
       // (a child on his shoulders, somebody in his arms: that is not his own body)
