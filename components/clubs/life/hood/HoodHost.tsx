@@ -184,7 +184,7 @@ import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, scen
 import {COUNTS_IT_IN, IN_THE_END} from '@/lib/life/hood/story/challenge/table'
 import {barrierSpot, holdsAtBarrier, sliceLine, sliceOf} from '@/lib/life/hood/story/job'
 import {livedAs, livedFlag, livedMark, metAt, turnInMatch} from '@/lib/life/hood/story/lived'
-import {onGrass, sliceAge, sliceMatch, sliceSec, type Slice} from '@/lib/life/hood/story/slice'
+import {onGrass, SEES_IT, sliceAge, sliceMatch, sliceSec, type Slice} from '@/lib/life/hood/story/slice'
 import {MATCH_CLOSINGS, MATCH_MIND, MATCH_VOW, besideOnNight, closingDue, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
 import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
@@ -642,7 +642,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
   const liveM = useRef<{key: string; of: string; night: ArchiveRef; tl: Timeline; /** sim.t of kick-off, once he has been to the barrier */ t0: number | null; /** events already lived */ sent: number; filmed: boolean} | null>(null), lateEvs = useRef<LiveEv[]>([]), holdRef = useRef<string | null>(null), matchEnd = useRef<'full-time' | 'left' | null>(null), outSince = useRef<number | null>(null), halfAt = useRef<number | null>(null), /** the last line of a night lived in the stand, owed by the one beside him (story/lived.ts) */ lastWord = useRef<{by: PersonId; key: string} | null>(null), [matchMin, setMatchMin] = useState<number | null>(null), goalScore = useRef<string | null>(null), goalLine = useRef<string | null>(null), [filmGoal, setFilmGoal] = useState<string | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
   /** the piece of a match a small moment of a matchday happens in (story/slice.ts): on from the gate, and on after it until he leaves the ground */
-  const sliceRef = useRef<{of: string; s: Slice; tl: Timeline; came: number | null; t0: number | null; base: number; /** the second of the match its last sound was given for */ heard: number; /** what is said in his ear there, and by whom (job.ts → sliceLine) */ line: ReturnType<typeof sliceLine>; /** the word, then the way's own game: owed from the gate on, over before the moment goes on */ word: 'owed' | 'saying' | 'over'} | null>(null), [sliceNow, setSliceNow] = useState<'soon' | 'now' | 'break' | 'after' | null>(null)
+  const sliceRef = useRef<{of: string; s: Slice; tl: Timeline; came: number | null; t0: number | null; /** when he came to the rail: he sees the grass before anybody speaks */ rail: number | null; base: number; /** the second of the match its last sound was given for */ heard: number; /** what is said in his ear there, and by whom (job.ts → sliceLine) */ line: ReturnType<typeof sliceLine>; /** the word, then the way's own game: owed from the gate on, over before the moment goes on */ word: 'owed' | 'saying' | 'over'} | null>(null), [sliceNow, setSliceNow] = useState<'soon' | 'now' | 'break' | 'after' | null>(null)
   /** a match he is at has not been whistled off: what comes after it (the way home) is not pointed at yet, by the arrow, the map or the way cut short (story/lived.ts) */
   const watching = () => !!holdRef.current && !matchEnd.current
   const aimAt = (r: HoodRun, to: PlaceId | null, giver: string | null = null) => watching() && !to ? null : hudTarget(r, to, giver)
@@ -3063,7 +3063,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the small moments of a matchday (story/slice.ts): their piece of a match, from the gate to the end of the moment
         if (sp && fno % 10 === 3 && scr === 'playing') { const pl = playRef.current, [mid = '', way = ''] = (pl.plan ?? '').split('/'), mm = pl.state.day === MATCHDAY && pl.plan ? missionById(mid) : null, s = sliceOf(mm, way)
           const inG = inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z) || inTunnel(sp, sim.x, sim.z), was = sliceRef.current
-          if (s && was?.of !== pl.plan) sliceRef.current = {of: pl.plan!, s, tl: sliceMatch(s), came: null, t0: null, base: 0, heard: 0, line: sliceLine(mm, way), word: 'owed'}
+          if (s && was?.of !== pl.plan) sliceRef.current = {of: pl.plan!, s, tl: sliceMatch(s), came: null, t0: null, rail: null, base: 0, heard: 0, line: sliceLine(mm, way), word: 'owed'}
           else if (!s && was && (!inG || pl.state.day !== MATCHDAY)) { sliceRef.current = null; setSliceNow(null) }
           const L = sliceRef.current
           if (L && inG && L.came === null) { L.came = sim.t
@@ -3071,7 +3071,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (!L.s.kick && L.s.from !== null) { const key = `w${pl.state.week}d${pl.state.day}`; if (pl.state.flags['stand:kick-off'] !== key) setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, 'stand:kick-off': key}}}) } }
           // what is said in his ear up here, and the game of his way on it (never at the door of the house: job.ts → sliceLine)
           if (L && L.word === 'saying') L.word = 'over'
-          if (L && mm && L.t0 !== null && L.word === 'owed' && inG && !filmRef.current && !pgRef.current && !pgStood.current && !callRef.current && shellRef.current.screen === 'playing') {
+          if (L && L.t0 !== null && L.rail === null) L.rail = sim.t
+          if (L && mm && L.rail !== null && sim.t - L.rail >= SEES_IT && L.word === 'owed' && inG && !filmRef.current && !pgRef.current && !pgStood.current && !callRef.current && shellRef.current.screen === 'playing') {
             const own = pl.state.flags[`act:${mid}`] ? null : wayAct(mm, way)?.act ?? null
             if (L.line) { L.word = 'saying'; besideRef.current = stayBeside(besideRef.current, run, L.line.who, 0); openTalkRef.current(L.line.who, L.line.say) }
             else { L.word = 'over'; if (own) callFor(own, mid) } }

@@ -52,6 +52,8 @@ export function sliceMatch(s: Slice): Timeline {
   const g = s.goal !== undefined && s.from !== null ? [ev('goal', s.from + s.goal)] : []
   return {events: [...g, ev('half', HALF), ev('end', END)].sort((a, b) => a.t - b.t), seconds: END, ours: 0, theirs: 0, certain: false, us: null, order: 'result', long: 'ninety'}
 }
+/** he is at the rail this long, and has seen the grass, before anybody says a word in his ear (seconds) */
+export const SEES_IT = 1.8
 /** how long before his place the game is already on in front of him, and how it waits for one who takes his time on the steps */
 export const LEAD = 14
 /** the second of the match clock as he comes: `t` seconds since he came through the gate (it never runs past the moment that is his) */

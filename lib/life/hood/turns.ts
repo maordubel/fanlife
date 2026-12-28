@@ -16,7 +16,8 @@ export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 't
   // what the match asks him, on the step he stands on (stand-turns.ts)
   'hta-sixteen-years': 'turn-kick', 'hta-how-many': 'turn-word', 'hta-two-gates': 'turn-ends', 'pao-first-to-see': 'turn-tall', 'pao-dads-seat': 'turn-rows', 'pao-other-side': 'turn-coat', 'pao-first-look': 'turn-rise', 'pao-same-coat': 'turn-button',
   // the small moments of a matchday, inside their piece of a match (story/slice.ts)
-  'md05-kickoff': 'turn-hat', 'md03-warmup': 'turn-stray', 'md08-goal': 'turn-saw', 'md11-halftime': 'turn-loo', 'md07-flag': 'turn-cough', 'md16-whistle': 'turn-next', 'md14-three-rows': 'turn-early', 'ul01-wrong-song': 'turn-wave'}
+  'md05-kickoff': 'turn-hat', 'md03-warmup': 'turn-stray', 'md08-goal': 'turn-saw', 'md11-halftime': 'turn-loo', 'md07-flag': 'turn-cough', 'md16-whistle': 'turn-next', 'md14-three-rows': 'turn-early', 'ul01-wrong-song': 'turn-wave',
+  'md13-board': 'turn-board', 'md15-last-stretch': 'turn-stay', 'md04-response': 'turn-clap', 'md06-run': 'turn-run', 'md09-argument': 'turn-version', 'md10-other-end': 'turn-song', 'md12-back': 'turn-kept', 'md17-photo': 'turn-photo'}
 /** those of the street and the flat, which look for ground of their own (turnRoom) */
 export type StreetTurnId = Exclude<TurnFilmId, StandTurnId>
 export const STREET_TURN_IDS: readonly StreetTurnId[] = ['turn-ball', 'turn-jam', 'turn-count', 'turn-left', 'turn-loaf', 'turn-news', 'turn-drawer', 'turn-lace', 'turn-note', 'turn-stare', 'turn-small', 'turn-two', 'turn-window', 'turn-stub', 'turn-hook', 'turn-queue', 'turn-wire', 'turn-gold', 'turn-swap', 'turn-sheet', 'turn-last']
