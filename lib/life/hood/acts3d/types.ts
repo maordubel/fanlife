@@ -23,12 +23,13 @@ import type {AerialScene} from './aerial'
 import type {WindScene} from './wind'
 import type {LiftScene} from './lift'
 import type {PapersScene} from './papers'
+import type {FoggedScene} from './fogged'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
 export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus' | 'rally' | 'caps' | 'moves' | 'roof' | PlugKind
 /** the acts entered as one file each (`plug.ts`) */
-export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'square' | 'aerial' | 'wind' | 'lift' | 'papers'
+export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'square' | 'aerial' | 'wind' | 'lift' | 'papers' | 'fogged'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -41,6 +42,8 @@ export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | '
   /** his hands are laid flat on what they reach (a table, a counter), palms down; `under`: they are under what he carries, palms up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
   /** this hand of his is in somebody's; the grown one's is `over` */ joins?: {hand: 'r' | 'l'; over: boolean}
   grip?: number
+  /** the one finger of this hand is out, and it is the TIP of it that is where he reaches (a line drawn on a window) */ tip?: 'r' | 'l'
+  /** where his head is turned while his body stays as it is, radians, the way `face` is counted */ lookY?: number
   /** on a bicycle of his own size: the turn of the pedals (wheels.ts) and how hard he pushes; his hands are on the grips unless they reach */ cycle?: {crank: number; push: number}
   /** on a saddle (the riders of the convoy) */
   sit?: boolean}
@@ -127,7 +130,7 @@ export type RallyScene = {k: 'rally'; ball: L3; due: {u: number; k: number; mine
 export type CapsScene = {k: 'caps'; caps: readonly {u: number; v: number; yaw: number; mine: boolean; out: boolean; counts: boolean}[]; left: [number, number]; ready: {u: number; v: number; mine: boolean} | null; line: {from: L3; a: number; len: number; p: number} | null; patches: readonly {k: 'sand' | 'wet'; u: number; v: number; r: number}[]; best: {u: number; v: number; mine: boolean; gap: number} | null; look: boolean; score: [number, number]}
 /** the give and go (moves.ts) */
 export type MovesScene = {k: 'moves'; /** on the neighbourhood court itself: its own goal, lines and fence, nothing of the yard's */ court?: true; ball: L3; path: readonly L3[]; spot: {u: number; v: number; k: number} | null; mine: boolean; left: number; goalV: number; postU: number; net: {u: number; y: number; k: number} | null}
-export type ArenaScene = PapersScene | LiftScene | WindScene | SquareScene | AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+export type ArenaScene = FoggedScene | PapersScene | LiftScene | WindScene | SquareScene | AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
