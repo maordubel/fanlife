@@ -56,8 +56,9 @@ const BALL_R = 0.11, MUM = 1.66
 const SHOTS = {
   /* the ball that was taken */
   // after him: he is twice as big, and he goes
-  'turn-ball/back-with-me': done('turn-ball', 1.9, (p, k, g) => { const u = dir(g.H, p.other), go = ease((k - 0.15) / 0.85), at = add(g.H, u, 1.7 * go), o = add(p.other, dir(g.H, p.other), 1.5 * k)
-    return {hero: does(p.hero, {speed: k > 0.15 ? 2.6 : 0, mood: 'neutral', bend: 0.12, look: at3(o, 1.2)}, {...at, face: round(p.hero.face, faceTo(g.H, o), ease(k / 0.2))}), other: does(p.other, {speed: 1.9}, o)} }, {cue: 'step'}),
+  'turn-ball/back-with-me': done('turn-ball', 1.9, (p, k, g) => { const u = dir(g.H, p.other), go = ease((k - 0.15) / 0.85), at = add(g.H, u, 1.7 * go), o = add(p.other, dir(g.H, p.other), 1.5 * k), T = tallOf(g), q = add(add(at, u, -1.9), g.a, 0.45)
+    // (the lens goes with him: he is what the answer is about, not the boy he leaves behind)
+    return {cam: swing(p.cam, {x: q.x, y: 1.12 * T, z: q.z, lx: at.x + u.x * 1.2, ly: 0.66 * T, lz: at.z + u.z * 1.2, fov: g.tall ? 58 : 44}, k / 0.7), hero: does(p.hero, {speed: k > 0.15 ? 2.6 : 0, mood: 'neutral', bend: 0.12, look: at3(o, 1.2)}, {...at, face: round(p.hero.face, faceTo(g.H, o), ease(k / 0.2))}), other: does(p.other, {speed: 1.9}, o)} }, {cue: 'step'}),
   // he does not run: he looks at the left foot, and he has it
   'turn-ball/his-left-foot': done('turn-ball', 2.3, (p, k, g) => ({cam: swing(p.cam, face1(g, g.d, 1.0, (g.a.x * -g.d.z + g.a.z * g.d.x > 0 ? 1 : -1) * 1.1), k / 0.62), hero: does(p.hero, {mood: k > 0.6 ? 'smile' : 'neutral', bend: 0.2 * ease(k / 0.4), look: at3(add(p.other, dir(p.other, g.H), 0.2), 0.12)}, {face: round(p.hero.face, faceTo(g.H, p.other), ease(k / 0.3))})})),
   // the orange one comes to him, low, off the ground once
@@ -71,8 +72,9 @@ const SHOTS = {
     return {cam: swing(p.cam, {x: q.x, y: 1.25 * T, z: q.z, lx: l.x, ly: 0.7 * T, lz: l.z, fov: g.tall ? 58 : 44}, k / 0.8), hero: does(p.hero, {mood: 'neutral', speed: k > 0.2 ? 3 : 0, bend: 0.1, lookDown: 0}, {...add(g.H, u, 1.8 * go), face: round(p.hero.face, Math.atan2(u.x, u.z), ease(k / 0.25))})} }, {cue: 'step', open: true}),
   // the neighbour has come up beside him: he looks up, and a hand goes into a hand
   'turn-jam/ask': done('turn-jam', 2.3, (p, k, g) => { const T = tallOf(g), N = add(add(g.H, g.a, 0.62), g.d, mix(-1.9, 0.06, ease(k / 0.45))), turn = faceTo(g.H, N), e = ease((k - 0.45) / 0.3), mid = add(add(g.H, g.a, 0.32), g.d, 0.12)
-    return {cam: swing(p.cam, wide(g, 1.7, -0.5, 1.35, 0.6, 0.86 * T, 58), k / 0.5), hero: does(p.hero, {mood: k > 0.6 ? 'smile' : 'worried', lookDown: 0, look: at3(N, 1.6), speak: k > 0.3 && k < 0.55 ? 0.8 : 0, [handOn(g) ? 'handR' : 'handL']: at3(mid, mix(0.45 * T, 0.72, e))}, {face: round(p.hero.face, turn, 0.7 * ease(k / 0.4))}),
-      more: [...p.more, {who: 'neighbour', ...N, face: Math.atan2(g.d.x, g.d.z) - (handOn(g) ? -1 : 1) * 0.5 * ease(k / 0.5), pose: {speed: k < 0.43 ? 1.8 : 0, mood: 'warm', look: at3(g.H, 0.9 * T), [handOn(g) ? 'handL' : 'handR']: e > 0 ? at3(mid, mix(0.8, 0.74, e)) : null, grip: 0.5}}]} }, {open: true}),
+    const eye = add(add(g.H, g.d, -2.0), g.a, 0.1), l = add(add(g.H, g.d, 0.4), g.a, 0.34)
+    return {cam: swing(p.cam, {x: eye.x, y: 1.2, z: eye.z, lx: l.x, ly: 0.98, lz: l.z, fov: g.tall ? 60 : 46}, k / 0.5), hero: does(p.hero, {mood: k > 0.6 ? 'smile' : 'worried', lookDown: 0, look: at3(N, 1.6), speak: k > 0.3 && k < 0.55 ? 0.8 : 0, [handOn(g) ? 'handR' : 'handL']: at3(mid, mix(0.45 * T, 0.86, e))}, {face: round(p.hero.face, turn, 0.7 * ease(k / 0.4))}),
+      more: [...p.more, {who: 'neighbour', ...N, face: Math.atan2(g.d.x, g.d.z) - (handOn(g) ? -1 : 1) * 0.5 * ease(k / 0.5), pose: {speed: k < 0.43 ? 1.8 : 0, mood: 'warm', look: at3(g.H, 0.9 * T), [handOn(g) ? 'handL' : 'handR']: e > 0 ? at3(mid, mix(0.8, 0.88, e)) : null, grip: 0.5}}]} }, {open: true}),
 
   /* nineteen */
   'turn-count/dad': done('turn-count', 1.7, (p, k, g) => { const e = ease(k / 0.6); return {cam: swing(p.cam, face1(g, {x: g.a.x * 0.98 + g.d.x * 0.18, z: g.a.z * 0.98 + g.d.z * 0.18}, 1.95, 0, 46), k / 0.6), thing: null, hero: does(p.hero, {kneel: 1 - e, mood: 'neutral', look: null, lookDown: -0.05, handL: e > 0.35 ? null : p.hero.pose.handL, handR: e > 0.35 ? null : p.hero.pose.handR, grip: 1})} }, {cue: 'coin'}),

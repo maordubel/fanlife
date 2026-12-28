@@ -157,6 +157,8 @@ export type Troupe = {
   unseen(on: boolean): void
   /** his look is on its way, or waits for a moment nobody sees */
   coming(fig: THREE.Object3D): boolean
+  /** a body of his own stands there, not the plain figure that keeps his place */
+  here(fig: THREE.Object3D): boolean
   /** the lens cut: every look that is waiting goes on in this frame */
   cut(): void
   /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
@@ -917,6 +919,7 @@ export function createTroupe(x: {/** he is among the people of a stand */ crowde
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
+    here(fig) { const h = humanOf(fig); return !h || !!h.model },
     coming(fig) { const h = humanOf(fig); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
     cut() { cutNow = true },
     async dressing(fig) { const only = fig ? humanOf(fig) : null

@@ -201,7 +201,9 @@ export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
  * Where it happens: ahead of him, else to a side of him, with ground under everybody in it and for the lens behind or beside him.
  * Null: nowhere here (a doorway), and then the turn is told as it was.
  */
-export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: number, z: number) => boolean): {at: V; toward: V} | null {
+/** where the lens stands at home (ahead of him, to its side), and it sees them past the chairs: nothing stands on the line between */
+const HOME_LENS: readonly (readonly [number, number])[] = [[0.1, 1.5], [-1, 1.3]]
+export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: number, z: number) => boolean, /** a first choice of ground: where nothing of the room is in the picture's way */ seen = false): {at: V; toward: V} | null {
   const need = TURN_ROOM[id], all = (o: V, u: V, n: readonly number[]) => n.every(q => { const p = add(o, u, q); return stands(p.x, p.z) })
   for (const turn of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, Math.PI]) {
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}
@@ -217,7 +219,8 @@ export function turnRoom(id: TurnFilmId, hero: V, heading: number, stands: (x: n
         'turn-ball': () => all(add(hero, d, 0.5), a, [1, 2, 3.1]) && all(behind, a, [0.42]) && all(add(hero, d, 0.9), a, [1.3]),
         'turn-jam': () => over() && all(hero, a, [-1.6, -0.8, 0.8, 1.6]) && all(add(hero, d, 1.6), a, [-1.6, 1.6]),
         'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5])}
-      if ((fits[id] ?? over)()) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
+      const past = () => HOME_LENS.every(([u, s]) => [0.2, 0.4, 0.6, 0.8, 1].every(k => { const p = add(add(hero, d, mix(0.5, u, k)), a, s * k); return stands(p.x, p.z) }))
+      if ((fits[id] ?? over)() && (!seen || !TURN_HOME.includes(id) || past())) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
   }
   return null
 }

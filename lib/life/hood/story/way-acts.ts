@@ -205,7 +205,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'fen-busy-line': {tune: ['radio-dial'], 'own-up': ['phone-call', 'three-yeses']},
   // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the ball
   // on the school wall that cools the two of them down, and asking at home before the paint
-  'open-wall': {watch: ['four-sightlines', 'spot-the-shirt', 'chalk-goal']},
+  'open-wall': {watch: ['chalk-goal', 'four-sightlines', 'spot-the-shirt']},
   'm11-wall': {cool: ['penalty-wall', 'tile-flick']},
   'home-red-wall': {'ask-first': ['three-yeses', 'phone-call', 'pocket-check']},
   'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},

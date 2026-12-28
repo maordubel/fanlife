@@ -33,7 +33,7 @@ export const CHAPTERS: readonly Chapter[] = [
     turn: [{id: 'back-with-me', fx: [{bond: 'mate', n: 1}, sf('OPEN', 'recovered')]}, {id: 'his-left-foot', fx: [sf('OPEN', 'amit-clue'), lean('yard')]}, {id: 'with-efi', fx: [sf('OPEN', 'hall-invite'), lean('hall')]}],
     close: null, converge: talk('mate', s('open-wall', 'end')),
     aftermath: [{keep: 'yard-debut'}, {bond: 'mate', n: 1}, promise('second-half', 'kept', ['promise:second-half', 'made'])],
-    acts: {[s('open-wall', 'pass')]: 'first-touch', [s('open-wall', 'shoot')]: 'first-touch'}},
+    acts: {[s('open-wall', 'pass')]: 'first-touch', [s('open-wall', 'shoot')]: 'street-football'}},
   /* F01 — the drawer that is not his */
   {id: 'f01-drawer', scenes: ['F01-S1', 'F01-S2', 'F01-S3'], age: 7, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'open-wall', mood: 'slow', verbs: ['who-was-there'], fail: 'none',
     ways: [

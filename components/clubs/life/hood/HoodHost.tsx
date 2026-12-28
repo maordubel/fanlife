@@ -621,7 +621,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   // MISSED IT (story/miss.ts): the life as it stood before the decision now being played, the card when it slipped, and the rest of the ending it holds back
   const missRef = useRef<MissSnap | null>(null), [missFail, setMissFail] = useState<Fail | null>(null), missLand = useRef<((witness: boolean) => void) | null>(null)
-  const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string; seen?: boolean}[]; /** lines said inside a shot */ says?: {at: number; say: string}[]; /** seconds its first picture has waited */ held?: number; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{/** the paper film that plays, and the two years on its prints */ paper?: {id: PaperId; from: string; to: string; year: number | null} | null; title: string | null} | null>(null)
+  const filmRef = useRef<{/** the stage holds it while a body of it is not here yet */ wait?: {on: boolean}; id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string; seen?: boolean}[]; /** lines said inside a shot */ says?: {at: number; say: string}[]; /** seconds its first picture has waited */ held?: number; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{/** the paper film that plays, and the two years on its prints */ paper?: {id: PaperId; from: string; to: string; year: number | null} | null; title: string | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
   // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
   const way = useMemo<Way>(() => hoodWay(level), [level])
@@ -1481,13 +1481,17 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // (his own flat is no part of the street, though a body may stand in both: a boy of the street stood inside the wall, 28.12.2026)
     const home = level.hood?.home, inside = (x: number, z: number) => !!home && roomAt(home, x, z) !== null, at = inside(here.x, here.z)
     const ground = (x: number, z: number) => openGround(level, x, z) && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))
-    // (and nobody of the street, at a table or on his way, stands between the lens and them; where there is no such place, the ground will do)
-    const by = level.hood!.people.filter(q => (!id || q.id !== filmWith(id)) && !(id === 'turn-jam' && q.id === 'neighbour')), clear = (x: number, z: number) => ground(x, z) && !by.some(q => Math.hypot(q.x - x, q.z - z) < 0.8)
-    const room = id && filmCan() && TURN_HOME.includes(id) === at ? turnRoom(id, here, run.sim.heading, clear) ?? turnRoom(id, here, run.sim.heading, ground) : null
+    // (and nobody of the street, and no table of it, stands between the lens and them. Where he stands may be a doorway: then
+    // it is a few steps from it, on ground he could have walked to; and where nothing is clear, the ground will do)
+    const by = level.hood!.people.filter(q => (!id || q.id !== filmWith(id)) && !(id === 'turn-jam' && q.id === 'neighbour')), seats = level.hood?.city?.seats, tables = at || !seats ? [] : [...seats.cafes, ...seats.beach], idle = at ? [] : level.standers.filter(q => !q.hidden && Math.hypot(q.x - here.x, q.z - here.z) < 9)
+    const clear = (x: number, z: number) => ground(x, z) && !by.some(q => Math.hypot(q.x - x, q.z - z) < 0.8) && !idle.some(q => Math.hypot(q.x - x, q.z - z) < 0.6) && !tables.some(q => Math.hypot(q.x - x, q.z - z) < 1)
+    const near = [here, ...[1.2, 2.2, 3.2].flatMap(r => [0, 1, 2, 3, 4, 5, 6, 7].map(k => ({x: here.x + r * Math.cos(k * Math.PI / 4), z: here.z + r * Math.sin(k * Math.PI / 4)})))].filter((q, k) => !k || [0.33, 0.66, 1].every(n => openGround(level, here.x + (q.x - here.x) * n, here.z + (q.z - here.z) * n) && (at || n < 1 || ground(q.x, q.z))))
+    let spot = here, room: ReturnType<typeof turnRoom> = null
+    if (id && filmCan() && TURN_HOME.includes(id) === at) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, run.sim.heading, stands, seen); if (room) { spot = q; break } } if (room) break }
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
-    setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0
-    filmRef.current = {id, t: 0, world: {won, hero: here, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+    setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
+    filmRef.current = {id, t: 0, world: {won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
     leadRead.current = filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm, w])
@@ -1674,6 +1678,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     startFilm()
   }, [startFilm, level, club, setPlay, persist])
   playBridgeRef.current = playBridge
+  // the pictures kept for one moment, asked for by the test page (kept-shots.ts): which of them it is, the life decides
+  useEffect(() => { if (probe) (window as unknown as {__hoodKept?: unknown}).__hoodKept = (what: 'goal' | 'stand') => { const st = level.hood?.stand, sim = runRef.current?.sim; if (!st || !sim) return null
+    sim.x = (st.tunnel.x0 + st.tunnel.x1) / 2; sim.z = what === 'goal' ? st.walkway.z0 + 0.5 : st.tunnel.z0 + 0.5; sim.heading = Math.PI; sim.vx = 0; sim.vz = 0
+    if (what === 'goal') playFilm('the-goal', null); else playBridge({id: 'street-to-stand'}); return filmRef.current?.world.pair ?? filmRef.current?.world.sky ?? null } }, [probe, level, playFilm, playBridge])
   /** A THING COMES INTO HIS LIFE (reveal.ts): a sound and the stamp, once per thing in a life. The game does not stop for it (owner, 27.12.2026) */
   const comesIn = useCallback((id: RevealId) => {
     const cur = playRef.current.state
@@ -3248,6 +3256,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // (the opening's ground is full of people: the two of them wait in the passage until they stand there, and on a line too slow for it the life simply opens)
         if (fm.id === 'first-time' && fm.t === 0 && (stageRef.current?.peopled() ?? 0) < 2 && (fm.held = (fm.held ?? 0) + real) < 12) { /* held */ }
         else if (fm.id === 'first-time' && fm.t === 0 && !stageRef.current?.peopled()) { endFilmRef.current(); return }
+        else if (fm.wait?.on) { /* whoever is in it is still being dressed (stage.ts): the picture waits for them */ }
         else fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
         { const sc = filmScoreAt(fm.id, fm.t, fm.world.touched); if (!sc && filmHasScore(fm.id)) soundRef.current?.music(null, 0, 0.12)
@@ -3255,6 +3264,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) { const c = fm.cues.shift()!; cue(c.cue, c.seen) }
         while (fm.says?.length && fm.says[0]!.at <= fm.t) narrate(fm.says.shift()!.say)
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)
+        fr.wait = fm.wait ??= {on: false}
         if (fm.held && fm.t === 0) for (const a of [fr.hero, ...fr.cast]) a.pose = {...a.pose, speed: 0}
         fm.frame = fr
         if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; if (fr.fx?.say) narrate(fr.fx.say); setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot), touch: fm.id === 'first-time' && !!TOUCHES[fr.shot]}) }

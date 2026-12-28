@@ -32,7 +32,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
   ...HANDS_WORDS,
   ...VARIANT_WORDS,
   'story.script.kicker': 'From the screenplay',
-  ...ch('open-radio', {title: 'The voice in the rain', offer: '“The whole street’s got the match. We’ve got rain. You’ve got the only free arm in the house.”', again: '“The chair’s at the window. He’s drowning in there!”', done: '“Keep that arm. We’ll be needing it.”',
+  ...ch('open-radio', {title: 'The voice in the rain', offer: '“The whole street’s got the match. We’ve got static. You’ve got the only free arm in the house.”', again: '“The chair’s at the window. He’s drowning in there!”', done: '“Keep that arm. We’ll be needing it.”',
     a: {aerial: 'Hold the aerial for him', sill: 'Reach for the window'},
     c: 'Your arm is shaking, and the match isn’t over.', cc: {higher: 'Hold it to the end', 'mum-holds': 'Hand it to Mum and sit by Dad', 'save-it': 'Go down to the others. He’ll save you the rest'},
     after: 'You were six. The first match of your life was a voice, and you held it up.',

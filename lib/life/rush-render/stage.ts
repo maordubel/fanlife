@@ -1242,6 +1242,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     __hoodPlaces: () => placesDress?.probe() ?? null })
   const seeThrough: THREE.Object3D[] = []
   /** an act's place is up before its people are shown: which act, how long is left to wait, frames it has been whole */
+  let filmWaits: {on: boolean} | null = null, filmWait = 0, filmCalm = false
   let setOf = '', setWait = 0, setHim = 0, setCalm = 0, setRoot: THREE.Object3D | null = null
   /** something of the act's set is still being compiled off the camera (or none of it is there yet) */
   const setHalf = (): boolean => { let half = false, any = false; (setRoot ??= scene.getObjectByName('acts3d') ?? null)?.traverseVisible(o => { if ((o as THREE.Mesh).isMesh) { any = true; if (!o.layers.isEnabled(0)) half = true } }); return half || !any }
@@ -2400,6 +2401,13 @@ export function createStage(o: {/** the whole street is too much for this comput
         named.set(c.who, g) }
       if (troupe) for (const c of film.cast) summon(c.who)
       for (const c of film.cast) { const f = named.get(c.who); if (f) { f.visible = true; act(f, c, false) } }
+      // nobody stands in a film in a body that is not his: the plain figure stood where his mother should be, arms out, for a breath
+      // (28.12.2026). Whoever is not here yet is not shown, and the film waits for them: three seconds of it, and then it goes on
+      if (film.wait && troupe) { if (film.wait !== filmWaits) { filmWaits = film.wait; filmWait = 3; filmCalm = false }
+        let late = false
+        for (const c of film.cast) { const f = named.get(c.who); if (f && filmWait > 0 && (!troupe.here(f) || (!filmCalm && troupe.coming(f)))) { late = true; f.visible = false } }
+        if (late) filmWait -= dt; else filmCalm = true
+        film.wait.on = late && filmWait > 0 }
       if (filmKid) (filmKid.userData as FigureData).scarf?.forEach(o => { o.visible = film.kidScarf !== false })
     } else if (af && arena) {
       // an act in the street (acts3d): he and the street's people it casts stand, move and feel what the act's frame says
