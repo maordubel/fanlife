@@ -1,5 +1,5 @@
 /* LIFE · a thing's home shown once (FirstGuide.tsx): everything but the button in hand steps back */
-.guide { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.guide { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .on { position: absolute; inset: 0; border: 0; background: transparent; pointer-events: auto; touch-action: manipulation; }
 /* (a rectangle measured on the screen: physical edges on purpose) */
 .ring { position: absolute; border-radius: var(--r-5); border: 3px solid var(--lg-cream); outline: 200vmax solid color-mix(in srgb, var(--life-scene-black) 58%, transparent); pointer-events: none; transition: left var(--m-move) var(--e-out), top var(--m-move) var(--e-out), width var(--m-move) var(--e-out), height var(--m-move) var(--e-out); }

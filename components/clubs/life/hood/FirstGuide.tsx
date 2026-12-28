@@ -38,7 +38,7 @@ export function FirstGuide({id, screen, w, onEnd, onTick}: {id: GuideId; screen:
   // (he went somewhere else by himself: he does not need to be shown)
   useEffect(() => { if (screen === step.on) return; const h = window.setTimeout(leave, 1800); return () => window.clearTimeout(h) }, [screen, step, leave])
   const low = !!box && box.y + box.h / 2 > window.innerHeight * 0.55
-  return <div className={css.guide} data-life="hood-first-guide" data-guide={id} data-step={ix} role="dialog" aria-label={w(step.line)} dir={langDir(screenLang())}>
+  return <div className={`${css.guide} z-[90]`} data-life="hood-first-guide" data-guide={id} data-step={ix} role="dialog" aria-label={w(step.line)} dir={langDir(screenLang())}>
     <button type="button" className={css.on} aria-label={w('hood.film.go')} onClick={() => onRef.current()} />
     {box && <i className={css.ring} data-press={press || undefined} aria-hidden="true" style={{left: box.x - PAD, top: box.y - PAD, width: box.w + PAD * 2, height: box.h + PAD * 2}} />}
     {box && step.press && <svg className={css.hand} data-press={press || undefined} aria-hidden="true" viewBox="0 0 48 56" style={{left: box.x + box.w / 2, top: box.y + box.h / 2}}><path d="M17 5a5 5 0 0 1 10 0v19l2.500-.600a4.500 4.500 0 0 1 5.400 2.600 4.500 4.500 0 0 1 6.500 3 4.300 4.300 0 0 1 4.600 4.300V40c0 9-6 15-15 15h-3c-6 0-9.500-2.600-12.500-7L4.500 34.500c-3-4.500 2.500-9 6.300-5.600L17 34Z" /></svg>}
