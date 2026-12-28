@@ -15,7 +15,7 @@ import {buildHall} from '@/lib/life/rush-render/look/hallBowl'
 
 const RED = '#c8102e', WHITE = '#f7f4ee'
 type Key = {t: number; p: Pose}
-export type Who = {name: string; cast: CastId; height: number; look?: string; lead?: string; kit?: string; top?: string; child?: boolean; scarf?: boolean; grey?: boolean; rank?: number; at?: [number, number, number]; turn?: number; phase?: number; pose: Pose | Key[]; on?: string; sit?: [number, number, number]}
+export type Who = {name: string; cast: CastId; height: number; look?: string; lead?: string; kit?: string; top?: string; child?: boolean; scarf?: boolean; grey?: boolean; rank?: number; at?: [number, number, number]; turn?: number; phase?: number; pose: Pose | Key[]; on?: string; sit?: [number, number, number]; face?: Record<string, number>; aim?: Record<string, [number, number, number]>; sway?: number}
 export type Ask = {people?: Who[]; frames?: number; fps?: number; warm?: number; year?: number; set?: 'bloomfield-old' | 'hall' | null; setYear?: number; hallShot?: string}
 
 /* ───────── writing out ───────── */
@@ -41,6 +41,20 @@ function uvs(g: T.BufferGeometry, t: T.Texture | null | undefined) {
   for (let i = 0; i < a.count; i++) { v.set(a.getX(i), a.getY(i)); if (t) { v.applyMatrix3(t.matrix); if (!t.flipY) v.y = 1 - v.y } o[i * 2] = v.x; o[i * 2 + 1] = v.y }
   return put(o)
 }
+/** What a material's own shader makes of its surface (a drawn face laid on a head, a crest on a shirt, the wear of a cloth), read
+ *  back as a picture in the mesh's own uv: Blender has the light, the game has the look. */
+const baked = new Map<string, string>()
+function bake(gl: T.WebGLRenderer, m: T.Mesh, size: number): string | null {
+  const src = m.material as T.MeshStandardMaterial, g = m.geometry; if (Array.isArray(m.material) || !g.attributes.uv || !(src.map && src.name) || src.onBeforeCompile.toString().length < 41 || /groom|hair|lashes|mouth|wisp|brows|beard|moustache/i.test(src.name) || !/Standard|Physical/.test(src.type)) return null
+  const t0 = performance.now(), key = src.uuid + g.uuid; if (baked.has(key)) return baked.get(key)!
+  const c = src.clone(), old = src.onBeforeCompile, off = {value: new T.Vector2()}, say = src.customProgramCacheKey.bind(src); c.side = T.DoubleSide; c.transparent = false; c.alphaTest = 0; c.depthTest = c.depthWrite = false; c.fog = false; c.toneMapped = false
+  c.customProgramCacheKey = () => 'bake|' + say()
+  c.onBeforeCompile = (sh, r) => { old.call(src, sh, r); sh.uniforms.uOff = off; sh.vertexShader = 'uniform vec2 uOff;\n' + sh.vertexShader.replace(/}\s*$/, ' gl_Position = vec4(uv * 2. - 1. + uOff, 0., 1.);\n}'); if (!/attribute vec2 uv\b/.test(sh.vertexShader)) { /* three declares it */ } sh.fragmentShader = sh.fragmentShader.replace(/}\s*$/, ' { vec3 k = clamp(diffuseColor.rgb, 0., 1.); gl_FragColor = vec4(mix(k * 12.92, 1.055 * pow(k, vec3(1. / 2.4)) - .055, step(.0031308, k)), 1.); }\n}') }
+  const rt = new T.WebGLRenderTarget(size, size, {depthBuffer: false}), s = new T.Scene(), q = new T.Mesh(g, c), cam = new T.PerspectiveCamera(); q.frustumCulled = false; s.add(q, new T.DirectionalLight()); const auto = gl.autoClear; gl.setRenderTarget(rt); gl.setClearColor(0x808080, 1); gl.clear(); gl.autoClear = false
+  for (const w of [6, 3, 1.5, 0]) for (const [x, y] of w ? [[1, 0], [-1, 0], [0, 1], [0, -1]] as const : [[0, 0]] as const) { off.value.set(x * w * 2 / size, y * w * 2 / size); gl.render(s, cam) }
+  const t1 = performance.now(), px = new Uint8Array(size * size * 4), im = new ImageData(size, size); gl.readRenderTargetPixels(rt, 0, 0, size, size, px); for (let y = 0; y < size; y++) im.data.set(px.subarray(y * size * 4, (y + 1) * size * 4), (size - 1 - y) * size * 4)
+  gl.setRenderTarget(null); gl.autoClear = auto; rt.dispose(); const cv = document.createElement('canvas'); cv.width = cv.height = size; cv.getContext('2d')!.putImageData(im, 0, 0); const id = 'bake-' + baked.size; images.set(id, cv.toDataURL('image/png')); baked.set(key, id); console.log('image', src.name, m.name, size, Math.round(t1 - t0), Math.round(performance.now() - t1)); return id
+}
 const shown = (o: T.Object3D) => { for (let p: T.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true }
 function verts(m: T.Mesh, world: boolean): Float32Array {
   const n = m.geometry.attributes.position!.count, o = new Float32Array(n * 3), v = new T.Vector3()
@@ -59,11 +73,22 @@ function one(m: T.Mesh, group: string, skin: boolean): Mesh {
   const mat0 = (mats ? mats[0] : m.material) as T.MeshStandardMaterial
   return {name: m.name, group, n, index: put(part), uv: uvs(g, mat0.map), color: c && put(c), mat: material(m.material), groups: mats && g.groups.length > 1 ? g.groups.map(q => [q.start, q.count, material(mats[q.materialIndex ?? 0]!)]) : null, matrix: skin ? null : Array.from(m.matrixWorld.elements), inst, ic, pos: skin ? null : put(verts(m, false)), frames: [] as unknown[]}
 }
-function meshes(root: T.Object3D): T.Mesh[] { root.updateMatrixWorld(true); const l: T.Mesh[] = []; root.traverse(o => { const m = o as T.Mesh; if (m.isMesh && shown(m) && m.geometry.attributes.position && (m.material as T.Material).visible !== false) l.push(m) }); return l }
+function meshes(root: T.Object3D, all = false): T.Mesh[] { root.updateMatrixWorld(true); const l: T.Mesh[] = []; root.traverse(o => { const m = o as T.Mesh; if (m.isMesh && (all || shown(m)) && m.geometry.attributes.position && (m.material as T.Material).visible !== false) l.push(m) }); return l }
+
+/** the director's hand on top of the game's pose: a face held a little longer, a limb pointed where the lens needs it (world directions, his own facing) */
+const NEXT: Record<string, string> = {upperarm: 'lowerarm', lowerarm: 'hand', thigh: 'calf', calf: 'foot', hand: 'middle_01'}
+function touch(f: T.Object3D, w: Who, t: number) {
+  if (w.face) f.traverse(o => { const m = o as T.Mesh; if (m.morphTargetDictionary && m.morphTargetInfluences) for (const [k, v] of Object.entries(w.face!)) for (const n of [k, k + '_L', k + '_R', k + 'Left', k + 'Right']) { const i = m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = v } })
+  if (!w.aim) return
+  const by: Record<string, T.Object3D> = {}; f.traverse(o => { by[o.name] ??= o }); const a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3(), q = new T.Quaternion(), p = new T.Quaternion(), fq = f.getWorldQuaternion(new T.Quaternion())
+  for (const [k, v] of Object.entries(w.aim)) { const s = k.slice(-1), n = k.slice(0, -2), bone = by[k], next = by[`${NEXT[n]}_${s}`]; if (!bone || !next) { console.log('no bone', k); continue }
+    bone.getWorldPosition(a); next.getWorldPosition(b); b.sub(a).normalize(); const sw = (w.sway ?? 0) * Math.sin(t * 6.2); d.set(v[0] + sw, v[1], v[2]).normalize().applyQuaternion(fq); q.setFromUnitVectors(b, d); bone.getWorldQuaternion(p); q.multiply(p); bone.parent!.getWorldQuaternion(p); bone.quaternion.copy(p.invert().multiply(q)); bone.updateMatrixWorld(true) }
+}
+const handOf = (f: T.Object3D, s: string) => { let h: T.Object3D | null = null; f.traverse(o => { if (o.name === 'middle_01_' + s) h ??= o }); return h ? (h as T.Object3D).getWorldPosition(new T.Vector3()).toArray() : null }
 
 async function dump(o: Ask) {
-  chunks.length = 0; at = 0; images.clear()
-  const out: Mesh[] = [], F = o.frames ?? 1, fps = o.fps ?? 30, scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 0.56, 0.05, 80); cam.position.set(0, 1.5, 4); cam.lookAt(0, 1.2, 0); scene.add(cam)
+  chunks.length = 0; at = 0; images.clear(); baked.clear()
+  const hands: Record<string, unknown[]> = {}, out: Mesh[] = [], F = o.frames ?? 1, fps = o.fps ?? 30, scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 0.56, 0.05, 80); cam.position.set(0, 1.5, 4); cam.lookAt(0, 1.2, 0); scene.add(cam)
   const c = document.createElement('canvas'), gl = new T.WebGLRenderer({canvas: c}); gl.setSize(64, 64)
   if (o.set === 'bloomfield-old') {
     const kept: {dispose(): void}[] = [], bowl = oldBowl({scene, plan: standPlan(-60), lite: false, night: true, colours: ['#c8102e', '#ffffff'], keep: <X extends {dispose(): void}>(x: X) => { kept.push(x); return x }} as unknown as Parameters<typeof oldBowl>[0])
@@ -80,7 +105,7 @@ async function dump(o: Ask) {
   }
   const who = o.people ?? []
   if (who.length) {
-    const troupe = createTroupe({max: who.length + 4, lite: false, year: () => o.year ?? 1995, streetLight: false, expressive: true, cloth: (h: string) => clubCloth(h, RED, () => false)} as never), cloths = createCloths({lite: false}), book = await loadKitBook('hapoel-tel-aviv'), rows = await lookIndex(), cl = {primary: '#888888', secondary: WHITE, trim: WHITE, pattern: 'plain' as const}
+    const troupe = createTroupe({max: who.length + 4, lite: false, year: () => o.year ?? 1995, streetLight: true, ownFaces: true, expressive: true, cloth: (h: string) => clubCloth(h, RED, () => false)} as never), cloths = createCloths({lite: false}), book = await loadKitBook('hapoel-tel-aviv'), rows = await lookIndex(), cl = {primary: '#888888', secondary: WHITE, trim: WHITE, pattern: 'plain' as const}
     scene.add(troupe.shadows, troupe.far)
     const figs: T.Object3D[] = []
     for (const w of who) {
@@ -93,14 +118,15 @@ async function dump(o: Ask) {
       troupe.cut(); await troupe.dressing(f)
     }
     const poseAt = (w: Who, t: number): Pose => { if (!Array.isArray(w.pose)) return w.pose; let p = w.pose[0]!.p; for (const k of w.pose) if (t >= k.t) p = k.p; return p }
-    const step = (t: number, tt: number) => { who.forEach((w, i) => { const f = figs[i]!; pose(f, {speed: 0, awake: true, busy: true, ...poseAt(w, tt)}, t + (w.phase ?? 0) * 7, 1 / fps); if (w.on) { const c = figs[who.findIndex(q => q.name === w.on)]!; c.updateMatrixWorld(true); const a = humanPoint(c, 'shoulderL', new T.Vector3()), z = humanPoint(c, 'shoulderR', new T.Vector3()); if (a && z) { const s = w.sit ?? [0, 0, 0]; f.position.set((a.x + z.x) / 2 + s[0], (a.y + z.y) / 2 + s[1], (a.z + z.z) / 2 + s[2]) } } }); troupe.update(cam.position, null, undefined, cam); scene.updateMatrixWorld(true) }
+    const step = (t: number, tt: number) => { who.forEach((w, i) => { const f = figs[i]!; pose(f, {speed: 0, awake: true, busy: true, ...poseAt(w, tt)}, t + (w.phase ?? 0) * 7, 1 / fps); if (w.on) { const c = figs[who.findIndex(q => q.name === w.on)]!; c.updateMatrixWorld(true); const a = humanPoint(c, 'shoulderL', new T.Vector3()), z = humanPoint(c, 'shoulderR', new T.Vector3()); if (a && z) { const s = w.sit ?? [0, 0, 0]; f.position.set((a.x + z.x) / 2 + s[0], (a.y + z.y) / 2 + s[1], (a.z + z.z) / 2 + s[2]) } } }); troupe.update(cam.position, null, undefined, cam); scene.updateMatrixWorld(true); who.forEach((w, i) => touch(figs[i]!, w, t)); scene.updateMatrixWorld(true) }
     let t = 0; const W = Math.round((o.warm ?? 2) * fps); for (let i = 0; i < W; i++) { step(t, -1); t += 1 / fps } gl.render(scene, cam); await new Promise(r => setTimeout(r, 800)); troupe.cut(); step(t, -1); gl.render(scene, cam)
-    const list = figs.map((f, i) => meshes(f).map(m => ({m, d: one(m, who[i]!.name, true)}))); for (const l of list) for (const x of l) out.push(x.d)
-    for (let i = 0; i < F; i++) { step(t, i / fps); t += 1 / fps; for (const l of list) for (const x of l) (x.d.frames as unknown[]).push(put(verts(x.m, true))) }
+    const list = figs.map((f, i) => meshes(f, true).map(m => { const d = one(m, who[i]!.name, true), k = shown(m) || /Head|kit_/.test(m.name) ? bake(gl, m, who[i]!.rank ? 512 : /Head|kit_shirt/.test(m.name) ? 2048 : 1024) : null; if (k) { const g = d.mat as Mesh; g.map = k; g.color = [1, 1, 1]; g.vc = false; d.color = null; d.uv = uvs(m.geometry, null) } return {m, d} }))
+    for (let i = 0; i < F; i++) { step(t, i / fps); t += 1 / fps; who.forEach((w, k) => (hands[w.name] ??= []).push([handOf(figs[k]!, 'l'), handOf(figs[k]!, 'r')])); for (const l of list) for (const x of l) (x.d.frames as unknown[]).push(shown(x.m) ? put(verts(x.m, true)) : null) }
+    for (const l of list) for (const x of l) if ((x.d.frames as unknown[]).some(Boolean)) out.push(x.d) // (a mouth is there only while it is open)
   }
   const all = new Uint8Array(at); let q = 0; for (const x of chunks) { all.set(new Uint8Array(x), q); q += x.byteLength }
   ;(window as unknown as {__bin: Uint8Array}).__bin = all
   gl.dispose()
-  return {fps, frames: F, size: at, meshes: out, images: [...images.keys()]}
+  return {fps, frames: F, size: at, hands, meshes: out, images: [...images.keys()]}
 }
 Object.assign(window, {__dump: dump, __image: (k: string) => images.get(k), __part: (a: number, b: number) => { const u = (window as unknown as {__bin: Uint8Array}).__bin.subarray(a, b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s) }, __looks: lookIndex})

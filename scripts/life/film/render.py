@@ -7,13 +7,17 @@ A = argparse.ArgumentParser(); A.add_argument('shot'); A.add_argument('dump'); A
 S = reset(samples=o.samples, scale=o.scale); D = lambda n: os.path.join(o.dump, n)
 os.makedirs(o.out, exist_ok=True); R = random.Random(7); ease = lambda x: (lambda u: u * u * (3 - 2 * u))(max(0, min(1, x)))
 
+def calm(m, p, sat, val):
+    l = p.inputs['Base Color'].links
+    if l: h = m.node_tree.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = sat; h.inputs['Value'].default_value = val; s = l[0].from_socket; m.node_tree.links.new(s, h.inputs['Color']); m.node_tree.links.new(h.outputs[0], p.inputs['Base Color'])
 def people(m, p, a, group):
     """skin that lets light in, cloth with a nap, hair with a sheen"""
     n = a['name'] or ''
     if n == 'skin' or 'face' in n:
-        p.inputs['Subsurface Weight'].default_value = .18; p.inputs['Subsurface Radius'].default_value = (.9, .35, .2); p.inputs['Subsurface Scale'].default_value = .012; p.inputs['Roughness'].default_value = .5; p.inputs['Specular IOR Level'].default_value = .42
-    elif 'hair' in n.lower() or 'brows' in n or 'moustache' in n: p.inputs['Roughness'].default_value = .42; p.inputs['Specular IOR Level'].default_value = .5
-    elif 'eyes' in n: p.inputs['Roughness'].default_value = .08; p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .03
+        calm(m, p, .8, 1.12); p.inputs['Subsurface Weight'].default_value = .14; p.inputs['Subsurface Radius'].default_value = (.9, .35, .2); p.inputs['Subsurface Scale'].default_value = .012; p.inputs['Roughness'].default_value = .5; p.inputs['Specular IOR Level'].default_value = .42
+    elif 'hair' in n.lower() or 'groom' in n.lower() or 'wisp' in n.lower() or 'brows' in n or 'moustache' in n: p.inputs['Roughness'].default_value = .62; p.inputs['Specular IOR Level'].default_value = .22
+    elif 'eyes' in n: p.inputs['Roughness'].default_value = .35; p.inputs['Coat Weight'].default_value = .35; p.inputs['Coat Roughness'].default_value = .06; p.inputs['Emission Strength'].default_value = 0
+    elif 'mouth' in n: p.inputs['Roughness'].default_value = .3; p.inputs['Coat Weight'].default_value = .4
     else:
         p.inputs['Sheen Weight'].default_value = .22; p.inputs['Sheen Roughness'].default_value = .5; p.inputs['Roughness'].default_value = max(.72, p.inputs['Roughness'].default_value)
         T = m.node_tree; N, L = T.nodes, T.links
@@ -22,12 +26,15 @@ def people(m, p, a, group):
 GREY = (.42, .40, .38)
 def older(m, p, a, group):
     people(m, p, a, group); n = (a['name'] or '').lower()
-    if group == 'dad' and ('hair' in n or 'moustache' in n or 'brows' in n):
+    if group == 'dad' and n == 'groom':
+        for l in list(p.inputs['Base Color'].links): m.node_tree.links.remove(l)
+        p.inputs['Base Color'].default_value = (.24, .235, .23, 1)
+    elif group == 'dad' and ('hair' in n or 'moustache' in n or 'brows' in n):
         for l in list(p.inputs['Base Color'].links): src = l.from_socket; m.node_tree.links.remove(l)
         p.inputs['Base Color'].default_value = (*(GREY if 'brows' not in n else (.2, .19, .18)), 1)
 def grown(m, p, a, group):
     people(m, p, a, group); n = (a['name'] or '').lower()
-    if group == 'hero' and n == 'hair': p.inputs['Base Color'].default_value = (.075, .065, .06, 1); [m.node_tree.links.remove(l) for l in list(p.inputs['Base Color'].links)]
+    if group in ('hero', 'solo') and n == 'groom': [m.node_tree.links.remove(l) for l in list(p.inputs['Base Color'].links)]; p.inputs['Base Color'].default_value = (.06, .055, .052, 1)
 
 class Crowd:
     """sixteen people, each one mesh; hundreds of places"""
@@ -102,27 +109,32 @@ def fill(C, rows, w, gap=.52, z0=-1.05, rise=.38, run=.78, y0=0.0, hole=None, ev
             x += gap * R.uniform(.9, 1.15)
 
 live = []; cam = None
+BARE = os.environ.get('BARE')
 def derby(folder, crowd, tweak, sky, mode):
     global cam
-    Q = Scene(D(folder), tweak=tweak); C = Crowd(crowd); con = flat('con', (.30, .28, .26), noise=.35); world(sky, 1)
-    box(-9, 9, -.3, 0, -.8, 3, con); terrace(14, con); fill(C, 14, 7.5, hole=None)
-    for s in (-1, 1): # who stands beside them, half out of the frame
+    Q = Scene(D(folder), tweak=tweak); C = None if BARE else Crowd(crowd); con = flat('con', (.30, .28, .26), noise=.35); world(sky, 1)
+    box(-9, 9, -.3, 0, -.8, 3, con); terrace(14, con)
+    if C: fill(C, 14, 7.5)
+    for s in (-1, 1) if C else (): # who stands beside them, half out of the frame
         C.put(s * 1.02, 0, -.12, -s * .1, 1 if s > 0 else 4); C.put(s * 1.62, 0, -.3, 0, 8 if s > 0 else 10)
-    F = Flares(); K = Smoke(); live.extend([Q, C, F, K])
-    mast(-6.5, -17, 9.5, 420); mast(6.8, -17, 9.5, 420)
-    K.card(0, 5.2, -9, 22, 9, (.55, .05, .05), .75, .1, .55); K.card(-3, 4, -5.5, 11, 6, (.75, .09, .07), .5, .14, .5); K.card(3.4, 3.4, -4, 9, 5, (.6, .06, .06), .38, .17, .45)
-    F.put(-2.7, 2.95, -3.2, 420); F.put(3.1, 3.5, -4.6, 520); F.put(-4.4, 4.1, -6.6, 520); F.put(1.3, 4.4, -7.6, 420)
-    area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 150, (1, .87, .72)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 55, (1, .3, .2)); area((0, 4.6, -2.3), (0, 1.5, 0), 2.4, 260, (.74, .86, 1))
+    F = Flares(); K = Smoke(); live.extend([x for x in (Q, C, F, K) if x])
+    mast(-6.5, -17, 9.5, 90, lamp=22); mast(6.8, -17, 9.5, 90, lamp=22)
+    K.card(0, 5.2, -9, 22, 9, (.42, .02, .025), .8, .1, .35); K.card(-3, 4, -5.5, 11, 6, (.6, .035, .03), .5, .14, .35); K.card(3.4, 3.4, -4, 9, 5, (.5, .03, .03), .34, .17, .3)
+    F.put(-2.3, 2.95, -3.2, 75); F.put(2.6, 3.5, -4.6, 95); F.put(-3.4, 4.1, -6.6, 95); F.put(1.1, 4.5, -7.6, 80)
+    area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 62, (1, .87, .72)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 26, (1, .25, .15)); area((0, 4.6, -2.3), (0, 1.5, 0), 1.6, 120, (.74, .86, 1))
     live.append(Flag(-3.6, 4.1, -4.2, 2.9, 1.9, seed=1)); live.append(Flag(2.1, 5.0, -6.2, 3.1, 2.0, seed=3.1, kind='h')); live.append(Confetti(240, ((-2.6, 2.6), (-.2, 4.4), (-2.6, 1.6)), ((.8, .78, .74), (.62, .02, .04))))
     if mode == 'pair':
-        def cam_(i, n): u = ease(i / n); camera((.12 - .1 * u, 1.42, 3.35 - .55 * u), (-.04, 1.42 + .04 * u, 0), 44, 2.4, 3.3 - .55 * u)
+        def cam_(i, n): u = ease(i / n); camera((.16 - .14 * u, 1.3 + .04 * u, 2.95 - .6 * u), (-.05, 1.62 + .02 * u, 0), 41, 2.0, 2.9 - .6 * u)
+    elif mode == 'solo':
+        def cam_(i, n): u = ease(i / n); camera((-.35 + .3 * u, 1.34 + .06 * u, 2.5 - .5 * u), (0, 1.66, 0), 41, 2.0, 2.45 - .5 * u)
     else:
-        def cam_(i, n): u = ease(i / n); camera((.45 - .5 * u, 1.55 + .1 * u, 4.0 - .55 * u), (0, 1.72, 0), 44, 2.4, 3.95 - .55 * u)
+        def cam_(i, n): u = ease(i / n); camera((.45 - .5 * u, 1.45 + .1 * u, 3.5 - .55 * u), (0, 1.92, 0), 44, 2.0, 3.45 - .55 * u)
     cam = cam_
 if o.shot == 'h1994': derby('h1994', 'crowd90', people, (.012, .018, .045), 'pair')
 elif o.shot == 'h2010': derby('h2010', 'crowd00', older, (.010, .014, .035), 'pair')
+elif o.shot == 's2026': derby('s2026', 'crowd20', grown, (.012, .016, .04), 'solo')
 elif o.shot == 'h2026': derby('h2026', 'crowd20', grown, (.012, .016, .04), 'kid')
-n = {'h1994': 126, 'h2010': 156, 'h2026': 210}[o.shot]
+n = {'h1994': 111, 'h2010': 141, 'h2026': 126, 's2026': 81}[o.shot]
 for i in range(o.a, (o.b or n), o.step):
     f = os.path.join(o.out, f'{o.shot}-{i:04d}.png')
     if os.path.exists(f): continue

@@ -76,7 +76,7 @@ class Scene:
         if not tri: return
         me = bpy.data.meshes.new(d['name'] or 'mesh'); me.vertices.add(n); me.loops.add(tri * 3); me.polygons.add(tri)
         me.loops.foreach_set('vertex_index', idx[:tri * 3]); me.polygons.foreach_set('loop_start', np.arange(tri) * 3)
-        pos = self.f(d['pos'] or d['frames'][0]).reshape(-1, 3); me.vertices.foreach_set('co', np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], 1).ravel())
+        pos = self.f(d['pos'] or next(x for x in d['frames'] if x)).reshape(-1, 3); me.vertices.foreach_set('co', np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], 1).ravel())
         me.update()
         if d['uv']: uv = self.f(d['uv']).reshape(-1, 2); me.uv_layers.new(name='uv').data.foreach_set('uv', uv[idx[:tri * 3]].ravel())
         if d['color']: c = self.f(d['color']).reshape(-1, 3); a = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([c, np.ones((n, 1), np.float32)], 1).ravel())
@@ -97,11 +97,13 @@ class Scene:
             for k in range(len(I)): obj(Matrix(I[k].T.tolist()), C[k] if C is not None else None)
         else:
             o = obj(Matrix(np.array(d['matrix']).reshape(4, 4).T.tolist()) if d['matrix'] else None)
-            if d['frames']: self.live.append((me, d['frames']))
+            if d['frames']: self.live.append((me, d['frames'], o))
             else:
                 e = o.modifiers.new('e', 'EDGE_SPLIT'); e.split_angle = math.radians(38)
     def frame(self, i):
-        for me, F in self.live:
+        for me, F, o in self.live:
+            o.hide_render = not F[i % len(F)]
+            if o.hide_render: continue
             pos = self.f(F[i % len(F)]).reshape(-1, 3); me.vertices.foreach_set('co', np.stack([pos[:, 0], -pos[:, 2], pos[:, 1]], 1).ravel()); me.update()
 
 def camera(pos, look, lens=50, fstop=None, focus=None, roll=0):
