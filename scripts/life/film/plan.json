@@ -1,4 +1,4 @@
-{"take": 3, "club": "panathinaikos", "shots": [
+{"take": 4, "people": "52339953841", "town": "52339953841", "club": "panathinaikos", "shots": [
   {"shot": "pacro", "wide": 1, "from": 0, "to": 130, "parts": 3, "scale": 75, "samples": 24},
   {"shot": "pdive", "wide": 1, "from": 0, "to": 180, "parts": 4, "scale": 75, "samples": 24},
   {"shot": "pring", "wide": 1, "from": 0, "to": 150, "parts": 3, "scale": 75, "samples": 24},
