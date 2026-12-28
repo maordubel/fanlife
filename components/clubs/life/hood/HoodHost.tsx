@@ -29,7 +29,7 @@ import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
 import {answerFilm} from '@/lib/life/hood/answers'
 import {inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
-import {STAND_WITH, standSpot} from '@/lib/life/hood/stand-turns'
+import {STAND_WITH, askSpot} from '@/lib/life/hood/stand-turns'
 import {guideFlag, guideNext, type GuideId} from '@/lib/life/hood/guide-first'
 import {WON_COUNT, wonAfter, wonFilm, wonRoom, saidOnly, type Won} from '@/lib/life/hood/triumph'
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
@@ -1482,7 +1482,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const run = runRef.current!, id = TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
     // what the match asks him is seen on the step he stands on, with whoever this night has beside him (stand-turns.ts)
     if (id && inTheStand(id)) {
-      const st = level.hood!.stand, ps = playRef.current.state, way = playRef.current.plan?.split('/')[1], at = st && filmCan() && inStand(st, here.x, here.z) && here.z >= st.walkway.z0 ? standSpot(id, st, here.x, here.z) : null
+      const st = level.hood!.stand, ps = playRef.current.state, way = playRef.current.plan?.split('/')[1], at = st && filmCan() && inStand(st, here.x, here.z) && here.z >= st.walkway.z0 ? askSpot(id, st, here.x, here.z) : null
       const by = besideOnNight({mission: m.id, way, choice: null, by: companyOn(m, way), age: ps.age, dadHome: ps.done.includes('the-empty-seat')})
       if (!at || (STAND_WITH[id] && by !== STAND_WITH[id])) { then(false); return }
       const last = TURN_SHOTS[id].shots.at(-1)!

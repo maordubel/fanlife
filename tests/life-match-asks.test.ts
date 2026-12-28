@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {STAND_BACK, STAND_TURN_IDS, STAND_WALK, STAND_WITH, standSpot} from '@/lib/life/hood/stand-turns'
+import {STAND_BACK, STAND_TURN_IDS, STAND_WALK, STAND_WITH, askSpot} from '@/lib/life/hood/stand-turns'
 import {TURN_FILMS, TURN_SHOTS, inTheStand} from '@/lib/life/hood/turns'
 import {filmFrame, filmLength, type FilmWorld} from '@/lib/life/hood/film'
 import {ANSWER_IDS} from '@/lib/life/hood/answers'
@@ -28,7 +28,7 @@ describe('LIFE · what the match asks him is seen (stand-turns.ts)', () => {
   })
   it('is at the barrier, a step or two along it, with room for everybody; from anywhere else it is told', () => {
     const p = standPlan(-40)
-    for (const id of STAND_TURN_IDS) for (const x of [-14, -5, 0, 6, 14]) { const at = standSpot(id, p, x, p.walkway.z0 + 0.8); if (Math.abs(x) < 10) expect(at, `${id} ${x}`).not.toBeNull(); if (at) { expect(atBarrier(p, at.x, at.z), id).toBe(true); expect(at.x - 4.2).toBeGreaterThan(p.walkway.x0); expect(at.x + 2.7).toBeLessThan(p.walkway.x1); expect(at.z).toBeCloseTo(p.walkway.z0 + 0.7 + (STAND_BACK[id] ?? 0)); expect(Math.hypot(at.x - x, at.z - p.walkway.z0 - 0.8)).toBeLessThanOrEqual(STAND_WALK) } }
-    expect(standSpot('turn-kick', p, 0, p.walkway.z0 + 7)).toBeNull()
+    for (const id of STAND_TURN_IDS) for (const x of [-14, -5, 0, 6, 14]) { const at = askSpot(id, p, x, p.walkway.z0 + 0.8); if (Math.abs(x) < 10) expect(at, `${id} ${x}`).not.toBeNull(); if (at) { expect(atBarrier(p, at.x, at.z), id).toBe(true); expect(at.x - 4.2).toBeGreaterThan(p.walkway.x0); expect(at.x + 2.7).toBeLessThan(p.walkway.x1); expect(at.z).toBeCloseTo(p.walkway.z0 + 0.7 + (STAND_BACK[id] ?? 0)); expect(Math.hypot(at.x - x, at.z - p.walkway.z0 - 0.8)).toBeLessThanOrEqual(STAND_WALK) } }
+    expect(askSpot('turn-kick', p, 0, p.walkway.z0 + 7)).toBeNull()
   })
 })

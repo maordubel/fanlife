@@ -129,7 +129,7 @@ export const STAND_SHOTS: Readonly<Record<StandTurnId, Film>> = {
 export {by, headOf, his, man}
 
 /** where he stands for it: at the barrier, with room along it for everybody in the picture. Null: he is somewhere else in the ground, and it is told */
-export function standSpot(id: StandTurnId, sp: {railZ: number; walkway: {x0: number; x1: number; z0: number}}, x: number, z: number): V | null {
+export function askSpot(id: StandTurnId, sp: {railZ: number; walkway: {x0: number; x1: number; z0: number}}, x: number, z: number): V | null {
   const at = {x: Math.max(sp.walkway.x0 + 4.7, Math.min(sp.walkway.x1 - 3.2, x)), z: sp.walkway.z0 + 0.7 + (STAND_BACK[id] ?? 0)}
   return Math.hypot(at.x - x, at.z - z) <= STAND_WALK ? at : null
 }
