@@ -1,6 +1,7 @@
 name: Repo · old branches
 # Deletes finished and trial branches, by the list in scripts/repo/old-branches.tsv and nothing else (each with its commit,
-# so any of them can be brought back). By hand only; without "apply" it lists what it would delete.
+# so any of them can be brought back; work
+# that is not in main as it stands is saved first, on a draft release). By hand only; without "apply" it lists what it would delete.
 on:
   workflow_dispatch:
     inputs:
@@ -13,9 +14,10 @@ concurrency: {group: branch-cleanup}
 jobs:
   branches:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - name: The list, against the branches as they stand
         env: {GH_TOKEN: '${{ github.token }}', APPLY: '${{ inputs.apply }}'}
         run: scripts/repo/branch-cleanup.sh
