@@ -25,6 +25,10 @@ vector, 3d, doc, archive) · `subjects` (the media index vocabulary: stadium, cr
 `series` (classified, fanlife-kids), `feature`, `project`, `story`, `priority`, `protect` (never delete: the owner's
 phone `IMG_*.MOV` vlog footage).
 
+**Private folders are never indexed.** This repository is public and so is the library's link. A folder with `PRIVATE` in
+its name is dropped by `drive_index.without_private`, and personal papers and photos belong outside the library, in the
+Drive's own folder "PRIVATE - not shared" (28.12.2026: three such folders were moved there).
+
 ## Who reads it
 
 - **The media index** (`studio/media_index.py → drive_records`): clubs, subjects and rights come from the tags; drafts,
@@ -51,6 +55,7 @@ phone `IMG_*.MOV` vlog footage).
 06_Graphics_by_Project/                  FAN LIFE, THE WORKER, OFFSIDES, TakeMeOut, other
 07_Opening_Movies/                       channel and film intros
 08_Rendered_Films_and_Shorts/            finished renders (output, not source art)
+09_LIFE_Reference_by_Era/                films of Bloomfield, its streets and Tel Aviv by year, with a guide (28.12.2026)
 99_Packages_and_Archive/                 zips
 ```
 

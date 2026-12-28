@@ -505,6 +505,56 @@
     "reference"
    ],
    "kind": "clip"
+  },
+  "1aKzx1zskF12mDlzujENsdBytn2rLpQkJ": {
+   "label": "LIFE reference by era: what Bloomfield, its streets and Tel Aviv looked like, year by year (read the guide inside first)",
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
+   "use": [
+    "life",
+    "reference"
+   ],
+   "subjects": [
+    "stadium"
+   ],
+   "status": "reference",
+   "rights": "needs-check"
+  },
+  "1zrDI9zLH6AkbVjW40E7kEXbYts8zV3C3": {
+   "label": "Films of Bloomfield, Jaffa and Tel Aviv, 1989 to the rebuilt ground",
+   "status": "reference",
+   "rights": "needs-check",
+   "kind": "clip"
+  },
+  "1acH63RQvDkfBSb7kQYixrG7OFeomI5rW": {
+   "label": "Bloomfield 1989: the outer wall, ticket windows, gate 1, the piers, the terraces",
+   "era": "1980s",
+   "subjects": [
+    "stadium",
+    "tunnel"
+   ],
+   "status": "reference",
+   "rights": "needs-check",
+   "kind": "clip"
+  },
+  "1wyIGrpPHyrJurthFYDO-jYp3N4nxdwMQ": {
+   "label": "Bloomfield in the 1990s: a goal in front of full terraces",
+   "era": "1990s",
+   "subjects": [
+    "stadium",
+    "crowd",
+    "goal"
+   ],
+   "status": "reference",
+   "rights": "needs-check",
+   "kind": "clip"
+  },
+  "1Qx1grea57mqft9mnhiS3W3llwuNPXqoK": {
+   "label": "Hapoel fan clips: the 1983 cup, the Ussishkin hall",
+   "status": "reference",
+   "rights": "needs-check",
+   "kind": "clip"
   }
  },
  "rules": [
@@ -649,6 +699,66 @@
     "studio"
    ],
    "protect": true,
+   "on": "file"
+  },
+  {
+   "match": "(?i)tel-aviv-1989-meir",
+   "era": "1980s",
+   "use": [
+    "life",
+    "reference"
+   ],
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
+   "on": "file"
+  },
+  {
+   "match": "(?i)old-tel-aviv-1995",
+   "era": "1990s",
+   "use": [
+    "life",
+    "reference"
+   ],
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
+   "on": "file"
+  },
+  {
+   "match": "(?i)cup-83-footage",
+   "era": "1980s",
+   "use": [
+    "life",
+    "reference"
+   ],
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
+   "on": "file"
+  },
+  {
+   "match": "(?i)stadium-(king4fun4|upgraded-for)|frishman-promenade",
+   "era": "2010s",
+   "use": [
+    "life",
+    "reference"
+   ],
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
+   "on": "file"
+  },
+  {
+   "match": "(?i)stadium-shabtai-tal|jaffa-sunset-drone",
+   "era": "2020s",
+   "use": [
+    "life",
+    "reference"
+   ],
+   "clubs": [
+    "hapoel-tel-aviv"
+   ],
    "on": "file"
   }
  ]

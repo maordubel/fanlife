@@ -153,8 +153,8 @@ export function dayShows(name: string, view: OldView, era: OldBloomfield): boole
 const WAY_IN = 5.2
 /** the drawn matchday things (look/groundDay.ts) the modelled ones take the place of */
 const DRAWN_DAY = /^matchday-(barriers|ticket-|stall-|scarves|snack|police-)/
-/** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: both are guesses, marked there) */
-const PAINT = {doors: {orange: '#a8472a', red: '#8e1f1a'}, rails: {white: '#d6d3ca', red: '#a5291f'}} as const
+/** the paint a year puts on the doors and the queue rails (hood/bloomfield/era.ts: the orange and the white are filmed in 1989, the years they change are guesses) */
+const PAINT = {doors: {orange: '#b9602a', red: '#8e1f1a'}, rails: {white: '#d6d3ca', red: '#a5291f'}} as const
 
 /** the old ground from the street: takes the place of the shell drawn in code inside `envelope` when it arrives. The street is
  *  built once for a whole life and he grows up in it, so the parts follow `year()` as it is now, not the year it was built in */

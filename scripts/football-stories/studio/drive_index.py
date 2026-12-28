@@ -179,7 +179,18 @@ def live_inventory(log=print) -> dict:
     return {'root': ROOT_ID, 'built': time.strftime('%Y-%m-%d'), 'folders': tree['folders'], 'files': files}
 
 
+PRIVATE = re.compile(r'(?i)\bprivate\b|97_PRIVATE')
+
+
+def without_private(inv: dict) -> dict:
+    """The index is committed to a public repository: a folder marked private is never listed in it, not even by name."""
+    hidden = lambda path: any(PRIVATE.search(part) for part in path.split('/'))
+    return {**inv, 'folders': [f for f in inv.get('folders') or [] if not hidden(f['path'])],
+            'files': [f for f in inv.get('files') or [] if not hidden(f.get('path') or '')]}
+
+
 def write(inv: dict, tags: dict) -> dict:
+    inv = without_private(inv)
     LIB.mkdir(parents=True, exist_ok=True)
     INVENTORY.write_text(json.dumps(inv, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     ix = build_index(inv, tags)

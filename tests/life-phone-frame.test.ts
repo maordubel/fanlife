@@ -275,7 +275,10 @@ describe('a desk is drawn as it was on main (review of #898): every cut above is
     const h = src('lib/life/rush-render/human/human.ts'), stage = src('lib/life/rush-render/stage.ts')
     expect(h).toMatch(/farFrom = x\.lite \? FAR_BODY\.lite : Infinity/)
     expect(h).toMatch(/\(x\.lite \? mergeFar\(h\.fallback, c\) : null\) \?\? mergeFigure\(c\)/)
-    expect(stage).toMatch(/const plainFar = troupe && lite \? farBodies\(N\) : null/)
+    // the street's plain people wear the far body on a desk too, but only past thirty metres, where nobody used to be drawn (28.12.2026)
+    expect(stage).toMatch(/const plainFar = troupe \? farBodies\(N\) : null/)
+    expect(stage).toMatch(/if \(plainFar && lite && p\.mode !== 'target'\)/)
+    expect(stage).toMatch(/if \(plainFar && level\.hood && d2 < PEOPLE_FAR2 && [^\n]*inPicture/)
     expect(stage).toMatch(/const carSeen = \(x: number, z: number\) => \{ if \(!lite\) return true;/)
     troupe.dispose()
   })
@@ -302,7 +305,7 @@ describe('a desk is drawn as it was on main (review of #898): every cut above is
     for (const m of r.meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose() }
     const stage = src('lib/life/rush-render/stage.ts')
     expect(stage).toMatch(/if \(districtDress && lite\) for \(const c of districtDress\.group\.children\)/)
-    expect(stage).toMatch(/if \(lite\) for \(const im of \[plainFar\?\.mesh, troupe\?\.far\]\)/)
+    expect(stage).toMatch(/for \(const im of lite \? \[plainFar\?\.mesh, troupe\?\.far\] : \[plainFar\?\.mesh\]\)/)
   })
 })
 

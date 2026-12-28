@@ -15,6 +15,7 @@ import {roomOf, streetObject} from './direction'
 import {onPath} from '@/lib/life/rush/level'
 import {courtFolk} from '../courtFolk'
 import {courtFront} from './courtFront'
+import {footfall} from './footfall'
 import {clearRun} from './clearRun'
 import {pavementRun, addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
 import {inWall} from './clear'
@@ -319,7 +320,9 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
   // he steps out of his own front door onto his real street; the walk ends at the ground's gate
   const hm = moves.home, start = hm ? {x: hm.to.x, z: hm.to.z} : base.start, goal = gm ? {...base.goal, x: gm.to.x, z: gm.to.z - 1} : base.goal
 
-  const city:Level={...base, start, goal, bounds, areas, paths, cars, walkers, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
+  // the same number of people, on the streets he walks (footfall.ts; a hand of its own: nothing else in the city moves)
+  const rw = rng(seed ^ 0x2f007), folk = pilot && d.bus ? footfall(walkers, d.bus.line, path => ({path, x: 0, z0: rw() * path.cum[path.cum.length - 1]! * 2, v: 1.1 + rw() * 0.6, span: [0, 0], look: look(rw, {kit: rw() < 0.25, scarf: rw() < 0.15})})) : walkers
+  const city:Level={...base, start, goal, bounds, areas, paths, cars, walkers: folk, standers, steps, pickups, blocks, crossings: [], side: 0, surges: [],
     length: Math.hypot(goal.x - start.x, goal.z - start.z), hood: {...H, city: {district: d, lots, ...(pilot ? {layout: CITY_LAYOUT} : {}), ...(moved.length ? {moved} : {})}}}
   if(pilot){
     // nobody stands inside a wall, a trunk or the void: a fan at the gate, a neighbour, a sticker (audit 18.12.2026)

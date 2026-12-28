@@ -85,9 +85,13 @@ export function hallSigns(out:T.Group,keep:Keep,ink:string,initials:string,night
   put(1024,100,c=>signArt(c,original?HALL_NAME:initials),[u-.335,3.925,13.78],9.8,1.05)
 }
 
+/** the two old trees on the hall's pavement, x from its door: the city kit's leafy trees stand there (district.ts `groves`) */
+const TREES = [-12.9, 12.6] as const
+export const hallTrees = (h: HallPlan) => TREES.map(x => ({x: h.door.x + x, z: h.door.z + 1.44, k: 1.2}))
+
 /** Street shell is always present. Even on a football matchday the portal is actually open. */
 export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[], keep:Keep,
-  ink:string, initials:string, metal:string, foliage:string, night:boolean, lite:boolean, original:boolean) {
+  ink:string, initials:string, metal:string, foliage:string, night:boolean, lite:boolean, original:boolean, planted=false) {
   const origin=h.door, depth=h.frontZ-h.lot.z0
   // the door stands in the deep bank's half of the front (D 0:19): the wall runs a different length to each side of it
   const west=h.door.x-h.lot.x0, east=h.lot.x1-h.door.x, wide=west+east, off=(east-west)/2
@@ -212,7 +216,8 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   bar([X+.24,1.27,.23],[X+.31,1.27,.65],.024,dark)
   block(X-.19,1.19,.41,.288,.078,.152,dark)
   // Two old roadside trees, shadowed below, broken silhouette above.
-  for(const x of [-12.9,12.6]){
+  for(const x of TREES){
+    if(planted){bar([x,0,1.44],[x+.02,1.02,1.44],.13,'#dcd0b9');continue}
     bar([x,0,1.44],[x+.29,4.95,1.38],.185,'#55493b')
     bar([x,0,1.44],[x+.064,1.02,1.43],.2,'#dcd0b9')
     for(let i=0;i<(lite?18:51);i++){
