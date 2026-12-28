@@ -128,7 +128,7 @@ export function ballsFor(keep: Keep, lite: boolean): Balls {
   const tex = (px: Uint8Array<ArrayBuffer>, colour: boolean) => {
     const t: THREE.Texture = keep(new THREE.DataTexture(px, SMALL, SMALL / 2, THREE.RGBAFormat)); t.wrapS = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = lite ? 2 : 4; if (colour) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true
     return t }
-  const bring = (kind: BallKind, s: BallSkin) => { if (typeof document === 'undefined') return
+  const bring = (kind: BallKind, s: BallSkin) => { if (typeof Image === 'undefined') return
     for (const [k, name] of [['map', kind], ['normalMap', `${kind}-relief`]] as const) new THREE.TextureLoader().load(`/life/balls/${name}.webp`, t => {
       if (gone) return t.dispose()
       const old = s[k]; t.wrapS = THREE.RepeatWrapping; t.anisotropy = old.anisotropy; t.colorSpace = old.colorSpace; s[k] = keep(t); for (const w of wearing.get(kind) ?? []) if (w[k] === old) w[k] = t }) }
