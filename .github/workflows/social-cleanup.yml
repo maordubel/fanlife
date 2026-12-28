@@ -8,6 +8,10 @@ on:
         description: 'Delete the flagged Facebook posts (otherwise only list them)'
         type: boolean
         default: false
+      ids:
+        description: 'Only these post ids (Facebook, Instagram), comma separated: takes down exactly them and nothing else'
+        type: string
+        default: ''
 permissions: {}
 jobs:
   cleanup:
@@ -18,6 +22,7 @@ jobs:
       META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      CLEANUP_IDS: ${{ inputs.ids }}
       CLEANUP_APPLY: ${{ inputs.apply && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
