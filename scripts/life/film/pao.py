@@ -103,8 +103,12 @@ def acropolis(night):
         warm = (1, .62, .28); k = 1.0 * night
         for x, z in ((X + 40, Z), (X - 34, Z), (X, Z - 58), (X, Z + 56)): area((x, y - 1, z), (X, y + 7, Z), 6, 42000 * k, warm, 120)
         area((X, y + 1, Z), (X, y + 12, Z), 10, 16000 * k, warm, 170); area((ox + 60, top, oz), (ox + 46, top + 5, oz), 4, 9000 * k, warm)
-        for i in range(12): a = 2 * math.pi * i / 12; area((ox + math.sin(a) * 175, 16, oz + math.cos(a) * 260), (ox + math.sin(a) * 60, 40, oz + math.cos(a) * 115), 14, 230000 * k, warm, 110)
-    return stone, mar
+        for i in range(12): a = 2 * math.pi * i / 12; area((ox + math.sin(a) * 175, 16, oz + math.cos(a) * 260), (ox + math.sin(a) * 60, 40, oz + math.cos(a) * 115), 9, 62000 * k, warm, 80)
+    pine = flat('pines', (.022, .036, .014), .95); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1); t0 = bpy.context.object; t0.data.materials.append(pine); t0.location = (0, 0, -95)
+    for v in t0.data.vertices: v.co *= 1 + .28 * noise.noise(v.co * 2.3)
+    for i in range(5200): # the green round the rock, Philopappou and Areopagus with it
+        a, r = R.uniform(0, 6.283), R.uniform(1.0, 1.0) * (1.12 + 1.15 * R.random() ** .8); x, z = ox + math.sin(a) * 125 * r, oz + math.cos(a) * 185 * r; q = R.uniform(2.6, 5.2); e = bpy.data.objects.new('pine', t0.data); e.location = b(x, max(-1, 15 * (1.75 - r)) + q * .5, z); e.scale = (q, q, q * R.uniform(.8, 1.3)); e.rotation_euler = (0, 0, a * 7); bpy.context.scene.collection.objects.link(e)
+    return stone, mar, pine
 def round_athens(Q, night):
     """what stands round the ground in life, at its true bearing and distance (home frame: south is -x, west is -z): Lycabettus, the Acropolis, Hymettus, Penteli, Parnitha, Aigaleo"""
     from mathutils import noise
@@ -170,7 +174,7 @@ ROADS = {'pin': (150, [(38, 1.1, 5, -40, 6.5, 0, 58), (8, 1.5, 3, -60, 8, 0, 54)
          'pover': (120, [(-84, 17, -30, 0, 2, 0, 62), (-70, 15, -6, 10, 1, 4, 62), (-62, 12.5, 14, 20, 0, 0, 62)], .4),
          'pdive': (180, [(150, 62, -250, 20, 10, -60, 52), (96, 44, -150, 6, 8, -20, 54), (52, 33, -72, -20, 3, 4, 58), (18, 13, -20, -60, 7, 4, 62), (-14, 4.5, -2, -76, 9, 0, 60)], .3),
          'pring': (150, [(-170, 40, 96, 0, 6, 0, 46), (-186, 46, 10, 0, 6, 0, 46), (-160, 52, -84, 0, 6, 0, 46)], .3), 'pring80': (120, [(-150, 34, -96, 0, 6, 0, 46), (-104, 38, -146, 0, 6, 0, 46)], .3),
-         'pacro': (150, [(-1010, 185, -1560, -1600, 60, -2900, 40), (-1230, 150, -2180, -1690, 62, -2990, 40), (-1470, 112, -2700, -1745, 66, -2995, 44)], .3), # over the town, past Lycabettus, to the lit rock (the game's own frame)
+         'pacro': (150, [(-1010, 185, -1560, -1600, 60, -2900, 40), (-1230, 150, -2180, -1690, 62, -2990, 40), (-1440, 104, -2790, -1725, 66, -3020, 40)], .3), # over the town, past Lycabettus, to the lit rock (the game's own frame)
          'pend': (150, [(-60, 26, 0, 10, 0, 0, 62), (-74, 60, 0, 0, 0, 0, 58), (-96, 120, 0, 0, 0, 0, 54)], .6)}
 def shoot(o, D, Crowd, Flares, Smoke, Flag, live):
     if o.shot in ('pmavro', 'psunny'): return product(o.shot[1:])
