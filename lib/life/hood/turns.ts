@@ -88,10 +88,10 @@ const LEFT: readonly Shot[] = [
 const MUM = 1.66
 /** she stands there with her arms folded, and it is him she looks at: `to` 0 what he brought … 1 his face */
 const folded = (g: Geo, d: number, to: number): FilmActor & {who: string} => { const p = add(g.H, g.d, d), f = back(g.d), r = {x: -f.z, z: f.x}
-  return {who: 'mum', ...p, face: Math.atan2(f.x, f.z), pose: {mood: 'neutral', look: at3(g.H, mix(0.6, 0.92, ease(to)) * tallOf(g)), handR: at3(add(add(p, f, 0.21), r, -0.11), 0.7 * MUM), handL: at3(add(add(p, f, 0.17), r, 0.12), 0.655 * MUM), grip: 0.5}} }
+  return {who: 'mum', ...p, face: Math.atan2(f.x, f.z), pose: {mood: 'neutral', look: at3(g.H, mix(0.6, 0.92, ease(to)) * tallOf(g)), handR: at3(add(add(p, f, 0.22), r, -0.05), 0.69 * MUM), handL: at3(add(add(p, f, 0.18), r, 0.06), 0.65 * MUM), grip: 0.5}} }
 const LOAF: readonly Shot[] = [
   {dur: 2.5, glide: true, caption: 'sp.loaf.turn.1', at: (k, g) => { const T = tallOf(g), c = add(g.H, g.d, 0.2), r = {x: -g.d.z, z: g.d.x}
-    return {thing: {id: 'loaf', up: 0}, cam: onHim(g, 1.6, 0.6, mix(0.42, 0.72, ease(k)), mix(0.3, 0.66, ease((k - 0.25) / 0.6)), g.tall ? 46 : 34),
+    return {thing: {id: 'loaf', up: 0}, cam: onHim(g, 1.6, 0.6, mix(0.66, 0.74, ease(k)), mix(0.62, 0.68, ease(k)), g.tall ? 46 : 34),
       hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'worried', lookDown: 0.4 * (1 - k), handR: at3(add(c, r, 0.07), 0.62 * T), handL: at3(add(c, r, -0.07), 0.62 * T), grip: 0.4}}, other: NOBODY(g), more: [folded(g, 1.65, 0)]} }},
   {dur: 2.7, glide: true, caption: 'sp.loaf.turn.2', at: (k, g) => { const T = tallOf(g), c = add(g.H, g.d, 0.2), r = {x: -g.d.z, z: g.d.x}
     return {thing: {id: 'loaf', up: 0}, cam: over(g, 0.95, 0.38, 1.12, add(g.H, g.d, 1.5), 1.18, g.tall ? 60 : 44),
@@ -99,7 +99,7 @@ const LOAF: readonly Shot[] = [
 ]
 const NEWS: readonly Shot[] = [
   {dur: 2.5, glide: true, cue: 'murmur', caption: 'sp.freq.turn.1', at: (k, g) => { const T = tallOf(g), f = back(g.d), r = {x: -f.z, z: f.x}
-    return {cam: onHim(g, mix(1.7, 1.5, ease(k)), -0.5, 0.92, 0.74, g.tall ? 44 : 32), hero: {...g.H, face: Math.atan2(f.x, f.z), pose: {mood: 'surprised', bend: 0.16, joy: 0.4, look: at3(add(g.H, f, 0.9), 0.7 * T), handR: at3(add(add(g.H, r, 0.05), f, 0.15), 0.93 * T), grip: 0.2}}, other: NOBODY(g), more: [folded(g, 1.65, 1)]} }},
+    return {cam: onHim(g, mix(1.7, 1.5, ease(k)), -0.5, 0.92, 0.74, g.tall ? 44 : 32), hero: {...g.H, face: Math.atan2(f.x, f.z), pose: {mood: 'surprised', bend: 0.16, joy: 0.4, look: at3(add(g.H, f, 0.9), 0.7 * T), handR: at3(add(add(g.H, r, 0.05), f, 0.2), 0.73 * T), handL: at3(add(add(g.H, r, -0.05), f, 0.2), 0.7 * T), grip: 0.9}}, other: NOBODY(g), more: [folded(g, 1.65, 1)]} }},
   {dur: 2.7, glide: true, caption: 'sp.freq.turn.2', at: (k, g) => { const f = back(g.d), e = ease(k / 0.3), a0 = Math.atan2(f.x, f.z)
     return {cam: over(g, 0.95, 0.38, 1.12, add(g.H, g.d, 1.5), 1.2, g.tall ? 60 : 44), hero: {...g.H, face: a0 + Math.PI * e, pose: {mood: 'surprised', look: e > 0.7 ? at3(add(g.H, g.d, 1.65), 0.93 * MUM) : null}}, other: NOBODY(g), more: [folded(g, 1.65, 1)]} }},
 ]
@@ -110,8 +110,8 @@ const drawn = (g: Geo, up: number): FilmActor => { const p = add(g.H, g.d, 1.05)
 const DRAWER: readonly Shot[] = [
   {dur: 2.5, glide: true, cue: 'click', caption: 'sp.drawer.turn.1', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, 1.4), g.d, -1.5)
     return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.15, z: p.z, lx: c.x, ly: 0.92, lz: c.z, fov: g.tall ? 60 : 44}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', look: at3(add(g.H, g.d, 0.7), mix(0.52, 0.9, ease(k)))}}, other: drawn(g, ease((k - 0.15) / 0.7))} }},
-  {dur: 2.7, glide: true, caption: 'sp.drawer.turn.2', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, mix(1.4, 0.85, ease(k))), g.d, mix(-1.5, -1.25, ease(k)))
-    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.2, z: p.z, lx: c.x + g.d.x * 0.12, ly: 0.92, lz: c.z + g.d.z * 0.12, fov: g.tall ? 52 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', bend: 0.12 * ease(k), look: at3(add(g.H, g.d, 0.7), 0.9)}}, other: drawn(g, 1)} }},
+  {dur: 2.7, glide: true, caption: 'sp.drawer.turn.2', at: (k, g) => { const c = add(g.H, g.d, 0.55), p = add(add(c, g.a, mix(1.4, 1.05, ease(k))), g.d, mix(-1.5, -1.25, ease(k)))
+    return {thing: {id: 'photo', up: 0, of: 'other'}, cam: {x: p.x, y: 1.2, z: p.z, lx: c.x - g.d.x * 0.06, ly: 0.98, lz: c.z - g.d.z * 0.06, fov: g.tall ? 54 : 40}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z), pose: {mood: 'surprised', bend: 0.12 * ease(k), look: at3(add(g.H, g.d, 0.7), 0.9)}}, other: drawn(g, 1)} }},
 ]
 
 /* ── a boy and a knot, and nobody else about ── */

@@ -6,9 +6,9 @@ Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2038 (81%) |
-| the mini-game that is about it | 341 | 35 (1%) |
-| a model in the room, or in the street | 250 | 119 (5%) |
+| an object drawn on the glass | 13 | 2036 (81%) |
+| the mini-game that is about it | 341 | 36 (1%) |
+| a model in the room, or in the street | 250 | 120 (5%) |
 | **nothing, the word alone** | 1920 | **332 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
@@ -174,7 +174,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | photo | 104 | 81 | · | 7 | 16 |
 | coat | 102 | 77 | · | 5 | 20 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| ball | 83 | 65 | 3 | 5 | 10 |
+| ball | 83 | 63 | 4 | 6 | 10 |
 | box | 69 | 57 | · | 1 | 11 |
 | card | 68 | 53 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |

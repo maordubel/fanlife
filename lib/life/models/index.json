@@ -6207,6 +6207,7 @@
     "lib/life/rush-render/acts/lift.ts",
     "lib/life/rush-render/acts/yard.ts",
     "lib/life/rush-render/flat.ts",
+    "lib/life/rush-render/handThing.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/school.ts",
