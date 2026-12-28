@@ -3,6 +3,7 @@
  * the vertices. Used by what somebody holds as he stands (human.ts) and by what passes from hand to hand (handThing.ts).
  */
 import * as THREE from 'three'
+import {headFont} from '@/lib/life/type'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 /** a folded newspaper's front page: a masthead, a picture and columns, so that what is in the hands reads as a newspaper and
@@ -69,8 +70,7 @@ export function packetPrint(club: {a: string; b: string}, name: string): THREE.C
   // the band of the name, a little uphill
   g.save(); g.translate(cx, H * 0.27); g.rotate(-0.07); g.fillStyle = '#fbf7ee'; g.fillRect(-W, -58, W * 2, 116); g.fillStyle = '#1b1d22'; g.fillRect(-W, 58, W * 2, 7); g.fillRect(-W, -65, W * 2, 7)
   g.fillStyle = club.a.toLowerCase() === '#ffffff' ? '#1b1d22' : club.a; g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 104
-  const family = typeof getComputedStyle === 'function' ? getComputedStyle(document.body).fontFamily || 'sans-serif' : 'sans-serif'
-  do { g.font = `900 ${px}px ${family}`; px -= 4 } while (px > 30 && g.measureText(name).width > W * 0.88)
+  do { g.font = headFont(px); px -= 4 } while (px > 30 && g.measureText(name).width > W * 0.88)
   g.fillText(name, 0, 5); g.restore()
   // the ball: a middle patch, five cut by its edge, the seams between
   const R = 118; g.save(); g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = '#fbf7ee'; g.fill(); g.clip(); g.fillStyle = '#1b1d22'; g.strokeStyle = '#1b1d22'; g.lineWidth = 6
