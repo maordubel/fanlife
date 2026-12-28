@@ -47,6 +47,14 @@ class DriveIndexTest(unittest.TestCase):
         self.assertTrue(rows['y']['protect'])
         self.assertEqual(rows['y']['kind'], 'clip')
 
+    def test_private_folders_are_never_listed(self):
+        # 28.12.2026: folders of personal papers and friends' photos stood in the public index by name
+        inv = {'folders': [{'id': 'a', 'path': 'Images'}, {'id': 'b', 'path': 'Images/97_PRIVATE_Review'}],
+               'files': [{'id': 'x', 'path': 'Images', 'name': 'a.png'}, {'id': 'y', 'path': 'Images/97_PRIVATE_Review/x', 'name': 'b.png'}]}
+        self.assertEqual([f['id'] for f in D.without_private(inv)['files']], ['x'])
+        self.assertEqual([f['id'] for f in D.without_private(inv)['folders']], ['a'])
+        self.assertEqual(D.without_private(self.inv), self.inv)
+
     def test_usable(self):
         self.assertFalse(D.usable({'status': 'draft'}, 'studio'))
         self.assertFalse(D.usable({'status': 'approved', 'clubs': ['panathinaikos']}, 'site', 'olympiacos'))

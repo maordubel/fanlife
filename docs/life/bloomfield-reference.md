@@ -54,18 +54,35 @@ Two aerial photographs of the ground before the rebuild (one from the east, one 
 | Piers | massive, haunched, 6.6–7.0 m apart along the east side | measured (spacing); the profile and the lean from four street pictures that agree | high (spacing), medium (profile) |
 | The lean | the foot stands out on the pavement, the shaft leans back in toward the pitch, the arm at the top reaches out | four street pictures | medium |
 | Masts | four, behind the corners, upright; they look tilted in the photographs because of the lens. About 39 m to the top | measured | high (places), medium (height) |
-| Mast type | square tapering shaft with a wide lamp platform in both aerials; a round pole with a compact rack in the street pictures | the two sets of pictures differ, so the round pole is used before the seats and the platform after: an inference | low (the change and its year) |
+| Mast type | square tapering shaft with a wide lamp platform in both aerials; a round pole with a compact rack in the street pictures | the two sets of pictures differ, so the round pole is used before the seats and the platform after. The 1989 report shows the slim round pole with a narrow upright rack | high (the pole in 1989), low (the change and its year) |
 | Scoreboard | behind the halfway line of the east stand in every year before the rebuild | owner; both aerials | high |
 | Pitch fence | mesh round the grass until the works of 2000–2002 | he.wikipedia (its removal) | high |
-| Terraces | bare cream concrete with red edges before the seats | street and terrace pictures; the capacity table | medium |
+| Terraces | bare cream concrete with red edges before the seats | street and terrace pictures; the capacity table; the 1989 report | high |
 | Seats' colours | grey-blue all round, the east's front rows too (the navy band read off the faded aerial is shadow); royal blue rows low on the west, purple above them in the middle | a ten-second walk round the grass, about 2010; the aerials | high |
 | Boards | eight on the east rim right of the scoreboard and one left of it, thirteen along the north rim, a twelve-panel fascia along the south rim, two loose ones at the south-west wall; about 5.8 m wide each | the walk, by bearing from the players' way out | high (places); south words inferred |
 | Boards before the seats | places from the old terrace picture | painted, not a photograph | low |
 | Behind the rim | the police building and its red mast north-east; a pale block, an ochre one and a round dark tower south-west | the walk (bearings); distances estimated | high (bearing), low (distance) |
-| Gate doors | orange until 1989, red from 1990 | **a guess**: one 1980s-looking picture has orange doors, the others red | low |
-| Queue rails | white until 1999, red from 2000 | **a guess** | low |
+| Gate doors | orange in 1989 (gate 1), red from 1993 | the 1989 report shows gate 1's door; the undated street pictures show red. The year of the change is **a guess**, put at the west stand's works | high (1989), low (the change) |
+| Queue rails | white tube in 1989, red from 2000 | the 1989 report; the change is **a guess** | high (1989), low (the change) |
 
 What stands in a story year is in `lib/life/hood/bloomfield/era.ts`. The folding seats of 2008 and 2010 are recorded there, but the model shows one kind of seat from 2000 on.
+
+## The 1989 report: the ground and its street on film
+
+A four-minute television report from the opening of the 1989–90 season, in the owner's Drive (`09_LIFE_Reference_by_Era/01_Video_Bloomfield_Jaffa_Tel-Aviv/1989_Bloomfield_street_gates_stands`; index row `1HzI_j3PkKwIQ7Mnnmukc-SiTWOsYWFXy`). It is the only film of the outside found so far. Looked at frame by frame on 28.12.2026. Reference only: no frame of it is used in the game.
+
+| Time | What is seen | In the game |
+|---|---|---|
+| 0:00–0:05 | a raised walkway under the stand between the leaning piers and a grey wall; trees and a dark wall across the way | piers yes; the wall and trees across the way **missing** |
+| 0:05 | a maroon wall with a season-ticket poster | **missing** |
+| 0:08–0:17 | the stepped underside of the curved stand; the pier bends at the top and carries an arm | yes |
+| 0:18–0:27 | the long outer wall: upright concrete ribs, an overhanging edge, ticket windows, deep rows of white tube rails, a slim round mast, a seller's cart | rails and mast yes; ribs and the row of ticket windows **to check** |
+| 0:28–0:48 | the ticket booth from inside: cream walls, metal shutters | not a room in the game |
+| 0:58–1:18 | gate 1: orange door, grey lintel "GATE 1 / שער 1", white barred gate; the piers are painted grey-green to above a man's head and bare above | door and rails yes; the paint is plain grey, not green |
+| 2:10–2:15 | open terraces, cream with red edges, a white fence | yes |
+| 2:20–2:25 | single plastic seats, pale grey, in one part of the ground | **missing**: the model has seats only from 2000 |
+
+A 24-second clip of a 1990s goal (index row `1fbJ2q_YlzVChTlGsMuTnDclHB7NjunIL`, year not written in it) shows full terraces, the white fence, painted boards and the awning over the players' way out.
 
 ## The gates
 
