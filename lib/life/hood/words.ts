@@ -520,7 +520,7 @@ const EN = {
   'hood.route.turnback.family.n': 'Not this gate. Gate {gate}, round the side, at halfway.',
   'hood.route.turnback.ultras': 'Not tonight. The lads are at the end, behind the goal.',
   'hood.route.turnback.ultras.n': 'Not tonight. The lads are at Gate {gate}, behind the goal.',
-  'hood.md.clock': '{minute}′', 'hood.md.clock.staged': 'Score at full time', 'hood.md.clock.staged.label': 'When this night’s goals came is not on record, so none is played on the clock. The record’s score comes at the whistle.',
+  'hood.md.clock': '{minute}′', 'hood.md.now': 'The match is on. Eyes on the pitch', 'hood.md.clock.staged': 'Score at full time', 'hood.md.clock.staged.label': 'When this night’s goals came is not on record, so none is played on the clock. The record’s score comes at the whistle.',
   'hood.md.roar.us': 'A roar from inside the ground', 'hood.md.roar.them': 'A long groan from inside the ground',
   /* the writer's pass: the neighbour's last scene, and the echoes of the scenes that had none */
   'hood.scene.the-balcony.see': 'The balcony is empty', 'hood.scene.the-balcony.kicker': 'The corner · the late years', 'hood.scene.the-balcony.title': 'The balcony', 'hood.scene.the-balcony.say': 'Her radio is still on, low. The door is on the latch.',

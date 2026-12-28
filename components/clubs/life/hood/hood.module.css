@@ -429,13 +429,9 @@
 .lgFold > i[data-pane='1'] { background-position: 50% 50%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--e-out) .35s forwards; }
 .lgFold > i[data-pane='2'] { background-position: 50% 100%; transform: rotateX(-180deg); animation: lgUnfold .45s var(--e-out) .85s forwards; }
 @keyframes lgUnfold { to { transform: rotateX(0deg); } }
-/* the scarf unfurls: a strip in the club's two colours, drawn open from one end, the fringe swaying once */
-.lgUnfurl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); inline-size: min(78vw, 26rem); block-size: 7rem; background: linear-gradient(to inline-end, var(--sc-a) 0 12%, var(--sc-b) 12% 18%, var(--sc-a) 18% 82%, var(--sc-b) 82% 88%, var(--sc-a) 88%); border-block-end: 6px dotted var(--sc-b); clip-path: inset(0 0 0 100%); animation: lgUnfurl 1.2s var(--e-out) .1s forwards, lgFilmShirt 3.4s var(--e-out) both; }
-.lgUnfurl > i { display: none; }
-@keyframes lgUnfurl { to { clip-path: inset(0); } }
-.lgFilmShirt[data-still='true'] .lgFold, .lgFilmShirt[data-still='true'] .lgUnfurl { animation: none; clip-path: none; }
+.lgFilmShirt[data-still='true'] .lgFold { animation: none; clip-path: none; }
 .lgFilmShirt[data-still='true'] .lgFold > i { animation: none; transform: none; }
-@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i, .lgUnfurl { animation: none; clip-path: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lgFold, .lgFold > i { animation: none; clip-path: none; transform: none; } }
 
 /* the wardrobe: his own shirts, a grid that wraps (no sideways menu), the real season SVGs */
 .lgWard { grid-column: 1 / -1; display: grid; gap: 10px; }

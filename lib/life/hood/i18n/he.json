@@ -1163,6 +1163,7 @@
 "hood.map.zoom": "זום {pct}%",
 "hood.map.zoomin": "הגדל",
 "hood.map.zoomout": "הקטן",
+"hood.md.now": "המשחק בעיצומו. עיניים על הדשא",
 "hood.md.clock": "{minute}′",
 "hood.md.clock.staged": "התוצאה בשריקת הסיום",
 "hood.md.clock.staged.label": "לא נרשם מתי נפלו הגולים של הערב הזה, אז שום גול לא מופיע על השעון. התוצאה הרשמית מגיעה עם השריקה.",

@@ -118,6 +118,11 @@ export function minuteAt(t: number, seconds: number = MATCH_SECONDS): number {
   return Math.min(90, Math.floor(k <= 0.5 ? k / 0.5 * 45 : 45 + (k - 0.5) / 0.46 * 45))
 }
 
+/** a match takes this much of the day: two halves and the break */
+export const MATCH_OF_DAY = 107
+/** the street's clock while a match is on goes at the match's own pace, so the hour on the glass and the minute beside it tell the same story */
+export const matchClock = (was: number, real: number, seconds: number = MATCH_SECONDS): number => was + Math.max(0, real) * MATCH_OF_DAY / seconds
+
 /** how long outside the ground (seconds of play) counts as having left it */
 export const LEAVE_AFTER = 1.5
 export type ChapterEnd = 'full-time' | 'left'
