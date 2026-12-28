@@ -19,7 +19,7 @@ export const HANDOVERS: Readonly<Record<string, Handover>> = {
   // Dad and the paper, before a big night
   'sp.table.1': get('newspaper'),
   // he is asked, and the thing the game is played with is put in his hand
-  'story.call.lead.yes': get('megaphone'), 'story.call.act.guarantee-sign.yes': get('pen'), 'story.call.act.chalk-goal.yes': get('chalk'), 'story.call.act.bus-list.yes': get('note'),
+  'story.call.lead.yes': get('megaphone'), 'story.call.act.guarantee-sign.yes': get('pen'), 'story.call.act.chalk-goal.yes': get('chalk'), 'story.call.act.bus-list.yes': get('note'), 'story.call.act.before-the-street.yes': get('newspaper'),
   'story.call.act.first-voice.yes': get('aerial'), 'story.call.act.turn-and-take.yes': get('tool'), 'story.m.open-radio.a.aerial': get('aerial'),
   // the folded note, the borrowed scarf, the album that comes back
   'story.m.the-wall.c': get('note'), 'story.mem.album-back': get('book'), 'story.m.fen-unsent.done': get('card'), 'story.m.local-pao.z': get('note'), 'story.m.famend-door.c.trainee': get('boots'),
