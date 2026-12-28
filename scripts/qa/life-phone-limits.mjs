@@ -1,7 +1,8 @@
 /** What one frame may hand to a phone's graphics card, and what the card may hold (docs/rules/life-card-in-portions.md). Measured
  *  28.12.2026: the version that crashed handed over 22 programs and 39 MB of shapes in a frame; the repaired one 7 and 10.
+ *  Lowered the same day (14 and 22 before), with the turn of the day measured as well.
  *  These are lowered when a round makes the game lighter. They are never raised to let a round pass. */
-export const LIMITS = {programs: 14, shapes: 14e6, pictures: 22e6, /** megabytes of pictures held (look/stream.ts CARD) */ held: 190, /** a frame with more draws than this is the street itself */ street: 150}
+export const LIMITS = {programs: 14, shapes: 11e6, pictures: 16e6, /** megabytes of pictures held (look/stream.ts CARD) */ held: 190, /** and once the phone has taken the card away: less than before it fell */ heldAfter: 130, /** a frame with more draws than this is the street itself */ street: 150}
 
 /** why this run is refused; empty: it may go up */
 export function judge(r, limits = LIMITS) {
@@ -10,6 +11,7 @@ export function judge(r, limits = LIMITS) {
   if (!r.frames.length) bad.push('nothing was measured')
   over('programs', 'programs'); over('shapes', 'MB of shapes', 1e6); over('pictures', 'MB of pictures', 1e6)
   if (r.held !== null && r.held > limits.held) bad.push(`the card holds ${r.held} MB of pictures; the limit is ${limits.held}`)
+  if (r.wasLost && r.held !== null && r.held > limits.heldAfter) bad.push(`after the card was taken away it still holds ${r.held} MB of pictures; the limit is then ${limits.heldAfter}`)
   if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
   if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
   for (const e of r.errors) bad.push(`page error: ${e}`)

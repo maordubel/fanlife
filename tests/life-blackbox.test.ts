@@ -11,7 +11,7 @@ describe('the black box says at which step a phone closed the page', () => {
   it('keeps the steps in order with the first one, and the last thing it held', () => {
     let t = 1000; const s = store(), b = openBox(s, () => t)
     b.step('picture', {rung: 'high'}); t += 500; b.step('built'); b.beat('beat', {textures: 9})
-    expect(readBox(s)).toEqual({at: 1000, steps: [{t: 0, s: 'picture', n: {rung: 'high'}}, {t: 500, s: 'built'}], last: {t: 500, s: 'beat', n: {textures: 9}}})
+    expect(readBox(s)).toEqual({at: 1000, steps: [{t: 0, s: 'picture', n: {rung: 'high'}}, {t: 500, s: 'built'}], last: {t: 500, s: 'beat', n: {textures: 9}}, trail: [[1, 9, null, null, null, '']]})
     for (let i = 0; i < 90; i++) b.step('s' + i)
     const r = readBox(s)!; expect(r.steps).toHaveLength(KEEP_STEPS); expect(r.steps[0]!.s).toBe('picture'); expect(r.steps.at(-1)!.s).toBe('s89')
   })

@@ -19,6 +19,8 @@ export const BREATH = 2_500_000
 export const ROUND = 14
 /** the card is asked this long whether it has finished; a browser that never says so does not hold the game */
 export const WAIT_MS = 900
+/** his first whole picture is watched this long behind the loading card: a phone that cannot hold it says so within the second */
+export const STANDS_MS = 800
 /** and once it has said nothing three times in a row, only this long: the loading never turns into a minute of waiting */
 export const SILENT_MS = 100
 let silent = 0

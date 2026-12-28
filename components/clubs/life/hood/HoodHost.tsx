@@ -138,7 +138,7 @@ import {BagScreen} from './BagScreen'
 import {FoundCard} from './FoundCard'
 import {COLD_OPEN, feelAfterCards, feelEffect, feelFinish, feelHud, feelStart, feelStep, feelVars, newFeel, type FeelHud, type FeelNote, type FeelState} from '@/lib/life/hood/story/feel/session'
 import {heartOf, recapOf} from '@/lib/life/hood/story/feel/voice'
-import {OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
+import {goneWord, OPEN, openMeasure, openingShows, slateKey as slateKeyOf, slateMayFire} from '@/lib/life/hood/accept'
 import {clockAfter, clockLabel, dayPart, FIRST_CLOCK, missionStart, wrapDay} from '@/lib/life/hood/daylight'
 import {GATES_FILL, groundFull, lastWhistle} from '@/lib/life/hood/groundDay'
 import {crewsNow} from '@/lib/life/hood/crews'
@@ -1520,8 +1520,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const f = focusOf({...pl, state: landed(true)}), to = f?.id === fm?.id ? t.to : turnTo({clock: clockRef.current, hour: f ? missionStart(f) : null, seen: 0, today: 1})!.to
     nightTo.current = {st, seen, to}; return {...t, to} }
   /** the hour it is now, and the morning he has seen, written with the life */
+  const goneBy = useRef<{days: number; /** his age before it */ age: number; at: number} | null>(null)
   const landDay = (to: number | null, night = false): void => { const was = playRef.current.state, cur = landed(night), today = dayIndex(cur.week, cur.day)
     if (to !== null && clockAt === undefined) clockRef.current = to
+    // (what went by is said once when the street is his again: the slate, below)
+    if (to !== null) goneBy.current = {days: Math.max(0, today - (daySeenRef.current ?? today)), age: was.age, at: performance.now()}
     daySeenRef.current = today; if (cur !== was || cur.flags[DAY_SEEN] !== today) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [DAY_SEEN]: today}}}); window.setTimeout(persist, 0) } }
   /** what is in the air before the next scene: its own line, once; else what the grown man remembers of such a morning */
   const leadIn = (night = false): {key: string; text: string} | null => { const pl = playRef.current, st = landed(night), fm = pl.plan ? null : focusOf({...pl, state: st}), k = fm ? leadKey(fm.id) : null
@@ -2459,17 +2462,25 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [hourOf, clockAt])
   // The slate. A documentary says where and when before it shows anything: the town, the part of the day and the year the
   // life has reached, each time the street is given back to him at a new hour (a new life, a mission taken, a new chapter).
-  const [slate, setSlate] = useState<{id: number; place: string; when: string; /** two hours have just gone by: it has the glass to itself */ alone: boolean} | null>(null), slateKey = useRef(''), slateT = useRef(0)
+  const [slate, setSlate] = useState<{id: number; place: string; when: string; /** two hours have just gone by: it has the glass to itself */ alone: boolean; /** a day or some hours went by: it says how long, and nothing else */ gone?: boolean} | null>(null), slateKey = useRef(''), slateT = useRef(0)
   /** nobody has gone home yet: from the last whistle until what is asked there is answered, whatever the hour */
   const stays = () => between.current || !!pgStood.current || (pendingDone.current && whistled.current !== null && whistled.current === playRef.current.plan?.split('/')[0])
   const slateNow = (force = true) => {
     const part = dayPart(clockRef.current), yr = plateTime(play.state.age, club.born, null, unsure).year
+    // after a day (or a few) went by he is told how long it was and what day it is, before anybody speaks (owner, 28.12.2026:
+    // "unclear jumps between scenes"): the lens came down at his own door, and nothing said it was another day
+    const gone = goneBy.current, age = play.state.age; goneBy.current = null
+    if (gone && performance.now() - gone.at < 20_000) {
+      slateKey.current = slateKeyOf(part, age); window.clearTimeout(slateT.current)
+      setSlate({id: Date.now(), alone: true, gone: true, place: w(goneWord(gone.days), {n: gone.days}), when: [playRef.current.state.day === MATCHDAY ? w('hood.bridge.matchday') : '', w(`hood.slate.day.${part}`), clockLabel(clockRef.current), age !== gone.age ? w('hood.bridge.age.bare', {age}) : ''].filter(Boolean).join(' · ')})
+      slateT.current = window.setTimeout(() => setSlate(null), OPEN.goneMs); return
+    }
     // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)
     if (!force && !slateMayFire(slateKey.current, part, play.state.age)) return
     slateKey.current = slateKeyOf(part, play.state.age)
     window.clearTimeout(slateT.current)
     setSlate({id: Date.now(), alone: force, place: clubShown(club.town ?? club.skin.name), when: [w(`hood.slate.day.${part}`), clockLabel(clockRef.current), yr ? String(yr) : ''].filter(Boolean).join(' · ')})
-    slateT.current = window.setTimeout(() => setSlate(null), OPEN.slateMs)
+    slateT.current = window.setTimeout(() => setSlate(null), OPEN.slateMs + (banner ? OPEN.bannerMs : 0))
   }
   slateRef.current = slateNow
   useEffect(() => { if (shell.screen === 'playing') slateRef.current(false) }, [shell.screen, play.state.age, club.born, club.town, club.skin.name, unsure, w])
@@ -3076,7 +3087,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)
         if (fm.held && fm.t === 0) for (const a of [fr.hero, ...fr.cast]) a.pose = {...a.pose, speed: 0}
         fm.frame = fr
-        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null } fm.shot = fr.shot; if (fr.fx?.say) narrate(fr.fx.say); setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot), touch: fm.id === 'first-time' && !!TOUCHES[fr.shot]}) }
+        if (fr.shot !== fm.shot) { if (fr.mark === 'turn') { turnRef.current?.(); turnRef.current = null; stageRef.current?.tidy() } fm.shot = fr.shot; if (fr.fx?.say) narrate(fr.fx.say); setGlass({fx: fr.fx, shot: fr.shot, caption: fr.caption, insert: fr.insert, inPicture: !!fr.prop && !!shirtRef.current && fr.insert !== 'shirt', prompt: lookPrompt(fm.id, fr.shot), touch: fm.id === 'first-time' && !!TOUCHES[fr.shot]}) }
         { const len = filmLength(fm.id)
           if (fm.t >= len && (speaking.current || (!!fm.world?.hours && fm.t < leadRead.current)) && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }
@@ -3761,7 +3772,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           ? <BusSheet w={w} here={here} best={best} stops={stops} onPick={j => { cue('click'); boardBus(here, j) }} onCancel={() => { cue('click'); setBusPick(null) }} />
           : busView && busRef.current && screen === 'playing' ? <><i ref={busDark} className={bs.dark} aria-hidden="true" /><BusStrip w={w} icon={<Icon n="pause" />} onPause={() => go({t: 'open', to: 'pause'})} k={busView.k} to={names[busView.to]!} dots={passed(busLine, busView.from, busView.to, busRef.current.way)} /></> : null })()}
       {cutN > 0 && !reducedEff && <i className={css.lgCut} key={cutN} aria-hidden="true" onAnimationEnd={e => { (e.currentTarget as HTMLElement).style.display = 'none' }} />}
-      {slate && screen === 'playing' && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate"><b>{slate.place}</b><span>{slate.when}</span><i>{w('hood.true')}</i></p>}
+      {slate && screen === 'playing' && (slate.alone || !banner) && <p className={css.lgSlate} key={slate.id} role="status" data-life="hood-slate" data-gone={slate.gone || undefined}><b>{slate.place}</b><span>{slate.when}</span>{!slate.gone && <i>{w('hood.true')}</i>}</p>}
       <div style={{display: 'contents', visibility: photoMode ? 'hidden' : undefined}} data-life="hood-hud-wrap">
       <Hud
         opening={openingShows({since: openAt.current, now: openAt.current === null ? 0 : performance.now(), live: false, screen})} w={w} refs={hud} hidden={screen !== 'playing' || !!world || !!busView} touch={touch} cam={cam} sprintOn={sprintOn} ride={discoverCity && !insideRef.current ? {mode: rideMode.current, no: rideNow.current.no, onNext: () => { const all = rides(streetYear), i = all.indexOf(rideMode.current); rideMode.current = all[(i + 1) % all.length]!; refreshRide(n => n + 1)

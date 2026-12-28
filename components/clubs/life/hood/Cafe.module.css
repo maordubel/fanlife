@@ -5,6 +5,9 @@
 .room button,.sheet button{appearance:none;font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 .room button:focus-visible,.sheet button:focus-visible,.map:focus-visible{outline:3px solid var(--life-scene-cream);outline-offset:-4px}
 .room :is(p,span,small,h2),.sheet :is(p,span,small,h2,strong,li,button){unicode-bidi:plaintext}
+/* a Hebrew sentence is never guessed (hood.module.css): it takes the language's direction */
+.room:lang(he) :is(p,h2,small):not([dir]),.sheet:lang(he) :is(p,h2,small,strong,li):not([dir]){direction:rtl;unicode-bidi:isolate}
+:is(.room,.sheet):lang(he) :is(p,h2,small,strong,li):not([dir]) span:not([dir]){unicode-bidi:isolate}
 
 /* the room */
 .pan{position:absolute;inset:0;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;display:flex;align-items:flex-end}

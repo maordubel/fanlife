@@ -19,6 +19,8 @@
 .top small,.pick small{color:var(--lg-club-lit);font-size:var(--fs-2)}
 /* each line reads from its own side: Hebrew from the right, a name in Latin letters from the left */
 .game :is(h2,h3,p,small,strong,span,button,li){unicode-bidi:plaintext}
+.game:lang(he) :is(h2,h3,p,small):not([dir]){direction:rtl;unicode-bidi:isolate}
+.game:lang(he) :is(h2,h3,p,small):not([dir]) :is(span,strong):not([dir]){unicode-bidi:isolate}
 .game h2,.game h3{margin:0;text-wrap:balance;font-weight:var(--fw-head);font-family:var(--lg-head);line-height:var(--lh-3)}
 .game h2{font-size:var(--fs-h2);text-transform:uppercase;letter-spacing:var(--ls-label)}
 /* the way out is the game's one round button (.lgIconBtn) */

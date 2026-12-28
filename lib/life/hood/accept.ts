@@ -7,6 +7,7 @@
 export const OPEN = {
   /** typewriter, ms per character (was 22) */ typeMs: 12,
   /** the slate stays this long (was 5200) */ slateMs: 2400,
+  /** and when days or hours went by, long enough to be read as he takes the street back */ goneMs: 3400,
   /** a voice caption stays at most this long (was 4200 / 5200) */ voiceMs: 2800,
   /** the accept banner (one, title only) */ bannerMs: 1600,
   /** gap before a follow-up banner (was 1400 / 1500 / 1500) */ stagger: 600,
@@ -30,3 +31,7 @@ export function openMeasure(marks: {accept: number | null; control: number | nul
   const {accept, control} = marks
   return accept === null || control === null || control < accept ? null : Math.round(control - accept)
 }
+
+/** how long went by, said once as the street comes back to him: the same day, the next, some days, a week and more */
+export const goneWord = (days: number): 'hood.gone.later' | 'hood.gone.next' | 'hood.gone.two' | 'hood.gone.days' | 'hood.gone.week' | 'hood.gone.weeks' =>
+  days <= 0 ? 'hood.gone.later' : days === 1 ? 'hood.gone.next' : days === 2 ? 'hood.gone.two' : days < 7 ? 'hood.gone.days' : days < 14 ? 'hood.gone.week' : 'hood.gone.weeks'

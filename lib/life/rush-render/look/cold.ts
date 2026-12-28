@@ -35,7 +35,7 @@ export type ColdDeps = {
   /** sends one picture up again, cut for this device */ send: (t: THREE.Texture) => void
   /** the renderer's own book of what it holds is told */ forget: (t: THREE.Texture, wornBy: readonly THREE.Material[]) => void
 }
-export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
+export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
   const reach = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
@@ -163,6 +163,19 @@ export function coldKeeper(d: ColdDeps): Cold {
       const me = d.me(); let soon = COLD.soon
       for (const [o, s] of waiting) { if (!wanted(o, s, true, me)) continue; const now = !(s.radius < 1e5) || d.cam.layers.test(o.layers) && frustum.intersectsSphere(s); if ((now || soon > 0) && shown(o)) { if (!now) soon--; wake(o) } }
     },
+    due() {
+      lens(); const me = d.me(), out = new Set<THREE.Texture>()
+      for (const [o, s] of waiting) { if (!wanted(o, s, true, me) || !((!(s.radius < 1e5) || d.cam.layers.test(o.layers) && frustum.intersectsSphere(s)) && shown(o))) continue
+        tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); for (const t of tex) if (cold.has(t)) out.add(t) }
+      return [...out]
+    },
+    tidy(now, rest) {
+      const was = reach.rest; lens(); round = null; reach.rest = rest
+      // (a round for each handful: `most` in one look is a frame's worth, and nothing is drawn but sky)
+      try { const r = begin(now); visit(r, Infinity); for (let i = 0; i < 6; i++) { const n = seen.size; finish(r); if (seen.size === n) break } } finally { reach.rest = was }
+      next = now + COLD.every
+    },
+    tighten() { if (!d.wide) Object.assign(reach, TIGHT) },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
     isCold: t => cold.has(t),
     near(o, within) { const s = where(o), me = d.me(); return !s || Math.hypot(s.center.x - me.x, s.center.z - me.z) - s.radius < within },
