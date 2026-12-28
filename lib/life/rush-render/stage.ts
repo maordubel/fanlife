@@ -1771,7 +1771,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   let gaitX = 0, gaitZ = 0, gait = 0
   function render(sim: Sim, view: View, dtReal: number) {
-    if (resting) return
+    // (a game whose place is still going up in portions waits with its film: it ran on behind the last picture, 28.12.2026)
+    if (resting) { if (view.arena?.hold) view.arena.hold.on = true; return }
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
     const vt = view.hood?.talk ?? null
     if ((vt?.key ?? '') !== talkKey) { talkKey = vt?.key ?? ''; talkT = 0; shotKey = '' }
@@ -3135,7 +3136,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       let n = 0; if (cold && !warmBusy) for (const t of cold.due()) if (!uploaded.has(t)) n += stream.due(t)
       if (n <= BREATH && (jump || (view.film && (++laidTick & 7) === 0))) n += lay.owed()
       // (never twice in a row for a lens that only glides: what could not be laid is then drawn on first use, and he goes on)
-      if (n > BREATH && (jump || performance.now() - laidEnd > 400)) { void layNow(); return }
+      if (n > BREATH && (jump || performance.now() - laidEnd > 400)) { if (view.arena?.hold) view.arena.hold.on = true; void layNow(); return }
     }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
