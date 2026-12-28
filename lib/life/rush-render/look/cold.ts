@@ -35,7 +35,7 @@ export type ColdDeps = {
   /** sends one picture up again, cut for this device */ send: (t: THREE.Texture) => void
   /** the renderer's own book of what it holds is told */ forget: (t: THREE.Texture, wornBy: readonly THREE.Material[]) => void
 }
-export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
+export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
   const reach = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
@@ -165,6 +165,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
     isCold: t => cold.has(t),
+    near(o, within) { const s = where(o), me = d.me(); return !s || Math.hypot(s.center.x - me.x, s.center.z - me.z) - s.radius < within },
     reset() { round = null; seen.clear(); cold.clear(); waiting.clear(); bones.clear() },
     count: () => ({held: seen.size, cold: cold.size, ms: Math.round(slow * 10) / 10})
   }

@@ -100,6 +100,7 @@ npm run lint · npm run typecheck · npm run test · npm run build
 npm run repo:hygiene        # nothing but README.md and CLAUDE.md at the root
 npm run qa:routes           # every door in a browser: 200, no page error, no horizontal scroll at 390
 npm run qa:outage           # the build against a store that refuses everything
+npm run life:phone-gate     # LIFE as a phone on High: refuses an update that hands the card too much in a frame (rule life-card-in-portions)
 npm run qa:sweep            # routes x widths: overflow, console errors, yellow on Hapoel's screens
 npm run ingest:dry          # stage and report, no database
 ```

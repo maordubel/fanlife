@@ -1,0 +1,24 @@
+import {readFileSync} from 'node:fs'
+import {describe, expect, it} from 'vitest'
+// @ts-expect-error a plain script, shared with the gate
+import {judge, LIMITS} from '../scripts/qa/life-phone-limits.mjs'
+
+const frame = (o: object = {}) => ({t: 1000, programs: 7, shapes: 7e6, pictures: 8e6, draws: 378, ...o})
+const run = (o: object = {}) => ({frames: [frame()], reached: true, errors: [], held: 97, lost: null, wasLost: false, sorry: false, ...o})
+
+describe('LIFE · an update that would crash a phone is refused (28.12.2026)', () => {
+  it('the repaired street goes up, the street that crashed does not', () => {
+    expect(judge(run())).toEqual([])
+    expect(judge(run({frames: [frame({programs: 22}), frame({shapes: 39.3e6})]}))).toHaveLength(2)
+  })
+  it('refuses a street that never opens, a silent measurement, a full card, a page error and the crash page', () => {
+    for (const bad of [{reached: false}, {frames: []}, {held: 191}, {errors: ['x']}, {sorry: true}, {wasLost: true}, {frames: [frame({pictures: 23e6})]}]) expect(judge(run(bad)).length, JSON.stringify(bad)).toBeGreaterThan(0)
+    expect(judge(run({wasLost: true, lost: 5000}))).toEqual([])
+  })
+  it('the limits only go down, and the gate stands before every merge', () => {
+    expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(14e6); expect(LIMITS.pictures).toBeLessThanOrEqual(22e6); expect(LIMITS.held).toBeLessThanOrEqual(190)
+    const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+    expect(ci).toMatch(/run: npm run life:phone-gate/); expect(ci).toMatch(/needs: \[[^\]]*\bphone\b[^\]]*\]/)
+    expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).not.toMatch(/continue-on-error|\n    if:/)
+  })
+})

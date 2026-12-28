@@ -147,10 +147,36 @@ jobs:
             /tmp/fanlife-m1-browser-server.log
             /tmp/fanlife-route-sweep/
 
+  # Owner, 28.12.2026: "every time there is an update there is also a crash". LIFE is opened as a phone on High, every frame is
+  # measured, and the graphics card is taken away on purpose (docs/rules/life-card-in-portions.md). Never skipped, never softened.
+  phone:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      NODE_OPTIONS: --max-old-space-size=9216
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Phone gate — LIFE on High, both clubs, and the card taken away
+        run: npm run life:phone-gate
+      - name: Phone evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: life-phone-gate
+          retention-days: 7
+          if-no-files-found: ignore
+          path: /tmp/fanlife-phone-gate/
+
   # Keep the existing required status and reject skipped, failed or cancelled suites.
   doctor:
     if: always()
-    needs: [validate, tests, browser, stories]
+    needs: [validate, tests, browser, phone, stories]
     runs-on: ubuntu-latest
     steps:
       - name: Require every suite

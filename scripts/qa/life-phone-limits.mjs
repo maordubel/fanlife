@@ -1,0 +1,17 @@
+/** What one frame may hand to a phone's graphics card, and what the card may hold (docs/rules/life-card-in-portions.md). Measured
+ *  28.12.2026: the version that crashed handed over 22 programs and 39 MB of shapes in a frame; the repaired one 7 and 10.
+ *  These are lowered when a round makes the game lighter. They are never raised to let a round pass. */
+export const LIMITS = {programs: 14, shapes: 14e6, pictures: 22e6, /** megabytes of pictures held (look/stream.ts CARD) */ held: 190, /** a frame with more draws than this is the street itself */ street: 150}
+
+/** why this run is refused; empty: it may go up */
+export function judge(r, limits = LIMITS) {
+  const bad = [], over = (k, what, unit = 1) => { const f = r.frames.reduce((a, b) => (b[k] > (a?.[k] ?? 0) ? b : a), null); if (f && f[k] > limits[k]) bad.push(`one frame (at ${(f.t / 1000).toFixed(1)} s) handed over ${(f[k] / unit).toFixed(unit > 1 ? 1 : 0)} ${what}; the limit is ${limits[k] / unit}`) }
+  if (!r.reached) bad.push('the street never opened')
+  if (!r.frames.length) bad.push('nothing was measured')
+  over('programs', 'programs'); over('shapes', 'MB of shapes', 1e6); over('pictures', 'MB of pictures', 1e6)
+  if (r.held !== null && r.held > limits.held) bad.push(`the card holds ${r.held} MB of pictures; the limit is ${limits.held}`)
+  if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
+  if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
+  for (const e of r.errors) bad.push(`page error: ${e}`)
+  return bad
+}
