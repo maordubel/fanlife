@@ -97,7 +97,8 @@ export function onShoulder<P extends {x: number; y: number; z: number}>(hand: P,
 /** The shoulder a hand of somebody at `from` goes to: of the two, the one nearer him; face to face, the one his right hand is on.
  *  Round `him`, on the ground of the picture (his `face` as the street turns him: 0 is +z) */
 export function shoulderOf(him: {x: number; z: number; face: number}, tall: number, from: {x: number; z: number}): {x: number; y: number; z: number} {
-  const o = 0.8 * SHOULDER.out * tall, sx = Math.cos(him.face) * o, sz = -Math.sin(him.face) * o, dx = him.x - from.x, dz = him.z - from.z, n = Math.hypot(dx, dz) || 1
-  const near = (q: number) => Math.hypot(dx + sx * q, dz + sz * q) - 0.12 * q * (-dz * sx + dx * sz) / (n * o), q = near(1) <= near(-1) ? 1 : -1
-  return {x: him.x + sx * q, y: SHOULDER.low * tall, z: him.z + sz * q}
+  const o = 0.95 * SHOULDER.out * tall, sx = Math.cos(him.face) * o, sz = -Math.sin(him.face) * o, dx = him.x - from.x, dz = him.z - from.z, n = Math.hypot(dx, dz) || 1
+  const near = (q: number) => Math.hypot(dx + sx * q, dz + sz * q) - 0.015 * q * (-dz * sx + dx * sz) / (n * o), q = near(1) <= near(-1) ? 1 : -1
+  // (the wrist is what is sent there: a hand short of the shoulder and a little under its top, and the palm lies on it)
+  return {x: him.x + sx * q - (dx / n) * 0.09, y: 0.765 * tall, z: him.z + sz * q - (dz / n) * 0.09}
 }
