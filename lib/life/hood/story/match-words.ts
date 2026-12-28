@@ -3,7 +3,10 @@
  * him, in the last minutes, at the whistle, and in the days after, from whoever he meets. No club, no player, no score, no
  * minute: they know only how it ended. GOLD EXTRA (invented, for the owner's review). Hebrew and Greek in `i18n/{he,el}.json`.
  */
+import {STAND_WORDS} from './match-stand'
+
 export const MATCH_WORDS: Record<string, string> = {
+  ...STAND_WORDS,
   'story.match.echo.mate-w1.say': 'My sister heard us from the balcony. She says we woke the baby.',
   'story.match.echo.mate-w1.a': 'Do the goal again',
   'story.match.echo.mate-w1.ra': 'You be the keeper. Mind the bins.',

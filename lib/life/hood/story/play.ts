@@ -25,13 +25,13 @@ import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, visitNow, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
-import {toHoodJob, walkableNear, type StoryJobPlan} from './job'
+import {climbs, toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
 import {STORY_WORDS} from './words'
 import {FLARE_OUT} from './flare'
-import {turnStep} from './way-acts'
+import {TURN_INSIDE, turnStep} from './way-acts'
 import {isCore} from './order'
 import {heistAhead, heistBeat, heistOf, isLead, isMonday, NEEDS, tableOpenFor, tableWho, streetAfter, tableFlag, versionOf, versionsFor, wordFlag, type HeistVersion} from './heist'
 import type {Mission, Offer, StoryEvent, StoryState} from './types'
@@ -317,9 +317,9 @@ export function turnNow(owed: Mission | null, o: {place: 'barrier' | 'radio' | n
   return o.place !== 'barrier' || o.end === 'left' ? null : o.end === 'full-time' ? 'ask' : 'match'
 }
 
-/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version. */
+/** `turnStep`, read once for a plan (the loop asks every frame). A night inside the ground has one step more than its way is written with, the rail (job.ts → barrierSpot): the turn is counted on the way as written, so it comes at the same moment in every version; one that happens in the ground (`TURN_INSIDE`, `climbs`) is counted with it, and is asked past the gate. */
 const TURNS = new Map<string, number>()
-const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, turnStep(m, way, Math.min(steps, wrote))) } return TURNS.get(k)! }
+const turnStepOf = (plan: string, m: Mission, steps: number): number => { const k = `${plan}#${steps}`; if (!TURNS.has(k)) { const way = plan.split('/')[1] ?? '', wrote = m.approaches.some(a => a.id === way) ? stepsOf(m, way).length : steps; TURNS.set(k, steps > wrote || climbs(m, way) ? (TURN_INSIDE.has(m.id) || climbs(m, way) ? Math.max(0, steps - 2) : turnStep(m, way, wrote)) : turnStep(m, way, steps)) } return TURNS.get(k)! }
 
 /** the open mission wants its complication now: at least one of his steps is done, the last one is not, and it is unanswered */
 export function wantsComplication(run: HoodRun, play: StoryPlay): Mission | null {

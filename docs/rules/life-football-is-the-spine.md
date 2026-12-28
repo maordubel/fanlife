@@ -10,6 +10,7 @@ A night he lives is one line from the gate to the week after, and every part of 
 4. **Goals, the last minutes, the whistle are lived, not announced.** The first goal of ours is the big film; another one is a short one, straight into it. While it is open, the last minutes are filmed once a night. The whistle has three films (won, lost, drew). They come from the engine, of the bodies and clothes he has on; none prints a number, and a goal with no recorded minute is still never lived on the clock (GOLD 12).
 5. **The match stays with him.** For eight days whoever he meets speaks of it before anything else: friend, Dad, kiosk, neighbour, Mum at home. Once a person a night, never the same line twice in a life, only after he has lived or been told the result, and by how he had it (in the stand, or not there). Each opening has two answers, and an answer brings them closer or is a promise.
 6. **The words know only how it ended.** No club, player, score, minute or date (`match-words.ts`; Hebrew and Greek in `i18n`). Real nights stay as the archive has them. New lines are GOLD EXTRA.
+7. **His first match is lived inside.** A night whose ticket is already his (`heist.ts → ticket`: the first time in, the first away, the match abroad) is never heard from outside the wall because an errand was not done. The errand is then his half of the money, and nothing more.
 
 A new matchday scene is written into this line. A mission that happens after a match may lean on it, never restate it.
 

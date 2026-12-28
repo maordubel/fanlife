@@ -63,6 +63,16 @@ export function holdsAtBarrier(m: Pick<Mission, 'id' | 'kind' | 'day' | 'converg
   const c = m.converge
   return c.do === 'reach' && c.at === 'ground'
 }
+/**
+ * The small chapters of the matchday (MD01–MD17, the two of the end's songs) happen IN the ground: the turnstile, the green, the
+ * whistle, the tall hat right in front. Their ways ended at its gate, so what they ask was asked in the street, before he had
+ * arrived (seen 28.12.2026: picture and text apart). Where the ground has an inside, the way goes up into the stand: the gate,
+ * then what is asked there, then his place at the rail. No night is held for them (`holdsAtBarrier` is the chapter's own).
+ */
+export function climbs(m: Pick<Mission, 'id' | 'kind' | 'day' | 'place' | 'converge' | 'approaches'>, approach?: string): boolean {
+  const c = m.converge
+  return m.kind === 'side' && m.day === 'matchday' && m.place === 'ground' && /^(md\d\d|ul01|ul09)-/.test(m.id) && c?.do === 'reach' && c.at === 'ground' && !m.approaches.find(a => a.id === approach)?.stays
+}
 /** where he stands at the barrier: in the way down from the tunnel, a body's width short of the rail */
 export const barrierSpot = (level: Level): {x: number; z: number; r: number} | null => { const st = level.hood?.stand; return st ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.5} : null }
 
@@ -81,7 +91,7 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
   if (!hood) throw new Error('not a hood level')
   const from = level.steps.length
   const steps: Step[] = [], pickups: Pickup[] = []
-  const {steps: all, out} = stepsFor(m, approachId, version), inside = !out && endsInside(level, m, approachId) ? barrierSpot(level) : null
+  const {steps: all, out} = stepsFor(m, approachId, version), up = !out && climbs(m, approachId), inside = !out && (up || endsInside(level, m, approachId)) ? barrierSpot(level) : null
   all.forEach((s, i) => {
     if (s.do === 'talk') {
       const p = hood.people.find(x => x.id === s.who)
@@ -97,8 +107,8 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
     const place = hood.places.find(x => x.id === s.at)
     if (!place) throw new Error(`STORY_PLACE: ${s.at}`)
     // (the gate is still a step of its own: the knot of people outside is a moment, and the walk in is not a minute of nothing)
-    // a held station's ways already reach its ground: the last step is then only the barrier inside it (no second arrival)
-    if (s.do === 'reach' && inside && i === all.length - 1 && HELD_STATIONS.has(m.id) && all[i - 1]?.do === 'reach' && (all[i - 1] as {at: string}).at === s.at) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
+    // a held station's ways, and some of the small chapters', already reach its ground: the last step is then only the barrier inside it (no second arrival)
+    if (s.do === 'reach' && inside && i === all.length - 1 && (up || HELD_STATIONS.has(m.id)) && all[i - 1]?.do === 'reach' && (all[i - 1] as {at: string}).at === s.at) { steps.push({...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach' && inside && i === all.length - 1) { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step, {...BASE, kind: 'reach', x: inside.x, z: inside.z, r: inside.r, key: 'story.o.reach.barrier', say: null} as Step); return }
     if (s.do === 'reach') { steps.push({...BASE, kind: 'reach', x: place.x, z: place.z, r: Math.min(place.r, 4), key: objectiveKey(s), say: null} as Step); return }
     // the things lie a step apart beside the place, on the side its own steps have not used yet

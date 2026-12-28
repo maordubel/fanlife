@@ -322,8 +322,8 @@ const EN = {
   'story.m.their-first.offer': '“Take the little one. Their first. And I’m coming, I’m not missing this.”',
   'story.m.their-first.again': '“Their first. Don’t make it a test.”', 'story.m.their-first.done': '“They’ll remember the shoulders. Not the match. The shoulders.”',
   'story.m.their-first.a.shoulders': 'On your shoulders, with Dad beside you', 'story.m.their-first.a.early-for-the-song': 'Early, so they learn the song', 'story.m.their-first.a.the-short-cut': 'The old short cut past the pitch',
-  'story.m.their-first.c': 'At half-time they tug your sleeve. “Can we go home now?” You promised they could.',
-  'story.m.their-first.c.home-at-half-time': 'Go home, as promised', 'story.m.their-first.c.one-more-minute': 'Ask for one more minute',
+  'story.m.their-first.c': 'The noise comes down the steps like a wave, and they pull at your sleeve. “Can we go home now?” You promised they could.',
+  'story.m.their-first.c.home-at-half-time': 'At half-time, as promised', 'story.m.their-first.c.one-more-minute': 'Ask for one more minute',
   'story.m.their-first.aftermath': 'Half a ticket in a small pocket. You know exactly where that goes.',
   'story.s.their-first.dad': '“Today I follow you. I’ve waited a long time to say that.”', 'story.s.their-first.neighbour': '“Early’s how you learn the song. Always has been.”',
   /* dads-last-away */

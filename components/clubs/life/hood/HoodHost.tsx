@@ -103,6 +103,7 @@ import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
 import {Talk, type Said} from './Talk'
 import {Remark} from './Bubble'
+import {rowSpot, standFlag, standKey, standLine} from '@/lib/life/hood/story/match-stand'
 import {beatsOf, runMs, unquote} from '@/lib/life/hood/speech/speech'
 import {STAND_TALKS} from '@/lib/life/hood/speech/staged'
 import {onPhone} from '@/lib/life/hood/speech/where'
@@ -292,7 +293,7 @@ import {freshAct, RECENT, recentOf, withRecent} from '@/lib/life/hood/story/fres
 import {radioOf} from '@/lib/life/hood/story/radio'
 import {AERIAL_ID} from '@/lib/life/hood/acts3d/aerial'
 import {closeFlag, closingBefore, closingOwed} from '@/lib/life/hood/story/closing'
-import {gameAfterTalk, saidYes, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
+import {TURN_INSIDE, gameAfterTalk, saidYes, wayAct, wayActNow, wayActVariant, wayStage} from '@/lib/life/hood/story/way-acts'
 import {actLevel, type ActResult} from '@/lib/life/hood/acts/acts'
 import {missionActEffects} from '@/lib/life/hood/story/script/act-owner'
 import {bareWall, designOf, reactionKey, sprayPalette, type SprayResult} from '@/lib/life/hood/spray'
@@ -596,7 +597,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** GUIDANCE (guide.ts): the clock of no progress, the edge glow, the what-now line and what each guide event does */
   const guideRef = useRef<Guide>(newGuide()), edgeRef = useRef<HTMLDivElement | null>(null), guideEv = useRef<(e: GuideEv) => void>(() => {}), [whatOn, setWhatOn] = useState<{id: number; text: string; way: boolean} | null>(null), objRef = useRef<string | null>(null)
   /** the stand's breath at the live match: rising (an attack on), its peak, when it last rose */
-  const crowdBeat = useRef({up: false, peak: 0, at: -1e9})
+  const crowdBeat = useRef({up: false, peak: 0, at: -1e9}), /** the stand talks while he watches (story/match-stand.ts): what the ball just did, when and who spoke last, our last goal he saw */ standTalk = useRef<{key: string; ball: 'up' | 'miss' | null; lastAt: number; lastBy: string | null; goalAt: number | null}>({key: '', ball: null, lastAt: -99, lastBy: null, goalAt: null})
   /** he was inside the ground's wall at the last sound frame (the turnstile sounds once, on the way in) */
   const gateWas = useRef(false)
   const soundRef = useRef<LifeSound | null>(null), soundOn = useRef(true), voicesOnRef = useRef(true), /** the place the street last named (run events), for the score */ atPlaceRef = useRef<string | null>(null), musicVol = useRef(0.8)
@@ -1830,6 +1831,20 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [storyFor, playStory]), homeTalkRef = useRef(homeTalk); homeTalkRef.current = homeTalk
   useEffect(() => { const id = heldPlace.current; if (askedAct || shareUp || !id) return; heldPlace.current = null; if (atPlaceRef.current === id) placeArrive(id) }, [askedAct, shareUp]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** he is at the gate for a night of his own: the walk in, the first arrival, the ticket shown and torn; held back while the gate still asks him something */
+  const gateWaits = useRef<string | null>(null)
+  const atGate = useCallback(() => {
+    // the first time he is at the ground for a night: the road, his father's shoulder, the child's look (arrival.ts)
+    { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, fe = feelRef.current, due = arrivalDue({place: 'ground' as PlaceId, flags: pl.state.flags, open: om, slipped: !!om && fe.chFor === om.id && !!fe.ch && wayOutcome(fe.ch).slip})
+      // the threshold (Pilot A/C, cinema/gate.ts): the ticket shown and torn, his father's end or his friends' end
+      // (the walk there first, then the ticket in his hand: never the one laid over the other)
+      let ticket: ReturnType<typeof gateCut> | null = null; const inside = () => { if (ticket && cinemaRef.current) cinemaRef.current.beat([ticket], () => afterward()); else afterward() }
+      if (om && !gateRef.current.has(om.id) && shellRef.current.screen === 'playing') { const gc = gateOnArrive(om.id, {club: club.id, approach: pl.plan!.split('/')[1] ?? null, choice: pl.choice, flags: pl.state.flags, witness: due === null && WALK_IN_AT_GATE.has(om.id) && !pl.state.flags[walkInFlag(om.id)] ? 'late' : null}); if (gc) { gateRef.current.add(om.id); if (due === 'walk' || due === 'film') ticket = gateCut(gc); else cinemaRef.current?.push(gateCut(gc)) } }
+      if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
+        setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
+        if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, inside); else if (due === 'film') playFilm('first-arrival', inside); else if (ticket) cinemaRef.current?.push(ticket) } } }
+  }, [afterward, club.id, persist, playFilm, setPlay]), atGateRef = useRef(atGate); atGateRef.current = atGate
+
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
     for (const e of evs) {
@@ -1849,7 +1864,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (run.job === 'active' && j && e.next > j.from) { setPlay(stepDone(playRef.current)); showBanner('minor', w('hood.banner.step')); cue('objective')
           // a match scene's thing goes up as he arrives at the ground (or where a way that stays away lives the night): rule life-matchday-day A
           { const [mid, ap] = (playRef.current.plan ?? '').split('/'), mm = mid ? missionById(mid) : null
-            if (mm && isMatchScene(mid) && arrivesAt({key: run.level.steps[e.next - 1]?.key, last: e.next === j.from + j.steps, stays: !!mm.approaches.find(x => x.id === ap)?.stays})) raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false} }
+            if (mm && !(TURN_INSIDE.has(mm.id) && !playRef.current.choice) && isMatchScene(mid) && arrivesAt({key: run.level.steps[e.next - 1]?.key, last: e.next === j.from + j.steps, stays: !!mm.approaches.find(x => x.id === ap)?.stays})) raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false} }
           // the way's own game opens on the step it belongs to (way-acts.ts): the thing fetched is used, the place reached is played
           { const pl = playRef.current, [mid, ap] = (pl.plan ?? '').split('/'), mm = mid ? missionById(mid) : null, wa = wayActNow(mm, ap, e.next - 1 - j.from)
             if (wa && mm && mm.approaches.find(x => x.id === ap)?.steps[wa.at]?.do !== 'talk' && !pl.state.flags[`act:${mid}`]) callFor(wa.act, mm.id) }
@@ -1899,15 +1914,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             }
           }
           if (race.current?.id === e.id) race.current = null
-          // the first time he is at the ground for a night: the road, his father's shoulder, the child's look (arrival.ts)
-          { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null, fe = feelRef.current, due = arrivalDue({place: e.id as PlaceId, flags: pl.state.flags, open: om, slipped: !!om && fe.chFor === om.id && !!fe.ch && wayOutcome(fe.ch).slip})
-            // the threshold (Pilot A/C, cinema/gate.ts): the ticket shown and torn, his father's end or his friends' end
-            // (the walk there first, then the ticket in his hand: never the one laid over the other)
-            let ticket: ReturnType<typeof gateCut> | null = null; const inside = () => { if (ticket && cinemaRef.current) cinemaRef.current.beat([ticket], () => afterward()); else afterward() }
-            if (e.id === 'ground' && om && !gateRef.current.has(om.id) && shellRef.current.screen === 'playing') { const gc = gateOnArrive(om.id, {club: club.id, approach: pl.plan!.split('/')[1] ?? null, choice: pl.choice, flags: pl.state.flags, witness: due === null && WALK_IN_AT_GATE.has(om.id) && !pl.state.flags[walkInFlag(om.id)] ? 'late' : null}); if (gc) { gateRef.current.add(om.id); if (due === 'walk' || due === 'film') ticket = gateCut(gc); else cinemaRef.current?.push(gateCut(gc)) } }
-            if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
-              setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
-              if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, inside); else if (due === 'film') playFilm('first-arrival', inside); else if (ticket) cinemaRef.current?.push(ticket) } } }
+          // (what the gate itself asks, the queue closing round him, is answered first: then the walk in, his ticket in his hand)
+          if (e.id === 'ground') { const pl = playRef.current, om = pl.plan ? missionById(pl.plan.split('/')[0]!) : null
+            if (om?.complication && TURN_INSIDE.has(om.id) && !pl.choice) gateWaits.current = om.id; else atGateRef.current() }
           if (waypointRef.current === e.id) { setWaypoint(null); waypointRef.current = null; if (!discoverCity) showBanner('minor', w('hood.hud.arrived', {place: w(`hood.place.${e.id}`)})) }
           placeArrive(e.id)
         } else setPlace(null)
@@ -2862,6 +2871,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               // half-time beside him: the one at his shoulder says something, once the line of the half has been read
               if (seen && evs.some(e => e.kind === 'half') && holdRef.current === Lv.of && Lv.of !== TITLE_NIGHT) halfAt.current = sim.t + 3 }
             window.setTimeout(persist, 0) } }
+        // the stand talks while he watches (story/match-stand.ts): a line over a head, and the game goes on
+        if (sp && Lv && Lv.t0 !== null && fno % 10 === 0 && scr === 'playing' && Lv.of !== TITLE_NIGHT && !matchEnd.current && !filmRef.current && !actOpen.current && ambRef.current && inStand(sp, sim.x, sim.z)) {
+          const st = standTalk.current, cur = playRef.current, sec = sim.t - Lv.t0, seen = Lv.tl.events.slice(0, Lv.sent).filter(e => e.kind === 'goal')
+          if (st.key !== Lv.key) standTalk.current = {key: Lv.key, ball: null, lastAt: sec, lastBy: null, goalAt: null}
+          else { st.goalAt = seen.length ? seen[seen.length - 1]!.t : null
+            const now = {sec, seconds: Lv.tl.seconds, ball: st.ball, goalAt: st.goalAt, next: Lv.tl.events[Lv.sent]?.t ?? null, lastAt: st.lastAt, lastBy: st.lastBy, by: companyNow(), age: cur.state.age, lost: Lv.tl.ours < Lv.tl.theirs}
+            const row = halfAt.current === null ? standLine(cur.state.flags, now) : null
+            if (row) { st.lastAt = sec; st.lastBy = row.by; sayInStreet(ambRef.current, row.by === 'row' ? rowSpot(row.id) : row.by, standKey(row), [])
+              setPlay({...cur, state: {...cur.state, flags: {...cur.state.flags, [standFlag(row.id)]: true}}}) }
+            st.ball = null } }
         if (halfAt.current !== null && sim.t >= halfAt.current && fno % 10 === 0 && scr === 'playing' && !filmRef.current && !actOpen.current) { halfAt.current = null
           const by = companyNow(), cur = playRef.current, row = by && holdRef.current && sp && inStand(sp, sim.x, sim.z) ? halfRow(cur.state.flags, {who: by, age: cur.state.age, mission: holdRef.current}) : null
           if (row) { setPlay({...cur, state: {...cur.state, flags: halfSaid(cur.state.flags, row)}}); openScript(halfTalk(row)); window.setTimeout(persist, 0) } }
@@ -2885,6 +2904,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           // (he walked away from the question and has come to the next thing: it is put to him there, not later)
           const come = !!tg && Math.hypot(tg.x - sim.x, tg.z - sim.z) < tg.r + 0.4
           // a turn that waited for the game, or was open when he left the game: it is put to him now
+          if (gateWaits.current && scr === 'playing' && !filmRef.current && !askedOrPlaying()) { const pl = playRef.current, mine = pl.plan?.split('/')[0] === gateWaits.current; if (!mine || pl.choice) { gateWaits.current = null; if (mine) { raiseRef.current = {until: performance.now() / 1000 + RAISE_FOR, lifted: false}; atGateRef.current() } } }
           if (!askedOrPlaying() && sim.t - freeAt.current > 0.9 && (come || sim.t >= turnAgain.current) && dueNow(run, playRef.current)) { turnAgain.current = 0; afterwardRef.current() }
           // the way he chose is his yes (rule life-one-yes): what he said he would do begins, and nobody asks him about it again
           else if (cl?.mission && !cl.asked && sim.t >= cl.at && saidYes({mission: cl.mission, plan: playRef.current.plan})) { const who = missionById(cl.mission)?.giver ?? 'mate'
@@ -3225,8 +3245,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
         if (cr && cr.phase === 'play') {
-          if (!m.up && cr.danger > 0.72 && now - m.at > 9000) { m.up = true; m.at = now; m.peak = cr.danger; cue('build') }
-          else if (m.up) { m.peak = Math.max(m.peak, cr.danger); if (cr.danger < 0.28) { m.up = false; if (m.peak > 0.9) cue('miss') } }
+          if (!m.up && cr.danger > 0.72 && now - m.at > 9000) { m.up = true; m.at = now; m.peak = cr.danger; standTalk.current.ball = 'up'; cue('build') }
+          else if (m.up) { m.peak = Math.max(m.peak, cr.danger); if (cr.danger < 0.28) { m.up = false; if (m.peak > 0.9) { standTalk.current.ball = 'miss'; cue('miss') } } }
         } else if (cr && cr.phase !== 'play') m.up = false }
       // the glass's eye: what is under the corners, read in the frame it was drawn (glassProbe.ts), about twice a second
       // (reading the picture back stalls the GPU's pipeline: once in two seconds, one glass corner at a time, and the
@@ -3447,7 +3467,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const inEnd = active && !!pgView && IN_THE_END.has(play.plan ?? '')
   // (between the last thing he was sent for and its game: the game is what he is about to do)
   const closing = closingOwed(play.plan, play.state)
-  const objective = closing ? w(`story.act3d.do.${closing.act}`) : active ? (inEnd ? w('hood.place.ground') : pgView?.skill === 'pace' ? w('hood.play.pace.goal', {place: w(`hood.place.${pgView.at}`)}) : w(stepKey!)) : matchMin !== null ? w('hood.md.now') : tracked ? w('story.next.life', {who: whoIs(focus!.giver)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
+  const objective = closing ? w(`story.act3d.do.${closing.act}`) : active ? (inEnd ? w('hood.place.ground') : pgView?.skill === 'pace' ? w('hood.play.pace.goal', {place: w(`hood.place.${pgView.at}`)}) : w(stepKey!)) : matchMin !== null ? w('hood.md.now') : play.plan && holdRef.current && !matchEnd.current ? w('hood.md.soon') : tracked ? w('story.next.life', {who: whoIs(focus!.giver)}) : waypoint ? wayName : book.heard.length ? w('hood.free.heard', {n: String(book.heard.length)}) : w('hood.free')
   objRef.current = active ? objective : null
   // GUIDANCE: what each guide event does (guide.ts). Never a card: a line in the world's voice, the call of the one who has something for him
   guideEv.current = (e: GuideEv) => {

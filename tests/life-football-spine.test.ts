@@ -4,12 +4,20 @@ import he from '@/lib/life/hood/i18n/he.json'
 import el from '@/lib/life/hood/i18n/el.json'
 import {MATCH_FILMS, filmFrame, filmLength, filmShots, filmWords, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {ECHO, HALF} from '@/lib/life/hood/story/match-data'
+import {STAND_TALK, standFlag, standKey, standLine, standWhen, type StandNow} from '@/lib/life/hood/story/match-stand'
 import {MATCH_FILM_WORDS, MATCH_WORDS} from '@/lib/life/hood/story/match-words'
 import {ECHO_DAYS, closingDue, companyFor, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho, type EchoWho, type MatchHow, type MatchOutcome} from '@/lib/life/hood/story/match-stays'
 import {advance, choose, scriptKeys, type TalkScript} from '@/lib/life/hood/talk'
 import {storyWord} from '@/lib/life/hood/story/words'
 import {hoodWord} from '@/lib/life/hood/words'
 import {besideOf} from '@/lib/life/hood/district/company'
+import {hoodLevel} from '@/lib/life/hood/level'
+import type {HoodRun} from '@/lib/life/hood/run'
+import {MISSIONS} from '@/lib/life/hood/story/director'
+import {climbs, endsInside, toHoodJob} from '@/lib/life/hood/story/job'
+import {newLife} from '@/lib/life/hood/story'
+import {newPlay, wantsComplication} from '@/lib/life/hood/story/play'
+import {TURN_INSIDE} from '@/lib/life/hood/story/way-acts'
 import {timeline} from '@/lib/life/hood/liveMatch'
 
 const last = (oc: MatchOutcome, how: MatchHow = 'there', by = 'dad', day = 10) => noteMatch({}, {mission: 'a-night', oc, how, by, day})
@@ -21,6 +29,19 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
       const speak = WHO.filter(who => matchEcho(last(oc), {who, age, day: 11}))
       expect(speak.length, `${oc} at ${age}`).toBeGreaterThanOrEqual(3)
     }
+  })
+  it('what is asked in the ground is asked in the ground: past its gate, before his place at the rail', () => {
+    const level = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7), here: string[] = []
+    for (const m of MISSIONS) for (const a of m.approaches) {
+      const held = TURN_INSIDE.has(m.id) && endsInside(level, m, a.id)
+      if (!held && !climbs(m, a.id)) continue
+      const job = toHoodJob(level, m, a.id), keys = job.steps.map(x => x.key), n = keys.length
+      expect(keys.slice(-2), `${m.id}/${a.id}`).toEqual(['story.o.reach.ground', 'story.o.reach.barrier'])
+      const play = {...newPlay({...newLife(), age: m.age, open: {id: m.id, approach: a.id}}), plan: `${m.id}/${a.id}`}, run = (step: number) => ({job: 'active', sim: {step}, level: {hood: {jobs: [{from: 0, steps: n}]}}}) as unknown as HoodRun
+      expect(Array.from({length: n}, (_, s) => s).filter(s => wantsComplication(run(s), play)), `${m.id}/${a.id}`).toEqual([n - 1]); here.push(m.id)
+    }
+    expect(new Set(here).size).toBeGreaterThan(20)
+    for (const id of ['the-way-in', 'their-first', 'md01-turnstile', 'md02-green', 'md16-whistle']) expect(here).toContain(id)
   })
   it('it is said once to each, never the same line twice, not on the night itself and not when it is old', () => {
     const f = last('lost')
@@ -78,7 +99,7 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     expect(filmFrame('whistle-lost', 3, {...W, mind: 'believe'}).caption).toBe('film.whistle.believe.lost'); expect(filmFrame('whistle-lost', 3, W).caption).toBe('film.whistle.lost')
   })
   it('every word is written in three languages, short enough for the glass, and none carries a fact of the night', () => {
-    const want = [...ECHO.flatMap(r => scriptKeys(withEcho(null, r))), ...HALF.flatMap(r => scriptKeys(halfTalk(r))), 'story.match.vow.scarf', 'story.match.vow.step', 'story.match.vow.sing']
+    const want = [...STAND_TALK.map(standKey), ...ECHO.flatMap(r => scriptKeys(withEcho(null, r))), ...HALF.flatMap(r => scriptKeys(halfTalk(r))), 'story.match.vow.scarf', 'story.match.vow.step', 'story.match.vow.sing']
     expect(new Set(want)).toEqual(new Set(Object.keys(MATCH_WORDS)))
     for (const [k, en] of Object.entries({...MATCH_WORDS, ...MATCH_FILM_WORDS})) {
       if (k.startsWith('story.')) expect(storyWord(k)).toBe(en)
@@ -89,5 +110,19 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
   it('the host lives it: the talk, the shoulder, half-time, the last minutes and the whistle are wired', () => {
     const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     for (const s of ['noteMatch(', 'withEcho(script, echo)', 'halfTalk(row)', "playFilm('closing-minutes'", "playFilm('goal-again'", 'playFilm(`whistle-${oc}`', 'companyNow()', 'vowLine(']) expect(h, s).toContain(s)
+  })
+
+  it('the stand talks while he watches: it answers what is in front of him, never says what nobody knows, and never repeats itself', () => {
+    const now = (o: Partial<StandNow>): StandNow => ({sec: 60, seconds: 270, ball: null, goalAt: null, next: 135, lastAt: 0, lastBy: null, by: 'dad', age: 8, lost: false, ...o})
+    expect(standWhen(now({ball: 'up'}))).toBe('up'); expect(standWhen(now({ball: 'miss'}))).toBe('miss'); expect(standWhen(now({goalAt: 40}))).toBe('after')
+    expect(standWhen(now({}))).toBe('early'); expect(standWhen(now({sec: 230, next: 270}))).toBe('late')
+    // quiet: just after somebody spoke, before a recorded moment, around half-time, and at the end
+    for (const o of [{lastAt: 50}, {next: 63}, {sec: 131}, {sec: 265, next: 270}]) expect(standWhen(now({ball: 'up', ...o}))).toBeNull()
+    let flags: Record<string, boolean> = {}, by: string | null = null; const heard: string[] = []
+    for (let n = 0; n < 200; n++) { const r = standLine(flags, now({ball: n % 2 ? 'up' : 'miss', lastBy: by})); if (!r) continue; heard.push(r.id); by = r.by; flags = {...flags, [standFlag(r.id)]: true} }
+    expect(heard.length).toBeGreaterThan(12); expect(new Set(heard).size).toBe(heard.length); expect(standLine({}, now({ball: 'miss', lost: true}))?.light).toBeUndefined()
+    for (const r of STAND_TALK) { const line = storyWord(standKey(r))
+      expect(line, r.id).toBeTruthy(); expect(line, r.id).not.toMatch(/\d|minute|winning|losing/i)
+      for (const t of [line, he[standKey(r)]!, el[standKey(r)]!]) { expect(t, r.id).toBeTruthy(); expect(t.length, t).toBeLessThanOrEqual(46); expect(t.split(/\s+/).length, t).toBeLessThanOrEqual(8) } }
   })
 })
