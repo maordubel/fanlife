@@ -643,6 +643,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const steerRef = useRef<SteerFrame | null>(null), wayRef = useRef<{x: number; z: number} | null>(null)
   const liveM = useRef<{key: string; of: string; night: ArchiveRef; tl: Timeline; /** sim.t of kick-off, once he has been to the barrier */ t0: number | null; /** events already lived */ sent: number; filmed: boolean} | null>(null), lateEvs = useRef<LiveEv[]>([]), holdRef = useRef<string | null>(null), matchEnd = useRef<'full-time' | 'left' | null>(null), outSince = useRef<number | null>(null), halfAt = useRef<number | null>(null), /** the last line of a night lived in the stand, owed by the one beside him (story/lived.ts) */ lastWord = useRef<{by: PersonId; key: string} | null>(null), [matchMin, setMatchMin] = useState<number | null>(null), goalScore = useRef<string | null>(null), goalLine = useRef<string | null>(null), [filmGoal, setFilmGoal] = useState<string | null>(null), kicked = useRef(-1e9), [filmNight, setFilmNight] = useState<{date: string; line: string} | null>(null)
   /** the piece of a match a small moment of a matchday happens in (story/slice.ts): on from the gate, and on after it until he leaves the ground */
+  /** the mission he said yes to in the middle of a match he was already standing in (story/next-up.ts) */
+  const upYes = useRef<string | null>(null)
   const sliceRef = useRef<{of: string; s: Slice; tl: Timeline; came: number | null; t0: number | null; /** when he came to the rail: he sees the grass before anybody speaks */ rail: number | null; base: number; /** the second of the match its last sound was given for */ heard: number; /** what is said in his ear there, and by whom (job.ts → sliceLine) */ line: ReturnType<typeof sliceLine>; /** the word, then the way's own game: owed from the gate on, over before the moment goes on */ word: 'owed' | 'saying' | 'over'} | null>(null), [sliceNow, setSliceNow] = useState<'soon' | 'now' | 'break' | 'after' | null>(null)
   /** the next moment of the match he is standing in (story/next-up.ts): who has it for him, since when he stands there again (`t`), and that it has been said. `home`: he has said yes to the way out, and the street is next */
   const upRef = useRef<(NextUp & {t: number | null; said: boolean; home?: boolean}) | null>(null)
@@ -1490,7 +1492,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // what the match asks him is seen on the step he stands on, with whoever this night has beside him (stand-turns.ts)
     if (id && inTheStand(id)) {
       const st = level.hood!.stand, ps = playRef.current.state, way = playRef.current.plan?.split('/')[1], at = st && filmCan() && inStand(st, here.x, here.z) && here.z >= st.walkway.z0 ? askSpot(id, st, here.x, here.z) : null
-      const by = besideOnNight({mission: m.id, way, choice: null, by: companyOn(m, way), age: ps.age, dadHome: ps.done.includes('the-empty-seat')})
+      // (a small moment of a match is lived with the one it is about: the friend who sent him to look, never somebody else in the picture)
+      const by = sliceRef.current && (m.giver === 'mate' || m.giver === 'neighbour') ? m.giver : besideOnNight({mission: m.id, way, choice: null, by: companyOn(m, way), age: ps.age, dadHome: ps.done.includes('the-empty-seat')})
       if (!at || (STAND_WITH[id] && by !== STAND_WITH[id])) { then(false); return }
       const last = TURN_SHOTS[id].shots.at(-1)!
       setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = at.x; run.sim.z = at.z
@@ -2120,7 +2123,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // (the word said as he says yes is the way's first step: its game opens when this talk ends, as if he had walked up and said it)
         sayRef.current = said }
       // (he says yes where it happens: the gate and the stairs are behind him, and his moment begins)
-      { const up = upRef.current; if (up?.id === a.mission.id) { const j = run.level.hood!.jobs[0]!, n = stepsBehind(a.mission, a.approach), sp = barrierSpot(run.level), was = sliceRef.current, s = sliceOf(a.mission, a.approach), pid = `${a.mission.id}/${a.approach}`
+      { const up = upRef.current; upYes.current = null; if (up?.id === a.mission.id) { upYes.current = up.id; const j = run.level.hood!.jobs[0]!, n = stepsBehind(a.mission, a.approach), sp = barrierSpot(run.level), was = sliceRef.current, s = sliceOf(a.mission, a.approach), pid = `${a.mission.id}/${a.approach}`
         if (n && sp && s) { run.sim.step = j.from + n
           if (up.at === 'rail' && Math.hypot(run.sim.x - sp.x, run.sim.z - sp.z) > sp.r) { run.sim.x = sp.x; run.sim.z = sp.z; run.sim.vx = 0; run.sim.vz = 0 }
           sliceRef.current = {of: pid, s, tl: sliceMatch(s), came: was?.of === `${up.id}/` ? was.came : null, t0: null, rail: null, base: was?.of === `${up.id}/` && was.t0 !== null ? sliceSec(was, run.sim.t) ?? 0 : 0, heard: 0, line: sliceLine(a.mission, a.approach), word: 'owed'} }
@@ -2648,7 +2651,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const hourOf = play.plan ? play.state.open?.id ?? null : null
   useEffect(() => { midDay.current = midMatchday(play.state) }, [play.state])
   useEffect(() => {
-    if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }
+    // (yes to the next moment of the match he stands in: its hour is the hour it is, never an earlier one and never tomorrow's)
+    if (!hourOf || clockAt !== undefined || upYes.current === hourOf) { loadedAt.current = false; return }
     // (it is SEEN to go by: dayTurn.ts. Only the very first yes of a life, and a stand opened on a chapter, begin at the hour itself)
     const m = missionById(hourOf), at = m ? AFTER_YES[m.id] ?? missionStart(m) : null, t = at === null ? null : turnYes({clock: clockRef.current, hour: at, onDay: m!.day === 'matchday', today: dayIndex(playRef.current.state.week, playRef.current.state.day), seen: daySeenRef.current ?? daySeen(playRef.current.state.flags, dayIndex(playRef.current.state.week, playRef.current.state.day))})
     // (a life opened in the middle of a mission is at the hour he left it at, however long ago that mission began)
@@ -3171,7 +3175,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
                 if (tb) sendBack(tb)
                 else { gateCutAt.current = sim.t; gateNights.current.add(night); enterRoute(extraGate.stand, night) } }
               // or the playable door (Gate 5 at Bloomfield), shut in the shut years
-              else if (scr === 'playing' && !filmRef.current && !groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) {
+              // (nobody asks him for a gate in the middle of the match he has been standing in: he was only down under the stand)
+              else if (!upRef.current && !(upYes.current && upYes.current === playRef.current.plan?.split('/')[0]) && scr === 'playing' && !filmRef.current && !groundShut() && sim.z < sp.wallZ && inTunnel(sp, sim.x, sim.z)) {
                 const tb = gates.door && extraGate ? turnBack(club.id, gates.door, who) : null
                 if (tb) { sim.z = sp.wallZ + 1.5; sim.vx = 0; sim.vz = 0; sim.heading = 0; sendBack(tb) }
                 else enterRoute(gates.door ?? standMode.current, night) }
