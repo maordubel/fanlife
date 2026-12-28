@@ -53,7 +53,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:48:50.115Z"
+  "checkedAt": "2026-12-28T12:34:22.344Z"
  },
  "dfb-union:/en/clubs/1-fc-union-berlin": {
   "endpoint": "/en/clubs/1-fc-union-berlin",
@@ -61,7 +61,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:48:54.441Z"
+  "checkedAt": "2026-12-28T12:34:26.858Z"
  },
  "footballhistory-union:/club/union-berlin.html": {
   "endpoint": "/club/union-berlin.html",
@@ -69,7 +69,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-11-22T11:48:55.609Z"
+  "checkedAt": "2026-12-28T12:34:27.664Z"
  },
  "immer-unioner:/spieler.php?getid=44": {
   "endpoint": "/spieler.php?getid=44",
@@ -181,7 +181,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:45:53.680Z"
+  "checkedAt": "2026-12-28T12:34:05.302Z"
  },
  "immer-unioner:/spieler.php?getid=351": {
   "endpoint": "/spieler.php?getid=351",
@@ -189,7 +189,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:45:57.619Z"
+  "checkedAt": "2026-12-28T12:34:09.338Z"
  },
  "immer-unioner:/spieler.php?getid=468": {
   "endpoint": "/spieler.php?getid=468",
@@ -197,7 +197,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-25T08:46:02.023Z"
+  "checkedAt": "2026-12-28T12:34:12.864Z"
  },
  "immer-unioner:/spieler.php?getid=583": {
   "endpoint": "/spieler.php?getid=583",
@@ -205,7 +205,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-26T09:24:04.298Z"
+  "checkedAt": "2026-12-28T12:34:16.874Z"
  },
  "immer-unioner:/spieler.php?getid=544": {
   "endpoint": "/spieler.php?getid=544",
@@ -213,7 +213,7 @@
   "state": "ok",
   "status": 200,
   "reason": null,
-  "checkedAt": "2026-10-26T09:24:08.121Z"
+  "checkedAt": "2026-12-28T12:34:20.853Z"
  },
  "immer-unioner:/spieler.php?getid=587": {
   "endpoint": "/spieler.php?getid=587",

@@ -1,5 +1,20 @@
 [
  {
+  "id": "obs:immer-unioner:html:/spieler.php?getid=208:player",
+  "role": "player",
+  "nameAsReported": "David Bergner",
+  "seasonsAsReported": null,
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=208",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=208",
+  "sourceIds": [
+   "document-7d84718684418a7a7290487f"
+  ],
+  "parserVersion": "immerunioner-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
   "id": "obs:immer-unioner:html:/spieler.php?getid=209:player",
   "role": "player",
   "nameAsReported": "Tom Persich",
@@ -53,6 +68,21 @@
   "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=301",
   "sourceIds": [
    "document-3e97b315bbe4000a2b1046e8"
+  ],
+  "parserVersion": "immerunioner-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:immer-unioner:html:/spieler.php?getid=351:player",
+  "role": "player",
+  "nameAsReported": "Karim Benyamina",
+  "seasonsAsReported": null,
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=351",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=351",
+  "sourceIds": [
+   "document-2c58b001e79ae86699ec240b"
   ],
   "parserVersion": "immerunioner-v1",
   "canonicalId": null,
@@ -299,6 +329,21 @@
   "status": "candidate"
  },
  {
+  "id": "obs:immer-unioner:html:/spieler.php?getid=468:player",
+  "role": "player",
+  "nameAsReported": "Kenny Prince Redondo",
+  "seasonsAsReported": null,
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=468",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=468",
+  "sourceIds": [
+   "document-9a8046c4636b584d3c780795"
+  ],
+  "parserVersion": "immerunioner-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
   "id": "obs:immer-unioner:html:/spieler.php?getid=531:player",
   "role": "player",
   "nameAsReported": "Julian Ryerson",
@@ -314,6 +359,21 @@
   "status": "candidate"
  },
  {
+  "id": "obs:immer-unioner:html:/spieler.php?getid=544:player",
+  "role": "player",
+  "nameAsReported": "Sheraldo Becker",
+  "seasonsAsReported": null,
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=544",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=544",
+  "sourceIds": [
+   "document-00398400f46dcd83800a06b0"
+  ],
+  "parserVersion": "immerunioner-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
   "id": "obs:immer-unioner:html:/spieler.php?getid=574:player",
   "role": "player",
   "nameAsReported": "Kevin Behrens",
@@ -322,6 +382,21 @@
   "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=574",
   "sourceIds": [
    "document-4537c083c7a5e1c829be3b80"
+  ],
+  "parserVersion": "immerunioner-v1",
+  "canonicalId": null,
+  "identityState": "unresolved",
+  "status": "candidate"
+ },
+ {
+  "id": "obs:immer-unioner:html:/spieler.php?getid=583:player",
+  "role": "player",
+  "nameAsReported": "András Schäfer",
+  "seasonsAsReported": null,
+  "providerRecordKey": "immer-unioner:html:/spieler.php?getid=583",
+  "sourceUrl": "https://www.immerunioner.de/spieler.php?getid=583",
+  "sourceIds": [
+   "document-62258c55e9a527164e4dd8aa"
   ],
   "parserVersion": "immerunioner-v1",
   "canonicalId": null,

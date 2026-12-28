@@ -118,7 +118,7 @@ function buildIndex(data:ClubData) {
    const file=ref.id.replace(':','/')
    assets.push(media('source-image',`/club-kits/catalogue/${file}.webp`,ref.source))
   }
-  const unique=assets.filter((a,i)=>a.url!=='/kits/fka-2026-27-away.webp'&&assets.findIndex(x=>x.url===a.url)===i)
+  const unique=assets.filter((a,i)=>assets.findIndex(x=>x.url===a.url)===i)
   for(const a of unique)used.add(a.url)
   // its record in the kit book (lib/kit/worn): cut, cloth, crest, maker and sponsor by measure, for whoever draws the shirt itself
   const drawing=art?/\/svg\/([^/]+)\.svg$/.exec(art.svg)?.[1]:undefined
@@ -129,7 +129,7 @@ function buildIndex(data:ClubData) {
  const byId=new Map(records.flatMap(row=>[row.id,...row.aliases].map(id=>[id,row] as const)))
  const supplements:{id:string;season:string|null;type:string;asset:KitMedia}[]=[]
  function add(origin:string,id:string,season:string|null,type:string,asset:KitMedia){
-  if(asset.url==='/kits/fka-2026-27-away.webp'||used.has(asset.url))return
+  if(used.has(asset.url))return
   used.add(asset.url);supplements.push({id:[club,origin,id].join(':'),season,type,asset})
  }
  for(const p of [...cutouts,...documentedWorn])add('cutout',p.slug,p.seasonLabel,p.variant,media(p.usableInApp?'garment-photo':'historical-photo','/kits/'+club+'/'+p.file.split('/').pop(),p.sourcePage,'source-record'))

@@ -34,7 +34,7 @@ export async function albumShirts(openIds: readonly string[]): Promise<ArchiveAl
     const rows: ArchiveAlbumShirt[] = catalogue.filter(row => row.club === id).map(row => {
       const match = row.kit && row.kit.id === row.archiveId ? index?.byId.get(row.kit.id) : undefined
       if (match) knownKits.add(match.id)
-      const photo = row.src && row.src !== '/kits/fka-2026-27-away.webp'
+      const photo = row.src
         ? match?.assets.find(asset => asset.url === row.src && asset.kind === 'garment-photo') ??
           { kind: 'garment-photo' as const, url: row.src, source: null, basis: 'source-record' as const }
         : null

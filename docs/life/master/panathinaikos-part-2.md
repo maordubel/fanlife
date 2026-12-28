@@ -1,5 +1,69 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+### Age 41 (2019) · Not this Saturday `r-dist-s1`
+
+*Road scene · Adult · given by Kostas at The corner · any day · 14:00 (midday)*
+
+**Open when:** not after “The Way Home”; any of: the life remembers `story:mate-drifted` / the road “Distance and return” is open / the road “Distance and return” is open / the road “Taking a step back” is open / the road “Taking a step back” is open / the road “Family first” is open / the road “Family first” is open.
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on); urgency. A step on a road of his own.
+- **Who wants what:** Kostas gives it: ““You coming Saturday?” “Not this one.””
+- **What changes:** nothing material: what he chose is remembered
+- **Playable action:** He plays “From your hand to theirs”: Into the open hand. Before it: talk to Kostas.
+- **Establishing shot:** Wide on The corner (on Αλεξάνδρας), midday, 14:00, 2019. Slate: on Αλεξάνδρας · midday · 14:00 · 2019.
+- **Blocking:** Kostas at The corner; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: The corner (on Αλεξάνδρας) at 14:00. Medium: Kostas and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He waits for the reason.”). During “From your hand to theirs” the camera does not move: precision input.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Kostas (the ways to do it are picked there); the turn after his first step, told as narration (3 answers); then the one last step.
+- **Outcome reaction:** Slow down → no line: the aftermath card says it · Take a stretch without matches → no line: the aftermath card says it · Don’t decide forever → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at The corner; the next person with something for him is marked.
+- **Contract (§4):** hook ““You coming Saturday?” “Not this one.”” · need: Kostas asks it · collision “He waits for the reason.” · approaches: 1 step in the first way · play: From your hand to theirs: Into the open hand · complication: Slow down / Take a stretch without matches / Don’t decide forever · payoff the aftermath card · aftermath: remembered by the life
+
+**The offer**
+
+> **Kostas:** ““You coming Saturday?” “Not this one.””
+
+- If he comes back while it is open — Kostas: “The stop.”
+- When it is done — Kostas: “Less is a choice, not a punishment.”
+
+**How he does it (2 ways; the ones with no condition are always open)**
+
+1. **Tell him at the stop** `the-stop`
+   1. Talk to Kostas (The corner): Kostas: “Fine. Your seat stays.”
+      - **Mini-game on this line:** “From your hand to theirs” (`keepsake-give`) — Into the open hand. How: Drag it to the open hand and hold. Hold it there until the ring fills. After that it is theirs.
+   - **What this way changes:** nothing material
+
+2. **Walk it off first** `a-short-walk`
+   1. Go to The pitch (Αθλητικό Κέντρο ΟΝΑ Δήμος Αθηναίων on Μοσχοβίτη) — objective: “To the pitch”
+      - **Mini-game opens here:** “His pace” (`dads-pace`) — Step when his foot lands. How: Tap each time Dad’s foot lands. Follow his pace, one tap per footfall. After the walk, swipe up to take out the phone, then tap to call. Scene: A night road after the last bus. Two walkers, one slower..
+   - **What this way changes:** nothing material
+
+**The turn (told as it happens, after his first step)**
+
+> “He waits for the reason.”
+
+- **Slow down** `slow` → the life remembers `script:R-DIST:pace` = slower · Kostas +2 (bond)
+- **Take a stretch without matches** `pause` → the life remembers `script:R-DIST:pace` = pause · reputation +1
+- **Don’t decide forever** `open` → the life remembers `script:R-DIST:pace` = undecided · reputation +2
+
+**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “We’ll be here.”
+
+**Aftermath**
+
+> You stepped back. Nothing you kept got lost.
+
+- **What is true afterwards, whatever he chose:** nothing material
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.lead.r-dist-s1`: “You cross the street a moment too late. They have seen you.”
+
+---
+
 ## Age 42 · 2020
 
 *Time card: the chapter’s card alone, no film.*
@@ -19877,6 +19941,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.panes-last`: “All of them, now. Choose”
 - `story.act.cue.panes-seam`: “Drag a wall: that room gets you”
 - `story.act.cue.panes-send`: “Two at once. Hold a room: a friend goes”
+- `story.act.cue.papers-flick`: “The light touches it: flick”
+- `story.act.cue.papers-last`: “Any flick. He’s waiting”
 - `story.act.cue.paw-brush`: “Long strokes, head to tail”
 - `story.act.cue.paw-creep`: “Drag up, very slowly”
 - `story.act.cue.paw-hold`: “Hold still. He comes”
@@ -21801,6 +21867,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.alley-run.left`: “He goes alone. You hear his shoes long after you can’t see him.”
 - `story.call.act.alley-run.no`: “Not me”
 - `story.call.act.alley-run.yes`: “Go!”
+- `story.call.act.before-the-street.ask`: “Get in the box, sir. I ride, you throw. Coming?”
+- `story.call.act.before-the-street.left`: “He rides off by himself. Two bins later, the whole street knows.”
+- `story.call.act.before-the-street.no`: “It’s six in the morning”
+- `story.call.act.before-the-street.yes`: “Give me the papers”
 - `story.call.act.bus-fare.ask`: “He takes exact money only. Have you got it?”
 - `story.call.act.bus-fare.left`: “The doors close. It’s a long way on foot.”
 - `story.call.act.bus-fare.no`: “I’ll walk”
