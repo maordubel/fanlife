@@ -257,7 +257,9 @@ function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScri
   // its lead (the step the night waits for) is the table person's own offer too, so the night is never only behind a card
   // (what belongs to somebody who is here today is theirs to ask: they come with it themselves, `bringerOf`)
   const offers = nextMissions(play.state).filter(o => !o.mission.prep || isMonday(o.mission) || isLead(o.mission))
-  const mine = offers.filter(o => bringerOf(play, here, o.mission) === who)
+  const his = offers.filter(o => bringerOf(play, here, o.mission) === who), closes = (o: typeof his[number]) => o.why === 'main' ? 0 : o.mission.until ?? Infinity
+  // four are put to him at once: when there are more, what closes with these years is said before what can wait
+  const mine = his.length > 4 ? his.map((o, i) => ({o, i})).sort((a, b) => { const x = closes(a.o), y = closes(b.o); return x === y ? a.i - b.i : x - y }).map(q => q.o) : his
   if (!mine.length && !(who === 'dad' && waits(play.state) > 0) && offers[0]?.mission.giver === who) return sentTalk(who)
   const nodes: Record<string, TalkNode> = {later}
   for (const o of mine) {

@@ -12,6 +12,9 @@ A night he lives is one line from the gate to the week after, and every part of 
 6. **The words know only how it ended.** No club, player, score, minute or date (`match-words.ts`; Hebrew and Greek in `i18n`). Real nights stay as the archive has them. New lines are GOLD EXTRA.
 7. **His first match is lived inside.** A night whose ticket is already his (`heist.ts → ticket`: the first time in, the first away, the match abroad) is never heard from outside the wall because an errand was not done. The errand is then his half of the money, and nothing more.
 
+8. **The club's own nights are matches, not walks.** A station of a club's track at the ground (`Station.lived`) is held like a chapter's night: gate, his place, kick-off, the match as long as it really was (ninety, extra time, kicks), and the last word where the story says it: beside him in the stand, or at home. The next main chapter waits until it is lived. If he leaves early the card says so, with the minute.
+9. **A real night's threads come in the world's order.** What one man tells after a match is not told before the match (`drama/world-order.ts`).
+
 A new matchday scene is written into this line. A mission that happens after a match may lean on it, never restate it.
 
-Guard: `tests/life-football-spine.test.ts`.
+Guard: `tests/life-football-spine.test.ts`, `tests/life-club-nights-lived.test.ts`.

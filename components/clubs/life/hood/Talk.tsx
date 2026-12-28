@@ -107,10 +107,11 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
       const where = fn.current.at, who = [...new Set(['hero', node.who, ...onGlass(st.current.beats, st.current.ix).map(k => st.current.beats[k]!.who)])]
       const mouths = Object.fromEntries(who.map(k => [k, where?.(k) ?? null])), heads = Object.values(mouths).filter((m): m is Mouth => !!m && m.r > 5), taken: Rect[] = []
       // the one speaking now is placed first; the voice he talks over makes room
-      for (const k of [...onGlass(st.current.beats, st.current.ix)].reverse()) {
+      // (the stand's song has its own place up in the air: the voices are laid out round it, never on it)
+      for (const k of [...onGlass(st.current.beats, st.current.ix)].reverse().sort((a, b) => Number(st.current.beats[b]!.as === 'chant') - Number(st.current.beats[a]!.as === 'chant'))) {
         const q = st.current.beats[k]!, bx = boxes.current[run + k]; if (!bx?.el) continue
         const size = {w: bx.el.offsetWidth, h: bx.el.offsetHeight}
-        if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5; bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120)))}px)`; continue }
+        if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5, y = Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120))); bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${y}px)`; taken.push({x: (view.w - size.w) / 2, y, ...size}); continue }
         if (q.as === 'aside') { bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(view.h - safe.b - size.h)}px)`; taken.push({x: (view.w - size.w) / 2, y: view.h - safe.b - size.h, ...size}); continue }
         const p = place({mouth: q.as === 'phone' ? null : mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
         taken.push({x: p.x, y: p.y, ...size})
@@ -130,8 +131,10 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
 
   /* ── his thumb and his keys ── */
   const press = useRef({t: 0, y: 0, id: 0})
-  const down = (e: React.PointerEvent) => { press.current = {t: performance.now(), y: e.clientY, id: window.setTimeout(() => { hold.current = true }, SPEECH.holdMs)} }
-  const up = () => { window.clearTimeout(press.current.id); const long = hold.current; hold.current = false; return long }
+  // running a talk shows each line whole at once: at three times the pace a line used to give way before its last word was in
+  const run3 = (on: boolean) => { hold.current = on; if (root.current) root.current.dataset.fast = String(on) }
+  const down = (e: React.PointerEvent) => { press.current = {t: performance.now(), y: e.clientY, id: window.setTimeout(() => run3(true), SPEECH.holdMs)} }
+  const up = () => { window.clearTimeout(press.current.id); const long = hold.current; run3(false); return long }
   const long = useRef(false)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -140,12 +143,12 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
       // an answer already given is never lost by walking away on its last word
       if (e.code === 'Escape' && s.answer && !done.current) { e.preventDefault(); e.stopPropagation(); done.current = true; fn.current.onChoose(s.answer.i); return }
       const go = e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyE'
-      if (e.repeat) { if (go) { e.preventDefault(); hold.current = true } return }
+      if (e.repeat) { if (go) { e.preventDefault(); run3(true) } return }
       const i = e.code === 'KeyA' ? 0 : e.code === 'KeyB' ? 1 : e.code === 'KeyC' ? 2 : e.code === 'KeyD' ? 3 : /^Digit[1-6]$/.test(e.code) ? Number(e.code.slice(5)) - 1 : -1
       if (i >= 0 && s.open && i < choices.length) { e.preventDefault(); e.stopPropagation(); pickRef.current(i); return }
       if (go) { if (t?.closest('[data-role], [data-leave]')) return; e.preventDefault(); e.stopPropagation(); next() }
     }
-    const off = () => { hold.current = false }
+    const off = () => run3(false)
     window.addEventListener('keydown', key, true); window.addEventListener('keyup', off, true); window.addEventListener('blur', off)
     return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('keyup', off, true); window.removeEventListener('blur', off) }
   }, [next, choices.length])

@@ -741,14 +741,14 @@
 - **Playable action:** He plays “On your shoulders”: Show them their first match. Before it: talk to Dad.
 - **Establishing shot:** Wide on The ground (Bloomfield Stadium on Sheerit Israel), afternoon, 16:50, 2012. Slate: Bloomfield Stadium on Sheerit Israel · afternoon · 16:50 · 2012.
 - **Blocking:** Dad at The ground; he comes in from the street side and moves by his own steps; nobody walks him there.
-- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“At half-time they tug your sleeve. “Can we go home now?” You promised…”). During “On your shoulders” the camera does not move: precision input.
+- **Camera plan:** Wide: The ground (Bloomfield Stadium on Sheerit Israel) at 16:50, the street walking toward the ground. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“The noise comes down the steps like a wave, and they pull at your sle…”). During “On your shoulders” the camera does not move: precision input.
 - **Important prop:** Their half a ticket
 - **Lighting:** afternoon (16:50): the sun 22° up in the north-west; nothing lit yet: daylight only; exposure 1.12.
 - **Sound:** the street’s air (amb-park, 12%); the crowd bed full at the gate (30%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
 - **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
-- **Outcome reaction:** Go home, as promised → no line: the aftermath card says it · Ask for one more minute → no line: the aftermath card says it
+- **Outcome reaction:** At half-time, as promised → no line: the aftermath card says it · Ask for one more minute → no line: the aftermath card says it
 - **Handoff back to gameplay:** Control returns in the street at The ground; the next person with something for him is marked.
-- **Contract (§4):** hook “Take the little one. Their first. And I’m coming, I’m not missing this.” · need: Dad asks it · collision “At half-time they tug your sleeve. “Can we go home now?” You promised they could.” · approaches: 1 step in the first way · play: On your shoulders: Show them their first match · complication: Go home, as promised / Ask for one more minute · payoff the aftermath card · aftermath: keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
+- **Contract (§4):** hook “Take the little one. Their first. And I’m coming, I’m not missing this.” · need: Dad asks it · collision “The noise comes down the steps like a wave, and they pull at your sleeve. “Can we go home…” · approaches: 1 step in the first way · play: On your shoulders: Show them their first match · complication: At half-time, as promised / Ask for one more minute · payoff the aftermath card · aftermath: keeps “Their half a ticket” in the Box · the life remembers `story:passed-it-on-again`
 
 **The offer**
 
@@ -776,9 +776,9 @@
 
 **The turn (told as it happens, after his first step)**
 
-> “At half-time they tug your sleeve. “Can we go home now?” You promised they could.”
+> “The noise comes down the steps like a wave, and they pull at your sleeve. “Can we go home now?” You promised they could.”
 
-- **Go home, as promised** `home-at-half-time` → The little one +2 (bond) · the life remembers `story:their-first` = half-time
+- **At half-time, as promised** `home-at-half-time` → The little one +2 (bond) · the life remembers `story:their-first` = half-time
 - **Ask for one more minute** `one-more-minute` → The little one +1 (bond) · the life remembers `story:their-first` = stayed
 
 **The one last step every way ends on:** Go to The ground (Bloomfield Stadium on Sheerit Israel) — objective: “To the ground”
@@ -15425,12 +15425,72 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.match.half.neighbour-1.ra`: “There’s no air here. There’s only us.”
 - `story.match.half.neighbour-1.rb`: “That wasn’t me. That was the row.”
 - `story.match.half.neighbour-1.say`: “I told everybody I came for the air.”
+- `story.match.stand.dad-a1`: “Your ears all right? Good. Again!”
+- `story.match.stand.dad-a2`: “Remember where you’re standing now.”
+- `story.match.stand.dad-a3`: “I’m too old to jump. Did you see?”
+- `story.match.stand.dad-e1`: “Stand here. You see the whole pitch.”
+- `story.match.stand.dad-e2`: “Don’t watch the ball. Watch the gap.”
+- `story.match.stand.dad-e3`: “My father stood right over there.”
+- `story.match.stand.dad-e4`: “My knees remember this step.”
+- `story.match.stand.dad-l1`: “Don’t ask me the time. Don’t.”
+- `story.match.stand.dad-l2`: “Give me your hand. It’s for me.”
+- `story.match.stand.dad-l3`: “You used to hold my sleeve here.”
+- `story.match.stand.dad-m1`: “Breathe. I forgot to as well.”
+- `story.match.stand.dad-m2`: “I stood on your foot. Sorry.”
+- `story.match.stand.dad-m3`: “Never mind. Stay with me.”
+- `story.match.stand.dad-m4`: “The doctor told me to stop this.”
+- `story.match.stand.dad-u1`: “Now. Look. Now.”
+- `story.match.stand.dad-u2`: “Go on… go on…”
+- `story.match.stand.dad-u3`: “I can’t look. Tell me.”
+- `story.match.stand.mate-a1`: “Whose hat is this?”
+- `story.match.stand.mate-a2`: “I just kissed a man with a moustache.”
+- `story.match.stand.mate-a3`: “Don’t sit. Nobody sits now.”
+- `story.match.stand.mate-e1`: “I can see! Wait. No. Now I can.”
+- `story.match.stand.mate-e2`: “If I go quiet, pinch me.”
+- `story.match.stand.mate-e3`: “Same places. Don’t move your feet.”
+- `story.match.stand.mate-e4`: “We’re the old ones here now. Look.”
+- `story.match.stand.mate-l1`: “Why is the clock so slow?”
+- `story.match.stand.mate-l2`: “My voice is gone. Sing for me.”
+- `story.match.stand.mate-l3`: “Whatever happens, we walk back together.”
+- `story.match.stand.mate-m1`: “My heart just fell into my shoe.”
+- `story.match.stand.mate-m2`: “I already had my arms up.”
+- `story.match.stand.mate-m3`: “Same again. Only louder.”
+- `story.match.stand.mate-u1`: “Here it comes. Here it comes!”
+- `story.match.stand.mate-u2`: “Nobody breathe.”
+- `story.match.stand.mate-u3`: “Hold my scarf. No, hold me.”
+- `story.match.stand.neighbour-e1`: “I brought seeds. Open your hand.”
+- `story.match.stand.neighbour-l1`: “I always cry here. Look ahead.”
+- `story.match.stand.neighbour-m1`: “At my age you learn to wait.”
+- `story.match.stand.row-a1`: “I don’t know you! Come here!”
+- `story.match.stand.row-a2`: “My glasses! Nobody move!”
+- `story.match.stand.row-a3`: “Make room for the boy! Let him see!”
+- `story.match.stand.row-e1`: “You in front! Are you made of glass?”
+- `story.match.stand.row-e2`: “Pass the seeds along. Along, I said!”
+- `story.match.stand.row-e3`: “I’ve never left work this fast.”
+- `story.match.stand.row-e4`: “My wife thinks I’m at the dentist.”
+- `story.match.stand.row-e5`: “My brother’s place. He’s on his way.”
+- `story.match.stand.row-e6`: “Look how green it is. Every time.”
+- `story.match.stand.row-l1`: “How long is left? Don’t tell me.”
+- `story.match.stand.row-l2`: “Nobody leaves! Where are you going?”
+- `story.match.stand.row-l3`: “Sing! Let their legs hear it!”
+- `story.match.stand.row-l4`: “My hands hurt. Good.”
+- `story.match.stand.row-m1`: “My grandmother puts that in!”
+- `story.match.stand.row-m2`: “Ref! I’ll lend you my glasses!”
+- `story.match.stand.row-m3`: “I can’t. I can’t. I’m looking.”
+- `story.match.stand.row-m4`: “Leave it. We go again.”
+- `story.match.stand.row-m5`: “Who’s got my sandwich?”
+- `story.match.stand.row-u1`: “Everybody up! Up!”
+- `story.match.stand.row-u2`: “Shoot! Somebody shoot!”
+- `story.match.stand.row-u3`: “Wait for it… wait…”
+- `story.match.stand.row-u4`: “All of us! Push them!”
 - `story.match.vow.scarf`: “The scarf is on, unwashed. As sworn.”
 - `story.match.vow.sing`: “You said you would sing this time. Whatever happens.”
 - `story.match.vow.step`: “The same step as last time. As promised.”
 
 ### `story.md`
 
+- `story.md.away`: “Not at the ground · with [who]”
+- `story.md.away.alone`: “Not at the ground”
 - `story.md.dad-side`: “His stand · beside [who]”
 - `story.md.dad-side.alone`: “His stand”
 - `story.md.dad-side.g`: “Gate [gate] · his stand · beside [who]”
@@ -15447,6 +15507,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.md.late.alone`: “Up the stairs, late”
 - `story.md.late.g`: “Gate [gate], up the stairs, late · with [who]”
 - `story.md.late.g.alone`: “Gate [gate], up the stairs, late”
+- `story.md.left`: “Inside until [min]′, then out · with [who]”
+- `story.md.left.alone`: “Inside until [min]′, then out”
 - `story.md.outside`: “Outside the wall · with [who]”
 - `story.md.outside.alone`: “Outside the wall”
 - `story.md.outside.g`: “Outside Gate [gate], against the wall · with [who]”

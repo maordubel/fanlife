@@ -43,6 +43,8 @@
 /* who it is, on a tag over the edge, the first time he is heard and whenever he is not in the picture */
 .name { position: absolute; inset-block-start: -13px; inset-inline-start: 14px; z-index: 1; padding: 3px 9px 2px; border-radius: var(--r-2); background: var(--edge); color: var(--lg-paper); font-family: var(--lg-head); font-weight: var(--fw-head); font-size: calc(var(--fs-2) * var(--hud-scale, 1)); line-height: var(--lh-3); white-space: nowrap; }
 .bubble[data-ink='side'] .name { color: var(--lg-on-hot, var(--lg-on-accent)); }
+/* a finger held: he is running through it, so every line is there whole */
+.talk[data-fast='true'] :is(.word, .group, .word b, .prop) { animation: none; }
 .prop { position: relative; flex: none; inline-size: 44px; color: var(--hard); animation: hand .34s var(--e-spring) both; animation-delay: var(--last, 200ms); }
 .prop svg { display: block; inline-size: 100%; }
 /* the drawn thing (KeepObject): room for it beside the words, and paper under it where the bubble is the club's own colour */

@@ -1228,7 +1228,7 @@
 - **Hold your breath** `hold-breath` → the club’s track is open
 - **Let the button go** `leave-open` → the club’s track is open
 
-**The one last step every way ends on:** Talk to Kostas (The corner): Kostas: “Home the same way. Slowly, this time.”
+**The one last step every way ends on:** Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
 
 **Aftermath**
 
@@ -1252,7 +1252,7 @@
   5. **The bus (a short ride):** ΥΓΕΙΟΝΟΜΙΚΟ → an unnamed stop; and 19 more stops over the whole map, a ride between any two.
   6. **The ground:** Apostolos Nikolaidis Stadium, its door on Π. Κυριάκου (604 m from home as the crow flies).
 - **His steps (the way “Take the train down to the port”):** Talk to Kostas (The corner): Kostas: “You still can’t walk normally.” → Go to The ground (Apostolos Nikolaidis Stadium on Π. Κυριάκου) — objective: “To the ground”
-- **The gate:** Talk to Kostas (The corner): Kostas: “Home the same way. Slowly, this time.”; the first time he physically reaches the ground for a night, the film “first-arrival” plays (the road, his father’s shoulder), never twice.
+- **The gate:** “To the ground”; the first time he physically reaches the ground for a night, the film “first-arrival” plays (the road, his father’s shoulder), never twice.
 - **In the ground:** 3 goals the archive records (2 for the club) are lived on the live clock; how he knew the first one is kept (seen · heard · radio · told · late · tv · work).
 - **The walk home:** the bridge film “walk-home-won”.
 - **Watch:** from the stub in the cupboard, once lived.
@@ -1265,6 +1265,7 @@
 - `story.lead.pao-same-coat`: “The old street to the ground. Somebody is waiting with something over one arm.”
 - `story.m.pao-same-coat.aftermath.way.by-train`: “You sat across from Kostas the whole line and never looked at him. Your shoulders were shaking.”
 - `story.m.pao-same-coat.aftermath.way.strangers`: “Two strangers in one row, with one smile and one bad idea about a coat.”
+- `story.s.pao-same-coat.end`: “Home the same way. Slowly, this time.”
 - `story.s.pao-same-coat.strangers`: “Do I know you, sir? Keep walking.”
 
 ### Age 44 (2022) · Covering the shift `m21-alexs-shift`
@@ -22994,12 +22995,72 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.match.half.neighbour-1.ra`: “There’s no air here. There’s only us.”
 - `story.match.half.neighbour-1.rb`: “That wasn’t me. That was the row.”
 - `story.match.half.neighbour-1.say`: “I told everybody I came for the air.”
+- `story.match.stand.dad-a1`: “Your ears all right? Good. Again!”
+- `story.match.stand.dad-a2`: “Remember where you’re standing now.”
+- `story.match.stand.dad-a3`: “I’m too old to jump. Did you see?”
+- `story.match.stand.dad-e1`: “Stand here. You see the whole pitch.”
+- `story.match.stand.dad-e2`: “Don’t watch the ball. Watch the gap.”
+- `story.match.stand.dad-e3`: “My father stood right over there.”
+- `story.match.stand.dad-e4`: “My knees remember this step.”
+- `story.match.stand.dad-l1`: “Don’t ask me the time. Don’t.”
+- `story.match.stand.dad-l2`: “Give me your hand. It’s for me.”
+- `story.match.stand.dad-l3`: “You used to hold my sleeve here.”
+- `story.match.stand.dad-m1`: “Breathe. I forgot to as well.”
+- `story.match.stand.dad-m2`: “I stood on your foot. Sorry.”
+- `story.match.stand.dad-m3`: “Never mind. Stay with me.”
+- `story.match.stand.dad-m4`: “The doctor told me to stop this.”
+- `story.match.stand.dad-u1`: “Now. Look. Now.”
+- `story.match.stand.dad-u2`: “Go on… go on…”
+- `story.match.stand.dad-u3`: “I can’t look. Tell me.”
+- `story.match.stand.mate-a1`: “Whose hat is this?”
+- `story.match.stand.mate-a2`: “I just kissed a man with a moustache.”
+- `story.match.stand.mate-a3`: “Don’t sit. Nobody sits now.”
+- `story.match.stand.mate-e1`: “I can see! Wait. No. Now I can.”
+- `story.match.stand.mate-e2`: “If I go quiet, pinch me.”
+- `story.match.stand.mate-e3`: “Same places. Don’t move your feet.”
+- `story.match.stand.mate-e4`: “We’re the old ones here now. Look.”
+- `story.match.stand.mate-l1`: “Why is the clock so slow?”
+- `story.match.stand.mate-l2`: “My voice is gone. Sing for me.”
+- `story.match.stand.mate-l3`: “Whatever happens, we walk back together.”
+- `story.match.stand.mate-m1`: “My heart just fell into my shoe.”
+- `story.match.stand.mate-m2`: “I already had my arms up.”
+- `story.match.stand.mate-m3`: “Same again. Only louder.”
+- `story.match.stand.mate-u1`: “Here it comes. Here it comes!”
+- `story.match.stand.mate-u2`: “Nobody breathe.”
+- `story.match.stand.mate-u3`: “Hold my scarf. No, hold me.”
+- `story.match.stand.neighbour-e1`: “I brought seeds. Open your hand.”
+- `story.match.stand.neighbour-l1`: “I always cry here. Look ahead.”
+- `story.match.stand.neighbour-m1`: “At my age you learn to wait.”
+- `story.match.stand.row-a1`: “I don’t know you! Come here!”
+- `story.match.stand.row-a2`: “My glasses! Nobody move!”
+- `story.match.stand.row-a3`: “Make room for the boy! Let him see!”
+- `story.match.stand.row-e1`: “You in front! Are you made of glass?”
+- `story.match.stand.row-e2`: “Pass the seeds along. Along, I said!”
+- `story.match.stand.row-e3`: “I’ve never left work this fast.”
+- `story.match.stand.row-e4`: “My wife thinks I’m at the dentist.”
+- `story.match.stand.row-e5`: “My brother’s place. He’s on his way.”
+- `story.match.stand.row-e6`: “Look how green it is. Every time.”
+- `story.match.stand.row-l1`: “How long is left? Don’t tell me.”
+- `story.match.stand.row-l2`: “Nobody leaves! Where are you going?”
+- `story.match.stand.row-l3`: “Sing! Let their legs hear it!”
+- `story.match.stand.row-l4`: “My hands hurt. Good.”
+- `story.match.stand.row-m1`: “My grandmother puts that in!”
+- `story.match.stand.row-m2`: “Ref! I’ll lend you my glasses!”
+- `story.match.stand.row-m3`: “I can’t. I can’t. I’m looking.”
+- `story.match.stand.row-m4`: “Leave it. We go again.”
+- `story.match.stand.row-m5`: “Who’s got my sandwich?”
+- `story.match.stand.row-u1`: “Everybody up! Up!”
+- `story.match.stand.row-u2`: “Shoot! Somebody shoot!”
+- `story.match.stand.row-u3`: “Wait for it… wait…”
+- `story.match.stand.row-u4`: “All of us! Push them!”
 - `story.match.vow.scarf`: “The scarf is on, unwashed. As sworn.”
 - `story.match.vow.sing`: “You said you would sing this time. Whatever happens.”
 - `story.match.vow.step`: “The same step as last time. As promised.”
 
 ### `story.md`
 
+- `story.md.away`: “Not at the ground · with [who]”
+- `story.md.away.alone`: “Not at the ground”
 - `story.md.dad-side`: “His stand · beside [who]”
 - `story.md.dad-side.alone`: “His stand”
 - `story.md.dad-side.g`: “Gate [gate] · his stand · beside [who]”
@@ -23016,6 +23077,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.md.late.alone`: “Up the stairs, late”
 - `story.md.late.g`: “Gate [gate], up the stairs, late · with [who]”
 - `story.md.late.g.alone`: “Gate [gate], up the stairs, late”
+- `story.md.left`: “Inside until [min]′, then out · with [who]”
+- `story.md.left.alone`: “Inside until [min]′, then out”
 - `story.md.outside`: “Outside the wall · with [who]”
 - `story.md.outside.alone`: “Outside the wall”
 - `story.md.outside.g`: “Outside Gate [gate], against the wall · with [who]”

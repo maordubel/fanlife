@@ -97,7 +97,7 @@ import {atDoor, heldAt, homesShut, SHUTTABLE} from '@/lib/life/hood/homesShown'
 import {bringMax, ADOPT_AGE, ADOPT_MAX, adopt, adoptedCount} from '@/lib/life/hood/pets'
 import {petLine, petLineFlag} from '@/lib/life/hood/petMind'
 import {TAP, isTap, pathTo, touched, type Touchable} from '@/lib/life/hood/touch'
-import {fixtureUse} from '@/lib/life/hood/places/fixtures'
+import {fixtureUse, usable} from '@/lib/life/hood/places/fixtures'
 import {DEFAULT_HUD, denyFor, greetingKey, overFace, promptAt, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
@@ -2013,9 +2013,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (pre) missRef.current = {mission: a.mission.id, at: pre}
       cue('stamp-new')
       // one banner, the title only (the night's line would tell the result before he has lived it); a spine chapter has its card instead
-      if (!cinemaAccept(a.mission.id)) showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
+      // (asked once: it puts the card in the queue, so asking again for the wait put the same title up twice)
+      const carded = cinemaAccept(a.mission.id)
+      if (!carded) showBanner('major', w('story.banner.accepted'), w(`story.m.${a.mission.id}.title`), OPEN.bannerMs)
       // the giver's word for the way he chose, said now and once: he is not sent back to the person who just asked him
-      if (a.said) { const said = a.said; window.setTimeout(() => showBanner('minor', w(said)), cinemaAccept(a.mission.id) ? 400 : OPEN.bannerMs)
+      if (a.said) { const said = a.said; window.setTimeout(() => showBanner('minor', w(said)), carded ? 400 : OPEN.bannerMs)
         // (the word said as he says yes is the way's first step: its game opens when this talk ends, as if he had walked up and said it)
         sayRef.current = said }
       setJobState(run.job); setObjIx(openStep(run)); dirty = true
@@ -3395,7 +3397,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       spot('cupboard', hp.spots.cupboard, 1.1, () => actOn('cupboard')); spot('table', hp.spots.table, 1.2, () => actOn('table')); spot('radio', hp.spots.radio, 1.1, () => actOn('radio')) }
     if (sc) { spot('desk', sc.spots.desk, 0.9, () => actOn('desk')); spot('swap', sc.spots.swap, 1.6, () => actOn('swap')); spot('bell', sc.spots.bell, 1.1, () => actOn('bell')) }
     for (const v of Object.values(level.hood?.venues ?? {})) if (v && inVenue(v, x, z)) for (const s of v.spots) if (s.shape !== 'door') spot(s.id, s, s.r, () => { venueSpotRef.current = s; actOn('venue') })
-    for (const s of streets?.fixtures(x, z) ?? level.hood?.fixtures ?? []) if (s.shape !== 'door') spot(s.id, s, s.r, () => { venueSpotRef.current = s; actOn('venue') })
+    for (const s of streets?.fixtures(x, z) ?? level.hood?.fixtures ?? []) if (usable(s)) spot(s.id, s, s.r, () => { venueSpotRef.current = s; actOn('venue') })
     const sh = level.hood?.shops; if (sh) for (const id of ['club', 'fanlife'] as const) if (inShop(sh[id], x, z)) for (const s of sh[id].spots) if (s.use !== 'door' && !FLOOR_USES.has(s.use)) spot(s.id, s, s.r, () => { floorHit.current = false; shopSpotRef.current = {shop: id, spot: s}; actOn('shop') })
     return out
   }
@@ -3642,6 +3644,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (kind === 'dog' && st.age >= 30 && n < ADOPT_MAX[kind] && !st.flags['shelter:max']) { openScript(ultraTalk('max')); return }
       if (st.age < ADOPT_AGE) { showBanner('major', title, w(`hood.pet.adopt.${kind}.young`)); return }
       if (n >= ADOPT_MAX[kind]) { showBanner('major', title, w(`hood.pet.adopt.${kind}.full`, {n: String(n)})); return }
+      // one press on a bench never took an animal home unasked: first he sees who is there, and comes back to it for the yes
+      const asked = `pet:asked:${kind}:${n}`
+      if (!st.flags[asked]) { setPlay({...playRef.current, state: {...st, flags: {...st.flags, [asked]: true}}}); showBanner('major', title, w(`hood.pet.adopt.${kind}.ask`)); return }
       setPlay({...playRef.current, state: {...st, flags: adopt(st.flags, kind, st.age, st.week)}}); cue('stamp-new')
       showBanner('major', w(`hood.pet.${kind}.${n}.name`), w(`hood.pet.adopt.${kind}.done`, {name: w(`hood.pet.${kind}.${n}.name`)})); return }
     { const tu = ticketUse(s.id); if (tu) { const st = playRef.current.state, out = atTicketOffice(st, tu); if (out.state !== st) { setPlay({...playRef.current, state: out.state}); cue('stamp-new') } showBanner('major', title, w(`hood.ticket.${out.say}`, {price: String(TICKET_PRICE), money: String(st.money)}), undefined, ticketHand(out.state) && !['queue', 'price'].includes(out.say) ? {id: 'first-stub', art: ticketHand(out.state)!, year: yearRef.current} : undefined); return } }
