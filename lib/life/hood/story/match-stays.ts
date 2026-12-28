@@ -110,7 +110,7 @@ export function companyFor(o: {by: PersonId | null; age: number; dadHome: boolea
  */
 export const BESIDE: Readonly<Record<string, PersonId | Readonly<Record<string, PersonId>>>> = {
   'pao-dads-seat': {'his-card': 'mate', early: 'mate', 'his-row': 'neighbour', 'with-mates': 'mate'},
-  'first-away': 'mate', 'no-ticket': {fence: 'mate'}, 'hta-how-many': {board: 'mate', radio: 'mate'}, 'hta-sixteen-years': 'mate',
+  'first-away': 'mate', 'no-ticket': {fence: 'mate'}, 'hta-how-many': {board: 'mate', radio: 'mate'},
   'the-same-step': 'dad', 'the-new-gate': 'dad', 'their-first': 'dad',
 }
 /** who stands with him on THIS night: what the night says first, then `companyFor` */
