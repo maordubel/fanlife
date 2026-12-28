@@ -2391,10 +2391,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // first, so it is warmed with the rest and never arrives in front of him; never forever, never the error card
         setBootK(0.58)
         let settle: SettleReport | null = null
+        // where he will stand when the card goes (his save, or the first pavement): the phone is given that view first (rush-render/look/layIn.ts)
+        const firstStand = () => { const r = runRef.current; if (!r) return undefined
+          const s = start === 'play' ? null : launchChoice?.go === 'new' ? null : readSave(storeRef.current, club.id), home = r.level.hood?.home, dad = r.level.hood?.people.find(q => q.id === 'dad')
+          const at = s ? {x: s.x, z: s.z, heading: s.heading ?? r.sim.heading} : home && dad && !chapterAt ? stepSpot({door: home.door, giver: dad, ok: (x, z) => openGround(r.level, x, z), inside: (x, z) => roomAt(home, x, z) !== null}) : {}
+          return {sim: {...r.sim, ...at}, view: {cam: 'chase' as const, ending: false, endT: 0, outcome: null, intro: 0, brief: false}} }
         // the bar keeps moving while the card waits for his look (up to HERO_CAP_MS): never still for seconds
         const creep = window.setInterval(() => { if (alive) setBootK(k => Math.min(0.618, k + 0.003)) }, 200)
         const settled = (st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()).finally(() => window.clearInterval(creep))
-        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) }
+        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }, firstStand()) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) }
     }).catch(e => { if (alive) { failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)

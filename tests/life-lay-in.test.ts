@@ -1,0 +1,51 @@
+import {readFileSync} from 'node:fs'
+import * as THREE from 'three'
+import {describe, expect, it} from 'vitest'
+import {breathe, layIn, PORTION, portions, weigh} from '@/lib/life/rush-render/look/layIn'
+
+const gl = (o: {lost?: boolean; after?: number} = {}) => { let asked = 0; return {SYNC_GPU_COMMANDS_COMPLETE: 1, SYNC_STATUS: 2, SIGNALED: 3, fenceSync: () => ({}), flush() {}, deleteSync() {}, isContextLost: () => !!o.lost, getSyncParameter: () => (++asked > (o.after ?? 0) ? 3 : 0)} as unknown as WebGL2RenderingContext }
+/** a street of boxes, and a card that writes down what each draw was given */
+function street(n: number, points = 9000) {
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.1, 500), draws: THREE.Object3D[][] = []
+  const all = Array.from({length: n}, (_, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(points * 3), 3)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1)
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial()); m.position.set(0, 0, i % 5 === 4 ? 40 : -10); m.updateMatrixWorld(true); scene.add(m); return m })
+  const card = gl(), renderer = {getContext: () => card, getRenderTarget: () => null, setRenderTarget() {}, render: () => { const d: THREE.Object3D[] = []; scene.traverseVisible(o => { if ((o as THREE.Mesh).geometry && o.layers.test(cam.layers)) d.push(o) }); draws.push(d) }} as unknown as THREE.WebGLRenderer
+  const lay = layIn({renderer, scene, cam, target: () => new THREE.WebGLRenderTarget(4, 4), frame: () => Promise.resolve()})
+  return {all, draws, lay}
+}
+
+describe('LIFE · the street is handed to a phone’s card in portions (28.12.2026)', () => {
+  it('no portion is heavier than its measure, and nothing is left out or turned round', () => {
+    const list = Array.from({length: 97}, (_, i) => (i * 7919) % 900_000), out = portions(list, x => x)
+    expect(out.flat()).toEqual(list)
+    for (const p of out) { expect(p.length).toBeLessThanOrEqual(PORTION.things); expect(p.length === 1 || p.reduce((a, b) => a + b, 0) <= PORTION.bytes).toBe(true) }
+    expect(portions([9e6, 1], x => x)).toEqual([[9e6], [1]])
+  })
+  it('every thing in his lens is drawn exactly once, and the street is as it was', async () => {
+    const {all, draws, lay} = street(60), inLens = all.filter(m => m.position.z < 0)
+    expect(lay.owed()).toBe(inLens.length * weigh(all[0]!.geometry))
+    await lay.lay(null, () => false)
+    expect(draws.flat()).toHaveLength(inLens.length); expect(new Set(draws.flat())).toEqual(new Set(inLens)); expect(draws.length).toBeGreaterThan(2)
+    expect(lay.owed()).toBe(0); expect(all.every(m => m.layers.mask === 1 && m.frustumCulled)).toBe(true)
+  })
+  it('what stands round him goes up too, a shape taken off is owed again, and an empty card owes everything', async () => {
+    const {all, draws, lay} = street(10)
+    await lay.lay(() => true, () => false); expect(new Set(draws.flat()).size).toBe(10); expect(lay.owed()).toBe(0)
+    all[0]!.geometry.dispose(); expect(lay.owed()).toBe(weigh(all[0]!.geometry))
+    lay.reset(); expect(lay.owed()).toBe(8 * weigh(all[0]!.geometry))
+  })
+  it('the next portion waits for the card, and a lost card or a silent one holds nobody', async () => {
+    let f = 0; await breathe(gl({after: 4}), async () => { f++ }); expect(f).toBe(5)
+    f = 0; await breathe(gl({lost: true, after: 99}), async () => { f++ }); expect(f).toBe(1)
+    let t = 0; f = 0; await breathe(gl({after: 1e9}), async () => { f++; t += 100 }, () => t); expect(f).toBe(9)
+    // three silences in a row, and it is not waited for as long any more; one answer, and it is again
+    for (let i = 0; i < 2; i++) await breathe(gl({after: 1e9}), async () => { t += 100 }, () => t)
+    f = 0; await breathe(gl({after: 1e9}), async () => { f++; t += 100 }, () => t); expect(f).toBe(1)
+    await breathe(gl(), async () => { t += 1 }, () => t); f = 0; await breathe(gl({after: 1e9}), async () => { f++; t += 100 }, () => t); expect(f).toBe(9)
+  })
+  it('the stage lays the street before it is shown, and again by portions when the card comes back', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/if \(!away\) await lay\.lay\(/)
+    expect(s).toMatch(/if \(emptied && run === restRun\) \{ duskDress\?\.bakeEnv\(\); applyScale\(\); await spreadCompile\(null, undefined, 6\); await lay\.lay\(/)
+  })
+})
