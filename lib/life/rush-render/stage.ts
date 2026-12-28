@@ -2596,7 +2596,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     // camera
     // a jump of the hero (a save loaded, a cut, the QA stand's teleport): the lens comes with him at once, a step behind
     // and over him, instead of easing across the street through whatever walls lie between
-    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z) }
+    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z)
+      // (and the stand's own lens is let go with it: eased out, it kept the picture at the ground for a second after he was home, 28.12.2026)
+      standK = watchK = watchX = 0 }
     heroWas = {x: sim.x, z: sim.z}
     if (sim.hits > lastHits) { shake = reduced ? 0 : 0.5; flash = 0.3; lastHits = sim.hits }
     if (sim.caught > lastCaught) { flash = 0.5; lastCaught = sim.caught }

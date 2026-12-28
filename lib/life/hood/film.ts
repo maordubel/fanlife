@@ -61,6 +61,8 @@ export type Film = {/** the owner's track this film is cut to: the second it sta
 
 const ease = (k: number) => k * k * (3 - 2 * k)
 const mix = (a: number, b: number, k: number) => a + (b - a) * k
+/** from one way of facing to another by the short way round: a plain mix across the seam of the circle turned him right round, his back to the lens (seen at the whistle, 28.12.2026) */
+const turned = (a: number, b: number, k: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k
 const add = (a: V, b: V, n: number): V => ({x: a.x + b.x * n, z: a.z + b.z * n})
 const face = (from: V, to: V) => Math.atan2(to.x - from.x, to.z - from.z)
 const unit = (a: V, b: V, fallback: V): V => { const dx = b.x - a.x, dz = b.z - a.z, n = Math.hypot(dx, dz); return n < 0.05 ? fallback : {x: dx / n, z: dz / n} }
@@ -216,7 +218,7 @@ const THE_GOAL: Film = {
       // a man: he turns to the one beside him; the year nobody is there, he turns all the same and the place is in the picture
       // (along the barrier again: the stand is what is behind them)
       const c = cam(add(add(p, g.u, 0.55), g.r, mix(-2.7, -2.4, e)), 1.75, add(p, g.r, g.listening ? 0.5 : 0.31), 1.45, g.tall ? 42 : 34)
-      return {cam: c, hero: {...p, face: mix(f, face(p, dad), ease(Math.min(1, k * 2.4))), pose: g.listening ? {mood: k < 0.45 ? 'laugh' : 'warm', celebrate: k < 0.3, joy: k < 0.45 ? 1 : 0.3, lookDown: k < 0.45 ? 0 : 0.25} : {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}, other: {...dad, face: mix(f, face(dad, p), ease(Math.min(1, k * 2.4))), pose: {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}} }},
+      return {cam: c, hero: {...p, face: turned(f, face(p, dad), ease(Math.min(1, k * 2.4))), pose: g.listening ? {mood: k < 0.45 ? 'laugh' : 'warm', celebrate: k < 0.3, joy: k < 0.45 ? 1 : 0.3, lookDown: k < 0.45 ? 0 : 0.25} : {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}, other: {...dad, face: turned(f, face(dad, p), ease(Math.min(1, k * 2.4))), pose: {mood: 'laugh', celebrate: k < 0.35, reach: k > 0.35 ? 'shoulder' : null, joy: 1}}} }},
     // the whole end still going, and the night as the archive has it
     {dur: 3.8, insert: 'night', caption: 'film.the-goal.4', at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = face({x: 0, z: 0}, g.u), e = ease(k), kid = kidAt(g, p)
       return {cam: cam(add(add(p, g.u, mix(-3.8, -5.2, e)), g.r, 0.1), mix(2.6, 3.6, e), add(p, g.u, 30), -4.6, g.tall ? 60 : 52), hero: {...p, face: f, pose: {mood: 'laugh', celebrate: !g.small && !g.kid, joy: 1}}, other: {...dad, face: g.small ? face(dad, p) : f, pose: g.small ? {mood: 'proud', reach: 'shoulder', bend: 0.3} : {mood: 'laugh', celebrate: true, joy: 1}},
@@ -250,7 +252,7 @@ const GOAL_AGAIN: Film = {
     {dur: 1.5, cue: 'roar', roar: 1, captionBy: g => (g.nth && g.nth > 1 ? null : 'film.goal-again.1'), at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), shake = Math.sin(k * 40) * 0.05 * (1 - k)
       return {cam: cam(add(add(p, g.u, -3.0), g.r, 0.5 + shake), 2.6 + shake, add(p, g.u, 26), -4.4, g.tall ? 58 : 50), hero: {...p, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}, more: kidThere(g, p, {mood: 'laugh', celebrate: true, joy: 1})} }},
     {dur: 1.9, roar: 1, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, k * 2.2))
-      return {cam: alongside(g, p, -2.8, -2.4, k), hero: {...p, face: g.listening ? f : mix(f, face(p, dad), e), pose: {mood: 'laugh', joy: 1, celebrate: g.listening || k < 0.3, reach: !g.listening && k > 0.3 ? 'shoulder' : null}}, other: {...dad, face: mix(f, face(dad, p), e), pose: {mood: 'laugh', joy: 1, celebrate: k < 0.3, reach: k > 0.3 ? 'shoulder' : null}}, more: kidThere(g, p, {mood: 'laugh', celebrate: true, joy: 1})} }},
+      return {cam: alongside(g, p, -2.8, -2.4, k), hero: {...p, face: g.listening ? f : turned(f, face(p, dad), e), pose: {mood: 'laugh', joy: 1, celebrate: g.listening || k < 0.3, reach: !g.listening && k > 0.3 ? 'shoulder' : null}}, other: {...dad, face: turned(f, face(dad, p), e), pose: {mood: 'laugh', joy: 1, celebrate: k < 0.3, reach: k > 0.3 ? 'shoulder' : null}}, more: kidThere(g, p, {mood: 'laugh', celebrate: true, joy: 1})} }},
   ],
 }
 const atWhistle = (oc: 'won' | 'lost' | 'drew') => (g: Geo): string => (g.mind && !g.listening ? `film.whistle.${g.mind}.${oc}` : `film.whistle.${oc}`)
@@ -260,7 +262,7 @@ const WHISTLE_WON: Film = {
     {dur: 1.6, cue: 'whistle', roar: 1, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(k)
       return {cam: cam(add(add(p, g.u, mix(-2.8, -3.6, e)), g.r, 0.3), mix(2.4, 2.9, e), add(p, g.u, 26), -4.4, g.tall ? 58 : 50), hero: {...p, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}, other: {...dad, face: f, pose: {mood: 'laugh', celebrate: true, joy: 1}}, more: kidThere(g, p, {mood: 'laugh', celebrate: true, joy: 1})} }},
     {dur: 3, cue: 'swell', roar: 0.85, captionBy: atWhistle('won'), at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, k * 2))
-      return {cam: alongside(g, p, -2.9, -2.2, k), hero: {...p, face: g.listening ? f : mix(f, face(p, dad), e), pose: {mood: 'laugh', joy: 1, lookDown: g.small ? -0.4 : 0}}, other: {...dad, face: mix(f, face(dad, p), e), pose: {mood: 'proud', joy: 1, reach: 'shoulder', lookDown: g.small ? 0.35 : 0, bend: g.small ? 0.25 : 0}}, more: kidThere(g, p, {mood: 'laugh', joy: 1})} }},
+      return {cam: alongside(g, p, -2.9, -2.2, k), hero: {...p, face: g.listening ? f : turned(f, face(p, dad), e), pose: {mood: 'laugh', joy: 1, lookDown: g.small ? -0.4 : 0}}, other: {...dad, face: turned(f, face(dad, p), e), pose: {mood: 'proud', joy: 1, reach: 'shoulder', lookDown: g.small ? 0.35 : 0, bend: g.small ? 0.25 : 0}}, more: kidThere(g, p, {mood: 'laugh', joy: 1})} }},
   ],
 }
 const WHISTLE_LOST: Film = {
@@ -270,7 +272,7 @@ const WHISTLE_LOST: Film = {
     {dur: 2, cue: 'whistle', roar: 0, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.max(0, k * 1.6 - 0.6))
       return {cam: cam(add(add(p, g.u, -3.2), g.r, 0.3), 2.3, add(p, g.u, 24), -4, g.tall ? 56 : 48), hero: {...p, face: f, pose: {mood: 'neutral', lookDown: mix(0.1, 0.5, e)}}, other: {...dad, face: f, pose: {mood: 'neutral', lookDown: mix(0.1, 0.4, e)}}, more: kidThere(g, p, {mood: 'worried', lookDown: 0.3})} }},
     {dur: 3.2, roar: 0, captionBy: atWhistle('lost'), at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, Math.max(0, k * 2 - 0.4)))
-      return {cam: alongside(g, p, -2.6, -2.3, k), hero: {...p, face: f, pose: {mood: k > 0.75 ? 'warm' : 'worried', lookDown: mix(0.5, g.small ? -0.2 : 0.15, ease(k))}}, other: {...dad, face: mix(f, face(dad, p), e), pose: {mood: 'warm', reach: k > 0.3 ? 'shoulder' : null, lookDown: 0.3}}, more: kidThere(g, p, {mood: 'worried', lookDown: 0.3})} }},
+      return {cam: alongside(g, p, -2.6, -2.3, k), hero: {...p, face: f, pose: {mood: k > 0.75 ? 'warm' : 'worried', lookDown: mix(0.5, g.small ? -0.2 : 0.15, ease(k))}}, other: {...dad, face: turned(f, face(dad, p), e), pose: {mood: 'warm', reach: k > 0.3 ? 'shoulder' : null, lookDown: 0.3}}, more: kidThere(g, p, {mood: 'worried', lookDown: 0.3})} }},
   ],
 }
 const WHISTLE_DREW: Film = {
@@ -279,7 +281,7 @@ const WHISTLE_DREW: Film = {
     {dur: 1.8, cue: 'whistle', roar: 0.2, at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g)
       return {cam: cam(add(add(p, g.u, -3.1), g.r, 0.3), 2.35, add(p, g.u, 25), -4.1, g.tall ? 56 : 48), hero: {...p, face: f, pose: {mood: 'neutral', lookDown: 0.1}}, other: {...dad, face: f, pose: {mood: 'neutral', gesture: k > 0.4 ? 'shrug' : null}}, more: kidThere(g, p, {mood: 'neutral', lookDown: -0.3})} }},
     {dur: 2.9, roar: 0.15, captionBy: atWhistle('drew'), at: (k, g) => { const p = g.H, dad = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, k * 2))
-      return {cam: alongside(g, p, -2.8, -2.4, k), hero: {...p, face: g.listening ? f : mix(f, face(p, dad), e), pose: {mood: 'neutral', lookDown: g.small ? -0.4 : 0.05}}, other: {...dad, face: mix(f, face(dad, p), e), pose: {mood: 'warm', lookDown: g.small ? 0.35 : 0.05, gesture: k > 0.5 ? 'shrug' : null}}, more: kidThere(g, p, {mood: 'neutral'})} }},
+      return {cam: alongside(g, p, -2.8, -2.4, k), hero: {...p, face: g.listening ? f : turned(f, face(p, dad), e), pose: {mood: 'neutral', lookDown: g.small ? -0.4 : 0.05}}, other: {...dad, face: turned(f, face(dad, p), e), pose: {mood: 'warm', lookDown: g.small ? 0.35 : 0.05, gesture: k > 0.5 ? 'shrug' : null}}, more: kidThere(g, p, {mood: 'neutral'})} }},
   ],
 }
 /**
@@ -297,7 +299,7 @@ const MATCH_REST: Film = {
       return {cam: cam(add(add(p, g.u, mix(-2.9, -3.7, ease(k))), g.r, 0.3), mix(2.0, 2.7, ease(k)), add(p, g.u, 26), mix(-2.6, -4.4, ease(k)), g.tall ? 56 : 48), hero: {...p, face: f + sway, pose: {mood: 'worried', gesture: k > 0.55 ? 'hold' : null}}, other: {...by, face: f + sway, pose: {mood: 'worried'}}, more: kidThere(g, p, {mood: 'worried', lookDown: -0.4})} }},
     // the whistle: two faces that have been holding their breath since somebody can remember
     {dur: 1.6, cue: 'whistle', roar: 0.75, captionBy: restLine(2), clock: (_k, g) => g.hours?.to, at: (k, g) => { const p = g.H, by = add(p, g.r, 0.62), f = pitchward(g), e = ease(Math.min(1, Math.max(0, k - 0.3) * 2))
-      return {cam: cam(add(add(p, g.u, mix(2.5, 2.1, ease(k))), g.r, 0.31), g.small ? 1.4 : 1.7, add(p, g.r, 0.31), g.small ? 1.18 : 1.5, g.tall ? 54 : 40), hero: {...p, face: mix(f, face(p, by), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', lookDown: 0.05}}, other: {...by, face: mix(f, face(by, p), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', gesture: k > 0.45 ? 'shoulder' : null}}, more: kidThere(g, p, {mood: 'smile', lookDown: -0.3})} }},
+      return {cam: cam(add(add(p, g.u, mix(2.5, 2.1, ease(k))), g.r, 0.31), g.small ? 1.4 : 1.7, add(p, g.r, 0.31), g.small ? 1.18 : 1.5, g.tall ? 54 : 40), hero: {...p, face: turned(f, face(p, by), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', lookDown: 0.05}}, other: {...by, face: turned(f, face(by, p), e * 0.8), pose: {mood: k > 0.25 ? 'smile' : 'worried', gesture: k > 0.45 ? 'shoulder' : null}}, more: kidThere(g, p, {mood: 'smile', lookDown: -0.3})} }},
     // out with everybody, into the dark of the passage and the song in it
     {dur: 1.9, cue: 'swell', roar: 0.4, captionBy: restLine(3), clock: (_k, g) => g.hours?.to, at: (k, g) => { const go = mix(-1.5, -3.8, k), p = add(g.H, g.u, go), by = add(p, g.r, 0.6), back = pitchward(g) + Math.PI
       return {cam: cam(add(add(g.H, g.u, mix(0.15, -0.9, k)), g.r, 0.3), 1.55, add(add(g.H, g.u, -8), g.r, 0.3), 1.3, g.tall ? 52 : 44), hero: {...p, face: back, pose: {speed: 1.2, mood: 'smile'}}, other: {...by, face: back, pose: {speed: 1.2, mood: 'warm'}}, more: g.kid ? [{...add(p, g.r, -0.5), who: FILM_KID, face: back, pose: {speed: 1.2, mood: 'smile'}}] : []} }},

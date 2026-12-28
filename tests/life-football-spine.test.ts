@@ -120,6 +120,9 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
         for (const a of [f.hero, ...f.cast]) expect(Math.hypot(f.cam.x - a.x, f.cam.z - a.z), `${id} ${f.shot}`).toBeGreaterThan(0.9) }
       expect(filmFrame(id, 1, {...W, listening: true}).cast.length).toBe(0)
     }
+    // they turn to each other by the short way round, whichever side of the circle's seam the pitch lies on
+    for (const id of MATCH_FILMS) for (const x of [4 - 1e-9, 4, 4 + 1e-9]) for (let t = 0; t < filmLength(id); t += 0.05) { const f = filmFrame(id, t, {...W, toward: {x, z: -60}, tall: true}); if (id === 'match-rest' && f.shot === 2) continue
+      for (const q of [f.hero, ...f.cast]) expect(-Math.cos(q.face), `${id} ${t.toFixed(2)} ${x}`).toBeGreaterThan(-0.35) }
     expect(filmFrame('whistle-lost', 3, {...W, mind: 'believe'}).caption).toBe('film.whistle.believe.lost'); expect(filmFrame('whistle-lost', 3, W).caption).toBe('film.whistle.lost')
   })
   it('every word is written in three languages, short enough for the glass, and none carries a fact of the night', () => {
