@@ -123,6 +123,6 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     expect(heard.length).toBeGreaterThan(12); expect(new Set(heard).size).toBe(heard.length); expect(standLine({}, now({ball: 'miss', lost: true}))?.light).toBeUndefined()
     for (const r of STAND_TALK) { const line = storyWord(standKey(r))
       expect(line, r.id).toBeTruthy(); expect(line, r.id).not.toMatch(/\d|minute|winning|losing/i)
-      for (const t of [line, he[standKey(r)]!, el[standKey(r)]!]) { expect(t, r.id).toBeTruthy(); expect(t.length, t).toBeLessThanOrEqual(46); expect(t.split(/\s+/).length, t).toBeLessThanOrEqual(8) } }
+      for (const t of [line, (he as Record<string, string>)[standKey(r)]!, (el as Record<string, string>)[standKey(r)]!]) { expect(t, r.id).toBeTruthy(); expect(t.length, t).toBeLessThanOrEqual(46); expect(t.split(/\s+/).length, t).toBeLessThanOrEqual(8) } }
   })
 })
