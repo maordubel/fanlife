@@ -1,5 +1,5 @@
 /**
- * LIFE · the hood — THE MORNING HE PLAYS (rule life-the-match-goes-on, 10): the bench, the first ball, the same run, the last
+ * LIFE · the hood — THE MORNING HE PLAYS (rule life-the-match-goes-on, 9): the bench, the first ball, the same run, the last
  * job and the shirt are one match of the boys, on one morning. No day goes by inside it, and nobody comes between.
  */
 import {describe, expect, it, vi} from 'vitest'

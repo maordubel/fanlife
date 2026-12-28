@@ -160,8 +160,8 @@ describe('LIFE · a day is a day', () => {
   it('the hour and the line belong to the scene that comes, and a life opened again is at the hour it was left at', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     expect(src).toContain('focusOf({...pl, state: toMatchday(pl.state)}) ?? f0'); for (const one of ['cur = landed(night)', 'st = landed(night), fm = ', 'focusOf({...pl, state: landed(true)})']) expect(src, 'the save, the line and the hour read one landed day').toContain(one)
-    expect(src).toContain('if (!hourOf || clockAt !== undefined) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
-    expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toMatch(/heldClock\(clockRef\.current, .*clockAfter\(clockRef\.current, real\).*, midDay\.current\)/); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
+    expect(src).toContain('if (!hourOf || clockAt !== undefined || upYes.current === hourOf) { loadedAt.current = false; return }'); expect(src).toContain('turnYes({clock: clockRef.current')
+    expect(src).toContain("if (t && (!loadedAt.current || t.k === 'night'))"); expect(src).toMatch(/heldClock\(clockRef\.current, .*ticks\(\).*, midDay\.current !== null, midDay\.current \?\? DAY_HOLD\)/); expect(src).toMatch(/const ticks = .*clockAfter\(was, real\)/); expect(src).toContain('if (run.sim.step === run.level.steps.length - 1) roadDone.current = st!.plan!')
   })
 })
 
