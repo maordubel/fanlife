@@ -11,10 +11,10 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {CourtPlan} from '@/lib/life/hood/places/court'
 import type {OutdoorAd} from '@/lib/life/outdoorAds'
-import {hangOutdoor, upright} from './outdoorPrint'
+import {hangOutdoor, upright, type Hung} from './outdoorPrint'
 
 export type CourtCtx = {
-  scene: THREE.Scene; plan: CourtPlan; skin: VoxelSkin; lite: boolean; night: boolean
+  scene: THREE.Scene; plan: CourtPlan; skin: VoxelSkin; lite: boolean; night: boolean; /** the coaches' board names Haifa, Jerusalem and Beersheba: only in a town they leave from */ coaches: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   floor: (kind: 'boards' | 'tiles' | 'concrete', m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial
@@ -26,7 +26,7 @@ export type CourtCtx = {
 }
 
 /** the boards on its far fence, by year: a painter's, then a print shop's (the club's own ink where red is banned) */
-export const courtBoards = (year: number): readonly OutdoorAd[] => year < 2000 ? ['sunny-old', 'seeds-old', 'leah-old', 'coach-old'] : ['leah', 'fan', 'sunny', 'coach']
+export const courtBoards = (year: number, coaches = true): readonly OutdoorAd[] => year < 2000 ? ['sunny-old', 'seeds-old', 'leah-old', coaches ? 'coach-old' : 'fan-old'] : ['leah', 'fan', 'sunny', coaches ? 'coach' : 'seeds']
 
 const PLASTER = ['#d8cfbf', '#cfc4b0', '#c9c1b4', '#d6c8b2'] as const
 
@@ -70,7 +70,7 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x
   /* the boards on the far fence: a row of four, on battens, facing the game */
   { const f = p.fence[1]!, n = 4, w = 2.75, gap = 0.12, z = f.z0 - 0.03, x0 = p.centre.x - (n * w + (n - 1) * gap) / 2, h = w * 100 / 503, y0 = 1.25
     for (let i = 0; i < n; i++) { const x = x0 + w / 2 + i * (w + gap); bx('#5b5f66', {x0: x - w / 2 - 0.04, x1: x + w / 2 + 0.04, z0: z - 0.03, z1: z}, y0 - 0.04, y0 + h + 0.04) }
-    scene.add(hangOutdoor(courtBoards(c.year).map((ad, i) => upright(ad, x0 + w / 2 + i * (w + gap), y0 + h / 2, z - 0.03, Math.PI, w, h)), {name: 'court-boards', lite: c.lite, ink: c.ink, keep, alive: c.alive})) }
+    scene.add(hangOutdoor(courtBoards(c.year, c.coaches).map((ad, i) => upright(ad, x0 + w / 2 + i * (w + gap), y0 + h / 2, z - 0.03, Math.PI, w, h)), {name: 'court-boards', lite: c.lite, ink: c.ink, keep, alive: c.alive})) }
 
   /* where they sit, drink and throw it away */
   for (const b of p.benches) { const cx = (b.x0 + b.x1) / 2; for (const dx of [-0.8, 0.8]) at('#a9a498', cx + dx, (b.z0 + b.z1) / 2, 0.16, 0.36, 0.06, 0.42); for (let i = 0; i < 3; i++) bx('#8a6242', {x0: b.x0, x1: b.x1, z0: b.z0 + i * 0.155, z1: b.z0 + i * 0.155 + 0.13}, 0.42, 0.47) }
@@ -79,6 +79,11 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x
 
   /* the low wall along the street, in the club's colour with a pale cap; the way in is the gap */
   for (const w of p.walls) { bx(club, w, 0.06, p.wallH); bx('#ded8cb', {x0: w.x0 - 0.03, x1: w.x1 + 0.03, z0: w.z0 - 0.03, z1: w.z1 + 0.03}, p.wallH, p.wallH + 0.07) }
+  /* our own names painted along it, on the street's side and the court's (rule life-own-products; it was a plain red board, 26.12.2026) */
+  { const names = courtBoards(c.year, c.coaches), w = 2.7, h = w * 100 / 503, y = 0.06 + (p.wallH - 0.06 - h) / 2, hung: Hung[] = []; let k = 1
+    for (const [zOf, face] of [[(r: Rect) => r.z0 - 0.015, Math.PI], [(r: Rect) => r.z1 + 0.015, 0]] as const) for (const r of p.walls) { const n = Math.max(1, Math.floor((r.x1 - r.x0) / (w + 0.3)))
+      for (let i = 0; i < n; i++) hung.push(upright(names[k++ % names.length]!, r.x0 + (r.x1 - r.x0) * (i + 0.5) / n, y, zOf(r), face, w, h)) }
+    scene.add(hangOutdoor(hung, {name: 'court-wall-boards', lite: c.lite, ink: c.ink, keep, alive: c.alive})) }
 
   /* the blocks round it: three and four storeys, a balcony to a flat with a solid front */
   const block = (r: Rect, floors: number, face: 'z-' | 'x+' | 'x-') => { const hex = PLASTER[Math.floor(rnd() * PLASTER.length)]!, H = floors * 3.05 + 0.6

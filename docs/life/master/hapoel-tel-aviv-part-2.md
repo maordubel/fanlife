@@ -12321,6 +12321,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.call.moves.nobody`: “Nobody there”
 - `story.act3d.call.moves.saved`: “Saved”
 - `story.act3d.call.moves.slow`: “Too slow”
+- `story.act3d.call.moves.two.0-1`: “Us 0 · 1 them”
+- `story.act3d.call.moves.two.0-2`: “Us 0 · 2 them”
+- `story.act3d.call.moves.two.1-0`: “Us 1 · 0 them”
+- `story.act3d.call.moves.two.1-1`: “Us 1 · 1 them”
+- `story.act3d.call.moves.two.1-2`: “Us 1 · 2 them”
+- `story.act3d.call.moves.two.2-0`: “Us 2 · 0 them”
+- `story.act3d.call.moves.two.2-1`: “Us 2 · 1 them”
 - `story.act3d.call.moves.wide`: “Wide”
 - `story.act3d.call.nearest`: “So near”
 - `story.act3d.call.nicked`: “Got it”
@@ -12999,6 +13006,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.moves.say.again`: “Again. Look up first.”
 - `story.act3d.moves.say.back`: “Go!”
 - `story.act3d.moves.say.cut`: “Round him, not at him!”
+- `story.act3d.moves.say.dark`: “Getting dark. Next one wins it.”
 - `story.act3d.moves.say.done`: “You’re with me tomorrow.”
 - `story.act3d.moves.say.goal`: “I saw that before you did!”
 - `story.act3d.moves.say.hello`: “Give it and go. I’ll find you.”
@@ -13006,6 +13014,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.moves.say.next-time`: “Tomorrow. Same jackets.”
 - `story.act3d.moves.say.saved`: “He read you.”
 - `story.act3d.moves.say.three`: “All of them now. Quick feet.”
+- `story.act3d.moves.say.to-two`: “First to two. Lose it and they’re away.”
 - `story.act3d.moves.say.two`: “They’ve put another one back.”
 - `story.act3d.panes.ctl.left`: “Room to the left”
 - `story.act3d.panes.ctl.right`: “Room to the right”
@@ -13331,6 +13340,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.mark.goal`: “[n] of [of] stopped. One went in”
 - `story.act3d.stat.mosaic`: “[n]% of the cards were right”
 - `story.act3d.stat.moves`: “Goals: [n] of [of]”
+- `story.act3d.stat.moves.two`: “Us [n] · [of] them”
 - `story.act3d.stat.panes`: “You came [n] times out of [of]”
 - `story.act3d.stat.panes.one`: “You came once out of [of]”
 - `story.act3d.stat.paw`: “Scares: [of]. He came anyway”

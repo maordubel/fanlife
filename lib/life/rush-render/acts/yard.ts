@@ -89,10 +89,10 @@ export function createYard(o: {
   const M = groups.moves, yard = mk(gBox, o.stone, 'yard', M), mBall = rolling(M), mFeet = pools(9, M, 'feet', o.blob, false), way = strokes(40, M, 'pass'), spots = pools(5, M, 'run', o.ring, false), posts = inst(gBox, o.paint, 2, 'jackets', M), mouth = strokes(14, M, 'goal-line'), hit = inst(gPlane, o.basic({map: o.ring, color: '#ffffff', side: THREE.DoubleSide}), 2, 'goal', M, true)
   yard.receiveShadow = true; posts.castShadow = true
   function drawMoves(s: MovesScene, f: ArenaFrame) {
-    clear(mFeet, way, spots, posts, mouth, hit); yard.visible = !!yard.userData.in; yard.position.z = s.goalV + BEHIND
+    clear(mFeet, way, spots, posts, mouth, hit); yard.visible = !s.court && !!yard.userData.in; yard.position.z = s.goalV + BEHIND
     mBall.to(s.ball, 1.12, f.still); more(mFeet, {u: s.ball.u, y: 0.022, v: s.ball.v}, 0.42 - 0.12 * Math.min(1, s.ball.y)); for (const a of [f.hero, ...f.cast]) more(mFeet, {...a.at, y: 0.02}, 0.95)
-    for (const d of [-1, 1]) if (posts.userData.in) more(posts, {u: d * s.postU, y: 0, v: s.goalV}, 1.15, 0.35 * d); else more(mFeet, {u: d * s.postU, y: 0.021, v: s.goalV}, 0.8)
-    for (let i = 0; i < 12; i++) more(mouth, {u: -s.postU + 0.35 + (i * (2 * s.postU - 0.7)) / 11, y: 0.024, v: s.goalV + 0.02 * wob(i)}, [0.17, 1, 0.05], 0.05 * (wob(i + 3) - 0.5), 0, o.chalk, 1)
+    if (!s.court) for (const d of [-1, 1]) if (posts.userData.in) more(posts, {u: d * s.postU, y: 0, v: s.goalV}, 1.15, 0.35 * d); else more(mFeet, {u: d * s.postU, y: 0.021, v: s.goalV}, 0.8)
+    if (!s.court) for (let i = 0; i < 12; i++) more(mouth, {u: -s.postU + 0.35 + (i * (2 * s.postU - 0.7)) / 11, y: 0.024, v: s.goalV + 0.02 * wob(i)}, [0.17, 1, 0.05], 0.05 * (wob(i + 3) - 0.5), 0, o.chalk, 1)
     // what the finger is drawing: the ball goes over these very marks
     s.path.forEach((p, i, all) => { if (!i) return; const q = all[i - 1]!, du = p.u - q.u, dv = p.v - q.v, L = Math.hypot(du, dv); if (L < 0.02) return; const last = i === all.length - 1; more(way, {u: (p.u + q.u) / 2, y: 0.03 + Math.max(0, p.y - 0.4), v: (p.v + q.v) / 2}, [last ? 0.2 : 0.095, 1, L * 0.72], -Math.atan2(du, dv), 0, i % 2 ? o.accent : o.chalk, 1.15) })
     if (s.spot) { more(spots, {u: s.spot.u, y: 0.03, v: s.spot.v}, 1.15 + (f.still ? 0 : 0.08 * Math.sin(f.t * 5)), 0, 0, o.accent, 0.95) }

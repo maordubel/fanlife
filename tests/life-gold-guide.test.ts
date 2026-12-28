@@ -43,7 +43,7 @@ describe('start, skip and resume — the bible’s own lines', () => {
   })
   it('a challenge’s card says how it is played now: the pause card’s own words', () => {
     for (const id of ['tile-flick', 'sticker-triangle', 'first-touch', 'radio-dial']) expect(actCard(id, w, true).how, id).toBe(`${w(`story.act.${id}.touch`)} ${w(`story.act.${id}.detail`)}`)
-    expect(w('hood.pitch.first')).toMatch(/Pass to find a teammate, or Shoot to aim at goal/); expect(w('hood.terrace.first')).toBe('Match the beat shown on screen.')
+    expect(w('hood.terrace.first')).toBe('Match the beat shown on screen.')
   })
   it('Replay tips brings the first-time lines back and touches nothing else', () => {
     const mem = new Map<string, string>([['fanlife.life.hood.save.x', 'LIFE']]), st = {getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k)}

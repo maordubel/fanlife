@@ -475,15 +475,17 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const DECK = 1.4
   const deckOf = (k: string) => (isRoof(k) ? ROOF_DECK : DECK)
   const inRoom = (k: string) => isUltra(k) || isMatchday(k) || isHands(k) || isClose(k) || isLast(k) || isYard(k) || isRoof(k) || isPlug(k)
+  /** played on the neighbourhood court itself (courtGame.ts), on its painted face (look/court.ts), in the town and not on a set */
+  const onCourt = (f: ArenaFrame) => f.scene.k === 'moves' && !!f.scene.court, COURT_FACE = 0.064
   /** how high the act's own ground is: the yard's slab, the pavement of a run, or the road */
-  const lift = (f: ArenaFrame) => (f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
+  const lift = (f: ArenaFrame) => (onCourt(f) ? Math.max(groundY, COURT_FACE) : f.scene.k === 'carry' || f.scene.k === 'run' ? groundY : f.scene.k === 'kick' && slab ? FLOOR : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0)
   /** whose hands have changed places in this act (handed.ts): what is held goes along */
   const other = new Set<string>(), OTHER = {l: 'r', r: 'l', wl: 'wr', wr: 'wl', kl: 'kr', kr: 'kl', h: 'h', n: 'n'} as const
   const worldPose = (p: ArenaPose, f: ArenaFrame, turned: boolean): Pose => {
     const reach = (r: L3 | null | undefined) => { if (!r) return null; const w = toWorld(f.anchor, r); return {x: w.x, y: lift(f) + r.y, z: w.z} }
     return {palm: true, speed: p.speed ?? 0, gesture: p.gesture ?? null, celebrate: !!p.celebrate, carry: !!p.carry, effort: p.effort ?? 0, joy: p.joy ?? 0.5, lean: p.lean ?? 0, lookDown: p.lookDown ?? 0, crouch: p.crouch ?? 0, knees: !!p.knees, panting: !!p.panting, scarfUp: !!p.scarfUp, mood: p.mood ?? 'warm', sit: !!p.sit, seated: !!p.sit, ...(p.grip ? {grip: p.grip} : {}), ...(p.flat ? {flat: turned && p.flat !== true && p.flat !== 'under' ? (p.flat === 'r' ? 'l' as const : 'r' as const) : p.flat} : {}), ...(p.joins ? {joins: turned ? {...p.joins, hand: p.joins.hand === 'r' ? 'l' as const : 'r' as const} : p.joins} : {}), reach: reach(turned ? p.reachL : p.reachR), reachL: reach(turned ? p.reachR : p.reachL), gaze: true, ...(f.last ? {awake: true} : {})}
   }
-  const worldActor = (a: ArenaActor, f: ArenaFrame, who = 'hero'): WorldActor => { const w = toWorld(f.anchor, a.at), turned = changes(a, other.has(who)); if (turned) other.add(who); else other.delete(who); return {x: w.x, z: w.z, y: a.at.y + (inRoom(f.scene.k) ? deckOf(f.scene.k) : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f, turned), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
+  const worldActor = (a: ArenaActor, f: ArenaFrame, who = 'hero'): WorldActor => { const w = toWorld(f.anchor, a.at), turned = changes(a, other.has(who)); if (turned) other.add(who); else other.delete(who); return {x: w.x, z: w.z, y: a.at.y + (onCourt(f) ? lift(f) : inRoom(f.scene.k) ? deckOf(f.scene.k) : 0), face: f.anchor.yaw + a.face, pose: worldPose(a.pose, f, turned), roll: (a.pose.dive ?? 0) * 1.12 * (Math.cos(a.face) < 0 ? -1 : 1)} }
 
   return {
     soon(k) { need(k); return k === 'rope' || k === 'chant' || k === 'frisk' ? end.come().then(() => end.group) : isUltra(k) ? ultras.come(k).then(() => ultras.groups[k]) : isMatchday(k) ? matchday.come(k).then(() => matchday.groups[k]) : isHands(k) ? handsOf.come(k).then(() => handsOf.groups[k]) : isClose(k) ? closeTo.come(k).then(() => closeTo.groups[k]) : isLast(k) ? lastOf.come(k).then(() => lastOf.groups[k]) : isPlug(k) ? plugs.come(k).then(() => plugs.groups[k]) : isYard(k) ? yardOf.come(k).then(() => yardOf.groups[k]) : isRoof(k) ? Promise.resolve(storm.groups.roof) : Promise.resolve(null) },
@@ -512,7 +514,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
         case 'chant': drawChant(f.scene, f); break
         case 'spray': drawSpray(f.scene); break
         case 'frisk': drawFrisk(f.scene, f); break
-        default: drawWall(isYard(f.scene.k) ? yardOf.plain(f.scene.k) : null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else if (isPlug(f.scene.k)) plugs.draw(f); else ultras.draw(f)
+        default: drawWall(isYard(f.scene.k) && !onCourt(f) ? yardOf.plain(f.scene.k) : null); if (isMatchday(f.scene.k)) matchday.draw(f); else if (isHands(f.scene.k)) handsOf.draw(f); else if (isClose(f.scene.k)) closeTo.draw(f); else if (isLast(f.scene.k)) lastOf.draw(f); else if (isYard(f.scene.k)) yardOf.draw(f); else if (isRoof(f.scene.k)) storm.draw(f); else if (isPlug(f.scene.k)) plugs.draw(f); else ultras.draw(f)
       }
       film.tick(f.t, f.still); drawFx(f); if (f.last) film.over()
     },
@@ -523,7 +525,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       return {pos: new THREE.Vector3(p.x, y0 + f.cam.at.y, p.z), look: new THREE.Vector3(l.x, y0 + f.cam.look.y, l.z), fov: f.cam.fov - 3.5 * push, rate: f.cam.rate}
     },
     // the step he stands on in the end is his own floor
-    floor: f => (isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
+    floor: f => (onCourt(f) ? f.hero.at.y + lift(f) : isRoof(f.scene.k) ? ROOF_DECK : f.scene.k === 'frisk' ? (f.scene.set === 'end' ? f.hero.at.y : 0) : f.scene.k === 'cab' || f.scene.k === 'ride' || f.scene.k === 'bus' ? DECK : inRoom(f.scene.k) ? f.hero.at.y + DECK : f.scene.k === 'chant' && f.scene.row ? f.hero.at.y : f.scene.k === 'kick' && slab ? FLOOR : null),
     hold(f, take) {
       const grip: typeof take = (who, side, at, axis) => take(who, side === 'h' || !other.has(who) ? side : OTHER[side], at, axis)
       if (isUltra(f.scene.k)) { ultras.hold(f, grip); return }

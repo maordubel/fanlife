@@ -13,6 +13,7 @@ import {solidThings} from '../places/venue'
 import {cumOf,shelterOf} from './bus'
 import {roomOf, streetObject} from './direction'
 import {onPath} from '@/lib/life/rush/level'
+import {courtFolk} from '../courtFolk'
 import {courtFront} from './courtFront'
 import {clearRun} from './clearRun'
 import {pavementRun, addSolids, behindFront, fitWalks, kerbside, onRoad, placeShelters, prepareFronts, prepareNature, prepareOpen} from './footprints'
@@ -368,6 +369,8 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const old = (o: {x: number; z: number; face: number}, sit: boolean): Stander => ({x: o.x, z: o.z, face: o.face, ...(sit ? {sit: true} : {}), role: 'fan', look: look(rs, {kit: false, scarf: false, cap: rs() < 0.4})})
       city.standers.push(old(tb.friend, true)); if (tb.watcher) city.standers.push(old(tb.watcher, false)) }
     for (const t of [...seats.cafes, ...seats.beach]) for (const q of t.seats) city.standers.push({x: q.x, z: q.z, face: q.face, sit: true, role: 'fan', look: look(rs, {kit: rs() < 0.12, scarf: false, cap: t.kind === 'beach' ? rs() < 0.5 : rs() < 0.15})})
+    // the court's own people, at its edges, each doing something (courtFolk.ts)
+    if (city.hood?.court) for (const q of courtFolk(city.hood.court)) city.standers.push({...q, role: 'fan', look: look(rs, {kit: rs() < 0.2, scarf: false, size: 1})})
     if (city.hood?.city) city.hood = {...city.hood, city: {...city.hood.city, seats: tb ? {...seats, cafes: [...seats.cafes, tb.terrace]} : seats}} }
   if(pilot){
     // Leave the prop at its authored location. Travel and mission targets use its accessible side.

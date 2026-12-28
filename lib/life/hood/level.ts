@@ -13,6 +13,7 @@
 import {homePlan, homeSetTown} from './places/home'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {schoolPlan, yardChildren} from './places/school'
+import {onLinesDoes} from './courtFolk'
 import {courtPlan} from './places/court'
 import {hallPlan} from './places/hall'
 import {shopPlan, shopSites} from './places/shop'
@@ -106,9 +107,10 @@ export function hoodLevel(club: HoodClub, seed: number): Level {
     for (const s of standers.slice(from)) s.crew = 'gate' }
   for (const c of crossings) for (const sd of [-1, 1]) { stand(sd * (walk - 1.6), c + 8.6 + r()); if (r() < 0.6) stand(sd * (walk + 2 + r() * 12), c + (r() < 0.5 ? -4.6 : 4.6)) }
   for (let i = 0; i < 5; i++) stand(school.x - 3 + i * 1.5 + r() * 0.6, school.z + 1.6 + r() * 1.5, {size: 0.78, kit: true})
-  // the court beside the second side street (places/court.ts): the children who are always on it stand inside its lines
+  // the court beside the second side street (places/court.ts): the children who are always on it are inside its lines (children, in a
+  // child's body: at 0.92 the street drew them as grown men and women), and every other one keeps a ball (courtFolk.ts)
   const court = courtPlan(pitch, side, sideW)
-  for (let i = 0; i < 4; i++) stand(court.lines.x0 + 1 + r() * (court.lines.x1 - court.lines.x0 - 2), court.lines.z0 + 1 + r() * (court.lines.z1 - court.lines.z0 - 2), {size: 0.92, kit: true, scarf: false})
+  for (let i = 0; i < 4; i++) { stand(court.lines.x0 + 1 + r() * (court.lines.x1 - court.lines.x0 - 2), court.lines.z0 + 1 + r() * (court.lines.z1 - court.lines.z0 - 2), {size: 0.8, kit: true, scarf: false}); { const does = onLinesDoes(i); if (does) standers[standers.length - 1]!.idle = does } }
 
   /* inside the ground: the tunnel and the walkway at the top of the terrace, and the people along its barrier */
   const plan = standPlan(gateZ)
