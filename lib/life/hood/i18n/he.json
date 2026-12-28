@@ -23826,5 +23826,11 @@
 "story.mem.papers.dad": "אבא: “מהעמוד האחורי, תמיד. אתה הבאת לי אחד.”",
 "story.act.before-the-street.verb": "לזרוק",
 "story.act.before-the-street.touch": "האור נוגע בשטיח? תעיף לצד שלו.",
-"story.act.before-the-street.detail": "האור של האופניים נופל על הכביש. כשהקצה שלו נוגע בשטיח, תעיף לצד ההוא, בכל מקום על המסך. מאוחר מדי, וזה פוגע בפח ומישהו מתעורר."
+"story.act.before-the-street.detail": "האור של האופניים נופל על הכביש. כשהקצה שלו נוגע בשטיח, תעיף לצד ההוא, בכל מקום על המסך. מאוחר מדי, וזה פוגע בפח ומישהו מתעורר.",
+"hood.gone.days": "כעבור {n} ימים",
+"hood.gone.later": "מאוחר יותר באותו יום",
+"hood.gone.next": "למחרת",
+"hood.gone.two": "כעבור יומיים",
+"hood.gone.week": "כעבור שבוע",
+"hood.gone.weeks": "כעבור כמה שבועות"
 }
