@@ -1685,6 +1685,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let filmOn: {who: string | null} | null = null /* whom, or what, a shot at home is on: told at its cut */
   let mast: FloodMast | null = null, mastOn = false
   let filmSide = 0, filmRaw: import('../hood/film').FilmCam | null = null
+  let skyPull = {x: 0, z: 0}, skyRise = 1 // (a look up at his sky: how far the lens slides to have it, and how steep it looks at its highest)
   let steerTo: number | null = null, orbT = 1e9, orbSpan = 1, orbTurn = 0, orbFov = 58; const orbPos = new THREE.Vector3(), orbLook = new THREE.Vector3()
   const blendPos = new THREE.Vector3(), blendQ = new THREE.Quaternion(), prevPos = new THREE.Vector3(), prevQ = new THREE.Quaternion()
   let hang: {c: {x: number; z: number}; h: Hang} | null = null, busSeen = false
@@ -2156,6 +2157,13 @@ export function createStage(o: {/** the whole street is too much for this comput
     // stand where the shot wants its lens. At the cut the whole picture (the lens and the way he faces) turns round him to the
     // first side from which he, and what the shot looks at, can be seen for as long as it lasts; it holds that side to the next cut.
     const film = ((f: import('../hood/film').FilmFrame | null): import('../hood/film').FilmFrame | null => {
+      // (a look up at his sky: out from under the balcony over the lens, so the picture is sky and never the underside of a slab)
+      if (f?.glide) { if (f.sky) { const c = f.sky, d = Math.hypot(c.lx - c.x, c.ly - c.y, c.lz - c.z) || 1, a0 = Math.atan2(c.lx - c.x, c.lz - c.z), flat = Math.hypot(c.lx - c.x, c.lz - c.z), gy = (stood.get(hero)?.y ?? hero.position.y) + (child ? 1.0 : 1.55)
+          const open = (x: number, z: number) => !blocked(f.hero.x, gy, f.hero.z, x, c.y, z, 0) && [0, 0.22, -0.22].every(a => !blocked(x, c.y, z, x + Math.sin(a0 + a) * flat * 1.3, c.y + (c.ly - c.y) * 1.3, z + Math.cos(a0 + a) * flat * 1.3, 0))
+          let best = {x: 0, z: 0}; if (d > 1 && !open(c.x, c.z)) search: for (const r of [1, 1.8, 2.6, 3.4, 4.4]) for (const a of [Math.PI / 2, -Math.PI / 2, 0.8, -0.8, 0, 2.2, -2.2, Math.PI]) { const x = Math.sin(a0 + a) * r, z = Math.cos(a0 + a) * r; if (open(c.x + x, c.z + z)) { best = {x, z}; break search } }
+          skyPull = best; skyRise = Math.max(0.2, (c.ly - c.y) / d) }
+        const c = f.cam, k = Math.max(0, Math.min(1, (c.ly - c.y) / (Math.hypot(c.lx - c.x, c.ly - c.y, c.lz - c.z) || 1) / skyRise)), e = k * k * (3 - 2 * k), x = skyPull.x * e, z = skyPull.z * e
+        return {...f, cam: {...c, x: c.x + x, lx: c.lx + x, z: c.z + z, lz: c.lz + z}} }
       if (!f || f.street || !f.span || f.cast.length || (level.hood?.home && roomAt(level.hood.home, f.hero.x, f.hero.z))) return f
       const H = f.hero, gy = stood.get(hero)?.y ?? hero.position.y, spin = (c: import('../hood/film').FilmCam, a: number) => { const cs = Math.cos(a), sn = Math.sin(a), q = (x: number, z: number) => ({x: H.x + (x - H.x) * cs - (z - H.z) * sn, z: H.z + (x - H.x) * sn + (z - H.z) * cs}), p = q(c.x, c.z), l = q(c.lx, c.lz); return {...c, x: p.x, z: p.z, lx: l.x, lz: l.z} }
       if (f.cut) { const raw = filmRaw && Math.hypot(filmRaw.x - f.cam.x, filmRaw.y - f.cam.y, filmRaw.z - f.cam.z) < 0.4 ? [filmSide] : [] // (the same lens again: it stays where it is)
@@ -2297,7 +2305,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
-      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42, cutNow = film.cut && !film.street // (the game's own frame is not cut to: he turns in it)
+      const chest = child ? 0.82 : 1.2, shoulder = child ? 1.0 : 1.42, cutNow = film.cut && !film.street && !film.glide // (the game's own frame is not cut to: he turns in it)
       const act = (fig: THREE.Object3D, a: import('../hood/film').FilmActor, isHero: boolean) => {
         fig.position.set(a.x, fig.position.y, a.z); standers.add(fig); if (cutNow) standOn(fig, dt, true)
         if (cutNow) fig.rotation.y = a.face; else turnTo(fig, a.face, dt, 9, 7)
@@ -2538,7 +2546,9 @@ export function createStage(o: {/** the whole street is too much for this comput
         // and it looks at HIM: in a room the picture is the boy, not the far side of a street that is not there
         const close = film.lens === 'close', ly = on && !on.who ? H.y + c.ly : H.y + (child && !on ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04} }
-      if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
+      // (a film that grows out of the game: its lens sets off from the picture he was playing in)
+      if (film.cut && film.glide && lensFam === 'street' && !hmF) { camPos.copy(prevPos); camLook.set(0, 0, -1).applyQuaternion(prevQ).multiplyScalar(12).add(prevPos); cam.fov = prevFov }
+      else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
       // a single piece of his furniture between the lens and him is put away for the shot (as the chase does below)

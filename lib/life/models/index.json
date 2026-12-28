@@ -2629,6 +2629,7 @@
     "lib/life/hood/story/feel/session.ts",
     "lib/life/hood/story/feel/voice.ts",
     "lib/life/hood/story/football-first.ts",
+    "lib/life/hood/story/hours.ts",
     "lib/life/hood/story/job.ts",
     "lib/life/hood/story/matchday-card.ts",
     "lib/life/hood/story/matchday-day.ts",

@@ -112,12 +112,46 @@ export function nextMissions(state: StoryState): Offer[] {
   // the screenplay's shared chapters, then the club's own track, come first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
   const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
   // somebody he has never met goes before one he knows, among jobs of the same kind (rule life-they-come-themselves): two new faces never come one straight after the other
+  const leaned = (m: Mission) => (m.needs?.has ?? []).some(f => f.startsWith('bio:lean:'))
   const met = new Set<string>(), askers = state.done.flatMap(id => { const m = BY_ID.get(id); return m ? [byOf(m)] : [] })
   let since = NEW_FACE; for (const who of askers) { if (met.has(who) || isStreetFour(who)) since++; else { met.add(who); since = 0 } }
   const stranger = (o: Offer) => { const who = byOf(o.mission); return since >= NEW_FACE && !isStreetFour(who) && !met.has(who) && giverHere(who, state.age) ? 0 : 1 }
   // the one prep a big night waits for stands where the night will stand, until it is done (heist.ts → LEAD)
-  const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i, t: track(o), n: o.mission.shared ? 0 : stranger(o) /* the shared chapters keep the screenplay's own order */})).sort((a, b) => a.t - b.t || a.n - b.n || a.i - b.i).map(x => x.o)
-  return [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
+  const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i, t: track(o), n: o.mission.shared ? 0 : stranger(o) /* the shared chapters keep the screenplay's own order */, w: track(o) === 2 && leaned(o.mission) ? 0 : 1 /* what his own choices opened comes before any other small job: the road he leaned toward is seen, not left in the notebook */})).sort((a, b) => a.t - b.t || a.w - b.w || a.n - b.n || a.i - b.i).map(x => x.o)
+  const all = [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
+  // he is in the middle of a matchday: the next moment of it comes before anything that can wait for tomorrow
+  const last = state.day === MATCHDAY && state.flags[MATCHDAY_ON] === state.week ? BY_ID.get(state.done.at(-1) ?? '') : undefined
+  const goes = last && last.kind !== 'main' && last.day === 'matchday' && all[0] && !laterToday(all[0].mission, last) ? all.find(o => laterToday(o.mission, last) && (o.mission.needs?.has ?? []).includes(doneFlag(last.id))) : undefined
+  return goes ? [goes, ...all.filter(o => o !== goes)] : all
+}
+/** the week whose matchday he is in the middle of: a small moment of it is over and the next is ahead */
+const MATCHDAY_ON = 'day:matchday'
+/** the matchday he is living is not over: one of its small moments is open, or the next of them is what comes now (the clock waits for it, dayTurn.ts → heldClock) */
+export function midMatchday(s: StoryState): boolean {
+  if (s.day !== MATCHDAY) return false
+  if (s.open) { const m = BY_ID.get(s.open.id); return !!m && m.kind !== 'main' && m.day === 'matchday' && !isMonday(m) }
+  if (s.flags[MATCHDAY_ON] !== s.week) return false
+  const n = nextMissions(s)[0]?.mission; return !!n && n.kind !== 'main' && n.day === 'matchday' && !isMonday(n)
+}
+/** a scene of the matchday at the same hour as `m` or after it */
+const GOLD = 16 * 60 + 50 // (a matchday scene with no hour of its own: the gold hour before kick-off, daylight.ts)
+const laterToday = (n: Mission, m: Mission): boolean => n.day === 'matchday' && !isMonday(n) && (n.hour ?? GOLD) >= (m.hour ?? GOLD)
+
+/** what happens on a matchday happens on the matchday (rule life-a-day-is-a-day): the days left of this week go by */
+export const toMatchday = (s: StoryState): StoryState => (s.day < MATCHDAY ? {...s, day: MATCHDAY, flags: {...s.flags, [WENT_BY]: s.done.length}} : s)
+/** how much he had lived when a week's days went by for a matchday thing */
+const WENT_BY = 'day:went-by'
+/** a night went by over his street before the next scene (its hour was already behind the clock): it is a night of his week, whatever came before it cost. When what waits for him then is a thing of the matchday, the days before it go by with it */
+export function nightWent(s: StoryState): StoryState {
+  if (s.open) return s
+  const n = endDay(s).state; return inFront(n)?.day === 'matchday' ? toMatchday(n) : n
+}
+/** what is in front of him: whoever comes over with a thing of his own, else the first offer */
+const inFront = (s: StoryState): Mission | null => visitNow(s) ?? nextMissions(s)[0]?.mission ?? null
+/** the day the light lands on before the scene in front of him: a thing of the matchday, a chapter's or a visitor's, is said on its Saturday and never before it. `night`: a night goes by and no day of the story has gone by with it */
+export function landsOn(s: StoryState, night: boolean): StoryState {
+  const on = inFront(s)?.day === 'matchday' ? toMatchday(s) : s
+  return night ? nightWent(on) : on
 }
 
 /** the flag a visit leaves: how many things he had lived when somebody came with theirs, so nobody comes twice before the next one */
@@ -146,7 +180,9 @@ function visitOf(state: StoryState): Mission | null {
   const offers = nextMissions(state), first = offers[0]
   if (!first || first.mission.id === MOVE_OUT || first.mission.day === 'matchday' || first.mission.prep) return null
   const met = new Set(state.done.flatMap(id => { const m = BY_ID.get(id); return m ? [byOf(m)] : [] }))
-  const news = offers.filter(o => o !== first && o.why === 'side' && !o.mission.prep && !isStreetFour(byOf(o.mission)) && !met.has(byOf(o.mission)) && giverHere(byOf(o.mission), state.age))
+  // (a thing of the matchday is lived on the matchday, and a visit costs the week no day: whoever has one comes on the matchday itself, or as a week begins that waits for no Saturday of its own, and the chapter opens the week after it)
+  const today = (m: Mission) => m.day !== 'matchday' || (state.day === 0 && waits(state) === 0) || state.day >= MATCHDAY
+  const news = offers.filter(o => o !== first && o.why === 'side' && !o.mission.prep && today(o.mission) && !isStreetFour(byOf(o.mission)) && !met.has(byOf(o.mission)) && giverHere(byOf(o.mission), state.age))
   return news.map(o => ({m: o.mission, n: o.mission.shared ? 0 : eveningsLeft(state, byOf(o.mission)) /* a shared chapter that has waited behind the main one comes before a small job */, y: yearsLeft(byOf(o.mission), state.age)})).sort((a, b) => a.n - b.n || a.y - b.y)[0]?.m ?? null
 }
 /** whoever came was heard: a yes opens their thing as always, and anything else puts the chapter in front of him again */
@@ -159,6 +195,7 @@ export function accept(state: StoryState, missionId: string, approachId: string)
   if (!o) throw new Error(`STORY_NOT_OFFERED: ${missionId}`)
   if (!o.approaches.some(a => a.id === approachId)) throw new Error(`STORY_APPROACH: ${missionId}.${approachId}`)
   const open = {id: missionId, approach: approachId}
+  if (o.mission.day === 'matchday') state = toMatchday(state)
   // the game an earlier mission still owed him is not this one's (call.ts → owedCall)
   if (state.flags[OWED] !== undefined) { const {[OWED]: _, ...flags} = state.flags; state = {...state, flags} }
   // a job of the week is done again: its game is played again (the last time's grade would say it had already been)
@@ -224,6 +261,14 @@ const tomorrow = (s: StoryState, events: StoryEvent[]): StoryState => {
   return weekLedger({...s, day: 0, week: s.week + 1})
 }
 
+/** a small moment of a matchday is over and the same matchday goes on: the next moment of it, or the chapter that waited for today, is still ahead of this hour,
+ *  and it is what comes next (a chapter of another day that is waiting for him comes on its own day) */
+export function sameMatchday(s: StoryState, m: Mission): boolean {
+  if (m.kind === 'main' || m.day !== 'matchday' || s.day !== MATCHDAY) return false
+  const next = nextMissions(s)
+  return !!next[0] && laterToday(next[0].mission, m) && next.some(({mission: n, why}) => laterToday(n, m) && (why === 'main' || (n.needs?.has ?? []).includes(doneFlag(m.id))))
+}
+
 /** the day ends with no job done (the front door): the week still walks to matchday */
 export function endDay(state: StoryState): {state: StoryState; events: StoryEvent[]} {
   if (state.open) throw new Error(`STORY_OPEN: ${state.open.id} is not finished`)
@@ -264,7 +309,12 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   // the week of a big night is lived at the kitchen table's pace: a prep does not move the day on
   // (a visit is lived on the way to the chapter it came before: the week keeps its days, and nothing written for them is lost)
   const visit = m.kind === 'side' && state.flags[VISIT] === state.done.length && state.flags[VISIT_OF] === m.id
-  return {state: m.prep || visit ? s : tomorrow(s, events), events}
+  // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground; a year never turns inside one)
+  if (m.prep) return {state: s, events}
+  const on = {...s, flags: {...s.flags, [MATCHDAY_ON]: s.week}}
+  if (s.age === state.age && sameMatchday(on, m)) return {state: on, events}
+  // (when the days went by for this visit, the chapter it came before opens the next week, with all its days)
+  return {state: visit && state.flags[WENT_BY] !== state.done.length ? s : tomorrow(s, events), events}
 }
 
 /** the steps of the open mission as he must do them: the approach's own, then the one every approach ends on */

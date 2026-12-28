@@ -41,7 +41,7 @@ const HAND: Readonly<Record<string, string>> = {
   'life-the-song/the-pause': 'encore-beat terrace-echo', 'r-dist-s4/the-board': 'programme-hunt touchline-mic', 'r-create-s2/listen-first': 'terrace-echo encore-beat', 'r-create-s4/the-pitch-side': 'terrace-echo encore-beat',
   'cup-static/next-door': 'radio-dial terrace-echo', 'ata-the-window/whistle': 'terrace-echo radio-dial',
   'par-when-to-cheer/aloud': 'terrace-echo radio-dial', 'zri-six-marks/sync': 'terrace-echo radio-dial', 'cel-postcard/record': 'phone-call', 'their-first/early-for-the-song': 'terrace-echo encore-beat',
-  'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-promise/both-halves': 'keepsake-give',
+  'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-new-gate-monday/own-it': 'three-yeses', 'the-end-monday/own-it': 'three-yeses keepsake-give', 'the-promise/both-halves': 'keepsake-give',
   // the cloth and the paper
   'stp-low-window/far-holder': 'banner-crew', 'stp-low-window/grips': 'banner-crew', 'r-abroad-s4/the-banner': 'tifo-mosaic cuff-roll',
   'r-ter-s2/ask-the-team': 'tifo-mosaic banner-crew', 'stp-ink-runs/skip-letter': 'tifo-mosaic chalk-goal', 'stp-black-card/fold': 'tifo-mosaic chalk-goal',

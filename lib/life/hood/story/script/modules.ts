@@ -324,7 +324,9 @@ const ULTRAS: Chapter[] = [
 /** UL10 opens only when the record exists: the old story comes back only to the man who has one */
 const ul10 = ULTRAS[ULTRAS.length - 1]!
 
-export const MODULES: readonly Chapter[] = [...CHILD, ...TEEN, ...ULTRAS]
+/** the coach's bench waits behind the older lot's stories: one evening between two chapters goes to the stand first, or its last chapter closes behind him at eighteen (tests/life-they-come-themselves.test.ts, "a visit takes no chapter away") */
+const BENCH = new Set(['md20-bench', 'md21-first-touch', 'md22-three-passes', 'md23-defend', 'md24-shirt-after'])
+export const MODULES: readonly Chapter[] = [...CHILD, ...TEEN.filter(m => !BENCH.has(m.id)), ...ULTRAS, ...TEEN.filter(m => BENCH.has(m.id))]
 /** extra conditions on top of the `after` chain (merged into the mission in `index.ts`) */
 export const MODULE_NEEDS: Readonly<Record<string, Cond>> = {[ul10.id]: {has: [UL_RECORD]}}
 /** the bible's module id (MD01…UL10) → the chapter that plays it */

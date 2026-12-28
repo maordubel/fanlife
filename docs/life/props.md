@@ -2,7 +2,7 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19336 story lines read, 3530 name a thing a hand could hold, in 1291 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2516.
+19352 story lines read, 3531 name a thing a hand could hold, in 1291 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2516.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|

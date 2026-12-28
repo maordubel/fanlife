@@ -20,7 +20,7 @@ export const NAMES = {
 /** Names that are also everyday words are swapped only inside braces. */
 export const SAFE = ['אופיר', 'עמית', 'אפי', 'לימור', 'לירון', 'בארי', 'קובי', 'פוגי', 'סוקו', 'עליזה', 'יונתן', 'מתוקי', 'ענבל', 'יבגני', 'בתיה', 'ניקו', 'רומא', 'אלכס', 'לינה', 'דודו', 'רפי', 'פרדי', 'ירון', 'אילן', 'יוסף', 'מאיה', 'נועם', 'אסף', 'תמר', 'מלמד', 'קרן', 'מישל', 'נחום', 'רחל']
 export const FORCES = ['אגרוף', 'רגל', 'עט', 'כיס', 'גרון', 'מפתח', 'דרך', 'בית']
-const FIELDS = { heb: 'הפועל', gre: 'פנאתינאיקוס', change: 'שינוי', open: 'נכנסים', risk: 'סכנה', head: 'בראש', feel: 'מרגישים', week: 'שבוע', match: 'משחק', arch: 'ארכיון', eng: 'במנוע', ath: 'באתונה', hook: 'נשאר פתוח', bridge: 'גשר' }
+const FIELDS = { heb: 'הפועל', gre: 'פנאתינאיקוס', change: 'שינוי', open: 'נכנסים', risk: 'סכנה', head: 'בראש', feel: 'מרגישים', week: 'שבוע', day: 'היום', match: 'משחק', arch: 'ארכיון', eng: 'במנוע', ath: 'באתונה', hook: 'נשאר פתוח', bridge: 'גשר' }
 
 /** Resolve {hapoel//panathinaikos} and {name} for one club (0 Hapoel, 1 Panathinaikos). Nested slots resolve inside out. */
 export function resolve(text, club) {

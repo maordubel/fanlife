@@ -23,7 +23,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.bridge.open-radio': 'Dad, at the door: “{name}! They’re playing, and I’ve lost the man!”',
   'story.entry.bridge.open-wall': 'A ball against the wall outside. Again. Somebody is counting goals out loud.',
   'story.entry.bridge.first-noise': 'Matchday. The radio on the sideboard has gone quiet, and Dad keeps looking at it.',
-  'story.entry.bridge.f01-drawer': 'Dad is on his knees by the drawer in the bedroom, swearing at it quietly.',
+  'story.entry.bridge.f01-drawer': 'A drawer that will not open, and Dad swearing at it. You can hear them both from outside.',
   'story.entry.bridge.six-short': 'A shirt has gone up in the kiosk window. You have counted your coins twice.',
   'story.entry.bridge.f02-colour': 'Mum has left a scarf on the chair by the door. It is not hers.',
   'story.entry.bridge.the-way-in': 'Two tickets on the kitchen table, under the salt. Nobody has said a word about them.',

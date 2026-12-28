@@ -7,7 +7,7 @@
  * converge, every printed word exists and holds no Hapoel or Israel name, no date and no score, and a seeded life
  * walked from six to forty-eight with the director's semantics never runs out of missions, for every core club.
  */
-import {isLead, isPrep} from '@/lib/life/hood/story/heist'
+import {isLead, isMonday, isPrep} from '@/lib/life/hood/story/heist'
 import {expired, heldBy, isCore, isLocal} from '@/lib/life/hood/story/order'
 import {MOVE_OUT, mustMove} from '@/lib/life/hood/story/grownup'
 import {byOf, giverHere} from '@/lib/life/hood/story/givers'
@@ -170,12 +170,18 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   const open = LIFE_MISSIONS.filter(can), core = open.some(m => isCore(m.id))
   const sides = open.filter(m => !(core && isLocal(m.id))).map(m => ({m, ways: openOf(s, m), why: 'side'}))
     // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
-    .map((x, i) => ({x, i, n: x.m.shared || fresh(x.m) ? 0 : 1, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2})).sort((p, q) => p.k - q.k || p.n - q.n || p.i - q.i).map(y => y.x)
+    // then what his own choices opened (the road he leaned toward), then every other small job (rule life-they-come-themselves, 5)
+    .map((x, i) => ({x, i, n: x.m.shared || fresh(x.m) ? 0 : 1, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : (x.m.needs?.has ?? []).some(f => f.startsWith('bio:lean:')) ? 2 : 3})).sort((p, q) => p.k - q.k || p.n - q.n || p.i - q.i).map(y => y.x)
   // the week's work, the one done least often first (feel pass, 24.11.2026)
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
   // the one prep a big night waits for stands where the night will stand (heist.ts → LEAD)
   const lead = sides.filter(x => isLead(x.m))
-  return [...main, ...lead, ...sides.filter(x => !isLead(x.m) && !main.some(y => y.m.id === x.m.id)), ...standing].filter(o => o.ways.length > 0)
+  const all = [...main, ...lead, ...sides.filter(x => !isLead(x.m) && !main.some(y => y.m.id === x.m.id)), ...standing].filter(o => o.ways.length > 0)
+  // in the middle of a matchday its next small moment, the one that follows from the last, comes before what can wait for tomorrow (rule life-a-day-is-a-day)
+  const was = BY_ID.get(s.done.at(-1) ?? ''), hour = (m: Mission) => m.hour ?? 16 * 60 + 50, later = (m: Mission) => m.day === 'matchday' && !isMonday(m) && hour(m) >= hour(was!)
+  if (s.day !== MATCHDAY || s.flags['day:matchday'] !== s.week || !was || was.kind === 'main' || was.day !== 'matchday' || !all[0] || later(all[0].m)) return all
+  const next = all.findIndex(o => later(o.m) && (o.m.needs?.has ?? []).includes(doneFlag(was.id)))
+  return next < 1 ? all : [all[next]!, ...all.slice(0, next), ...all.slice(next + 1)]
 }
 const STREET_SKILLS = {'home:mum:neighbours': true, 'chant:best': 2, 'display:clean': 1, 'frames:kept': 1}
 function liveWhole(seed: number, cap = 4000): Walk {

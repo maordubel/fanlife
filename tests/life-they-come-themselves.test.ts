@@ -18,7 +18,7 @@ import {roomAt} from '@/lib/life/hood/places/home'
 import {startHood} from '@/lib/life/hood/run'
 import {CAST_BOOK, castEntry} from '@/lib/life/hood/castBook'
 import {GIVERS, STREET_GIVERS, byOf, giverKeys} from '@/lib/life/hood/story/givers'
-import {accept, missionById, newLife, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
+import {accept, missionById, newLife, landsOn, nightWent, nextMissions, resolve, visitHeard, visitNow, VISIT, VISIT_OF} from '@/lib/life/hood/story/director'
 import {bringTalk, bringerOf, focusOf, giversOf, newPlay, storyTalk, type StoryPlay} from '@/lib/life/hood/story/play'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import type {StoryState} from '@/lib/life/hood/story/types'
@@ -60,9 +60,10 @@ describe('whoever the thing belongs to brings it', () => {
       const v = visits ? visitNow(s) : null, o = nextMissions(s), q = v ? o.find(x => x.mission.id === v.id)! : o[0]; if (!q) break
       if (v) { met.add(byOf(v)); heard.push(s.done.length); s = visitHeard(s); expect(visitNow(s), 'heard once').toBeNull(); if (r() > yes) continue }
       met.add(byOf(q.mission)); lived.push(q.mission.id)
-      const day = s.day; s = accept(s, q.mission.id, q.approaches[Math.floor(r() * q.approaches.length)]!.id)
+      const {day, week} = s; s = accept(s, q.mission.id, q.approaches[Math.floor(r() * q.approaches.length)]!.id)
       const cs = q.mission.complication?.choices ?? []; s = resolve(s, cs.length ? cs[Math.floor(r() * cs.length)]!.id : undefined).state
-      if (v) expect(s.day, 'a visit costs the week no day').toBe(day)
+      if (v && v.day !== 'matchday') expect([s.day, s.week], 'a visit costs the week no day').toEqual([day, week])
+      else if (v) expect(s.day === day || s.day === 6, 'nor does a Saturday one: it is lived on its Saturday').toBe(true)
       if (q.why === 'standing' && s.age >= 60) break
     }
     return {met, lived, heard}
@@ -80,6 +81,46 @@ describe('whoever the thing belongs to brings it', () => {
     // the ones the owner missed by name, and those nobody had ever met
     for (const id of ['liron', 'asaf', 'tamar', 'crowd-maya', 'metuki', 'fan-azoulay', 'fan-erez-haifa', 'crowd-erez', 'yonatan', 'usher', 'uli', 'melanie', 'dor']) expect(count.get(id) ?? 0, id).toBeGreaterThanOrEqual(LIVES / 2)
   }, 60_000)
+
+  it('a matchday thing brought as a week begins is lived on that Saturday: its next moment follows on the same day, or the chapter opens the week after it with all its days', () => {
+    let n = 0, on = 0
+    for (const club of PILOTS) for (let i = 0; i < 6; i++) { const r = rng(31 * (i + 1)); let s: StoryState = withTrack(newLife(), club)
+      for (let t = 0; t < 300 && s.age < 60; t++) {
+        const v = visitNow(s), o = nextMissions(s), q = v ? o.find(x => x.mission.id === v.id)! : o[0]; if (!q) break
+        if (v) s = visitHeard(s)
+        const {day, week} = s, how = q.approaches[Math.floor(r() * q.approaches.length)]!.id, sat = !!v && v.day === 'matchday' && day < 6
+        if (sat) expect(day, 'only as a week begins').toBe(0)
+        s = accept(s, q.mission.id, how); if (sat) { n++; expect(s.day).toBe(6); expect(s.week).toBe(week) }
+        s = resolve(s, q.mission.complication?.choices[0]?.id).state; if (!sat) continue
+        // the turnstile somebody brought him to leads to the green and the kick-off, as when he went by himself
+        if (s.day === 6) { on++; expect(s.week).toBe(week); expect(nextMissions(s)[0]!.mission.day, v!.id).toBe('matchday') } else expect([s.day, s.week]).toEqual([0, week + 1])
+      } }
+    expect(n).toBeGreaterThan(5); expect(on, 'the chain of a matchday goes on after a visit').toBeGreaterThan(0)
+  }, 60_000)
+
+  it('a thing of Saturday is said on Saturday, a "later" said today costs no day, and a night that falls is a night of his week', () => {
+    let s: StoryState = withTrack(newLife(), 'hapoel-tel-aviv'), n = 0, sat = 0
+    for (let t = 0; t < 200 && s.age < 40; t++) { const v = visitNow(s), o = nextMissions(s)
+      if (v) { const l = landsOn(s, false)
+        // a thing of Saturday is said on Saturday, by the same person; any other visit is said today
+        if (v.day === 'matchday') { sat++; expect(l.day, v.id).toBe(6); expect(visitNow(l)?.id).toBe(v.id) } else expect(l).toBe(s)
+        const h = visitHeard(s); expect([h.day, h.week]).toEqual([s.day, s.week]); s = h; n++; continue }
+      const w = nightWent(s); expect(w.week * 7 + w.day).toBeGreaterThan(s.week * 7 + s.day)
+      if (!o[0]) break
+      s = accept(s, o[0].mission.id, o[0].approaches[0]!.id); expect(nightWent(s), 'never under something open').toBe(s); s = resolve(s, o[0].mission.complication?.choices[0]?.id).state }
+    expect(n).toBeGreaterThan(5); expect(sat).toBeGreaterThan(0)
+    // the host lands the hour, the line and the save on that one state
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(host).toContain('cur = landed(night)'); expect(host).toContain('leadIn(b.night)'); expect(host).toContain('st = landed(night), fm = pl.plan ? null : focusOf({...pl, state: st})')
+  })
+
+  it('the road his own choices opened comes before any other small job', () => {
+    let n = 0
+    for (const lean of ['yard', 'kiosk', 'crew', 'hall']) for (let age = 9; age <= 16; age++) { const state = {...newLife(), age, day: 0, flags: {[`bio:lean:${lean}`]: true}} as StoryState
+      const small = nextMissions(state).filter(o => o.why === 'side' && !o.mission.shared && !o.mission.prep && !(o.mission.needs?.has ?? []).some(f => f.startsWith('track:'))), at = small.findIndex(o => o.mission.needs?.has?.includes(`bio:lean:${lean}`))
+      if (at < 0) continue
+      n++; expect(at, `${lean} at ${age}`).toBe(0) }
+    expect(n).toBeGreaterThan(3)
+  })
 
   it('a visit takes no chapter away from the life', () => {
     for (const club of PILOTS) { const spine = (l: {lived: string[]}) => l.lived.filter(id => { const m = missionById(id)!; return m.kind === 'main' || m.shared })

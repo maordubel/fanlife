@@ -16,8 +16,8 @@ import type {HoodRun} from '../run'
 
 type P = {x: number; z: number}
 /** `pace` a person's own walk (m/s); `near` where a talk begins; `far` past this they set off from round the corner; `give` how long they try */
-export const COMES = {pace: 1.75, hurry: 3.4, near: 1.9, far: 26, round: 13, give: 26, seen: 34, rest: 9} as const
-export type Comes = {run: HoodRun; who: string; actor: Carrier; x: number; z: number; leg: 'to' | 'with' | 'home'; t: number; stuck: number; side: 1 | -1}
+export const COMES = {pace: 1.75, hurry: 3.4, near: 1.9, far: 26, round: 13, give: 26, seen: 34, rest: 9, clear: 7, lost: 4} as const
+export type Comes = {run: HoodRun; who: string; actor: Carrier; x: number; z: number; leg: 'to' | 'with' | 'home'; t: number; stuck: number; side: 1 | -1; /** from across town: the corner they came round, and go back round (their own spot is streets away, past houses) */ corner?: P}
 
 const ground = (level: Level, x: number, z: number) => openGround(level, x, z)
 
@@ -72,7 +72,7 @@ export function setOff(run: HoodRun, who: string): Comes | null {
   const from = near ? {x: p.x, z: p.z} : gap > COMES.round || indoors ? roundTheCorner(open, sim) : null; if (!from) return null
   const actor = bodyOf(level, who); if (!actor) return null
   p.from = {x: p.x, z: p.z}; carryTo(actor, from.x, from.z)
-  return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1}
+  return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1, ...(near ? {} : {corner: from})}
 }
 
 /** the words he still owes them, and they him, are where they stand now, not on the spot they left */
@@ -107,13 +107,23 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
     }
     return {c: put(t > 1.2 ? {...c, leg: 'home', t: 0, stuck: 0} : {...c, t}), here: false}
   }
-  const h = c.actor.home, left = Math.hypot(h.x - c.x, h.z - c.z)
-  // home, or nobody sees the last of the way
-  if (left < 0.15 || (gap > COMES.seen && Math.hypot(h.x - sim.x, h.z - sim.z) > COMES.seen)) { carryTo(c.actor, h.x, h.z); const p: {from?: P} | null = level.hood?.people.find(q => q.id === c.who) ?? castSpotOf(level, c.who); if (p) p.from = undefined; return {c: null, here: false} }
+  const own = c.actor.home, h = c.corner ?? own, left = Math.hypot(h.x - c.x, h.z - c.z), away = Math.hypot(own.x - sim.x, own.z - sim.z)
+  // home; or round the corner they came from; or nobody sees the last of the way; or a way that will not open (nobody stands at a wall for good)
+  if (left < (c.corner ? 0.6 : 0.15) || (gap > COMES.seen && away > COMES.seen) || (c.corner && gap > COMES.round + 3) || c.stuck > COMES.lost) return {c: letGo(c), here: false}
   // back to his chair the way he left it: to its side, and down
   const by = seat && !rising ? besideSeat(seat, c) : null
   const s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h, Math.min(left, COMES.pace * dt), c.side)
-  return {c: put(s ? {...c, ...s, t} : {...c, t, side: c.side === 1 ? -1 : 1}), here: false}
+  // (a step that brings them no nearer is no step: they are turning on the spot)
+  const nearer = !!s && Math.hypot(h.x - s.x, h.z - s.z) < left - COMES.pace * dt * 0.1
+  return {c: put(s ? {...c, ...s, t, stuck: nearer ? Math.max(0, c.stuck - dt) : c.stuck + dt} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}
+}
+
+/** the day goes by without waiting for the last of somebody's walk home: they are on their way, past the talk (`clear` metres off, or as many seconds) */
+export const homeward = (c: Comes | null): boolean => !c || (c.leg === 'home' && (Math.hypot(c.x - c.run.sim.x, c.z - c.run.sim.z) > COMES.clear || c.t > COMES.clear))
+/** and by the time it has gone by they are home */
+export function letGo(c: Comes | null): null {
+  putBack(c)
+  return null
 }
 
 /** the street is laid again while they are out of their place: they are put back on it, or their own spot would be wherever they stood */
