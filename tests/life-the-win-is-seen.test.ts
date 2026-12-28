@@ -54,7 +54,7 @@ describe('LIFE · after it worked, he is seen having it (rule life-the-win-is-se
   })
   it('a scarf goes over his head, a wide sheet is held up under his chin so his face is seen, a small thing is held where they can see it', () => {
     for (const tall of [1.16, 1.4, 1.78]) { const w: Won = {thing: 'scarf', up: true, mood: 'cheer', pals: 4, first: null, line: 'x', v: 0, tall}
-      const l = filmFrame('won-up', 3, world({...w, thing: 'loot'})); expect(l.thing).toMatchObject({id: 'loot'}); for (const q of [l.hero.pose.handR!, l.hero.pose.handL!]) { expect(q.y).toBeGreaterThan(tall * 0.7); expect(q.y).toBeLessThan(tall * 0.84) }
+      for (const thing of ['loot', 'banner', 'flag'] as const) { const l = filmFrame('won-up', 3, world({...w, thing})); expect(l.thing).toMatchObject({id: thing}); for (const q of [l.hero.pose.handR!, l.hero.pose.handL!]) { expect(q.y, thing).toBeGreaterThan(tall * 0.7); expect(q.y, thing).toBeLessThan(tall * 0.84) } }
       const f = filmFrame('won-up', 3, world(w)); expect(f.hero.pose.handR!.y).toBeGreaterThan(tall); expect(f.hero.pose.handL!.y).toBeGreaterThan(tall)
       expect(f.hero.pose.handR!.y).toBeLessThan(tall * 1.22)
       const s = filmFrame('won-thing', 3, world({...w, thing: 'photo', up: false, mood: 'warm'})); expect(s.hero.pose.handR!.y).toBeGreaterThan(tall * 0.55); expect(s.hero.pose.handR!.y).toBeLessThan(tall) }

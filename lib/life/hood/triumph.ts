@@ -60,8 +60,8 @@ export function wonAfter(a: WonAsk): Won | null {
   return {...(row?.got ? {got: row.got} : {}), thing, up: mood !== 'quiet' && isCloth(thing), mood, pals: mood === 'quiet' ? 0 : row?.pals ?? 0, first: row?.first ?? null, line, v: a.nth % 4, tall: a.tall}
 }
 export const isCloth = (t: WonThing | null): boolean => t === 'loot' || t === 'banner' || t === 'flag' || t === 'scarf'
-/** as wide as he is: it is held out before him, not over his head */
-export const isSheet = (t: WonThing | null): boolean => t === 'loot' || t === 'banner'
+/** as wide as he is, and it hangs lower than a head is high: it is held out before him, not over his head */
+export const isSheet = (t: WonThing | null): boolean => t === 'loot' || t === 'banner' || t === 'flag'
 /** a printed line's own spoken words: what stands round the quote marks is told, and here it is seen */
 export const saidOnly = (s: string): string => (s.match(/[“«„][^”»]*[”»]/g) ?? [s]).join(' ')
 /** how many successes have been shown in this life */
@@ -102,7 +102,7 @@ export const theOther = (g: Geo, k: number, pose: FilmPose): FilmActor => { cons
   return {...c.p, face: c.speed ? c.face : faceTo(to, g.H), pose: c.speed ? {speed: c.speed, mood: 'warm'} : pose} }
 
 const hand = (g: Geo) => won(g).tall / 1.78
-/** both hands up with a cloth between them, facing the lens: a scarf or a flag over his head, a wide sheet under his chin (over his head it would hide the face it is about) */
+/** both hands up with a cloth between them, facing the lens: a scarf over his head, a flag or a wide sheet under his chin (over his head it would hide the face it is about) */
 const raised = (g: Geo, k: number, sway: number): Pick<FilmPose, 'handR' | 'handL' | 'grip'> => { const s = hand(g), e = ease(k), f = g.a, sheet = isSheet(won(g).thing), half = (sheet ? 0.42 : 0.34) * s, y = mix(0.95 * s, (sheet ? 1.38 : 1.98) * s, e), n = mix(0.3 * s, (sheet ? 0.32 : 0.1) * s, e), c = add(g.H, f, n)
   // (his right hand is on the lens's left: he looks into it)
   const r = {x: -f.z, z: f.x}
