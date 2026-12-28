@@ -162,7 +162,7 @@ function cast(s: LiftS): (ArenaActor & {who: string})[] {
   // the one who scored it, and has no idea where he is running; two of his own who have not understood it yet; the keeper on his line
   out.push({who: 'play:0', at: p3(scorerU(s), GRASS, AT.scorer.v), face: Math.PI / 2 + 0.25, pose: {speed: s.slow > 0.4 ? 1.2 : 3.6, mood: 'laugh', celebrate: true}})
   for (const [i, u, v] of [[1, 0.9, 1.1], [2, 1.9, 0.2]] as const) out.push({who: `play:${i}`, at: p3(AT.scorer.u + u, GRASS, AT.scorer.v + v), face: Math.PI / 2 - 0.2, pose: {speed: 0, gesture: i === 1 ? 'wave' : null, celebrate: i === 2, mood: 'laugh'}})
-  out.push({who: 'play:4', at: p3(AT.keeper.u, GRASS, AT.keeper.v), face: Math.PI - 0.1, pose: {speed: 0, knees: true, lookDown: 0.5, mood: 'worried', flat: true, reachR: p3(AT.keeper.u - 0.16, GRASS + 0.5, AT.keeper.v - 0.22), reachL: p3(AT.keeper.u + 0.16, GRASS + 0.5, AT.keeper.v - 0.22)}})
+  out.push({who: 'play:4', at: p3(AT.keeper.u, GRASS, AT.keeper.v), face: Math.PI - 0.1, pose: {speed: 0, knees: true, lookDown: 0.5, mood: 'worried'}})
   return out
 }
 const scene = (s: LiftS): LiftScene => ({k: 'lift', phase: s.phase, pt: s.pt, n: s.n, y: s.y, vy: s.vy, slow: s.slow, look: s.phase === 'air' ? s.look : null, got: clamp(s.seenFor / LIFT.need), dip: s.dip, w: s.w, run: s.run, roar: s.phase === 'air' ? 1 - 0.75 * s.slow : 1, air: airOf(s)})

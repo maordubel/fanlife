@@ -21,7 +21,7 @@ import type {Pose} from '../figure'
 import {busOf} from '../look/fleetCars'
 import {loadModel, studioMaterial, type Raw} from '../look/field'
 import {GATE_V} from '@/lib/life/hood/acts3d/frisk'
-import {normalFromHeight} from '../surfaces'
+import {ballOf, ballsFor} from '../look/balls'
 import {createFilm, GAIN, part, TOWN, type Finish} from './film'
 import {createEnd, END, loadSet, painted} from './set'
 import {createUltras, isUltra, type Grip} from './ultras'
@@ -55,21 +55,9 @@ export type Arena = {
 export type WorldActor = {x: number; z: number; y: number; face: number; pose: Pose; /** rolled over his feet, radians (a dive) */ roll: number}
 
 /* the act's own small palette (paint, chalk, wood, the city's bus): never a club colour, never yellow */
-const INK = {chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', warn: '#e07f3d', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', ball: '#f2efe8', ballInk: '#1e2430', rope: '#d8cfbd', dust: '#8b7d6b', glass: '#16202b', tail: '#8e2f2a', lamp: '#e9ecef', busRoof: '#72839a', plate: '#d9dde1', lid: '#2b3532', pramCloth: '#465575'} as const
+const INK = {chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4632', bin: '#3d4a45', bench: '#5b4636', pram: '#2f3a52', bus: '#5d6f86', busDark: '#1d2530', warn: '#e07f3d', wheel: '#151515', pole: '#9aa0a6', water: '#26313d', kerb: '#9c9a94', jacketA: '#26303f', jacketB: '#5a2a2a', rope: '#d8cfbd', dust: '#8b7d6b', glass: '#16202b', tail: '#8e2f2a', lamp: '#e9ecef', busRoof: '#72839a', plate: '#d9dde1', lid: '#2b3532', pramCloth: '#465575'} as const
 /** what this file's own paints stand for */
 const MADE: Readonly<Record<string, Finish>> = {[INK.wood]: 'wood', [INK.bench]: 'wood', [INK.pole]: 'steel', [INK.glass]: 'pane', [INK.kerb]: 'concrete', [INK.pramCloth]: 'cloth', [INK.pram]: 'cloth', [INK.wheel]: 'dark', [INK.lid]: 'dark', [INK.bus]: 'club', [INK.busRoof]: 'club'}
-/** the ball: twelve dark fives and twenty pale sixes, laid on the round by where each face is, so nothing stretches at the poles; its seams are its relief */
-function ballSkin(w: number): {rgb: Uint8ClampedArray; slope: Uint8Array | Uint8ClampedArray} {
-  const h = w / 2, G = (1 + Math.sqrt(5)) / 2, ico: number[][] = [], dod: number[][] = [], rgb = new Uint8ClampedArray(w * h * 4), high = new Uint8ClampedArray(w * h * 4), ink = new THREE.Color(INK.ballInk), pale = new THREE.Color(INK.ball), c = new THREE.Color()
-  for (const a of [-1, 1]) for (const b of [-1, 1]) { ico.push([0, a, b * G], [a, b * G, 0], [b * G, 0, a]); dod.push([a / G, 0, b * G], [0, b * G, a / G], [b * G, a / G, 0], [a, b, 1], [a, b, -1]) }
-  // (each face as far from the middle as a real one's: the sixes a little nearer)
-  const faces = [...ico.map(n => ({n, far: 2.3274, five: true})), ...dod.map(n => ({n, far: 2.2673, five: false}))].map(f => ({...f, n: f.n.map(x => x / Math.hypot(...f.n) / f.far)}))
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const th = (y + 0.5) / h * Math.PI, ph = (x + 0.5) / w * Math.PI * 2, p0 = -Math.cos(ph) * Math.sin(th), p1 = Math.cos(th), p2 = Math.sin(ph) * Math.sin(th); let one = 0, two = 0, five = false
-    for (const f of faces) { const d = f.n[0]! * p0 + f.n[1]! * p1 + f.n[2]! * p2; if (d > one) { two = one; one = d; five = f.five } else if (d > two) two = d }
-    const seam = Math.min(1, (one - two) / 0.012), j = (y * w + x) * 4; c.copy(five ? ink : pale).multiplyScalar(0.55 + 0.45 * seam).convertLinearToSRGB(); rgb.set([c.r * 255, c.g * 255, c.b * 255, 255], j); high.fill(90 + 120 * Math.sqrt(seam), j, j + 3) }
-  return {rgb, slope: normalFromHeight(high, w, h, 2)}
-}
-
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, keep: Keep, repeat = false): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
   const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
@@ -86,6 +74,9 @@ const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; retur
 /** a local point in the props' group (the group carries the anchor's turn: x is −u) */
 const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, p.v)
 
+/** a real match is on: its ball is the match's, not the yard's */
+const onPitch = (s: ArenaFrame['scene']) => s.k === 'lift' || s.k === 'up' || (s.k === 'toss' && s.v === 'pitch')
+
 export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string; s: string; t: string}; banned: (hex: string) => boolean; ground: (x: number, z: number) => number; lite: boolean; year: () => number | null}): Arena {
   const {scene, keep} = o
   const club = [o.skin.p, o.skin.s, o.skin.t].filter(c => !o.banned(c))
@@ -99,7 +90,6 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const fall = (to: string, k: (r: number) => number) => canvas(128, 128, g => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (let i = 0; i <= 16; i++) r.addColorStop(i / 16, `rgba(${to},${k(i / 16).toFixed(3)})`); g.fillStyle = r; g.fillRect(0, 0, 128, 128) }, keep)
   const soft = fall('255,255,255', r => (1 - r) ** 2.4), pool = fall('255,255,255', r => (1 - r * r) ** 2), blob = fall('0,0,0', r => 0.62 * (1 - r * r) ** 1.6)
   const skinOf = (px: Uint8Array | Uint8ClampedArray, w: number, colour: boolean) => { const c = document.createElement('canvas'); c.width = w; c.height = px.length / 4 / w; const g = c.getContext('2d')!, im = g.createImageData(c.width, c.height); im.data.set(px); g.putImageData(im, 0, 0); const t = keep(new THREE.CanvasTexture(c)); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; if (colour) t.colorSpace = THREE.SRGBColorSpace; return t }
-  const BALL_W = o.lite ? 256 : 512, skin = ballSkin(BALL_W), ballTex = skinOf(skin.rgb, BALL_W, true), ballSeams = skinOf(skin.slope, BALL_W, false)
   const crateTex = canvas(128, 128, g => { g.fillStyle = INK.wood; g.fillRect(0, 0, 128, 128); g.fillStyle = INK.woodDark; for (let i = 0; i < 4; i++) g.fillRect(0, i * 32 + 28, 128, 4); g.fillRect(0, 0, 8, 128); g.fillRect(120, 0, 8, 128); g.fillStyle = cA; g.fillRect(40, 40, 48, 20)
     g.lineWidth = 2; g.strokeStyle = INK.chalk
     for (const x of [57, 70]) {
@@ -153,14 +143,14 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.85, metalness: 0, ...p}))
   const basic = (p: THREE.MeshBasicMaterialParameters) => keep(new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, ...p}))
   const film = createFilm({keep, lite: o.lite, chalk: INK.chalk}), mPaint = film.paint
-  const mBall = std({map: ballTex, normalMap: ballSeams, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 0.5}), mCrate = std({map: crateTex}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel})
+  const balls = ballsFor(keep, o.lite), mBall = std({normalScale: new THREE.Vector2(0.7, 0.7)}), mCrate = std({map: crateTex}), mBus = std({map: busTex, roughness: 0.5}), mDark = std({color: INK.wheel})
   // (standing water is a skin over the road: the sky lies in it, its edge is nowhere)
   const mWater = std({color: INK.water, alphaMap: wetTex, transparent: true, depthWrite: false, roughness: 0.08, opacity: 0.86})
   const mBlob = basic({map: blob}), mArrow = film.guide({map: arrowTex, color: accent, opacity: 0.9}), mDoor = film.guide({color: accent, opacity: 0.55}), mBanner = std({map: bannerTex, side: THREE.DoubleSide, roughness: 0.9})
   const mFx = keep(new THREE.PointsMaterial({map: soft, size: 0.16, sizeAttenuation: true, transparent: true, depthWrite: false, vertexColors: true, blending: THREE.AdditiveBlending}))
 
   /* ─── geometry ─── */
-  const gBox = keep(new THREE.BoxGeometry(1, 1, 1)), gPlane = keep(new THREE.PlaneGeometry(1, 1)), gBall = keep(new THREE.SphereGeometry(0.11, 24, 16)), gWheel = keep(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14))
+  const gBox = keep(new THREE.BoxGeometry(1, 1, 1)), gPlane = keep(new THREE.PlaneGeometry(1, 1)), gBall = balls.geometry, gWheel = keep(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14))
   const gFlat = keep(new THREE.PlaneGeometry(1, 1)); gFlat.rotateX(-Math.PI / 2)
   const BW = 9.6, BL = 10.4, BX = 18, BY = 20, gBanner = keep(new THREE.PlaneGeometry(1, 1, BX, BY))
 
@@ -237,6 +227,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   const burn = mk(gPlane, mBurn, 'acts3d-burn', friskG), core = mk(gPlane, mCore, 'acts3d-core', friskG), smoke = Array.from({length: 7}, () => mk(gPlane, mSmoke, 'acts3d-smoke', friskG))
   for (const x of [burn, core, ...smoke]) { x.rotation.y = Math.PI; x.visible = false }
 
+  let goes = 0, first = ''; balls.dress(mBall, 'classic')
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), col = new THREE.Color()
   const place = (im: THREE.InstancedMesh, i: number, p: L3, s: [number, number, number], rot: [number, number, number] = [0, 0, 0], c?: string) => {
     m4.compose(ps.set(-p.u, p.y, p.v), q.setFromEuler(e.set(rot[0], rot[1], rot[2])), sc.set(s[0], s[1], s[2])); im.setMatrixAt(i, m4)
@@ -497,6 +488,8 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
       }
       if (parked || f.act + f.anchor.x + f.anchor.z !== lastAct) {
         parked = false; lastAct = f.act + f.anchor.x + f.anchor.z; lastFallen = 0; fallenAt = []
+        // another go, another ball (look/balls.ts); a match's own is the match ball of its years
+        first ||= f.act; balls.dress(mBall, ballOf(o.year(), onPitch(f.scene) ? 'pitch' : 'street', first, goes++))
         // a road's height is the road's, not that of the kerb he set out from: a scooter and the bins hung a hand's width over the asphalt (26.12.2026)
         const c = Math.cos(f.anchor.yaw), n = Math.sin(f.anchor.yaw); under = (u, v) => o.ground(f.anchor.x - u * c + v * n, f.anchor.z + u * n + v * c); lowAt.clear()
         groundY = f.scene.k === 'run' ? [6, 14, 24, 36, 50].map(v => under(0, v)).sort((a, b) => a - b)[2]! : o.ground(f.anchor.x, f.anchor.z)

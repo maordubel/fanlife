@@ -15,6 +15,7 @@ import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {SchoolPlan} from '@/lib/life/hood/places/school'
 import {yardOpen} from '@/lib/life/hood/school'
+import {ballsFor} from './balls'
 
 /** the yard's tree, for the city kit's leafy one (district.ts `groves`) */
 export const schoolTrees = (p: SchoolPlan) => p.things.filter(b => b.id === 'tree').map(b => ({x: (b.x0 + b.x1) / 2, z: (b.z0 + b.z1) / 2, k: 1.05}))
@@ -77,7 +78,7 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     for (const dz of [-1.5, 1.5]) bx(chalk, {x0: wx - 0.012, x1: wx, z0: g.z + dz - 0.04, z1: g.z + dz + 0.04}, y, y + 1.7)
     bx(chalk, {x0: wx - 0.012, x1: wx, z0: g.z - 1.54, z1: g.z + 1.54}, y + 1.66, y + 1.74)
     for (let i = 0; i < 9; i++) if (i !== 4) bx(chalk, {x0: wx - 0.012, x1: wx, z0: g.z + 2.1 + i * 0.07, z1: g.z + 2.125 + i * 0.07}, y + 1.15, y + 1.38)
-    const ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), keep(std(cream, {roughness: 0.8}))); ball.position.set(wx - 2.3, y + 0.11, g.z + 0.4); ball.castShadow = true; scene.add(ball)
+    const ball = ballsFor(keep, c.lite).mesh('school'); ball.position.set(wx - 2.3, y + 0.11, g.z + 0.4); ball.rotation.set(0.5, 0.8, 0.2); scene.add(ball)
     at(club, Y.x0 + 6.4, Y.z1 - 4.6, 0.34, 0.26, y, y + 0.09, 0.4); at('#3b4250', Y.x0 + 6.5, Y.z1 - 6.5, 0.3, 0.28, y, y + 0.08, -0.3) }
   // the bench, with a jumper somebody left on it; the fountain; the tree in its ring
   for (const b of p.things) {

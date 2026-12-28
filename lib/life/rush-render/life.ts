@@ -11,6 +11,7 @@ import {hoodAmbient, spotAt, stepAmbient, type AmbSpot, type AmbState} from '@/l
 import {pose, turnTo, type FigureOptions, type Gesture, type Pose} from './figure'
 import {ask as askStreet, newBrain, type Body as StreetBody, type StreetCtx} from '@/lib/life/hood/streetBrain'
 import {isSkinned} from './human/human'
+import {ballOf, ballsFor} from './look/balls'
 
 export type LifeCtx = {
   scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; level: Level; lite: boolean; night: boolean
@@ -97,8 +98,7 @@ export function dressLife(x: LifeCtx): LifeDress {
     } else if (s.kind === 'kids') {
       const n = lite ? 2 : 3
       const kids = Array.from({length: n}, (_, i) => { const f = fig({kit: true, scarf: i === 1, size: 0.7 + i * 0.05}, {child: true, hairStyle: i === 2 ? 'curly' : 'short', female: i === 1, cast: i === 1 ? 'girl' : 'boy'}); f.position.set(s.x + [0, 0.5, -0.2][i]!, 0, s.z + [0, -1.5, 1.4][i]!); f.rotation.y = s.face; return f })
-      const ballM = std('#f1eee6', {roughness: 0.5}), ball = mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), ballM, s.x, 0.11, s.z); ball.castShadow = !lite
-      mesh(keep(new THREE.IcosahedronGeometry(0.112, 0)), keep(new THREE.MeshStandardMaterial({color: '#23262e', wireframe: true})), 0, 0, 0, 1, 1, 1, ball)
+      const ball = ballsFor(keep, lite).mesh(ballOf(level.hood?.year ?? null, 'street', s.id)); ball.position.set(s.x, 0.11, s.z); ball.castShadow = !lite; scene.add(ball)
       let lx = s.x, lz = s.z
       // the goal chalked on the wall they play against: two posts and a bar (three at the wall is shot at it)
       const chalkM = std('#ece8dc', {roughness: 1}), goal = new THREE.Group(); goal.visible = false; scene.add(goal); let chalked = false

@@ -13,6 +13,7 @@ import {loadProp, placeProp} from '../look/props'
 import {GAIN, TOWN, toned, type Finish} from './film'
 import type {Crowd, Grip} from './ultras'
 import type {ActPicture, PictureKit} from './plugs'
+import {ballsFor} from '../look/balls'
 
 type Set3 = {g: THREE.Group; draw(s: HushScene, f: ArenaFrame): void}
 const wob = (i: number) => { const h = Math.sin(i * 12.9898) * 43758.5453; return h - Math.floor(h) }
@@ -138,7 +139,7 @@ export function drawHush(o: PictureKit): ActPicture {
     const out = lit(new THREE.PlaneGeometry(9, 4).translate(0, 1.6, -3.4), '#a5674a', 'outside', g), slits = lit((() => { const all = Array.from({length: 8}, (_, i) => { const t = tread(i); return new THREE.PlaneGeometry(4, 0.05).rotateX(Math.PI / 2).translate(0, t.y + 0.03, t.z + 0.145) }); const n = all.map(x => x.toNonIndexed()), a = new Float32Array(n.reduce((k, x) => k + x.getAttribute('position').array.length, 0)); let at = 0; for (const x of n) { a.set(x.getAttribute('position').array, at); at += x.getAttribute('position').array.length; x.dispose() } all.forEach(x => x.dispose()); const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(a, 3)); return q })(), '#c98a62', 'slits', g); out.castShadow = slits.castShadow = false
     const pivot = new THREE.Group(); pivot.position.set(-0.6, 1.98, -0.69); g.add(pivot); mk(built(...[0, 1, 2].map(i => box(W + 0.008, 1.96, 0.03, 0.09 + i * 0.186, -0.99, 0, i === 1 ? old : plank, 'wood', 'evening')), box(0.54, 0.09, 0.03, 0.27, -0.5, 0.03, old, 'wood', 'evening')), film.paint, 'loose-board', pivot)
     // an old football, its white gone the brown of tea, and the tin
-    const tan = (o.ball.material as THREE.MeshStandardMaterial).clone(); tan.color.set('#b98a5c'); keep(tan)
+    const tan = keep((o.ball.material as THREE.MeshStandardMaterial).clone()); ballsFor(keep, lite).dress(tan, 'classic'); tan.color.set('#b98a5c')
     const ball = mk(o.ball.geometry, tan, 'old-ball', g); ball.scale.setScalar(1.18)
     const tin = new THREE.Group(); tin.position.copy(TIN); g.add(tin); mk(built(box(0.24, 0.006, 0.15, 0, 0.006, 0, '#77807c', 'steel', 'evening'), box(0.24, 0.07, 0.006, 0, 0.038, 0.075, '#4d6470', 'steel', 'evening'), box(0.24, 0.07, 0.006, 0, 0.038, -0.075, '#4d6470', 'steel', 'evening'), box(0.006, 0.07, 0.15, -0.12, 0.038, 0, '#4d6470', 'steel', 'evening'), box(0.006, 0.07, 0.15, 0.12, 0.038, 0, '#4d6470', 'steel', 'evening'),
       shape(new THREE.BoxGeometry(0.1, 0.002, 0.045).rotateY(0.3), -0.045, 0.045, 0.02, TOWN.paper, 'paper', 'evening'), shape(new THREE.BoxGeometry(0.1, 0.002, 0.045).rotateY(-0.2), -0.03, 0.049, -0.02, o.cA, 'paper', 'evening'), shape(new THREE.BoxGeometry(0.075, 0.002, 0.095).rotateY(0.12), 0.055, 0.047, -0.01, '#b9aa92', 'paper', 'evening'), shape(new THREE.BoxGeometry(0.06, 0.0022, 0.07).rotateY(0.12), 0.055, 0.0484, -0.012, '#6d6257', 'paper', 'evening'), shape(new THREE.SphereGeometry(0.014, 12, 10), 0.08, 0.06, 0.05, '#7fa8b5', 'glass', 'evening')), film.paint, 'tin', tin)
