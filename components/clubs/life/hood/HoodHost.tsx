@@ -2472,7 +2472,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const gone = goneBy.current, age = play.state.age; goneBy.current = null
     if (gone && performance.now() - gone.at < 20_000) {
       slateKey.current = slateKeyOf(part, age); window.clearTimeout(slateT.current)
-      setSlate({id: Date.now(), alone: true, gone: true, place: w(goneWord(gone.days), {n: gone.days}), when: [playRef.current.state.day === MATCHDAY ? w('hood.bridge.matchday') : '', w(`hood.slate.day.${part}`), clockLabel(clockRef.current), age !== gone.age ? w('hood.bridge.age.bare', {age}) : ''].filter(Boolean).join(' · ')})
+      setSlate({id: Date.now(), alone: true, gone: true, place: w(goneWord(gone.days), {n: String(gone.days)}), when: [playRef.current.state.day === MATCHDAY ? w('hood.bridge.matchday') : '', w(`hood.slate.day.${part}`), clockLabel(clockRef.current), age !== gone.age ? w('hood.bridge.age.bare', {age: String(age)}) : ''].filter(Boolean).join(' · ')})
       slateT.current = window.setTimeout(() => setSlate(null), OPEN.goneMs); return
     }
     // only a new part of the day or a new age fires it; taking a mission does not (accept.ts)

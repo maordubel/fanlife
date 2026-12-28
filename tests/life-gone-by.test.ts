@@ -10,7 +10,7 @@ const read = (p: string) => readFileSync(p, 'utf8')
 describe('LIFE · no jump without a word', () => {
   it('says the length of what went by, in every language', () => {
     expect([0, 1, 2, 5, 7, 13, 14].map(goneWord).map(k => k.split('.').pop())).toEqual(['later', 'next', 'two', 'days', 'week', 'week', 'weeks'])
-    for (const d of [0, 1, 2, 5, 7, 14]) { const k = goneWord(d); expect(hoodWord(k, {n: d})).not.toBe(k); for (const b of [he, el] as Record<string, string>[]) expect(b[k], k).toBeTruthy() }
+    for (const d of [0, 1, 2, 5, 7, 14]) { const k = goneWord(d); expect(hoodWord(k, {n: String(d)})).not.toBe(k); for (const b of [he, el] as Record<string, string>[]) expect(b[k], k).toBeTruthy() }
     expect(OPEN.goneMs).toBeGreaterThan(OPEN.slateMs)
   })
   it('the settings sheet is never taller than the glass, and its close stands at its head', () => {
