@@ -93,10 +93,10 @@ export const CHILDHOOD: Mission[] = ([
     approaches: [
       a('carry', [get('home', 'bag'), talk('neighbour', 'story.s.her-seat.walk')], [{bond: 'neighbour', n: 2}]),
       a('ahead', [get('home', 'bag'), go('ground')], [{rep: 1}, {bond: 'neighbour', n: 1}]),
-      a('sandwiches', [get('kiosk', 'sandwich', 2), get('home', 'bag'), talk('neighbour', 'story.s.her-seat.walk')], [{money: -2}, {bond: 'neighbour', n: 3}], {money: 2}),
+      a('sandwiches', [get('kiosk', 'sandwich', 2), get('home', 'bag')], [{money: -2}, {bond: 'neighbour', n: 3}], {money: 2}),
     ],
     complication: {choices: [{id: 'hold', effects: [{rep: 1}]}, {id: 'share', effects: [{bond: 'mate', n: 1}]}]},
-    converge: talk('neighbour', 'story.s.her-seat.after'),
+    converge: go('ground'), lived: {turn: 'gate', end: 'stand', last: 'story.s.her-seat.after'},
     aftermath: [{flag: 'story:heard-her-story'}, {bond: 'dad', n: 1}],
   },
   /* 7 — somebody else's first time */

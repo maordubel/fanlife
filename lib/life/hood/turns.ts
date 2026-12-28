@@ -12,7 +12,7 @@ export type TurnFilmId = 'turn-ball' | 'turn-jam' | 'turn-count' | 'turn-left' |
 /** the turn of a mission, and the picture it happens in */
 export const TURN_FILMS: Readonly<Record<string, TurnFilmId>> = {'open-wall': 'turn-ball', 'first-noise': 'turn-jam', 'six-short': 'turn-count', 'm02-left-foot': 'turn-left',
   'half-a-loaf': 'turn-loaf', 'm01-frequency': 'turn-news', 'f01-drawer': 'turn-drawer', 'm06-double-knot': 'turn-lace',
-  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub', 'hta-the-double': 'turn-hook', 'the-way-in': 'turn-queue', 'open-radio': 'turn-wire', 'm05-gold': 'turn-gold',
+  'the-wall': 'turn-note', 'monday-colours': 'turn-stare', 'lead-the-way': 'turn-small', 'know-in-time': 'turn-two', 'the-window': 'turn-window', 'no-ticket': 'turn-stub', 'hta-the-double': 'turn-hook', 'the-way-in': 'turn-queue', 'open-radio': 'turn-wire', 'm05-gold': 'turn-gold', 'her-seat': 'turn-place',
   // what the match asks him, on the step he stands on (stand-turns.ts)
   'hta-sixteen-years': 'turn-kick', 'hta-how-many': 'turn-word', 'hta-two-gates': 'turn-ends', 'pao-first-to-see': 'turn-tall', 'pao-dads-seat': 'turn-rows', 'pao-other-side': 'turn-coat', 'pao-first-look': 'turn-rise', 'pao-same-coat': 'turn-button'}
 /** those of the street and the flat, which look for ground of their own (turnRoom) */
@@ -213,7 +213,7 @@ const HOOK: readonly Shot[] = [
 const queued = (g: Geo, sec: number, on: number): (FilmActor & {who: string})[] => {
   const by = g.by && !g.by.startsWith('man:') ? g.by : 'man:0', T = tallOf(g), f = Math.atan2(g.d.x, g.d.z)
   return [[1.02, 0.52, by], [1.1, -0.5, 'man:1'], [1.72, 0.44, 'pal:0'], [1.8, -0.42, 'man:2'], [2.4, 0.02, 'man:3']].map(([row, s, who], i) => { const p = add(add(g.H, g.d, (row as number) + 0.05 * Math.sin(sec * 1.7 + i)), g.a, (s as number) + 0.03 * Math.sin(sec * 1.3 + i * 2)), turns = i === 0 ? ease(on) : 0
-    return {who: who as string, ...p, face: f + 0.12 * Math.sin(sec * 1.1 + i * 2) + turnTo(f, faceTo(p, g.H)) * 0.72 * turns, pose: {speed: 0.18, mood: 'neutral' as const, ...(turns > 0.4 ? {look: at3(g.H, 0.95 * T), mood: 'worried' as const} : {look: at3(add(p, g.d, 6), 2.2)})}} }) }
+    return {who: who as string, ...p, face: f + 0.12 * Math.sin(sec * 1.1 + i * 2) + turnTo(f, faceTo(p, g.H)) * 0.72 * turns, pose: {speed: 0.18, mood: turns > 0.4 ? 'worried' as const : 'neutral' as const, look: turns > 0.4 ? at3(g.H, 0.95 * T) : at3(add(p, g.d, 6), 2.2)}} }) }
 /** his ticket, held up before him in both hands so nobody takes it; and the hand it is in once half of it is gone */
 const TICKET = (g: Geo): V => add(add(g.H, g.d, 0.27), g.a, 0.04)
 /** he comes up from behind on the far side, and does not see how small the one beside him is */
@@ -241,7 +241,7 @@ const listens = (g: Geo, up: number, pose: FilmActor['pose'] = {}): FilmActor =>
 const WIRE: readonly Shot[] = [
   {dur: 2.4, glide: true, cue: 'murmur', roar: 0.3, caption: 'sp.cable.1', at: (k, g) => ({thing: {id: 'aerial', up: 0, of: 'hero'}, cam: over(g, mix(1.0, 0.95, ease(k)), mix(0.55, 0.7, ease(k)), 1.0, add(g.H, g.d, 0.8), mix(1.0, 1.06, ease(k)), g.tall ? 62 : 46), hero: holds(g, k * 2.4, 0.25 * k), other: listens(g, 0)})},
   {dur: 2.3, glide: true, roar: 0.2, caption: 'sp.cable.2', at: (k, g) => { const T = tallOf(g), e = ease(k), p = add(add(g.H, g.a, mix(0.7, 1.45, e)), g.d, mix(-0.95, 0.25, e)), l = add(g.H, g.d, mix(0.8, 0.15, e))
-    return {thing: {id: 'aerial', up: 0, of: 'hero'}, cam: {x: p.x, y: mix(1.0, 0.86, e) * T, z: p.z, lx: l.x, ly: mix(1.06, 0.98 * T, e), lz: l.z, fov: g.tall ? mix(62, 54, e) : mix(46, 40, e)}, hero: holds(g, 2.4 + k * 2.3, 0.25 + 0.75 * e, {look: k > 0.55 ? at3(add(add(g.H, g.d, 1.45), g.a, -0.3), 1.6) : wireUp(g, 2.4 + k * 2.3, 1)}), other: listens(g, ease((k - 0.2) / 0.4), {mood: 'warm', gesture: k > 0.35 && k < 0.85 ? 'point' : null})} }},
+    return {thing: {id: 'aerial', up: 0, of: 'hero'}, cam: {x: p.x, y: mix(1.0, 0.86, e) * T, z: p.z, lx: l.x, ly: mix(1.06, 0.98 * T, e), lz: l.z, fov: g.tall ? mix(62, 54, e) : mix(46, 40, e)}, hero: holds(g, 2.4 + k * 2.3, 0.25 + 0.75 * e, {look: k > 0.55 ? at3(add(add(g.H, g.d, 1.45), g.a, -0.3), 1.6) : wireUp(g, 2.4 + k * 2.3, 1)}), other: listens(g, ease((k - 0.2) / 0.4), {mood: 'warm', gesture: k > 0.35 && k < 0.85 ? 'thumb' : null})} }},
   {dur: 2.4, glide: true, roar: 0.25, caption: 'sp.cable.3', at: (k, g) => { const T = tallOf(g), e = ease(k), p = add(add(g.H, g.a, mix(1.45, 1.3, e)), g.d, mix(0.25, -0.75, e)), l = add(g.H, g.d, mix(0.15, 0.6, e))
     return {thing: {id: 'aerial', up: 0, of: 'hero'}, cam: {x: p.x, y: mix(0.86, 1.02, e) * T, z: p.z, lx: l.x, ly: mix(0.98, 0.94, e) * T, lz: l.z, fov: g.tall ? mix(54, 60, e) : mix(40, 46, e)}, hero: holds(g, 4.7 + k * 2.4, 1, {look: at3(add(add(g.H, g.d, 1.45), g.a, -0.3), 1.6), mood: k > 0.6 ? 'smile' : 'worried'}), other: listens(g, 1, {mood: 'smile'})} }},
 ]

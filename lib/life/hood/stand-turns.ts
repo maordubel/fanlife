@@ -10,12 +10,12 @@
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {add, at3, ease, flow, mix, tallOf} from './triumph'
 
-export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends'
-export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends']
+export type StandTurnId = 'turn-kick' | 'turn-word' | 'turn-tall' | 'turn-rows' | 'turn-coat' | 'turn-rise' | 'turn-button' | 'turn-ends' | 'turn-place'
+export const STAND_TURN_IDS: readonly StandTurnId[] = ['turn-kick', 'turn-word', 'turn-tall', 'turn-rows', 'turn-coat', 'turn-rise', 'turn-button', 'turn-ends', 'turn-place']
 /** the night's own words name him: with anybody else beside him it is told, not seen */
-export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad'}
+export const STAND_WITH: Readonly<Partial<Record<StandTurnId, string>>> = {'turn-tall': 'dad', 'turn-place': 'neighbour'}
 /** how far back from the barrier he stands for it, metres: somebody comes between them and the grass */
-export const STAND_BACK: Readonly<Partial<Record<StandTurnId, number>>> = {'turn-tall': 0.8, 'turn-rise': 0.8}
+export const STAND_BACK: Readonly<Partial<Record<StandTurnId, number>>> = {'turn-tall': 0.8, 'turn-rise': 0.8, 'turn-place': 0.8}
 
 type More = FilmActor & {who: string}
 export const MAN = 1.76
@@ -71,6 +71,18 @@ const TALL: readonly Shot[] = [
       more: [{who: 'man:4', ...tallAt(g, 1), face: facing(g, 0), pose: {mood: 'laugh', joy: 0.8, celebrate: k < 0.5}}]} }},
 ]
 
+/* ── the place the neighbour has always stood in, and somebody as wide as the two of them in it ── */
+/** where that somebody stands, at the rail, before the one it belongs to */
+export const placed = (g: Geo): V => add(add(g.H, g.a, 0.58), g.d, 0.72)
+const PLACE: readonly Shot[] = [
+  {dur: 2.5, glide: true, cue: 'murmur', roar: 0.35, caption: 'sp.seat.turn.1', at: (k, g) => { const T = tallOf(g), e = ease(k), come = ease(k / 0.42), H = add(g.H, g.d, -0.75 * (1 - come)), C = add(beside(g), g.d, -0.95 * (1 - come)), walks = k < 0.4 ? 1.1 : 0
+    return {cam: behind(g, mix(2.7, 2.15, e), mix(0.05, 0.12, e), mix(1.45, 1.3, e), mix(4, 0.7, ease(k / 0.8)), mix(0.33, 0.5, e), mix(0.95, 1.2, e), 58), hero: {...H, face: facing(g, 0.2 * come), pose: {speed: walks, mood: k > 0.45 ? 'surprised' : 'smile', look: k > 0.4 ? headOf(placed(g), MAN) : null}}, other: {...C, face: facing(g, 0), pose: {speed: walks, mood: k > 0.5 ? 'neutral' : 'warm', look: k > 0.45 ? headOf(placed(g), MAN) : null, gesture: k > 0.55 ? 'give' : null}},
+      more: [{who: 'man:4', ...placed(g), face: facing(g, 0), pose: {mood: 'smile', joy: 0.3, lookDown: 0.1}}]} }},
+  {dur: 2.6, glide: true, roar: 0.35, caption: 'sp.seat.turn.2', at: (k, g) => { const T = tallOf(g), e = ease(k), to = ease((k - 0.5) / 0.3)
+    return {cam: behind(g, mix(2.15, 1.35, e), mix(0.12, -0.35, e), mix(1.3, 0.78 * T, e), mix(0.7, 0.35, e), mix(0.5, 0.45, e), mix(1.2, 1.35, e), mix(58, 60, e)), hero: his(g, mix(0.2, 0.2 + 0.4 * to * (1 - ease((k - 0.85) / 0.15)), 1), {mood: 'worried', look: k < 0.5 ? headOf(placed(g), MAN) : headOf(beside(g), MAN)}), other: by(g, -0.55 * to, {mood: 'warm', look: k < 0.45 ? headOf(placed(g), MAN) : headOf(g.H, T)}),
+      more: [{who: 'man:4', ...placed(g), face: facing(g, 0), pose: {mood: 'smile', joy: 0.3, lookDown: 0.1}}]} }},
+]
+
 /* ── his row on one side, his own on the other ── */
 export const GAP = 1.85
 const ROW = (g: Geo, point: number): More[] => { const N = man(g, 'neighbour', 1.12, 0.08, -0.8, {}), O = man(g, 'man:6', 2.6, 0.05, -0.9, {}), seat = add(g.H, g.a, GAP)
@@ -123,7 +135,7 @@ const ENDS: readonly Shot[] = [
 ]
 
 export const STAND_SHOTS: Readonly<Record<StandTurnId, Film>> = {
-  'turn-kick': {with: 'dad', after: null, shots: flow(KICK)}, 'turn-word': {with: 'dad', after: null, shots: flow(WORD)}, 'turn-tall': {with: 'dad', after: null, shots: flow(TALL)}, 'turn-rows': {with: null, after: null, shots: flow(ROWS)},
+  'turn-place': {with: 'dad', after: null, shots: flow(PLACE)}, 'turn-kick': {with: 'dad', after: null, shots: flow(KICK)}, 'turn-word': {with: 'dad', after: null, shots: flow(WORD)}, 'turn-tall': {with: 'dad', after: null, shots: flow(TALL)}, 'turn-rows': {with: null, after: null, shots: flow(ROWS)},
   'turn-coat': {with: 'dad', after: null, shots: flow(COAT)}, 'turn-rise': {with: 'dad', after: null, shots: flow(RISE)}, 'turn-button': {with: 'dad', after: null, shots: flow(BUTTON)}, 'turn-ends': {with: 'dad', after: null, shots: flow(ENDS)},
 }
 export {by, headOf, his, man}

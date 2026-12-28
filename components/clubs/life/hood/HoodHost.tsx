@@ -3016,7 +3016,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               end = tk.end }
             if (end) { const mh = missionById(hd), by = companyNow(), way = playRef.current.plan?.split('/')[1], homeward = mh?.lived?.end === 'home'
               { const p0 = playRef.current; setPlay({...p0, state: {...p0.state, flags: {...p0.state.flags, [livedFlag(hd)]: livedMark({end, by: end === 'left' || inGround ? by : null, minute: minuteAt(sec, Lh.tl.seconds, Lh.tl.long)}), ...(end === 'full-time' ? {'story:been-inside': true} : {})}}}) }
-              lastWord.current = end === 'full-time' && inGround && by && mh?.lived?.end === 'stand' && way ? {by, key: `story.s.${hd}.end`} : null
+              lastWord.current = end === 'full-time' && inGround && by && mh?.lived?.end === 'stand' && way ? {by, key: mh.lived.last ?? `story.s.${hd}.end`} : null
               holdRef.current = null; matchEnd.current = end; pendingDone.current = !homeward; setMatchMin(null)
               // the walk home, once he is back in the street: only after a night lived to the whistle, and it prints nothing of it (film.ts → walkHomeOf)
               { const wh = walkHomeOf({lived: end === 'full-time', ours: Lh.tl.ours, theirs: Lh.tl.theirs, decided: decidedOf(Lh.night)}); if (wh && !bridgeSeen.current.has(`home:${Lh.key}`)) { bridgeSeen.current.add(`home:${Lh.key}`); { const s0 = playRef.current.state; askBridge.current({id: wh, out: true, until: dayIndex(s0.week, s0.day) + 1}) } } }
