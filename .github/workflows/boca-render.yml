@@ -32,7 +32,7 @@ jobs:
           pip install -q bpy==5.3.1
       - name: render
         run: |
-          python -I boca3d.py ${{ matrix.shot }} ${{ matrix.a }} ${{ matrix.f0 }} ${{ matrix.f1 }} out 1.0 10 2>&1 | grep -E "FRAMES|Saved|rror" | tail -5
+          python -I boca3d.py ${{ matrix.shot }} ${{ matrix.a }} ${{ matrix.f0 }} ${{ matrix.f1 }} out 1.0 8 2>out 1.0 10 2>&11 | grep -E "FRAMES|Saved|rror" | tail -5
           ls out | head -3; ls out | wc -l
           ffmpeg -loglevel error -framerate 24 -start_number ${{ matrix.f0 }} -i out/${{ matrix.shot }}_${{ matrix.a }}_%04d.jpg -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p ${{ matrix.shot }}_${{ matrix.a }}_${{ matrix.f0 }}.mp4
       - uses: actions/upload-artifact@v4
