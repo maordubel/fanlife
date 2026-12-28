@@ -88,12 +88,16 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     // Dad is on the late shift: his chair is there and he is not, and his answer is who he stands with
     expect(at('pao-dads-seat', 'early')).toBe('mate'); expect(at('pao-dads-seat', 'his-card', 'his-row')).toBe('neighbour'); expect(at('pao-dads-seat', 'his-card', 'with-mates')).toBe('mate')
     for (const w of missionById('first-away')!.approaches) expect(at('first-away', w.id), w.id).toBe('mate')
+    // (in Dad's car, through Dad's gate, and Dad on the steps; with the friend's end, the friend)
+    expect(at('hta-sixteen-years', 'dads-car')).toBe('dad'); expect(at('hta-sixteen-years', 'stand-with-him')).toBe('mate'); expect(at('hta-sixteen-years', 'early')).toBe('mate')
     expect(at('no-ticket', 'fence')).toBe('mate'); expect(at('no-ticket', 'ask-dad')).toBe('dad'); expect(at('the-new-gate', 'the-old-way')).toBe('dad'); expect(at('their-first', 'early-for-the-song')).toBe('dad')
     expect(besideOnNight({mission: 'their-first', by: 'dad', age: 50, dadHome: true})).toBe('mate')
+    // (the only nights where it is somebody who neither sends him nor speaks on his way: written here by hand, never read from the table)
+    const NAMED: Record<string, string[]> = {'pao-dads-seat': ['mate', 'neighbour']}
     for (const m of [...MISSIONS, ...TRACKS.flatMap(t => t.stations.map(s => missionById(stationId(t, s))!))]) for (const a of m.approaches) { if (!holdsAtBarrier(m, a.id)) continue
-      for (const c of [null, ...(m.complication?.choices ?? []).map(x => x.id)]) { const by = at(m.id, a.id, c), row = BESIDE[m.id], named = typeof row === 'string' ? [row] : Object.values(row ?? {}), speaks = a.steps.flatMap(s => (s.do === 'talk' ? [s.who as string] : []))
+      for (const c of [null, ...(m.complication?.choices ?? []).map(x => x.id)]) { const by = at(m.id, a.id, c), speaks = a.steps.flatMap(s => (s.do === 'talk' ? [s.who as string] : []))
         // (whoever stays at his counter sends the friend)
-        expect([m.giver, ...speaks, ...named, ...(['kiosk'].some(k => [m.giver, ...speaks].includes(k as never)) ? ['mate'] : [])], `${m.id}/${a.id}/${c}: ${by}`).toContain(by) } }
+        expect([m.giver, ...speaks, ...(NAMED[m.id] ?? []), ...(['kiosk'].some(k => [m.giver, ...speaks].includes(k as never)) ? ['mate'] : [])], `${m.id}/${a.id}/${c}: ${by}`).toContain(by) } }
     for (const [id, row] of Object.entries(BESIDE)) { const m = missionById(id)!, known = [...m.approaches.map(a => a.id), ...(m.complication?.choices ?? []).map(c => c.id)]; if (typeof row !== 'string') for (const k of Object.keys(row)) expect(known, `${id}/${k}`).toContain(k) }
   })
   it('a question he looked away from at the whistle is still owed on his way home, and one he answered is not', () => {
