@@ -1,0 +1,40 @@
+# LIFE · the film kit: renders the shots of scripts/life/film/plan.json in Blender (Cycles, CPU) from the game's own people and
+# grounds, in parallel on the free runners. Runs when a branch changes the plan, and by hand. Frames: artifacts, three days.
+name: LIFE film
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['scripts/life/film/plan.json']
+permissions:
+  contents: read
+concurrency: {group: 'life-film-${{ github.ref }}', cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: p
+        run: echo "jobs=$(node scripts/life/film/plan.mjs)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium && sudo apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6
+      - run: pip install -q bpy==5.3.1 numpy
+      - run: node scripts/life/film/dump.mjs /tmp/film ${{ matrix.job.scenes }}
+      - run: python scripts/life/film/render.py ${{ matrix.job.shot }} /tmp/film /tmp/out --from ${{ matrix.job.from }} --to ${{ matrix.job.to }} --step ${{ matrix.job.step }} --scale ${{ matrix.job.scale }} --samples ${{ matrix.job.samples }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'film-${{ matrix.job.shot }}-${{ matrix.job.from }}', path: /tmp/out, retention-days: 3, compression-level: 0}
