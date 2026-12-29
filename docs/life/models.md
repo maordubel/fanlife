@@ -207,7 +207,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
 | `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
-| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +43 |
+| `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +44 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +8 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, papers +4 |
 | `props/basket-wicker` | basket, wicker | any | every club | 2338 | 269 | 0.38 · 0.12 · 0.29 | venueDress |
@@ -395,7 +395,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/doors` | door, storeroom, wall, yard, night | any | every club | 1596 | 58 | 14 · 5.56 · 12.4 | set, ultras, bloomfieldOld |
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | flight, papers, set +1 |
 | `games/drum` | drum, music, terrace, supporters, matchday | any | every club | 1032 | 40 | 0.8 · 1.33 · 0.59 | flight, last, panes +5 |
-| `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, set |
+| `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, ear, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +5 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
 | `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |

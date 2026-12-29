@@ -15,8 +15,9 @@ import {LIFT_PLUG} from './lift'
 import {PAPERS_PLUG} from './papers'
 import {FOGGED_PLUG} from './fogged'
 import {COLOURS_PLUG} from './colours'
+import {EAR_PLUG} from './ear'
 
-export const PLUGS: readonly Plug[] = [THRONG_PLUG, HUSH_PLUG, LEVEL_PLUG, TURN_PLUG, PANES_PLUG, FACE_PLUG, FLIGHT_PLUG, SQUARE_PLUG, AERIAL_PLUG, WIND_PLUG, LIFT_PLUG, PAPERS_PLUG, FOGGED_PLUG, COLOURS_PLUG]
+export const PLUGS: readonly Plug[] = [THRONG_PLUG, HUSH_PLUG, LEVEL_PLUG, TURN_PLUG, PANES_PLUG, FACE_PLUG, FLIGHT_PLUG, SQUARE_PLUG, AERIAL_PLUG, WIND_PLUG, LIFT_PLUG, PAPERS_PLUG, FOGGED_PLUG, COLOURS_PLUG, EAR_PLUG]
 const BY_KIND = new Map<string, Plug>(PLUGS.map(p => [p.kind, p]))
 export const plugOf = (kind: Kind | string | undefined): Plug | undefined => BY_KIND.get(kind ?? '')
 export const plugAct = (act: string): Plug | undefined => PLUGS.find(p => p.id === act)

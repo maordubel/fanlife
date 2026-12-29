@@ -30,6 +30,7 @@ import {LIFT_ID} from '../acts3d/lift'
 import {PAPERS_ID} from '../acts3d/papers'
 import {FOGGED_ID} from '../acts3d/fogged'
 import {COLOURS_ID} from '../acts3d/colours'
+import {EAR_ID} from '../acts3d/ear'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -66,6 +67,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'first-noise/scarf-first': {act: 'last-bus', say: 'story.s.first-noise.mate', v: 'street'},
   // everybody said Monday, and he is the only one: at the gate, alone or on Ofir's three
   'monday-colours/open': {act: COLOURS_ID as unknown as ActId, go: 'school'}, 'monday-colours/under': {act: COLOURS_ID as unknown as ActId, go: 'school', v: 'under'},
+  // the small one's own match, at the hour of his: with a wire in one ear, or without
+  'their-saturday/radio-in-one-ear': {act: EAR_ID as unknown as ActId, go: 'pitch'}, 'their-saturday/go-to-theirs': {act: EAR_ID as unknown as ActId, go: 'pitch', v: 'side'},
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
   // the approved script's own evenings (half-scarf.ts): the running is in the game, and it starts on the word that sends him
   'half-a-loaf/the-yards': {act: FLIGHT_ID as unknown as ActId, say: 'story.s.half-a-loaf.yards', v: 'yards'}, 'wrong-shirt/inside-out': {act: THRONG_ID as unknown as ActId, say: 'story.s.wrong-shirt.inside-out', v: 'against-day'},
@@ -203,7 +206,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   // chapters of the written life whose one game came back within three nodes of the same game (audit 21.12.2026)
   'missing-square': {swap: ['sticker-triangle'], packets: ['packet-open', 'coin-count'], 'play-for-it': ['tile-flick', 'penalty-wall']},
   'the-armchair': {'sit-with-dad': ['radio-dial', 'cuff-roll'], 'read-it-later': ['coin-count', 'late-shift'], 'bring-the-little-one': ['keepsake-give', 'shirt-memory']},
-  'their-saturday': {'go-to-theirs': ['find-my-people', 'four-sightlines', 'encore-beat'], 'radio-in-one-ear': ['radio-dial', 'coin-count'], 'swap-with-dad': ['three-yeses', 'keepsake-give']},
+  'their-saturday': {'swap-with-dad': ['three-yeses', 'keepsake-give']},
   // ways the spread had filled from the place's pool with a game the moment is not (review 21.12.2026)
   'f02-colour': {wear: ['lost-scarf'], carry: ['find-my-people', 'keepsake-give']},
   'own-seat': {'next-to-dad': ['dads-pace', 'keepsake-give'], 'with-the-crew': ['find-my-people', 'ticket-desk', 'terrace-echo']},

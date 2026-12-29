@@ -663,9 +663,10 @@
 .lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) { direction: rtl; }
 /* a sentence is never guessed (owner, 28.12.2026: "the Hebrew is not in order"): one that opens with a Latin name, or whose words are
    boxes of their own (a line being typed, a word in colour), has no Hebrew letter to be read from and was laid from the left.
-   What is read takes the language's direction, and every part of it stands inside that */
-.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], [dir='ltr'] *) { unicode-bidi: isolate; }
-:where(.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], [dir='ltr'] *)) { direction: rtl; }
+   What is read takes the language's direction, and every part of it stands inside that.
+   (Only a box of the game's own may say otherwise: the club's page round it is laid from the left, and that switched all of this off, 29.12.2026) */
+.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], .lgRoot [dir='ltr'] *) { unicode-bidi: isolate; }
+:where(.lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption):not([dir='ltr'], [dir='auto'], .lgRoot [dir='ltr'] *)) { direction: rtl; }
 .lgRoot[data-dir='rtl'] :is(p, h1, h2, h3, blockquote, figcaption, [dir='rtl'], [data-read], .lgScreen:not(.lgAct)) :is(p, h1, h2, h3, b, span, small, strong, em, i, li, dd, dt, label, button, blockquote, figcaption, q):not([dir='auto']) { unicode-bidi: isolate; }
 .lgRoot[data-dir='rtl'] :is([data-read], .lgScreen:not(.lgAct)) svg[data-arrow] { transform: scaleX(-1); }
 
