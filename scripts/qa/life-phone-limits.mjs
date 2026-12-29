@@ -13,6 +13,8 @@ export function judge(r, limits = LIMITS) {
   if (r.held !== null && r.held > limits.held) bad.push(`the card holds ${r.held} MB of pictures; the limit is ${limits.held}`)
   if (r.wasLost && r.held !== null && r.held > limits.heldAfter) bad.push(`after the card was taken away it still holds ${r.held} MB of pictures; the limit is then ${limits.heldAfter}`)
   if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
+  if (r.early) bad.push('the loading card went while the graphics card was away')
+  if (r.wasLost && r.loading === false) bad.push('the card was taken after the loading, so the loading was not tested')
   if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
   for (const e of r.errors) bad.push(`page error: ${e}`)
   return bad

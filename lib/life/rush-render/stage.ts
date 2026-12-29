@@ -3243,7 +3243,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       let n = 0; if (cold && !warmBusy) for (const t of cold.due()) if (!uploaded.has(t)) n += stream.due(t)
       if (n <= BREATH && (jump || (view.film && (++laidTick & 7) === 0))) n += lay.owed()
       // (never twice in a row for a lens that only glides: what could not be laid is then drawn on first use, and he goes on)
-      if (n > BREATH && (jump || performance.now() - laidEnd > 400)) { if (view.arena?.hold) view.arena.hold.on = true; void layNow(); return }
+      // (whoever has just come into the street brings all he wears: several together were 16.5 MB in the frame that first drew them)
+      const worn = crowdOwes(); n += worn
+      if (n > BREATH && (jump || worn > BREATH || performance.now() - laidEnd > 400)) { if (view.arena?.hold) view.arena.hold.on = true; void layNow(); return }
     }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
@@ -3504,16 +3506,20 @@ export function createStage(o: {/** the whole street is too much for this comput
   const pause = () => (picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
   const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
   let laidOnce = false, laidTick = 0, /** when the last laying ended (ms) */ laidEnd = -1e9, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
-  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await sendStreet(() => run !== restRun)
+  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true
+    { let sent = 0; while (wornDue.length) { if (run !== restRun) return; const w = stream.due(wornDue[0]!); if (sent && sent + w > PORTION.bytes) { await pause(); sent = 0; continue } sent += w; putCrowd(1) } }
+    await sendStreet(() => run !== restRun)
     if (cold) { let n = 0, sent = 0; for (const t of cold.due()) { if (run !== restRun) return; const w = stream.due(t); if (n && sent + w > PORTION.bytes) { await pause(); n = sent = 0 } if (upload(t)) { n++; sent += w } } }
-    await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; laidEnd = performance.now(); renderer.shadowMap.needsUpdate = true; composer.render() }
+    await lay.lay(null, () => run !== restRun); if (run !== restRun) return
+    // (and nobody else draws the street in the same frame: twice was 1,365 draws in one breath)
+    renderer.shadowMap.needsUpdate = true; composer.render(); await nextFrame(); if (run !== restRun) return; resting = false; laidEnd = performance.now() }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
   /** the pictures of what is in reach that are not up yet, two at a time, before anything that wears them is drawn */
   const sendStreet = async (stop: () => boolean): Promise<void> => { let n = 0; for (const t of streetPictures()) { if (stop()) return; if (upload(t) && ++n % 2 === 0) await pause() } }
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
-  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset() }
+  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset(); wornDue.length = 0 }
   /** everything in reach goes up again, a few a frame, and only then is the street drawn. Only what is in reach: the whole
    *  town in one breath, straight after the phone had taken the card, is what closed the page (reports of 25.12.2026) */
   const sharpen = async (run: number | null): Promise<void> => { const t0 = performance.now(); cold?.look(t0 / 1000)
@@ -3554,7 +3560,12 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   keep({dispose: () => { restRun = -1e9 }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
-  const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }) }
+  /** what the people in the street wear and the card does not hold yet */
+  const wornDue: THREE.Texture[] = []
+  const meetCrowd = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, uploaded, t => { wornDue.push(t) }) }
+  const crowdOwes = (): number => { meetCrowd(); return wornDue.reduce((n, t) => n + stream.due(t), 0) }
+  const putCrowd = (many = Infinity) => { for (const t of wornDue.splice(0, many)) try { stream.put(t) } catch { /* drawn on first use instead */ } }
+  const cutPeople = () => { meetCrowd(); putCrowd() }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
   scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled
@@ -3695,6 +3706,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       farAt.set(1e9, 0, 0); for (let i = 0; first && picCap && i < 16 && !stop(); i++) { aim(0.1); await nextFrame() }
       // (and the lens has come to rest by then: what it shows from there goes up in portions too, before the picture is drawn whole)
       if (first && picCap && !stop()) { await sendStreet(stop); if (!stop()) await lay.lay(null, stop) }
+      // a phone that took the card in these last portions is waited for here as well (reports of 29.12.2026: taken 15.7 s into the
+      // loading, and the loading card went 3 ms later over a street with no card under it; the page was closed while it was built again)
+      if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
       if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
         for (const till = performance.now() + STANDS_MS; !stop() && performance.now() < till;) await nextFrame()
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }
