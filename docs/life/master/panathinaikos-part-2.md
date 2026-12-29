@@ -19823,6 +19823,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.drum-right`: “Right”
 - `story.act.cue.drum-switch`: “[row] · swipe to switch”
 - `story.act.cue.drum-tap`: “[row] · tap now”
+- `story.act.cue.ear-level`: “Get level with them”
+- `story.act.cue.ear-now`: “They’re looking for you”
+- `story.act.cue.ear-pull`: “Pull down: eyes on them”
+- `story.act.cue.ear-walk`: “Slide: walk along with them”
 - `story.act.cue.echo-go`: “Let go!”
 - `story.act.cue.echo-hold`: “Hold them…”
 - `story.act.cue.echo-ready`: “Again”
@@ -20720,6 +20724,29 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.do.shelter-shift`: “Let the dog choose you”
 - `story.act3d.do.stall-shift`: “Sell the board before kick-off”
 - `story.act3d.do.swap-wall`: “Get the missing man off them”
+- `story.act3d.ear.ctl.eyes`: “Eyes on them”
+- `story.act3d.ear.ctl.left`: “Left”
+- `story.act3d.ear.ctl.right`: “Right”
+- `story.act3d.ear.goal.half`: “Half-time”
+- `story.act3d.ear.goal.look`: “They’re looking for you”
+- `story.act3d.ear.goal.walk`: “Stay level with them”
+- `story.act3d.ear.goal.watch`: “Eyes on them”
+- `story.act3d.ear.hint`: “Their shoulders turn before their eyes do.”
+- `story.act3d.ear.say.air.0`: “…nobody in here has sat down yet…”
+- `story.act3d.ear.say.air.2`: “…still no end to it. Listen to them…”
+- `story.act3d.ear.say.climb.1`: “…he’s through, he’s round him, he’s…”
+- `story.act3d.ear.say.climb.3`: “…it drops for him, he hits, it’s…”
+- `story.act3d.ear.say.elbow`: “The radio won’t look for you.”
+- `story.act3d.ear.say.half.few`: “So who’s winning?”
+- `story.act3d.ear.say.half.goal`: “You saw it go in! I saw you!”
+- `story.act3d.ear.say.half.seen`: “I looked. You were looking.”
+- `story.act3d.ear.say.half.told`: “It went in! Did they tell you?”
+- `story.act3d.ear.say.miss.0`: “Did you see that pass?”
+- `story.act3d.ear.say.miss.1`: “Where did that turn come from?”
+- `story.act3d.ear.say.miss.2`: “Right through his legs!”
+- `story.act3d.ear.say.miss.3`: “It’s in! Did you see it?”
+- `story.act3d.ear.say.said.1`: “…over! Over the bar!”
+- `story.act3d.ear.say.said.3`: “…off the post! How did that stay out?”
 - `story.act3d.face.ctl.brow`: “Brow”
 - `story.act3d.face.ctl.let`: “Let it out”
 - `story.act3d.face.ctl.lids`: “Eyes”
@@ -20955,6 +20982,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.colours`: “Hold to lift your scarf. Slide it to whoever looks at you.”
 - `story.act3d.how.convoy.market`: “He says the way once. Ride gently”
 - `story.act3d.how.convoy.parade`: “Your thumb is the throttle”
+- `story.act3d.how.ear`: “Pull down to watch them. Let go, and the voice in your ear takes you.”
+- `story.act3d.how.ear.side`: “Slide to walk the line. Be level with them when they look.”
 - `story.act3d.how.face`: “Thumb on it. Hold until it passes.”
 - `story.act3d.how.face.awake`: “Thumb on it. Push up, keep pushing.”
 - `story.act3d.how.flight`: “He runs by himself. Swipe aside, up, down.”
@@ -21416,6 +21445,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.won`: “Too slow! Again?”
 - `story.act3d.score.aerial`: “of the match heard”
 - `story.act3d.score.colours`: “in colours”
+- `story.act3d.score.ear`: “looks answered”
 - `story.act3d.score.face`: “held”
 - `story.act3d.score.flight`: “close ones”
 - `story.act3d.score.fogged`: “drawn by two”
@@ -21511,6 +21541,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.colours.up`: “Scarves in the yard: [n] of [of]”
 - `story.act3d.stat.convoy`: “[n] of [of] at the gate together”
 - `story.act3d.stat.convoy.alone`: “You arrived alone”
+- `story.act3d.stat.ear.eyes`: “Your eyes on them: [n] seconds of [of]”
+- `story.act3d.stat.ear.level`: “Level with them: [n] seconds of [of]”
 - `story.act3d.stat.face`: “You held [n] of [of]”
 - `story.act3d.stat.flight.class`: “Children who stayed to hear: [n]”
 - `story.act3d.stat.flight.clean`: “Not one stumble”
@@ -21635,6 +21667,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.cloth`: “One more pass”
 - `story.act3d.tap.colours`: “Hold it up for me”
 - `story.act3d.tap.convoy`: “Let your mate set the pace”
+- `story.act3d.tap.ear`: “Watch them for me”
+- `story.act3d.tap.ear.side`: “Walk it for me”
 - `story.act3d.tap.face`: “Hold what shows”
 - `story.act3d.tap.flight`: “Tap: he does the next thing right”
 - `story.act3d.tap.fogged`: “Draw something for me”
@@ -22072,6 +22106,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.on-shoulders.left`: “You tell him what’s happening. He nods, and sees backs.”
 - `story.call.act.on-shoulders.no`: “You’re too heavy”
 - `story.call.act.on-shoulders.yes`: “Hold on tight”
+- `story.call.act.one-ear.ask`: “They’re about to start. Are you coming?”
+- `story.call.act.one-ear.left`: “A minute, at the gate. When you get to the line, they’ve already started.”
+- `story.call.act.one-ear.no`: “In a minute”
+- `story.call.act.one-ear.yes`: “I’m on the line”
 - `story.call.act.one-exposure.ask`: “There’s one picture left. Will you take it?”
 - `story.call.act.one-exposure.left`: “Nobody takes it. You all remember it a little differently.”
 - `story.call.act.one-exposure.no`: “Keep it”
@@ -23315,6 +23353,12 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.display.cloth`: “The cloth you painted that night still smells of it.”
 - `story.mem.display.mosaic`: “Six hundred people once turned a card on your hand.”
 - `story.mem.display.snow`: “There is still paper snow from that night in your pocket.”
+- `story.mem.ear.all`: “On the line, that Saturday. After a while I stopped checking. You were there.”
+- `story.mem.ear.both`: “You had the radio in. And every time I looked, you were looking.”
+- `story.mem.ear.few`: “That Saturday on the pitch. I told you all of it at dinner. Twice.”
+- `story.mem.ear.level`: “I ran everywhere that Saturday. You were always across from me.”
+- `story.mem.ear.most`: “I used to look for you before every kick. You were nearly always looking.”
+- `story.mem.ear.some`: “Sometimes when I looked, you were looking. Those were my best kicks.”
 - `story.mem.famend.light`: “You travelled light: keys, tickets, him.”
 - `story.mem.famend.token`: “The thing from the door is still in your coat. You will bring it back with a story.”
 - `story.mem.fogged.quiet`: “At the stop his window mists over. He draws one small ring, and leaves you room.”

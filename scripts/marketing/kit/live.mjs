@@ -78,6 +78,36 @@ function matchRow(c, x, y, w, h, r, score = null) {
   if (score) { const lh = Math.min(h - 28, 104); c.lamp(score, right - cs - 22 - 184, y + (h - lh) / 2, 174, lh) }
 }
 
+/** DUBID's empty team sheet: a pitch and eleven open places, each waiting for a player from a different club */
+function teamSheet(c, x, y, w, h) {
+  const line = `fill="none" stroke="${c.paper}" stroke-opacity=".55" stroke-width="4"`, cx = x + w / 2
+  c.add(`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#17713F"/>${[0, 2, 4, 6].map(i => `<rect x="${x + i * w / 8}" y="${y}" width="${w / 8}" height="${h}" fill="#000" opacity=".1"/>`).join('')}
+    <rect x="${x + 14}" y="${y + 14}" width="${w - 28}" height="${h - 28}" ${line}/><path d="M${cx} ${y + 14}V${y + h - 14}" ${line}/><circle cx="${cx}" cy="${y + h / 2}" r="${h * .17}" ${line}/>
+    <path d="M${x + 14} ${y + h * .27}h116v${h * .46}h-116M${x + w - 14} ${y + h * .27}h-116v${h * .46}h116" ${line}/></g>`)
+  // 4-3-3 lying on its side, so the sheet can be wide and low
+  const R = Math.min(38, h / 11), spots = [[.075, .5], [.27, .14], [.23, .38], [.23, .62], [.27, .86], [.5, .22], [.44, .5], [.5, .78], [.76, .18], [.83, .5], [.76, .82]]
+  spots.forEach(([px, py], i) => {
+    const sx = x + px * w, sy = y + 6 + py * (h - 70)
+    c.circle(sx, sy, R, i === 9 ? c.accent : c.paper)
+    c.text(i === 9 ? 'C' : '?', sx, sy + R * .42, R * 1.15, 'Ultra', i === 9 ? c.paper : c.ink, {anchor: 'middle', max: R * 1.6, min: 12})
+  })
+  const s = '11 CLUBS. 11 PICKS. 1 CAPTAIN.', n = 34, bw = measure(s, n, 'Weekly Head') + 48
+  c.rect(cx - bw / 2, y + h - 62, bw, 62, c.ink, {border: false, shadow: false})
+  c.text(s, cx, y + h - 19, n, 'Weekly Head', c.paper, {anchor: 'middle', max: 900, min: 18})
+}
+/** one match alone deserves the page: both crests big, the score or the hour between them, the names under each */
+function matchHero(c, x, y, w, h, r, score) {
+  c.ticket(x, y, w, h)
+  const cs = Math.min(230, h - 130), lx = x + 60 + cs / 2, rx = x + w - 40 - cs / 2, mid = (lx + rx) / 2, cy = y + 34 + cs / 2
+  if (r.homeCrest) c.image(r.homeCrest, lx - cs / 2, cy - cs / 2, cs, cs, {contain: true, id: 'home-crest'})
+  if (r.awayCrest) c.image(r.awayCrest, rx - cs / 2, cy - cs / 2, cs, cs, {contain: true, id: 'away-crest'})
+  if (score) c.lamp(score, mid - 150, cy - 78, 300, 156)
+  else c.text('V', mid, cy + 44, 128, 'Ultra', c.ink, {anchor: 'middle', max: 200})
+  c.text(r.home, lx, y + h - 46, 40, 'Weekly Head', c.ink, {anchor: 'middle', max: 290, min: 20})
+  c.text(r.away, rx, y + h - 46, 40, 'Weekly Head', c.ink, {anchor: 'middle', max: 290, min: 20})
+  c.text(r.line, mid, cy + 122, 26, 'Weekly Caps', c.ink, {anchor: 'middle', max: 330, min: 14})
+}
+
 export function designLive(t, app, d) {
   const brand = t.startsWith('L-DUBID') ? 'dubid' : t.startsWith('L-OFFSIDES') ? 'offsides' : t === 'L-CARD' && LOGO[app] ? app : null
   const c = new Canvas(W, H, brand || 'fanlife', true, t === 'L-FIXTURES' || t === 'L-RESULTS' ? {clubs: d.clubs || []} : t === 'L-DEBATE' || t === 'L-VOTE' ? {} : d, t) // the hub's own pictures: every club in its own colours (rule 98)
@@ -178,23 +208,26 @@ export function designLive(t, app, d) {
     c.header()
     c.masthead(t === 'L-RESULTS' ? 'FULL TIME' : 'NEXT UP', 64, 326, 99, 700)
     // today's matches wear the hand-drawn TONIGHT sticker (art round 2); any other day keeps the date roundel
-    if (!(t === 'L-FIXTURES' && d.dayTop === 'TODAY' && c.stick('tonight', 880, 360, 125, {fill: c.P.cyan}))) {
+    if (!(t === 'L-FIXTURES' && d.dayTop === 'TODAY' && rows.every(r => Number(String(r.line).match(/(\d\d):\d\d/)?.[1] ?? 20) >= 17) && c.stick('tonight', 880, 360, 125, {fill: c.P.cyan}))) {
       c.circle(935, 363, 75, c.P.cyan)
       c.text(d.dayTop, 935, 356, 34, 'Ultra', c.ink, {anchor: 'middle', max: 120, min: 18})
       c.text(d.dayBottom, 935, 398, 23, 'Ultra', c.ink, {anchor: 'middle', max: 120, min: 14})
     }
-    const start = 455, hh = Math.min(250, (1170 - start) / rows.length)
-    rows.forEach((r, i) => matchRow(c, 64, start + i * hh, 952, hh - 15, r, t === 'L-RESULTS' ? r.score : null))
+    const start = 455, hh = rows.length === 1 ? 372 : rows.length === 2 ? 224 : Math.min(250, (1170 - start) / rows.length)
+    if (rows.length === 1) matchHero(c, 64, start, 952, hh - 15, rows[0], t === 'L-RESULTS' ? rows[0].score : null)
+    else rows.forEach((r, i) => matchRow(c, 64, start + i * hh, 952, hh - 15, r, t === 'L-RESULTS' ? r.score : null))
     // one or two matches leave half a page: a moment drawing fills it (art round 2) — a kid at the turnstile before,
     // the terrace going up after
-    { const free = 1170 - (start + rows.length * hh); if (free >= 360) c.plate(t === 'L-RESULTS' ? 'moment-goal' : 'moment-kid', 64, start + rows.length * hh + 10, 952, free - 30, c.P.paper) }
+    { const free = 1170 - (start + rows.length * hh); if (free >= 240) c.plate(t === 'L-RESULTS' ? 'moment-goal' : rows.length > 1 ? 'moment-away' : 'moment-kid', 64, start + rows.length * hh + 10, 952, free - 30, c.P.paper) }
     c.footer({label: d.label || 'FROM THE FAN LIFE CLUBS'})
   } else if (t === 'L-DUBID-ROUND') {
     const rows = d.leagues || []
     // leagues run on their own round numbers: one number in the headline only when it is true of all of them
     brandTop(c, 'dubid', rows.every(r => r.round === rows[0].round) ? [`ROUND ${d.round}`, 'IS OPEN'] : ['NEW ROUNDS', 'ARE OPEN'], 'PICK YOUR PLAYERS BEFORE THE LOCK')
     if (!rows.length || rows.length > 4) throw Error('L-DUBID-ROUND needs 1–4 leagues')
-    const hh = Math.min(240, 560 / rows.length)
+    // one or two leagues left half a page of navy: the team sheet nobody has filled yet takes it (29.12.2026)
+    const hh = rows.length === 1 ? 230 : rows.length === 2 ? 166 : Math.min(186, 560 / rows.length)
+    if (rows.length <= 2) teamSheet(c, 64, 400 + rows.length * (hh + 18) + 8, 952, 1172 - (400 + rows.length * (hh + 18) + 8))
     rows.forEach((r, i) => {
       const y = 400 + i * (hh + 18)
       c.ticket(64, y, 952, hh)
@@ -203,8 +236,7 @@ export function designLive(t, app, d) {
       c.circle(900, y + hh / 2, Math.min(62, hh / 2 - 12), c.accent)
       c.text(`GW ${r.round}`, 900, y + hh / 2 + 10, 28, 'Weekly Caps', c.paper, {anchor: 'middle', max: 100, min: 14})
     })
-    c.burst(870, 1080, 118, 'DUBID 5 & 11', {fill: c.P.paper, n: 32})
-    c.text('ONE PLAYER FROM EVERY CLUB.', 64, 1100, 34, 'Weekly Head', c.paper, {max: 650, min: 22})
+    if (rows.length > 2) c.text('ONE PLAYER FROM EVERY CLUB. NO SECOND PICK.', 64, 1130, 44, 'Weekly Head', c.paper, {max: 952, min: 22})
     brandFoot(c, d.label || null)
   } else if (t === 'L-DUBID-SYSTEM' || t === 'L-OFFSIDES-SYSTEM') {
     const b = t === 'L-DUBID-SYSTEM' ? 'dubid' : 'offsides'
@@ -228,10 +260,10 @@ export function designLive(t, app, d) {
     c.add(`<path d="M-40 -40L380 700L120 760Z M${W + 40} -40L${W - 380} 700L${W - 120} 760Z" fill="${GOLD1}" opacity=".07"/>`)
     c.halftone(0, 0, W, H, CHALK, .04)
     c.image(LOGO.offsides, W / 2 - 110, 24, 220, 220, {contain: true, raw: true, id: 'app-logo'})
-    const head = d.headline || 'TODAY’S CENTRAL ARENAS'
+    const head = d.headline || (rows.length === 1 ? 'CALL THE SCORE' : 'TODAY’S CENTRAL ARENAS')
     c.text(head, W / 2, 318, 74, 'Shrikhand', GOLD1, {anchor: 'middle', max: W - 120, min: 38, stroke: 3, shadow: true, tag: 'title'})
-    c.text('PICK YOUR BATTLE · JOIN THE CHAOS', W / 2, 362, 24, 'Weekly Caps', CHALK, {anchor: 'middle', max: 900, min: 14})
-    const top = 392, bottom = H - 260, rh = Math.min(232, (bottom - top) / rows.length) - 16
+    c.text(rows.length === 1 ? 'BEFORE KICK-OFF · AFTER IT, NOBODY BELIEVES YOU' : 'PICK YOUR BATTLE · JOIN THE CHAOS', W / 2, 362, 24, 'Weekly Caps', CHALK, {anchor: 'middle', max: 900, min: 14})
+    const top = 392, bottom = H - 260, rh = Math.min(700, (bottom - top) / rows.length) - 16
     rows.forEach((r, i) => {
       const y = top + i * (rh + 16), x = 56, w = W - 112
       c.add(`<rect x="${x}" y="${y}" width="${w}" height="${rh}" rx="22" fill="url(#os-glass)" stroke="${GOLD1}" stroke-opacity=".35" stroke-width="1.6"/>`)
@@ -246,6 +278,26 @@ export function designLive(t, app, d) {
         if (r.league) c.text(String(r.league), W / 2, y + 30, 18, 'Weekly Caps', CHALK, {anchor: 'middle', max: 210, min: 12})
         c.text(r.ko || 'VS', W / 2, cy + 16, 40, 'Ultra', '#7CF29A', {anchor: 'middle', max: 200, min: 20})
         if (r.arenas) c.text(`${r.arenas} ARENA${r.arenas === 1 ? '' : 'S'} OPEN`, W / 2, y + rh - 16, 19, 'Weekly Caps', GOLD1, {anchor: 'middle', max: 210, min: 12})
+        return
+      }
+      if (rh >= 300) {
+        // one or two matches: the match is the poster — crests you can read across a room, the hour, what you predict
+        const one = rh > 480, cs = one ? 250 : 170, cy = y + (one ? 236 : rh * .4), lx = x + w * .2, rx = x + w * .8
+        for (const [cx, src, name] of [[lx, r.homeCrest, r.home], [rx, r.awayCrest, r.away]]) {
+          c.add(`<circle cx="${cx}" cy="${cy}" r="${cs * .62}" fill="${CHALK}" opacity=".96"/>`)
+          if (src) c.image(src, cx - cs / 2, cy - cs / 2, cs, cs, {contain: true, id: 'match-crest'})
+          c.text(name, cx, cy + cs * .62 + 56, one ? 46 : 38, 'Weekly Head', CHALK, {anchor: 'middle', max: w * .37, min: 18})
+        }
+        if (r.league) c.text(String(r.league), W / 2, y + 44, 22, 'Weekly Caps', CHALK, {anchor: 'middle', max: w * .5, min: 12})
+        c.text('VS', W / 2, cy + 4, one ? 92 : 60, 'Shrikhand', GOLD1, {anchor: 'middle', max: 200})
+        if (r.ko) c.text(r.ko, W / 2, cy + (one ? 86 : 62), one ? 62 : 44, 'Ultra', '#7CF29A', {anchor: 'middle', max: 250, min: 14})
+        if (r.arenas) c.text(`${r.arenas} ARENA${r.arenas === 1 ? '' : 'S'} OPEN`, W / 2, one ? cy + 134 : y + rh - 22, 24, 'Weekly Caps', GOLD1, {anchor: 'middle', max: 260, min: 12})
+        if (one) ['EXACT SCORE', 'HALF-TIME', 'FIRST SCORER'].forEach((s, i) => {
+          const bw = (w - 80) / 3, bx = x + 24 + i * (bw + 16), by = y + rh - 176
+          c.add(`<rect x="${bx}" y="${by}" width="${bw}" height="150" rx="16" fill="${GOLD1}" fill-opacity=".1" stroke="${GOLD1}" stroke-opacity=".6" stroke-width="2"/>`)
+          c.text(['? – ?', '45’', '?'][i], bx + bw / 2, by + 84, 60, 'Ultra', GOLD1, {anchor: 'middle', max: bw - 30, min: 20})
+          c.text(s, bx + bw / 2, by + 126, 24, 'Weekly Caps', CHALK, {anchor: 'middle', max: bw - 24, min: 12})
+        })
         return
       }
       const cs = Math.min(112, rh * .5), cy = y + rh * .42, lx = x + w * .15, rx = x + w * .85

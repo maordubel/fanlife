@@ -190,12 +190,10 @@ async function shirtPath({club, text}) {
   const m = String(text || '').match(/(\d{4}\/\d{2}), (home|away|third|fourth|goalkeeper)/i)
   if (!m || !/^[a-z0-9-]+$/.test(club || '')) return null
   try {
-    const idx = JSON.parse(readFileSync(path.join(REPO, 'public/club-kits', club, 'svg/index.json'), 'utf8'))
-    const k = idx.kits.find(x => x.season === m[1] && x.type === m[2].toLowerCase())
-    if (!k) return null
-    const file = path.join(tmpdir(), `fanlife-shirt-${club}-${k.id}.png`)
-    if (!existsSync(file)) writeFileSync(file, await sharp(path.join(REPO, 'public/club-kits', club, 'svg', k.id + '.svg'), {density: 160}).resize(760, 760, {fit: 'contain', background: {r: 0, g: 0, b: 0, alpha: 0}}).png().toBuffer())
-    return file
+    // one reader of the kit archive for every picture (v4/assets.mjs): it knows the files whose shirt is an embedded photo
+    const {kitIndex, kitPng} = await import('./v4/assets.mjs'), {dir, kits} = kitIndex(club)
+    const k = kits.find(x => x.season === m[1] && x.type === m[2].toLowerCase())
+    return k ? await kitPng(club, k, dir) : null
   } catch { return null }
 }
 async function resolveAssets(data) {

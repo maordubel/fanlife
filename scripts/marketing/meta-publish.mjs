@@ -60,13 +60,24 @@ const clean = (s, token) => String(s ?? '').split(token).join('[token]').replace
 
 /** Instagram takes JPEG between 4:5 and 1.91:1; Facebook takes the same file. A picture taller than 4:5 is set on a
  *  1080×1350 ink sheet rather than cropped. Without sharp the PNG goes as it is (Facebook only). */
+/** a 4:5 card as a 9:16 story: the card stands clear of Instagram's own buttons and its own ground runs to the edges —
+ *  the colour of its first and last lines — instead of two black bars (29.12.2026) */
+export async function tall(sharp, png) {
+  const card = await sharp(png).resize(1080, 1920, {fit: 'inside'}).flatten({background: INK}).png().toBuffer()
+  const {width, height} = await sharp(card).metadata()
+  const edge = async top => { const {channels: c} = await sharp(await sharp(card).extract({left: 0, top, width, height: 4}).toBuffer()).stats(); return {r: Math.round(c[0].mean), g: Math.round(c[1].mean), b: Math.round(c[2].mean)} }
+  const [a, b] = [await edge(0), await edge(height - 4)], y = Math.floor((1920 - height) / 2)
+  const sheet = sharp({create: {width: 1080, height: 1920, channels: 3, background: a}})
+  return sharp(await sheet.composite([{input: {create: {width: 1080, height: 960, channels: 3, background: b}}, top: 960, left: 0}, {input: card, top: y, left: Math.floor((1080 - width) / 2)}]).png().toBuffer())
+}
+const INK = {r: 21, g: 19, b: 18}
 async function asJpeg(png, story = false) {
   let sharp
   try { sharp = (await import('sharp')).default } catch { try { sharp = (await import('./kit/node_modules/sharp/lib/index.js')).default } catch { return {buf: png, type: 'image/png', ig: false} } }
   const img = sharp(png), {width = 1080, height = 1350} = await img.metadata()
   const r = width / height
   let out = img
-  if (story) out = sharp(png).resize(1080, 1920, {fit: 'contain', background: {r: 21, g: 19, b: 18}})
+  if (story) out = await tall(sharp, png)
   else if (r < 0.8) out = sharp(png).resize(1080, 1350, {fit: 'contain', background: {r: 21, g: 19, b: 18}})
   else if (r > 1.91) out = sharp(png).resize(1080, 565, {fit: 'contain', background: {r: 21, g: 19, b: 18}})
   return {buf: await out.flatten({background: {r: 21, g: 19, b: 18}}).jpeg({quality: 92, mozjpeg: true}).toBuffer(), type: 'image/jpeg', ig: true}

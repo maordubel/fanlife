@@ -22,5 +22,7 @@ describe('LIFE · no jump without a word', () => {
   it('a sentence is laid by its language, not by its first letter', () => {
     const css = read('components/clubs/life/hood/hood.module.css')
     expect(css).toMatch(/direction: rtl/); expect(css).toMatch(/unicode-bidi: isolate/)
+    // the club's page round the game is laid from the left: only a box of the game's own may take a sentence out of this
+    expect(css).not.toMatch(/[,(] ?\[dir='ltr'\] \*/); expect(css).toMatch(/\.lgRoot \[dir='ltr'\] \*/)
   })
 })
