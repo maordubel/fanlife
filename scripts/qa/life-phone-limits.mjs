@@ -11,6 +11,8 @@ export function judge(r, limits = LIMITS) {
   if (!r.frames.length) bad.push('nothing was measured')
   over('programs', 'programs'); over('shapes', 'MB of shapes', 1e6); over('pictures', 'MB of pictures', 1e6); over('draws', 'draws')
   if (r.held !== null && r.held > limits.held) bad.push(`the card holds ${r.held} MB of pictures; the limit is ${limits.held}`)
+  if ((r.filmHeld ?? 0) > limits.held) bad.push(`in the opening film the card holds ${r.filmHeld} MB of pictures; the limit is ${limits.held}`)
+  if (r.filmDue && !(r.film > 20)) bad.push('the opening film was not played')
   if (r.wasLost && r.held !== null && r.held > limits.heldAfter) bad.push(`after the card was taken away it still holds ${r.held} MB of pictures; the limit is then ${limits.heldAfter}`)
   if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
   if (r.early) bad.push('the loading card went while the graphics card was away')

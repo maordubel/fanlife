@@ -340,8 +340,9 @@ import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {KeyBindsRow} from './KeyBindsRow'
 import {FullscreenRow} from './FullscreenRow'
 import {backStep, holdsBack, popGuard, stickOf, translate, type KeyBinds} from '@/lib/life/hood/keymap'
-import {birthClipEnd, birthWords} from '@/lib/life/hood/birthFilm'
-import {OpeningFilm, type OpeningState} from './OpeningFilm'
+import {BIRTH_WAIT, birthBack, birthSetEnd, birthWords} from '@/lib/life/hood/birthFilm'
+import {birthFacts} from '@/lib/life/hood/birthClubs'
+import {OpeningFilm} from './OpeningFilm'
 import {lookPrompt} from '@/lib/life/hood/help/prompts'
 import {capOf, capShowing, crowdRose, type Cap, captionWanted} from '@/lib/life/hood/soundCaption'
 import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} from '@/lib/life/hood/archivePreview'
@@ -350,6 +351,8 @@ import {kitPictures, openPreview, reopen, ticketOf, TICKET_KEY, type Preview} fr
 const INDOOR = new Set(['club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'business', 'hall', 'adult_home', 'flat_cheap', 'flat_average', 'flat_luxury', 'tattoo'])
 /** ms before the act's title leaves the glass at which somebody may set off for him: they arrive as it goes, never under it */
 const TITLE_TAIL = 2600
+/** where on the lens's way down (0 to 1) the street is drawn under the opening's light, before the light clears */
+const LANDS = [0, 0.2, 0.4, 0.6, 0.8, 1]
 export type HoodHostProps = {/** the version the server wrote this page with (hood/fresh.ts) */ build?: string | null; entry?: EntryHandoff; club: HoodClub; rehearsal?:string; /** the owner's session: shows the Report button (rule life-admin-desk) */ owner?: boolean; /** the real district (lib/life/hood/district, `?city=1` while round 1 is reviewed): the hood stands on the club's real streets */ district?: import('@/lib/life/hood/district/build').District | null; /** the mark of the edition this page is served as (FAN LIFE's roundel; THE WORKER's badge only on Hapoel's own host: rule two-logos) */ mark?: string | null; seed?: number; time?: 'day' | 'night' | 'dusk'; /** the QA stand only: hold the street's clock at this minute of the day (the light does not move) */ clockAt?: number; quality?: Quality; reduced?: boolean; /** `classic` keeps the code-built figures (the skinned people are the default) */ people?: 'human' | 'classic'; /** the QA stand only: exposes the run as `window.__hood` and the shell as `window.__hoodShell` */ probe?: boolean; /** the QA stand only: start the story at this chapter (the director is walked on without the street) */ chapterAt?: string; /** `play`: skip the title and start roaming (the QA stand) */ start?: 'title' | 'play'}
 
 /** where the intro's camera subject stands on each beat: along the main street, mid-block, never on a crossing */
@@ -621,8 +624,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const shirtsRef = useRef<number[]>([]), [shirts, setShirts] = useState<number[]>([]), slipRef = useRef<string | null>(null)
   // MISSED IT (story/miss.ts): the life as it stood before the decision now being played, the card when it slipped, and the rest of the ending it holds back
   const missRef = useRef<MissSnap | null>(null), [missFail, setMissFail] = useState<Fail | null>(null), missLand = useRef<((witness: boolean) => void) | null>(null)
-  /** the opening's clip: still loading, in the phone, or not to be had */
-  const openingAt = useRef<OpeningState>('wait'), /** its first second has been shown */ openingSeen = useRef(false), controlRef = useRef<(titled: boolean) => void>(() => {})
+  /** the opening's set: on its way to the card, there, or not to be had; over, and the street not back yet */
+  const openingAt = useRef<'wait' | 'ready' | 'failed' | 'over'>('wait'), openingBack = useRef(false), /** how many of the street's frames under the light are drawn */ underLight = useRef(0), /** the QA stand's software card waits for the set however long it takes */ patient = useRef(probe && typeof window !== 'undefined' && window.location.search.includes('filmwait')), /** its first second has been shown */ openingSeen = useRef(false), controlRef = useRef<(titled: boolean) => void>(() => {})
   const filmRef = useRef<{id: FilmId; t: number; world: FilmWorld; shot: number; cues: {at: number; cue: string; seen?: boolean}[]; /** seconds its first picture has waited */ held?: number; frame: FilmFrame | null} | null>(null), [glass, setGlass] = useState<FilmGlass | null>(null), afterFilm = useRef<(() => void) | null>(null), /** bridges waiting for the street to be free (film.ts → BRIDGES), what each was played for, and the body's turn under an age cut */ bridgeQ = useRef<BridgeAsk[]>([]), bridgeSeen = useRef(new Set<string>()), /** sim.t when the last film ended (a bridge never follows a film at once) */ filmEnd = useRef(-1e9), bannerBusy = useRef(0), turnRef = useRef<(() => void) | null>(null), dayWas = useRef<{week: number; day: number} | null>(null), [filmTitle, setFilmTitle] = useState<{/** the paper film that plays, and the two years on its prints */ paper?: {id: PaperId; from: string; to: string; year: number | null} | null; title: string | null} | null>(null)
   const coldRef = useRef({t: 0, shot: -1})
   // the street as the way-finder reads it: the main road, its side streets, and the places with one way in
@@ -1437,7 +1440,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       setFilmNight(v && (line || id === 'kick-off') ? {date: v.date, line: line ?? ''} : null) }
     // the opening is a film of its own over the street (OpeningFilm.tsx): he stands where he woke, and nothing of the street is drawn until it ends
     if (id === 'opening') {
-      const at = {x: run.sim.x, z: run.sim.z}; openingAt.current = 'wait'; openingSeen.current = false
+      const at = {x: run.sim.x, z: run.sim.z}; openingAt.current = 'wait'; openingSeen.current = openingBack.current = false; underLight.current = 0
+      const facts = birthFacts(club.id, club.things?.crest ?? null, club.born ?? null), asked = stageRef.current?.opening
+      if (facts && asked) void asked.ready(facts).then(ok => { if (openingAt.current === 'wait') openingAt.current = ok ? 'ready' : 'failed' }); else openingAt.current = 'failed'
       filmRef.current = {id, t: 0, world: {hero: at, who: at, toward: {x: level.goal.x, z: level.goal.z}, face: run.sim.heading, fly: openSpot(club.id, () => true)?.fly, small: true, stay: true, tall: window.innerWidth < window.innerHeight * 0.8}, shot: -1, cues: filmCues(id), frame: null}
       setGlass({fx: null, shot: 0, caption: null, insert: null, prompt: null}); afterFilm.current = then; startFilm(); return
     }
@@ -1455,7 +1460,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     filmRef.current = {id, t: 0, world: {hero, who: {x: who.x, z: who.z}, toward: {x: level.goal.x, z: level.goal.z}, tall: window.innerWidth < window.innerHeight * 0.8}, shot: -1, cues: filmCues(id), frame: null}
     afterFilm.current = then
     startFilm()
-  }, [startFilm, level, nights, tonight])
+  }, [startFilm, level, nights, tonight, club])
   playFilmRef.current = playFilm
   /** it worked, and he is seen having it: what he brought, who comes round, the one line of whoever asked (triumph.ts); then what comes next */
   const playWon = useCallback((won: Won, giver: string, then: () => void) => {
@@ -1534,8 +1539,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [go, setPlay, persist, clockAt])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
   /** his skip: one tap ends one film. A film opened by the end of another does not take the tap (or the held key) that ended the first */
-  const filmFrom = useRef(-1e9), skipFilm = useCallback(() => { if (performance.now() - filmFrom.current >= 500) endFilmRef.current() }, [])
+  const filmFrom = useRef(-1e9), skipFilm = useCallback(() => { if (performance.now() - filmFrom.current < 500) return
+    // (the opening is skipped into its own last picture: the light, and the street under it)
+    const fm = filmRef.current; if (fm?.id === 'opening' && fm.t < birthSetEnd()) { fm.t = birthSetEnd(); return }
+    endFilmRef.current() }, [])
   useEffect(() => { boxRef.current?.step('screen ' + shell.screen) }, [shell.screen])
+  // a club with an opening of its own goes from his name straight into it: the two lines at his father's door would be a second film before the first (owner, 29.12.2026: "not on the door")
+  const ownOpening = !chapterAt && !reducedEff && openingFilm(club.id) !== null
+  // the opening is laid on the card while he writes his name, so his "go" opens it; back on the title the street takes the card again
+  useEffect(() => {
+    const film = stageRef.current?.opening, facts = birthFacts(club.id, club.things?.crest ?? null, club.born ?? null); if (!ownOpening || !film || !facts) return
+    if (shell.screen === 'name') void film.ready(facts); else if (shell.screen === 'title') void film.off()
+  }, [shell.screen, ownOpening, club])
   // (the street rests under the map: the drawn city and the street in 3D were more than the phone holds together, 25.12.2026)
   const onMap = shell.screen === 'map', redrawRef = useRef<(() => void) | null>(null), coming = useRef(false)
   useEffect(() => {
@@ -2114,8 +2129,6 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     open()
   }, [freshRun, go, persist, chapterAt, club, sl, level, heroDefault, dadName, w])
   const startNew = useCallback((raw: string) => { go({t: 'name', name: cleanName(raw)}) }, [go])
-  // a club with an opening of its own goes from his name straight into it: the two lines at his father's door would be a second film before the first (owner, 29.12.2026: "not on the door")
-  const ownOpening = !chapterAt && !reducedEff && openingFilm(club.id) !== null
   useEffect(() => { if (shell.screen === 'intro' && ownOpening) finishIntro() }, [shell.screen, ownOpening, finishIntro])
   // he gets the stick, then Dad calls him by name (the first-control clock starts only when he really has it)
   const giveControl = useCallback((/** the act's title over the street: not after the opening, which has just told it */ titled: boolean) => { const r = runRef.current; if (!r) return
@@ -3249,9 +3262,25 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       } else if (scr !== 'intro') { coldRef.current.t = 0; coldRef.current.shot = -1 }
       if (fm) {
         // (a QA film slowed by ?filmrate= counts the real seconds uncapped, so a slow machine films it at exactly that rate)
-        // (the opening waits on black until its clip is in the phone; on a line too slow for it, or a clip that does not open, the life simply opens)
-        if (fm.id === 'opening' && fm.t === 0 && openingAt.current !== 'ready') { fm.held = (fm.held ?? 0) + real; if (openingAt.current === 'failed' || fm.held > 8) endFilmRef.current(); return }
-        if (fm.id === 'opening') openingSeen.current = true
+        let ahead = false
+        // the opening waits on black until its set is on the card; a phone that takes too long over it, or gives the card up, opens the life without it
+        if (fm.id === 'opening') {
+          const film = stage.opening, late = () => { if (openingAt.current === 'over') return; openingAt.current = 'over'; setRebuilding(true); void film.off().finally(() => { setRebuilding(false); endFilmRef.current() }) }
+          if (openingAt.current === 'over') return
+          if (openingAt.current === 'failed') { late(); return }
+          if (fm.t === 0 && openingAt.current !== 'ready') { fm.held = (fm.held ?? 0) + real; if (fm.held > BIRTH_WAIT && !patient.current) late(); return }
+          openingSeen.current = true
+          if (fm.t < birthSetEnd() && !film.frame(fm.t, Math.min(real, 0.1))) { late(); return }
+          // the street comes back to the card while he is in the stand and at the table; the light in the window stands until it is whole
+          if (fm.t >= birthBack() && !openingBack.current) { openingBack.current = true; film.back() }
+          if (fm.t >= birthSetEnd() && underLight.current <= LANDS.length) {
+            fm.t = birthSetEnd(); if (!film.home()) return
+            // (drawn first from where the lens will come down, under the light, so nothing of it is new to the card when it clears)
+            const at = LANDS[underLight.current++]; if (underLight.current === 1) void film.off()
+            if (at !== undefined) { fm.frame = {...filmFrame('opening', birthSetEnd() + 0.01 + at * 4.8, fm.world, -1), cut: true}; ahead = true }
+          }
+        }
+        if (!ahead) {
         fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
         { const sc = filmScoreAt(fm.id, fm.t); if (!sc && filmHasScore(fm.id)) soundRef.current?.music(null, 0, 0.12)
@@ -3263,16 +3292,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         { const len = filmLength(fm.id)
           if (fm.t >= len && (speaking.current || ((!!fm.world?.hours || !!fm.world?.won) && fm.t < leadRead.current)) && fm.t < len + 6) fm.t = Math.min(fm.t, len + 6)
           else if (fm.t >= len) { endFilmRef.current(); return } }
-        // the opening's clip covers the whole phone: under it the street is drawn now and then, along the way the lens will come down, so everything the last picture needs is in the phone before it is seen
-        { const end = birthClipEnd(); if (fm.id === 'opening' && fm.t < end - 0.1) { fno++; if (fno % 24) return; fm.frame = {...filmFrame(fm.id, end + 0.01 + Math.min(1, fm.t / (end - 1)) * 4.8, fm.world, fm.shot), cut: true} } }
+        if (fm.id === 'opening' && fm.t < birthSetEnd()) return
         // under a paper film the street is drawn only while a print of it is in the picture (the step is counted all the same: the music listens by it)
         { const pid = paperOfFilm(fm.id); if (pid && fm.t > 0.4 && coveredAt(paperOf(pid), viewOf(window.innerWidth, window.innerHeight), fm.t)) { fno++; return } }
+        }
       }
       // What is not seen is not drawn. Behind a full panel (pause, map, bag, a story card) the street is a still: it is
       // drawn once and kept, so a menu never runs the phone hot. The title's slow crane is drawn every other frame.
       fno++
-      // (the title and the name stand on their own picture: the street behind it is drawn once and rests)
-      if (((isFull(scr) || scr === 'title' || scr === 'name') && !arenaRef.current && !floorMoves(scr, floorBusy.current)) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
+      // (the title and the name stand on their own picture, which covers the glass: the street behind it is not drawn at all. Its crane saw the
+      // whole of Tel Aviv, 1,364 draws in one frame, for nobody: phone gate, 29.12.2026)
+      if ((scr === 'title' || scr === 'name') && !arenaRef.current) { drawn = scr; return }
+      if ((isFull(scr) && !arenaRef.current && !floorMoves(scr, floorBusy.current)) || document.hidden) { if (drawn === scr) return; drawn = scr } else { drawn = ''; if (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' && fno % 2) return }
       // the conversation as the picture plays it: who speaks, the line's feeling, the lips while the words are typed
       const tk = scr === 'dialogue' ? talkRef.current : null, tn = tk ? nodeOf(tk.script, tk.id) : null, feel = tn ? feelOf(tn) : null
       const a = ambRef.current
@@ -4097,7 +4128,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {matchMin !== null && screen === 'playing' && <div className={css.lgGlass + ' ' + css.lgMatchClock} role="status" data-life="hood-match-clock" data-staged={liveM.current?.tl.order !== 'recorded'}>{w('hood.md.clock', {minute: String(matchMin)})}{liveM.current && liveM.current.tl.order !== 'recorded' && <small title={w('hood.md.clock.staged.label')} aria-label={w('hood.md.clock.staged.label')}>{w('hood.md.clock.staged')}</small>}</div>}
       {screen === 'film' && glass && filmTitle?.paper && <Paper key={filmTitle.paper.id} id={filmTitle.paper.id} clock={() => filmRef.current?.t ?? 0} still={reducedEff} from={filmTitle.paper.from} to={filmTitle.paper.to} title={filmTitle.title} year={filmTitle.paper.year} w={w} canvas={() => canvasRef.current}
         has={what => { const ps = playRef.current.state; return what === 'scarf' ? hasThing(ps, 'scarf') : what === 'love' ? !!ps.flags['love:with'] || ps.flags['love:status'] === 'married' || ps.flags['love:status'] === 'together' : ps.done.includes('the-news') }} />}
-      {screen === 'film' && filmRef.current?.id === 'opening' && <OpeningFilm club={club.id} lang={langEff} dir={langDir(langEff)} skip={w('hood.film.skip')} clock={() => filmRef.current?.t ?? 0} onState={to => { openingAt.current = to }} onSkip={skipFilm}
+      {screen === 'film' && filmRef.current?.id === 'opening' && <OpeningFilm w={w} lang={langEff} dir={langDir(langEff)} skip={w('hood.film.skip')} clock={() => filmRef.current?.t ?? 0} onSkip={skipFilm}
         words={birthWords({club: club.id, clubName: clubShown(club.skin.name), town: club.town ? clubShown(club.town) : '', hero: shell.name || heroDefault, dad: dadName ?? w('hood.who.dad'), mum: castName(club.id, 'mum', packNamesOf(club), hoodWord) ?? w('hood.who.mum'), born: club.born ?? null, w: (k, v) => w(k, v)})} />}
       {screen === 'film' && glass && filmRef.current?.id !== 'opening' && <Film live={filmRef.current?.world?.won && filmRef.current.world.by ? (g => ({who: g, name: voiceName(g) || null, face: voiceFace(g), ink: ourSide(g) ? 'side' as const : 'other' as const}))(filmRef.current.world.by) : filmRef.current?.id.startsWith('turn-') ? {who: 'n', name: null, face: null, ink: 'other' as const} : filmRef.current?.id === 'got-packet' ? {who: '', name: null, face: null, ink: 'side' as const} : null} paper={!!filmTitle?.paper} oneLine={!!filmRef.current && isBridge(filmRef.current.id) && filmRef.current.id !== 'act-child'} w={w} still={filmStill} glass={glass} shirt={(k => k ? {src: k.src, season: k.season} : null)(filmRef.current?.id === 'last-shot' ? nowKit : shirt)} crest={club.things?.crest ?? null} night={filmNight} goal={filmGoal} title={filmTitle?.title ?? null} narr={narr?.text ?? null} narrKey={narr?.key ?? null} narrThing={narr?.thing} onSkip={skipFilm} />}
       {screen === 'cupboard' && <Cupboard dressing={<Dressing w={w} photo={mePhoto} rails={railsOf(false)} money={play.state.money} onWear={wearTile} onMix={surprise} />} shop={ownedPrints(play.state.flags)} onShop={ref => wardDo(st => togglePrint(st.flags, ref))} rounds={archiveBreak('cupboard',null)} w={w} c={cup} memories={Object.keys(play.state.flags).filter(k => k.startsWith('memory:') && play.state.flags[k]).map(k => ({id: k.slice(7), title: w(`story.m.${k.slice(7)}.title`)}))} given={Object.entries(play.state.flags).flatMap(([k, v]) => k.startsWith('gift:') && typeof v === 'string' ? [{thing: k.slice(5), ...keepIs(k.slice(5)), to: names[v as PersonId] ?? w(`hood.who.${v}`)}] : [])} crest={club.things?.crest ?? null} links={{album: '/album', kits: `${clubHref}/kit-archive`, archive: `${clubHref}/history`}} onBuy={onBuy} onFilm={id => playFilm(id, null)} onClose={() => { setAtKiosk(false); go({t: 'back'}) }} onTab={to => { setAtKiosk(false); toKit(to) }} without={noKit} ward={ward} kiosk={atKiosk ? kioskWindow(club.things, wardState, play.state.money, play.state.week) : null} onWear={y => wardDo(st => chooseShirt(club.things, st, y))} onLucky={y => wardDo(st => setLucky(club.things, st, y))} onRetire={y => wardDo(st => retireShirt(club.things, st, y))} onAgain={y => wardDo(st => wearAgain(st, y))} realShop={realShopOf(club.id, play.state.age)} onRealShop={() => { const href = realShopOf(club.id, play.state.age); if (href) setLeave({href, saved: persist(true)}) }} canGive={id => canGive(play.state, id)} onGive={id => setGiving({thing: id, to: null})} />}

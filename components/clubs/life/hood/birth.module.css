@@ -1,10 +1,9 @@
 /* LIFE · the opening film's glass (BirthGlass.tsx): words on the picture itself, no panel under them; the shade behind them is their own */
-/* the clip itself, over the whole phone: nothing of the street shows behind it */
+/* over the whole phone: the picture under it is the engine's own */
 .film { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; }
-.clip { position: absolute; inset: 0; background: var(--life-scene-black); }
-.film video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
-/* the evening in the pane, over the seam between the clip and the street */
+/* the evening in the pane, over the seam between the film and the street */
 .light { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--lg-cream) 86%, var(--life-scene-white)), var(--life-scene-white)); }
+.wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--lg-cream); }
 .glass { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--lg-cream); }
 .grade, .grain, .dark { position: absolute; inset: 0; }
 .dark { background: var(--life-scene-black); }

@@ -11,7 +11,7 @@
  * archive's own; the night is printed as recorded or not at all. The words are the family's, never a fact.
  */
 import {dawnAt, duskAt, laterAt, roomAt as nightInRoom, type Hours} from './dayTurn'
-import {BIRTH_SHOTS, birthClipEnd, birthLength, birthScore} from './birthFilm'
+import {BIRTH_SHOTS, birthSetEnd, birthLength, birthScore} from './birthFilm'
 import {FIRST_FILMS, FIRST_FILM_IDS, type FirstFilmId} from './firsts'
 import {TURN_SHOTS, TURN_FILM_IDS, type TurnFilmId} from './turns'
 import {WON_FILMS, WON_FILM_IDS, type FilmThing, type Won, type WonFilmId} from './triumph'
@@ -640,7 +640,7 @@ const LAST_SHOT_FILM: Film = {
 }
 
 /**
- * THE OPENING (birthFilm.ts): a film of its own over the street, one clip a club; of those pictures only their length and
+ * THE OPENING (birthFilm.ts): a film on a set of its own, played by the engine; of those pictures only their length and
  * their sound is here. Its last picture is the game itself (owner, 29.12.2026: "an ending in a frame that goes straight on into the
  * game, in the same frame"): the lens that went out through his window is high over his neighbourhood, long; it falls and opens
  * as it falls, he runs out into the open under it, and the last second is the game's own lens. Nothing is cut and nothing goes dark.
@@ -655,7 +655,7 @@ const OPENING: Film = {with: null, after: null, shots: [
   ...BIRTH_SHOTS.filter(s => s.id !== 'land').map((s): Shot => ({dur: s.dur, ...(s.id === 'stand' ? {cue: 'roar'} : {}), at: (_k, g) => ({cam: landing(g, 0), hero: stand(g.H, g.F, {}), other: none(g)})})),
   {dur: LAND, lens: 'crane', open: true, at: (k, g) => { const run = Math.max(0, 1 - k / 0.62), from = add(g.H, facing(g), -9 * run)
     return {cam: landing(g, k), hero: stand(from, g.F, run > 0 ? {speed: 2.6 * Math.min(1, run * 4), mood: 'smile', lookDown: -0.1} : {mood: 'warm', lookDown: -0.2}), other: none(g)} }},
-  {dur: birthLength() - birthClipEnd() - LAND, lens: 'match', street: true, at: (_k, g) => ({cam: landing(g, 1), hero: stand(g.H, g.F, {mood: 'warm', lookDown: -0.15}), other: none(g)})},
+  {dur: birthLength() - birthSetEnd() - LAND, lens: 'match', street: true, at: (_k, g) => ({cam: landing(g, 1), hero: stand(g.H, g.F, {mood: 'warm', lookDown: -0.15}), other: none(g)})},
 ]}
 
 export const FILMS: Readonly<Record<FilmId, Film>> = {...BRIDGES, ...WON_FILMS, ...TURN_SHOTS, 'last-shot': LAST_SHOT_FILM, ...FIRST_FILMS, 'with-dad': WITH_DAD, 'same-step': SAME_STEP, 'their-first': THEIR_FIRST, 'kick-off': KICK_OFF, 'the-goal': THE_GOAL, 'closing-minutes': CLOSING, 'goal-again': GOAL_AGAIN, 'whistle-won': WHISTLE_WON, 'whistle-lost': WHISTLE_LOST, 'whistle-drew': WHISTLE_DREW, 'cold-open': COLD_OPEN_FILM, 'first-arrival': FIRST_ARRIVAL, opening: OPENING}

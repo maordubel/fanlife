@@ -26,7 +26,7 @@ import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {BRIDGES, bridgeKey, chapterCard, COACH, coachDone, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {openingFilm} from '@/lib/life/hood/arrival'
-import {BIRTH_CLIPS} from '@/lib/life/hood/birthFilm'
+import {BIRTH_CLUBS} from '@/lib/life/hood/birthClubs'
 import {filmLive} from '@/lib/life/hood/film'
 
 const CLUBS = ['hapoel-tel-aviv', 'celtic', 'olympiacos', 'panathinaikos', 'st-pauli', null] as const
@@ -51,7 +51,7 @@ function live(club: string | null, seed: number, check: (s: StoryState, offers: 
 const BASE_YEAR = 2000 - 20 // any year: the card prints what it is given
 describe('the entry · the first scene', () => {
   it('a club opens on its own film, and a club that has none yet opens on the life itself', () => {
-    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe(BIRTH_CLIPS.includes(c ?? 'x') ? 'opening' : null)
+    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe(Object.hasOwn(BIRTH_CLUBS, c ?? 'x') ? 'opening' : null)
     expect(filmLive('opening')).toBe(true)
   })
 

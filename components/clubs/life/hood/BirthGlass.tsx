@@ -1,10 +1,10 @@
 'use client'
-/** LIFE · THE OPENING FILM on the glass: the club's name and the year, tilted and heavy; the lines of a family; black between them (`lib/life/hood/birthFilm.ts` says when). The pictures are `rush-render/birth.ts`, filmed once a club (`scripts/life/film/opening`). */
+/** LIFE · THE OPENING FILM on the glass: the club's name and the year, tilted and heavy; the lines of a family; black between them (`lib/life/hood/birthFilm.ts` says when). The pictures are `rush-render/birth.ts`, live. */
 import {birthDark, birthStart, birthTitles, type BirthShot, type BirthTitle} from '@/lib/life/hood/birthFilm'
 import css from './birth.module.css'
 
 export type BirthWords = Readonly<Record<BirthTitle['k'], string>>
-/** the light, the grain and the black of the picture: laid on it as it is filmed, never in the game */
+/** the light, the grain and the black of the picture: over the film only, never in the game */
 export function BirthGrade({t}: {t: number}) {
   const warm = (['pram', 'scarf', 'walk', 'walk-near', 'ground'] as BirthShot[]).some(s => t >= birthStart(s)) && t < birthStart('stand') ? 'day' : t >= birthStart('stand') && t < birthStart('table') ? 'night' : 'gold'
   return <div className={css.glass}><i className={css.grade} data-grade={warm} aria-hidden="true" /><i className={css.grain} aria-hidden="true" /><i className={css.dark} style={{opacity: birthDark(t)}} aria-hidden="true" /></div>

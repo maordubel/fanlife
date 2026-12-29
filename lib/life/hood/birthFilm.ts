@@ -12,7 +12,7 @@ export type BirthTitle = {k: 'club' | 'born' | 'place' | 'family' | 'arrived' | 
 export const BIRTH_SHOTS: readonly {id: BirthShot; dur: number}[] = [
   {id: 'name', dur: 1.1}, {id: 'cot', dur: 2.6}, {id: 'asleep', dur: 1.8}, {id: 'lane', dur: 2.2}, {id: 'pram', dur: 1.9}, {id: 'scarf', dur: 2.5}, {id: 'walk', dur: 2.3},
   {id: 'walk-near', dur: 1.7}, {id: 'ground', dur: 3.4}, {id: 'stand', dur: 2.6}, {id: 'table', dur: 1.9}, {id: 'window', dur: 3.4},
-  // (not filmed: the game's own street, live. The lens has gone out through his window and comes down on him where the player takes over)
+  // (the game's own street. The lens has gone out through his window and comes down on him where the player takes over)
   {id: 'land', dur: 6.2},
 ]
 export const birthLength = (): number => BIRTH_SHOTS.reduce((n, s) => n + s.dur, 0)
@@ -24,8 +24,8 @@ export function birthAt(t: number): {i: number; id: BirthShot; sec: number; k: n
   return {i, id: s.id, sec, k: sec / s.dur, dur: s.dur}
 }
 const S = birthStart
-/** how much of the film is the clip: the rest is the game itself */
-export const birthClipEnd = (): number => S('land')
+/** how much of the film is played on its own set: the rest is the game itself */
+export const birthSetEnd = (): number => S('land')
 export const BIRTH_TITLES: readonly BirthTitle[] = [
   {k: 'club', from: 0, to: 1.15, as: 'huge'}, {k: 'born', from: 0.35, to: S('cot') + 0.8, as: 'year'}, {k: 'place', from: S('cot') + 1, to: S('lane') - 0.2, as: 'top'},
   {k: 'family', from: S('lane') + 0.15, to: S('pram') - 0.05, as: 'line'}, {k: 'arrived', from: S('pram') + 0.2, to: S('scarf') - 0.1, as: 'top'}, {k: 'already', from: S('scarf') + 0.3, to: S('walk-near'), as: 'line'},
@@ -40,9 +40,10 @@ export function birthDark(t: number): number {
 }
 /** the evening light in the glass (0 … 1): it fills the picture as the lens goes out through the window, and the city is under it as it clears */
 export function birthLight(t: number): number { const u = t - S('land'), q = u < 0 ? 1 + u / 0.75 : 1 - u / 1.15, k = Math.max(0, Math.min(1, q)); return k * k * (3 - 2 * k) }
-/** the clubs whose film is filmed (`scripts/life/film/opening/render.mjs`), a tall and a wide one each. A club that is not here opens its lives without one */
-export const BIRTH_CLIPS: readonly string[] = ['hapoel-tel-aviv', 'panathinaikos']
-export const birthClip = (club: string, tall: boolean): {src: string; still: string} => { const f = `/life/film/opening/${club}-${tall ? 'tall' : 'wide'}`; return {src: `${f}.mp4`, still: `${f}.jpg`} }
+/** the street begins to come back to the card here: what is left of the film stands in a dark stand and one room */
+export const birthBack = (): number => S('stand') + 0.2
+/** the first second of the film waits this long for its set, and no longer: the life then opens without it */
+export const BIRTH_WAIT = 25
 /** the owner's own track under it: from its sixth second, so its drums come in on the cut into the stand; it is let go over the last words */
 export const BIRTH_TRACK = 'steps-to-the-terrace' as const
 export const birthScore = (t: number): {track: typeof BIRTH_TRACK; from: number; level: number} | null => { const end = birthLength(); return t < 0 || t >= end ? null : {track: BIRTH_TRACK, from: 6, level: +(0.9 * Math.min(1, 0.25 + t / 0.8, Math.max(0.03, (end - t) / 3.4))).toFixed(2)} }

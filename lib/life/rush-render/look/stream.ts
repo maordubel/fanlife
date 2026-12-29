@@ -94,6 +94,8 @@ export const ceilingFor = (phone: boolean, hurt: boolean, memory?: number): numb
 /** when a place asks for more than the ceiling, what is farther than this (m) is asked at the sharpness it would have were it as
  *  much farther again: the farthest give first and most, and what he stands beside keeps all of its own */
 const REACH = [Infinity, 160, 120, 90, 70, 55, 42, 32, 24, 18, 13, 9, 6, 4] as const
+/** bytes after which a frame sends no second picture */
+const PLENTY = 4 * 1048576
 /** seconds a picture is larger than it need be before it is sent smaller (a step back and forth is not a reason) */
 const CALM = 5
 
@@ -119,6 +121,7 @@ export type Stream = {
   off(t: THREE.Texture): void; reset(): void
   /** the nearest things that are still softer than they should be */ soft(metres: number): number
   /** the card fell: from now on it holds no more than this */ hold(ceiling: number): void
+  /** somebody else needs room beside it for a while: no more than this until it is said again (`Infinity`: all its own once more) */ lend(ceiling: number): void
   bytes(): number; stats(): {mb: number; want: number; less: number; owed: number; store: number}
 }
 
@@ -126,7 +129,7 @@ export function pictureStream(d: StreamDeps): Stream {
   const rows = new Map<object, Row>()
   /** what is owed, the nearest first */
   let queue: Row[] = []
-  let top = d.ceiling, turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
+  let most = d.ceiling, top = most, lent = Infinity, turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
   const sizeOf = (t: THREE.Texture): [number, number] | null => { const own = t.userData.size as [number, number] | undefined; if (own) return own; const i = t.image as {width?: number; height?: number; naturalWidth?: number; naturalHeight?: number} | null; const w = i?.naturalWidth || i?.width, h = i?.naturalHeight || i?.height; return w && h ? [w, h] : null }
   const first = (r: Row) => r.t.values().next().value as THREE.Texture
   /** the sizes this picture may stand at, largest first; null: it has one size only (painted by the game, or small) */
@@ -192,17 +195,18 @@ export function pictureStream(d: StreamDeps): Stream {
       turn++
     },
     step(now, many = 2) {
-      let n = many
+      let n = many, sent = 0
       queue = queue.filter(r => {
         const at = goal(r, less); if (!r.now || !r.t.size || !at || at === r.now) return false
-        if (n <= 0) return true
+        // (two of the largest in one frame were 68 MB on a computer: phone gate, 29.12.2026)
+        if (n <= 0 || sent > PLENTY) return true
         if (at < r.now && !less && !(r.over && now - r.over > CALM)) return true
         // (what does not fit waits for the room the others give)
         if (at > r.now && fits(r, at) !== at) return true
         const p = packOf(first(r))
         // a smaller copy may have been let go too: it is read again
         if (p && !has(p, at)) { bring(p, now); return true }
-        n--; send(r, at); return false
+        n--; sent += weigh(first(r), at); send(r, at); return false
       })
     },
     put(t) {
@@ -235,7 +239,8 @@ export function pictureStream(d: StreamDeps): Stream {
     off(t) { const r = rows.get(t.source); if (!r) return; r.t.delete(t); if (!r.t.size) rows.delete(t.source); else if (!up(r)) { used -= r.now ? weigh(first(r), r.now) : 0; r.now = 0 } },
     reset() { for (const r of rows.values()) { r.now = 0; r.over = 0 } queue = []; used = 0 },
     soft: m => queue.reduce((n, r) => n + (r.far <= m && r.now < goal(r, less) ? 1 : 0), 0),
-    hold(ceiling) { top = Math.min(top, ceiling) },
+    hold(ceiling) { most = Math.min(most, ceiling); top = Math.min(most, lent) },
+    lend(ceiling) { lent = ceiling; top = Math.min(most, lent) },
     bytes: () => [...rows.values()].reduce((n, r) => n + (up(r) ? weigh(first(r), r.now || 0) : 0), 0),
     stats() { let owed = 0; for (const r of rows.values()) if (r.now && goal(r, less) > r.now) owed++; return {mb: Math.round(this.bytes() / 1048576), want: Math.round(wanted / 1048576), less, owed, store: Math.round(storeBytes() / 1048576)} },
   }

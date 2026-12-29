@@ -27,8 +27,9 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   // how far a thing of one metre's radius is drawn; bigger things proportionally farther
   const REACH = lite ? 44 : 110, MIRROR = lite ? 6 : 30, SMALL = 2.6
   const v = new THREE.Vector3(), sc = new THREE.Vector3(), eyeAt = new THREE.Vector3()
-  let cursor = 0
+  let cursor = 0, /** the lens has a place */ looked = false
   function scan() {
+    const had = items.length
     scene.traverse(o => {
       const m = o as THREE.Mesh & {isInstancedMesh?: boolean; isSkinnedMesh?: boolean}
       if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || seen.has(o) || !m.geometry) return
@@ -46,17 +47,16 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
       if (!(r > 0) || r > SMALL) return
       items.push({o, c, r: Math.max(0.35, r), near: true, held: false})
     })
+    // (what has just come is judged at once: a town's worth of it stood in the picture until its turn came, 1,362 draws where the street has 340; phone gate, 29.12.2026)
+    if (looked) for (let i = had; i < items.length; i++) judge(items[i]!)
   }
+  const judge = (it: Item) => { const reach = REACH * it.r, near = dist2(it) < reach * reach; if (near !== it.near) { it.near = near; if (near) it.o.layers.enable(0); else it.o.layers.mask = FAR } }
   const dist2 = (it: Item) => { v.copy(it.c).applyMatrix4(it.o.matrixWorld).sub(eyeAt); v.y = 0; return v.lengthSq() }
   function update(eye: THREE.Vector3) {
     // (the lens jumped: a cut to a place ends on its door, and a hundred and sixty a frame brought it back half a second late)
-    const jump = eyeAt.distanceToSquared(eye) > 64; eyeAt.copy(eye)
+    const jump = eyeAt.distanceToSquared(eye) > 64; eyeAt.copy(eye); looked = true
     const n = jump ? items.length : Math.min(items.length, 160)
-    for (let k = 0; k < n; k++) {
-      const it = items[cursor++ % items.length]!, reach = REACH * it.r
-      const near = dist2(it) < reach * reach
-      if (near !== it.near) { it.near = near; if (near) it.o.layers.enable(0); else it.o.layers.mask = FAR }
-    }
+    for (let k = 0; k < n; k++) judge(items[cursor++ % items.length]!)
   }
   function mirror(on: boolean) {
     if (on) { for (const it of items) { if (!it.near) continue; const reach = MIRROR * it.r; if (dist2(it) > reach * reach) { it.held = true; it.o.layers.mask = FAR } } }

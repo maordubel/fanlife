@@ -1,6 +1,6 @@
 /**
  * LIFE · THE OPENING FILM, the pictures (timeline and words: `lib/life/hood/birthFilm.ts`). A set of its own, drawn by the
- * game's renderer while the city is still on its way behind it: a room in the low sun, a lane down to the sea, a pram, an old
+ * game's renderer on the card the street has given back (`birthLive.ts`): a room in the low sun, a lane down to the sea, a pram, an old
  * street, the club's own measured ground, a stand at night. The people are the game's people, the fronts are the city kit's,
  * the cars the fleet's. Whatever is the club's (colours, crest, ground, town) comes in `BirthFacts`: no club is written here.
  */
@@ -45,7 +45,7 @@ const ONE = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const wob = (n: number) => { const h = Math.sin(n * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const NAVY = '#24375f', CREAM = '#efe8da'
 
-export type BirthFilm = {scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** everything the first pictures need is here */ ready: Promise<void>; /** every set is here */ whole: Promise<void>; frame(t: number, dt: number, aspect: number): void; /** the picture's exposure at this moment */ exposure(): number; dispose(): void}
+export type BirthFilm = {scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** everything the first pictures need is here */ ready: Promise<void>; /** every set is here */ whole: Promise<void>; frame(t: number, dt: number, aspect: number): void; /** the picture's exposure at this moment */ exposure(): number; /** the sets a shot is played on, and all of them */ setsOf(id: BirthShot): readonly THREE.Group[]; sets(): readonly THREE.Group[]; dispose(): void}
 
 export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boolean; banned?: (hex: string) => boolean}): BirthFilm {
   const f = o.facts, lite = !!o.lite, banned = o.banned ?? (() => false), own: {dispose(): void}[] = []; let gone = false
@@ -321,6 +321,6 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
     for (const [fig, p] of acted) for (let i = 0; i < (cut ? 14 : 1); i++) pose(fig, p, t + (cut ? (i - 14) * 0.05 : 0), cut ? 0.05 : dt)
     troupe.update(cam.position, null, undefined, cam); kit.update(cam.position); kit2.update(cam.position); for (const x of more) x.update(cam.position); if (street.visible) { fleet.begin(); fleet.update(cam) }
   }
-  return {scene, cam, ready, whole, frame, exposure: () => exp, dispose() { gone = true; troupe.dispose(); for (const x of own.reverse()) x.dispose(); scene.clear() }}
+  return {scene, cam, ready, whole, frame, exposure: () => exp, setsOf: id => sets[id] ?? [], sets: () => groups, dispose() { gone = true; troupe.dispose(); for (const x of own.reverse()) x.dispose(); scene.clear() }}
 }
 export const BIRTH_IDS = BIRTH_SHOTS.map(s => s.id)
