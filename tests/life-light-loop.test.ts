@@ -59,4 +59,8 @@ describe('a computer opens like a phone does', () => {
     expect(s).toMatch(/if \(deskHood\) void joinLater\(await spreadCompile\(/)
   })
   it('its first picture goes to the card in portions behind the loading', () => { expect(s).toMatch(/deskHood && first && !away[\s\S]{0,200}lay\.lay\(null/) })
+  it('on a phone what people wear goes up in portions as well, never all of it in the frame that first draws them', () => {
+    expect(s).toMatch(/worn = crowdOwes\(\); n \+= worn\s+if \(n > BREATH && \(jump \|\| worn > BREATH/)
+    expect(s).toMatch(/while \(wornDue\.length\)[\s\S]{0,200}PORTION\.bytes/)
+  })
 })

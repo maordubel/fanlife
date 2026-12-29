@@ -9,6 +9,7 @@
 1. **The lamps are one loop** (`rush-render/look/lightLoop.ts`), and a lamp that gives the pixel nothing is passed over. The picture is the same picture. A small lamp of the game never casts a shadow map.
 2. **A computer gets its programs by the handful, nearest first**, and its loading ends after `DESK_COMPILE_MS` at the latest. What is not ready waits off the camera and joins when it is (`joinLater`); the film never waits for it.
 3. **A computer's first picture goes up in portions too** (`layIn.ts`), behind the loading.
+3b. **What people wear goes up in portions too** on a phone: whoever comes into the street is counted before the frame that draws him, and nobody draws the street twice in one frame.
 4. **The shapes of a face are half floats and the page keeps no copy** (`look/morphCard.ts`).
 5. **Nothing reads the picture back and waits for it while he plays.** What has to be read is asked for now and picked up later (`hood/glassProbe.ts`).
 6. **A card taken in the last portions of the loading is waited for behind the loading card** (reports of 29.12.2026), and the gate takes it there too (`hapoel-card-taken-late`).
