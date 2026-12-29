@@ -3,10 +3,10 @@ import {describe, expect, it} from 'vitest'
 import city from '@/public/life/city/hapoel-tel-aviv.json'
 import {openCourt, type District} from '@/lib/life/hood/district/build'
 import {inWall} from '@/lib/life/hood/district/clear'
-import {onRoad} from '@/lib/life/hood/district/footprints'
+import {addSolids, onRoad, solidAt, treeAt} from '@/lib/life/hood/district/footprints'
 import {courtDraws, courtKit, inCourt, worksCourt, worksKit, worksWall, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {sightAt, sightsOf} from '@/lib/life/hood/district/sights'
-import {hatehiyaRow} from '@/lib/life/hood/district/streetTrees'
+import {HATEHIYA_ROW, hatehiyaRow} from '@/lib/life/hood/district/streetTrees'
 import {hoodWord} from '@/lib/life/hood/words'
 import {workshopFront} from '@/lib/life/rush-render/look/cityFronts'
 import {bowlRound, CAT_PLACES, courtCoats} from '@/lib/life/rush-render/look/courtCats'
@@ -20,7 +20,7 @@ describe('LIFE · Har-Tov, HaTehiya 14 (rule life-hartov-front)', () => {
     expect(works.kind).toBe('industrial'); expect(wall.nz).toBeGreaterThan(0.9); expect(wall.L).toBeGreaterThan(65)
     expect(court.wide).toBeCloseTo(HARTOV.w, 0); expect(court.deep).toBeCloseTo(HARTOV.d, 0)
     // from the road before the gate to the door nothing stands in his way: no wall, no post, no car
-    const {solids, cars} = courtKit(court, 2026), stop = [...solids.map(q => ({x: q.x, z: q.z, ry: Math.atan2(wall.nx, wall.nz), hw: q.w / 2, hl: q.l / 2})), ...cars.map(q => ({...q, hw: 0.98, hl: 2.32}))]
+    const {solids, later, cars} = courtKit(court), stop = [...solids, ...later].map(q => ({x: q.x, z: q.z, ry: Math.atan2(wall.nx, wall.nz), hw: q.w / 2, hl: q.l / 2})).concat(cars.map(q => ({...q, hw: 0.98, hl: 2.32})))
     for (let y = -2; y <= court.deep - 0.8; y += 0.5) { const q = inCourt(court, y < 9 ? court.wide / 2 : WORKS.door, y); expect(inWall([works], foot(q))).toBe(false); for (const s of stop) expect(Math.hypot(s.x - q.x, s.z - q.z)).toBeGreaterThan(Math.min(1.5, Math.hypot(s.hw, s.hl))) }
     expect(inWall([works], foot(inCourt(court, WORKS.door, court.deep + 0.6)))).toBe(true); expect([3, 5, 7].some(o => !!onRoad(d, inCourt(court, 7, -o).x, inCourt(court, 7, -o).z, 0))).toBe(true)
     for (const c of cars) expect(inWall([works], {...c, hw: 0.98, hl: 2.32})).toBe(false)
@@ -37,11 +37,17 @@ describe('LIFE · Har-Tov, HaTehiya 14 (rule life-hartov-front)', () => {
   })
   it('hangs the blue board until 2010 and the red and white one after it (owner, 29.12.2026)', () => {
     expect([1978, 1999, 2010].map(boardOf)).toEqual(['sign-old', 'sign-old', 'sign-old']); expect([2011, 2026].map(boardOf)).toEqual(['sign-new', 'sign-new'])
-    expect(courtKit(court, 2010).solids.length).toBeLessThan(courtKit(court, 2011).solids.length)
+  })
+  it('changes while he grows up in the one street: what comes later is solid only once it is there', () => {
+    let year = 1987; const live = () => year >= WORKS.board, here = {...d, trees: []} as District, q = courtKit(court).later[1]!
+    addSolids(here, [{x: q.x, z: q.z, r: 0.6, live}]); expect(solidAt(here, q.x, q.z)).toBeNull(); expect(treeAt(here, q.x, q.z)).toBe(false)
+    year = 2015; expect(solidAt(here, q.x, q.z)).not.toBeNull(); expect(treeAt(here, q.x, q.z)).toBe(true)
+    // the street is handed the year it is now, never the year it was built in
+    const src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8'); expect(src).toMatch(/createHartov\(\{[^\n]*year: \(\) => yearOf\(x\)/); expect(src).toMatch(/yearOf = [^\n]*x\.yearNow\?\.\(\) \?\? x\.year/)
   })
   it('has three cats by their bowls in every year, never the same three for long (owner, 29.12.2026)', () => {
     for (let y = 1965; y < 2032; y++) { const now = courtCoats(y); expect(new Set(now).size).toBe(3); expect(courtCoats(y + 12)).not.toEqual(now); expect(courtCoats(y + 1).filter((c, i) => c !== now[i]).length).toBeLessThan(2) }
-    for (const p of CAT_PLACES) { const q = inCourt(court, p.x, p.y); expect(inWall([works], foot(q, 0.2))).toBe(false); for (const c of courtKit(court, 2026).cars) expect(Math.hypot(c.x - q.x, c.z - q.z)).toBeGreaterThan(3) }
+    for (const p of CAT_PLACES) { const q = inCourt(court, p.x, p.y); expect(inWall([works], foot(q, 0.2))).toBe(false); for (const c of courtKit(court).cars) expect(Math.hypot(c.x - q.x, c.z - q.z)).toBeGreaterThan(3) }
     let k = 0; for (let t = 0; t < 80; t += 0.05) { const r = bowlRound(t, 1.02); expect(Math.abs(r.k - k)).toBeLessThan(0.05); k = r.k }
   })
   it('is named once to whoever stands in the court, in his own language, wherever the plan is moved to', () => {
@@ -53,7 +59,7 @@ describe('LIFE · Har-Tov, HaTehiya 14 (rule life-hartov-front)', () => {
     expect(sightsOf({club: 'panathinaikos', route: [{x: 0, z: 0}, {x: 1, z: 0}], streets: [], rooms: []} as never).some(q => q.id === 'hartov')).toBe(false)
   })
   it('has the row of trees of the air photograph on its street, from the year it was planted, and none in the gate', () => {
-    const row = hatehiyaRow(d, 2023); expect(hatehiyaRow(d, 2014)).toHaveLength(0); expect(row.length).toBeGreaterThan(5)
+    const row = hatehiyaRow(d); expect(HATEHIYA_ROW.from).toBe(2019); expect(hatehiyaRow({...d, club: 'panathinaikos'})).toHaveLength(0); expect(row.length).toBeGreaterThan(5)
     for (const t of row) { const out = (t.x - wall.a.x) * wall.nx + (t.z - wall.a.z) * wall.nz; expect(out).toBeGreaterThan(1.8); expect(out).toBeLessThan(3); expect(Math.hypot(t.x - inCourt(court, 7, 0).x, t.z - inCourt(court, 7, 0).z)).toBeGreaterThan(4) }
   })
   it('stands in a quarter of garages: no home with shutters and flower pots by the works, and garage things by the walls', () => {

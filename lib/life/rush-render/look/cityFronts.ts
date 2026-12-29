@@ -13,7 +13,7 @@ const BASE = /^(?:t_|g_|s_|r_|a_(?!tent|ret))/, BASE2 = new Set(['t_bal2', 't_ro
 export const sheetOf = (p: Put): {u: number; v: number} => (p.cell ? {u: p.u - (p.cell[0] + (BASE2.has(p.m) ? 1 : 0.5)) * BAY, v: p.v - p.cell[1] * STOREY} : {u: p.u, v: p.v})
 
 /** a placed piece: `m` its name in the kit, standing at x, y, z, facing `ry` (its +z), stretched sx along the wall and sy up */
-export type Put = {m: string; x: number; y: number; z: number; ry: number; sx: number; sy: number; flip?: boolean
+export type Put = {/** a loose piece that comes to the street later in his life: laid only once it is there */ when?: () => boolean; m: string; x: number; y: number; z: number; ry: number; sx: number; sy: number; flip?: boolean
   /** the plaster's colour, the paint of its shutters, doors and frames */ wall: string; paint: string
   /** how much of the plaster has gone, 0–1 */ wear: number
   /** metres along the front and up it, so the plaster runs on from bay to bay */ u: number; v: number

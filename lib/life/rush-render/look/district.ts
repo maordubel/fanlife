@@ -49,8 +49,8 @@ import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} fro
 import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
-import {addSolids, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
-import {kerbDraws, streetTrees, hatehiyaRow, trunkSolids} from '@/lib/life/hood/district/streetTrees'
+import {addSolids, type Solid, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {kerbDraws, streetTrees, hatehiyaRow, HATEHIYA_ROW, trunkSolids} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
@@ -227,7 +227,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5})
     // a tree was there before the bench: nothing is set down on a trunk (seen in Athens: a trunk up through a café table)
     if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18})
-    if (LAID) for (const t of hatehiyaRow(d, x.year ?? 0)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
+    if (LAID) for (const t of hatehiyaRow(d)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -352,7 +352,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
   /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
-  const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: x.year ?? 2026, lite: x.lite, keep, send: x.sendPictures}) : null
+  const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures}) : null
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -656,9 +656,11 @@ const BODY_R = 0.26
 /** what already stands on the pilots' street while it is laid (hood/district/clear.ts); null: another club's, as it was */
 let LAID: Laid | null = null, WALLS: {p: V[]}[] = []
 const EARLY: ReadonlySet<ThingUse> = new Set(['bench', 'stop', 'cafe', 'tavli', 'cat', 'payphone', 'garage'])
-let SOLIDS: {x: number; z: number; r: number}[] | null = null
+let SOLIDS: Solid[] | null = null
 /** single-part street things that never stand on the asphalt (checked against the district being dressed) */
 const KERBSIDE = new Set(['district-bin', 'district-bench', 'district-poster-pillar', 'district-promenade-totem'])
+/** the year it is in the story, for what changes while he grows up in the one street */
+const yearOf = (x: Pick<DistrictCtx, 'year' | 'yearNow'>) => x.yearNow?.() ?? x.year ?? 2026
 let DISTRICT: District | null = null
 /** the real cars and things of the district being dressed (one is dressed at a time) */
 let FLEET: Fleet, THINGS: StreetThings
@@ -666,7 +668,7 @@ let FLEET: Fleet, THINGS: StreetThings
 const byPlace = (q: V, k = 0) => Math.abs(Math.sin(q.x * 12.9898 + q.z * 78.233 + k * 37.719) * 43758.5453) % 1
 const BB = new THREE.Box3(), UNIT_BOX = new THREE.BoxGeometry(1, 1, 1)
 /** an instance's footprint as a row of circles along its longer side (a bench, a parked car, a wall to sit on) */
-function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
+function solidsOf(g: THREE.BufferGeometry, list: Put[], live?: () => boolean) {
   if (!SOLIDS) return
   if (!g.boundingBox) g.computeBoundingBox()
   BB.copy(g.boundingBox!)
@@ -678,7 +680,7 @@ function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
     const along = hx >= hz ? 'x' : 'z', long = Math.max(hx, hz), r = Math.min(hx, hz), n = Math.max(1, Math.ceil((long - r) / Math.max(0.2, r)) + 1)
     for (let k = 0; k < n; k++) {
       const u = n === 1 ? 0 : -(long - r) + 2 * (long - r) * k / (n - 1), lx = cx + (along === 'x' ? u : 0), lz = cz + (along === 'z' ? u : 0)
-      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R})
+      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R, live})
     }
   }
 }
@@ -917,13 +919,13 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   for (let k = kerbDraws(d, x.town); k > 0; k--) rnd()
   // the neighbourhood court's own (places/court.ts): the same Blender trees, on its lot; without the kit look/court.ts draws them
   if (x.pieces && x.groves) x.pieces(x.groves.map(t => ({m: t.palm ? 'tree_palm' : 'tree_young', x: t.x, y: 0, z: t.z, ry: t.x * 6.28, sx: t.k ?? (t.palm ? 0.72 : 0.8), sy: t.k ?? (t.palm ? 0.72 : 0.8), wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0})))
-  // (the row before the works opposite the ground stands from its own year: solid here, the walk's list holds no year)
-  const row = hatehiyaRow(d, x.year ?? 0); SOLIDS?.push(...trunkSolids(row))
+  // (the row before the works opposite the ground is planted when he is grown: drawn and solid from its own year, its places kept free before)
+  const planted = () => yearOf(x) >= HATEHIYA_ROW.from, row = x.pieces || planted() ? hatehiyaRow(d) : [], young = new Set(row); SOLIDS?.push(...trunkSolids(row).map(t => ({...t, live: planted})))
   for (const t of [...streetTrees(d, x.lots, x.town), ...row]) {
     // Blender's trees where the kit stands: a forked trunk and a crown of leaves, not a ball (scripts/life/blender/city/geo.py)
     if (x.pieces) {
       const m = t.kind === 'palm' ? 'tree_palm' : t.kind === 'orange' ? 'tree_young' : t.k < 0.8 ? 'tree_young' : 'tree_ficus', s = t.kind === 'palm' ? t.k / 9 : t.kind === 'orange' ? 0.95 : Math.min(1.15, 0.86 * t.k)
-      x.pieces([{m, x: t.x, y: 0, z: t.z, ry: (t.u ?? t.x) * 6.28, sx: s, sy: s, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}])
+      x.pieces([{when: young.has(t) ? planted : undefined, m, x: t.x, y: 0, z: t.z, ry: (t.u ?? t.x) * 6.28, sx: s, sy: s, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}])
       if (t.kind === 'orange') white.push({x: t.x, y: 0.5, z: t.z, sx: 1, sy: 1, sz: 1}); if (t.pole) greenPoles.push({x: t.pole.x, y: 3.2, z: t.pole.z}); continue
     }
     if (t.kind === 'palm') palm(t.x, t.z, t.k)
@@ -2281,8 +2283,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
     }
   }
   // the court on HaTehiya (hatehiya.ts): its posts and tubs are solid, and two of its people's cars stand in it
-  const court = worksCourt(d), inside = court ? courtKit(court, x.year ?? 2026) : null
-  if (court && inside) solidsOf(UNIT_BOX, inside.solids.map(q => ({x: q.x, y: 0.5, z: q.z, ry: Math.atan2(court.wall.nx, court.wall.nz), sx: q.w, sz: q.l})))
+  const court = worksCourt(d), inside = court ? courtKit(court) : null
+  if (court && inside) for (const [list, live] of [[inside.solids, undefined], [inside.later, () => yearOf(x) >= WORKS.board]] as const) solidsOf(UNIT_BOX, list.map(q => ({x: q.x, y: 0.5, z: q.z, ry: Math.atan2(court.wall.nx, court.wall.nz), sx: q.w, sz: q.l})), live)
   for (const q of inside?.cars ?? []) {
     const len = old ? 4.1 : 4.4, foot = {x: q.x, z: q.z, ry: q.ry, hw: 0.98, hl: 2.32}; if (inWall(WALLS, foot, 0.05) || LAID?.taken(foot, 0.05)) continue
     LAID?.add(foot); bodies[Math.floor(byPlace(q) * paints.length)]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})

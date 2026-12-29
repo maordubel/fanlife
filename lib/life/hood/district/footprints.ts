@@ -141,7 +141,7 @@ export function kerbside(d: District, x: number, z: number, reach = 3, pad = 0.4
 }
 
 /* ───────────── nature: a garden is walked across, a tree is walked round (owner, 18.12.2026) ───────────── */
-type Nature = {trees: Map<number, {x: number; z: number; r: number}[]>; green: Map<number, V[][]>}
+type Nature = {trees: Map<number, Solid[]>; green: Map<number, V[][]>}
 const natures = new WeakMap<District, Nature>()
 const WALKED_GREEN = new Set(['park', 'playground', 'beach'])
 export function prepareNature(d: District) {
@@ -156,15 +156,16 @@ export function prepareNature(d: District) {
   }
   natures.set(d, {trees, green})
 }
+export type Solid = {x: number; z: number; r: number; /** what comes to the street later in his life is solid only once it is there */ live?: () => boolean}
 /** the street's furniture, solid as a trunk is (owner, 19.12.2026: "no walking through things"): what look/district.ts
  *  draws at body height (palms, lamps, benches, bins, kiosks, parked cars) as circles, a body's width already added. A
  *  door stays free: nothing within 2.5 m of a room's door is solid, so every way in stays open. */
-export function addSolids(d: District, list: readonly {x: number; z: number; r: number}[]) {
+export function addSolids(d: District, list: readonly Solid[]) {
   let n = natures.get(d); if (!n) { n = {trees: new Map(), green: new Map()}; natures.set(d, n) }
   const doors = (d.rooms ?? []).map(r => r.door).filter(Boolean) as V[]
   for (const t of list) {
     if (doors.some(q => Math.hypot(q.x - t.x, q.z - t.z) < 2.5 + t.r)) continue
-    const k = cell(t.x) * 65536 + cell(t.z), b = n.trees.get(k), row = {x: t.x, z: t.z, r: t.r}
+    const k = cell(t.x) * 65536 + cell(t.z), b = n.trees.get(k), row: Solid = t.live ? {x: t.x, z: t.z, r: t.r, live: t.live} : {x: t.x, z: t.z, r: t.r}
     if (b) b.push(row); else n.trees.set(k, [row])
   }
 }
@@ -172,7 +173,7 @@ export function addSolids(d: District, list: readonly {x: number; z: number; r: 
 export function solidAt(d: District, x: number, z: number): {x: number; z: number; r: number} | null {
   const n = natures.get(d); if (!n) return null
   for (let i = cell(x - 1); i <= cell(x + 1); i++) for (let j = cell(z - 1); j <= cell(z + 1); j++) {
-    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r) return t }
+    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r && (!t.live || t.live())) return t }
   }
   return null
 }
@@ -180,7 +181,7 @@ export function solidAt(d: District, x: number, z: number): {x: number; z: numbe
 export function treeAt(d: District, x: number, z: number): boolean {
   const n = natures.get(d); if (!n) return false
   for (let i = cell(x - 1); i <= cell(x + 1); i++) for (let j = cell(z - 1); j <= cell(z + 1); j++) {
-    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r) return true }
+    for (const t of n.trees.get(i * 65536 + j) ?? []) { const dx = x - t.x, dz = z - t.z; if (dx * dx + dz * dz < t.r * t.r && (!t.live || t.live())) return true }
   }
   return false
 }

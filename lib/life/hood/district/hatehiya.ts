@@ -40,12 +40,12 @@ export function courtDraws(c: WorksCourt, a: V, e: V): boolean {
   const q = {x: (a.x + e.x) / 2, z: (a.z + e.z) / 2}, w = c.wall, tx = (w.e.x - w.a.x) / w.L, tz = (w.e.z - w.a.z) / w.L, t = (q.x - w.a.x) * tx + (q.z - w.a.z) * tz, y = (w.a.x - q.x) * w.nx + (w.a.z - q.z) * w.nz
   return Math.abs(y) < 0.4 && t > 0 && t < w.L || t > c.from - 0.4 && t < c.from + c.wide + 0.4 && y > 0 && y < c.deep + 0.4
 }
-/** what a body meets in the court (its posts, the shed, today's tubs), and the cars that stand there */
-export function courtKit(c: WorksCourt, year: number): {solids: {x: number; z: number; w: number; l: number}[]; cars: {x: number; z: number; ry: number}[]} {
+/** what a body meets in the court (its posts, the bowls' corner stays free), what it meets there from the new board's year on (`later`: the shed, the tubs), and the cars */
+export function courtKit(c: WorksCourt): {later: {x: number; z: number; w: number; l: number}[]; solids: {x: number; z: number; w: number; l: number}[]; cars: {x: number; z: number; ry: number}[]} {
   const at = (x: number, y: number, w: number, l: number) => ({...inCourt(c, x, y), w, l}), W = c.wide, out = Math.atan2(c.wall.nx, c.wall.nz)
   const posts = [0.18, W / 3, 2 * W / 3, W - 0.18].map(x => at(x, -0.05 + 0.1, 0.36, 0.38)), inner = [W / 3, 2 * W / 3].flatMap(x => [at(x, 3.3, 0.4, 0.4), at(x, 6.33, 0.4, 0.4)])
-  const now = year >= WORKS.board ? [at(1.8, 9.2, 3, 0.6), at(10.75, 13, 1, 1), at(12.2, 12.6, 1, 1), at(12.65, 14, 2.1, 1.6)] : []
-  return {solids: [...posts, ...inner, ...now], cars: [{...inCourt(c, W - 1.5, 3), ry: out}, {...inCourt(c, W - 1.75, 8.7), ry: out + 0.05}]}
+  const later = [at(1.8, 9.2, 3, 0.6), at(10.75, 13, 1, 1), at(12.2, 12.6, 1, 1), at(12.65, 14, 2.1, 1.6)]
+  return {later, solids: [...posts, ...inner], cars: [{...inCourt(c, W - 1.5, 3), ry: out}, {...inCourt(c, W - 1.75, 8.7), ry: out + 0.05}]}
 }
 
 /**
