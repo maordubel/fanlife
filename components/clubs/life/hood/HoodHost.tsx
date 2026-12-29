@@ -104,7 +104,7 @@ import {bringMax, ADOPT_AGE, ADOPT_MAX, adopt, adoptedCount} from '@/lib/life/ho
 import {petLine, petLineFlag} from '@/lib/life/hood/petMind'
 import {TAP, isTap, pathTo, touched, type Touchable} from '@/lib/life/hood/touch'
 import {fixtureUse, usable} from '@/lib/life/hood/places/fixtures'
-import {DEFAULT_HUD, denyFor, greetingKey, overFace, promptAt, readHud, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
+import {DEFAULT_HUD, denyFor, greetingKey, overFace, promptAt, readHud, rectsMeet, scrimNow, scrimPct, TEXT_SCALE, writeHud, type HudPrefs} from '@/lib/life/hood/hud'
 import {measureUnder} from './glassProbe'
 import {wearLivery} from '@/lib/club-livery'
 import {Talk, type Said} from './Talk'
@@ -282,7 +282,7 @@ import {SWAP_WALL} from '@/lib/life/hood/acts3d/swap'
 import {SHELTER_SHIFT} from '@/lib/life/hood/acts3d/shelter'
 import {PrideShare, PrideTable} from './PrideTable'
 import {codeOf, friendsOf, tableLife, linkOf, myId, part, prideOf, STOOD_FLAG, tableOf} from '@/lib/life/hood/prideTable'
-import {cardBus} from './card/bus'
+import {cardBus, useHoldLane} from './card/bus'
 import {DisplayDesk, DisplayShare, clubDye, hangDisplay, type Bench as DisplayBench} from './DisplayDesk'
 import {drawsFirst, SHOWS_IT} from '@/lib/life/hood/story/display'
 import {lightOf, potsOf} from '@/lib/life/hood/studio'
@@ -1098,6 +1098,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** an act open in the street (acts3d) or on its card keeps the screen 'playing': the street's own openings ask this too, never only the screen
    *  (playtest 20.12.2026: at the pitch, the place's conversation took the screen from a mini-game half a second after it opened) */
   const actOpen = useRef(false); actOpen.current = !!askedAct || shareUp
+  useHoldLane(!!playAct) // (a game and its films have the glass to themselves: the small cards wait, as they do for every film)
   /**
    * THE CALL (story/call.ts, rule life-the-story-calls): the moment of a game has come in the script, and somebody in it
    * asks him. `asked`: the question is on the glass; `at`: when it may be put (the street's clock; the line before it is said
@@ -3060,15 +3061,17 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             // the set (or the counter) shows what the clock has reached, and nothing before it
             const Lt = liveFor(tv), evs = liveDue(Lt.tl, Lt.sent, liveSec(Lt, sim.t))
             if (evs.length) { Lt.sent += evs.length; sayLive(Lt, evs, wk ? 'work' : 'tv') } } }
+        // (what the street tells him waits while a game or a film is in front of him: its picture is its own, and the news keeps)
+        const quiet = scr === 'playing' && !playRef.current.plan && !actOpen.current && !filmRef.current
         // after a loss (gesture.ts): the next time he stands in the living room, Dad has left the radio on
-        if (fno % 30 === 15 && scr === 'playing' && !playRef.current.plan && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags})
+        if (fno % 30 === 15 && quiet && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags})
           if (cm) { setBeats([{k: 'gesture', id: 'after-loss', mission: cm}]); go({t: 'story'}) } }
         // his dream (dream.ts): a mark he has reached is said to him once, in the street, when nothing else is being said
-        if (fno % 90 === 45 && scr === 'playing' && !playRef.current.plan) { const cur = playRef.current.state, nw = dreamNews(cur as DreamLife)
+        if (fno % 90 === 45 && quiet) { const cur = playRef.current.state, nw = dreamNews(cur as DreamLife)
           if (nw) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [dreamSaid(nw.id, nw.mark)]: true}}}); cue('objective'); showBanner('major', hoodWord('hood.dream.mark', {n: String(nw.mark)}), hoodWord(`hood.dream.${nw.id}.${nw.mark}`)); window.setTimeout(persist, 0) } }
         // from a friend (matchday.ts): a goal of a night he lived and never saw, heard or caught on the radio is told him by
         // his mate the next time he stands beside him, once
-        if (fno % 30 === 0 && scr === 'playing' && !playRef.current.plan) { const mt = level.hood!.people.find(q => q.id === 'mate')
+        if (fno % 30 === 0 && quiet) { const mt = level.hood!.people.find(q => q.id === 'mate')
           if (mt && !sliceRef.current && !upRef.current /* (beside him in the stand he is watching this one: another afternoon is told on the way, or on Monday) */ && Math.hypot(mt.x - sim.x, mt.z - sim.z) < TOLD_R) { const cur = playRef.current.state, tb = toldBy({done: cur.done, nights, flags: cur.flags})
             if (tb) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tb.of)]: 'told'}}}); cue('objective')
               showBanner('major', hoodWord('hood.told.title', {who: namesRef.current.mate ?? hoodWord('hood.who.mate')}), hoodWord('hood.told.sub', {result: tb.result})); window.setTimeout(persist, 0) } } }
@@ -3416,7 +3419,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             // over a face it goes down to its place above the buttons: his own when he looks at us, and whoever he stands before
             const [ex, , ez] = stage.ray(0, 0).o, seen = Math.sin(sim.heading) * (ex - sim.x) + Math.cos(sim.heading) * (ez - sim.z) > 0
             const face = !!at && !!pill && overFace(at, pill.offsetWidth, pill.offsetHeight, [seen ? stage.voiceAt('hero') : null, near ? stage.voiceAt(near.id) : null], el.dataset.face === 'true')
-            el.dataset.face = String(face); el.dataset.at = at && !face ? 'thing' : 'rest'; if (at) el.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` } }
+            el.dataset.face = String(face); el.dataset.at = at && !face ? 'thing' : 'rest'; if (at) el.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }
+          // the mark at the side (how far, which way) never lies over what his hand can do now: it steps back until the two are clear
+          const ed = edgeRef.current; if (ed && fno % 3 === 0) { const was = ed.dataset.hush === 'true', pb = ed.dataset.on === 'true' ? el?.firstElementChild?.getBoundingClientRect() : null
+            const over = !!pb && pb.width > 0 && [...ed.children].some(q => rectsMeet(q.getBoundingClientRect(), pb, was ? 18 : 4)); if (over !== was) ed.dataset.hush = String(over) } }
         const by = !!ambRef.current && !np && ballYours(ambRef.current, sim)
         if (by !== kickNow) { kickNow = by; setKick(by) }
         // the aim (three at the wall): moved on the glass by the frame, never by a render
