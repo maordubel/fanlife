@@ -939,7 +939,7 @@ export function dressTown(x: TownCtx, corner?: {at: {x: number; z: number}; made
       ...(['m-line', 'm-wave', 'm-chips', 'm-motor'] as const).map((id, i) => pin(id, 'z-', 0.62 - i * 0.4, 1.62, -1.212, 0.44, (i % 2 ? 1 : -1) * 0.03)), ...(['d-front', 'd-sport'] as const).map((id, i) => pin(id, 'z+', -0.72 + i * 0.4, 1.6, 1.212, 0.48, (i ? 1 : -1) * 0.02)), pin('k-ices', 'z+', -0.5, 0.95, 1.212, 0.66)],
     housePaper({town: row.town, lite, banned: x.banned, own: '#2b2e33', keep}), 'kiosk-paper', keep))
     const crates = inst(fb(0.4, 0.3, 0.3, 0, 0.15, 0), std('#6a7280', {roughness: 0.7}), 5, g); for (let k = 0; k < 5; k++) put(crates, k, -0.4 + (k % 2) * 0.1, (Math.floor(k / 2)) * 0.31, -1.55 - (k % 2) * 0.35, rnd() * 0.3); crates.count = 5
-    const gl = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffc28a').multiplyScalar(0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); gl.position.set(2.2, 0.02, 0); g.add(gl)
+    const gl = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffb592').multiplyScalar(corner ? 0.24 : 0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); gl.position.set(2.2, 0.02, 0); g.add(gl)
     gl.name = 'kiosk-pool'; return g
   }
 
