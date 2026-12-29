@@ -15,7 +15,7 @@ import {clubId, REPO as REPO_ROOT} from './assets.mjs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 
-export const V4_VERSION = '5.1'
+export const V4_VERSION = '5.2'
 /** the asset folders a picture is drawn from (kits, stickers, crests, the kit itself): when any of them changes on main,
  *  every pending picture in the window is drawn again (owner, 24.11.2026: always the newest files before publishing) */
 export const ASSET_DIRS = ['public/album', 'public/club-kits', 'public/crests', 'public/brand', 'scripts/marketing/kit']

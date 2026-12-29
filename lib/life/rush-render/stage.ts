@@ -141,6 +141,8 @@ import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
 import {createLightKeeper} from './lightKeeper'
+import {lampsInOneLoop} from './look/lightLoop'
+import {lightFaces} from './look/morphCard'
 import {disposeFigure, HAIR, kitTexture, makeFigure, lookAt, makeHand, PANTS, pose, seedFigure, turnTo, SKIN_TONES, TOPS, type Cloth, type FigureData, type Gesture, type Mood} from './figure'
 import {chalkMaterial, chalkRing} from './look/guide'
 import {ballOf, ballsFor} from './look/balls'
@@ -334,6 +336,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
   const phone = onPhone(), lite = lightStreet(quality, phone || onSmallDesk())
+  lampsInOneLoop(); lightFaces()
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
   // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
@@ -3611,16 +3614,17 @@ export function createStage(o: {/** the whole street is too much for this comput
     // and the swaps that bring new parts already happen when nobody sees (human/swap.ts)
     const shown = fresh.filter(o => o.layers.isEnabled(0) && !inPerson(o))
     shown.forEach(o => o.layers.disable(0))
-    const root = new THREE.Group()
-    root.children = fresh // a view of the new things for the compiler, never parented: their own parents stay theirs
     warmBusy = true
+    // by the handful, a frame between: eighty new things sent to the compiler at once are a hitch of their own (29.12.2026).
+    // `root` is a view of them for the compiler, never parented: their own parents stay theirs
+    const root = new THREE.Group(), built = (async () => { for (let i = 0; i < fresh.length; i += 8) { if (i) await nextFrame(); root.children = fresh.slice(i, i + 8); const done = compileSafe(root, cam, scene); root.children = []; await done } })()
     // and its own pictures uploaded a few a frame before it is shown (a look's 1.4 MB, a facade's picture): shown un-uploaded,
     // they were uploaded inside the frame that first drew them
-    compileSafe(root, cam, scene).then(async () => { let k = 0
+    built.then(async () => { let k = 0
       // (what has no picture to wait for is ready now)
       for (const o of shown) { const own: THREE.Texture[] = []; for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) texOf(m, own); if (!own.length) o.layers.enable(0) }
       for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
-      .finally(() => { root.children = []; shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false })
+      .finally(() => { shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false })
   }
   /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program
    *  is gone by the time it is checked threw inside a timer ("reading 'isReady'"), and then the promise never settled, so
@@ -3642,25 +3646,42 @@ export function createStage(o: {/** the whole street is too much for this comput
       check()
     })
   }
-  /** everything that is drawn, sent to the compiler a handful at a time. `hour`: the lamps as they will be at the other hour */
-  const spreadCompile = async (hour: (() => () => void) | null, onK?: (k: number) => void, many = 36, gapMs = 0): Promise<void> => {
+  /** everything that is drawn, sent to the compiler a handful at a time, what stands nearest first. `hour`: the lamps as they
+   *  will be at the other hour. `budget`: after so long (ms) the loading waits no more; what is left comes back in the answer */
+  const spreadCompile = async (hour: (() => () => void) | null, onK?: (k: number) => void, many = 36, gapMs = 0, budget = Infinity): Promise<THREE.Object3D[]> => {
     const list: THREE.Object3D[] = [], met = new Set<string>()
     scene.traverse(o => { const mesh = o as THREE.Mesh, mat = mesh.material as THREE.Material | THREE.Material[] | undefined; if (!mat) return
       // what else makes a program besides its material: how the thing is moved, what its shape carries, whether a shadow falls on it
       const how = [(o as THREE.SkinnedMesh).isSkinnedMesh, (o as THREE.InstancedMesh).isInstancedMesh, !!(o as THREE.InstancedMesh).instanceColor, o.receiveShadow, o.type, Object.keys(mesh.geometry?.attributes ?? {}).join(), !!mesh.morphTargetInfluences?.length].join('|')
       let fresh = false; for (const m of Array.isArray(mat) ? mat : [mat]) { const k = m.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } }
       if (fresh) list.push(o) })
+    if (budget < Infinity) { const far = new Map(list.map(o => [o, inPerson(o) || cold?.near(o as THREE.Mesh, ROUND) ? 0 : cold?.near(o as THREE.Mesh, ROUND * 5) ? 1 : 2])); list.sort((a, b) => far.get(a)! - far.get(b)!) }
+    const t0 = performance.now()
     for (let i = 0; i < list.length; i += many) {
-      if (restRun < 0 || renderer.getContext().isContextLost()) return
+      if (restRun < 0 || renderer.getContext().isContextLost()) return []
+      if (performance.now() - t0 > budget) return list.slice(i)
       const root = new THREE.Group(); root.children = list.slice(i, i + many) // a view of them, never their parent
-      const back = hour?.(), done = compileSafe(root, cam, scene); back?.(); root.children = []
+      const back = hour?.(), done = compileSafe(root, cam, scene, budget < Infinity ? budget : 6000); back?.(); root.children = []
       await done; onK?.(Math.min(1, (i + many) / list.length)); if (gapMs) await new Promise(r => setTimeout(r, gapMs)); await pause()
     }
+    return []
+  }
+  /** what a slow computer had not built when its loading was up: it waits off the camera and joins the street when it is ready,
+   *  so the picture never stands still for it (29.12.2026: the opening film waited minutes for the whole town) */
+  const joinLater = async (list: THREE.Object3D[]): Promise<void> => {
+    // (the list names each material once: everything that wears one of them waits with it)
+    const matsOf = (o: THREE.Object3D) => ([] as THREE.Material[]).concat((o as THREE.Mesh).material ?? []), waits = new Map<THREE.Material, THREE.Object3D[]>()
+    for (const o of list) for (const m of matsOf(o)) waits.set(m, [])
+    const off = new Set<THREE.Object3D>(); if (waits.size) scene.traverse(o => { if (!o.layers.isEnabled(0) || inPerson(o)) return; for (const m of matsOf(o)) { const w = waits.get(m); if (w) { w.push(o); off.add(o) } } }); off.forEach(o => o.layers.disable(0))
+    const back = (o: THREE.Object3D) => { if (off.delete(o)) o.layers.enable(0) }
+    try { for (let i = 0; i < list.length && restRun >= 0; i += 4) { const part = list.slice(i, i + 4), root = new THREE.Group(); root.children = part
+      const done = compileSafe(root, cam, scene, 120_000); root.children = []; await done; part.forEach(o => matsOf(o).forEach(m => waits.get(m)?.forEach(back))); await nextFrame() } } finally { [...off].forEach(back) }
   }
   const lateLamps = (lamps: readonly THREE.Light[]) => { if (!lamps.length) return
     const later = setTimeout(() => { const swap = () => { const was = lamps.map(l => l.visible), on = !was.some(Boolean); lamps.forEach(l => { l.visible = on }); return () => lamps.forEach((l, i) => { l.visible = was[i]! }) }
       void spreadCompile(swap, undefined, 10, 700).catch(() => undefined) }, gpuHurt() ? 45_000 : 20_000)
     keep({dispose: () => clearTimeout(later)}) }
+  const DESK_COMPILE_MS = 20_000
   const warmUp = async (onProgress?: (k: number) => void, first?: {sim: Sim; view: View}): Promise<WarmReport> => {
     const t0 = performance.now(), texs: THREE.Texture[] = []
     warmOn = warming = true
@@ -3668,7 +3689,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // (the floodlight of the film into a matchday: made here, hidden, so its first cut compiles nothing)
     if (level.hood?.home && !mast) { mast = keep(floodMast()); mast.root.visible = false; scene.add(mast.root) }
     // where he will stand when the card goes, so what is laid ahead is what he sees first
-    const aim = (dt: number) => { if (!first || !picCap) return; aiming = true; try { render(first.sim, first.view, dt) } catch { /* the first frame lays it then */ } finally { aiming = false } }
+    const aim = (dt: number) => { if (!first || !level.hood) return; aiming = true; try { render(first.sim, first.view, dt) } catch { /* the first frame lays it then */ } finally { aiming = false } }
     aim(0)
     scene.updateMatrixWorld(true)
     scene.traverse(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat) for (const m of Array.isArray(mat) ? mat : [mat]) if (!warmed.has(m)) { warmed.add(m); settled.add(m); texOf(m, texs) } })
@@ -3712,7 +3733,15 @@ export function createStage(o: {/** the whole street is too much for this comput
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }
       lateLamps(lamps)
     }
-    const states = onHand ? [] : lamps.length ? [true, false] : [true]
+    // a computer too gets them by the handful, and its loading ends when what is round him is ready: the whole town in one breath,
+    // with the wait given up after six seconds, left the opening film standing on it for minutes (29.12.2026)
+    const deskHood = !onHand && !!level.hood
+    if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.48 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
+    // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
+    // up inside the first frame of the film, and it stood still
+    if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
+      if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
+    const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
       lamps.forEach(l => { l.visible = states[k]! })
       await compileSafe(scene, cam)
