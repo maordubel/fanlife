@@ -331,6 +331,11 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   ...CANON_AFTER,
   ...GOLD_AFTER,
   // the wall, the club's own chapter and the club's kept thing come back (payoff.ts)
+  // the yard on a Monday (acts3d/colours.ts): two years on, the little one on the corner was in it (after
+  // what he did alone at that gate at eight: that one is said nowhere else)
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'wall'), key: 'story.mem.colours.wall'},
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'half'), key: 'story.mem.colours.half'},
+  {mission: 'lead-the-way', when: is('act:colours:lit', 'few'), key: 'story.mem.colours.few'},
   ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'

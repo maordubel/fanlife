@@ -19790,6 +19790,14 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.carry-right`: “Slide right under the crates”
 - `story.act.cue.clap`: “Clap”
 - `story.act.cue.coins`: “Tap real coins · [paid] / [price] on the sill”
+- `story.act.cue.col-early`: “You first, and he’s right behind”
+- `story.act.cue.col-hold`: “Hold: your scarf goes up”
+- `story.act.cue.col-late`: “He went. Yours comes after”
+- `story.act.cue.col-look`: “Lean it to whoever looks”
+- `story.act.cue.col-stay`: “Keep it up”
+- `story.act.cue.col-three`: “On three, together”
+- `story.act.cue.col-wait`: “Wait till they look at you”
+- `story.act.cue.col-with`: “Together!”
 - `story.act.cue.combo-finish`: “finish”
 - `story.act.cue.combo-now`: “Now · [move]”
 - `story.act.cue.combo-pass`: “pass left ←”
@@ -20676,6 +20684,13 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.cloth.say.dog`: “Who left the door open?”
 - `story.act3d.cloth.say.paw`: “Leave it. He signed it.”
 - `story.act3d.cloth.say.start`: “You take that side. Shoes off!”
+- `story.act3d.colours.ctl.to`: “Lean it to them”
+- `story.act3d.colours.ctl.up`: “Hold it up”
+- `story.act3d.colours.goal.bell`: “Look at them”
+- `story.act3d.colours.goal.look`: “Find who’s looking at you”
+- `story.act3d.colours.goal.stand`: “Hold it up”
+- `story.act3d.colours.goal.three`: “Together, on three”
+- `story.act3d.colours.hint`: “Whoever looks round at you has one too.”
 - `story.act3d.convoy.ctl.brake`: “Slower”
 - `story.act3d.convoy.ctl.gas`: “Faster”
 - `story.act3d.convoy.ctl.horn`: “Horn”
@@ -20937,6 +20952,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.carry`: “Hold to walk. Slide to steady the stack”
 - `story.act3d.how.chant`: “Drag up. Hold. Let go”
 - `story.act3d.how.cloth`: “Drag him over the cloth”
+- `story.act3d.how.colours`: “Hold to lift your scarf. Slide it to whoever looks at you.”
 - `story.act3d.how.convoy.market`: “He says the way once. Ride gently”
 - `story.act3d.how.convoy.parade`: “Your thumb is the throttle”
 - `story.act3d.how.face`: “Thumb on it. Hold until it passes.”
@@ -21399,6 +21415,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.run.say.with`: “Together, then. Come on!”
 - `story.act3d.run.say.won`: “Too slow! Again?”
 - `story.act3d.score.aerial`: “of the match heard”
+- `story.act3d.score.colours`: “in colours”
 - `story.act3d.score.face`: “held”
 - `story.act3d.score.flight`: “close ones”
 - `story.act3d.score.fogged`: “drawn by two”
@@ -21491,6 +21508,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.cloth`: “[n]% painted, not a mark on it”
 - `story.act3d.stat.cloth.paws`: “[n]% painted, and one dog”
 - `story.act3d.stat.cloth.shoes`: “[n]% painted, shoe prints on it: [of]”
+- `story.act3d.stat.colours.up`: “Scarves in the yard: [n] of [of]”
 - `story.act3d.stat.convoy`: “[n] of [of] at the gate together”
 - `story.act3d.stat.convoy.alone`: “You arrived alone”
 - `story.act3d.stat.face`: “You held [n] of [of]”
@@ -21615,6 +21633,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.carry`: “Steady it”
 - `story.act3d.tap.chant`: “Raise a part”
 - `story.act3d.tap.cloth`: “One more pass”
+- `story.act3d.tap.colours`: “Hold it up for me”
 - `story.act3d.tap.convoy`: “Let your mate set the pace”
 - `story.act3d.tap.face`: “Hold what shows”
 - `story.act3d.tap.flight`: “Tap: he does the next thing right”
@@ -21997,6 +22016,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.guarantee-sign.left`: “The line at the bottom stays empty.”
 - `story.call.act.guarantee-sign.no`: “Not my name”
 - `story.call.act.guarantee-sign.yes`: “Give me the pen”
+- `story.call.act.half-the-yard.ask`: “Everyone’s got one. Nobody’s up. Shall we?”
+- `story.call.act.half-the-yard.left`: “The scarves stay in the bags. At the last bell you count them: half the yard had one.”
+- `story.call.act.half-the-yard.no`: “Not today”
+- `story.call.act.half-the-yard.yes`: “Mine goes up”
 - `story.call.act.hold-result.ask`: “Nothing gets past us now. Will you hold the line?”
 - `story.call.act.hold-result.left`: “You look at the floor until somebody touches your shoulder.”
 - `story.call.act.hold-result.no`: “I can’t look”
@@ -23275,6 +23298,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.close.taxi-all`: “All of you in one cab, and a flag out of the window. Today it would take two.”
 - `story.mem.close.taxi-left`: ““Everybody home,” somebody says. “Except the night of the taxi.” They all look at you.”
 - `story.mem.close.we-all-lost-him`: “They still bring up that goal. “We all lost him,” somebody always says.”
+- `story.mem.colours.few`: “My sister says you were the first. She only had hers in her bag.”
+- `story.mem.colours.half`: “You held it up at school. My sister said so. Half the yard.”
+- `story.mem.colours.wall`: “You’re the one from the yard. My sister held hers up because of you.”
 - `story.mem.crew.banner`: “The knots at the corner are yours. They hold.”
 - `story.mem.crew.care`: “An old dog at the square lifts his head at your step. Max.”
 - `story.mem.crew.drum`: “The one on the drum looks round for you before the first beat.”

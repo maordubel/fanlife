@@ -198,7 +198,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
           if (real && humanPoint(hero, 'eyes', cr) && humanPoint(f, 'eyes', hd)) down = Math.max(-0.5, Math.min(0.62, Math.atan2(hd.y - cr.y, Math.max(0.3, Math.hypot(hd.x - cr.x, hd.z - cr.z))) - (kneel ? 0 : small ? (hands ? 0.25 : 0.12) : 0)))
-          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0) + (pass ? 0.3 * pass.look : 0), gaze: !pass || pass.look < 0.5, reach, reachL, kneel, ...(pass ? {palm: true, grip: pass.grip} : {})}, t, dt)
+          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0) + (pass ? 0.3 * pass.look : 0), gaze: !pass || pass.look < 0.5, reach, reachL, kneel, ...(pass ? {palm: true, pass: true, grip: pass.grip} : {})}, t, dt)
           faceAt = humanPoint(f, 'head', hd) ? {x: hd.x, y: hd.y + 0.085, z: hd.z, fig: f} : {x: f.position.x, y: tall * (small ? 1.5 : 1.62), z: f.position.z, fig: f}
           if (talk.beat === 'scarf' && talk.tt > 0.2 && talk.tt < 1.75 && mv < 0.3) {
             const J = (f.userData as FigureData).J
