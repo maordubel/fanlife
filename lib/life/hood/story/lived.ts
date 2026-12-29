@@ -11,12 +11,13 @@
  *  · `end`: where its last line is said. `stand`: by the one beside him, after the whistle; `home`: he walks home with the
  *    night in him, and whoever sent him is waiting there.
  *  · `meet`: a word written for the ground (the way reaches it first): the one beside him says it once the match is on.
+ *  · `last`: the line said after the whistle, where it is not the station's own (`story.s.<id>.end`).
  * Nothing here knows a club: every track may use it.
  */
 import type {Mission} from './types'
 
 export type TurnAt = 'gate' | 'whistle' | 'home' | number
-export type Lived = {turn: TurnAt; end: 'stand' | 'home'; meet?: Readonly<Record<string, string>>}
+export type Lived = {turn: TurnAt; end: 'stand' | 'home'; meet?: Readonly<Record<string, string>>; last?: string}
 export type LivedEnd = 'full-time' | 'left'
 
 /** how this night of his ended for him, kept with the life: `end|who was beside him|the minute he left` */

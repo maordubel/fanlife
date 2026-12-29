@@ -19,7 +19,7 @@ import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {HoodClub} from '../../level'
 import {closingOwed} from '../closing'
-import {applyEffects, missionById, nextMissions} from '../director'
+import {applyEffects, missionById, nextMissions, nextOfMorning} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
 import {MATCHDAY, type Effect, type Mission, type StoryEvent} from '../types'
 import {startChallenge, tickChallenge, outcomeOf, playOutcome, type ChallengeRun, type ChallengeNote, type PlayAsk, findSpots} from '../challenge/run'
@@ -202,7 +202,7 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}
 }
 
-export function feelAfterCards(fs: FeelState, o: Ctx & {cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
+export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in goes on, and so does his day in it (next-up.ts) */ stays?: boolean; cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
   const {play, mission: m} = o, notes: FeelNote[] = [], cards: Beat[] = []
   for (const b of o.cards) {
     if (b.k === 'stage-end') cards.push({k: 'recap', stage: b.stage})
@@ -215,15 +215,16 @@ export function feelAfterCards(fs: FeelState, o: Ctx & {cards: Beat[]; mission: 
   // the day moved on: if he ended it far up the road (the ground), the next one starts at the front door — nobody walks
   // a dead street back home between two chapters
   const sim = o.run.sim, start = o.run.level.start
-  if (Math.hypot(sim.x - start.x, sim.z - start.z) > 120) { sim.x = start.x; sim.z = start.z; sim.vx = 0; sim.vz = 0; sim.heading = Math.PI; notes.push(note('screen', 'home-next-day')) }
+  if (!o.stays && Math.hypot(sim.x - start.x, sim.z - start.z) > 120) { sim.x = start.x; sim.z = start.z; sim.vx = 0; sim.vz = 0; sim.heading = Math.PI; notes.push(note('screen', 'home-next-day')) }
   for (const k of o.delta.kept) notes.push(note('reveal', 'feel.kept', {vars: {what: `story.keep.${k}`}, show: 'major', sound: 'box-lid'}))
   if (m.id === 'first-noise') notes.push(note('voice', 'feel.mate.named', {vars: {nick: nickOf(play.state)}, show: 'major'}))
   if (o.events.some(e => e.k === 'midweek')) notes.push(note('voice', 'feel.v.midweek', {show: 'caption'}))
-  if (play.state.day === MATCHDAY - 1) notes.push(note('voice', 'feel.v.eve', {show: 'caption'}))
+  const morning = nextOfMorning(play.state) !== null // (the match he plays goes on: nobody says tomorrow in the middle of it, story/his-match.ts)
+  if (play.state.day === MATCHDAY - 1 && !morning) notes.push(note('voice', 'feel.v.eve', {show: 'caption'}))
   // the next thing is offered at the high: whoever has it calls him over (a chapter first; he can always say not now)
   const offers = nextMissions(play.state), next = offers.find(x => x.why === 'main') ?? offers[0]
   let talk: TalkScript | null = null
-  if (next) { talk = storyTalk(play, next.mission.giver); notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
+  if (next) { talk = storyTalk(play, next.mission.giver); if (!o.stays && !morning) notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
   return {play, cards, notes, talk}
 }
 

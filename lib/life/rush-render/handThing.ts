@@ -8,10 +8,10 @@
 import * as THREE from 'three'
 import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
 import type {FilmThing} from '@/lib/life/hood/triumph'
-import {clothPrint, newsprint, packetPrint, paintedParts, photoPrint} from './human/print'
+import {clothPrint, newsprint, packetPrint, paintedParts, photoPrint, stickerPrint} from './human/print'
 
 type G = THREE.BufferGeometry
-type Form = {geo: () => G; map?: 'news' | 'photo'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
+type Form = {geo: () => G; map?: 'news' | 'photo' | 'sticker'; /** half of its length along the arm, metres: each hand has an end of it */ half: number; /** held in both hands once it is his, and read */ both?: boolean; rough?: number}
 const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z)
 const rod = (r0: number, r1: number, l: number, x = 0, y = 0, z = 0, n = 12) => new THREE.CylinderGeometry(r0, r1, l, n).rotateZ(Math.PI / 2).translate(x, y, z)
 /** a sheet with its printed lines, on both its faces */
@@ -50,11 +50,14 @@ const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> 
   rope: {geo: () => paintedParts([0, 1, 2].map(i => [new THREE.TorusGeometry(0.085 - i * 0.006, 0.011, 8, 26).translate(0, 0, (i - 1) * 0.02), i % 2 ? '#b89a68' : '#c9ab78'] as const)), half: 0.09, both: true},
   microphone: {geo: () => paintedParts([[rod(0.013, 0.017, 0.15, -0.02), '#2b2d33'], [new THREE.SphereGeometry(0.027, 14, 10).translate(0.07, 0, 0), '#8d929b']]), half: 0.08, rough: 0.45},
   tin: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.052, 0.052, 0.1, 18), club.a], [new THREE.CylinderGeometry(0.054, 0.054, 0.014, 18).translate(0, 0.052, 0), '#c9ccd2']]), half: 0.045, rough: 0.4},
-  aerial: {geo: () => paintedParts([[rod(0.0035, 0.0035, 0.32, 0.03), '#c8ccd2'], [rod(0.006, 0.006, 0.1, -0.12), '#a8adb6'], [new THREE.SphereGeometry(0.008, 8, 6).translate(0.19, 0, 0), '#c8ccd2']]), half: 0.12, rough: 0.3},
+  // (held by its foot, and it stands up out of the hand: lying across, it was a line over everybody's face)
+  aerial: {geo: () => paintedParts(([[rod(0.0035, 0.0035, 0.32, 0.2), '#c8ccd2'], [rod(0.006, 0.006, 0.17, 0.015), '#a8adb6'], [new THREE.SphereGeometry(0.008, 8, 6).translate(0.36, 0, 0), '#c8ccd2']] as const).map(([q, c]) => [q.rotateZ(1.15), c] as const)), half: 0.02, rough: 0.3},
   box: {geo: () => paintedParts([[box(0.24, 0.16, 0.16), '#b98f5c'], [box(0.24, 0.004, 0.03, 0, 0.081), '#dcc48f'], [box(0.03, 0.162, 0.162), '#dcc48f']]), half: 0.11, both: true},
 })
 /** which things there is a form for (the test holds it to the hood's list) */
 export const HAND_FORMS = Object.keys(forms({a: '#888888', b: '#ffffff'})) as HandThing[]
+/** and what only a film holds up (createShown) */
+export const SHOWN_FORMS: readonly string[] = [...HAND_FORMS, 'loot', 'banner', 'shout', 'shout-odd', 'hoop', 'loaf', 'slip', 'sticker', 'hat', 'hatful', 'coats', 'phone', 'camera', 'papers']
 
 export type HandSide = {reach: THREE.Vector3 | null; reachL: THREE.Vector3 | null; /** 0 … 1: his eyes are on the thing */ look: number; grip: number}
 export type HandAt = {/** the feet */ x: number; z: number; /** how high his chest is */ chest: number}
@@ -135,10 +138,30 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
 /** the ball of the other game: orange, its seams dark */
 const HOOP: Form = {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.118, 3), '#b9582c'], ...[0, 1, 2].map(i => { const t = new THREE.TorusGeometry(0.1175, 0.0028, 6, 36); return [i === 1 ? t.rotateX(Math.PI / 2) : i === 2 ? t.rotateY(Math.PI / 2) : t, '#2b1f1a'] as const })]), half: 0.1}
 /** half a loaf, its cut end white */
+/** a note folded in two, and what is in it is not seen */
+const SLIP: Form = {geo: () => paintedParts([[box(0.1, 0.062, 0.003).translate(0, 0.031, 0).rotateX(0.16).translate(0, -0.031, 0), '#f4efe2'], [box(0.1, 0.06, 0.003).translate(0, 0.03, 0).rotateX(-0.16).translate(0, -0.031, 0), '#e6dfcd']]), half: 0.045}
+/** a sticker of the album, the size the packet's own is */
+const STICKER: Form = {geo: () => new THREE.BoxGeometry(0.094, 0.125, 0.002), map: 'sticker', half: 0.045, rough: 0.4}
+/** a supporter's hat, a little home-made: a felt brim and five rings, two of them loose */
+const hat = (club: {a: string; b: string}): Form => ({geo: () => paintedParts([[new THREE.CylinderGeometry(0.168, 0.172, 0.012, 28), club.a], ...[0, 1, 2, 3, 4].map(i => [new THREE.CylinderGeometry(0.106 + 0.004 * (i % 2), 0.104 + 0.004 * (i % 2), 0.0585, 24).rotateZ(i > 2 ? 0.05 : 0).translate(0.004 * i, 0.034 + i * 0.058, 0), i % 2 ? club.a : club.b] as const)]), half: 0.1, rough: 1})
+const hatful = (club: {a: string; b: string}): Form => { const h = hat(club); return {...h, geo: () => h.geo().rotateX(Math.PI)} }
+/** two coats thrown down for posts: each a heap with its sleeves out, lower at its edges than in the middle */
+const coatHeap = (x: number, turn: number): G[] => { const g = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), P = g.getAttribute('position') as THREE.BufferAttribute
+  for (let i = 0; i < P.count; i++) { const a = Math.atan2(P.getZ(i), P.getX(i)), r = 1 + 0.14 * Math.sin(a * 3 + x * 5) + 0.07 * Math.sin(a * 7), y = P.getY(i); P.setXYZ(i, P.getX(i) * r * 0.25, y * (0.1 + 0.022 * Math.sin(a * 5 + y * 4)), P.getZ(i) * r * 0.19) }
+  g.computeVertexNormals(); return [g, new THREE.CapsuleGeometry(0.052, 0.26, 4, 10).rotateZ(Math.PI / 2).scale(1, 0.62, 1).rotateY(0.5).translate(0.27, 0.032, 0.1), new THREE.CapsuleGeometry(0.052, 0.22, 4, 10).rotateZ(Math.PI / 2).scale(1, 0.62, 1).rotateY(-0.7).translate(-0.25, 0.032, 0.11), new THREE.TorusGeometry(0.075, 0.021, 6, 18).rotateX(Math.PI / 2 - 0.25).translate(0.02, 0.1, -0.04)].map(q => q.rotateY(turn).translate(x, 0, 0)) }
+const COATS: Form = {geo: () => paintedParts([...coatHeap(-0.95, 0.4).map(q => [q, '#5c5248'] as const), ...coatHeap(0.95, -2.5).map(q => [q, '#474a4c'] as const)]), half: 0.2, rough: 1}
+/** a telephone of the pocket: a dark slab, its glass lit a little, and the thin line of its edge */
+const PHONE: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.072, 0.148, 0.009, 2, 2, 1), '#23262a'], [new THREE.BoxGeometry(0.064, 0.132, 0.0015).translate(0, 0.001, 0.0052), '#9fb4bf'], [new THREE.BoxGeometry(0.05, 0.03, 0.0012).translate(0, 0.036, 0.0064), '#dfe9ec'], [new THREE.BoxGeometry(0.05, 0.012, 0.0012).translate(0, 0.004, 0.0064), '#7d929c'], [new THREE.BoxGeometry(0.036, 0.012, 0.0012).translate(-0.007, -0.016, 0.0064), '#7d929c'], [new THREE.CylinderGeometry(0.0075, 0.0075, 0.003, 14).rotateX(Math.PI / 2).translate(-0.02, 0.055, -0.0055), '#0f1113']]), half: 0.036, rough: 0.35}
+/** a camera: its black body with a metal top, the round of its lens, the little window over it, and the strap hanging */
+const CAMERA: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.142, 0.07, 0.042), '#25272a'], [new THREE.BoxGeometry(0.142, 0.017, 0.043).translate(0, 0.043, 0), '#a9adb0'], [new THREE.BoxGeometry(0.046, 0.026, 0.036).translate(0, 0.062, 0), '#a9adb0'], [new THREE.BoxGeometry(0.026, 0.013, 0.002).translate(0, 0.063, 0.019), '#3f4a52'], [new THREE.CylinderGeometry(0.034, 0.037, 0.05, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.044), '#1b1d20'], [new THREE.CylinderGeometry(0.031, 0.031, 0.004, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.069), '#8d9296'], [new THREE.CylinderGeometry(0.024, 0.024, 0.003, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.0715), '#33454f'], [new THREE.CylinderGeometry(0.0085, 0.0085, 0.012, 14).translate(0.049, 0.056, 0), '#7b7f82'], [new THREE.TorusGeometry(0.076, 0.0036, 6, 22, Math.PI).rotateZ(Math.PI).translate(0, 0.026, -0.012), '#4a3527']]), half: 0.066, rough: 0.55}
+/** a few sheets, one not quite on the other, with grey lines that are read as writing and are not words */
+const PAPERS: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.21, 0.297, 0.0014).rotateZ(-0.05).translate(0.006, -0.004, -0.003), '#d9d2c2'], [new THREE.BoxGeometry(0.21, 0.297, 0.0014).rotateZ(0.03).translate(-0.003, 0.002, -0.0012), '#e6e0d2'], [new THREE.BoxGeometry(0.21, 0.297, 0.0014), '#f3eee2'], [new THREE.BoxGeometry(0.1, 0.012, 0.0012).translate(-0.035, 0.115, 0.001), '#5d5a55'], ...[0.082, 0.064, 0.046, 0.028, 0.0, -0.018, -0.036, -0.054, -0.082].map((y, i) => [new THREE.BoxGeometry(i % 4 === 3 ? 0.1 : 0.164, 0.0052, 0.0012).translate(i % 4 === 3 ? -0.032 : 0, y, 0.001), '#a39d92'] as const), [new THREE.BoxGeometry(0.052, 0.004, 0.0012).rotateZ(0.12).translate(0.05, -0.118, 0.001), '#4b5563']]), half: 0.1, rough: 1}
 const LOAF: Form = {geo: () => paintedParts([[new THREE.CapsuleGeometry(0.047, 0.065, 6, 16).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(0.008, 0, 0), '#a8703c'], [new THREE.CylinderGeometry(0.044, 0.044, 0.01, 18).rotateZ(Math.PI / 2).scale(1, 0.86, 1).translate(-0.072, 0, 0), '#efe4cd'], ...[-0.024, 0.014, 0.05].map(x => [new THREE.BoxGeometry(0.006, 0.009, 0.052).rotateY(0.5).translate(x, 0.038, 0), '#d8b27c'] as const)]), half: 0.1}
 /** a sheet two arms wide, hung from two hands: theirs (nobody's colours, what it said crossed out), ours, a flag, a scarf held open */
-const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
-  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = k === 'loot' || k === 'banner', nx = k === 'scarf' ? 36 : 26, ny = 15
+type Sheet = 'loot' | 'banner' | 'shout' | 'shout-odd'
+const isPrinted = (k: string): k is Sheet => k === 'loot' || k === 'banner' || k === 'shout' || k === 'shout-odd'
+const cloth = (k: Sheet | 'flag' | 'scarf', c: {a: string; b: string}): {geo: G; w: number; h: number} => {
+  const w = k === 'scarf' ? 1.05 : k === 'flag' ? 0.98 : 1.24, h = k === 'scarf' ? 0.17 : k === 'flag' ? 0.66 : 0.6, print = isPrinted(k), nx = k === 'scarf' ? 36 : 26, ny = 15
   const flat = new THREE.PlaneGeometry(w, h, nx, ny).translate(0, -h / 2, 0), g = print ? flat : flat.toNonIndexed(), P = g.getAttribute('position') as THREE.BufferAttribute, col = new Float32Array(P.count * 3).fill(1), q = new THREE.Color(), A = new THREE.Color(c.a), B = new THREE.Color(c.b)
   // (a stripe ends where it ends: a face of it is one colour, so no edge is a blur)
   if (!print) for (let i = 0; i < P.count; i += 3) { const x = (P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3 / w + 0.5, y = -(P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3 / h
@@ -151,6 +174,13 @@ const cloth = (k: 'loot' | 'banner' | 'flag' | 'scarf', c: {a: string; b: string
 const kitCloth = (): G => { const g = new THREE.PlaneGeometry(1, 1.12, 18, 16).translate(0, -0.4, 0), P = g.getAttribute('position') as THREE.BufferAttribute
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, 0.1 * Math.cos(Math.PI * Math.min(1, Math.abs(x) * 1.7) / 2) - 0.05 + Math.sin(x * 15 + y * 4) * 0.012 * (0.4 - y)); P.setY(i, y - Math.max(0, Math.abs(x) - 0.3) * 0.35) }
   g.computeVertexNormals(); return g }
+/** the same shirt folded for a drawer: the chest of it on top, soft at its edges, and the rest of it under (28.12.2026: what he gave back looked like a box) */
+const FOLD = {w: 0.27, h: 0.27, d: 0.046, u: [0.26, 0.74], v: [0.455, 0.94]} as const
+const foldedKit = (): {front: G; under: G} => { const soft = (g: G, z0: number) => { const P = g.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const x = P.getX(i) / FOLD.w * 2, y = P.getY(i) / FOLD.h * 2, e = Math.max(Math.abs(x), Math.abs(y)) ** 6
+    P.setZ(i, P.getZ(i) * (1 - 0.55 * e) + z0 * (1 - 0.55 * e) + Math.sin(x * 5 + y * 3) * 0.0025) } g.computeVertexNormals(); return g }
+  const front = new THREE.PlaneGeometry(FOLD.w, FOLD.h, 14, 14), U = front.getAttribute('uv') as THREE.BufferAttribute
+  for (let i = 0; i < U.count; i++) U.setXY(i, FOLD.u[0] + U.getX(i) * (FOLD.u[1] - FOLD.u[0]), FOLD.v[0] + U.getY(i) * (FOLD.v[1] - FOLD.v[0]))
+  return {front: soft(front, FOLD.d / 2 + 0.002), under: soft(new THREE.BoxGeometry(FOLD.w, FOLD.h, FOLD.d, 10, 10, 2), 0)} }
 /** a paper packet, small: its torn top is a second piece */
 const PK = {w: 0.105, h: 0.14, top: 0.022}
 const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.top, g = new THREE.BoxGeometry(PK.w, h, top ? 0.004 : 0.009, 14, 1, 1), P = g.getAttribute('position') as THREE.BufferAttribute, U = g.getAttribute('uv') as THREE.BufferAttribute
@@ -161,24 +191,33 @@ const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.to
 export type ShownPic = {/** the shirt of the season, drawn */ kit?: THREE.Texture | null; /** what is printed on a packet */ name?: string; /** the face of the first sticker */ card?: THREE.Texture | null}
 export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: FilmThing | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3, pic?: ShownPic, /** his height, metres */ tall?: number): void}
 /** what he shows them after it worked (hood/triumph.ts) */
-export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): ShownThing {
+export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** the alphabet of his street: what is painted on a sheet is in it */ tongue?: () => 'en' | 'he' | 'el'}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
-  const get = (id: HandThing | 'loot' | 'banner' | 'hoop' | 'loaf') => { let q = made.get(id)
+  const get = (id: HandThing | Sheet | 'hoop' | 'loaf' | 'slip' | 'sticker' | 'hat' | 'hatful' | 'coats' | 'phone' | 'camera' | 'papers') => { let q = made.get(id)
     if (!q && id === 'ball' && o.ball) { const m = o.ball(); m.visible = false; o.scene.add(m); q = {m, w: 0}; made.set(id, q) }
-    if (!q) { const big = id === 'loot' || id === 'banner' || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : F[id as HandThing]
-      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(id === 'loot' || id === 'banner' ? {map: o.keep(clothPrint(id, o.club)), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+    if (!q) { const big = isPrinted(id) || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slip' ? SLIP : id === 'sticker' ? STICKER : id === 'hat' ? hat(o.club) : id === 'hatful' ? hatful(o.club) : id === 'coats' ? COATS : id === 'phone' ? PHONE : id === 'camera' ? CAMERA : id === 'papers' ? PAPERS : F[id as HandThing]
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(isPrinted(id) ? {map: o.keep(clothPrint(id, o.club, o.tongue?.())), roughness: 1, side: THREE.DoubleSide} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : f.map === 'sticker' ? stickerPrint(o.club) : newsprint()), roughness: f.map === 'sticker' ? 0.45 : 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   // the shirt, and the packet with the card in it: made when a film asks for them
-  let kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
+  let folded: {front: THREE.Mesh; under: THREE.Mesh} | null = null, kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
   const c = new THREE.Vector3(), basis = (m: THREE.Mesh, face: THREE.Vector3, lean = 0) => { z.copy(face).normalize(); x.crossVectors(y.set(0, 1, 0), z).normalize(); y.crossVectors(z, x); m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); if (lean) m.rotateX(lean) }
   const mesh = (g: G, m: THREE.Material) => { const o1 = new THREE.Mesh(o.keep(g), o.keep(m)); o1.castShadow = true; o1.visible = false; o.scene.add(o1); return o1 }
   const packet = (pic: ShownPic) => { if (!pk) { const print = o.keep(packetPrint(o.club, pic.name ?? '')), mat = new THREE.MeshStandardMaterial({map: print, roughness: 0.55}); pk = {body: mesh(packetPiece(false), mat), top: mesh(packetPiece(true), mat), card: mesh(new THREE.BoxGeometry(0.086, 0.115, 0.0016), new THREE.MeshStandardMaterial({color: '#f6f1e4', roughness: 0.4}))} }
     const cm = pk.card.material as THREE.MeshStandardMaterial; if (pic.card && cm.map !== pic.card) { cm.map = pic.card; cm.color.set('#ffffff'); cm.needsUpdate = true }
     return pk }
+  /** a thing in nobody's hand: where the film has it */
+  const laid = (q: {m: THREE.Mesh}, thing: FilmThing, eye: THREE.Vector3) => { const at = thing.at!; q.m.visible = true; q.m.position.set(at.x, at.y, at.z)
+    // (what goes from a hand to a hand does not roll: it is upright, and seen)
+    if (thing.id === 'hat' || thing.id === 'hatful' || thing.id === 'coats') { q.m.rotation.set(0, thing.turn ?? 0, 0); return }
+    if (thing.id !== 'ball' && thing.id !== 'hoop') { basis(q.m, c.subVectors(eye, q.m.position)); return }
+    q.m.rotation.set(at.z / 0.11, 0, -at.x / 0.11) }
   return {place(thing, palm, eye, pic = {}, tall = 1.76) {
-    for (const [k, q] of made) if (k !== thing?.id) q.m.visible = false
+    const near = new Set<string>(); for (let u = thing; u; u = u.also ?? null) near.add(u.id)
+    for (const [k, q] of made) if (!near.has(k)) q.m.visible = false
+    for (let u = thing?.also ?? null; u; u = u.also ?? null) if (u.at) laid(get(u.id as HandThing), u, eye)
     if (kit && thing?.id !== 'kit') kit.visible = false
+    if (folded && !(thing?.id === 'shirt' && pic.kit)) folded.front.visible = folded.under.visible = false
     if (pk && thing?.id !== 'packet') pk.body.visible = pk.top.visible = pk.card.visible = false
     if (!thing) return
     if (thing.id === 'kit') { if (!pic.kit) { if (kit) kit.visible = false; return }
@@ -197,9 +236,15 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       if (out <= 0.02) p.card.position.copy(p.body.position)
       else { c.subVectors(eye, a); basis(p.card, c); c.copy(p.body.position); p.card.position.copy(a).addScaledVector(z, 0.03).addScaledVector(y, 0.045); p.card.position.lerp(c, 1 - Math.min(1, out * 1.6)) }
       return }
+    // the season's own shirt, folded, on his two hands
+    if (thing.id === 'shirt' && pic.kit && !thing.at) { const g0 = made.get('shirt'); if (g0) g0.m.visible = false
+      if (!folded) { const g = foldedKit(); folded = {front: mesh(g.front, new THREE.MeshStandardMaterial({roughness: 0.95, alphaTest: 0.35})), under: mesh(g.under, new THREE.MeshStandardMaterial({color: o.club.a, roughness: 1}))} }
+      const fm = folded.front.material as THREE.MeshStandardMaterial; if (fm.map !== pic.kit) { fm.map = pic.kit; fm.needsUpdate = true }
+      const ok = palm('r', a), two = palm('l', b); folded.front.visible = folded.under.visible = ok; if (!ok) return
+      if (two) a.lerp(b, 0.5); c.subVectors(eye, a); basis(folded.under, c, -0.35); folded.under.position.copy(a).addScaledVector(y, 0.085).addScaledVector(z, 0.035); folded.front.quaternion.copy(folded.under.quaternion); folded.front.position.copy(folded.under.position); return }
     const q = get(thing.id)
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
-    if (thing.at) { q.m.visible = true; q.m.position.set(thing.at.x, thing.at.y, thing.at.z); q.m.rotation.set(thing.at.z / 0.11, 0, -thing.at.x / 0.11); return }
+    if (thing.at) { laid(q, thing, eye); return }
     const okR = palm('r', a)
     if (q.w) { const okL = palm('l', b); q.m.visible = okR && okL; if (!q.m.visible) return
       // its two top corners are in his two fists: as wide as his arms are apart, and it hangs from them

@@ -2,7 +2,8 @@
  * LIFE · the hood — what the picture does with a beat (rule life-speech): whose lips move, whose hands, what the lens holds, and the one
  * knock of a cry. The scene stays the script's: the lens keeps the person he is talking to. Pure.
  */
-import type {Feel, TalkGesture, TalkMood, TalkNode} from '../talk'
+import {directed, type Feel, type TalkGesture, type TalkMood, type TalkNode} from '../talk'
+import {actedAt} from './acting'
 import type {Act, Beat} from './speech'
 import {stagedBeats} from './staged'
 import {handedOn, HANDOVERS, type Handover} from './handover'
@@ -14,11 +15,12 @@ const HANDS: Readonly<Partial<Record<Act, TalkGesture>>> = {nod: 'nod', give: 'g
 
 export type TalkPicture = {who: string; key: string; mood?: TalkMood; gesture: TalkGesture | null; you?: TalkMood; shot?: 'two' | 'close'; beat: 'scarf' | null; speak: number; mine: number; hands: TalkGesture | null; punch: string | null; /** whose face the line asks for */ want: Face | null; /** which beat this is, for the cutting rule */ at: string; /** the line that hits: whoever hears it moves */ hit: string | null; /** a thing that passes from hand to hand on this beat (handover.ts), and which beat that is */ pass: (Handover & {at: string}) | null}
 export type Face = 'hero' | 'other'
-export function talkView(script: string, n: TalkNode, feel: Feel, said: Said | null, lips: boolean): TalkPicture {
+export function talkView(script: string, n: TalkNode, feel: Feel, said: Said | null, lips: boolean, /** the line in English: how it is acted is read from it (acting.ts) */ en?: string): TalkPicture {
   const who = said ? ALIAS[said.who] ?? said.who : ALIAS[n.speaker ?? n.who] ?? n.speaker ?? n.who, his = who === n.who, b = said?.staged ? said.beat : null
+  const read = !b && en && his && !directed(n) ? actedAt(en, who, said?.ix ?? 0) : null
   const key = `${script}:${n.id}:${n.line}`, hand = said ? handedOn({line: n.line, beat: said.beat, answer: said.answer}) : null
-  return {who: n.who, key, mood: (his ? b?.mood : undefined) ?? feel.mood, gesture: b ? (his ? b.gesture ?? null : null) : feel.gesture ?? null,
-    you: b && who === 'hero' && b.mood ? b.mood : feel.you, shot: b ? b.shot ?? 'two' : feel.shot, beat: feel.beat ?? null,
+  return {who: n.who, key, mood: (his ? b?.mood : undefined) ?? read?.mood ?? feel.mood, gesture: b ? (his ? b.gesture ?? null : null) : read ? read.gesture : feel.gesture ?? null,
+    you: b && who === 'hero' && b.mood ? b.mood : read?.you ?? feel.you, shot: b ? b.shot ?? 'two' : feel.shot, beat: feel.beat ?? null,
     speak: lips && his ? 1 : 0, mine: lips && who === 'hero' ? 1 : 0,
     hands: said?.act ? HANDS[said.act] ?? null : b && who === 'hero' ? b.gesture ?? null : null, punch: said && said.beat.as === 'shout' ? `${key}:${said.ix}` : null,
     want: b?.shot ? (b.shot === 'close' ? 'hero' : 'other') : who === 'hero' ? 'hero' : who === n.who || who === (ALIAS[n.who] ?? n.who) ? 'other' : null, at: `${key}:${said?.ix ?? 0}`, hit: said?.hit ? `${key}:${said.ix}` : null,

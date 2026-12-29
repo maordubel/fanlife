@@ -10,12 +10,12 @@ import {lifeThings} from '@/lib/clubs/life/things'
 import {greatRows, lifeBorn} from '@/lib/clubs/life/great'
 import {dramaChoose, dramaKeys, openChoices} from '@/lib/life/hood/story/drama'
 import {
-  GREAT_FIRST_AGE, GREAT_WATCH, greatRowsOf, greatToWire, GREAT_WAY, PRESENCE_RANK, afterAct, greatAt, greatKey, greatNights, greatWatch, heroesOf, memoryDrama, morningDrama, nightDrama, nightId, walkLine,
+  GREAT_FIRST_AGE, GREAT_WATCH, greatRowsOf, greatToWire, GREAT_WAY, PRESENCE_RANK, afterAct, greatAt, greatKey, greatNights, greatWatch, STORY_AGES, heroesOf, memoryDrama, morningDrama, nightDrama, nightId, walkLine,
   type GreatRow, type Built,
 } from '@/lib/life/hood/story/drama/great'
 import type {Presence} from '@/lib/life/hood/story/drama/types'
 import {ACTS} from '@/lib/life/hood/story/script/types'
-import {applyEffects, newLife} from '@/lib/life/hood/story/director'
+import {applyEffects, MISSIONS, newLife} from '@/lib/life/hood/story/director'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
 const CLUBS = ['olympiacos', 'celtic', 'aek-athens', 'hapoel-tel-aviv'] as const
@@ -65,13 +65,18 @@ describe.each(CLUBS)('the great nights of %s', id => {
     expect(new Set(rows.map(r => r.night.year)).size).toBe(rows.length)
     expect(bytes).toBeLessThan(15000)
   })
+  it('are told in their own year wherever the story stops in it, and none of them is lost to a year it steps over', () => {
+    expect([...STORY_AGES]).toEqual([...new Set(MISSIONS.filter(m => m.kind === 'main').map(m => m.age))].sort((a, b) => a - b))
+    const {rows, born} = data[id]!, seen = new Set([...STORY_AGES].flatMap(age => greatNights(rows, born, age).map(greatKey)))
+    expect(rows.filter(r => r.night.year <= born! + 50 && !seen.has(greatKey(r))).map(greatKey)).toEqual([])
+  })
   it('are never after the story year and never before he is six (never before birth)', () => {
     const {rows, born} = data[id]!
     expect(born).not.toBeNull()
     for (const r of rows) expect(r.night.year).toBeGreaterThanOrEqual(born! + GREAT_FIRST_AGE)
     for (let age = 6; age <= 48; age++) for (const r of greatNights(rows, born, age)) {
       expect(r.night.year).toBeLessThanOrEqual(born! + age); expect(r.night.year).toBeGreaterThan(born!)
-      expect(r.night.year).toBeGreaterThanOrEqual(born! + age - 1)
+      expect(r.night.year).toBeGreaterThanOrEqual(born! + age - (STORY_AGES.has(age - 1) ? 0 : 1))
     }
     expect(greatNights(rows, null, 30)).toEqual([])
     // the street offers no build-up for a night still to come

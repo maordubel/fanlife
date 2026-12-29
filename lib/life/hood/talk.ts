@@ -90,6 +90,8 @@ const FEEL: Record<string, Feel> = {
   'story.s.her-seat.after': {mood: 'warm', gesture: 'open', shot: 'close', you: 'warm'},
   'story.s.lead-the-way.dad': {mood: 'warm', gesture: 'point', you: 'proud'},
 }
+/** is this line played as somebody wrote it (its own row, or the node's own feeling): then it is not read off its words (speech/acting.ts) */
+export const directed = (n: TalkNode): boolean => n.line in FEEL || !!n.mood || !!n.gesture
 /** how a node is played: its line's feeling, with the node's own on top; a plain line is said warmly */
 export function feelOf(n: TalkNode): Feel {
   const f = FEEL[n.line] ?? {}

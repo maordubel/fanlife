@@ -90,6 +90,11 @@ export function homeWays(p: HomePlan): {inside(x: number, z: number): boolean; d
   ]
 }
 
+/** room for a body to stand and for a lens to look past: off everything that stands in the flat, the chairs pulled out from the tables with it (look/home.ts) */
+export function roomToStand(p: HomePlan, x: number, z: number, r = 0.28): boolean {
+  const near = (q: {x0: number; x1: number; z0: number; z1: number}, by: number) => x > q.x0 - by && x < q.x1 + by && z > q.z0 - by && z < q.z1 + by
+  return !p.things.some(q => near(q, q.id.startsWith('wall') ? 0.12 : r)) && !p.things.some(q => q.id === 'table' && near({x0: q.x0 + 0.2, x1: q.x1 - 0.2, z0: q.z0 - 0.55, z1: q.z1 + 0.55}, r - 0.05))
+}
 export const roomAt = (p: HomePlan, x: number, z: number): RoomId | null => x > p.wallX ? null : ROOMS.find(r => { const q = p.rooms[r]; return x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1 }) ?? null
 export const onHomeFloor = (p: HomePlan, x: number, z: number) => p.floor.some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) && !p.things.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)
 

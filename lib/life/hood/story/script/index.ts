@@ -33,7 +33,7 @@ export function chapterMission(c: Chapter): Mission {
     ...(c.after ? {needs: {has: [`story:done:${c.after}`]}} : {}),
     approaches: c.ways.map(w => ({id: w.id, steps: w.steps, effects: [...(w.fx ?? [])], ...(w.needs ? {needs: w.needs} : {}), ...(w.stays ? {stays: true as const} : {})})),
     complication: {choices: c.turn.map(t => ({id: t.id, effects: t.fx ?? []}))}, ...(c.turnAfterGame ? {turnAfterGame: true as const} : {}),
-    converge: c.converge, aftermath: c.aftermath, template: null, episode: null, shared: c.scenes,
+    converge: c.converge, aftermath: c.aftermath, template: c.template ?? null, ...(c.lived ? {lived: c.lived, ...(c.lived.turn === 'whistle' ? {turnAtWhistle: true as const} : {})} : {}), episode: null, shared: c.scenes,
     ...(c.close ? {close: {choices: c.close.choices.map(t => ({id: t.id, effects: t.fx ?? []}))}} : {}),
     fail: c.fail === 'none' ? {kind: 'none', words: ''} : {kind: c.fail, words: `story.miss.${c.id}`, hint: `story.miss.${c.id}.hint`},
   }

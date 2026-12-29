@@ -355,6 +355,11 @@ export class LifeSound implements VoiceOut {
       // hands and people: a card off the thumb, the brush through a coat, a dog's nose, and one short bark
       case 'card-flick': this.hiss(0.05, 0.12, 2600, 5200, 1.6); this.tone(520, 0.03, 0.03, 'square', -200); break
       case 'paper-toss': this.hiss(0.16, 0.07, 1400, 3600, 1.1); break
+      // a match on its box, and it takes; a cap comes off a bottle, and lands (hood/mood.ts)
+      case 'match': this.hiss(0.09, 0.13, 2600, 5200, 1.2); this.hiss(0.42, 0.1, 5200, 1100, 0.7, 0.08); this.hiss(0.9, 0.022, 900, 500, 0.6, 0.45); break
+      case 'clink': for (const [f, v] of [[2350, 0.09], [3120, 0.06], [4480, 0.03]] as const) this.tone(f, 0.42, v, 'sine'); this.tone(2510, 0.3, 0.035, 'sine', 0, 0.03); break
+      case 'crack': this.hiss(0.03, 0.2, 3200, 1500, 2.2); this.hiss(0.05, 0.1, 1800, 2600, 1.6, 0.05); break
+      case 'cap': this.tone(210, 0.07, 0.16, 'triangle', 260); this.hiss(0.34, 0.12, 5200, 2200, 0.8, 0.02); for (const [d, v] of [[0.62, 0.05], [0.74, 0.035], [0.82, 0.024], [0.87, 0.016]] as const) this.tone(3100, 0.05, v, 'triangle', -200, d); break
       case 'paper-mat': this.hiss(0.05, 0.14, 900, 380, 0.9); this.tone(150, 0.07, 0.1, 'triangle', -60); break
       case 'paper-flap': this.hiss(0.14, 0.12, 700, 2600, 0.8); break
       case 'glass': for (const [d, k] of [[0, 1], [0.3, 0.6], [0.62, 0.35], [0.85, 0.2]] as const) { this.tone(2900, 0.2, 0.03 * k, 'triangle', 60, d); this.tone(4100, 0.16, 0.02 * k, 'triangle', -40, d); this.hiss(0.09, 0.14 * k, 5200, 3000, 1, d) } break

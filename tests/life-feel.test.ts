@@ -32,7 +32,7 @@ const clubOf = (id: string) => {
 }
 
 /** the budgets the feel pass set (docs/life/LIFE-FEEL-AUDIT-2026-11-24.md) */
-const BUDGET = {control: 20, firstMission: 30, maxGap: 50, over40: 2, deadWalk: 120, worstWait: 2, stepLineRepeats: 4}
+const BUDGET = {control: 20, firstMission: 30, maxGap: 50, over40: 2, deadWalk: 40 /* (of the street alone; the breaths of a match he stands in are not a walk) */, worstWait: 2, stepLineRepeats: 4}
 
 describe('the first half hour keeps its pacing budgets', {timeout: 300_000}, () => {
   for (const id of ['hapoel-tel-aviv', 'olympiacos']) it(id, async () => {

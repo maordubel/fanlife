@@ -16,6 +16,7 @@ describe('LIFE · the way in to the stand', () => {
     expect(last).toBeCloseTo(LIFT); expect(p.floor).toBeCloseTo(LIFT); expect(TOP).toBeLessThan(STAND.tunnel - 2)
     // a stair a foot knows: twice the riser and a tread make a stride
     expect(2 * WAY.riser + WAY.tread).toBeGreaterThan(0.58); expect(2 * WAY.riser + WAY.tread).toBeLessThan(0.66)
+    expect(standHeight(p, 0, p.pitch.z1 - 6)).toBe(p.pitch.y); expect(standHeight(p, 0, p.pitch.z1 + 1)).toBeNull()
     expect(standHeight(p, 0, p.wallZ - 6)).toBeCloseTo(wayY(6)); expect(standHeight(p, 0, p.walkway.z1 - 1)).toBe(p.floor); expect(standHeight(p, 0, p.wallZ + 2)).toBeNull()
   })
   it('leaves room over every step for a grown man', () => { each(d => expect(wayCeiling(d) - wayY(d), `at ${d}`).toBeGreaterThan(2.2)) })

@@ -29,8 +29,8 @@ export const SETS = {
 export const poseOf = p => /^(still|far):/.test(p) ? {pose: {}, still: p.split(':')[1], light: p.startsWith('far')} : p.startsWith('g:') ? {pose: {gesture: p.slice(2), speak: 0}} : p === 'sit' ? {pose: {sit: true}} : p === 'sit-talk' ? {pose: {sit: true, talk: true}} : p === 'talk' ? {pose: {talk: true, speak: 1}}
   : p === 'walk' ? {pose: {speed: 1.4}} : p === 'run' ? {pose: {speed: 5}} : p === 'own' ? {pose: {}} : {pose: {idle: p}}
 
-export async function openBench() {
-  const js = (await build({entryPoints: [path.join(root, 'scripts/life/pose/entry.ts')], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2020', alias: {'@': root}, logLevel: 'error', define: {'process.env.NODE_ENV': '"production"'}, banner: {js: 'var process={env:{}};'}})).outputFiles[0].text
+export async function openBench(entry = 'entry.ts') {
+  const js = (await build({entryPoints: [path.join(root, 'scripts/life/pose', entry)], bundle: true, write: false, format: 'iife', platform: 'browser', target: 'es2020', alias: {'@': root}, logLevel: 'error', define: {'process.env.NODE_ENV': '"production"'}, banner: {js: 'var process={env:{}};'}})).outputFiles[0].text
   const pub = path.join(root, 'public'), MIME = {'.webp': 'image/webp', '.glb': 'model/gltf-binary', '.json': 'application/json', '.png': 'image/png'}
   const server = createServer((q, r) => {
     const u = decodeURIComponent(new URL(q.url, 'http://x').pathname)
@@ -43,7 +43,7 @@ export async function openBench() {
   const page = await browser.newPage(); page.on('pageerror', e => console.log('page error', String(e).slice(0, 400)))
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') { const s = m.text(); if (!/GPU stall|GL Driver/.test(s)) console.log(s.slice(0, 300)) } })
   await page.goto(`http://127.0.0.1:${server.address().port}/`)
-  const looks = await page.evaluate(() => window.__pose.ready())
+  const looks = await page.evaluate(() => window.__pose?.ready())
   return {page, looks, close: async () => { await browser.close(); server.close() }}
 }
 

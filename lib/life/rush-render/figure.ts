@@ -381,10 +381,12 @@ export type Pose = {
   /** the first finger of this hand is out and its tip is where he reaches: he writes on it */ tip?: 'r' | 'l'
   /** what he reaches for is a surface: the hand is laid on it, palm down (a table, a counter); `under`: beneath what he carries, palm up */ flat?: boolean | 'r' | 'l' | 'under' | 'under-r' | 'under-l'
   /** that hand is in somebody's: `over` closes on the other's from behind */ joins?: {hand: 'r' | 'l'; over: boolean}
+  /** the thumb and the first finger of his right hand meet (0 … 1; the skinned people only) */ pinch?: number
   /** how far his fingers are closed (0 … 1; the skinned people only): round somebody's hand, a flare, a rope, a wrist, a stick */ grip?: number
   /** the elbow hangs under a raised hand (0 … 1; the skinned people only): a set held at the ear */ hang?: number
   /** how he stands when nothing else has his body (hood/streetWear.ts); a stand-in also reads its own `userData.idle` */
   idle?: IdleKind | null
+  /** he is directed: his own habit puts nothing in his hands (his mate bounced a ball through a scene in which he had just kicked it away, 28.12.2026) */ empty?: boolean
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))

@@ -92,8 +92,9 @@ export function frontRows(p: StandPlan, r: () => number): {x: number; z: number;
   for (let row = 0; row < FRONT.rows; row++) for (let x = -FRONT.half + 0.4 + (row % 2) * 0.35; x < FRONT.half; x += 0.72) { if (r() < 0.14) continue; out.push({x: x + (r() - 0.5) * 0.12, z: rowZ(p, row), face: Math.PI + (r() - 0.5) * 0.3}) }
   return out
 }
-/** the height under a point inside the ground: the stairs up, the walkway, the rows going down; null outside it */
+/** the height under a point inside the ground: the stairs up, the walkway, the rows going down, the grass; null outside it */
 export function standHeight(p: StandPlan, x: number, z: number): number | null {
+  if (z <= p.pitch.z1 && z >= p.pitch.z0 && x >= p.pitch.x0 && x <= p.pitch.x1) return p.pitch.y // (a crowd that comes over the fence stands on it: young-turns.ts)
   if (z > p.terrace.z0) return z >= p.wallZ ? null : z > p.tunnel.z0 ? (Math.abs(x) <= p.gate.w / 2 ? wayY(p.wallZ - z) : null) : x >= p.terrace.x0 && x <= p.terrace.x1 ? p.floor : null
   if ( z < p.terrace.z0 - p.terrace.rows * p.terrace.depth || x < p.terrace.x0 || x > p.terrace.x1) return null
   return rowY(p, Math.min(p.terrace.rows - 1, Math.floor((p.terrace.z0 - z) / p.terrace.depth)))

@@ -178,9 +178,9 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'the-promise': {'the-final': ['coin-count']},
   'the-promise-people': {ring: ['phone-call']},
   'md01-turnstile': {wait: ['dads-pace', 'concourse-walk', 'find-my-people'], help: ['pocket-check', 'find-my-people']},
-  'md02-green': {stop: ['four-sightlines'], friend: l(FIND, 'spot-the-shirt')},
+  'md02-green': {stop: ['concourse-walk', 'four-sightlines'] /* (he has stopped on the steps, and everybody behind him wants past) */, friend: l(FIND, 'spot-the-shirt')},
   // (watch the pitch: the end counts the kick-off in; hold steady: his scarf level while everybody jumps; the gap: he calls it on three; challenge/table.ts)
-  'md05-kickoff': {dad: ['one-exposure'], terrace: ['terrace-echo', 'encore-beat']},
+  'md05-kickoff': {dad: ['four-sightlines'] /* (a face between the heads; it was a photograph of four children) */, terrace: ['terrace-echo', 'encore-beat']},
   'md08-goal': {crowd: ['find-my-people', 'four-sightlines']},
   'md16-whistle': {clap: ['drum-tempo'], together: l('concourse-walk', 'dads-pace', MOVE), quiet: ['who-was-there', 'four-sightlines']},
   'md18-way-out': {friends: l('four-journeys', 'platform-run', MOVE), meet: ['find-my-people', 'dads-pace']},
@@ -192,7 +192,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   // (ask: his mate is already telling him how it went, so nobody has to be found: they walk up together while he tells it)
   'md07-flag': {shift: ['four-sightlines', 'one-exposure'], ask: ['concourse-walk']},
   'md15-last-stretch': {stay: l('encore-beat', ANSWER, WATCH), help: ['four-sightlines', 'find-my-people'], early: l('platform-run', 'four-journeys', 'phone-call', MOVE)},
-  'md06-run': {track: ['four-sightlines', 'find-my-people', 'programme-hunt'], share: l('find-my-people', ANSWER)},
+  'md06-run': {track: ['four-sightlines', 'find-my-people', 'concourse-walk'] /* eyes that follow somebody; a page is not a pitch, nor a rail of shirts */, share: l('find-my-people', ANSWER)},
   'md09-argument': {tiles: ['kit-detective', 'programme-hunt', 'touchline-mic', 'ticket-desk'], unsure: l('ticket-desk', RECALL), hear: ['four-sightlines', 'find-my-people']},
   'md10-other-end': {listen: l('terrace-echo', ANSWER), pitch: l('four-sightlines', WATCH)},
   'md13-board': {number: ['ticket-desk'] /* what is written up there, and what the row only says */, sheet: l('programme-hunt', RECALL), unknown: ['four-sightlines', 'find-my-people']},
@@ -217,7 +217,7 @@ export const HAND_ACTS: Readonly<Record<string, Readonly<Record<string, readonly
   'fen-busy-line': {tune: ['radio-dial'], 'own-up': ['phone-call', 'three-yeses']},
   // three walls that are not the one sprayed at the corner (mini-games wave 0): the yard watched from the side, the ball
   // on the school wall that cools the two of them down, and asking at home before the paint
-  'open-wall': {watch: ['four-sightlines', 'spot-the-shirt', 'chalk-goal']},
+  'open-wall': {watch: ['chalk-goal', 'four-sightlines', 'spot-the-shirt']},
   'm11-wall': {cool: ['penalty-wall', 'tile-flick']},
   'home-red-wall': {'ask-first': ['three-yeses', 'phone-call', 'pocket-check']},
   'oly-unfold': {screen: ['spot-the-shirt', 'four-sightlines'], corridor: ['terrace-echo', 'encore-beat'], phone: ['phone-call']},

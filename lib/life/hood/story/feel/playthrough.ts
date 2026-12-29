@@ -19,7 +19,7 @@ import {hoodWord} from '../../words'
 import type {HoodClub} from '../../level'
 import {hoodLevel} from '../../level'
 import type {PersonId} from '../../types'
-import {applyEffect, beatsAfter, complicationTalk, finishStory, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
+import {applyEffect, beatsAfter, complicationTalk, finishStory, homeAfter, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
 import {timeline} from '../../liveMatch'
 import {endsInside} from '../job'
@@ -92,6 +92,8 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
   const at: {cur: MissionLog | null} = {cur: null}
   const now = () => screen + sim
   const gaps: number[] = []
+  // (the breaths of a match he stands in: nobody walks there, so they are never counted as walking)
+  const stood: number[] = []
   // a gap is measured between things he DOES or that happen TO him (a line in his head does not close a gap)
   const ACTION: ReadonlySet<BeatKind> = new Set(['talk', 'step', 'pickup', 'accept', 'finish', 'complication', 'challenge', 'arrive'])
   let lastAny = 0
@@ -99,7 +101,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
   const beat = (k: BeatKind, what: string, extra: Partial<LogBeat> = {}) => {
     if (sim - lastAny > 0.05) quiet.push(sim - lastAny)
     lastAny = sim
-    if (ACTION.has(k)) { if (sim - lastBeatSim > 0.05) gaps.push(sim - lastBeatSim); lastBeatSim = sim }
+    if (ACTION.has(k)) { if (sim - lastBeatSim > 0.05) (what.startsWith('match:') ? stood : gaps).push(sim - lastBeatSim); lastBeatSim = sim }
     beats.push({t: now(), sim, k, what, walked: Math.round(sinceBeat), ...extra}); sinceBeat = 0
   }
   const readLines = (lines: string[]) => { talkLines += lines.length; for (const l of lines) repeats[l] = (repeats[l] ?? 0) + 1 }
@@ -181,7 +183,9 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
         target = null
       } else if (e.k === 'say' && play.plan && e.key.startsWith('story.s.')) {
         screen += readOf(e.key); readLines([e.key]); if (at.cur) at.cur.lines++
-      } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`) }
+      } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`)
+        // (after a match whose last word waits at home the road is cut: story/play.ts → homeAfter. What the whistle asks was answered in the ground)
+        const home = homeAfter(run, {...play, choice: play.choice ?? 'answered'}); if (home) { run.sim.x = home.x; run.sim.z = home.z; run.sim.vx = 0; run.sim.vz = 0 } }
       else if (e.k === 'pickup') beat('pickup', e.kind)
       else if (e.k === 'job' && e.state === 'done' && play.plan) {
         // a matchday chapter that ends at the barrier is kick-off: the bot lives the match through, on the match's own clock, and
@@ -216,10 +220,10 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
       beat('complication', cm.id, {lines: t.lines.length})
     }
   }
-  const street = gaps.filter(g => g > 0)
+  const street = [...gaps, ...stood].filter(g => g > 0)
   return {
     club: o.club.id, seconds, firstControl, firstMission, firstStep, beats, missions, gaps: street, maxGap: Math.max(0, ...street), maxQuiet: Math.max(0, ...quiet), over40: street.filter(g => g > 40).length,
-    deadWalk: street.reduce((s, g) => s + Math.max(0, g - 20), 0), walked, talkLines, screenTime: screen, simTime: sim, repeats: Object.fromEntries(Object.entries(repeats).filter(([, n]) => n > 1)),
+    deadWalk: gaps.reduce((s, g) => s + Math.max(0, g - 20), 0), walked, talkLines, screenTime: screen, simTime: sim, repeats: Object.fromEntries(Object.entries(repeats).filter(([, n]) => n > 1)),
     chapters, sides, standing, slept, worstWait: Math.max(worstWait, waitRun), notes, stuck, empty, play,
   }
 }

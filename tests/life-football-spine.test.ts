@@ -19,9 +19,10 @@ import {TRACKS, stationId, withTrack} from '@/lib/life/hood/story/tracks'
 import {livedFlag, livedMark} from '@/lib/life/hood/story/lived'
 import {climbs, endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
 import {newLife} from '@/lib/life/hood/story'
-import {newPlay, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
+import {homeAfter, newPlay, wantsClose, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
 import {TURN_INSIDE} from '@/lib/life/hood/story/way-acts'
 import {timeline} from '@/lib/life/hood/liveMatch'
+import {sliceMatch} from '@/lib/life/hood/story/slice'
 
 const last = (oc: MatchOutcome, how: MatchHow = 'there', by = 'dad', day = 10) => noteMatch({}, {mission: 'a-night', oc, how, by, day})
 const WHO: EchoWho[] = ['dad', 'mate', 'kiosk', 'neighbour', 'mum']
@@ -104,6 +105,17 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     const m = missionById('hta-two-gates')!, base = newPlay(withTrack(newLife(), 'hapoel-tel-aviv')), mark = (end: 'full-time' | 'left') => ({...base, plan: 'hta-two-gates/dads-gate', asked: false, choice: null, state: {...base.state, flags: {...base.state.flags, [livedFlag(m.id)]: livedMark({end, by: 'dad', minute: 90})}}})
     expect(whistleOwed(m, mark('full-time'))).toBe(true); expect(whistleOwed(m, {...mark('full-time'), asked: true})).toBe(false); expect(whistleOwed(m, {...mark('full-time'), choice: 'stay-your-end'})).toBe(false); expect(whistleOwed(m, mark('left'))).toBe(false); expect(whistleOwed(missionById('hta-how-many')!, mark('full-time'))).toBe(false)
   })
+  it('when the match is over and answered, the road home is cut: from the rail to his own street, and not before', () => {
+    const at = (step: number, before = 'story.o.reach.barrier') => ({job: 'active', sim: {x: 0, z: -1640, step}, level: {start: {x: 27, z: 3}, hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {key: before}, {x: 28, z: 1}]}}) as unknown as HoodRun
+    const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
+    const h = homeAfter(at(3), play)!; expect(Math.hypot(h.x - 28, h.z - 1)).toBeCloseTo(1.7, 3); expect(Math.sin(h.face)).toBeGreaterThan(0); expect(homeAfter(at(3), {...play, choice: null})).toBeNull(); expect(homeAfter(at(2), play)).toBeNull(); expect(homeAfter(at(3, 'story.o.reach.ground'), play)).toBeNull()
+    expect(homeAfter(at(3), {...play, plan: 'her-seat/carry'})).toBeNull(); expect(homeAfter(at(3), {...play, plan: null})).toBeNull()
+  })
+  it('the last word of a night that ends at home waits for home: it is not put to him in the stand', () => {
+    const at = (x: number, z: number) => ({job: 'active', sim: {x, z, step: 3}, level: {hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {}, {x: 28, z: 1}]}}) as unknown as HoodRun
+    const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
+    expect(wantsClose(at(0, -1640), play)).toBeNull(); expect(wantsClose(at(30, 2), play)?.id).toBe('f04-round')
+  })
   it('the last minutes are filmed only while it is open, late, and never on top of a goal', () => {
     const o = {seconds: 270, us: 0, them: 0, next: 270}
     expect(closingDue({...o, sec: 200})).toBe(false); expect(closingDue({...o, sec: 236})).toBe(true); expect(closingDue({...o, sec: 236, us: 2})).toBe(false); expect(closingDue({...o, sec: 236, next: 239})).toBe(false); expect(closingDue({...o, sec: 265})).toBe(false)
@@ -120,6 +132,9 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
         for (const a of [f.hero, ...f.cast]) expect(Math.hypot(f.cam.x - a.x, f.cam.z - a.z), `${id} ${f.shot}`).toBeGreaterThan(0.9) }
       expect(filmFrame(id, 1, {...W, listening: true}).cast.length).toBe(0)
     }
+    // they turn to each other by the short way round, whichever side of the circle's seam the pitch lies on
+    for (const id of MATCH_FILMS) for (const x of [4 - 1e-9, 4, 4 + 1e-9]) for (let t = 0; t < filmLength(id); t += 0.05) { const f = filmFrame(id, t, {...W, toward: {x, z: -60}, tall: true}); if (id === 'match-rest' && f.shot === 2) continue
+      for (const q of [f.hero, ...f.cast]) expect(-Math.cos(q.face), `${id} ${t.toFixed(2)} ${x}`).toBeGreaterThan(-0.35) }
     expect(filmFrame('whistle-lost', 3, {...W, mind: 'believe'}).caption).toBe('film.whistle.believe.lost'); expect(filmFrame('whistle-lost', 3, W).caption).toBe('film.whistle.lost')
   })
   it('every word is written in three languages, short enough for the glass, and none carries a fact of the night', () => {
@@ -134,6 +149,15 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
   it('the host lives it: the talk, the shoulder, half-time, the last minutes and the whistle are wired', () => {
     const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
     for (const s of ['noteMatch(', 'withEcho(script, echo)', 'halfTalk(row)', "playFilm('closing-minutes'", "playFilm('goal-again'", 'playFilm(`whistle-${oc}`', 'companyNow()', 'vowLine(']) expect(h, s).toContain(s)
+  })
+
+  it('a chapter that turns on the last whistle has its match, with a row of the archive or without one', () => {
+    const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), at = h.indexOf('wholeMatch.current = id =>'), body = h.slice(at, h.indexOf('\n  }\n', at))
+    expect(at).toBeGreaterThan(0); expect(h).toContain("!nights[mid]?.match && !between.current && !livedAs(pl.state.flags, mid)")
+    // the kick-off, their faces, the whistle, in that order; he may walk out; and nothing of the match itself is told
+    const order = ["playFilm('kick-off'", "over('left')", "playFilm('closing-minutes'", "cue('whistle'); cue('roar')", "over('full-time')"]; for (const s of order) expect(body, s).toContain(s)
+    expect(body.indexOf("playFilm('closing-minutes'")).toBeLessThan(body.indexOf("over('full-time')")); expect(body).not.toMatch(/goal|whistle-won|whistle-lost|the-goal/); expect(sliceMatch({from: 0, ask: 0, last: 0}).events.map(e => e.kind)).toEqual(['half', 'end'])
+    const turnsOnIt = MISSIONS.filter(m => m.turnAtWhistle && m.lived?.end === 'home'); expect(turnsOnIt.map(m => m.id)).toContain('f04-round')
   })
 
   it('the stand talks while he watches: it answers what is in front of him, never says what nobody knows, and never repeats itself', () => {

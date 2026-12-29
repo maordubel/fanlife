@@ -51,7 +51,7 @@ const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.char
 /** the first time a person of the street speaks to him in this life */
 /** (his father and his mother are nobody he meets: they were there first. The rest are met once) */
 export const meetCut = (who: string, met: ReadonlySet<string>, cast: {name: string; role: string} | null = null): CinemaCut | null =>
-  cast ? (met.has(who) || who === 'rachel' ? null : {id: cid('meet'), k: 'meet', who, ...cast}) :
+  cast ? (met.has(who) || who === 'rachel' ? null : {id: cid('meet'), k: 'meet', who, ...cast, /* (one who is called by what he is, the coach, is not told twice) */ role: cast.role === cast.name ? '' : cast.role}) :
   (['mate', 'kiosk', 'neighbour', 'elder'] as readonly string[]).includes(who) && !met.has(who) ? {id: cid('meet'), k: 'meet', who: who as HeadWho} : null
 
 /** a spine chapter is taken */

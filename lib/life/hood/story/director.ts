@@ -10,6 +10,7 @@
  * It never reads a club: the club arrives later, as a cast, a skin and (through `night.ts`) an archive night.
  */
 import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
+import {HIS_MATCH} from './his-match'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {byOf, giverHere, STREET_GIVERS} from './givers'
@@ -129,7 +130,17 @@ export function nextMissions(state: StoryState): Offer[] {
   // he is in the middle of a matchday: the next moment of it comes before anything that can wait for tomorrow
   const last = state.day === MATCHDAY && state.flags[MATCHDAY_ON] === state.week ? BY_ID.get(state.done.at(-1) ?? '') : undefined
   const goes = last && last.kind !== 'main' && last.day === 'matchday' && all[0] && !laterToday(all[0].mission, last) ? all.find(o => laterToday(o.mission, last) && (o.mission.needs?.has ?? []).includes(doneFlag(last.id))) : undefined
-  return goes ? [goes, ...all.filter(o => o !== goes)] : all
+  // (nor does anything come between two moments of the morning he plays himself)
+  const plays = nextOfMorning(state), on = plays ? all.find(o => o.mission.id === plays) : goes
+  return on ? [on, ...all.filter(o => o !== on)] : all
+}
+const MORNING_ON = 'day:his-match'
+/** he is in it: one of its moments is open, or the next of them is what comes now */
+export const inMorning = (s: StoryState): boolean => (s.open ? HIS_MATCH.includes(s.open.id) : nextOfMorning(s) !== null)
+/** the next moment of the morning he is in the middle of; null: he is not in it, or it is over */
+export function nextOfMorning(s: StoryState): string | null {
+  if (s.flags[MORNING_ON] !== s.week * 7 + s.day) return null
+  const i = HIS_MATCH.indexOf(s.done.at(-1) ?? ''); return i < 0 ? null : HIS_MATCH[i + 1] ?? null
 }
 /** the week whose matchday he is in the middle of: a small moment of it is over and the next is ahead */
 const MATCHDAY_ON = 'day:matchday'
@@ -185,7 +196,7 @@ export function visitNow(state: StoryState): Mission | null {
 function visitOf(state: StoryState): Mission | null {
   if (state.open || state.done.length < 3 || (typeof state.flags[VISIT] === 'number' && state.flags[VISIT] >= state.done.length - 1)) return null
   const offers = nextMissions(state), first = offers[0]
-  if (!first || first.mission.id === MOVE_OUT || first.mission.day === 'matchday' || first.mission.prep) return null
+  if (!first || nextOfMorning(state) /* he is on the grass */ || first.mission.id === MOVE_OUT || first.mission.day === 'matchday' || first.mission.prep) return null
   const met = new Set(state.done.flatMap(id => { const m = BY_ID.get(id); return m ? [byOf(m)] : [] }))
   // (a thing of the matchday is lived on the matchday, and a visit costs the week no day: whoever has one comes on the matchday itself, or as a week begins that waits for no Saturday of its own, and the chapter opens the week after it)
   const today = (m: Mission) => m.day !== 'matchday' || (state.day === 0 && waits(state) === 0) || state.day >= MATCHDAY
@@ -320,6 +331,8 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   const visit = m.kind === 'side' && state.flags[VISIT] === state.done.length && state.flags[VISIT_OF] === m.id
   // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground; a year never turns inside one)
   if (m.prep) return {state: s, events}
+  if (HIS_MATCH.includes(m.id) && s.age === state.age) { const goes = {...s, flags: {...s.flags, [MORNING_ON]: s.week * 7 + s.day}}
+    if (nextOfMorning(goes) && nextMissions(goes)[0]?.mission.id === nextOfMorning(goes)) return {state: goes, events} }
   const on = {...s, flags: {...s.flags, [MATCHDAY_ON]: s.week}}
   if (s.age === state.age && sameMatchday(on, m)) return {state: on, events}
   // (when the days went by for this visit, the chapter it came before opens the next week, with all its days)
