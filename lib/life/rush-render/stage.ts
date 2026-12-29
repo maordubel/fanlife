@@ -1734,7 +1734,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       g.userData.boyOf = b.height; named.set(who, g) }
   }
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
-  let pan = 0, panYaw = 0, hudLift = 0
+  let pan = 0, panYaw = 0, hudLift = 0, filmLift = 0
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
@@ -3232,8 +3232,12 @@ export function createStage(o: {/** the whole street is too much for this comput
     // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
     // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)
     // walking the street on an upright phone it rides up a little too: his feet stand clear of the buttons under them
-    { const street = view.cam === 'chase' && !view.arena && !view.brief && !view.ending && !portraitQA && !homeRoom ? 1 : 0; hudLift += (street - hudLift) * Math.min(1, dt * 3)
-      const lift = !view.film && cam.aspect < 0.8 ? Math.max(talkK * (0.22 - 0.17 * pairK /* two people from head to foot, and no panel under them: the tall one's head stays in */), hudLift * 0.07) : 0
+    // (a film that grows out of the game's picture takes the lift with it and lets it go on the way: nothing jumps as it opens, and a cut has none)
+    { const own = !!view.film && !view.film.street, street = !own && view.cam === 'chase' && !view.arena && !view.brief && !view.ending && !portraitQA && !homeRoom ? 1 : 0; hudLift += (street - hudLift) * Math.min(1, dt * 3)
+      if (own && view.film!.cut && !view.film!.glide) hudLift = filmLift = 0
+      const talkLift = talkK * (0.22 - 0.17 * pairK /* two people from head to foot, and no panel under them: the tall one's head stays in */)
+      filmLift = own ? filmLift * Math.exp(-dt * 3) : view.film ? 0 : talkLift
+      const lift = cam.aspect < 0.8 ? Math.max(filmLift, hudLift * 0.07) : 0
       if (lift > 0.002) cam.setViewOffset(1000 * cam.aspect, 1000, 0, 1000 * lift, 1000 * cam.aspect, 1000)
       else if (cam.view?.enabled) cam.clearViewOffset() }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
@@ -3276,12 +3280,12 @@ export function createStage(o: {/** the whole street is too much for this comput
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
     grade.uniforms.uHalo!.value = pilotCity && !lite && gov === 0 && fxTier === 0 && !reduced ? 1 : 0
-    shatter.step(dt); if (shatter.there && Math.hypot(shatter.there.x - sim.x, shatter.there.z - sim.z) > 70) shatter.clear()
+    shatter.step(dt); shatter.show(view.film?.id !== 'turn-window' /* (the kick, told: nothing is broken yet) */); if (shatter.there && Math.hypot(shatter.there.x - sim.x, shatter.there.z - sim.z) > 70) shatter.clear()
     { // how far the lens swings while the shutter is open (half a 60th), in widths of the picture; a cut is not a swing
       const e = cam.matrixWorld.elements, yaw = Math.atan2(e[8]!, e[10]!), by = Math.atan2(Math.sin(yaw - panYaw), Math.cos(yaw - panYaw)); panYaw = yaw
       const rate = dt > 0 && Math.abs(by) < 0.25 && !view.film && !reduced ? by / dt : 0, wide = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect)
       pan += (THREE.MathUtils.clamp(rate / 120 / wide, -0.03, 0.03) - pan) * Math.min(1, dt * 14); grade.uniforms.uSwing!.value = Math.abs(pan) < 0.002 ? 0 : pan }
-    grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
+    grade.uniforms.uSpeed!.value = view.ending || view.film ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() } else if (warmGap > 0) warmGap--
     // the lens feels the hits (owner, 19.12.2026): trauma from a knock, the ground going up at a goal and a hard kick,

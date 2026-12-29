@@ -58,7 +58,7 @@ function windowOf(w: number, h: number): THREE.BufferGeometry {
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return out
 }
 
-export type Shatter = {/** break a pane here: the wall's face at (x, z), the way it looks */ pane(x: number, z: number, nx: number, nz: number, seed: number): void; step(dt: number): void; clear(): void; readonly there: {x: number; z: number} | null}
+export type Shatter = {/** break a pane here: the wall's face at (x, z), the way it looks */ pane(x: number, z: number, nx: number, nz: number, seed: number): void; step(dt: number): void; /** out of the picture for a while (a film of the moment before) */ show(on: boolean): void; clear(): void; readonly there: {x: number; z: number} | null}
 
 export function createShatter(scene: THREE.Object3D, keep: <T extends {dispose(): void}>(x: T) => T): Shatter {
   let shards: Shard[] = [], mesh: THREE.Mesh | null = null, frame: THREE.Mesh | null = null, moving = false, pos: Float32Array | null = null, there: {x: number; z: number} | null = null
@@ -90,6 +90,7 @@ export function createShatter(scene: THREE.Object3D, keep: <T extends {dispose()
       moving = true; write()
     },
     step(dt) { if (!moving) return; for (let left = Math.min(dt, 0.1); left > 0; left -= 1 / 60) moving = stepShards(shards, Math.min(left, 1 / 60)); write() },
+    show(on) { if (mesh) mesh.visible = on; if (frame) frame.visible = on },
     clear,
   }
 }

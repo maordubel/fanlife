@@ -139,6 +139,15 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     for (const s of ['noteMatch(', 'withEcho(script, echo)', 'halfTalk(row)', "playFilm('closing-minutes'", "playFilm('goal-again'", 'playFilm(`whistle-${oc}`', 'companyNow()', 'vowLine(']) expect(h, s).toContain(s)
   })
 
+  it('a chapter that turns on the last whistle has its match, with a row of the archive or without one', () => {
+    const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), at = h.indexOf('wholeMatch.current = id =>'), body = h.slice(at, h.indexOf('\n  }\n', at))
+    expect(at).toBeGreaterThan(0); expect(h).toContain("!nights[mid]?.match && !between.current && !livedAs(pl.state.flags, mid)")
+    // the kick-off, their faces, the whistle, in that order; he may walk out; and nothing of the match itself is told
+    const order = ["playFilm('kick-off'", "over('left')", "playFilm('closing-minutes'", "cue('whistle'); cue('roar')", "over('full-time')"]; for (const s of order) expect(body, s).toContain(s)
+    expect(body.indexOf("playFilm('closing-minutes'")).toBeLessThan(body.indexOf("over('full-time')")); expect(body).not.toMatch(/goal|whistle-won|whistle-lost|the-goal/)
+    const turnsOnIt = MISSIONS.filter(m => m.turnAtWhistle && m.lived?.end === 'home'); expect(turnsOnIt.map(m => m.id)).toContain('f04-round')
+  })
+
   it('the stand talks while he watches: it answers what is in front of him, never says what nobody knows, and never repeats itself', () => {
     const now = (o: Partial<StandNow>): StandNow => ({sec: 60, seconds: 270, ball: null, sawAt: null, next: 135, lastAt: 0, lastBy: null, by: 'dad', age: 8, lost: false, ...o})
     expect(standWhen(now({ball: 'up'}))).toBe('up'); expect(standWhen(now({ball: 'miss'}))).toBe('miss'); expect(standWhen(now({ball: 'up', was: 'up'}))).toBe('early'); expect(standWhen(now({sawAt: 40}))).toBe('after')
