@@ -57,7 +57,9 @@ describe('social pictures v5 (owner, 29.12.2026): one thing to look at, and it i
   })
 
   it('a live card becomes a full-height story on its own ground', async () => {
-    const {tall} = await import('../../scripts/marketing/meta-publish.mjs'), sharp = (await import('sharp')).default
+    // @ts-expect-error plain ESM shared by the tick and the GitHub backup
+    const {tall} = await import('../../scripts/marketing/meta-publish.mjs')
+    const sharp = (await import('sharp')).default
     const card = await sharp({create: {width: 1080, height: 1350, channels: 3, background: '#16203F'}}).png().toBuffer()
     const {data, info} = await (await tall(sharp, card)).raw().toBuffer({resolveWithObject: true})
     expect([info.width, info.height]).toEqual([1080, 1920])
