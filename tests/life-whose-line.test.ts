@@ -32,7 +32,7 @@ describe('LIFE · a line is said by whoever gave the chapter', () => {
     }
     expect(wrong).toEqual([]); expect(n).toBeGreaterThan(180)
     const m = MISSIONS.find(x => x.id === 'f08-table')!, way = m.approaches.find(a => stepsOf(m, a.id)[0]?.do === 'talk')
-    if (way) { const L2 = level(id), p = toHoodJob(L2, m, way.id); L2.steps.push(...p.steps); const run = startHood(L2, 1), k = L2.hood!.cast!.find(c => c.id === 'keren')!
+    if (way) { const L2 = level(id), p = toHoodJob(L2, m, way.id); L2.steps.push(...p.steps); const run = startHood(L2), k = L2.hood!.cast!.find(c => c.id === 'keren')!
       run.sim.x = k.x + 1; run.sim.z = k.z; run.job = 'idle'
       const out = acceptJob(run, m.id, p.job); if (p.job.steps > 1) expect(out.some(e => e.k === 'say')).toBe(true) }
   })

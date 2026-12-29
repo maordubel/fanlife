@@ -26,10 +26,10 @@ export const ENDS_INSIDE: readonly string[] = ['first-noise']
 export function goesIn(m: Scene | null | undefined, home: HomePlan | null | undefined, him: V, end = false): boolean {
   return (houseScene(m) || end && !!m && ENDS_INSIDE.includes(m.id)) && !!home && roomAt(home, him.x, him.z) === null && Math.hypot(home.door.x - him.x, home.door.z - him.z) <= HOUSE.near
 }
-/** a yes that is carried out there and then, with him: "On the chair. No shoes." is said on the pavement, and the next word is said by the radio. A way that sends him anywhere else leaves him in the street */
+/** a yes that is carried out there and then, with him: "On the chair. No shoes." is said on the pavement, and the next word is said by the radio. A way whose errand is his own home goes in with it: "on the shelf by the door, look" was looked at from the pavement. A way that sends him anywhere else leaves him in the street */
 export const yesInside = (m: Scene | null | undefined, way: string): boolean => {
-  const steps = (m as {approaches?: readonly {id: string; steps: readonly {do: string; who?: string}[]}[]} | null | undefined)?.approaches?.find(a => a.id === way)?.steps ?? []
-  return houseScene(m) && steps.length > 0 && steps.every(s => s.do === 'talk' && s.who === m!.giver)
+  const steps = (m as {approaches?: readonly {id: string; steps: readonly {do: string; who?: string; at?: string}[]}[]} | null | undefined)?.approaches?.find(a => a.id === way)?.steps ?? []
+  return houseScene(m) && steps.length > 0 && steps.every(s => s.do === 'talk' && s.who === m!.giver || s.do === 'reach' && s.at === 'home')
 }
 
 /** he is in already, and whoever asked has started for the door meanwhile: it is put to him by the two of them, not across a room */

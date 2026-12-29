@@ -33,7 +33,7 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     // a computer's cut asks how large each picture is seen before it is sent, and weighs what will really go (393 MB on the card where 380 is the limit)
     { const owes = src.slice(src.indexOf('const lensOwes ='), src.indexOf('const sendCut = async')); expect(owes).toContain('cold?.want(m)'); expect(owes).toContain('stream.due(t)')
       // (what the card would not take is asked for once: without it the street was held for hundreds of frames)
-      expect(owes).toContain('!onCard(t) && !refused.has(t)'); expect(owes).toContain('if (w && !onCard(t)) refused.add(t)'); expect(src).toMatch(/const forgetCard = .*refused = new WeakSet/) }
+      expect(owes).toContain('!onCard(t) && !refused.has(t)'); expect(src).toContain('if (w && !onCard(t)) refused.add(t)'); expect(src).toMatch(/const forgetCard = .*refused = new WeakSet/) }
     for (const lays of ['const layNow = async', 'const sendCut = async']) expect(src.slice(src.indexOf(lays)).split('\n')[0], lays).toMatch(/const run = layRun = \+\+restRun; resting = true/)
     // … and lost a second time while the street is coming back (his phone lost it three times in one sitting, report 20261229105556)
     // (each piece of it: a card that comes home while the street is laid was empty; the last return opens the loading; the map keeps the street still)
