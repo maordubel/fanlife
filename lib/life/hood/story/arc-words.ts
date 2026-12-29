@@ -344,7 +344,7 @@ const EN = {
   'story.m.their-saturday.a.go-to-theirs': 'Go to theirs', 'story.m.their-saturday.a.radio-in-one-ear': 'Theirs, with a radio in one ear', 'story.m.their-saturday.a.swap-with-dad': 'Ask Dad to go to theirs for you',
   'story.m.their-saturday.c': 'Before every kick they look along the touchline for you.',
   'story.m.their-saturday.c.wave': 'Wave so they can see you', 'story.m.their-saturday.c.their-name': 'Shout their name, far too loudly',
-  'story.m.their-saturday.aftermath': 'Mud to the knees. They don’t ask how your match ended. It takes you till dinner to remember you had one.',
+  'story.m.their-saturday.aftermath': 'Mud to the knees. They don’t ask how your match ended. It takes you till dinner to remember you had one.', 'story.m.their-saturday.aftermath.radio': 'Mud to the knees. They don’t ask how your match ended. For once you don’t say.',
   'story.s.their-saturday.dad': '“I’ll go. I’ll stand in the cold for them. I did it for you.”', 'story.s.their-saturday.after': '“Same time next week. Bring the loud voice. Actually, don’t.”',
   /* the-empty-seat */
   'story.m.the-empty-seat.title': 'The Empty Seat',
@@ -508,6 +508,7 @@ const EN = {
   'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',
   'story.mem.fogged.two': 'At the stop his window mists over. He draws half of something, and waits.', 'story.mem.fogged.quiet': 'At the stop his window mists over. He draws one small ring, and leaves you room.',
   'story.mem.colours.wall': '“You’re the one from the yard. My sister held hers up because of you.”', 'story.mem.colours.half': '“You held it up at school. My sister said so. Half the yard.”', 'story.mem.colours.few': '“My sister says you were the first. She only had hers in her bag.”',
+  'story.mem.ear.both': '“You had the radio in. And every time I looked, you were looking.”', 'story.mem.ear.all': '“On the line, that Saturday. After a while I stopped checking. You were there.”', 'story.mem.ear.level': '“I ran everywhere that Saturday. You were always across from me.”', 'story.mem.ear.most': '“I used to look for you before every kick. You were nearly always looking.”', 'story.mem.ear.some': '“Sometimes when I looked, you were looking. Those were my best kicks.”', 'story.mem.ear.few': '“That Saturday on the pitch. I told you all of it at dinner. Twice.”',
   'story.mem.papers.neighbour': '“You’re the boy with the bin.”', 'story.mem.papers.kiosk': '“Nobody ever heard you, sir. Only my brakes.”', 'story.mem.papers.dad': 'Dad: “From the back page, always. You brought me one.”',
   'story.mem.md08.told.net': '“The ball was still spinning.”', 'story.mem.md08.told.scorer': '“He ran the wrong way.”', 'story.mem.md08.told.keeper': '“The keeper just sat down.”', 'story.mem.md08.told.man': '“A big man was crying.”',
   'story.mem.md08.told.dad': '“Only sky, and you down there.”', 'story.mem.md08.later.dad': 'Dad: “You told me: only sky, and me. I only saw you.”',

@@ -43,48 +43,65 @@ export async function crest(name) {
   try { return url(await crestFn(name)) } catch { return null }
 }
 
-/** up to n of the club's home shirts, spread across the eras, rendered from the kit archive's own SVGs */
-export async function shirts(id, n = 3, pick = null) {
+/** one archive drawing as a clean PNG of the shirt alone, or null when the file draws nothing.
+ *  Since 25.12.2026 four clubs' files carry the garment twice: the drawing (display="none", every id'd layer) and the
+ *  worn picture as the LAST embedded image. librsvg paints neither, so AEK, Olympiacos, Panathinaikos and Hapoel Tel
+ *  Aviv went out as empty rails; the embedded picture is taken as it is. */
+export async function kitPng(id, k, dir) {
+  const f = path.join(CACHE, `kit2-${id}-${k.id}.png`), src = path.join(dir, k.id + '.svg')
+  if (existsSync(f)) return f
+  if (!existsSync(src)) return null
+  mkdirSync(CACHE, {recursive: true})
+  const text = readFileSync(src, 'utf8')
+  let png
+  if (text.includes('data-worn')) {
+    const last = [...text.matchAll(/<image[^>]*?href="data:image\/(?:webp|png);base64,([^"]+)"/g)].pop()?.[1]
+    if (!last) return null
+    png = await sharp(Buffer.from(last, 'base64')).trim({threshold: 1}).png().toBuffer()
+  } else {
+    // the shirt alone: a full kit keeps its shorts and socks in layers of their own, which are simply not drawn
+    const alone = text.replace(/<g id="layer-(?:shorts|socks)"/g, '$& display="none"')
+    png = await sharp(Buffer.from(alone), {density: 170}).resize(900, 900, {fit: 'inside', background: {r: 0, g: 0, b: 0, alpha: 0}}).trim({threshold: 1}).png().toBuffer()
+  }
+  const {channels, isOpaque} = await sharp(png).stats()
+  if (!isOpaque && channels[3] && channels[3].mean < 25) return null // nothing was drawn: never an empty rail again
+  writeFileSync(f, png)
+  return f
+}
+export const kitIndex = id => {
   const dir = path.join(REPO, 'public/club-kits', id || '', 'svg')
-  if (!id || !existsSync(path.join(dir, 'index.json'))) return []
-  const kits = JSON.parse(readFileSync(path.join(dir, 'index.json'), 'utf8')).kits.filter(k => k.type === 'home')
-  const year = k => parseInt(String(k.season).slice(0, 4), 10)
+  return !id || !existsSync(path.join(dir, 'index.json')) ? {dir, kits: []} : {dir, kits: JSON.parse(readFileSync(path.join(dir, 'index.json'), 'utf8')).kits}
+}
+
+/** up to n of the club's home shirts, spread across the eras, rendered from the kit archive's own SVGs */
+export async function shirts(id, n = 3, pick = null, from = 0) {
+  const {dir, kits: all} = kitIndex(id), year = k => parseInt(String(k.season).slice(0, 4), 10), kits = all.filter(k => k.type === 'home' && year(k) >= from)
   const byYear = [...new Map(kits.filter(k => year(k)).sort((a, b) => year(a) - year(b)).map(k => [year(k), k])).values()]
   let chosen = pick ? byYear.filter(k => pick.includes(String(year(k)))) : []
   if (!chosen.length && byYear.length) { const step = (byYear.length - 1) / Math.max(1, n - 1); chosen = Array.from({length: Math.min(n, byYear.length)}, (_, i) => byYear[Math.round(i * step)]) }
-  mkdirSync(CACHE, {recursive: true})
   const out = []
-  for (const k of chosen) {
-    const f = path.join(CACHE, `kit-${id}-${k.id}.png`)
-    if (!existsSync(f)) {
-      // the shirt only: the archive draws some kits with shorts and socks beside the shirt, so crop to the top-left mass
-      const png = await sharp(path.join(dir, k.id + '.svg'), {density: 170}).resize(700, 700, {fit: 'contain', background: {r: 0, g: 0, b: 0, alpha: 0}}).png().toBuffer()
-      writeFileSync(f, await shirtOnly(png))
-    }
-    out.push({src: url(f), year: String(year(k)), season: k.season})
-  }
+  for (const k of chosen) { const f = await kitPng(id, k, dir); if (f) out.push({src: url(f), year: String(year(k)), season: k.season}) }
   return out
 }
-
-/** crop a full kit drawing (shirt, then shorts below and socks to the right) to the shirt alone */
-async function shirtOnly(png) {
-  const {data, info} = await sharp(png).ensureAlpha().raw().toBuffer({resolveWithObject: true})
-  const W = info.width, H = info.height, a = (x, y) => data[(y * W + x) * 4 + 3] > 20
-  const col = x => { for (let y = 0; y < H; y++) if (a(x, y)) return true; return false }
-  const row = (y, x1) => { for (let x = 0; x < x1; x++) if (a(x, y)) return true; return false }
-  let x0 = 0; while (x0 < W && !col(x0)) x0++
-  let x1 = x0; while (x1 < W && col(x1)) x1++            // first run of columns with ink = the shirt (+ shorts)
-  let y0 = 0; while (y0 < H && !row(y0, x1)) y0++
-  let y1 = y0; while (y1 < H && row(y1, x1)) y1++          // first run of rows inside it = the shirt
-  if (x1 - x0 < 40 || y1 - y0 < 40) return png
-  return sharp(png).extract({left: x0, top: y0, width: x1 - x0, height: y1 - y0}).png().toBuffer()
+/** how many shirts the archive really holds since a year, and its span: a caption typed a month ago is out of date */
+export function kitCount(id, from = 1980) {
+  const years = kitIndex(id).kits.map(k => parseInt(String(k.season).slice(0, 4), 10)).filter(y => y >= from)
+  return years.length ? {count: years.length, from: Math.min(...years), to: Math.max(...years)} : null
+}
+/** the very shirt a fact talks about ("2011/12", "third"), or null */
+export async function shirtOf(id, season, type = 'home') {
+  const {dir, kits} = kitIndex(id), k = kits.find(x => x.season === season && x.type === type)
+  const f = k && await kitPng(id, k, dir)
+  return f ? url(f) : null
 }
 
-/** a LIFE in-game shot of the club's own world (stand, tunnel, scarf, ticket) */
-export function lifeShot(id, which = 'stand') {
-  const f = path.join(REPO, 'public/life/town/shots', id || 'olympiacos', which + '.webp')
-  return existsSync(f) ? url(f) : url(path.join(REPO, 'public/life/town/shots/olympiacos', which + '.webp'))
-}
+/** LIFE's own art. The town's stills left the repository with the old engine (15.12.2026) and the post kept drawing an
+ *  empty frame; the comic panels of the cover are what LIFE looks like from the outside. */
+const LIFE_ART = {stand: 'next-generation', tunnel: 'panels-wide', scarf: 'terrace', ticket: 'panels-graffiti'}
+export const lifeShot = (which = 'stand') => url(path.join(KIT, 'v4/art/life-gta', (LIFE_ART[which] || 'next-generation') + '.jpg'))
+
+/** a mask must be inside the page: Chromium refuses to mask with a neighbouring file, and draws nothing at all */
+export const mask = f => `data:image/png;base64,${readFileSync(f).toString('base64')}`
 
 const GATE_ART = {'ALL-TIME XI': 'gate-xi', 'TRIVIA WING': 'gate-trivia', 'HISTORICAL LINE-UP': 'gate-lineup', 'KIT BUILDER': 'gate-kit-builder',
   'SHIRT COLLECTION': 'gate-kits', MEMORY: 'gate-memory', 'TERRACE VOTE': 'gate-polls', 'GOAL RECONSTRUCTION': 'gate-goal',
@@ -94,7 +111,7 @@ const GATE_ART = {'ALL-TIME XI': 'gate-xi', 'TRIVIA WING': 'gate-trivia', 'HISTO
 export function plate(name, fallback = 'kicker') {
   const key = GATE_ART[String(name || '').toUpperCase()] || fallback
   const line = path.join(KIT, 'assets', key + '-line.png'), tone = path.join(KIT, 'assets', key + '-tone.png')
-  return existsSync(line) ? {line: url(line), tone: existsSync(tone) ? url(tone) : null} : null
+  return existsSync(line) ? {line: url(line), tone: existsSync(tone) ? mask(tone) : null} : null
 }
 
 export const brand = {

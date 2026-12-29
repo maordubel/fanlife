@@ -1724,6 +1724,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (who === 'big' && troupe && !named.has(who)) { const g = sceneFig('big', castFor({teen: true}), {top: '#46525c', pants: '#2b2f38', /* a head over him and no more: beside a boy of eleven he was a grown man, and the line says two boys */ height: heroAgeNow() < 14 ? 1.58 : 1.66, scarf: null, pack: false, rank: 1, seed: 77, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#46525c', longSleeves: true, pants: '#2b2f38', hair: HAIR[1], hairStyle: 'short', skinTone: SKIN_TONES[2]})); scene.add(g); named.set('big', g); watchers.push(g) }
     // men of the street a window, a queue or a crossing asks for (acts3d/panes.ts): three in the club's colour, two in nobody's
     if (troupe && who.startsWith('man:') && !named.has(who)) { const i = Number(who.slice(4)), ours = i < 3, old = i === 6 /* one of the old men of a row */, g = sceneFig(who, castFor({female: false, grey: old, heavy: false, pick: 2 + i}), {top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', height: 1.77 + 0.03 * (i % 3), ...(old ? {hair: HAIR[4]} : {}), scarf: null, pack: false, rank: 2, seed: 60 + i, drop: ['Acc_glasses_round']}, () => figOf({kit: ours, top: ours ? skin.p : '#e3e1da', pants: ours ? skin.s : '#3b414c', hair: old ? HAIR[4] : HAIR[i % 3], hairStyle: 'short', skinTone: SKIN_TONES[i % 3]})); scene.add(g); named.set(who, g); watchers.push(g) }
+    // the ones his child plays with (acts3d/ear.ts): small whatever age he is, one in the club's shirt and two in nobody's
+    if (troupe && who.startsWith('small:') && !named.has(who)) { const i = Number(who.slice(6)), ours = i === 0, b = heroBody(8), a = ours ? skin.p : '#d9d6cd', c = ours ? '#f2efe8' : '#39414c', outfit: Outfit = {id: who, key: `small-team-${ours}`, top: {cut: 'tee', a, b: c, c, long: i === 2}, kit: null, bottom: {cut: 'shorts', a: c, b: a}, shoes: '#23272f', pieces: [], hat: false, scarf: false}
+      const g = sceneFig(who, b.cast, {top: a, pants: c, height: b.height * (0.97 + 0.04 * i), child: true, hair: HAIR[(i + 1) % 3], skin: SKIN_TONES[(i * 2 + 1) % 4], scarf: null, pack: false, rank: 2, seed: 140 + i, outfit}, () => figOf({...heroOpts, kit: ours, scale: 0.72, top: a, pants: c}), 'boy'); scene.add(g); named.set(who, g); watchers.push(g) }
     // the yard's other boys and girls (acts3d/moves.ts, acts3d/colours.ts): his own age whatever it is, in nobody's colours
     if (who.startsWith('boy:') || who.startsWith('girl:')) { const her = who.startsWith('girl:'), i = Number(who.slice(who.indexOf(':') + 1)), mine = heroBody(heroAgeNow()), b = her ? {...mine, cast: mine.child ? 'girl' as const : 'mother' as const} : mine, was = named.get(who); if (was && was.userData.boyOf === b.height) return; if (was) was.visible = false
       // one small body and one grown one each, for the whole life: he grows in it (a stage outlives many years)
@@ -2419,7 +2422,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         im.src = src }
       shirtProp.visible = !!pr && film?.insert !== 'shirt' && !!(shirtProp.material as THREE.MeshBasicMaterial).map
       if (pr) { shirtProp.position.set(pr.x, pr.y, pr.z); shirtProp.rotation.y = pr.face; shirtProp.scale.setScalar(pr.w) } }
-    if (inFist.size && view.arena?.scene.k !== 'colours') { inFist.forEach((on, o) => { o.visible = on }); inFist.clear() }
+    if (inFist.size && view.arena?.scene.k !== 'colours' && view.arena?.scene.k !== 'ear') { inFist.forEach((on, o) => { o.visible = on }); inFist.clear() }
     if (film) {
       // a film moment: he and whoever is in it stand, walk and feel what the frame says (film.ts); the street goes on round them
       const chest = child ? 0.82 : 1.2, cutNow = film.cut && !film.street && !film.glide // (the game's own frame is not cut to: he turns in it)
@@ -2497,6 +2500,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (af.scene.k === 'wind') (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
       // on a Monday it is in his fist and in his mate's, so it is at nobody's neck (acts/colours.ts); it is back when the act is over
       if (af.scene.k === 'colours') for (const f of [hero, named.get('mate')]) (f?.userData as FigureData | undefined)?.scarf?.forEach(o => { if (!inFist.has(o)) inFist.set(o, o.visible); o.visible = false })
+      // nobody plays a match with a scarf on (acts/ear.ts)
+      if (af.scene.k === 'ear') (named.get('kid')?.userData as FigureData | undefined)?.scarf?.forEach(o => { if (!inFist.has(o)) inFist.set(o, o.visible); o.visible = false })
       // the man at the gate: one body in a steward's bib, made the first time an act has a gate
       if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = sceneFig('steward', castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
