@@ -86,7 +86,6 @@ import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
 import {hallCamera} from './look/hallBowl'
 import {HALL, hallCornerLens, hallHeight, inHall, inHallWay} from '@/lib/life/hood/places/hall'
 import {dressThresholds, type Doorway, type Thresholds} from './look/thresholds'
-import {FIRST_TIME_CAST} from '@/lib/life/hood/firstTime'
 import {inStand as inGround, inTunnel, standHeight, underRoar} from '@/lib/life/hood/places/stand'
 import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/places/wayIn'
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
@@ -1144,35 +1143,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (!f) { const seed = seedOf(i, 0x7e44), w = nextWear(seed, false), rc = castFor({female: w.female, grey: w.grey, heavy: w.heavy, pick: i}), worn = outfits!.of({seed, fits: wearerOf({female: w.female, grey: w.grey, teen: rc === 'teen'}), fan: true, noKit: noKit(rc)}); f = troupe.make(rc, {top: i % 2 ? w.top : skin.p, skin: w.skin, hair: w.hair, pants: w.pants, height: w.height, scarf: scarfWith(worn, !!(i % 3)), rank: 2, wear: w.female ? {glasses: w.wear.glasses, square: w.wear.square} : w.wear, seed, idle: 'talk', phase: w.phase, pace: w.pace, build: w.build, ...worn}, nobody); scene.add(f); rowFans.set(who, f) }
     return f
   }
-  /** the people of the crowd a film brings near (firstTime.ts): made the first time it asks, seen only while it casts them */
+  /** the people a film brings near: made the first time it asks, seen only while it casts them */
   const filmExtras = new Map<string, THREE.Group>()
-  /** the old man with his set at his ear, and the man on his feet behind them */
-  const extraFig = (old: boolean) => { const f = sceneFig(old ? 'x-old' : 'x-man', old ? 'grandfather' : 'father_heavy', {top: old ? '#7d6a55' : skin.p, pants: old ? '#4a4640' : undefined, hair: old ? '#c4c0b8' : '#1d1917', skin: old ? '#c79a7c' : '#b98a68', height: old ? 1.68 : 1.8, scarf: scarfOf, pack: false, rank: 1, seed: old ? 31 : 47,
-      wear: old ? {moustache: true} : {beard: true}}, () => figOf({mustache: true, scale: 1}))
-    if (old) { filmSet = new THREE.Group(); const part = (w: number, h: number, d: number, c: string, x: number, y: number, z: number) => { const m = new THREE.Mesh(box, keep(std(c, {roughness: 0.55}))); m.scale.set(w, h, d); m.position.set(x, y, z); filmSet!.add(m) }
-      part(0.05, 0.11, 0.17, '#5b3b2b', 0, 0, 0); part(0.006, 0.07, 0.08, '#b9b4a8', -0.027, 0.004, -0.03); part(0.006, 0.05, 0.05, '#d8d2c4', -0.027, 0.012, 0.045); part(0.004, 0.24, 0.004, '#a9a9a6', 0, 0.17, 0.075); scene.add(filmSet) }
-    return f }
-  let filmSet: THREE.Group | null = null, plainOut = false
   const cutPoses: (() => void)[] = []
-  /** the air of the steps in a film (firstTime.ts): cigarette smoke hanging in the light, and the shells of sunflower seeds coming down */
-  let filmAir: {root: THREE.Group; smoke: THREE.Sprite[]; shells: THREE.InstancedMesh} | null = null
-  const SHELLS = 34
-  const airOf = () => { if (filmAir) return filmAir
-    const root = new THREE.Group(), smoke = Array.from({length: 9}, () => { const s = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: C('#d9dbe0'), transparent: true, depthWrite: false, opacity: 0, fog: false}))); root.add(s); return s })
-    const shells = new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.0075, 5, 4).scale(0.6, 0.28, 1.25)), keep(std('#cbbfa6', {roughness: 0.8})), SHELLS); shells.frustumCulled = false; root.add(shells); scene.add(root)
-    for (let i = 0; i < SHELLS; i++) shells.setColorAt(i, C(i % 3 ? '#cfc4ad' : '#3a342e'))
-    return (filmAir = {root, smoke, shells}) }
-  const airM = new THREE.Matrix4(), airQ = new THREE.Quaternion(), airE = new THREE.Euler(), airP = new THREE.Vector3(), airS = new THREE.Vector3(1, 1, 1)
-  /** `s` seconds into the shot; round the lens's own subject, so it is in the picture whichever way it looks */
-  const tickAir = (air: {smoke: number; shells: number}, c: import('../hood/film').FilmCam, s: number) => { const A = airOf(); A.root.visible = true
-    const dx = c.lx - c.x, dz = c.lz - c.z, l = Math.hypot(dx, dz) || 1, fx = dx / l, fz = dz / l, near = Math.min(l, 2.2)
-    A.smoke.forEach((m, i) => { const a = (i * 0.37 + s * 0.05) % 1, side = ((i * 0.618) % 1 - 0.5) * 2.2, d = near * (0.75 + (i % 3) * 0.55), w = 0.55 + a * 0.9
-      m.position.set(c.x + fx * d - fz * (side + Math.sin(s * 0.5 + i) * 0.1), c.y - 0.35 + (i % 4) * 0.2 + a * 0.55, c.z + fz * d + fx * (side + Math.sin(s * 0.5 + i) * 0.1)); m.scale.set(w, w * 0.6, 1); m.material.rotation = i + s * 0.06
-      m.material.opacity = air.smoke * 0.2 * Math.sin(Math.PI * a) })
-    A.shells.count = Math.round(SHELLS * air.shells)
-    for (let i = 0; i < A.shells.count; i++) { const u = (i * 0.618) % 1, v = (i * 0.414) % 1, a = (u + s * (0.42 + v * 0.2)) % 1, side = (v - 0.5) * 1.5, d = near * (0.55 + 0.6 * ((i * 0.271) % 1))
-      airM.compose(airP.set(c.x + fx * d - fz * side, c.y + 0.75 - a * 1.7, c.z + fz * d + fx * side), airQ.setFromEuler(airE.set(s * 7 + i, i * 2, s * 5 + i)), airS); A.shells.setMatrixAt(i, airM) }
-    A.shells.instanceMatrix.needsUpdate = true }
   // the shirt: plain until it is his; the season's real shirt held up in a film (a plane with the kit's own picture)
   const PLAIN_TOP = pilotCity ? '#ede5d7' : '#7b8088'
   const leadFallback = (age:number) => pilotCity
@@ -2184,7 +2157,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         return
       }
       // (a mission's thing and its light shaft are game marks: not in a film's picture)
-      p.g.visible = !sim.got[i] && !hidden && !view.arena && pairK < 0.1 && !(view.film && level.pickups[i]!.step !== null) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
+      p.g.visible = !sim.got[i] && !hidden && !view.arena && pairK < 0.1 && !(view.film && (level.pickups[i]!.step !== null || !view.film.street)) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
       if (!p.g.visible) return
       // the shaft is for finding it from down the street: near him the thing itself is seen, and five shafts at the kiosk never blind him
       if (p.shaft) { const far = beaconNear(Math.hypot(sim.x - p.g.position.x, sim.z - p.g.position.z)); p.shaft.visible = far > 0.02; (p.shaft.material as THREE.MeshBasicMaterial).opacity = 0.32 * far; p.glow.material.opacity = 0.3 + 0.5 * far }
@@ -2382,16 +2355,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (watchers.length && !(af && arena)) for (const f of watchers) f.visible = false
     if (filmKid) filmKid.visible = !!film && film.cast.some(c => c.who === 'kid')
     for (const [who, f] of filmExtras) f.visible = !!film && film.cast.some(c => c.who === who || (who.startsWith(c.who + '@') && named.get(c.who) === f)) // (a friend has a small body and a grown one: the one he is now)
-    if (filmSet) { const old = film?.cast.find(c => c.who === 'x-old'), p = old?.pose.handR; filmSet.visible = !!p; if (p) { filmSet.position.set(p.x, (named.get('x-old')?.position.y ?? 0) + p.y + 0.06, p.z); filmSet.rotation.set(0.12, old!.face, 0) } }
     if (!film && terraceHide) terraceHide = null
-    if (film?.air) tickAir(film.air, film.cam, film.sec ?? 0); else if (filmAir) filmAir.root.visible = false
-    // only real people in this film's ground: the plain shapes that wait for their bodies are out of it, and everybody is once the steps are empty
-    { const real = film?.id === 'first-time'; if (real !== plainOut) { plainOut = real; for (const m of crowd) m.visible = !real; if (plainFar) plainFar.mesh.visible = !real }
-      if (real) { for (const f of Object.values(extras)) if (f && (film!.empty || !isSkinned(f))) f.visible = false
-        // the two of the crowd it brings near are dressed while it opens
-        if (troupe) for (const who of FIRST_TIME_CAST) if (!filmExtras.has(who)) { const f = extraFig(who === 'x-old'); f.visible = false; scene.add(f); filmExtras.set(who, f); named.set(who, f); airOf().root.visible = !!film!.air; scanIn = 1 /* compiled now, not in the shot that needs them */ }
-        // the list of looks may arrive after him: `wear` does nothing the second time
-        const old = filmExtras.get('x-old'), row = lookRows.find(r => r.asset === 'look-fan-older-80s'); if (troupe && old && row) troupe.wear(old, row) } }
     // the shirt is on him once it is his — in its own film, from the cut after he has held it up
     if (doorScarf) doorScarf.visible = view.hood?.doorScarf !== false
     { const cb = view.hood?.courtBall ?? null
@@ -2428,10 +2392,9 @@ export function createStage(o: {/** the whole street is too much for this comput
         if (cutNow) { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2); cutPoses.push(() => { for (let i = 0; i < 6; i++) pose(fig, fp, t, 0.2) }) }
         pose(fig, fp, t, dt)
       }
-      if (film.cut && (film.open !== undefined || film.empty !== undefined || film.roar !== undefined)) { const eye = {x: film.cam.x, z: film.cam.z}, folk = [film.hero, ...film.cast], gone = !!film.empty, open = !!film.open
-        terraceHide = {out: (s, i) => {
-          if (gone && i % 71 !== 3) return true
-          if (folk.some(a => Math.hypot(a.x - s.x, a.z - s.z) < (gone ? 6 : 0.62))) return true
+      if (film.cut && (film.open !== undefined || film.roar !== undefined)) { const eye = {x: film.cam.x, z: film.cam.z}, folk = [film.hero, ...film.cast], open = !!film.open
+        terraceHide = {out: s => {
+          if (folk.some(a => Math.hypot(a.x - s.x, a.z - s.z) < 0.62)) return true
           if (open) return false
           // nobody's head between the lens and whoever it is on
           return folk.some(a => { const dx = a.x - eye.x, dz = a.z - eye.z, L = dx * dx + dz * dz || 1, k = Math.max(0, Math.min(1, ((s.x - eye.x) * dx + (s.z - eye.z) * dz) / L)), d = Math.hypot(eye.x + dx * k - s.x, eye.z + dz * k - s.z)
@@ -2852,6 +2815,10 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (upWay && mv !== null) mv = Math.cos(mv) < 0.25 ? Math.PI : 0
       // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
       if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) { lens = {yaw: heading, at: 0}; freeYaw = null }
+      // the opening lands behind his back (film.ts → landing): the street's lens takes over from there, never from where it looked before the film
+      if (view.film?.street && view.film.id === 'opening' && lensFam === 'film') { lens = {yaw: sim.heading, at: 0}; freeYaw = null }
+      // (and it is left alone for the first seconds he has the stick: nobody's ball turns it away from the open street)
+      if (view.film?.street && view.film.id === 'opening') lookT = performance.now() / 1000
       lensAt.x = sim.x; lensAt.z = sim.z
       lens = lensYaw(lens ?? {yaw: Math.cos(heading) > 0.3 ? 0 : Math.PI, at: 0}, mv, dt)
       const lookAge = performance.now() / 1000 - lookT, userLook = lookAge < 4

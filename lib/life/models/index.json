@@ -3442,8 +3442,7 @@
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/human/storyLook.ts",
     "lib/life/rush-render/life.ts",
-    "lib/life/rush-render/look/crowd.ts",
-    "lib/life/rush-render/stage.ts"
+    "lib/life/rush-render/look/crowd.ts"
    ]
   },
   {
@@ -3657,8 +3656,7 @@
    "source": "MPFB2 body, dressed in Blender (public/life/assets/manifest.json)",
    "usedIn": [
     "lib/life/hood/looks.ts",
-    "lib/life/rush-render/look/terracePeople.ts",
-    "lib/life/rush-render/stage.ts"
+    "lib/life/rush-render/look/terracePeople.ts"
    ]
   },
   {

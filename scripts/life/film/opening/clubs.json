@@ -1,0 +1,4 @@
+{
+  "hapoel-tel-aviv": {"name": "Hapoel", "p": "#c8102e", "s": "#ffffff", "crest": "/crests/hapoel-tel-aviv.png", "town": "tlv", "sea": true, "born": 1978},
+  "panathinaikos": {"name": "Παναθηναϊκός", "p": "#0d7a41", "s": "#ffffff", "crest": "/crests/panathinaikos.png", "town": "ath", "sea": false, "born": 1978}
+}

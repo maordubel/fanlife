@@ -9,6 +9,7 @@
 import type {PlaceId} from './types'
 import type {Mission} from './story/types'
 import {trackOfMission} from './story/tracks'
+import {BIRTH_CLIPS} from './birthFilm'
 
 export const ARRIVAL_FLAG = 'story:first-arrival'
 /** chapters whose own film is already the walk in */
@@ -35,5 +36,5 @@ export function arrivalDue(o: {place: PlaceId | null; flags: Readonly<Record<str
   return ARRIVAL_COVERED.has(o.open.id) ? 'mark' : 'film'
 }
 
-/** the film a new life opens on, for every club (owner, 23.12.2026): the first time at the ground with his father (firstTime.ts → FIRST_TIME). It shows neither a goal nor a result */
-export const openingFilm = (_club: string): 'first-time' => 'first-time'
+/** the film a new life opens on (owner, 29.12.2026; birthFilm.ts): he is born, the scarf on the pram, the walk under his club's ground. None yet for this club: the life opens at once */
+export const openingFilm = (club: string): 'opening' | null => (BIRTH_CLIPS.includes(club) ? 'opening' : null)

@@ -19,6 +19,8 @@
   --lg-on-accent: var(--lg-navy);
   /* one signboard voice in every script: condensed Archivo, Greek Fira Extra Condensed, condensed Noto Hebrew. Never a thin or a faked weight */
   --lg-head: 'Life Latin Head', 'Weekly Greek Caps', 'Life Hebrew Head', 'Archivo', Impact, 'Arial Narrow', sans-serif;
+  /* the lettering of our own films on YouTube, one family in three alphabets: only the opening film wears it (life-opening-film) */
+  --lg-film: 'Film Head', var(--lg-head);
   --mag-display: var(--lg-head); --mag-condensed: var(--lg-head);
   --lg-body: var(--mag-body, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
   /* the one panel family (docs/rules/life-visual-target.md, section 6): deep navy, slightly see-through, a thin light edge */

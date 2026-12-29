@@ -26,7 +26,8 @@ import {HOOD_WORDS} from '@/lib/life/hood/words'
 import {BRIDGES, bridgeKey, chapterCard, COACH, coachDone, firstGoal, firstHint, lifeSoFar, newlyOpen, previously, whoCard} from '@/lib/life/hood/entry'
 import {roomDress, stubNights} from '@/lib/life/hood/room'
 import {openingFilm} from '@/lib/life/hood/arrival'
-import {FILMS} from '@/lib/life/hood/film'
+import {BIRTH_CLIPS} from '@/lib/life/hood/birthFilm'
+import {filmLive} from '@/lib/life/hood/film'
 
 const CLUBS = ['hapoel-tel-aviv', 'celtic', 'olympiacos', 'panathinaikos', 'st-pauli', null] as const
 const word = (k: string) => k in STORY_WORDS || k in HOOD_WORDS
@@ -49,9 +50,9 @@ function live(club: string | null, seed: number, check: (s: StoryState, offers: 
 
 const BASE_YEAR = 2000 - 20 // any year: the card prints what it is given
 describe('the entry · the first scene', () => {
-  it('every club opens on the first run: a father and his son, hand in hand, and Dad is in every shot', () => {
-    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe('first-time')
-    expect(FILMS['first-time'].with).toBe('dad')
+  it('a club opens on its own film, and a club that has none yet opens on the life itself', () => {
+    for (const c of CLUBS) expect(openingFilm(c ?? 'x')).toBe(BIRTH_CLIPS.includes(c ?? 'x') ? 'opening' : null)
+    expect(filmLive('opening')).toBe(true)
   })
 
   it('a seeded new life gets its first goal in the first scene: Dad, at home, a short walk from where he wakes', () => {

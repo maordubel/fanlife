@@ -4,7 +4,7 @@
 
 The owner's decision, answering the audit of 14.12 (three "first arrivals"):
 
-- **The prologue is the first time** (owner, 23.12.2026; it replaces the run to the noise). Every life opens on `first-time` (`lib/life/hood/firstTime.ts`, script `docs/life/direction/first-time-film.md`), live in the club's own ground among its real crowd: his father takes him to a match for the first time; backs, smoke, shouting, a song his father knows; his hands come off his ears; the shoulders; a goal he does not see; and at the end he does not want to go home. Two touches in it are the player's own, and it goes on by itself when he does not touch. Skippable. No date, no score, no side's name.
+- **The prologue is his birth** (owner, 29.12.2026; it replaces every earlier opening): the opening film of rule `life-opening-film`. Every life of a club that has its film opens on it; it shows no result and gives no control.
 - **It is the moment a person decides to play or not.** Any change to it is judged on frames as a phone draws them, and shown to the owner before it goes live.
 - **The game begins when Dad takes him to the first match** (`first-noise`, at six): the first match he lives as the player. Its film starts from "like the first time" and never presents the gate as a discovery.
 - **`the-way-in` (eight) is the first time he finds the way himself**, by a way he chose. Its words never call it the first sight of the ground.
