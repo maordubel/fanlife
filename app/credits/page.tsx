@@ -11,6 +11,7 @@ import { SITE_URL } from '@/lib/brand'
 import type { ScanManifest, ScanRow } from '@/lib/life/rush-render/look/scans'
 import scanManifest from '@/public/life/scans/manifest.json'
 import petManifest from '@/public/life/pets/manifest.json'
+import filmManifest from '@/public/life/film/manifest.json'
 import copy from '@/messages/en.credits.json'
 
 /**
@@ -71,6 +72,7 @@ export default async function CreditsPage() {
     ...(maps.length ? [{ href: '#city-maps', label: copy.mapsTitle }] : []),
     ...(scans.length ? [{ href: '#street-scans', label: copy.scansTitle }] : []),
     { href: '#life-animals', label: copy.petsTitle },
+    { href: '#life-opening', label: copy.openingTitle },
     ...(clubs.length ? [{ href: '#club-archives', label: copy.clubsTitle }] : []),
     ...(groups.length ? [{ href: '#the-worker', label: copy.workerTitle }] : []),
   ]
@@ -143,6 +145,7 @@ export default async function CreditsPage() {
             {maps.length > 0 && <MapsShelf rows={maps} />}
             {scans.length > 0 && <ScansShelf rows={scans} />}
             <PetsShelf />
+            <OpeningShelf />
             {clubs.length > 0 && <ClubCabinet clubs={clubs} />}
             {groups.length > 0 && (
               <header id="the-worker" className={`${css.shelf} ${css.shelfHead} ${css.wide}`}>
@@ -350,6 +353,31 @@ function PetsShelf() {
       <ul className={css.rows}>
         {petManifest.animals.map(({ id, base }) => (
           <li key={id} className={css.row} data-credit-q={q(base.title, base.author, 'dog cat animal LIFE')} data-credit-entry="">
+            <span className={css.rowTop}>
+              <span className={css.rowTitle} dir="auto"><a href={base.url} {...ext}>{base.title}</a></span>
+            </span>
+            <span className={css.rowMeta} dir="auto">
+              {copy.scansBy.replace('{a}', base.author)}
+              {' · '}
+              <a href={base.licenceUrl} {...ext}>{copy.scansLicence}</a>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function OpeningShelf() {
+  return (
+    <section id="life-opening" className={css.shelf} aria-labelledby="life-opening-h" data-credit-section="" data-credits-group="scans">
+      <header className={css.shelfHead}>
+        <h2 id="life-opening-h">{copy.openingTitle}</h2>
+        <p>{copy.openingDesc}</p>
+      </header>
+      <ul className={css.rows}>
+        {filmManifest.models.map(({ id, ...base }) => (
+          <li key={id} className={css.row} data-credit-q={q(base.title, base.author, 'baby cot opening film LIFE')} data-credit-entry="">
             <span className={css.rowTop}>
               <span className={css.rowTitle} dir="auto"><a href={base.url} {...ext}>{base.title}</a></span>
             </span>

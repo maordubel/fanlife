@@ -32,6 +32,7 @@ const PICTURE: readonly [string, RegExp, string][] = [
   ['hood/card/card.module.css', /^\.toast\[data-tone='up'\]$/, 'light: a gain glows in the club’s colour'],
   ['hood/hud.module.css', /^(\.mapBtn|\.act\[|0%$|70%$|100%$)/, 'the round map’s rim, and light: an action that is on, a call'],
   ['hood/packet.module.css', /^\.(num|years)$/, 'the envelope’s print: numerals drawn in the envelope’s own units'],
+  ['hood/birth.module.css', /^\.title\[data-as='(huge|year|line|top|centre)'\]$/, 'the opening film’s titles: lettering that is part of the picture, sized by the picture'],
   ['hood/talk.module.css', /\bp$/, 'a voice’s loudness is a multiple of the bubble’s own size (--say, --big), itself a token'],
 ]
 /** what is still owed. Exact: lower the number with every repair, delete the line at none. Never raise it.

@@ -248,7 +248,7 @@ import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import type {Mission} from '@/lib/life/hood/story/types'
 import {localOf} from '@/lib/life/hood/story/script/clubs'
 import {ARRIVAL_FLAG, arrivalDue, openingFilm, WALK_IN_AT_GATE, walkInFlag} from '@/lib/life/hood/arrival'
-import {CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
+import {childCutDue, CUT_MS, cutDue, cutSpot} from '@/lib/life/hood/cut'
 import {clubShown, manShown, stopNames} from '@/lib/life/hood/i18n/archive'
 import {addPortLines, clubLang, langDir, loadLang, setScreenLang, workerSpeaks, screenLang, type Lang} from '@/lib/life/hood/lang'
 import {flaresAllowed} from '@/lib/life/hood/flares'
@@ -3865,13 +3865,18 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...dayLines(b.mission, b.approach).map(k => w(remembered(play.state, k))), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0, {away: (g => g === 'home' ? null : g)(nightGround(nights[b.mission]))}))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, things, year: streetYear, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
   // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
-  const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)
-  const cutBusy = () => shellRef.current.screen !== 'playing' || !!filmRef.current || !!busRef.current || !!carRef.current?.driving || !!feelHudV?.clock
+  const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0), roadFrom = useRef<{run: HoodRun; step: number; x: number; z: number} | null>(null)
+  const roadBusy = () => shellRef.current.screen !== 'playing' || !!filmRef.current || !!busRef.current || !!carRef.current?.driving, cutBusy = () => roadBusy() || !!feelHudV?.clock
   useEffect(() => { const t = window.setInterval(() => { const r = runRef.current; if (!r) return
-    const ok = cutDue({from: r.sim, to: aimAt(r, waypointRef.current), busy: cutBusy()}); setCutOk(v => v === ok ? v : ok) }, 1000)
+    const ok = cutDue({from: r.sim, to: aimAt(r, waypointRef.current), busy: cutBusy()}); setCutOk(v => v === ok ? v : ok)
+    // a child's road across the town cuts by itself once he is on his way (cut.ts → CHILD_CUT); a clock does not hold it, a talk, a film or a ride does
+    const at = roadFrom.current; if (!at || at.run !== r || at.step !== r.sim.step) { roadFrom.current = {run: r, step: r.sim.step, x: r.sim.x, z: r.sim.z}; return }
+    if (childCutDue({age: playRef.current.state.age, at: r.sim, from: at, to: aimAt(r, waypointRef.current), busy: roadBusy() || rideMode.current !== 'walk' || !!arenaRef.current || !!callRef.current})) cutRoad() }, 1000)
     return () => window.clearInterval(t) }, [feelHudV]) // eslint-disable-line react-hooks/exhaustive-deps
   const doCut = () => { const r = runRef.current, to = r ? aimAt(r, waypointRef.current) : null
     if (!r || !to || !cutDue({from: r.sim, to, busy: cutBusy()})) { setCutOk(false); return }
+    cutRoad() }
+  const cutRoad = () => { const r = runRef.current, to = r ? aimAt(r, waypointRef.current) : null; if (!r || !to) return
     const at = cutSpot(r.sim, to, (x, z) => openGround(level, x, z)); if (!at) { setCutOk(false); return }
     cue('click'); setCutN(n => n + 1); setCutOk(false)
     window.setTimeout(() => { const q = runRef.current; if (!q) return; q.sim.x = at.x; q.sim.z = at.z; q.sim.heading = at.heading; q.sim.vx = 0; q.sim.vz = 0

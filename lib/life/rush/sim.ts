@@ -502,7 +502,8 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
     const dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
     if (d2 < 0.36) {
       const d = Math.sqrt(d2) || 0.01
-      const ox = p.x + dx / d * 0.6, oz = p.z + dz / d * 0.6
+      // (he is eased off him no faster than he walks: squeezed past him along a wall, he was popped a quarter of a metre in one step)
+      const off = Math.min(0.6 - d, Math.max(0.1, Math.hypot(s.vx, s.vz) * dt)), ox = s.x + dx / d * off, oz = s.z + dz / d * off
       if (inArea(level, ox, oz)) { s.x = ox; s.z = oz }
       // walking into somebody who stands still: he steps round them (to the side his walk leans, else the open side),
       // never pinned between them and a wall (playtest r5: the boy stood against Ofir at the corner with the arrow

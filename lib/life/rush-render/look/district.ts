@@ -31,10 +31,11 @@ import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay, clothOf} from './groundDay'
+import {housePaper, paperQuads, pin} from './housePrint'
 import {bent, hangOutdoor, outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {boardAds, roofAds, streetAds} from '@/lib/life/outdoorAds'
 import {reflectStreet} from './vehicleFinish'
-import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
+import {painted, dressTown, pitchPeriptero, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -75,6 +76,7 @@ export type DistrictCtx = {
   /** his own front door (the flat behind it is look/home.ts): the house that stands over the flat is laid round it */
   home?: HomeAt
   /** the places he walks into: each is the ground floor of a real house (placeShell.ts) */ places?: readonly VenuePlan[]
+  /** the kiosk he buys at: in Athens its periptero stands here (elsewhere hood.ts builds the stall) */ stall?: V
   /** where his front door opens: the family's car waits by it */
   door?: V
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
@@ -546,6 +548,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const townFrame: {tick?: (sim: V, t: number, dt: number) => void} = {}
   const towned = dressTownFronts(x, G, walls, d, townFrame)
+  // the kiosk man of his street stood on a bare pavement in Athens: his periptero, on the corner the level keeps for it
+  if (x.town === 'ath' && x.stall && x.glowTex) { const k = pitchPeriptero({scene: new THREE.Group(), level: madeUpRow(8), town: x.town, clubId: d.club, lite: x.lite, year: x.year, keep: x.keep, rnd: x.rnd, glowTex: x.glowTex, banned: x.banned, taken: []}, x.stall)
+    if (!x.night) k.getObjectByName('kiosk-pool')?.removeFromParent(); G.add(k) }
   const shopLabels: Label[] = []
   dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
@@ -1448,6 +1453,11 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
   batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({map: stripes, roughness: 0.8})), kAwn)
   batch(G, keep, new THREE.CylinderGeometry(0.5, 0.5, 1, 18).rotateX(Math.PI / 2), keep(new THREE.MeshStandardMaterial({map: canvas(64, 64, g => { g.fillStyle = '#f4efe4'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#c4362c'; g.beginPath(); g.arc(32, 32, 26, 0, 6.28); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.moveTo(22, 20); g.lineTo(42, 20); g.lineTo(32, 46); g.fill(); g.fillStyle = '#e9c7a2'; g.beginPath(); g.arc(32, 20, 9, 3.14, 6.28); g.fill() }, keep)})), kSign, false, 'district-kiosk-icecream')
   batch(G, keep, new THREE.CylinderGeometry(0.2, 0.17, 1, 10), std(old ? '#e0d9c8' : '#2f6f8a'), stools, false, 'district-kiosk-stools')
+  // the neighbourhood's own paper on every one of them (look/housePrint.ts): cards by the window, ices under it, posters on its back
+  { const W = ath ? 1.9 : 2.4, D = ath ? 1.6 : 2, z = D / 2 + 0.03, e = W / 2 - 0.16
+    batch(G, keep, paperQuads([pin('c-coffee', 'z+', -e, 1.72, z, 0.2, 0.03), pin('c-ices', 'z+', -e, 1.42, z, 0.2, -0.03), pin('c-seeds', 'z+', e, 1.72, z, 0.2, -0.02), pin('c-credit', 'z+', e, 1.42, z, 0.2, 0.03), pin('k-ices', 'z+', -W * 0.22, 0.52, z, 0.72),
+      pin('p-street', 'z-', -W * 0.29, 1.45, -z, 0.84, 0.02), pin('p-band', 'z-', 0, 1.5, -z, 0.84, -0.015), pin('p-film', 'z-', W * 0.29, 1.44, -z, 0.84, 0.01)]),
+    housePaper({town: x.town, lite, banned: x.banned, own: '#2b2e33', keep}), kBody.map(k => ({x: k.x, y: 0, z: k.z, ry: k.ry})), false, 'district-kiosk-paper') }
   })
   // what it sells, modelled: papers on their racks at its sides, the shelf of its goods at the window, the day's bundle at
   // its foot, the bottles' crates and the stacked chairs round the corner
@@ -2414,6 +2424,8 @@ export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx[
 
 /* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
    end to end on one side), and each piece is then carried to its real wall by that wall's own placement ───────────── */
+/** a street that is not there: the straight row town.ts builds on */
+const madeUpRow = (walk: number) => ({half: 4, walk, bounds: {x0: -40, x1: 40, z0: -2, z1: 0}, goal: {x: 0, z: -1, r: 1}, crossings: [], side: 0, start: {x: 0, z: 0}, areas: [], blocks: []} as unknown as import('@/lib/life/rush/level').Level)
 function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District, frame: {tick?: (sim: V, t: number, dt: number) => void}): number {
   if (!x.glowTex || x.town === 'other' || !walls.length) return 0
   const route = d.route ?? []
@@ -2421,7 +2433,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
   if (route.length > 1) { const dr = (w: Wall) => segDist(route, {x: (w.a.x + w.e.x) / 2, z: (w.a.z + w.e.z) / 2}); const k = new Map(walls.map(w => [w, dr(w)])); walls.sort((a, b) => k.get(a)! - k.get(b)!) }
   let N = 0; for (let run = 0, cap = x.lite ? 1800 : 3600; N < walls.length && run < cap; N++) run += walls[N]!.L
   const WALK = 8
-  const fake = {half: 4, walk: WALK, bounds: {x0: -40, x1: 40, z0: -2, z1: 0}, goal: {x: 0, z: -1, r: 1}, crossings: [], side: 0, start: {x: 0, z: 0}, areas: [], blocks: []} as unknown as import('@/lib/life/rush/level').Level
+  const fake = madeUpRow(WALK)
   const holder = new THREE.Group()
   let town: ReturnType<typeof dressTown>
   try { town = dressTown({scene: holder, level: fake, town: x.town, clubId: d.club, lite: x.lite, year: x.year, keep: x.keep, rnd: x.rnd, glowTex: x.glowTex, banned: x.banned, taken: []}) } catch { return 0 }

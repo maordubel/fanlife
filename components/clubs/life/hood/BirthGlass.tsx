@@ -1,0 +1,17 @@
+'use client'
+/** LIFE · THE OPENING FILM on the glass: the club's name and the year, tilted and heavy; the lines of a family; black between them (`lib/life/hood/birthFilm.ts` says when). The pictures are `rush-render/birth.ts`. */
+import {birthDark, birthStart, birthTitles, type BirthShot, type BirthTitle} from '@/lib/life/hood/birthFilm'
+import css from './birth.module.css'
+
+export type BirthWords = Readonly<Record<BirthTitle['k'], string>>
+export function BirthGlass({t, words, dir}: {t: number; words: BirthWords; dir: 'rtl' | 'ltr'}) {
+  const warm = (['pram', 'scarf', 'walk', 'walk-near', 'ground'] as BirthShot[]).some(s => t >= birthStart(s)) && t < birthStart('stand') ? 'day' : t >= birthStart('stand') && t < birthStart('table') ? 'night' : 'gold'
+  return (
+    <div className={css.glass} dir={dir} data-life="birth-glass">
+      <i className={css.grade} data-grade={warm} aria-hidden="true" /><i className={css.grain} aria-hidden="true" />
+      <i className={css.dark} style={{opacity: birthDark(t)}} aria-hidden="true" />
+      {birthTitles(t).map(x => { const inK = Math.min(1, (t - x.from) / 0.35), outK = Math.min(1, (x.to - t) / 0.3)
+        return <p key={x.k} className={css.title} data-as={x.as} data-k={x.k} style={{opacity: Math.min(inK, outK), ['--in' as string]: 1 - inK, ['--n' as string]: words[x.k].length}} aria-live="polite">{words[x.k]}</p> })}
+    </div>
+  )
+}
