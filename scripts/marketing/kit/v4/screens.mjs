@@ -28,6 +28,10 @@ export async function capture(page, route, {play = false, scroll = 0} = {}) {
   // the small floating ad card and its ✕, if the page drew one. Only a class that IS an ad: "ad" anywhere in a class also
   // matched "shadow" and "heading", and removed the whole game from its own picture (found 29.12.2026)
   await page.evaluate(() => document.querySelectorAll('[aria-label*="lose ad" i], [class~="ad"] button').forEach(b => b.closest('[class~="ad"],[class^="ad-"],[class*=" ad-"],[data-ad],aside')?.remove())).catch(() => {})
+  // a game's opening (Legends Manager's hall of fame) covers the game: walk in, or wait until it leaves by itself
+  const enter = page.getByText(/^enter$/i).first()
+  if (await enter.isVisible().catch(() => false)) await enter.click({timeout: 2000}).catch(() => {})
+  await enter.waitFor({state: 'hidden', timeout: 8000}).catch(() => {})
   // the gate's "How to play" sheet opens over the game: close it, the game itself is the shot
   for (let i = 0; i < 2; i++) { const c = page.getByRole('button', {name: /^close$/i}).first(); if (await c.isVisible().catch(() => false)) { await c.click().catch(() => {}); await page.waitForTimeout(700) } }
   if (play) {
