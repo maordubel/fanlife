@@ -9,6 +9,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {BIRTH_SHOTS, birthAt, type BirthFacts, type BirthShot} from '../hood/birthFilm'
 import {lookFor} from '../hood/looks'
+import {facesReady, headFont} from '../type'
 import type {Outfit} from '../wardrobe/types'
 import {GRIP, buildPram} from './birthPram'
 import {clubCloth} from './colour'
@@ -61,7 +62,7 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
   const marked: {again(): void}[] = []
   const mark = (g: CanvasRenderingContext2D, x: number, y: number, size: number) => { if (!crest) return; const k = size / Math.max(crest.width, crest.height); g.drawImage(crest, x - crest.width * k / 2, y - crest.height * k / 2, crest.width * k, crest.height * k) }
   const knit = (g: CanvasRenderingContext2D, w: number, h: number) => { g.globalAlpha = 0.1; g.fillStyle = '#000'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1); for (let x = 0; x < w; x += 5) g.fillRect(x, 0, 1, h); g.globalAlpha = 1 }
-  const word = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, wide: number, ink: string) => { g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; let z = size; do { g.font = `900 ${z}px "Arial Black", Arial, sans-serif`; z -= 4 } while (z > 12 && g.measureText(s).width > wide); g.fillText(s, x, y) }
+  const word = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, wide: number, ink: string) => { g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; let z = size; do { g.font = headFont(z); z -= 4 } while (z > 12 && g.measureText(s).width > wide); g.fillText(s, x, y) }
   // the scarf: the club's two colours, its name across the middle, its crest at both ends
   const scarf = canvas(1536, 184, (g, w, h) => { g.fillStyle = f.p; g.fillRect(0, 0, w, h); g.fillStyle = f.s; g.fillRect(0, 10, w, 7); g.fillRect(0, h - 17, w, 7)
     for (const e of [0, 1]) { const x0 = e ? w - 330 : 90; for (let i = 0; i < 5; i++) g.fillRect(x0 + i * 52, 26, 24, h - 52); g.fillStyle = f.p; g.beginPath(); g.arc(x0 + 116, h / 2, 74, 0, 7); g.fill(); g.fillStyle = f.s; mark(g, x0 + 116, h / 2, 122) }
@@ -75,6 +76,8 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
   const paper = canvas(768, 560, (g, w, h) => { g.fillStyle = '#f1e8d4'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(120,90,60,.05)'; for (let i = 0; i < 260; i++) g.fillRect(wob(i) * w, wob(i + 7) * h, 3, 2); g.lineWidth = 7; g.strokeStyle = f.p; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(w / 2 + k * 2, h / 2 - k, 196 + k * 2, 196 - k, 0.02 * k, 0, 6.29); g.stroke() }
     g.globalAlpha = 0.85; mark(g, w / 2, h / 2, 280); g.globalAlpha = 0.55; g.strokeStyle = f.p; g.lineWidth = 5; for (let i = 0; i < 44; i++) { const y = h / 2 - 185 + i * 8.4, r = Math.sqrt(Math.max(0, 185 * 185 - (y - h / 2) ** 2)); g.beginPath(); g.moveTo(w / 2 - r, y); g.lineTo(w / 2 - r * 0.76, y - 5); g.stroke() } g.globalAlpha = 1 }); marked.push(paper)
   const crestDone = f.crest ? new Promise<void>(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { crest = i; if (!gone) for (const m of marked) m.again(); ok() }; i.onerror = () => ok(); i.src = f.crest! }) : Promise.resolve()
+  /** a canvas does not wait for a letter: the scarf is knitted once more when the game's own face is here */
+  const lettered = facesReady().then(() => { if (!gone) scarf.again() })
 
   /* ---- the building blocks ---- */
   const sets: Partial<Record<BirthShot, THREE.Group[]>> = {}, groups: THREE.Group[] = []
@@ -231,7 +234,7 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
     for (const w of people) troupe.wear(w.fig, lookFor(rows, {role: ({dad: 'father', mum: 'mother', hero: 'hero'} as const)[w.role], club: f.club, decade: '80s', age: w.age}) ?? null)
     troupe.cut(); await troupe.dressing(); troupe.cut() })().catch(() => {})
   const cities = Promise.all([kit, kit2, ...more].map(x => x.finish())).catch(() => {})
-  const ready = Promise.all([dressed, facesIn, crestDone]).then(() => {}), whole = Promise.all([ready, cities, theirs(), fleet.settled, ...props]).then(() => {})
+  const ready = Promise.all([dressed, facesIn, crestDone, lettered]).then(() => {}), whole = Promise.all([ready, cities, theirs(), fleet.settled, ...props]).then(() => {})
 
   /* ---- every picture ---- */
   const P = (x: number, y: number, z: number) => ({x, y, z}), act = (fig: THREE.Object3D, x: number, y: number, z: number, face: number, p: Pose) => { fig.position.set(x, y, z); fig.rotation.y = face; acted.push([fig, p]) }
