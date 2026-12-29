@@ -25,6 +25,7 @@ export function load(dir) {
     notFound: cfg.notFound || null,
     rewrites: (cfg.rewrites || []).map((r) => ({ re: new RegExp(r.source), dest: r.destination })),
     redirects: (cfg.redirects || []).map((r) => ({ re: new RegExp(r.source), dest: r.destination, status: r.status || 301 })),
+    scheduled: (cfg.scheduled || []).map((x) => new RegExp(x)),
     headers: (cfg.headers || []).map((h) => ({ re: new RegExp(h.source), set: h.headers })),
     api: cfg.api || {},
     dir,
@@ -68,6 +69,24 @@ function cacheFor(file) {
   return 'public, max-age=3600'
 }
 
+/** A feed whose future episodes are already in the file: an <item> is served only once its pubDate has passed, so an
+ *  episode goes out on its minute with no deploy and no cron. */
+export function releaseFeed(xml, now = Date.now()) {
+  return xml.replace(/[ \t]*<item>[\s\S]*?<\/item>\s*/g, (item) => {
+    const at = Date.parse(item.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1] ?? '')
+    return Number.isNaN(at) || at > now ? '' : item
+  })
+}
+
+/** One `bytes=a-b` range as [start, end], null when there is none to honour, false when it cannot be satisfied. */
+export function byteRange(header, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header || '')
+  if (!m || (!m[1] && !m[2])) return null
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]))
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1
+  return start < size && start <= end ? [start, end] : false
+}
+
 async function api(site, name, req, res, url) {
   const file = site.api[name]
   if (!file) return false
@@ -105,8 +124,20 @@ export function makeServer(site) {
       if (!res.getHeader('content-type')) res.setHeader('content-type', MIME[path.extname(file).toLowerCase()] || 'application/octet-stream')
       if (!res.getHeader('cache-control')) res.setHeader('cache-control', status === 200 ? cacheFor(file) : 'no-store')
       res.setHeader('x-content-type-options', 'nosniff')
+      if (status === 200 && site.scheduled.some((re) => re.test(url.pathname))) {
+        const body = Buffer.from(releaseFeed(fs.readFileSync(file, 'utf8')))
+        res.setHeader('cache-control', 'public, max-age=60')
+        res.setHeader('content-length', body.length)
+        return res.end(req.method === 'HEAD' ? undefined : body)
+      }
+      const size = fs.statSync(file).size
+      res.setHeader('accept-ranges', 'bytes')
+      const range = status === 200 ? byteRange(req.headers.range, size) : null
+      if (range === false) { res.statusCode = 416; res.setHeader('content-range', `bytes */${size}`); return res.end() }
+      if (range) { res.statusCode = 206; res.setHeader('content-range', `bytes ${range[0]}-${range[1]}/${size}`) }
+      res.setHeader('content-length', range ? range[1] - range[0] + 1 : size)
       if (req.method === 'HEAD') return res.end()
-      fs.createReadStream(file).pipe(res)
+      fs.createReadStream(file, range ? { start: range[0], end: range[1] } : {}).pipe(res)
     } catch (e) {
       console.error(e)
       if (!res.headersSent) { res.statusCode = 500; res.setHeader('cache-control', 'no-store') }
