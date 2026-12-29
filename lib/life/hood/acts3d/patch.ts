@@ -198,9 +198,9 @@ export const placed = (s: Pick<PatchS, 'up'>): number => s.up.filter(p => p.ok).
 export const patchStars = (s: PatchS): Stars => capped(s, (s.phase !== 'end' || !s.touched ? 0 : {sealed: 3, draught: 2, half: 1}[shut(s)]) as Stars)
 
 /* ─── the picture ─── */
-/** from over his head, near enough for the whole window and the crate, and a little nearer as it closes */
-export function patchCam(s: Pick<PatchS, 'glow'>, aspect: number): ArenaCam {
-  const tall = aspect < 1, k = 1 - s.glow; return {at: p3(0.02, 1.85, -2.05 + 0.1 * k), look: p3(0.02, tall ? 1.17 : 1.35, WALL), fov: tall ? 61 : 42, rate: 6}
+/** from over his head, near enough for the whole window and the crate, and a little nearer as it closes; lying down, it sinks at the end, so that what is said inside is read under his face and not on it */
+export function patchCam(s: Pick<PatchS, 'glow'> & {phase?: Phase}, aspect: number): ArenaCam {
+  const tall = aspect < 1, k = 1 - s.glow; return {at: p3(0.02, 1.85, -2.05 + 0.1 * k), look: p3(0.02, tall ? 1.17 : s.phase === 'end' ? 1.07 : 1.35, WALL), fov: tall ? 61 : 42, rate: 6}
 }
 /** where the end of the last strip is */
 const tapeU = (s: PatchS) => s.side * lerp(0.47, -0.47, s.run), TAPE_Y = 1.5
