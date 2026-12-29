@@ -3,8 +3,9 @@
  *  unchanged, so every row already in marketing.posts draws in the new language without being rebuilt. */
 import {existsSync, readdirSync} from 'node:fs'
 import path from 'node:path'
+import {stage, comic, scoreboard, readFact, sceneFor, pickOf, rayTint, bright} from './scenes.mjs'
 import {shell} from './style.mjs'
-import {brand, clubId, crest, lifeShot, legendsFx, local, paint, plate, shirts, CLUBS, mix, lum, REPO, url} from './assets.mjs'
+import {brand, clubId, crest, lifeShot, legendsFx, local, paint, plate, shirts, CLUBS, mix, lum, KIT, REPO, shirtOf, kitCount, mask, url} from './assets.mjs'
 /** a club's accent on a dark picture: its own colour; white when the colour is black (Partizan: never the rival's red) */
 const hotOf = (id, fallback = '#E8212B') => { const c = id && CLUBS[id]?.primary; return !c ? fallback : lum(c) < .18 ? '#FFFBF2' : c }
 
@@ -24,7 +25,7 @@ const sized = (s, big, mid, small, a = 18, b = 34) => (String(s).length <= a ? b
 /** a real screen of the game inside a phone: the clearest way to say "come in and play" */
 export const phone = (src, w = 430, delay = .45, tilt = -4) => src ? `<div style="width:${w}px;aspect-ratio:390/844;border-radius:${w * .14}px;background:#0B0B0B;padding:${w * .035}px;box-shadow:18px 18px 0 rgba(0,0,0,.4),0 0 0 3px #2A2A2A inset;transform:rotate(${tilt}deg);flex:none"${at('pop', delay)}><div style="width:100%;height:100%;border-radius:${w * .11}px;overflow:hidden;position:relative;background:#F4ECD8"><img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top"><span style="position:absolute;left:50%;top:${w * .03}px;width:${w * .3}px;height:${w * .07}px;margin-left:-${w * .15}px;border-radius:${w * .04}px;background:#0B0B0B"></span></div></div>` : ''
 
-const plateCard = (pl, h = 520, tone = '#FFFBF2', delay = .45) => pl ? `<div class="plate" style="height:${h}px;--tone:${tone};margin-top:34px"${at('pop', delay)}>${pl.tone ? `<div class="tone" style="-webkit-mask-image:url(${pl.tone});mask-image:url(${pl.tone});background:${tone}"></div>` : ''}<img class="line" src="${pl.line}" alt=""></div>` : ''
+const plateCard = (pl, h = 520, tone = '#FFFBF2', delay = .45) => pl ? `<div class="plate" style="height:${h}px;--tone:${tone};margin-top:34px;overflow:hidden"${at('pop', delay)}><i class="rays" style="--ray:${tone}" data-spin></i>${pl.tone ? `<div class="tone" style="-webkit-mask-image:url(${pl.tone});mask-image:url(${pl.tone});background:${tone}"></div>` : ''}<img class="line" src="${pl.line}" alt=""></div>` : ''
 
 // ── features ─────────────────────────────────────────────────────────────────────
 async function gate(d, o) {
@@ -36,7 +37,7 @@ async function gate(d, o) {
   const label = [num ? `Gate ${num}` : String(d.gate || '').split('·').pop().trim(), d.name].filter(Boolean).join(' · ')
   let hero = ''
   if (name === 'SHIRT COLLECTION') {
-    const ks = await shirts(id, d.screen ? 2 : 3)
+    const ks = await shirts(id, d.screen ? 2 : 3, null, 1980)
     if (ks.length) hero = `<div class="paper" style="margin:40px -64px 0;padding:30px 44px 26px;display:grid;grid-template-columns:repeat(${ks.length},minmax(0,1fr));gap:12px;flex:1;min-height:420px"${at('wipe', .45)}>${ks.map((k, i) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0"><img src="${k.src}" alt="" style="width:100%;flex:1;min-height:0;object-fit:contain;filter:drop-shadow(10px 12px 0 rgba(0,0,0,.18))"${at('up', .6 + i * .15)}><span class="num" style="font-size:64px;margin-top:8px"${at('slam', .9 + i * .15)}>${k.year}</span></div>`).join('')}</div>`
   }
   const scr = local(d.screen)
@@ -45,23 +46,23 @@ async function gate(d, o) {
     // the real game in a phone on the right; the gate's plate, its promise and its line on the left
     const title = d.name || 'FAN LIFE'
     return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 36}px">${tag(label)}
+<div class="body" style="padding-top:36px">${tag(label)}
 <p class="h shadowed"${at('slam', .3)} style="font-size:${sized(title, 150, 124, 96, 12, 18)}px;margin-top:14px">${esc(title)}</p>
 <div style="flex:1;display:flex;gap:44px;align-items:center;min-height:0;margin-top:26px">
-<div style="flex:1;display:flex;flex-direction:column;gap:26px;min-width:0">${plateCard(plate(d.name), o.story ? 420 : 300, '#FFFBF2', .4).replace('margin-top:34px', 'margin-top:0')}
+<div style="flex:1;display:flex;flex-direction:column;gap:26px;min-width:0">${plateCard(plate(d.name), o.story ? 340 : 300, rayTint(p), .4).replace('margin-top:34px', 'margin-top:0')}
 <p class="lead" style="font-size:36px"${at('up', .8)}>${esc(d.headline || '')}</p>
 ${(d.body || []).length ? `<p class="k" style="opacity:.8;letter-spacing:.1em;font-size:20px"${at('up', .95)}>${esc((d.body || [])[0])}</p>` : ''}</div>
-${phone(scr, o.story ? 470 : 318, .6, 3)}</div>
+${phone(scr, o.story ? 350 : 318, .6, 3)}</div>
 </div>${foot('Play free')}`}
   }
-  if (!hero) hero = `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0">${plateCard(plate(d.name), o.story ? 760 : 480, '#FFFBF2')}</div>`
+  if (!hero) hero = stage(comic(plate(d.name), rayTint(p)), {tint: rayTint(p), seed: d.name})
   const title = d.name || 'FAN LIFE'
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 36}px">${tag(label)}
+<div class="body" style="padding-top:36px">${tag(label)}
 <p class="h shadowed"${at('slam', .3)} style="font-size:${sized(title, 150, 124, 96, 12, 18)}px;margin-top:14px">${esc(title)}</p>
 ${hero}
-<p class="lead" style="margin-top:30px"${at('up', .8)}>${esc(d.headline || '')}</p>
-${(d.body || []).length ? `<p class="k" style="margin-top:14px;opacity:.75;letter-spacing:.12em"${at('up', .95)}>${esc((d.body || [])[0])}</p>` : ''}
+<p class="lead" style="margin-top:24px"${at('up', .8)}>${esc(d.headline || '')}</p>
+${(d.body || []).length ? `<p class="k" style="margin:14px 0 26px;opacity:.75;letter-spacing:.12em"${at('up', .95)}>${esc((d.body || [])[0])}</p>` : ''}
 </div>${foot(name === 'SHIRT COLLECTION' ? 'Open the archive' : 'Play free')}`}
 }
 
@@ -70,16 +71,16 @@ async function life(d, o) {
   const id = clubId(d) || 'olympiacos', p = paint(id), c = await crest(d.crestName || p.name)
   const hot = p.light ? '#D71920' : p.primary || '#D71920'
   return {vars: vars({...p, bg: '#0B1020', on: '#FFFBF2', light: false}), inner: `
-<div style="position:absolute;left:0;top:0;width:1080px;height:${o.story ? 1240 : 860}px;overflow:hidden"><img src="${lifeShot(id, d.shot || 'stand')}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%" data-kb></div>
+<div style="position:absolute;left:0;top:0;width:1080px;height:${o.story ? 1240 : 860}px;overflow:hidden"><img src="${lifeShot(d.shot || 'stand')}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%" data-kb></div>
 <div style="position:absolute;left:0;top:0;width:1080px;height:260px;background:linear-gradient(rgba(11,16,32,.85),transparent)"></div>
 <div style="position:absolute;left:0;top:${o.story ? 760 : 360}px;width:1080px;height:520px;background:linear-gradient(rgba(11,16,32,0),rgba(11,16,32,.75) 45%,#0B1020)"></div>
 ${strip({s1: '#FFFBF2', s2: hot})}${top(p, crestImg(c))}
 <div class="body" style="justify-content:flex-end;padding-bottom:30px">
-<span class="pill" style="--accent:${hot}"${at('left', .3)}>● In build · real game footage</span>
+<span class="pill" style="--accent:${hot}"${at('left', .3)}>● LIFE · in build</span>
 <p class="h" style="font-size:340px;font-stretch:66%;text-shadow:12px 12px 0 ${hot};margin:22px 0 0 -14px"${at('slam', .5)}>LIFE</p>
 <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:20px">
 <p class="h" style="font-size:72px;max-width:600px"${at('up', .8)}>${esc(d.headline || 'The open world of football fans.')}</p>
-<div class="frame" style="width:316px;height:178px;flex:none"${at('pop', 1.1)}><img src="${lifeShot(id, 'tunnel')}" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="frame" style="width:316px;height:178px;flex:none"${at('pop', 1.1)}><img src="${lifeShot('tunnel')}" alt="" style="width:100%;height:100%;object-fit:cover"></div></div>
 <p class="k" style="margin-top:26px;opacity:.8"${at('up', 1.2)}>${esc((d.body || [])[0] || 'Your city · your club · your life')}</p>
 </div>${foot('Coming soon')}`}
 }
@@ -97,7 +98,7 @@ async function gta(d, o) {
   return {vars: vars({bg: '#0B0D14', on: '#FFFBF2', light: false}), inner: `
 <div style="position:absolute;left:0;top:0;width:1080px;height:${artH}px;overflow:hidden;background:#0B0D14"><img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${d.pos || '50% 45%'}" data-kb></div>
 <div style="position:absolute;left:0;top:0;width:1080px;height:230px;background:linear-gradient(rgba(11,13,20,.82),transparent)"></div>
-<div style="position:absolute;left:0;top:${tall ? H - 760 : artH - 300}px;width:1080px;height:${tall ? 760 : 300}px;background:linear-gradient(rgba(11,13,20,0),rgba(11,13,20,.86) 55%,#0B0D14)"></div>
+<div style="position:absolute;left:0;top:${tall ? H - (o.story ? 900 : 760) : artH - 300}px;width:1080px;height:${tall ? (o.story ? 900 : 760) : 300}px;background:linear-gradient(rgba(11,13,20,0),rgba(11,13,20,.9) ${o.story ? 26 : 45}%,#0B0D14)"></div>
 ${strip({s1: '#FFFBF2', s2: hot})}${top({}, `<span class="pill" style="--accent:${hot}">● LIFE · in build</span>`)}
 <div class="body" style="justify-content:flex-end;gap:22px;padding-bottom:26px">
 ${mission}
@@ -110,7 +111,7 @@ ${d.line ? `<p class="k" style="opacity:.85;font-size:22px;letter-spacing:.14em"
 async function loading(d, o) {
   const id = clubId(d) || 'olympiacos', p = paint(id), c = await crest(d.crestName || p.name), hot = p.light ? '#D71920' : p.primary
   return {vars: vars({...p, bg: '#0B1020', on: '#FFFBF2', light: false}), inner: `
-<div style="position:absolute;inset:0"><img src="${lifeShot(id, d.shot || 'scarf')}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>
+<div style="position:absolute;inset:0"><img src="${lifeShot(d.shot || 'scarf')}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>
 <div style="position:absolute;inset:0;background:linear-gradient(rgba(11,16,32,.7),rgba(11,16,32,.15) 30%,rgba(11,16,32,.2) 50%,#0B1020 82%)"></div>
 ${strip({s1: '#FFFBF2', s2: hot})}${top(p, crestImg(c))}
 <div class="body" style="justify-content:flex-end;padding-bottom:20px">
@@ -125,57 +126,86 @@ async function legends(d, o) {
   const p = {bg: '#0E1631', on: '#FFFBF2', s1: '#D4A84A', s2: '#0E1631', light: false}
   const fx = ['champion', 'hattrick', 'goal', 'fire-goal'][(d.seed || String(d.headline || '').length) % 4]
   return {vars: vars(p, '--hot:#D4A84A'), inner: `${dots('rgba(212,168,74,.35)')}${strip(p)}${top(p, `<img class="applogo" src="${brand.legends}" alt="">`)}
-<div class="body" style="padding-top:${o.story ? 120 : 30}px">${tag('Legends Manager · free', true)}
+<div class="body" style="padding-top:30px">${tag('Legends Manager · free', true)}
 <p class="h shadowed" style="font-size:118px;margin-top:14px"${at('slam', .3)}>${esc(d.headline || 'A season with your legends.')}</p>
-<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:30px;min-height:0"><img src="${legendsFx(fx)}" alt="" style="width:${d.screen ? '48%' : '100%'};height:100%;object-fit:contain;filter:drop-shadow(12px 12px 0 rgba(0,0,0,.45))"${at('pop', .6)}>${d.screen ? phone(local(d.screen), o.story ? 440 : 280, .8, 4) : ''}</div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:30px;min-height:0"><img src="${legendsFx(fx)}" alt="" style="width:${d.screen ? '48%' : '100%'};height:100%;object-fit:contain;filter:drop-shadow(12px 12px 0 rgba(0,0,0,.45))"${at('pop', .6)}>${d.screen ? phone(local(d.screen), o.story ? 320 : 280, .8, 4) : ''}</div>
 ${(d.body || []).slice(0, 2).map((s, i) => `<p class="lead" style="font-size:30px;opacity:.9"${at('up', .9 + i * .12)}>${esc(s)}</p>`).join('')}
 </div>${foot('Kick off')}`}
 }
 
 // ── content ──────────────────────────────────────────────────────────────────────
+const ROUND = {home: 'home', away: 'away', third: 'third', fourth: 'fourth'}
+/** one sentence of the archive, drawn as what it is: a score, a goal, the real shirt, two years, a first match */
 async function fact(d, o) {
-  const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name), y = yearIn(d.fact)
-  const ask = /\?\s*$/.test(String(d.fact || ''))
+  const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name), name = p.name || d.club?.name || ''
+  const f = readFact(d.fact), tint = rayTint(p), seed = d.fact || name, answer = /answer/i.test(d.shout || '')
+  let hero = '', head = String(d.fact || ''), sub = '', kicker = String(d.kicker || '').split('·').pop().trim() || 'From the archive', cta = 'More on your club'
+  if (f.kind === 'match') {
+    const [hc, ac] = [await crest(f.home), await crest(f.away)]
+    const them = f.home === name ? f.away : f.away === name ? f.home : null
+    hero = scoreboard({...f, hc, ac}, true)
+    head = answer && them ? `It was ${them}.` : f.note || 'Were you there?'
+    sub = `${f.comp} · ${f.date}`
+    if (!answer) cta = 'Tell us in the comments'
+  } else if (f.kind === 'goal') {
+    hero = `${comic(pickOf(['moment-goal', 'gate-goal', 'kicker'], f.who), tint)}<div class="bolt" style="right:-10px;top:14px"${at('slam', .8)}><span class="num">${esc(f.minute)}’</span></div>`
+    head = answer ? `It was ${f.who}.` : f.who
+    sub = `Scored against ${f.against} · ${f.date}`
+    if (!answer) cta = 'Were you there?'
+  } else if (f.kind === 'shirt') {
+    const s = await shirtOf(id, f.season, f.type)
+    hero = s ? `<img class="shot" src="${s}" alt=""${at('pop', .4)}><div class="bolt" style="right:-6px;bottom:6px"${at('slam', .8)}><span class="num" style="font-size:54px">${esc(f.season)}</span></div>` : comic('gate-kits', tint)
+    head = answer ? `${f.word}. Did you get it?` : 'Who still has this one?'
+    sub = f.what === 'maker' ? `Made by ${f.word} · ${ROUND[f.type]} shirt ${f.season}` : `${f.word} on the front · ${ROUND[f.type]} shirt ${f.season}`
+    if (!answer) cta = 'Tell us in the comments'
+  } else if (f.kind === 'years') {
+    const row = (who, m) => `<div${at(who === 'Dad' ? 'left' : 'right', who === 'Dad' ? .4 : .7)}><em>${who}</em><b>${esc(m.home)}<br>${esc(m.away)}</b><u>${esc(m.score)}</u></div>`
+    hero = `<div class="years">${row('Dad', f.dad)}${row('You', f.you)}</div>`
+    head = 'Two nights. Two generations. Name both years.'
+    cta = 'Answer in the comments'
+  } else {
+    hero = comic(f.kind === 'title' ? 'moment-final' : f.kind === 'first' ? 'moment-kid' : sceneFor(d.fact), tint)
+    if (/\?\s*$/.test(head)) cta = 'Tell us in the comments'
+  }
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 140 : 40}px">${tag(d.kicker || (ask ? 'Tell us' : 'Did you know'))}
-${y ? `<p class="num" style="font-size:${o.story ? 300 : 230}px;margin-top:20px;color:transparent;-webkit-text-stroke:4px ${p.on};opacity:.9"${at('slam', .3)}>${y}</p>` : `<p class="num" style="font-size:220px;margin-top:10px;opacity:.9"${at('slam', .3)}>“</p>`}
-<p class="h" style="font-size:${sized(d.fact, 104, 84, 66, 60, 110)}px;margin-top:${y ? 30 : -40}px"${at('up', .55)}>${esc(d.fact)}</p>
-<div style="flex:1"></div>
-${d.shout ? `<p class="tag" style="margin-bottom:30px;opacity:.85"${at('up', .8)}><i></i>${esc(String(d.shout).replace(/!$/, ''))}</p>` : ''}
-</div>${foot(ask ? 'Tell us in the comments' : 'More on your club')}`}
+<div class="body" style="padding-top:26px">${tag(answer ? 'The answer' : kicker)}
+${stage(hero, {tint, seed})}
+<p class="h shadowed" data-fit style="font-size:${sized(head, 124, 104, 78, 20, 40)}px;margin-top:22px"${at('slam', .95)}>${esc(head)}</p>
+<p class="say" style="margin-bottom:24px"${at('up', 1.15)}>${esc(sub)}</p>
+</div>${foot(cta)}`}
 }
 
 async function quiz(d, o) {
   const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name)
-  const pd = {...p, bg: '#121212', on: '#FFFBF2', light: false}, hot = p.light ? '#FFC72C' : (p.primary && p.primary !== '#1F1F1F' ? p.primary : '#D71920')
-  const opts = (d.options || []).slice(0, 4)
-  return {vars: vars(pd, `--hot:${hot}`), inner: `${dots(mix(hot, '#000000', .2) + '99', 'right:auto;bottom:auto;width:720px;height:720px')}${strip({s1: '#FFFBF2', s2: hot})}${top(pd, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 140 : 40}px">
-<div style="display:flex;justify-content:space-between;align-items:center">${tag((d.level || 'Quiz') + ' · only real fans', true)}<span class="lamp"${at('pop', .3)}><span>1</span><span>0</span></span></div>
-<p class="h" style="font-size:${sized(d.question, 112, 84, 62, 40, 72)}px;margin-top:30px"${at('up', .35)}>${esc(d.question)}</p>
-<div style="flex:1;min-height:20px"></div>
-<div class="grid2">${opts.map((x, i) => `<div class="ans" style="height:${o.story ? 230 : 146}px;padding:16px 24px"${at(i % 2 ? 'right' : 'left', .6 + i * .12)}><span class="num">${'ABCD'[i]}</span><b style="font-size:${sized(x, 52, 44, 36, 14, 24)}px">${esc(x)}</b></div>`).join('')}</div>
+  const pd = {...p, bg: '#121212', on: '#FFFBF2', light: false}, key = p.primary && lum(p.primary) > .06 ? p.primary : '#FFFBF2'
+  const opts = (d.options || []).slice(0, 4), tint = rayTint(p)
+  const clock = o.motion ? `<span class="reel"><i data-count>${[5, 4, 3, 2, 1, 0].map(n => `<i>${n}</i>`).join('')}</i></span>` : `<span class="lamp"${at('pop', .3)}><span>1</span><span>0</span></span>`
+  const long = opts.some(x => String(x).length > 13)
+  return {vars: vars(pd, `--hot:${bright(key)};--key:${key};--keyOn:${lum(key) > .4 ? '#15130F' : '#FFFBF2'}`), inner: `${strip({s1: '#FFFBF2', s2: key})}${top(pd, crestImg(c))}
+<div class="body" style="padding-top:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex:none">${tag(`${d.level || 'Quiz'} · ${o.motion ? 'five' : 'ten'} seconds`, true)}${clock}</div>
+${o.motion ? '<div class="timebar"><i data-drain></i></div>' : ''}
+<p class="h" data-fit style="font-size:${sized(d.question, 104, 80, 62, 40, 72)}px;margin-top:20px"${at('up', .35)}>${esc(d.question).replace(/\d+[-–]\d+/g, '<span style="white-space:nowrap">$&</span>')}</p>
+${stage(comic(/shirt|sponsor|maker/i.test(d.question) ? 'gate-kits' : /minute|found the net|scor/i.test(d.question) ? 'gate-goal' : 'gate-trivia', tint), {tint, seed: d.question})}
+<div class="grid2" style="margin:26px 0 28px;flex:none">${opts.map((x, i) => `<div class="ans" style="height:${o.story ? 132 : 112}px"${at(i % 2 ? 'right' : 'left', .6 + i * .12)}><span class="num">${'ABCD'[i]}</span><b style="font-size:${sized(x, 46, 40, 33, long ? 12 : 14, 22)}px">${esc(x)}</b></div>`).join('')}</div>
 </div>${foot('Answer in the comments')}`}
 }
 
 async function debate(d, o) {
-  const L = d.left || {}, R = d.right || {}
-  const pl = paint(clubId({club: L.club})), pr = paint(clubId({club: R.club}))
-  const lc = pl.primary ? mix(pl.primary, '#000', .1) : '#B02D10', rcRaw = pr.primary ? mix(pr.primary, '#000', .1) : '#1F2B5C'
-  const rc = Math.abs(parseInt(lc.slice(1, 3), 16) - parseInt(rcRaw.slice(1, 3), 16)) < 40 && rcRaw.slice(1, 3) > '80' ? '#1F2B5C' : rcRaw
-  const [ci, cj] = [await crest(L.crestName || L.name), await crest(R.crestName || R.name)]
-  const H = o.story ? 1920 : 1350, band = o.story ? 1240 : 880
+  const L = d.left || {}, yes = !d.right, R = d.right || {name: 'No'}
+  const side = async (s, fallback) => { const id = clubId({club: s.club}), p = paint(id); return {bg: p.primary ? (lum(p.primary) < .06 ? '#FFFBF2' : p.primary) : fallback, ray: p.primary ? rayTint(p) : mix(fallback, '#FFFBF2', .42), crest: await crest(s.crestName || (s.club && s.name))} }
+  const l = await side(L, '#B02D10'), r = await side(R, yes ? '#FFFBF2' : '#1F2B5C')
+  if (!yes && l.bg === r.bg) { r.bg = '#FFFBF2'; r.ray = '#CFC7B6' }
+  const slab = (n, s, x, dir) => `<div style="background:${s.bg};color:${lum(s.bg) > .4 ? '#15130F' : '#FFFBF2'}"${at(dir, .8)}><span class="num">${n}</span><b>${esc(x)}</b></div>`
+  const face = (s, dir) => s.crest ? `<img src="${s.crest}" alt="" style="width:270px;height:270px;object-fit:contain;filter:drop-shadow(10px 10px 0 rgba(21,19,15,.25))"${at(dir, .45)}>` : ''
+  const both = l.crest && r.crest
+  const hero = both ? `${face(l, 'left')}<span style="flex:1"></span>${face(r, 'right')}` : yes && l.crest ? `<div style="flex:1;height:100%">${comic('gate-polls', l.ray)}</div>${face(l, 'right')}` : comic('moment-derby', l.ray)
   return {vars: vars({bg: '#121212', on: '#FFFBF2', light: false}), inner: `
-<div class="split" style="background:${lc};clip-path:polygon(0 0,62% 0,38% 100%,0 100%)"></div><div class="split" style="background:${rc};clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)"></div>
-${dots('rgba(0,0,0,.25)')}${strip({s1: lc, s2: rc})}${top({}, `<span class="tag"><i></i>Opinion war</span>`)}
-${ci ? `<img src="${ci}" alt="" style="position:absolute;left:60px;top:${o.story ? 330 : 200}px;width:400px;height:400px;object-fit:contain;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.35));z-index:3"${at('left', .3)}>` : ''}
-${cj ? `<img src="${cj}" alt="" style="position:absolute;right:44px;top:${o.story ? 700 : 470}px;width:380px;height:380px;object-fit:contain;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.35));z-index:3"${at('right', .45)}>` : ''}
-<p class="num" style="position:absolute;left:443px;top:${o.story ? 640 : 486}px;margin:0;font-size:140px;color:#FFFBF2;text-shadow:10px 10px 0 #15130F;transform:rotate(-8deg);z-index:4"${at('slam', .7)}>VS</p>
-<p class="h" style="position:absolute;left:64px;top:${o.story ? 790 : 640}px;font-size:52px;z-index:3"${at('up', .55)}>1 · ${esc(L.name || '')}</p>
-<p class="h" style="position:absolute;right:64px;top:${o.story ? 300 : 210}px;font-size:52px;text-align:right;z-index:3;max-width:420px"${at('up', .6)}>2 · ${esc(R.name || '')}</p>
-<div style="position:absolute;left:0;top:${band}px;width:1080px;min-height:250px;background:#FFFBF2;color:#15130F;display:flex;flex-direction:column;justify-content:center;padding:30px 64px;gap:14px;z-index:3"${at('wipe', .9)}>
-<span class="k" style="color:${lc}">Comment 1 or 2 · ${esc(dareFor('L-DEBATE', d))}</span><p class="h" style="font-size:${sized(d.question, 84, 72, 60, 34, 60)}px">${esc(d.question)}</p></div>
-<div style="flex:1"></div>${foot('Vote in the comments')}`}
+${strip({s1: l.bg, s2: r.bg === l.bg ? '#FFFBF2' : r.bg})}${top({}, '<span class="tag"><i></i>Opinion war</span>')}
+<div class="body" style="padding-top:26px"><p class="h" data-fit style="font-size:${sized(d.question, 118, 98, 80, 30, 52)}px"${at('slam', .25)}>${esc(d.question)}</p>
+${stage(hero + (yes ? '' : `<p class="vs"${at('pop', .7)}>VS</p>`), {tint: l.ray, tint2: yes ? null : r.ray, seed: d.question})}
+<div class="sides">${slab(1, l, yes ? 'Yes' : L.name || '', 'left')}${slab(2, r, R.name || '', 'right')}</div>
+</div>${foot('Vote in the comments', undefined, dareFor('L-DEBATE', d))}`}
 }
 
 async function otd(d, o) {
@@ -183,24 +213,25 @@ async function otd(d, o) {
   const rows = (d.rows || []).slice(0, o.story ? 6 : 5)
   const crests = await Promise.all(rows.map(r => crest(r.crestName || r.club)))
   return {vars: vars(p), inner: `${dots('rgba(215,25,32,.45)', 'width:760px;height:760px')}${strip(p)}${top(p, `<span class="num" style="font-size:40px;background:#FFFBF2;color:#15130F;padding:14px 20px;box-shadow:6px 6px 0 #D71920">${esc(d.date || '')}</span>`)}
-<div class="body" style="padding-top:${o.story ? 120 : 40}px">${tag('From the archive', true)}
+<div class="body" style="padding-top:40px">${tag('From the archive', true)}
 <p class="h shadowed" style="font-size:150px;margin-top:14px"${at('slam', .3)}>On this day</p>
 <div style="margin-top:20px">${rows.map((r, i) => `<div class="row"${at('left', .5 + i * .12)}>${crests[i] ? `<img src="${crests[i]}" alt="">` : ''}<div style="flex:1;min-width:0"><p class="k" style="font-size:18px;opacity:.75">${esc(r.ago || '')}</p><p class="h" style="font-size:46px;margin-top:8px">${esc(r.line || '')}</p></div><span class="num" style="font-size:44px;color:#FF5A4E">${esc(r.year || '')}</span></div>`).join('')}</div>
 </div>${foot('Open the archive')}`}
 }
 
 async function spicy(d, o) {
+  if (d.shirtFor) d = {...d, line: String(d.line || 'Which season?').replace(/\s*Answer in the comments\.?/i, '')}
   const id = clubId(d), p = paint(id)
   const [hc, ac] = [await crest(d.homeCrestName), await crest(d.awayCrestName)]
+  // a shirt quiz: the real shirt from the archive, its season under a question mark
+  const [, season, type] = String(d.shirtFor?.text || '').match(/(\d{4}\/\d{2}), (home|away|third|fourth)/i) || []
+  const shirt = season ? await shirtOf(clubId({club: d.shirtFor.club}), season, type.toLowerCase()) : null
+  if (d.shirtFor && !shirt) throw Error(`the archive has no picture of ${d.shirtFor.text}`)
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.3)')}${strip(p)}${top(p, '')}
-<div class="body" style="padding-top:${o.story ? 160 : 50}px">${tag(d.date || 'From the archive')}
-<div style="display:flex;align-items:center;justify-content:space-between;margin-top:${o.story ? 120 : 50}px">
-<div style="width:300px;display:flex;flex-direction:column;align-items:center;gap:18px"${at('left', .3)}>${hc ? `<img src="${hc}" alt="" style="width:230px;height:230px;object-fit:contain;filter:drop-shadow(10px 10px 0 rgba(0,0,0,.3))">` : ''}<p class="h" style="font-size:36px;text-align:center">${esc(d.home || '')}</p></div>
-<p class="num" style="font-size:150px;text-shadow:10px 10px 0 rgba(0,0,0,.3)"${at('slam', .6)}>${esc(d.score || '')}</p>
-<div style="width:300px;display:flex;flex-direction:column;align-items:center;gap:18px"${at('right', .45)}>${ac ? `<img src="${ac}" alt="" style="width:230px;height:230px;object-fit:contain;filter:drop-shadow(10px 10px 0 rgba(0,0,0,.3))">` : ''}<p class="h" style="font-size:36px;text-align:center">${esc(d.away || '')}</p></div></div>
-<div style="flex:1"></div>
-<p class="h shadowed" style="font-size:150px;margin-bottom:40px"${at('up', .9)}>${esc(d.line || '')}</p>
-</div>${foot('Relive it')}`}
+<div class="body" style="padding-top:26px">${tag(d.date || 'From the archive')}
+${stage(shirt ? `<img class="shot" src="${shirt}" alt=""${at('pop', .4)}><div class="bolt" style="right:-6px;bottom:6px"${at('slam', .8)}><span class="num" style="font-size:64px">${esc(season.slice(0, 2))}??</span></div>` : scoreboard({home: d.home || '', away: d.away || '', score: d.score || '', hc, ac}, true), {tint: rayTint(p), seed: d.score + d.home})}
+<p class="h shadowed" data-fit style="font-size:${sized(d.line, 150, 120, 96, 16, 32)}px;margin:26px 0 28px"${at('slam', .95)}>${esc(d.line || '')}</p>
+</div>${foot(shirt ? 'Answer in the comments' : 'Relive it')}`}
 }
 
 async function film(d, o) {
@@ -209,7 +240,7 @@ async function film(d, o) {
   const p = {bg: '#0B0B0B', on: '#FFFBF2', s1: '#FFFBF2', s2: hot, light: false}
   const th = local(d.thumb)
   return {vars: vars(p, `--hot:${hot};--accent:${hot}`), inner: `${strip(p)}${top(p, `<span class="pill" style="box-shadow:none">▶ ${esc(d.kicker || 'Now on YouTube')}</span>`)}
-<div class="body" style="padding-top:${o.story ? 160 : 50}px">
+<div class="body" style="padding-top:50px">
 <div class="frame" style="width:952px;height:535px"${at('pop', .3)}>${th ? `<img src="${th}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb>` : ''}<span style="position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:${hot};display:flex;align-items:center;justify-content:center;box-shadow:8px 8px 0 #000" data-pulse><i style="width:0;height:0;border-left:44px solid #FFFBF2;border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:10px"></i></span></div>
 <p class="tag hot" style="margin-top:56px"${at('left', .6)}><i></i>${esc(d.channel || 'FanLife: Football Stories')}</p>
 <p class="h shadowed" style="font-size:${sized(d.title, 104, 88, 72, 26, 44)}px;margin-top:18px"${at('up', .75)}>${esc(d.title)}</p>
@@ -221,28 +252,31 @@ async function slide(d, o) {
   const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name)
   const count = d.of ? `${d.n} / ${d.of}` : ''
   const right = `<span class="k" style="font-size:24px">${esc(count)}</span>`
-  if (d.s === 'cover') return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, right)}
-<div class="body" style="padding-top:40px">${tag(d.kicker || '')}
-<div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0">${c ? `<img src="${c}" alt="" style="width:${o.story ? 620 : 480}px;height:${o.story ? 620 : 480}px;object-fit:contain;filter:drop-shadow(16px 16px 0 rgba(0,0,0,.35))"${at('pop', .3)}>` : ''}</div>
-<p class="h shadowed" style="font-size:${sized(d.title, 120, 100, 84, 22, 40)}px;margin-bottom:30px"${at('up', .6)}>${esc(d.title)}</p>
+  const tint = rayTint(p), G = `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, right)}`
+  if (d.s === 'cover') return {vars: vars(p), light: p.light, inner: `${G}
+<div class="body" style="padding-top:26px">${tag(d.kicker || '')}
+${stage(`${c ? `<img class="shot" src="${c}" alt="" style="max-width:62%;height:94%"${at('pop', .3)}>` : comic(sceneFor(d.title), tint)}`, {tint, seed: d.title})}
+<p class="h shadowed" data-fit style="font-size:${sized(d.title, 128, 108, 92, 22, 40)}px;margin:24px 0 28px"${at('up', .6)}>${esc(d.title)}</p>
 </div>${foot('Swipe')}`}
-  if (d.s === 'night') return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, right)}
-<div class="body" style="padding-top:40px">${tag(d.line || '')}
-<p class="num" style="font-size:${o.story ? 320 : 260}px;margin-top:30px;color:transparent;-webkit-text-stroke:4px ${p.on}"${at('slam', .3)}>${esc(d.year || '')}</p>
-<div style="flex:1"></div>
-${d.score ? `<p class="num" style="font-size:210px;text-shadow:10px 10px 0 rgba(0,0,0,.3)"${at('slam', .6)}>${esc(d.score)}</p>` : ''}
-<p class="h" style="font-size:70px;margin:20px 0 40px"${at('up', .8)}>${esc(d.teams || '')}</p>
+  if (d.s === 'night') {
+    const m = String(d.teams || '').match(/^(.+?) (?:v|vs|–|-|\d+[–-]\d+) (.+)$/u), [hc, ac] = m && d.score ? [await crest(m[1]), await crest(m[2])] : []
+    return {vars: vars(p), light: p.light, inner: `${G}
+<div class="body" style="padding-top:26px">${tag(d.line || '')}
+${stage(m && d.score ? scoreboard({home: m[1], away: m[2], score: d.score, hc, ac}, true) : d.score ? `<p class="num" style="font-size:300px;margin:0"${at('slam', .5)}>${esc(d.score)}</p>` : comic(sceneFor(`${d.teams} ${d.line}`), tint), {tint, seed: `${d.year}${d.teams}`})}
+<p class="num" style="font-size:${String(d.year || '').length > 5 ? 150 : 210}px;margin:22px 0 0;text-shadow:10px 10px 0 rgba(0,0,0,.28)"${at('slam', .7)}>${esc(d.year || '')}</p>
+<p class="h" data-fit style="font-size:${sized(d.teams, 76, 66, 54, 24, 44)}px;margin:14px 0 26px"${at('up', .8)}>${esc(d.teams || '')}</p>
 </div>${foot('See the archive')}`}
-  if (d.s === 'love') return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, right)}
-<div class="body" style="padding-top:40px">${tag(d.shout ? String(d.shout).replace(/!$/, '') : '')}
-<p class="h shadowed" style="font-size:${sized(d.big, 150, 124, 104, 12, 22)}px;margin-top:20px"${at('slam', .3)}>${esc(d.big || '')}</p>
-<div style="flex:1"></div>
-<p class="lead" style="font-size:44px;margin-bottom:40px"${at('up', .6)}>${esc(d.line || '')}</p>
+  }
+  if (d.s === 'love') return {vars: vars(p), light: p.light, inner: `${G}
+<div class="body" style="padding-top:26px">${tag(d.shout ? String(d.shout).replace(/!$/, '') : '')}
+<p class="h shadowed" data-fit style="font-size:${sized(d.big, 150, 124, 104, 12, 22)}px;margin-top:16px"${at('slam', .3)}>${esc(d.big || '')}</p>
+${stage(comic(pickOf(['moment-goal', 'moment-derby', 'moment-radio', 'gate-polls'], `${d.big}${d.line}`), tint), {tint, seed: d.big})}
+<p class="lead" style="font-size:40px;margin:24px 0 28px"${at('up', .6)}>${esc(d.line || '')}</p>
 </div>${foot('Your club')}`}
-  return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, right)}
-<div class="body" style="padding-top:40px;align-items:center;text-align:center">
-<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:30px"><img src="${brand.fanlife}" alt="" style="width:340px;height:340px;border-radius:50%;background:#FFFBF2;box-shadow:14px 14px 0 rgba(0,0,0,.35)"${at('pop', .2)}>${c ? `<img src="${c}" alt="" style="width:260px;height:260px;object-fit:contain"${at('pop', .4)}>` : ''}</div>
-<p class="h shadowed" style="font-size:96px;margin-bottom:40px"${at('up', .6)}>${esc(d.title || '')}</p>
+  return {vars: vars(p), light: p.light, inner: `${G}
+<div class="body" style="padding-top:26px">
+${stage(`<div style="position:relative;width:68%;height:100%">${comic('moment-goal', tint)}</div><div style="display:flex;flex-direction:column;gap:22px;align-items:center;flex:none"><img src="${brand.fanlife}" alt="" style="width:210px;height:210px;border-radius:50%;background:#FFFBF2;box-shadow:10px 10px 0 rgba(21,19,15,.3)"${at('pop', .2)}>${c ? `<img src="${c}" alt="" style="width:210px;height:210px;object-fit:contain"${at('pop', .4)}>` : ''}</div>`, {tint, seed: d.title})}
+<p class="h shadowed" data-fit style="font-size:104px;margin:24px 0 28px"${at('up', .6)}>${esc(d.title || '')}</p>
 </div>${foot('Come in')}`}
 }
 
@@ -268,7 +302,7 @@ async function system(d, o, app) {
   const p = {bg: b.bg, on: '#FFFBF2', s1: '#FFFBF2', s2: b.s2, light: false}
   const t = d.title || []
   return {vars: vars(p, `--hot:${b.s2}`), inner: `${dots(b.s2 + '55')}${strip(p)}${top(p, `<img class="applogo" src="${brand[app]}" alt="">`)}
-<div class="body" style="padding-top:${o.story ? 120 : 30}px">${tag(d.sub || '', true)}
+<div class="body" style="padding-top:30px">${tag(d.sub || '', true)}
 <p class="h shadowed" style="font-size:140px;margin-top:16px"${at('slam', .3)}>${esc(t[0] || '')}<br><span style="color:${b.s2}">${esc(t[1] || '')}</span></p>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">${(d.points || []).slice(0, 3).map((x, i) => `<div style="display:flex;gap:26px;align-items:center;border-top:2px solid rgba(255,251,242,.25);padding-top:18px"${at('left', .6 + i * .15)}><span class="num" style="font-size:64px;color:${b.s2}">${i + 1}</span><div><p class="h" style="font-size:46px">${esc(x[0])}</p><p class="lead" style="font-size:28px;opacity:.8;margin-top:6px">${esc(x[1])}</p></div></div>`).join('')}</div>
 ${d.line ? `<p class="k" style="margin-bottom:30px">${esc(d.line)}</p>` : ''}
@@ -301,11 +335,11 @@ async function vote(d, o) {
 // ── new viral formats (owner, 14.11.2026) ─────────────────────────────────────────
 async function bingo(d, o) {
   const id = clubId(d), p0 = paint(id), c = await crest(d.crestName || p0.name)
-  const hot = p0.light || !p0.primary ? '#E8432B' : mix(p0.primary, '#FFFFFF', .2)
+  const hot = !p0.primary ? '#E8432B' : bright(p0.primary)
   const p = {...p0, bg: '#121212', on: '#FFFBF2', light: false}
   const cells = (d.cells || []).slice(0, 16)
   return {vars: vars(p, `--hot:${hot}`), inner: `${dots(hot + '88', 'width:800px;height:800px')}${strip({s1: '#FFFBF2', s2: p0.primary || hot})}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 34}px">${tag(d.kicker || 'Supporter’s card', true)}
+<div class="body" style="padding-top:34px">${tag(d.kicker || 'Supporter’s card', true)}
 <p class="h shadowed" style="font-size:104px;margin-top:14px;max-width:760px"${at('slam', .3)}>${esc(d.title || 'How many have you done?')}</p>
 <div class="stamp" style="right:64px;top:${o.story ? 150 : 50}px;width:180px;height:130px"${at('pop', .6)}><span class="k" style="font-size:16px">Your score</span><span class="num" style="font-size:44px">__/${cells.length}</span></div>
 <div style="flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;margin:26px 0 30px;min-height:0">${cells.map((s, i) => `<div class="cell"${at('pop', .5 + i * .05)}><span class="num">${String(i + 1).padStart(2, '0')}</span><b>${esc(s)}</b></div>`).join('')}</div>
@@ -315,13 +349,13 @@ async function bingo(d, o) {
 /** Name the season (two slides): s='zoom' magnifies a real shirt; s='reveal' shows it whole with the season */
 async function zoom(d, o) {
   const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name)
-  const k = (await shirts(id, 1, d.season ? [String(d.season).slice(0, 4)] : null))[0]
-  const R = o.story ? 760 : 560
+  const k = d.season ? (await shirts(id, 1, [String(d.season).slice(0, 4)]))[0] : (await shirts(id, 5, null, 1980)).at(id.length % 4)
+  const R = o.story ? 640 : 560
   const glass = d.s === 'reveal'
     ? `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0">${k ? `<img src="${k.src}" alt="" style="max-width:${R + 120}px;max-height:100%;object-fit:contain;filter:drop-shadow(14px 14px 0 rgba(0,0,0,.35))"${at('pop', .3)}>` : ''}</div><p class="num" style="font-size:150px;text-align:center;text-shadow:10px 10px 0 rgba(0,0,0,.3);margin-bottom:30px"${at('slam', .6)}>${esc(d.answer || k?.season || '')}</p>`
     : `<div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0"><div style="position:relative;width:${R}px;height:${R}px;border-radius:50%;overflow:hidden;background:#FFFBF2;box-shadow:16px 16px 0 rgba(0,0,0,.4);outline:3px solid ${p.on};outline-offset:14px"${at('pop', .3)}>${k ? `<img src="${k.src}" alt="" style="position:absolute;width:${R * 3.2}px;height:${R * 3.2}px;left:${R / 2 - (d.focus?.[0] ?? .66) * R * 3.2}px;top:${R / 2 - (d.focus?.[1] ?? .3) * R * 3.2}px;object-fit:contain" data-kb>` : ''}</div></div>`
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 36}px">${tag(d.s === 'reveal' ? 'Zoom · 2 of 2 · the answer' : 'Zoom · 1 of 2')}
+<div class="body" style="padding-top:36px">${tag(d.s === 'reveal' ? 'Zoom · 2 of 2 · the answer' : 'Zoom · 1 of 2')}
 <p class="h shadowed" style="font-size:${d.s === 'reveal' ? 110 : 132}px;margin-top:14px;position:relative;z-index:2"${at('slam', .25)}>${esc(d.s === 'reveal' ? (d.title || 'Did you get it?') : (d.question || 'Name the season.'))}</p>
 ${glass}
 </div>${foot(d.s === 'reveal' ? 'Play Shirt collection' : 'Swipe for the answer')}`}
@@ -331,11 +365,11 @@ ${glass}
 async function tier(d, o) {
   const id = clubId(d), p0 = paint(id), c = await crest(d.crestName || p0.name)
   const p = {...p0, bg: '#121212', on: '#FFFBF2', light: false}
-  const ks = await shirts(id, 6)
-  const order = d.order || [[0, 3], [1], [2, 4], [5]]
+  const ks = await shirts(id, 10, null, 1980)
+  const order = d.order || [[0, 5, 8], [1, 6], [2, 4, 9], [3, 7]]
   const tiers = [['S', '#D71920'], ['A', '#F26A1B'], ['B', '#1B9AD6'], ['C', '#5B6170']]
   return {vars: vars(p), inner: `${strip({s1: '#FFFBF2', s2: p0.primary || '#D71920'})}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 34}px">${tag('Tier list · home shirts', true)}
+<div class="body" style="padding-top:34px">${tag('Tier list · home shirts', true)}
 <p class="h shadowed" style="font-size:110px;margin-top:14px"${at('slam', .3)}>${esc(d.title || 'Rank the shirts.')}</p>
 <div style="flex:1;display:flex;flex-direction:column;gap:10px;margin:26px 0 30px;min-height:0">${tiers.map(([t, col], i) => `<div style="flex:1;display:flex;gap:10px;min-height:0"${at('left', .5 + i * .12)}><div style="width:130px;background:${col};display:flex;align-items:center;justify-content:center"><span class="num" style="font-size:80px;color:#FFFBF2">${t}</span></div><div style="flex:1;background:#1E1E1E;display:flex;align-items:center;gap:20px;padding:8px 18px">${(order[i] || []).map(j => ks[j] ? `<div style="height:100%;display:flex;flex-direction:column;align-items:center"><img src="${ks[j].src}" alt="" style="flex:1;min-height:0;width:150px;object-fit:contain"><span class="num" style="font-size:22px">${ks[j].year}</span></div>` : '').join('')}</div></div>`).join('')}</div>
 </div>${foot('Fix it in the comments')}`}
@@ -350,7 +384,7 @@ async function shop(d, o) {
   const img = local(d.image)
   const [name, kind] = String(d.title || '').split(' · ')
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.18)' : 'rgba(0,0,0,.28)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 34}px">${tag(d.kicker || `The FAN LIFE shop${kind ? ' · ' + kind : ''}`)}
+<div class="body" style="padding-top:34px">${tag(d.kicker || `The FAN LIFE shop${kind ? ' · ' + kind : ''}`)}
 <p class="h shadowed" style="font-size:${sized(name, 120, 100, 80, 14, 26)}px;margin-top:14px"${at('slam', .3)}>${esc(name || '')}</p>
 <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin:24px 0 10px;position:relative"><div class="paper" style="height:100%;max-height:${o.story ? 980 : 620}px;aspect-ratio:1;box-shadow:16px 16px 0 rgba(0,0,0,.35);overflow:hidden"${at('pop', .5)}>${img ? `<img src="${img}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb>` : ''}</div>
 ${d.price ? `<div class="stamp" style="right:-10px;bottom:30px;width:230px;height:130px"${at('pop', .8)}><span class="k" style="font-size:16px">From</span><span class="num" style="font-size:50px">${esc(money(d.price, d.currency))}</span></div>` : ''}</div>
@@ -376,7 +410,7 @@ async function tee(d, o) {
   if (!l2 && words.split(' ').length > 1) { const w = words.split(' '), h = Math.ceil(w.length / 2); l1 = w.slice(0, h).join(' '); l2 = w.slice(h).join(' ') }
   const big = Math.max(l1.length, (l2 || '').length)
   const size = (o.story ? 210 : 164) * Math.min(1, 11 / Math.max(big, 1))
-  const price = d.price ? `<div style="position:absolute;z-index:7;right:${look === 'look' ? 56 : 60}px;top:${o.story ? 640 : 470}px;width:190px;height:190px;border-radius:50%;background:#15130F;color:#FFFBF2;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:8px 8px 0 #C8102E"${at('pop', 1)}><span class="k" style="font-size:16px;letter-spacing:.2em">From</span><span class="num" style="font-size:${money(d.price, d.currency).length > 6 ? 44 : 52}px;line-height:1">${esc(money(d.price, d.currency))}</span></div>` : ''
+  const price = d.price ? `<div style="position:absolute;z-index:7;right:${look === 'look' ? 56 : 60}px;top:${o.story ? 760 : 470}px;width:212px;height:212px;border-radius:50%;background:#15130F;color:#FFFBF2;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:8px 8px 0 #C8102E"${at('pop', 1)}><span class="k" style="font-size:16px;letter-spacing:.2em">From</span><span class="num" style="font-size:${money(d.price, d.currency).length > 6 ? 42 : 52}px;line-height:1">${esc(money(d.price, d.currency))}</span></div>` : ''
   const swatches = d.swatches === false ? [] : d.swatches || (String(d.look || '') ? [['#F6F4EF', 'White'], ['#1A1A1A', 'Black'], ['#7B7B79', 'Granite']] : [])
   const spec = col => `<div style="display:flex;flex-direction:column;gap:14px;color:${col}"${at('left', .9)}>
 <p class="k" style="font-size:18px;letter-spacing:.22em;opacity:.7">${esc(d.kind_label || (d.look ? 'Heavyweight tee · garment-dyed' : 'Printed to order · shipped to your door'))}</p>
@@ -393,12 +427,12 @@ ${top({})}${price}
 ${spec('#FFFBF2')}
 </div>${foot(d.cta || (d.look ? 'Shop the tee' : 'Shop now'), 'fanlife.dubelteam.com/shop')}`}
   const st = d.stage != null ? STAGES[d.stage % STAGES.length] : d.look === 'fold' ? STAGES[1] : STAGES[0]
-  const lens = detail ? `<div style="position:absolute;z-index:6;left:64px;bottom:${o.story ? 470 : 290}px;width:${o.story ? 300 : 240}px;height:${o.story ? 300 : 240}px;border-radius:50%;overflow:hidden;border:6px solid ${st.ink};box-shadow:10px 10px 0 rgba(0,0,0,.28);background:#7B7B79"${at('pop', 1.2)}><img src="${detail}" alt="" style="width:100%;height:100%;object-fit:cover;transform:scale(1.15)"></div>` : ''
+  const lens = detail ? `<div style="position:absolute;z-index:6;left:64px;bottom:${o.story ? 640 : 290}px;width:${o.story ? 300 : 240}px;height:${o.story ? 300 : 240}px;border-radius:50%;overflow:hidden;border:6px solid ${st.ink};box-shadow:10px 10px 0 rgba(0,0,0,.28);background:#7B7B79"${at('pop', 1.2)}><img src="${detail}" alt="" style="width:100%;height:100%;object-fit:cover;transform:scale(1.15)"></div>` : ''
   return {vars: vars({bg: st.bg, on: st.ink, light: !!st.light}, '--hot:#C8102E'), light: !!st.light, inner: `${dots(st.light ? 'rgba(0,0,0,.06)' : 'rgba(0,0,0,.25)')}
 ${top({})}
-<p class="k" style="position:absolute;z-index:2;left:64px;top:${o.story ? 210 : 178}px;font-size:18px;letter-spacing:.3em;color:${st.ink};opacity:.75"${at('left', .2)}>${esc(kicker)}</p>
-<p class="h" style="position:absolute;z-index:1;left:52px;right:40px;top:${o.story ? 250 : 210}px;font-size:${Math.round(size)}px;line-height:.84;color:${st.ink}"${at('slam', .3)}>${esc(l1)}${l2 ? `<br><span style="color:transparent;-webkit-text-stroke:4px ${st.ink}">${esc(l2)}</span>` : ''}</p>
-<div style="position:absolute;z-index:3;left:0;right:0;top:${o.story ? 520 : 360}px;bottom:${o.story ? 300 : 200}px;display:flex;align-items:flex-end;justify-content:${rot || !d.look ? 'center' : 'flex-end'};padding-right:${rot || !d.look ? 0 : 150}px">${!cut && card ? `<div style="height:78%;max-width:80%;aspect-ratio:1;background:#FFFBF2;padding:18px;box-shadow:18px 18px 0 rgba(0,0,0,.3);transform:rotate(-2deg)"${at('pop', .6)}><img src="${card}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>` : ''}${cut ? `<img src="${cut}" alt="" style="max-height:100%;max-width:${d.look === 'back' ? 60 : 82}%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.3));${rot ? `transform:rotate(${rot}deg)` : ''}"${at('up', .6)} data-kb>` : ''}</div>
+<p class="k" style="position:absolute;z-index:2;left:64px;top:${o.story ? 360 : 178}px;font-size:18px;letter-spacing:.3em;color:${st.ink};opacity:.75"${at('left', .2)}>${esc(kicker)}</p>
+<p class="h" style="position:absolute;z-index:1;left:52px;right:40px;top:${o.story ? 400 : 210}px;font-size:${Math.round(size)}px;line-height:.84;color:${st.ink}"${at('slam', .3)}>${esc(l1)}${l2 ? `<br><span style="color:transparent;-webkit-text-stroke:4px ${st.ink}">${esc(l2)}</span>` : ''}</p>
+<div style="position:absolute;z-index:3;left:0;right:0;top:${o.story ? 620 : 360}px;bottom:${o.story ? 500 : 200}px;display:flex;align-items:flex-end;justify-content:${rot || !d.look ? 'center' : 'flex-end'};padding-right:${rot || !d.look ? 0 : 150}px">${!cut && card ? `<div style="height:78%;max-width:80%;aspect-ratio:1;background:#FFFBF2;padding:18px;box-shadow:18px 18px 0 rgba(0,0,0,.3);transform:rotate(-2deg)"${at('pop', .6)}><img src="${card}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>` : ''}${cut ? `<img src="${cut}" alt="" style="max-height:100%;max-width:${d.look === 'back' ? 60 : 82}%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.3));${rot ? `transform:rotate(${rot}deg)` : ''}"${at('up', .6)} data-kb>` : ''}</div>
 ${lens}${price}
 <div class="body" style="z-index:5"></div>${foot(d.cta || (d.look ? 'Shop the tee' : 'Shop now'), 'fanlife.dubelteam.com/shop')}`}
 }
@@ -429,7 +463,7 @@ ${names.map((n, i) => `<div style="position:absolute;left:${slots[i][0] * 100}%;
     : `<div style="width:${W + 60}px;height:${H + 60}px;background:#1A1714;padding:14px;box-shadow:0 34px 60px rgba(0,0,0,.55),inset 0 0 0 3px #2B2621"${at('pop', .5)}><div style="width:100%;height:100%;background:#F3EEE4;padding:16px">${pitch}</div></div>`
   const wall = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#3A332C,#141210 75%)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:${o.story ? 300 : 170}px;background:linear-gradient(#2A241E,#1A1612)"></div>`
   return {vars: vars(p, '--hot:#FFC72C'), inner: `${wall}${strip({s1: '#FFFBF2', s2: p0.primary || '#D71920'})}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 100 : 22}px">${tag('New · Frame it', true)}
+<div class="body" style="padding-top:22px">${tag('New · Frame it', true)}
 <p class="h shadowed" style="font-size:${o.story ? 120 : 96}px;margin-top:12px"${at('slam', .3)}>${esc(d.headline || 'Your all-time XI. On your wall.')}</p>
 <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;margin-top:16px">${art}</div>
 </div>${foot(d.cta || 'Frame yours')}`}
@@ -443,10 +477,10 @@ async function market(d, o) {
 
 /** the market's open call (no listing to show yet): real shirts from a club's archive, the market in a phone */
 async function marketCall(d, o) {
-  const id = clubId(d) || 'celtic', p0 = paint(id), ks = await shirts(id, 3), scr = local(d.screen)
+  const id = clubId(d) || 'celtic', p0 = paint(id), ks = await shirts(id, 3, null, 1980), scr = local(d.screen)
   const p = {bg: '#F4ECD8', on: '#15130F', s1: '#15130F', s2: p0.light ? '#15130F' : p0.primary || '#D71920', light: true}
   return {vars: vars(p, `--hot:${p.s2}`), light: true, inner: `${dots('rgba(21,19,15,.1)')}${strip(p)}${top(p, '<span class="k">The market</span>')}
-<div class="body" style="padding-top:${o.story ? 120 : 30}px">${tag(d.kicker || 'Supporters sell to supporters', true)}
+<div class="body" style="padding-top:30px">${tag(d.kicker || 'Supporters sell to supporters', true)}
 <p class="h" style="font-size:${sized(d.headline, 120, 100, 84, 18, 34)}px;margin-top:16px"${at('slam', .3)}>${esc(d.headline || 'The shirt in your wardrobe has a buyer.')}</p>
 <div style="flex:1;display:flex;align-items:center;gap:30px;min-height:0;margin-top:20px">
 <div style="flex:1;display:grid;grid-template-columns:repeat(${Math.max(1, ks.length)},minmax(0,1fr));gap:10px;align-items:end;min-width:0">${ks.map((k, i) => `<div style="display:flex;flex-direction:column;align-items:center"><img src="${k.src}" alt="" style="width:100%;object-fit:contain;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.18))"${at('up', .5 + i * .12)}><span class="num" style="font-size:40px;margin-top:6px">${k.year}</span></div>`).join('')}</div>
@@ -459,7 +493,7 @@ ${scr ? phone(scr, o.story ? 380 : 270, .9, 4) : ''}</div>
 async function article(d, o) {
   const p = {bg: '#F4ECD8', on: '#15130F', s1: '#15130F', s2: '#D71920', light: true}
   return {vars: vars(p, '--hot:#D71920'), light: true, inner: `${dots('rgba(21,19,15,.12)')}${strip(p)}${top(p, '<span class="k">The Back Pages</span>')}
-<div class="body" style="padding-top:${o.story ? 160 : 60}px">${tag(d.kicker || 'Read', true)}
+<div class="body" style="padding-top:60px">${tag(d.kicker || 'Read', true)}
 <p class="h" style="font-size:${sized(d.title, 120, 100, 84, 24, 44)}px;margin-top:20px"${at('up', .3)}>${esc(d.title || '')}</p>
 <div style="flex:1"></div>
 <p class="lead" style="font-size:40px;margin-bottom:40px;border-left:10px solid #D71920;padding-left:28px"${at('left', .6)}>${esc(d.lede || '')}</p>
@@ -475,21 +509,18 @@ const ticket = (n, label, i, ink = '#15130F') => `<div class="paper" style="flex
  *  real numbers from its archive and its own home screen in a phone — "your club is already here" */
 async function club(d, o) {
   const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name), scr = local(d.screen)
-  const stats = (d.stats || []).slice(0, 3)
+  const shirtsNow = kitCount(id, 0)?.count, stats = (d.stats || []).slice(0, 3).map(s => /^shirts$/i.test(s.label) && shirtsNow ? {...s, n: shirtsNow} : s)
   const ink = p.light ? '#15130F' : mix(p.primary || '#15130F', '#000000', .2)
   const nm = d.name || p.name || ''
-  const crestBig = c ? `<img src="${c}" alt="" style="width:${o.story ? 440 : 300}px;height:${o.story ? 440 : 300}px;object-fit:contain;filter:drop-shadow(16px 16px 0 rgba(0,0,0,.35))"${at('pop', .3)}>` : ''
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.16)' : 'rgba(0,0,0,.3)')}${strip(p)}${top(p, `<span class="k" style="font-size:20px">${esc(d.city || '')}</span>`)}
-<div class="body" style="padding-top:${o.story ? 110 : 26}px">${tag(d.kicker || 'Club of the day')}
+<div class="body" style="padding-top:26px">${tag(d.kicker || 'Club of the day')}
 <p class="h shadowed" style="font-size:${nm.length <= 8 ? 150 : nm.length <= 13 ? 122 : nm.length <= 18 ? 96 : 80}px;margin-top:14px"${at('slam', .45)}>${esc(nm)}</p>
 ${d.nickname ? `<p class="h" style="font-size:46px;opacity:.85;margin-top:10px"${at('up', .6)}>${esc(d.nickname)}</p>` : ''}
-<div style="flex:1;display:flex;gap:40px;align-items:center;justify-content:space-between;min-height:0;margin-top:14px">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px;align-items:flex-start">${crestBig}
-${d.local ? `<p class="lead" style="font-size:${o.story ? 40 : 31}px;font-style:italic;opacity:.95"${at('up', .75)}>“${esc(d.local)}”</p>` : ''}</div>
-${scr ? phone(scr, o.story ? 400 : 200, .9, 4) : ''}</div>
+${stage(`<div style="flex:1;display:flex;justify-content:center;height:100%">${c ? `<img class="shot" src="${c}" alt="" style="max-width:100%"${at('pop', .3)}>` : ''}</div>${scr ? `<div style="align-self:flex-start;margin-top:10px">${phone(scr, o.story ? 330 : 270, .9, 4)}</div>` : ''}`, {tint: rayTint(p), seed: nm})}
+${d.local ? `<p class="lead" style="font-size:34px;font-style:italic;opacity:.95;margin-top:18px"${at('up', .75)}>“${esc(d.local)}”</p>` : ''}
 <p class="h" style="font-size:${sized(d.headline, 64, 54, 46, 30, 52)}px;margin:20px 0 24px"${at('up', .65)}>${esc(d.headline || 'Your club is already here.')}</p>
 ${stats.length ? `<div style="display:flex;gap:18px;margin-bottom:34px">${stats.map((s, i) => ticket(s.n, s.label, i, ink)).join('')}</div>` : ''}
-</div>${foot(d.cta || 'Walk in', d.url || `fanlife.dubelteam.com/clubs/${id || ''}`)}`}
+</div>${foot(d.cta || 'Walk in', d.url)}`}
 }
 
 /** THE SALE (Black Friday, a weekend sale, Christmas): the cut as the headline in Ultra, the product on its stage, the
@@ -504,7 +535,7 @@ async function sale(d, o) {
   const art = pic ? (d.cut ? `<img src="${pic}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))"${at('up', .7)} data-kb>`
     : `<div class="paper" style="height:100%;aspect-ratio:1;max-width:100%;padding:14px;box-shadow:16px 16px 0 ${hot};transform:rotate(-2deg)"${at('pop', .7)}><img src="${pic}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>`) : ''
   return {vars: vars(p, `--hot:${hot};--accent:${hot}`), inner: `${dots('rgba(255,255,255,.07)')}${strip(p)}${top(p, `<span class="pill" style="box-shadow:6px 6px 0 #000;color:${hot === '#FFFBF2' ? '#15130F' : '#FFFBF2'}">● ${esc(phase)}</span>`)}
-<div class="body" style="padding-top:${o.story ? 120 : 20}px">
+<div class="body" style="padding-top:20px">
 <p class="h" style="font-size:${o.story ? 210 : 168}px;line-height:.8"${at('slam', .2)}>${esc(w1)}${w2 ? `<br><span style="color:transparent;-webkit-text-stroke:4px #FFFBF2">${esc(w2)}</span>` : ''}</p>
 <div style="display:flex;align-items:flex-end;gap:20px;margin-top:20px"${at('left', .45)}>${d.upTo !== false ? `<p class="k" style="font-size:30px;margin:0 0 30px">Up to</p>` : ''}<p class="num" style="margin:0;font-size:${o.story ? 230 : 190}px;color:${hot};text-shadow:10px 10px 0 rgba(255,255,255,.12)">−${esc(d.percent || 20)}%</p></div>
 <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;margin:10px 0 20px">${art}
@@ -518,27 +549,27 @@ async function rumble(d, o) {
   const id = clubId(d), p0 = paint(id), c = await crest(d.crestName || p0.name), scr = local(d.screen)
   const rope = hotOf(id, '#D71920')
   const p = {bg: '#100D18', on: '#FFFBF2', s1: '#FFFBF2', s2: rope, light: false}
-  const ropes = [0, 1, 2].map(i => `<div style="position:absolute;left:0;right:0;top:${(o.story ? 1530 : 1060) + i * 40}px;height:12px;background:${i === 1 ? '#FFFBF2' : rope};box-shadow:0 6px 0 rgba(0,0,0,.4);transform:rotate(-2deg)"></div>`).join('')
+  const ropes = [0, 1, 2].map(i => `<div style="position:absolute;left:0;right:0;top:${(o.story ? 1290 : 1060) + i * 40}px;height:12px;background:${i === 1 ? '#FFFBF2' : rope};box-shadow:0 6px 0 rgba(0,0,0,.4);transform:rotate(-2deg)"></div>`).join('')
   return {vars: vars(p, `--hot:${rope === '#15130F' ? '#FF5A4E' : rope}`), inner: `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#2A2238,#100D18 70%)"></div>${ropes}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 110 : 26}px">${tag(d.kicker || `${p0.name || 'Your club'} · Royal Rumble`, true)}
-<p class="h" style="font-size:${o.story ? 210 : 176}px;line-height:.8;margin-top:16px;text-shadow:12px 12px 0 ${rope === '#15130F' ? '#000' : rope}"${at('slam', .3)}>Royal<br>Rumble</p>
+<div class="body" style="padding-top:26px">${tag(d.kicker || `${p0.name || 'Your club'} · Royal Rumble`, true)}
+<p class="h" style="font-size:${o.story ? 210 : 176}px;line-height:.8;margin-top:16px;text-shadow:12px 12px 0 ${lum(rope) > .5 ? '#5B5470' : rope}"${at('slam', .3)}>Royal<br>Rumble</p>
 <div style="flex:1;display:flex;gap:36px;align-items:center;min-height:0;margin-top:20px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:22px;position:relative;z-index:2">
 <p class="h shadowed" style="font-size:${sized(d.headline, 68, 58, 48, 24, 44)}px"${at('up', .6)}>${esc(d.headline || 'Your club’s all-time five. One budget.')}</p>
 ${(d.body || []).slice(0, 2).map((s, i) => `<p class="lead" style="font-size:30px;opacity:.9"${at('up', .75 + i * .12)}>${esc(s)}</p>`).join('')}</div>
-${scr ? phone(scr, o.story ? 400 : 300, .8, 4) : ''}</div>
+${scr ? phone(scr, o.story ? 330 : 300, .8, 4) : ''}</div>
 </div>${foot(d.cta || 'Enter the ring')}`}
 }
 
 /** THE SHIRT ARCHIVE of one club: four home shirts across its eras on a paper rail, the count and the years */
 async function kits(d, o) {
   const id = clubId(d), p = paint(id), c = await crest(d.crestName || p.name)
-  const ks = await shirts(id, o.story ? 4 : 4)
+  const ks = await shirts(id, 4, null, 1980), n = kitCount(id)
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.16)' : 'rgba(0,0,0,.3)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 30}px">${tag(d.kicker || `${p.name || ''} · the shirt archive`)}
+<div class="body" style="padding-top:30px">${tag(d.kicker || `${p.name || ''} · the shirt archive`)}
 <p class="h shadowed" style="font-size:${o.story ? 150 : 124}px;margin-top:14px"${at('slam', .3)}>Every shirt.<br>Every era.</p>
 ${ks.length ? `<div class="paper" style="margin:36px -64px 0;padding:34px 40px 24px;display:grid;grid-template-columns:repeat(${ks.length},minmax(0,1fr));gap:14px;flex:1;min-height:0"${at('wipe', .5)}>${ks.map((k, i) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0"><img src="${k.src}" alt="" style="width:100%;flex:1;min-height:0;object-fit:contain;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.18))"${at('up', .65 + i * .12)}><span class="num" style="font-size:52px;margin-top:8px"${at('slam', .9 + i * .12)}>${k.year}</span></div>`).join('')}</div>` : '<div style="flex:1"></div>'}
-<div style="display:flex;align-items:baseline;gap:22px;margin:30px 0 26px"${at('up', 1)}><p class="num" style="margin:0;font-size:110px">${esc(d.count || '')}</p><p class="h" style="font-size:46px">${esc(d.span || 'shirts in the archive')}</p></div>
+<div style="display:flex;align-items:baseline;gap:22px;margin:30px 0 26px"${at('up', 1)}><p class="num" style="margin:0;font-size:110px">${esc(n?.count || d.count || '')}</p><p class="h" style="font-size:46px">${esc(n ? `shirts · ${n.from}–${n.to}` : d.span || 'shirts in the archive')}</p></div>
 </div>${foot(d.cta || 'Open the archive', d.url)}`}
 }
 
@@ -547,11 +578,11 @@ async function yt(d, o) {
   const id = clubId(d), hot = hotOf(id)
   const p = {bg: '#0B0B0B', on: '#FFFBF2', s1: '#FFFBF2', s2: hot, light: false}
   const th = (d.thumbs || []).map(local).filter(Boolean).slice(0, 3)
-  const tiles = th.map((t, i) => `<div class="frame" style="height:${o.story ? 300 : 210}px;transform:rotate(${[-2, 1.5, -1][i]}deg)"${at(i % 2 ? 'right' : 'left', .5 + i * .15)}><img src="${t}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>`).join('')
+  const tiles = th.map((t, i) => `<div class="frame" style="height:${o.story ? 270 : 210}px;transform:rotate(${[-2, 1.5, -1][i]}deg)"${at(i % 2 ? 'right' : 'left', .5 + i * .15)}><img src="${t}" alt="" style="width:100%;height:100%;object-fit:cover" data-kb></div>`).join('')
   return {vars: vars(p, `--hot:${hot};--accent:${hot}`), inner: `${strip(p)}${top(p, `<span class="pill" style="box-shadow:6px 6px 0 #000;color:${hot === '#FFFBF2' ? '#15130F' : '#FFFBF2'}">▶ YouTube</span>`)}
-<div class="body" style="padding-top:${o.story ? 120 : 30}px">${tag(d.kicker || 'FanLife: Football Stories', true)}
+<div class="body" style="padding-top:30px">${tag(d.kicker || 'FanLife: Football Stories', true)}
 <p class="h shadowed" style="font-size:${sized(d.headline, 124, 104, 84, 18, 34)}px;margin-top:16px"${at('slam', .3)}>${esc(d.headline || 'Football stories nobody else tells.')}</p>
-<div style="flex:1;display:grid;grid-template-columns:${th.length > 1 ? '1fr 1fr' : '1fr'};gap:26px;align-content:center;min-height:0;margin:24px 0">${tiles.replace(/(<div class="frame"[^>]*?)style="height/, `$1style="grid-column:1/-1;height`)}</div>
+${!th.length ? `${stage(comic('moment-radio', rayTint(id ? paint(id) : {primary: '#D71920'})), {tint: rayTint(id ? paint(id) : {primary: '#D71920'}), seed: d.headline || id})}<div style="height:26px"></div>` : `<div style="flex:1;display:grid;grid-template-columns:${th.length > 1 ? '1fr 1fr' : '1fr'};gap:26px;align-content:center;min-height:0;margin:24px 0">${tiles.replace(/(<div class="frame"[^>]*?)style="height/, `$1style="grid-column:1/-1;height`)}</div>`}
 ${d.line ? `<p class="lead" style="margin-bottom:26px;opacity:.9"${at('up', .9)}>${esc(d.line)}</p>` : ''}
 </div>${foot(d.cta || 'Subscribe', 'YouTube · @FanLifeFootballStories')}`}
 }
@@ -567,7 +598,7 @@ async function album(d, o) {
   const fan = pick.map((f, i) => `<img src="${url(path.join(dir, f))}" alt="" style="position:absolute;left:50%;bottom:0;width:${W}px;margin-left:${-W / 2 + (i - 1.5) * W * .62}px;transform:rotate(${(i - 1.5) * 9}deg) translateY(${Math.abs(i - 1.5) * 26}px);transform-origin:50% 120%;box-shadow:10px 10px 0 rgba(0,0,0,.35);border-radius:6px"${at('up', .5 + i * .14)}>`).join('')
   const code = d.code ? `<div class="stamp" style="right:20px;top:${o.story ? 40 : 10}px;width:${o.story ? 420 : 370}px;height:${o.story ? 180 : 156}px;transform:rotate(5deg)"${at('pop', 1.1)}><span class="k" style="font-size:15px;letter-spacing:.14em">${esc(d.codeLine || 'Code · +3 free envelopes')}</span><span class="num" style="font-size:${o.story ? 58 : 50}px;margin:8px 0 0">${esc(d.code)}</span></div>` : ''
   return {vars: vars(p), light: p.light, inner: `${dots(p.light ? 'rgba(0,0,0,.16)' : 'rgba(0,0,0,.3)')}${strip(p)}${top(p, crestImg(c))}
-<div class="body" style="padding-top:${o.story ? 120 : 28}px">${tag(d.kicker || 'The Album · free')}
+<div class="body" style="padding-top:28px">${tag(d.kicker || 'The Album · free')}
 <p class="h shadowed" style="font-size:${o.story ? 120 : sized(d.headline, 112, 92, 76, 16, 30)}px;margin-top:14px"${at('slam', .3)}>${esc(d.headline || 'A free envelope. Every day.')}</p>
 <div style="flex:1;position:relative;min-height:${o.story ? 700 : 400}px;margin-top:20px">${fan}${code}</div>
 <p class="lead" style="margin:56px 0 26px"${at('up', 1)}>${esc(d.line || 'Sign in, open today’s envelope, stick your legends in.')}</p>
@@ -585,7 +616,7 @@ async function hub(d, o) {
   const wall = crests.length ? `<div class="paper" style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:${o.story ? 22 : 16}px;padding:${o.story ? 34 : 24}px;box-shadow:12px 12px 0 #D71920;transform:rotate(-1.5deg);flex:1;min-width:0;align-content:center"${at('wipe', .45)}>${crests.map((c, i) => `<img src="${c}" alt="" style="width:100%;aspect-ratio:1;object-fit:contain"${at('pop', .55 + i * .05)}>`).join('')}</div>` : ''
   const stats = (d.stats || []).slice(0, 3)
   return {vars: vars(p, '--hot:#D71920;--accent:#D71920'), inner: `${dots('rgba(255,255,255,.06)')}${strip(p)}${top(p, '<span class="k" style="font-size:20px">Every club · one home</span>')}
-<div class="body" style="padding-top:${o.story ? 110 : 22}px">${tag(d.kicker || 'FAN LIFE · every club', true)}
+<div class="body" style="padding-top:22px">${tag(d.kicker || 'FAN LIFE · every club', true)}
 <p class="h shadowed" style="font-size:${sized(d.headline, 118, 96, 80, 18, 32)}px;margin-top:14px"${at('slam', .3)}>${esc(d.headline || 'Every club. Every shirt. Every legend.')}</p>
 <div style="flex:1;display:flex;gap:30px;align-items:center;min-height:0;margin:26px 0 22px">${wall}${scr && !o.story ? phone(scr, 230, .9, 4) : ''}</div>
 ${stats.length ? `<div style="display:flex;gap:18px;margin-bottom:30px">${stats.map((s, i) => ticket(s.n, s.label, i)).join('')}</div>` : ''}
@@ -601,7 +632,15 @@ const DARE = {'L-GATE': 'Bet you can’t do it first time', 'L-LIFE': 'Your club
   'L-CLUB': 'Tag the mate who goes with you', 'L-SALE': 'Gone when it’s gone', 'L-RUMBLE': 'Your five beat your mate’s five?', 'L-KITS': 'Which one did you wear?', 'L-YT': 'Send it to the one who was there', 'L-ALBUM': 'Got all of them? Prove it.', 'L-HUB': 'Tag the mate who supports the wrong club'}
 const SHOP_DARE = {framed: 'Put it where your mates can see it', poster: 'Put it where your mates can see it', canvas: 'Put it where your mates can see it', mug: 'Your club with every morning coffee',
   'kids-tee': 'Start them young', puzzle: 'A thousand pieces of your club', sticker: 'Stick it everywhere', 'phone-case': 'Your club in your pocket', tote: 'Carry your club everywhere'}
-export const dareFor = (t, d) => d?.dare === '' ? '' : d?.dare || (t === 'L-SHOP' && SHOP_DARE[d?.kind]) || DARE[t] || ''
+/** the same dare under every post is wallpaper: the topics that run daily have several, and a post always keeps its own */
+const MORE = {
+  'L-GATE': ['Bet you can’t do it first time', 'Your mate already tried', 'One go. No excuses.', 'Your dad would get this one'],
+  'L-FACT': ['Tag the one mate who knew this', 'Tell your dad. He’ll correct you.', 'Your group chat needs this', 'Knew it? Prove the next one.'],
+  'T10-NERDS': ['Real fans don’t need the options', 'No googling. We’ll know.', 'Your dad knows this one', 'Get it wrong, buy the round'],
+  'L-DEBATE': ['Pick a side. No fence-sitting.', 'Friendships have ended over less', 'There is a wrong answer'],
+  'L-YT': ['Send it to the one who was there', 'Press play. No skipping.'],
+}
+export const dareFor = (t, d) => d?.dare === '' ? '' : d?.dare || (t === 'L-SHOP' && SHOP_DARE[d?.kind]) || (t === 'T11-SPICY' && d?.shirtFor && 'Yours, or your dad’s?') || (t === 'L-FACT' && ({first: 'Tag whoever took you', years: 'One for him. One for you.'})[readFact(d?.fact).kind]) || (MORE[t] && pickOf(MORE[t], d?.fact || d?.question || d?.headline || d?.name || t)) || DARE[t] || ''
 
 const MAP = {'L-GATE': gate, 'L-LIFE': life, 'L-LOADING': loading, 'L-LEGENDS': legends, 'L-FACT': fact, 'T10-NERDS': quiz, 'L-QUIZ': quiz, 'L-DEBATE': debate, 'T9-OTD': otd, 'T11-SPICY': spicy,
   'L-FILM': film, 'L-SLIDE': slide, 'L-NUMBERS': numbers, 'L-CARD': card, 'L-DUBID-SYSTEM': (d, o) => system(d, o, 'dubid'), 'L-OFFSIDES-SYSTEM': (d, o) => system(d, o, 'offsides'),
@@ -609,14 +648,32 @@ const MAP = {'L-GATE': gate, 'L-LIFE': life, 'L-LOADING': loading, 'L-LEGENDS': 
   'L-CLUB': club, 'L-SALE': sale, 'L-RUMBLE': rumble, 'L-KITS': kits, 'L-YT': yt, 'L-ALBUM': album, 'L-HUB': hub}
 export const V4_TEMPLATES = Object.keys(MAP)
 
+/** posts whose picture already fills the frame: no terrace under them */
+const PHOTO = new Set(['L-LIFE', 'L-GTA', 'L-LOADING', 'L-TEE', 'L-SHOP', 'L-FRAME', 'L-MARKET', 'L-SALE', 'L-RUMBLE'])
+const CROWD = mask(path.join(KIT, 'assets/fans-line.png'))
+/** nobody can comment on a story: the same line asks for a reply instead */
+const SAY = [[/Answer in the comments/g, 'Reply with your answer'], [/Tell us in the comments/g, 'Reply and tell us'], [/Vote in the comments/g, 'Reply 1 or 2'], [/Comment your score/g, 'Reply with your score'],
+  [/Fix it in the comments/g, 'Reply with your order'], [/Comment 1 or 2/g, 'Reply 1 or 2'], [/Fight us in the comments/g, 'Fight us in the replies'], [/Prove it in the comments/g, 'Prove it'], [/Swipe for the answer/g, 'Answer on our page'],
+  [/Tag the one mate/g, 'Send it to the mate'], [/Tag whoever/g, 'Send it to whoever'], [/Tag the mate/g, 'Send it to the mate']]
+export const forStory = html => SAY.reduce((s, [re, to]) => s.replace(re, to), html)
+/** the dare must be read before anything else: black on a colour, the club's own colour on black — never red on red */
+export function dareInk(v) {
+  const all = k => [...String(v).matchAll(new RegExp(`--${k}:(#[0-9A-Fa-f]{6})`, 'g'))].pop()?.[1]
+  const bg = all('bg') || '#121212', hot = all('hot')
+  if (lum(bg) > .115) return '--dareBg:#15130F;--dareOn:#FFFBF2'
+  const c = !hot || hot === '#FF5A4E' ? '#FFFBF2' : hot
+  return `--dareBg:${c};--dareOn:${lum(c) > .3 ? '#15130F' : '#FFFBF2'}`
+}
+
 /** the page for one kit, or null when v4 has no layout for it (v2 then draws it) */
 export async function page(t, app, data, {story = false, motion = false} = {}) {
   const fn = MAP[t]
   if (!fn) return null
-  const r = await fn(data || {}, {story}, app)
+  const r = await fn(data || {}, {story, motion}, app)
   const nm = String(data?.name || '').toUpperCase()
   const key = t === 'L-GATE' && nm === 'LIFE' ? 'L-LIFE' : t === 'L-GATE' && (nm === 'LEGENDS MANAGER' || data?.brand === 'legends') ? 'L-LEGENDS' : t
   const dare = (t === 'L-SLIDE' && data?.s !== 'cta') || t === 'L-DEBATE' ? '' : dareFor(key, data)
-  const inner = dare ? r.inner.replace('<div class="foot"', `<div class="dare"${at('wipe', 1.2)}><span>${esc(dare)}</span></div><div class="foot"`) : r.inner
-  return shell(inner, {story, motion, vars: r.vars, light: r.light})
+  let inner = dare ? r.inner.replace('<div class="foot"', `<div class="dare"${at('wipe', 1.2)}><span>${esc(dare)}</span></div><div class="foot"`) : r.inner
+  if (story) inner = forStory(inner) + (PHOTO.has(key) ? '' : `<i class="crowd" style="-webkit-mask-image:url(${CROWD});mask-image:url(${CROWD})"></i>`)
+  return shell(inner, {story, motion, vars: `${r.vars};${dareInk(r.vars)}`, light: r.light})
 }

@@ -51,6 +51,8 @@ export function message(o: {app: 'fanlife' | 'dubid' | 'offsides'; sendAt: Date;
   ].join('\n')
 }
 
+/** one of several lines, chosen by a number that moves: a round, a day */
+const turn = (n: number, lines: string[]) => lines[Math.abs(n) % lines.length]!
 const comp = (s: string | null) => (s || '').replace(/\s+/g, ' ').trim()
 const clubLink = (clubId: string) => `${URL.fanlife}/clubs/${clubId}`
 
@@ -96,7 +98,9 @@ export function composeDubid(d: LiveData, now: Date): Composed {
   if (!rounds.length) return {skip: 'no new DUBID round is open'}
   const sameRound = rounds.every(r => r.round === rounds[0]!.round)
   const lock = (r: DubidRound) => `${longDay(r.lock_at)}, ${hhmm(r.lock_at)} (Athens time)`
-  const hook = sameRound ? `Round ${rounds[0]!.round} is open. One player from every club.` : `New DUBID rounds are open. One player from every club.`
+  // the same fact, a different way in every round: a line read twice is not read
+  const hook = sameRound ? turn(rounds[0]!.round, [`Round ${rounds[0]!.round} is open. One player from every club.`, `Round ${rounds[0]!.round} is open. Who gets your armband?`, `Round ${rounds[0]!.round} is open. Eleven clubs, one pick from each. Who hurts to leave out?`])
+    : turn(Number(dayKey(now).slice(-2)), ['New DUBID rounds are open. One player from every club.', 'New DUBID rounds are open. Which league do you know best?', 'New DUBID rounds are open. Who gets your armband?'])
   return {refs: rounds.map(r => `gw:${r.id}`), msg: message({app: 'dubid', sendAt: now, label: 'DUBID round', hook,
     body: `${rounds.map(r => `${r.league} · Round ${r.round} · lineups lock ${lock(r)}`).join('\n')}\n\nDUBID 11: build a full lineup with one player from each club and a captain.\nDUBID 5: five players, one budget.\nPick before the lock — after the first kick-off, the round is closed.`,
     visual: 'L-DUBID-ROUND The round is open: DUBID logo, each league and its lock time.'}),
@@ -115,7 +119,8 @@ export function composeOffsides(d: LiveData, now: Date): Composed {
   if (!all.length) return {skip: 'no OFFSIDES match today'}
   const top = [...all].sort((a, b) => b.arenas - a.arenas || a.kickoff.localeCompare(b.kickoff)).slice(0, 5).sort((a, b) => a.kickoff.localeCompare(b.kickoff))
   const arenas = all.reduce((n, m) => n + m.arenas, 0)
-  const hook = arenas > 0 ? `${arenas} arena${arenas === 1 ? '' : 's'} open today. Who knows football in your group?` : `${all.length} match${all.length === 1 ? '' : 'es'} today. Open an arena, send the link.`
+  const one = all.length === 1 ? all[0]! : null
+  const hook = one ? `${one.home} v ${one.away}, ${hhmm(one.kickoff)}. Say the score now, not after.` : arenas > 0 ? `${arenas} arena${arenas === 1 ? '' : 's'} open today. Who knows football in your group?` : `${all.length} match${all.length === 1 ? '' : 'es'} today. Open an arena, send the link.`
   const extra = all.length > top.length ? `\n…and ${all.length - top.length} more on OFFSIDES.` : ''
   return {refs: all.map(m => `os:${m.id}`), msg: message({app: 'offsides', sendAt: now, label: 'OFFSIDES today', hook,
     body: `${top.map(m => `${hhmm(m.kickoff)} (Athens time) · ${m.home} v ${m.away} · ${m.league}${m.arenas ? ` · ${m.arenas} arena${m.arenas === 1 ? '' : 's'}` : ''}`).join('\n')}${extra}\n\nPredict before kick-off: the exact score, half-time, the first scorer. Flash questions live during the match.\nA free simulation game — no real money, only bragging rights.`,
