@@ -3552,7 +3552,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
-  const forgetCard = () => { uploaded = new WeakSet(); wornDue.length = 0; cold?.reset(); stream.reset(); lay.reset() }
+  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset(); wornDue.length = 0 }
   /** everything in reach goes up again, a few a frame, and only then is the street drawn. Only what is in reach: the whole
    *  town in one breath, straight after the phone had taken the card, is what closed the page (reports of 25.12.2026) */
   const sharpen = async (run: number | null): Promise<void> => { const t0 = performance.now(); cold?.look(t0 / 1000)
