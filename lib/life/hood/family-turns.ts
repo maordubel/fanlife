@@ -6,6 +6,7 @@
 import type {Film, Shot} from './film'
 import {actOf, answersOf, LEAVES, roomOf, turnOf, type Row} from './family-kit'
 import {ECHO_ROWS} from './echo-rows'
+import {END_ROWS} from './end-rows'
 import {FAMILY} from './family-rows'
 import {STAGED} from './speech/staged'
 
@@ -15,19 +16,25 @@ export type FamilyAnswerId = 'turn-f-family/answer'
 const PRE = 'turn-f-'
 /** what is said of a match in the days after it (echo-rows.ts) is filmed the same way: `echo-<row>` */
 const ECHOES: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(ECHO_ROWS as Readonly<Record<string, Row>>).map(([id, r]) => [`echo-${id}`, r]))
-const ROWS: Readonly<Record<string, Row>> = {...(FAMILY as Readonly<Record<string, Row>>), ...ECHOES}
+/** how a mission ended, the last thing said of it over what came of it (end-rows.ts), is filmed the same way: `end-<mission>` */
+const ENDS: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(END_ROWS).map(([id, r]) => [`end-${id}`, {...r, replies: {}}]))
+const ROWS: Readonly<Record<string, Row>> = {...(FAMILY as Readonly<Record<string, Row>>), ...ECHOES, ...ENDS}
 const isEchoRow = (id: string): boolean => id in ECHOES
+const isEndRow = (id: string): boolean => id in ENDS
 const idOf = (mission: string) => `${PRE}${mission}` as FamilyTurnId
 export const isFamily = (id: string | null | undefined): boolean => !!id && id.startsWith(PRE)
 /** the captions of a turn: its beats where it is staged, else the one line, said in its own breaths over the whole picture */
-const lines = (mission: string): readonly string[] => { if (isEchoRow(mission)) return [`story.match.${mission.replace('-', '.')}.say`]; const line = `story.m.${mission}.c`, b = STAGED[line]?.map(q => q.key).filter((k): k is string => !!k); return b?.length ? b : [line] }
+const lines = (mission: string): readonly string[] => { if (isEchoRow(mission)) return [`story.match.${mission.replace('-', '.')}.say`]; if (isEndRow(mission)) return [`story.m.${mission.slice(4)}.aftermath`]; const line = `story.m.${mission}.c`, b = STAGED[line]?.map(q => q.key).filter((k): k is string => !!k); return b?.length ? b : [line] }
 /** is the whole line said through the whole of its picture (family-says.ts) */
 export const saidWhole = (id: string): boolean => isFamily(id) && !id.includes('/') && lines(id.slice(PRE.length)).length === 1 && !STAGED[`story.m.${id.slice(PRE.length)}.c`]
 /** he is the one who speaks, all through it */
 const talks = (s: Shot, from: number): Shot => ({...s, at: (k, g) => { const f = s.at(k, g); return {...f, hero: {...f.hero, pose: {...f.hero.pose, speak: 0}}, other: {...f.other, pose: {...f.other.pose, speak: k < from ? 0 : 0.7}}} }})
+export const endSays = (mission: string): boolean => !!END_ROWS[mission] && !END_ROWS[mission]!.told
+/** the first sentence is somebody's, over the first half of it; the second is told, and nobody's lips move under it */
+const closing = (f: Film, says: boolean): Film => ({...f, shots: f.shots.map((s, i) => ({...s, at: (k, g) => { const p = s.at(k, g), own = says && (i + k) / f.shots.length < 0.42; return {...p, hero: {...p.hero, pose: {...p.hero.pose, speak: 0}}, other: {...p.other, pose: {...p.other.pose, speak: own ? 0.7 : 0}}} }}))})
 export const FAMILY_FILMS: Readonly<Record<string, FamilyTurnId>> = Object.fromEntries(Object.keys(FAMILY).map(m => [m, idOf(m)]))
 export const FAMILY_IDS: readonly FamilyTurnId[] = Object.keys(ROWS).map(idOf)
-export const FAMILY_SHOTS = Object.fromEntries(Object.entries(ROWS).map(([m, r]) => { const f = turnOf(r, lines(m), saidWhole(idOf(m))); return [idOf(m), isEchoRow(m) ? {...f, shots: f.shots.map(q => talks(q, 0))} : f] })) as unknown as Readonly<Record<FamilyTurnId, Film>>
+export const FAMILY_SHOTS = Object.fromEntries(Object.entries(ROWS).map(([m, r]) => { const f = turnOf(r, lines(m), isEndRow(m) || saidWhole(idOf(m)), isEndRow(m) ? endSays(m.slice(4)) ? 7.6 : 5.2 : undefined); return [idOf(m), isEchoRow(m) ? {...f, shots: f.shots.map(q => talks(q, 0))} : isEndRow(m) ? closing(f, endSays(m.slice(4))) : f] })) as unknown as Readonly<Record<FamilyTurnId, Film>>
 export const FAMILY_ROOM = Object.fromEntries(Object.entries(ROWS).map(([m, r]) => [idOf(m), roomOf(r)])) as unknown as Readonly<Record<FamilyTurnId, number>>
 export const FAMILY_ANSWERS = Object.fromEntries(Object.entries(ROWS).flatMap(([m, r]) => Object.entries(answersOf(r, lines(m).length)).map(([c, s]) => [`${idOf(m)}/${c}`, isEchoRow(m) ? talks({...s, caption: lines(m)[0]!.replace(/say$/, `r${c}`)}, 0.12) : s]))) as unknown as Readonly<Record<FamilyAnswerId, Shot>>
 export const rowOf = (id: string): Row | null => (isFamily(id) ? ROWS[id.slice(PRE.length).split('/')[0]!] ?? null : null)
@@ -40,3 +47,7 @@ export const echoFilm = (row: string): FamilyTurnId | null => (`echo-${row}` in 
 export const echoReply = (effect: string | null | undefined): FamilyAnswerId | null => { const [, , row, x] = effect?.startsWith('hood:match:') ? effect.split(':') : []; const f = row && x ? echoFilm(row) : null; return f ? `${f}/${x}` as FamilyAnswerId : null }
 /** is everything said in this picture said by the one it is about (his line, and what he says back) */
 export const isEcho = (id: string | null | undefined): boolean => !!id && isFamily(id) && isEchoRow(id.slice(PRE.length).split('/')[0]!)
+/** the picture a mission ends on (end-rows.ts); `endSays`: the last words of the one who asked are said in it as well */
+export const endFilmOf = (mission: string): FamilyTurnId | null => (`end-${mission}` in ENDS ? idOf(`end-${mission}`) : null)
+export const isEnd = (id: string | null | undefined): boolean => !!id && isFamily(id) && isEndRow(id.slice(PRE.length))
+export const endOf = (id: string): string => id.slice(PRE.length + 4)

@@ -31,7 +31,7 @@ import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, str
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
 import {answerFilm} from '@/lib/life/hood/answers'
-import {atHome, echoFilm, echoReply, isEcho, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
+import {atHome, echoFilm, echoReply, endFilmOf, endOf, endSays, isEcho, isEnd, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
 import {saysOf} from '@/lib/life/hood/family-says'
 import type {Say} from './FilmSay'
 import {inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
@@ -113,7 +113,7 @@ import {wearLivery} from '@/lib/club-livery'
 import {Talk, type Said} from './Talk'
 import {Remark} from './Bubble'
 import {rowSpot, standFlag, standKey, standLine, type StandWhen} from '@/lib/life/hood/story/match-stand'
-import {beatsOf, runMs, unquote} from '@/lib/life/hood/speech/speech'
+import {beatsOf, runMs, unquote, type Beat} from '@/lib/life/hood/speech/speech'
 import {beatSaid, STAND_TALKS} from '@/lib/life/hood/speech/staged'
 import {onPhone} from '@/lib/life/hood/speech/where'
 import {besideHim, ourSide, talkView} from '@/lib/life/hood/speech/view'
@@ -1509,6 +1509,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     afterFilm.current = then; startFilm()
   }, [level, startFilm, setPlay, w])
   const saysRef = useRef<{key: string; says: readonly Say[]} | null>(null)
+  const endWords = useRef<(id: string) => readonly Beat[]>(() => [])
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void, /** not the turn of `m` itself: what is said of its match in the days after */ film: TurnFilmId | null = null) => {
     const run = runRef.current!, id = film ?? TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
@@ -1562,9 +1563,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
     filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(rise(spot.x, spot.z) ? {floor: rise(spot.x, spot.z)} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
-    leadRead.current = saidWhole(id) ? runMs(isEcho(id) ? beatsOf('x', w(last.caption!)) : saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
+    leadRead.current = saidWhole(id) ? runMs(isEnd(id) ? endWords.current(id) : isEcho(id) ? beatsOf('x', w(last.caption!)) : saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm, w])
+  /** how it ended (end-rows.ts): the last words of the one who asked, and what came of it, over one picture where he stands; then the card, which does not say it again */
+  const endSeen = useRef<string | null>(null)
+  const seeEnd = useCallback((m: Mission, then: () => void, /** there is no ground for it here */ or: () => void) => {
+    const film = endFilmOf(m.id); if (!film) { or(); return }
+    seeTurn(m, seen => { if (!seen) { or(); return } endSeen.current = m.id; then() }, film)
+  }, [seeTurn])
   /** what somebody says of the match he lived (echo-rows.ts): seen first, and he answers it there; else it is a talk like any other */
   const seeEcho = useCallback((script: TalkScript, r: {id: string}, open: (s: TalkScript) => void) => {
     const id = lastMatch(playRef.current.state.flags)?.mission, m = id ? missionById(id) : null, film = echoFilm(r.id)
@@ -1623,7 +1630,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // (a day going by that is skipped lands on its hour, wherever in the night it was left)
     const hours = filmRef.current?.world?.hours
     // (what he has just seen stays before him while he is asked: the one who took the ball is not gone when the answers come)
-    const turned = (TURN_FILM_IDS as readonly string[]).includes(was ?? '') && !reducedRef.current ? filmRef.current : null
+    const turned = (TURN_FILM_IDS as readonly string[]).includes(was ?? '') && !isEnd(was) && !reducedRef.current ? filmRef.current : null
     turnStays.current = turned ? {world: turned.world, frame: turnHeld(turned.id as TurnFilmId, turned.world)} : null
     filmRef.current = null; setGlass(null); setFilmStill(false); setFilmTitle(null); setNarr(null); voiceStop.current(); filmEnd.current = runRef.current?.sim.t ?? 0
     // (a bridge skipped before its cut: the body and the bills still turn to the age he is)
@@ -1927,7 +1934,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // it worked: he is seen having it, here, before anything is told about it (triumph.ts). Not over a night the whistle has just told,
       // nor before a chapter's own film of the same moment
       const won = witness || fail || matchEnd.current || filmAfter(fid0) ? null : wonAfter({id: fid0, kind: fin.mission.kind, way: fin.approach, choice: fin.choice, said: w(`story.m.${fid0}.done`), tall: heroBody(fin.play.state.age).height, night: !!night, nth: Number(fin.play.state.flags[WON_COUNT] ?? 0), flags: fin.play.state.flags})
-      if (won) playWon(won, fin.mission.giver, rest); else rest()
+      // … and what came of it is seen after that, or in the same picture where it is the same man's (end-rows.ts)
+      const ends = !night && !witness && !fail && !matchEnd.current && !filmAfter(fid0) && (won || !WON[fid0]) && !won?.got, told = () => (ends && !endSays(fid0) ? seeEnd(fin.mission, rest, rest) : rest()), plain = () => { if (won) playWon(won, fin.mission.giver, told); else told() }
+      if (ends && endSays(fid0)) { if (won) { const c = playRef.current; setPlay({...c, state: {...c.state, flags: {...c.state.flags, [WON_DAY]: dayIndex(c.state.week, c.state.day)}}}) } seeEnd(fin.mission, rest, plain) } else plain()
       }
       if (fail) { missLand.current = land; setMissFail(fail); cue('click'); go({t: 'missed'}); return }
       land(false)
@@ -3846,6 +3855,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     cinemaAfter.current = afterMission
     const cn = cinemaRef.current
     if (!cn) return
+    if (afterMission && endSeen.current === afterMission) return
     if (afterMission) { cn.push(voCut(w(remembered(play.state, `story.m.${afterMission}.aftermath`)), shell.name || null, {under5: play.state.age < 5, quiet: true})); return }
     if (was) { const m = missionById(was); if (m) cn.push(headCut(m, {spine: cinemaChapter(was) !== null, night: nightKindOf(was) !== null, lost: lostNight(nights[was])}, w)) }
   }, [afterMission, w, shell.name, play.state, nights])
@@ -3918,8 +3928,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   /** who says this line of a turn's own scene: as it is staged, not whoever gave the mission (28.12.2026: the commentary came out of Dad's mouth) */
   /** the line of a turn that is not staged, breath by breath: what is quoted is said by the one it is about, the rest is told */
+  // (a mission's end: his last words, then what came of it, one after the other)
+  const endBeats = (id: string, who: string) => { const m = endOf(id), t = (k: string) => w(remembered(playRef.current.state, `story.m.${m}.${k}`)); return [...(endSays(m) ? saysOf(t('done'), who) : []), ...saysOf(t('aftermath'), who)] }
+  endWords.current = id => endBeats(id, filmWith(id as TurnFilmId) ?? 'crowd')
   function turnSays(caption: string) { const film = filmRef.current!.id, with0 = filmWith(film) ?? null, who = with0 && !with0.includes(':') && with0 !== 'steward' && with0 !== 'kid' ? with0 : null, key = `${film}|${screenLang()}`
-    if (saysRef.current?.key !== key) saysRef.current = {key, says: (isEcho(film) ? beatsOf(with0 ?? 'crowd', w(caption)) : saysOf(w(caption), with0 ?? 'crowd')).map(b => b.who === 'n' ? {...b, name: null, face: null, ink: 'other' as const} : {...b, ...(with0 ? {} : {as: 'phone' as const}), name: (who && voiceName(who)) || null, face: who ? voiceFace(who) : null, ink: who && ourSide(who) ? 'side' as const : 'other' as const})}
+    if (saysRef.current?.key !== key) saysRef.current = {key, says: (isEnd(film) ? endBeats(film, with0 ?? 'crowd') : isEcho(film) ? beatsOf(with0 ?? 'crowd', w(caption)) : saysOf(w(caption), with0 ?? 'crowd')).map(b => b.who === 'n' ? {...b, name: null, face: null, ink: 'other' as const} : {...b, ...(with0 ? {} : {as: 'phone' as const}), name: (who && voiceName(who)) || null, face: who ? voiceFace(who) : null, ink: who && ourSide(who) ? 'side' as const : 'other' as const})}
     return saysRef.current.says }
   function turnVoice(caption: string | null | undefined) { if (caption && (isEcho(filmRef.current?.id) || saidWhole(filmRef.current?.id ?? ''))) return {who: 'n', name: null, face: null, ink: 'other' as const, says: turnSays(caption)}
     const film = filmRef.current?.id, m = Object.keys(TURN_FILMS).find(k => TURN_FILMS[k] === film), b = m ? beatSaid(m, caption) : null, who = (b?.who === 'them' ? TURN_SHOTS[film as TurnFilmId].with ?? (g => (g ? byOf(g) : undefined))(missionById(m!)) : b?.who) ?? 'n', told = !b || who === 'n' || who === 'hero' || who === 'crowd' || who === 'radio' || b.as === 'aside'
@@ -4116,7 +4129,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const sl8 = b.night ? view(b.night, 'result').slate : null
     const archive = b.night && sl8 ? {kicker: w(b.approach === 'radio' || b.approach === 'next-door' ? 'story.archive.radio' : 'story.archive.paper'), date: sl8.date ? slateDate(sl8.date) : null, result: sl8.result, title: sl8.title, titleLocale: sl8.titleLocale, source: sl8.publisher ? w('story.archive.source', {publisher: sl8.publisher}) : null} : null
     const art = (d.kept.includes('shirt') ? wornCard : null) ?? workerDoc(b.mission, club.town), things = insertOf(art === wornCard ? d.kept.filter(k => k !== 'shirt') : d.kept, art ? null : [remembered(play.state, `story.m.${b.mission}.aftermath`), ...afterLines(play.state, b.mission)].map(enLine).join(' '), keepIs)
-    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [w(remembered(play.state, `story.m.${b.mission}.aftermath`)), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...dayLines(b.mission, b.approach).map(k => w(remembered(play.state, k))), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0, {away: (g => g === 'home' ? null : g)(nightGround(nights[b.mission]))}))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, things, year: streetYear, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
+    return {kind: 'aftermath', kicker: w('story.aftermath'), title: w(`story.m.${b.mission}.title`), lines: [...(endSeen.current === b.mission ? [] : [w(remembered(play.state, `story.m.${b.mission}.aftermath`))]), ...afterLines(play.state, b.mission).map(k => w(k)), ...heistLines(play.state, b.mission).map(k => w(k)), ...dayLines(b.mission, b.approach).map(k => w(remembered(play.state, k))), ...(matchdayCard(play.state.flags, b.mission) ? mdText(matchdayLines(play.state.flags, b.mission, cardGate(club.id, b.mission, play.state.flags)), l => w(l.key, {...(l.vars ?? {}), ...(l.who ? {who: names[l.who] ?? w(`hood.who.${l.who}`)} : {})})) : knewHow(play.state.flags, b.mission) ? [w(`hood.knew.${knewHow(play.state.flags, b.mission)}`)] : []), ...((s0 => s0 ? [(rr => w(rr.after, rr.gate ? {gate: rr.gate} : undefined))(standRoute(club.id, s0, {away: (g => g === 'home' ? null : g)(nightGround(nights[b.mission]))}))] : [])(routeOfMission(play.state.flags, b.mission))), ...(noteHow(play.state.flags, b.mission) ? [w(`hood.note2.${noteHow(play.state.flags, b.mission)}`)] : []), ...(momentOf(play.state, b.mission) ? [w(`story.moment.${b.mission}.${momentOf(play.state, b.mission)}.after`)] : []), ...(chips.length ? [] : [w('story.delta.none')])], chips, archive, plate: plateFor(b.mission, 1), art, things, year: streetYear, paper: archive ? WORKER_PAPER : null, go: w('story.card.continue'), remember: {label: w(play.state.flags[`memory:${b.mission}`] ? 'story.card.remembered' : 'story.card.remember'), done: !!play.state.flags[`memory:${b.mission}`]}}
   }
   // THE CUT (cut.ts): a long road to the next step is an edit, offered once a second while it holds; the arrival stays his
   const [cutOk, setCutOk] = useState(false), [cutN, setCutN] = useState(0)

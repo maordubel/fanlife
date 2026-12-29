@@ -4,6 +4,7 @@
  * with a thing or without one, and people about; an answer is one act that goes on from that same picture. Each of those is
  * written once here, and a row of family-turns.ts says which. One lens that never cuts, over the whole of a turn. Pure.
  */
+import {castEntry} from './castBook'
 import type {Film, FilmActor, FilmCam, FilmMood, FilmPose, Geo, Shot, V} from './film'
 import {hand, spot, turned} from './team-turns'
 import {add, at3, ease, faceTo, mix, tallOf, type FilmThing} from './triumph'
@@ -11,7 +12,7 @@ import {add, at3, ease, faceTo, mix, tallOf, type FilmThing} from './triumph'
 type P3 = {x: number; y: number; z: number}
 type More = FilmActor & {who: string}
 /** what a body does while the picture is on it */
-export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'point' | 'folded' | 'hold' | 'offer' | 'phone' | 'up' | 'wave' | 'work' | 'write' | 'crouch' | 'ear' | 'pull' | 'pocket' | 'ask' | 'cry' | 'away'
+export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'point' | 'folded' | 'hold' | 'offer' | 'phone' | 'up' | 'wave' | 'work' | 'write' | 'crouch' | 'ear' | 'pull' | 'pocket' | 'ask' | 'cry' | 'away' | /** up to the light, and looked through */ 'lamp'
 /** where the one it is about stands, and how he came there */
 export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
@@ -24,14 +25,14 @@ export type Row = {/** the one it is about (null: he is alone with it) */ who: s
 
 const CLOTH: ReadonlySet<string> = new Set(['scarf', 'flag', 'banner', 'loot', 'shout', 'shout-odd', 'kit'])
 /** how tall each of them is, beside a hero of this height */
-export const heightOf = (who: string, g: Geo): number => { const T = tallOf(g); return who === 'kid' ? Math.min(1.12, T) : who === 'mum' ? 1.66 : who === 'neighbour' ? 1.64 : who === 'big' ? Math.max(1.58, Math.min(T + 0.2, 1.66)) : who === 'steward' ? 1.84 : /^(pal|boy|girl):|^mate$/.test(who) ? T : 1.78 }
+export const heightOf = (who: string, g: Geo): number => { const T = tallOf(g); return who === 'kid' ? Math.min(1.12, T) : who === 'mum' ? 1.66 : who === 'neighbour' ? 1.64 : who === 'big' ? Math.max(1.58, Math.min(T + 0.2, 1.66)) : who === 'steward' ? 1.84 : /^(pal|boy|girl):|^mate$/.test(who) ? T : ((o = castEntry(who)?.off) => (o === undefined || o > 6 ? 1.78 : o < 3 ? T : Math.min(T + 0.14, 1.78)))() }
 const wave = (k: number, n: number) => Math.sin(k * Math.PI * 2 * n)
 /** what a hand does when nothing is asked of it */
 const rest = (p: V, f: number, h: number, r: number): P3 => hand(p, f, 0.06, 0.17 * r, 0.47 * h)
 const near3 = (a: P3 | null | undefined, b: P3 | null | undefined, k: number, z: P3): P3 | null => (!a && !b ? null : ((p, q) => ({x: mix(p.x, q.x, k), y: mix(p.y, q.y, k), z: mix(p.z, q.z, k)}))(a ?? z, b ?? z))
 /** where a thing is in the hands of somebody doing this */
 const heldAt = (d: Doing, p: V, f: number, h: number, k: number): P3 =>
-  d === 'offer' || d === 'ask' ? hand(p, f, 0.4, 0.06, 0.7 * h) : d === 'phone' || d === 'ear' ? hand(p, f, 0.07, 0.11, 0.92 * h) : d === 'up' ? hand(p, f, 0.1, 0, 1.12 * h) : d === 'shout' ? hand(p, f, 0.2, 0.02, 0.89 * h) : d === 'work' || d === 'crouch' ? hand(p, f, 0.36, 0.05 * wave(k, 2), (d === 'crouch' ? 0.26 : 0.5) * h) : d === 'point' ? hand(p, f, 0.42, 0.16, 0.82 * h) : hand(p, f, 0.27, 0.03, 0.66 * h)
+  d === 'lamp' ? hand(p, f, 0.3, 0.02, 1.03 * h) : d === 'offer' || d === 'ask' ? hand(p, f, 0.4, 0.06, 0.7 * h) : d === 'phone' || d === 'ear' ? hand(p, f, 0.07, 0.11, 0.92 * h) : d === 'up' ? hand(p, f, 0.1, 0, 1.12 * h) : d === 'shout' ? hand(p, f, 0.2, 0.02, 0.89 * h) : d === 'work' || d === 'crouch' ? hand(p, f, 0.36, 0.05 * wave(k, 2), (d === 'crouch' ? 0.26 : 0.5) * h) : d === 'point' ? hand(p, f, 0.42, 0.16, 0.82 * h) : hand(p, f, 0.27, 0.03, 0.66 * h)
 /** a body doing something: its hands, its back, its eyes */
 function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; thing: FilmThing['id'] | null; at: P3 | null; pull?: P3}): FilmPose {
   const cloth = !!o.thing && CLOTH.has(o.thing), T = o.at, r = {x: -Math.cos(f), z: Math.sin(f)}
@@ -58,6 +59,7 @@ function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; th
     case 'crouch': return {kneel: 1, look: T ?? o.eyes, bend: 0.16, handR: T ?? hand(p, f, 0.28, 0.1, 0.32 * h), handL: hand(p, f, 0.28, -0.1, 0.32 * h)}
     case 'pull': return {look: o.eyes, handR: o.pull ?? hand(p, f, 0.34, 0.05, 0.8 * h), grip: 0.8}
     case 'pocket': return {lookDown: 0.35, handR: hand(p, f, 0.1, 0.19, 0.5 * h), handL: hand(p, f, 0.1, -0.19, 0.5 * h)}
+    case 'lamp': return {look: T ?? o.eyes, ...has}
     default: return {look: o.eyes, ...has}
   }
 }
@@ -234,8 +236,8 @@ const dirTo = (a: V, b: V): V => norm({x: b.x - a.x, z: b.z - a.z})
 /** how long a turn is on: as long as its own beats are, within what a turn may take */
 export const lengthFor = (beats: number): number => Math.max(5, Math.min(7.8, beats * 2.1))
 /** one lens over all of it, and each beat over its own part of the picture (`lines`: its captions, or the one line said through the whole of it) */
-export function turnOf(row: Row, lines: readonly string[], whole: boolean): Film {
-  const said = lines.length > 1 ? lines : [lines[0]!, lines[0]!], L = lengthFor(said.length), n = Math.max(said.length, Math.ceil(L / 2.8)), dur = L / n
+export function turnOf(row: Row, lines: readonly string[], whole: boolean, /** as long as this, seconds: more is said in it than one line */ long?: number): Film {
+  const said = lines.length > 1 ? lines : [lines[0]!, lines[0]!], L = long ?? lengthFor(said.length), n = Math.max(said.length, Math.ceil(L / 2.8)), dur = L / n
   const shots: Shot[] = Array.from({length: n}, (_, i) => ({dur, glide: true, open: true, ...(whole || i < lines.length ? {caption: said[Math.min(said.length - 1, i)]!} : {}), ...(!i && row.cue ? {cue: row.cue} : {}), ...(row.roar !== undefined ? {roar: row.roar} : {}), ...(row.flood ? {flood: () => 0.8} : {}), at: (k: number, g: Geo) => { const {hero, other, more, cam, thing} = picture(row, g, (i + k) / n, L); return {hero, other, more, cam, thing} }}))
   return {with: row.at === 'none' ? null : row.who, after: null, shots}
 }

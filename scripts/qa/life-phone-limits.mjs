@@ -16,6 +16,7 @@ export function judge(r, limits = LIMITS) {
   if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
   if (r.films && r.films.length < (r.asked ?? 5)) bad.push('the films were not all played')
   for (const f of r.films ?? []) if (!f.film) bad.push(`the film "${f.name}" never opened, so it was not measured`)
+    else if (f.ended === false) bad.push(`the film "${f.name}" was never seen to its end`)
   for (const e of r.errors) bad.push(`page error: ${e}`)
   return bad
 }

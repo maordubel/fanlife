@@ -1,7 +1,10 @@
 import {describe, expect, it} from 'vitest'
 import {answersTo} from '@/lib/life/hood/answers'
 import {ECHO_ROWS} from '@/lib/life/hood/echo-rows'
-import {echoFilm, echoReply, isEcho} from '@/lib/life/hood/family-turns'
+import {END_ROWS} from '@/lib/life/hood/end-rows'
+import {echoFilm, echoReply, endFilmOf, endOf, endSays, isEcho, isEnd} from '@/lib/life/hood/family-turns'
+import {byOf} from '@/lib/life/hood/story/givers'
+import {QUIET, WON} from '@/lib/life/hood/triumph'
 import {FAMILY} from '@/lib/life/hood/family-rows'
 import {saysOf} from '@/lib/life/hood/family-says'
 import {filmFrame, filmLength, filmWith, turnHeld, type FilmFrame, type FilmWorld} from '@/lib/life/hood/film'
@@ -25,9 +28,19 @@ describe('LIFE · turns filmed from a row (family-rows.ts)', () => {
       for (const x of ['a', 'b'] as const) { const f = echoReply(`hood:match:${r.id}:${x}`)!; expect(answersTo(id), r.id).toContain(f); const c = filmFrame(f, 0.5, world(1.5), 0).caption; expect(c).toBe(`story.match.echo.${r.id}.r${x}`); expect(STORY_WORDS[c as keyof typeof STORY_WORDS], c!).toBeTruthy() } }
     expect(echoReply('hood:match:half:believe')).toBeNull(); expect(isEcho('turn-f-the-news')).toBe(false)
   })
+  it('a mission ends on a picture of what came of it: the one who asked says his last words in it himself (rule life-the-end-is-seen)', () => {
+    for (const m of Object.keys(END_ROWS)) { const id = endFilmOf(m)!, mission = missionById(m)!, row = END_ROWS[m]!, words = STORY_WORDS as Record<string, string>
+      expect(mission, m).toBeTruthy(); expect(isEnd(id), m).toBe(true); expect(endOf(id), m).toBe(m); expect(words[`story.m.${m}.aftermath`], m).toBeTruthy()
+      // he who says the last words is he who asked; what is somebody else's picture says only what is told
+      if (endSays(m)) { expect(row.who, m).toBe(byOf(mission).replace('rachel', 'mum')); expect(words[`story.m.${m}.done`], m).toMatch(/^“/) }
+      // the first of its kind is put on him in a film of its own; nobody laughs over what it cost
+      expect(WON[m]?.got, m).toBeUndefined(); if (QUIET.has(m)) { expect(row.mood?.[1], m).not.toBe('laugh'); expect(row.his?.[1], m).not.toBe('laugh') }
+      expect(filmLength(id), m).toBeGreaterThan(5); expect(answersTo(id), m).toEqual([]) }
+    expect(Object.keys(END_ROWS).length).toBeGreaterThan(70); expect(isEnd('turn-f-the-news')).toBe(false)
+  })
   it('no lens goes through anybody, nobody stands in anybody, and no hand or thing jumps', () => {
     const out: string[] = []
-    for (const id of [...Object.keys(FAMILY).map(m => TURN_FILMS[m]!), ...ECHO.map(r => echoFilm(r.id)!)]) for (const tall of [1.16, 1.78]) { const w = world(tall)
+    for (const id of [...Object.keys(FAMILY).map(m => TURN_FILMS[m]!), ...ECHO.map(r => echoFilm(r.id)!), ...Object.keys(END_ROWS).map(m => endFilmOf(m)!)]) for (const tall of [1.16, 1.78]) { const w = world(tall)
       for (const f0 of [id, ...answersTo(id)]) { let was: FilmFrame | null = f0 === id ? null : turnHeld(id, w)
         for (let t = 0; t < filmLength(f0); t += 1 / 24) { const f = filmFrame(f0, t, w, t ? 0 : -1), all = [f.hero, ...f.cast], at = `${f0} ${tall} ${t.toFixed(2)}`
           if (all.some(b => gap(b, f.cam) < 0.36)) out.push(`${at} lens`)

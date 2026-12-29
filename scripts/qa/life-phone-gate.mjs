@@ -57,13 +57,15 @@ async function films(p, only) {
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
-    const from = Date.now(); let jump = from, was = 0, seen = null, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'over' })
+    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'over' })
     while (Date.now() - from < 300000) { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id
         // (a film's clock goes one short step a picture, and a machine that takes seconds over a picture never saw the end of one: every
-        // twelve seconds it is moved on by a second of the film where it did not get that far by itself, so all of it is drawn, 29.12.2026)
-        if (ask && Date.now() - jump > 12000) { if (+t - was < 1.2) await p.evaluate(q => { window.__hoodFilmT?.(q) }, +t + 1.2); was = +t; jump = Date.now() } } else if (ask ? seen || Date.now() - from > 60000 : day === 'over') break; else if (ask) await notNow()
+        // twelve seconds it is moved on by a second of the film where it did not get that far by itself, 29.12.2026; never while it stands
+        // still because the street of its next picture is being laid: that picture would be stepped over before it was drawn)
+        if (last !== null && +t > last) moved++; last = +t
+        if (ask && moved > 1 && Date.now() - jump > 12000) { const to = +t - was < 1.2 ? +t + 1.2 : +t; if (to > +t) await p.evaluate(q => { window.__hoodFilmT?.(q) }, to); was = last = to; moved = 0; jump = Date.now() } } else if (ask ? seen || Date.now() - from > 60000 : day === 'over') { ended = !!seen; break } else if (ask) await notNow()
       const c = await p.evaluate(() => { const g = window.__hoodGl?.(); return [g?.card?.mb ?? 0, g?.textures ?? 0] }); mb = Math.max(mb, c[0]); textures = Math.max(textures, c[1]); await p.waitForTimeout(250) }
-    held.push({name, film: seen, mb, textures}); console.log(`        (${name}: ${seen ?? 'never opened'}, ${Math.round((Date.now() - from) / 1000)} s)`); await p.waitForTimeout(3000) }
+    held.push({name, film: seen, ended, mb, textures}); console.log(`        (${name}: ${seen ?? 'never opened'}, ${Math.round((Date.now() - from) / 1000)} s)`); await p.waitForTimeout(3000) }
   return held
 }
 
