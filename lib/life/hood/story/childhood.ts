@@ -116,7 +116,7 @@ export const CHILDHOOD: Mission[] = ([
     ...child, id: 'the-banner', age: 11, giver: 'mate', place: 'pitch', day: 'any', template: 'banner-march',
     approaches: [
       a('buy-paint', [get('kiosk', 'paint', 2), get('home', 'cloth'), go('pitch')], [{money: -3}], {money: 3}),
-      a('art-room', [go('school'), get('school', 'paint', 2), get('home', 'cloth'), go('pitch')], [{rep: 1}]),
+      a('art-room', [go('school'), get('school', 'paint', 2), get('school', 'cloth') /* the art room spares both: no second walk home for the sheet */, go('pitch')], [{rep: 1}]),
       a('old-sheets', [talk('neighbour', 'story.s.the-banner.neighbour'), get('home', 'paint'), go('pitch')], [{bond: 'neighbour', n: 1}]),
     ],
     complication: {choices: [{id: 'start-again', effects: [{bond: 'mate', n: 1}]}, {id: 'leave-it', effects: [{rep: 1}, {flag: 'story:banner', v: 'crooked'}]}]},
