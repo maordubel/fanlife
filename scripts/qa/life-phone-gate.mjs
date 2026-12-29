@@ -64,8 +64,10 @@ async function films(p, only) {
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
-    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'over' })
-    while (Date.now() - from < 300000) { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id
+    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'failed' })
+    // (the day has its own two waits, for the night to come and for the film to end, and fails by them: a slow machine took 248 seconds over
+    // it and a slower one was cut off at 300 in the middle of it, 29.12.2026)
+    while (ask ? Date.now() - from < 300000 : day !== 'failed') { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id
         // (a film's clock goes one short step a picture, and a machine that takes seconds over a picture never saw the end of one: every
         // twelve seconds it is moved on by a second of the film where it did not get that far by itself, 29.12.2026; never while it stands
         // still because the street of its next picture is being laid: that picture would be stepped over before it was drawn)
@@ -124,6 +126,10 @@ let browser, bad = 0
 try {
   browser = await chromium.launch({executablePath: process.env.GATE_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
   const cookies = await login(browser), only = process.env.GATE_ONLY
-  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
+  // (in halves, side by side, when CI asks: GATE_PART 1/2 and 2/2 together are every case)
+  const [part, parts] = (process.env.GATE_PART ?? '1/1').split('/').map(Number)
+  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}]
+  if (!(parts >= 1 && part >= 1 && part <= parts)) throw new Error(`GATE_PART ${process.env.GATE_PART}: no such part`)
+  for (const [i, x] of cases.entries()) if ((only ? x.name.includes(only) : i % parts === part - 1)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }
 if (bad) { console.log('\nThis update would strain a phone. It does not go up until the numbers are back under the limit (docs/rules/life-card-in-portions.md).'); process.exit(1) }
