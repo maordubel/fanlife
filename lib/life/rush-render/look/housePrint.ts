@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {PAPER_CELLS, PAPER_SHEET, paperSheet, paperTown, type PaperId} from '../../paperwork'
+import {PAPER_CELLS, PAPER_INK, PAPER_SHEET, paperSheet, paperTown, type PaperId} from '../../paperwork'
 import {inked} from './hallAdPrint'
 
 /**
@@ -33,23 +33,20 @@ export function paperQuads(list: readonly Pinned[]): T.BufferGeometry {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g
 }
 
-export type HousePaper = {mat: T.Material; /** told once it can be drawn (at once, if it already can) */ shown(f: () => void): void}
-const PAPERS = new WeakMap<Keep, HousePaper>()
-/** a street's paper: one for everything that shares `keep`. `ink`: the one ink of a club whose colours our red would insult */
-export function housePaper(o: {town: string | null | undefined; lite: boolean; ink: string | null; keep: Keep}): HousePaper {
+const PAPERS = new WeakMap<Keep, T.MeshStandardMaterial>()
+/** a street's paper: one for everything that shares `keep`. `own`: the one ink of a club whose streets the town's loudest would insult */
+export function housePaper(o: {town: string | null | undefined; lite: boolean; banned: (hex: string) => boolean; own: string; keep: Keep}): T.MeshStandardMaterial {
   const had = PAPERS.get(o.keep); if (had) return had
-  let ready = false, gone = false; const wait: (() => void)[] = [], m = o.keep(new T.MeshStandardMaterial({color: '#ffffff', roughness: 0.86})); m.name = 'house-paper'
-  const paper: HousePaper = {mat: m, shown: f => { if (ready) f(); else wait.push(f) }}; PAPERS.set(o.keep, paper)
-  o.keep({dispose: () => { gone = true; wait.length = 0; PAPERS.delete(o.keep) }})
-  if (typeof Image === 'undefined') return paper
+  let gone = false; const m = o.keep(new T.MeshStandardMaterial({color: '#ffffff', roughness: 0.86})); m.name = 'house-paper'; m.visible = false
+  PAPERS.set(o.keep, m)
+  o.keep({dispose: () => { gone = true; PAPERS.delete(o.keep) }})
+  if (typeof Image === 'undefined') return m
   const img = new Image()
   img.onload = () => { if (gone) return
-    const t = o.keep(new T.Texture(inked(img, o.ink))); t.userData.print = true; t.colorSpace = T.SRGBColorSpace; t.anisotropy = o.lite ? 4 : 8; t.needsUpdate = true; m.map = t; m.needsUpdate = true
-    ready = true; for (const f of wait.splice(0)) f() }
-  img.src = paperSheet(paperTown(o.town), o.lite); return paper
+    const t = o.keep(new T.Texture(inked(img, o.banned(PAPER_INK[paperTown(o.town)]) ? o.own : null))); t.userData.print = true; t.colorSpace = T.SRGBColorSpace; t.anisotropy = o.lite ? 4 : 8; t.needsUpdate = true; m.map = t; m.visible = true; m.needsUpdate = true }
+  img.src = paperSheet(paperTown(o.town), o.lite); return m
 }
-/** everything pinned in one place: one mesh, unseen until its sheet is there */
-export function pinUp(list: readonly Pinned[], paper: HousePaper, name: string, keep: Keep): T.Mesh {
-  const mesh = new T.Mesh(keep(paperQuads(list)), paper.mat); mesh.name = name; mesh.visible = false; mesh.receiveShadow = true
-  paper.shown(() => { mesh.visible = true }); return mesh
+/** everything pinned in one place: one mesh */
+export function pinUp(list: readonly Pinned[], paper: T.Material, name: string, keep: Keep): T.Mesh {
+  const mesh = new T.Mesh(keep(paperQuads(list)), paper); mesh.name = name; mesh.receiveShadow = true; return mesh
 }

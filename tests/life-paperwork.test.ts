@@ -7,7 +7,7 @@ import {readdirSync, readFileSync} from 'node:fs'
 import sharp from 'sharp'
 import {describe, expect, it} from 'vitest'
 import {isYellow} from '@/lib/isYellow'
-import {fridgeNotes, PAPER_BUILD, PAPER_CELLS, PAPER_SHEET, paperSheet, paperTown, POSTERS, priced, type PaperTown} from '@/lib/life/paperwork'
+import {fridgeNotes, PAPER_BUILD, PAPER_CELLS, PAPER_SHEET, paperSheet, paperTown, CUTTINGS, OVER_DESK, PAPER_INK, POSTERS, priced, type PaperTown} from '@/lib/life/paperwork'
 import {lay, paperQuads, pin} from '@/lib/life/rush-render/look/housePrint'
 
 const TOWNS = Object.keys(PAPER_BUILD) as PaperTown[], file = (t: string, w: number) => `public/life/paperwork/${t}-${w}.webp`
@@ -33,8 +33,11 @@ describe('the sheets', () => {
 
 describe('what hangs', () => {
   it('names papers of the sheet, none twice, and one language a town', () => {
-    for (const list of [POSTERS, fridgeNotes(8), fridgeNotes(15), fridgeNotes(40)]) { expect(new Set(list).size).toBe(list.length); for (const id of list) expect(PAPER_CELLS[id], id).toBeTruthy() }
+    for (const list of [[...POSTERS, ...OVER_DESK], CUTTINGS, fridgeNotes(8), fridgeNotes(15), fridgeNotes(40)]) { expect(new Set(list).size).toBe(list.length); for (const id of list) expect(PAPER_CELLS[id], id).toBeTruthy() }
     expect([paperTown('tlv'), paperTown('ath'), paperTown('mil'), paperTown(null)]).toEqual(['tlv', 'ath', 'other', 'other'])
+  })
+  it('knows the ink each sheet is loudest in, so a club that bans it gets its own', () => {
+    const src = readFileSync('scripts/life/paperwork/sheet.mjs', 'utf8'); for (const t of TOWNS) expect(src).toContain(`${t}: {hot: '${PAPER_INK[t]}'`)
   })
   it('shows a price only in the years of that money', () => {
     expect([priced('tlv', 1980), priced('tlv', 1995), priced('tlv', 2020), priced('ath', 1995), priced('ath', 2004), priced('other', 1995)]).toEqual([false, true, false, true, false, false])

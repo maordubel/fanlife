@@ -13,9 +13,9 @@ import type {HomePlan} from '@/lib/life/hood/places/home'
 import type {RoomDress} from '@/lib/life/hood/room'
 import {roomKey} from '@/lib/life/hood/room'
 import {POSTERS} from '@/lib/life/paperwork'
-import {pin, pinUp, type HousePaper} from './housePrint'
+import {pin, pinUp} from './housePrint'
 
-export type RoomCtx = {parent: THREE.Object3D; plan: HomePlan; club: string; second: string; /** the street's paper (housePrint.ts) */ paper?: HousePaper}
+export type RoomCtx = {parent: THREE.Object3D; plan: HomePlan; club: string; second: string; /** the street's paper (housePrint.ts) */ paper?: THREE.Material}
 
 const canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture | null => {
   if (typeof document === 'undefined') return null
@@ -66,7 +66,7 @@ export function dressRoom(c: RoomCtx): {set(d: RoomDress): void; dispose(): void
     const k = roomKey(d); if (k === key) return; key = k; clear()
     const g = new THREE.Group(); g.name = 'his-room'; group = g; c.parent.add(g)
     const flat = (tex: THREE.Texture | null, w: number, h: number, at: THREE.Vector3, rot: THREE.Euler, fallback: string) => {
-      const m = new THREE.Mesh(plane, mat(tex ? {map: own(tex)} : {color: fallback})); m.scale.set(w, h, 1); m.position.copy(at); m.rotation.copy(rot); m.receiveShadow = true; g.add(m); return m }
+      const m = new THREE.Mesh(plane, mat(tex ? {map: own(tex), alphaTest: 0.5 /* a pennant and a shirt have no paper round them: it was drawn black */} : {color: fallback})); m.scale.set(w, h, 1); m.position.copy(at); m.rotation.copy(rot); m.receiveShadow = true; g.add(m); return m }
     const slab = (hex: string, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => { const m = new THREE.Mesh(box, mat({color: hex})); m.scale.set(x1 - x0, y1 - y0, z1 - z0); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = true; g.add(m); return m }
 
     // his name: the rug in front of the bed (the lens reads it from above), and the sign on the room's side of the doorway wall
@@ -88,10 +88,10 @@ export function dressRoom(c: RoomCtx): {set(d: RoomDress): void; dispose(): void
     for (let i = 0; i < d.stubs; i++) { const col = i % 4, row = Math.floor(i / 4), x = bed.x1 + 0.25 + col * 0.2, yy = y + 1.55 - row * 0.17
       const s = slab('#f1e6cc', x - 0.075, x + 0.075, yy - 0.06, yy + 0.06, B.z0 + 0.005, B.z0 + 0.012); s.rotation.z = ((i * 37) % 9 - 4) * 0.02
       slab(c.club, x - 0.075, x + 0.075, yy + 0.03, yy + 0.05, B.z0 + 0.012, B.z0 + 0.016) }
-    // the posters he adds as he grows, ours (lib/life/paperwork.ts): two on the far wall past the bed, the rest along the wall
-    // of the doorway. They hang in the baked flat as in the drawn one (home.ts keeps `his-posters`), so they are not the group's
-    if (d.posters && c.paper) { const x0 = wallA.x0 + 0.85, list = POSTERS.slice(0, d.posters).map((id, i) => { const r = ((i * 37) % 7 - 3) * 0.008, h = id === 'p-sea' ? 0.52 : 0.8
-        return i < 2 ? pin(id, 'z+', bed.x1 + 1.3 + i * 0.6, y + 1.55, B.z0 + 0.024, h, r) : pin(id, 'z-', x0 + (i - 2) * 0.68, y + 1.6, wallA.z0 - 0.012, h, r) })
+    // the posters he adds as he grows, ours (lib/life/paperwork.ts): two on the far wall past the bed, the rest on the hall's
+    // wall; the wall over his desk has its own (home.ts)
+    if (d.posters && c.paper) { const list = POSTERS.slice(0, d.posters).map((id, i) => { const r = ((i * 37) % 7 - 3) * 0.008
+        return i < 2 ? pin(id, 'z+', bed.x1 + 1.3 + i * 0.6, y + 1.6, B.z0 + 0.014, 0.8, r) : pin(id, 'x-', B.x1 - 0.014, y + 1.6, B.z0 + 1.85 + (i - 2) * 0.6, 0.8, r) })
       hung = pinUp(list, c.paper, 'his-posters', own); c.parent.add(hung) }
     // the toys: a ball and a car at six, the ball alone from ten
     if (d.toys === 2) { slab('#b8322e', rugX - 0.5, rugX - 0.32, y, y + 0.08, rugZ + 0.35, rugZ + 0.45); slab('#2e5fb8', rugX - 0.48, rugX - 0.34, y + 0.08, y + 0.13, rugZ + 0.36, rugZ + 0.44) }

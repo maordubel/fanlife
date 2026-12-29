@@ -51,7 +51,6 @@ const WARES = ['#7a3b34', '#3b4a62', '#d8d2c4', '#5a6b52', '#8a5a3c', '#9aa3ad',
 export type KioskCtx = {detailed?: boolean; lite?: boolean; scene: THREE.Object3D; at: {x: number; z: number}; skin: VoxelSkin; look: PlacesLook; night: boolean; keep: Keep; banned: (hex: string) => boolean; rnd: () => number; /** the street's year (lib/life/hood/era.ts) */ year?: number | null}
 
 /** Rafi's kiosk: the booth stands on the west pavement against the home block's row, its hatch to the street (+x) */
-const PAPER_RED = '#c4202c'
 export function dressKiosk(c: KioskCtx): THREE.Group {
   const {at, keep, look} = c, ok = (h: string, fb: string) => c.banned(h) ? fb : h
   const g = new THREE.Group(); g.name = 'worker-kiosk'; g.position.set(at.x, 0.16, at.z); c.scene.add(g)
@@ -139,9 +138,9 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
      edge, the ice poster over the freezer, the weeklies on their rack and pegged along the wall over the crates */
   { const board = priced(paperTown(c.skin.town), c.year ?? 0), lean = kit.newsRack ? [0, 1, 2, 3].map(k => ({id: (['m-line', 'd-sport', 'm-chips', 'd-front'] as const)[k]!, at: [0.4, 0.37 + k * 0.26, 1.63], right: [0, 0, -1], up: [0.25, 0.97, 0], h: 0.3}) as Pinned).flatMap((q, k) => [q, {...q, id: (['m-wave', 'm-motor', 'm-line', 'm-wave'] as const)[k]!, at: [0.402, q.at[1], 1.88]} as Pinned]) : []
     const cards = (['c-coffee', 'c-seeds', 'c-leah', 'c-credit', 'c-ices'] as const).map((id, i) => pin(id, 'x+', 1.19, 0.9, 0.92 - i * 0.46, 0.2, (i % 2 ? 1 : -1) * 0.025))
-    g.add(pinUp([...cards, ...lean, ...(board ? [pin('k-board', 'x+', 1.0, 1.98, 0.66, 0.5)] : [pin('c-papers', 'x+', 1.0, 2.1, 0.8, 0.22)]), pin('k-ices', 'z-', -0.42, 1.5, -1.312, 0.78, 0.02),
+    g.add(pinUp([...cards, ...lean, ...(board ? [pin('k-board', 'x+', 1.0, 1.64, 0.78, 0.5)] : [pin('c-papers', 'x+', 1.0, 2.1, 0.8, 0.22)]), pin('k-ices', 'z-', -0.42, 1.5, -1.312, 0.78, 0.02),
       ...(['m-line', 'm-wave', 'm-chips', 'm-motor'] as const).map((id, i) => pin(id, 'z+', -0.62 + i * 0.36, 1.92, 1.312, 0.42, (i % 2 ? 1 : -1) * 0.03)), ...(['d-front', 'd-sport'] as const).map((id, i) => pin(id, 'z+', -0.5 + i * 0.44, 1.38, 1.312, 0.5, (i ? 1 : -1) * 0.02))],
-    housePaper({town: c.skin.town, lite: c.lite ?? false, ink: c.banned(PAPER_RED) ? c.skin.p : null, keep}), 'kiosk-paper', keep)) }
+    housePaper({town: c.skin.town, lite: c.lite ?? false, banned: c.banned, own: c.skin.p, keep}), 'kiosk-paper', keep)) }
   // the wall's marks of the years on the kiosk's side over the freezer: painted slogans in brush, sprayed tags, stencils (no letter you could read)
   { const gt = keep(canvasTex(256, 128, x => { x.clearRect(0, 0, 256, 128); const ink = [ok('#8a2a24', '#3b4250'), '#1d1f24', '#3b4a62', '#5a6b52'].filter(h => !c.banned(h))
       if (kit.graffiti === 'graffiti-brush') { x.lineCap = 'round'; x.lineWidth = 11; x.strokeStyle = ink[0]!; x.globalAlpha = 0.75; for (let k = 0; k < 6; k++) { const bx0 = 18 + k * 36; x.beginPath(); x.moveTo(bx0, 40 + c.rnd() * 10); x.lineTo(bx0 + 10 + c.rnd() * 14, 44 + c.rnd() * 30); x.stroke() } x.lineWidth = 6; x.beginPath(); x.moveTo(14, 98); x.lineTo(236, 92); x.stroke() }

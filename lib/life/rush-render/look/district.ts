@@ -31,6 +31,7 @@ import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay, clothOf} from './groundDay'
+import {housePaper, paperQuads, pin} from './housePrint'
 import {bent, hangOutdoor, outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {boardAds, roofAds, streetAds} from '@/lib/life/outdoorAds'
 import {reflectStreet} from './vehicleFinish'
@@ -75,6 +76,7 @@ export type DistrictCtx = {
   /** his own front door (the flat behind it is look/home.ts): the house that stands over the flat is laid round it */
   home?: HomeAt
   /** the places he walks into: each is the ground floor of a real house (placeShell.ts) */ places?: readonly VenuePlan[]
+  /** the kiosk he buys at: in Athens its periptero stands here (elsewhere hood.ts builds the stall) */ stall?: V
   /** where his front door opens: the family's car waits by it */
   door?: V
   /** the city kit's loose pieces (its trees), set by dressDistrict for the parts drawn after it */
@@ -1448,6 +1450,11 @@ function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, p
   batch(G, keep, box.clone(), keep(new THREE.MeshStandardMaterial({map: stripes, roughness: 0.8})), kAwn)
   batch(G, keep, new THREE.CylinderGeometry(0.5, 0.5, 1, 18).rotateX(Math.PI / 2), keep(new THREE.MeshStandardMaterial({map: canvas(64, 64, g => { g.fillStyle = '#f4efe4'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#c4362c'; g.beginPath(); g.arc(32, 32, 26, 0, 6.28); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.moveTo(22, 20); g.lineTo(42, 20); g.lineTo(32, 46); g.fill(); g.fillStyle = '#e9c7a2'; g.beginPath(); g.arc(32, 20, 9, 3.14, 6.28); g.fill() }, keep)})), kSign, false, 'district-kiosk-icecream')
   batch(G, keep, new THREE.CylinderGeometry(0.2, 0.17, 1, 10), std(old ? '#e0d9c8' : '#2f6f8a'), stools, false, 'district-kiosk-stools')
+  // the neighbourhood's own paper on every one of them (look/housePrint.ts): cards by the window, ices under it, posters on its back
+  { const W = ath ? 1.9 : 2.4, D = ath ? 1.6 : 2, z = D / 2 + 0.03, e = W / 2 - 0.16
+    batch(G, keep, paperQuads([pin('c-coffee', 'z+', -e, 1.72, z, 0.2, 0.03), pin('c-ices', 'z+', -e, 1.42, z, 0.2, -0.03), pin('c-seeds', 'z+', e, 1.72, z, 0.2, -0.02), pin('c-credit', 'z+', e, 1.42, z, 0.2, 0.03), pin('k-ices', 'z+', -W * 0.22, 0.52, z, 0.72),
+      pin('p-street', 'z-', -W * 0.29, 1.45, -z, 0.84, 0.02), pin('p-band', 'z-', 0, 1.5, -z, 0.84, -0.015), pin('p-film', 'z-', W * 0.29, 1.44, -z, 0.84, 0.01)]),
+    housePaper({town: x.town, lite, banned: x.banned, own: '#2b2e33', keep}), kBody.map(k => ({x: k.x, y: 0, z: k.z, ry: k.ry})), false, 'district-kiosk-paper') }
   })
   // what it sells, modelled: papers on their racks at its sides, the shelf of its goods at the window, the day's bundle at
   // its foot, the bottles' crates and the stacked chairs round the corner
@@ -2456,6 +2463,8 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
+  // the kiosk man of his street stood on a bare pavement: the made-up street has no corner, so the periptero is set on the real one
+  if (x.town === 'ath' && x.stall) { const k = town.periptero(x.stall, x.year); k.name = 'his-periptero'; const pool = k.getObjectByName('kiosk-pool'); if (pool) pool.visible = x.night; G.add(k) }
   townCells(G, fg, x.keep, x.lite)
   frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N

@@ -24,7 +24,7 @@ import {wallArt, type WallArt} from './wallArt'
 import {placeProp} from './props'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {fridgeNotes} from '@/lib/life/paperwork'
-import {housePaper, lay, pin, pinUp, type Pinned} from './housePrint'
+import {lay, pin, pinUp, type Pinned} from './housePrint'
 
 export type StoryCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean; age: number
@@ -32,7 +32,7 @@ export type StoryCtx = {
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   keep: <T extends {dispose(): void}>(x: T) => T
   put: (mat: THREE.Material, r: Rect, y0: number, y1: number) => THREE.Mesh
-  /** whose paper it is, and the one ink it is printed in where our red would insult (housePrint.ts) */ town?: string | null; ink: string | null
+  /** the paper on the family's walls (housePrint.ts) */ paper: THREE.Material
   /** what stands in the baked flat too: called when the set has come (it hides everything drawn before it) */ baked?: (f: () => THREE.Object3D[]) => void
 }
 
@@ -171,7 +171,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     // the fridge door: what the house writes to itself (lib/life/paperwork.ts), each held by a magnet. In the baked flat
     // the door looks into the kitchen (home_set.py, `fridge`: FY1), in the drawn ones to the back wall
     const fr = thing('fridge')
-    if (fr) { const paper = housePaper({town: c.town, lite, ink: c.ink, keep}), ids = fridgeNotes(age), W = fr.x1 - fr.x0, D = fr.z1 - fr.z0
+    if (fr) { const paper = c.paper, ids = fridgeNotes(age), W = fr.x1 - fr.x0, D = fr.z1 - fr.z0
       const spots = [[-0.17, 1.12, 0.21, -0.05], [0.16, 1.02, 0.3, 0.04], [-0.17, 0.86, 0.2, 0.05], [0.02, 0.66, 0.17, -0.02]] as const
       const list = (baked: boolean) => ids.map((id, i): Pinned => { const [q, h, tall, r] = spots[i]!
         return baked ? pin(id, 'z-', (fr.x0 + fr.x1) / 2 - q * (W / 0.66), y + h, fr.z0 - 0.006, tall, r) : pin(id, 'x-', fr.x0 - 0.008, y + h, (fr.z0 + fr.z1) / 2 + q * (D / 0.66), tall, r) })
@@ -180,7 +180,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       const drawn = both(false); c.scene.add(drawn); pieces.push('fridge-notes')
       c.baked?.(() => { drawn.removeFromParent(); return [both(true)] }) }
     // what is being read: his two weeklies on the desk (once he reads), the sports pages on the kitchen table
-    { const dk = thing('desk'), t2 = thing('kitchen-table'), paper = housePaper({town: c.town, lite, ink: c.ink, keep}), read: Pinned[] = []
+    { const dk = thing('desk'), t2 = thing('kitchen-table'), paper = c.paper, read: Pinned[] = []
       if (dk && age >= 7) read.push(lay('m-line', 'x+', dk.x0 + 0.36, y + dk.h + 0.012, dk.z0 + 0.26, 0.3, 0.14), lay('m-chips', 'x+', dk.x0 + 0.34, y + dk.h + 0.016, dk.z0 + 0.42, 0.3, -0.2))
       if (t2) read.push(lay('d-sport', 'z+', (t2.x0 + t2.x1) / 2 + 0.34, y + t2.h + 0.014, (t2.z0 + t2.z1) / 2 + 0.16, 0.4, 0.16))
       if (read.length) { const m = () => pinUp(read, paper, 'house-reading', keep), d = m(); c.scene.add(d); pieces.push('house-reading'); c.baked?.(() => { d.removeFromParent(); return [m()] }) } }
@@ -202,7 +202,6 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     const pic = (art: WallArt, w: number, h: number, x: number, yy: number, z: number, ry: number) => {
       const f = add(new THREE.BoxGeometry(w + 0.07, h + 0.07, 0.025), mat('#5b4030', {roughness: 0.6}), x, yy, z, ry); f.castShadow = false
       const q = add(new THREE.PlaneGeometry(w, h), mat('#ffffff', {map: keep(wallArt(art, club, second, 5)), roughness: 0.75}), x + Math.sin(ry) * 0.015, yy, z + Math.cos(ry) * 0.015, ry); q.castShadow = false }
-    pic('line-up', 0.86, 0.5, B.x0 + 1.4, y + 1.72, B.z1 - 0.115, Math.PI)
     pic('sea', 0.8, 0.5, B.x1 - 0.015, y + 1.72, B.z0 + 1.0, -Math.PI / 2)
     pieces.push('room-rug', 'room-pictures') }
   { const bd = thing('bed'), dk = thing('desk')

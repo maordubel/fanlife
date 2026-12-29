@@ -18,7 +18,8 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {flatOf, grainBox, loadRoomKit, stainWood, type RoomKit} from './roomKit'
 import {wallArt} from './wallArt'
 import {loadHomeSet, type ShopSet} from './shopSet'
-import {housePaper, type HousePaper} from './housePrint'
+import {housePaper, pin, pinUp} from './housePrint'
+import {CUTTINGS, OVER_DESK} from '@/lib/life/paperwork'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -42,7 +43,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
   /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void
   /** the flat's own group (the phone's door cull binds to it, look/phoneCull.ts) */ group: THREE.Group
-  /** the rooms made in Blender (`roomKit.ts`): true once they stand in the flat, false if this town has none or they failed */ real: Promise<boolean>; /** the street's own paper, for his posters (housePrint.ts) */ paper: HousePaper} {
+  /** the rooms made in Blender (`roomKit.ts`): true once they stand in the flat, false if this town has none or they failed */ real: Promise<boolean>; /** the street's own paper, for his posters (housePrint.ts) */ paper: THREE.Material} {
   const {plan: p, keep, std} = c
   // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
   const scene = new THREE.Group(); scene.name = 'home'; c.scene.add(scene)
@@ -72,6 +73,8 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   const kit = interiorKit(look.club, c.year ?? ({'80s': 1986, '90s': 1995, '00s': 2005, '10s': 2015} as const)[era])
   // the family's furniture in its own wood, cloth and laminate (surfaces painted in code, shared by every room)
   const surf = new Map<string, THREE.MeshStandardMaterial>()
+  // the paper on the family's walls (housePrint.ts)
+  const sheet = housePaper({town: kit.town, lite: c.lite, banned: c.banned, own: c.skin.p, keep})
   const grained = new Set<THREE.Material>()
   const furn = (id: string, hex: string) => { const kind = FURNITURE[id]; if (!kind) return keep(std(hex, {roughness: 0.6})); const key = id + hex
     if (kind === 'wood' || kind === 'veneer') { if (!surf.has(key)) { surf.set(key, stainWood(keep(std(hex, {roughness: 0.6})), hex, c.lite)); grained.add(surf.get(key)!) } return surf.get(key)! }
@@ -371,7 +374,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       swap(m0, 'kettle', {x: st.x0 + 0.31, y: y + st.h, z: st.z0 + 0.41, face: 'x+', turn: 0.5, h: 0.27}) }
     // the flowered jug of water on the table, as in every kitchen of the series
     placeProp(scene, 'jug', {x: (kt.x0 + kt.x1) / 2 + 0.2, y: y + kt.h + 0.01, z: (kt.z0 + kt.z1) / 2 - 0.05, turn: 2.2, h: 0.2}, keep)
-    hang(put(cream, {x0: K.x1 - 0.03, x1: K.x1, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.3, y + 1.8)); hang(put(keep(std(club, {roughness: 0.9})), {x0: K.x1 - 0.035, x1: K.x1 - 0.03, z0: K.z1 - 1.3, z1: K.z1 - 0.95}, y + 1.68, y + 1.8))
+    { const month = pinUp([pin('n-month', 'x-', K.x1 - 0.012, y + 1.55, K.z1 - 1.125, 0.54)], sheet, 'kitchen-calendar', keep); scene.add(month); hang(month) }
     put(keep(std(second, {roughness: 0.95})), {x0: st.x0 + 0.66, x1: st.x0 + 0.69, z0: st.z1 - 0.5, z1: st.z1 - 0.2}, y + 0.45, y + 0.85) }
   // his room: the ball under the bed, a shelf of annuals, yesterday's socks, the lamp on the desk
   { const m0 = mark(), ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), cream); ball.position.set(bd0().x1 - 0.5, y + 0.11, bd0().z1 + 0.25); ball.castShadow = true; scene.add(ball)
@@ -397,10 +400,12 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     // the shelf over the bed, and the things on it: a trophy, a ball, a box, a radio
     const bd = bd0(); put(wood('#5e3f29'), {x0: bd.x0 + 0.2, x1: bd.x1 - 0.1, z0: B.z0, z1: B.z0 + 0.18}, y + 1.62, y + 1.66)
     for (const [i, hex] of ['#efe8d8', club, '#3b4250', '#6b4a3c', second].entries()) put(keep(std(hex, {roughness: 0.7})), {x0: bd.x0 + 0.3 + i * 0.34, x1: bd.x0 + 0.46 + i * 0.34, z0: B.z0 + 0.03, z1: B.z0 + 0.15}, y + 1.66, y + 1.78 + (i % 2) * 0.08)
-    // pictures pinned on his walls: the club's colour and cream, no faces, no words
-    for (let k = 0; k < look.flat.posters; k++) { const onBack = k % 2 === 1, w = 0.34 + (k % 3) * 0.08, h = 0.46 + (k % 2) * 0.1, hex = k % 3 === 0 ? club : k % 3 === 1 ? '#efe8d8' : second
-      if (onBack) { const zc = B.z0 + 1.2 + k * 0.32; hang(put(keep(std(hex, {roughness: 0.9})), {x0: B.x0, x1: B.x0 + 0.012, z0: zc - w / 2, z1: zc + w / 2}, y + 1.1 + (k % 3) * 0.28, y + 1.1 + (k % 3) * 0.28 + h)) }
-      else { const xc = bd.x0 + 0.4 + k * 0.32; put(keep(std(hex, {roughness: 0.9})), {x0: xc - w / 2, x1: xc + w / 2, z0: B.z0, z1: B.z0 + 0.012}, y + 1.85 + (k % 2) * 0.1, y + 1.85 + (k % 2) * 0.1 + h * 0.8) } }
+    // pinned on his walls: cuttings from the weeklies over the shelf, and over his desk the three he has had from the first day.
+    // Those hang over the coloured blocks the kit has there (scripts/life/blender/rooms/flat.py, `poster`: the same places)
+    { const cut = CUTTINGS.slice(0, Math.min(CUTTINGS.length, Math.ceil(look.flat.posters / 2) + 1)).map((id, k) => pin(id, 'z+', bd.x0 + 0.34 + k * 0.42, y + 2.14 + (k % 2) * 0.05, B.z0 + 0.014, 0.42, (k % 2 ? 1 : -1) * 0.04))
+      const dx = p.things.find(b => b.id === 'desk')!.x0, z = B.z1 - 0.1 - 0.026
+      scene.add(pinUp(cut, sheet, 'his-cuttings', keep)); const over = pinUp([pin(OVER_DESK[0], 'z-', dx + 1.46, y + 1.525, z, 0.82), pin(OVER_DESK[1], 'z-', dx + 2.25, y + 1.575, z, 0.6), pin(OVER_DESK[2], 'z-', dx + 3.025, y + 1.5, z, 0.76)], sheet, 'over-his-desk', keep)
+      scene.add(over); hang(over) }
     if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
       put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)
       const head = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateX(Math.PI / 2)), keep(std('#d8d4cb', {roughness: 0.5}))); head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
@@ -434,8 +439,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
   kitTakes.push(...dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all}).kitTakes)
   // and the family who lives in them: Dad's chair, Mum's blanket, the boy's things by his age (`homeStory.ts`)
-  const inSet: (() => THREE.Object3D[])[] = [], paperInk = c.banned('#c4202c') ? c.skin.p : null
-  const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second, town: kit.town, ink: paperInk, baked: f => { inSet.push(f) }})
+  const inSet: (() => THREE.Object3D[])[] = []
+  const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second, paper: sheet, baked: f => { inSet.push(f) }})
 
   const lights: THREE.PointLight[] = [...story.lights]
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 34 : 22, 15, 1.7) /* well over his head: at the lamp's own height it burnt his hair pale */; l.position.set((q.x0 + q.x1) / 2, top + 0.6, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
@@ -500,7 +505,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
 
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
-  return {lights, doorScarf, cut, show, group: scene, real: realP, paper: housePaper({town: kit.town, lite: c.lite, ink: paperInk, keep})}
+  return {lights, doorScarf, cut, show, group: scene, real: realP, paper: sheet}
 }
 
 /* the flat set alive (home_set.py's fans and television, in Blender's own metres: bx from the facade, by = −z from the
