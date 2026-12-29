@@ -62,7 +62,6 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   'monday-colours/under': {kind: 'sneak', at: 'school', clock: {reason: 'bell', seconds: 90}},
   'monday-colours/badges': {kind: 'spend', at: 'kiosk', offers: [{id: 'two', units: 1, effects: [{rep: 1}]}, {id: 'one', units: 0, effects: [{flag: 'feel:kept-a-coin'}]}], clock: {reason: 'bell', seconds: 90}},
   'the-window/work-it-off': {kind: 'carry', knocks: 2},
-  'the-window/own-up': {kind: 'timed', clock: {reason: 'tea', seconds: 70}},
   'missing-square/swap': {kind: 'find'},
   'missing-square/packets': {kind: 'bargain', at: 'kiosk', units: 3},
   'missing-square/play-for-it': {kind: 'timed', clock: {reason: 'dark', seconds: 70}},

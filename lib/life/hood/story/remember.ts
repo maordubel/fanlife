@@ -291,6 +291,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'their-first', when: is('story:small-shirt', 'old'), key: 'story.mem.small-shirt.old'},
   {mission: 'their-first', when: is('story:small-shirt', 'dads'), key: 'story.mem.small-shirt.dads'},
   {mission: 'the-shutters', when: on('story:sold-album'), key: 'story.mem.album-back'},
+  // the neighbour's window (acts3d/patch.ts), a year on, from the seat beside his
+  ...(['sealed', 'draught', 'half'] as const).map(k => ({mission: 'her-seat', when: is('act:patch:shut', k), key: `story.mem.patch.${k}`})),
   {mission: 'her-seat', when: () => true, key: 'story.mem.dad-shift'},
   // what an act left (lib/life/hood/acts): said on its own aftermath card, and a chapter later
   ...(['clear', 'with-mum', 'hiss'] as const).map(v => ({mission: 'open-radio', when: is('script:OPEN:station', v), key: `story.mem.act.station.${v}`})),
