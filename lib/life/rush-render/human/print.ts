@@ -122,28 +122,10 @@ export function radioPrint(): THREE.CanvasTexture {
   g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + w * 0.6, Y); g.lineTo(X + w * 0.2, Y + h); g.lineTo(X, Y + h); g.fill()
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
-/** a small old snapshot, faded brown, with a white edge: a father and his boy from behind on the terrace steps, the pitch and the
- *  lights before them. Nobody's face, nobody's colours, no date */
-export function photoPrint(): THREE.CanvasTexture {
-  const W = 420, H = 300, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
-  g.fillStyle = '#f4efe2'; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(20, 18, W - 40, H - 50); g.clip()
-  const sky = g.createLinearGradient(0, 0, 0, 150); sky.addColorStop(0, '#b9a283'); sky.addColorStop(1, '#e2cfab'); g.fillStyle = sky; g.fillRect(0, 0, W, H)
-  // the far stand, its people a grain, and two masts of lights
-  g.fillStyle = '#8b765b'; g.beginPath(); g.moveTo(0, 104); g.lineTo(W, 88); g.lineTo(W, 146); g.lineTo(0, 146); g.fill()
-  for (let i = 0; i < 620; i++) { const x = (i * 61.8) % W, y = 108 - x * 0.03 + ((i * 37.7) % 34); g.fillStyle = i % 3 ? '#6b5943' : '#d5c09a'; g.fillRect(x, y, 3, 4) }
-  for (const x of [84, 338]) { g.fillStyle = '#5f4f3d'; g.fillRect(x, 34, 4, 74); g.fillRect(x - 13, 28, 30, 15); g.fillStyle = '#f3e6c8'; for (let i = 0; i < 6; i++) g.fillRect(x - 10 + (i % 3) * 9, 31 + (i > 2 ? 6 : 0), 5, 4) }
-  // the pitch, its line and the rail
-  g.fillStyle = '#a99a74'; g.fillRect(0, 146, W, 60); g.strokeStyle = '#e6d9b8'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 164); g.lineTo(W, 156); g.moveTo(214, 147); g.lineTo(230, 206); g.stroke()
-  g.fillStyle = '#77654d'; g.fillRect(0, 206, W, H); g.fillStyle = '#5b4c3b'; g.fillRect(0, 194, W, 6)
-  // the two of them, his hand on the boy's shoulder
-  const man = (x: number, y: number, k: number, coat: string, hair: string) => { g.fillStyle = coat; g.beginPath(); g.moveTo(x - 34 * k, y + 130 * k); g.quadraticCurveTo(x - 40 * k, y + 34 * k, x - 14 * k, y + 26 * k); g.lineTo(x + 14 * k, y + 26 * k); g.quadraticCurveTo(x + 40 * k, y + 34 * k, x + 34 * k, y + 130 * k); g.fill()
-    g.fillStyle = '#b08e6b'; g.fillRect(x - 7 * k, y + 12 * k, 14 * k, 18 * k); g.fillStyle = hair; g.beginPath(); g.ellipse(x, y, 17 * k, 20 * k, 0, 0, Math.PI * 2); g.fill() }
-  man(174, 112, 1.16, '#41372d', '#2c241d'); man(250, 172, 0.74, '#cdb98f', '#3a2e23')
-  g.strokeStyle = '#41372d'; g.lineCap = 'round'; g.lineWidth = 19; g.beginPath(); g.moveTo(204, 160); g.quadraticCurveTo(222, 196, 246, 197); g.stroke(); g.fillStyle = '#b08e6b'; g.beginPath(); g.ellipse(253, 197, 10, 7, 0.1, 0, Math.PI * 2); g.fill()
-  // the light of the years in one corner, and a crease
-  const old = g.createRadialGradient(W, 0, 20, W, 0, 330); old.addColorStop(0, 'rgba(255,240,214,.6)'); old.addColorStop(1, 'rgba(255,240,214,0)'); g.fillStyle = old; g.fillRect(0, 0, W, H); g.restore()
-  g.strokeStyle = 'rgba(120,104,80,.4)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(330, 0); g.lineTo(W, 74); g.stroke()
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+/** the card of a photograph before its print has come (look/housePrint.ts snapshots) */
+export function blankPrint(): THREE.CanvasTexture {
+  const cv = document.createElement('canvas'); cv.width = 28; cv.height = 20; const g = cv.getContext('2d')!; g.fillStyle = '#efe9de'; g.fillRect(0, 0, 28, 20); g.fillStyle = '#a7a29a'; g.fillRect(1.4, 1.4, 25.2, 17.2)
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t
 }
 
 /** a sticker of the album: a white edge, the stand behind him, a man of ours with his arms up, his back to us (nobody's face), and the bar with a name too small to read */

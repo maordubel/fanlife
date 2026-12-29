@@ -19,7 +19,8 @@ import {flatOf, grainBox, loadRoomKit, stainWood, type RoomKit} from './roomKit'
 import {wallArt} from './wallArt'
 import {loadHomeSet, type ShopSet} from './shopSet'
 import {ballsFor} from './balls'
-import {housePaper, pin, pinUp} from './housePrint'
+import {housePaper, lay, pin, pinUp} from './housePrint'
+import {paintedParts} from '../human/print'
 import {CUTTINGS, OVER_DESK} from '@/lib/life/paperwork'
 
 export type HomeCtx = {
@@ -276,7 +277,10 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   }
   // the radio on the sideboard, the paper on the table, the pennant over his bed (the one thing here in the club's colour)
   const sb = p.things.find(b => b.id === 'sideboard')!, tb = p.things.find(b => b.id === 'table')!, bd = p.things.find(b => b.id === 'bed')!
-  put(keep(std('#ece6d6', {roughness: 0.95})), {x0: tb.x0 + 0.3, x1: tb.x0 + 0.85, z0: tb.z0 + 0.25, z1: tb.z0 + 0.65}, y + tb.h, y + tb.h + 0.015)
+  // (Dad's paper, printed: it lay there as a blank white board, 29.12.2026)
+  { const px = tb.x0 + 0.575, pz = tb.z0 + 0.47
+    put(keep(std('#e2dac8', {roughness: 0.95})), {x0: px - 0.17, x1: px + 0.17, z0: pz - 0.228, z1: pz + 0.228}, y + tb.h, y + tb.h + 0.009)
+    scene.add(pinUp([lay('d-front', 'z-', px, y + tb.h + 0.0105, pz, 0.46)], sheet, 'dads-paper', keep)) }
   const penn = c.banned(c.skin.p) ? '#f3efe6' : c.skin.p
   put(keep(std(penn, {roughness: 0.8})), {x0: bd.x0 + 0.5, x1: bd.x0 + 1.4, z0: bd.z0 - 0.02, z1: bd.z0 + 0.02}, y + 1.5, y + 1.95)
 
@@ -409,7 +413,12 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
       scene.add(over); hang(over) }
     if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
       put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)
-      const head = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.2, 0.2, 0.1, 12).rotateX(Math.PI / 2)), keep(std('#d8d4cb', {roughness: 0.5}))); head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
+      // (a wire cage with three blades in it and the motor behind: it was a blank white disc on a stick, 29.12.2026; one draw)
+      const wire = '#c9ccca', T3 = THREE.TorusGeometry, blade = (a: number) => new THREE.CylinderGeometry(0.075, 0.03, 0.012, 9).scale(1, 1, 1.5).rotateX(Math.PI / 2).translate(0, 0.095, 0).rotateY(0.35).rotateZ(a)
+      const bars = Array.from({length: 8}, (_, k): [THREE.BufferGeometry, string] => [new THREE.BoxGeometry(0.004, 0.4, 0.004).translate(0, 0, 0.055).rotateZ(k * Math.PI / 8), wire])
+      const head = new THREE.Mesh(keep(paintedParts([[new T3(0.2, 0.007, 5, 26), wire], [new T3(0.2, 0.004, 5, 26).translate(0, 0, 0.05), wire], [new T3(0.13, 0.003, 4, 22).translate(0, 0, 0.056), wire], [new T3(0.06, 0.003, 4, 16).translate(0, 0, 0.057), wire], ...bars,
+        ...[0, 1, 2].map((k): [THREE.BufferGeometry, string] => [blade(k * Math.PI * 2 / 3), '#7f9aa3']), [new THREE.CylinderGeometry(0.032, 0.032, 0.02, 14).rotateX(Math.PI / 2).translate(0, 0, 0.062), '#3a3f44'], [new THREE.CylinderGeometry(0.06, 0.05, 0.12, 14).rotateX(Math.PI / 2).translate(0, 0, -0.08), '#d8d4cb']])), keep(std('#ffffff', {roughness: 0.45, metalness: 0.15, vertexColors: true})))
+      head.position.set(fx, y + 1.25, fz); head.lookAt(fx + 1, y + 1.25, fz - 1); scene.add(head) }
     if (look.flat.computer) { const dk = p.things.find(b => b.id === 'desk')!, cz = (dk.z0 + dk.z1) / 2, c0 = mark()
       put(keep(std('#d9d6cf', {roughness: 0.5})), {x0: dk.x0 + 0.05, x1: dk.x0 + 0.42, z0: cz - 0.2, z1: cz + 0.2}, y + dk.h, y + dk.h + 0.34)
       put(keep(std('#20262c', {roughness: 0.15, emissive: new THREE.Color('#4a6680'), emissiveIntensity: 0.4})), {x0: dk.x0 + 0.42, x1: dk.x0 + 0.43, z0: cz - 0.16, z1: cz + 0.16}, y + dk.h + 0.05, y + dk.h + 0.3)

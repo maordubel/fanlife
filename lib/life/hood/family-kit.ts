@@ -245,7 +245,7 @@ export const lengthFor = (beats: number): number => Math.max(5, Math.min(7.8, be
 /** one lens over all of it, and each beat over its own part of the picture (`lines`: its captions, or the one line said through the whole of it) */
 export function turnOf(row: Row, lines: readonly string[], whole: boolean, /** as long as this, seconds: more is said in it than one line */ long?: number): Film {
   const said = lines.length > 1 ? lines : [lines[0]!, lines[0]!], L = long ?? lengthFor(said.length), n = Math.max(said.length, Math.ceil(L / 2.8)), dur = L / n
-  const shots: Shot[] = Array.from({length: n}, (_, i) => ({dur, glide: true, open: true, ...(whole || i < lines.length ? {caption: said[Math.min(said.length - 1, i)]!} : {}), ...(!i && row.cue ? {cue: row.cue} : {}), ...(row.roar !== undefined ? {roar: row.roar} : {}), ...(row.flood ? {flood: () => 0.8} : {}), at: (k: number, g: Geo) => { const {hero, other, more, cam, thing} = picture(row, g, (i + k) / n, L); return {hero, other, more, cam, thing} }}))
+  const shots: Shot[] = Array.from({length: n}, (_, i) => ({dur, glide: true, open: true, ...((whole || i < lines.length) && said[0] ? {caption: said[Math.min(said.length - 1, i)]!} : {}), ...(!i && row.cue ? {cue: row.cue} : {}), ...(row.roar !== undefined ? {roar: row.roar} : {}), ...(row.flood ? {flood: () => 0.8} : {}), at: (k: number, g: Geo) => { const {hero, other, more, cam, thing} = picture(row, g, (i + k) / n, L); return {hero, other, more, cam, thing} }}))
   return {with: row.at === 'none' ? null : row.who, after: null, shots}
 }
 export const answersOf = (row: Row, lines: number): Record<string, Shot> => Object.fromEntries(Object.entries(row.replies).map(([id, r]) => [id, answer(row, r, lengthFor(Math.max(2, lines)))]))

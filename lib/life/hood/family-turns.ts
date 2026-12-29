@@ -8,6 +8,7 @@ import {actOf, answersOf, LEAVES, roomOf, turnOf, type Row} from './family-kit'
 import {ECHO_ROWS} from './echo-rows'
 import {END_ROWS} from './end-rows'
 import {FAMILY} from './family-rows'
+import {LOOK_AT, LOOK_ROWS} from './look-rows'
 import {MOMENT_ROWS} from './moment-rows'
 import {STAGED} from './speech/staged'
 
@@ -21,7 +22,10 @@ const ECHOES: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(
 const ENDS: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(END_ROWS).map(([id, r]) => [`end-${id}`, {...r, replies: {}}]))
 /** the small thing he does with his own hands at a chapter's last line (moment-rows.ts): `moment-<mission>` */
 const MOMENTS: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(MOMENT_ROWS).map(([id, r]) => [`moment-${id}`, r]))
-const ROWS: Readonly<Record<string, Row>> = {...(FAMILY as Readonly<Record<string, Row>>), ...ECHOES, ...ENDS, ...MOMENTS}
+/** a thing in his hands while it is told (look-rows.ts): `look-<thing>`; the words are the conversation's own, under it */
+const LOOKS: Readonly<Record<string, Row>> = Object.fromEntries(Object.entries(LOOK_ROWS).map(([id, r]) => [`look-${id}`, r]))
+const ROWS: Readonly<Record<string, Row>> = {...(FAMILY as Readonly<Record<string, Row>>), ...ECHOES, ...ENDS, ...MOMENTS, ...LOOKS}
+const isLookRow = (id: string): boolean => id in LOOKS
 const isMomentRow = (id: string): boolean => id in MOMENTS
 /** all of it is said by the one it is about */
 const isEchoRow = (id: string): boolean => id in ECHOES || isMomentRow(id)
@@ -29,7 +33,7 @@ const isEndRow = (id: string): boolean => id in ENDS
 const idOf = (mission: string) => `${PRE}${mission}` as FamilyTurnId
 export const isFamily = (id: string | null | undefined): boolean => !!id && id.startsWith(PRE)
 /** the captions of a turn: its beats where it is staged, else the one line, said in its own breaths over the whole picture */
-const lines = (mission: string): readonly string[] => { if (isMomentRow(mission)) return [`story.moment.${mission.slice(7)}.ask`]; if (isEchoRow(mission)) return [`story.match.${mission.replace('-', '.')}.say`]; if (isEndRow(mission)) return [`story.m.${mission.slice(4)}.aftermath`]; const line = `story.m.${mission}.c`, b = STAGED[line]?.map(q => q.key).filter((k): k is string => !!k); return b?.length ? b : [line] }
+const lines = (mission: string): readonly string[] => { if (isLookRow(mission)) return []; if (isMomentRow(mission)) return [`story.moment.${mission.slice(7)}.ask`]; if (isEchoRow(mission)) return [`story.match.${mission.replace('-', '.')}.say`]; if (isEndRow(mission)) return [`story.m.${mission.slice(4)}.aftermath`]; const line = `story.m.${mission}.c`, b = STAGED[line]?.map(q => q.key).filter((k): k is string => !!k); return b?.length ? b : [line] }
 /** is the whole line said through the whole of its picture (family-says.ts) */
 export const saidWhole = (id: string): boolean => isFamily(id) && !id.includes('/') && lines(id.slice(PRE.length)).length === 1 && !STAGED[`story.m.${id.slice(PRE.length)}.c`]
 /** he is the one who speaks, all through it */
@@ -53,6 +57,9 @@ export const echoReply = (effect: string | null | undefined): FamilyAnswerId | n
 /** a chapter's last small act: the picture he is asked over, and the one of what he does (moment-rows.ts) */
 export const momentFilm = (mission: string): FamilyTurnId | null => (isMomentRow(`moment-${mission}`) ? idOf(`moment-${mission}`) : null)
 export const momentReply = (effect: string | null | undefined): FamilyAnswerId | null => { const [, , m, x] = effect?.startsWith('story:moment:') ? effect.split(':') : []; const f = m && x ? momentFilm(m) : null; return f ? `${f}/${x}` as FamilyAnswerId : null }
+/** what he holds while a conversation about a thing is told */
+export const lookFilm = (conv: string): FamilyTurnId | null => (LOOK_AT[conv] ? idOf(`look-${LOOK_AT[conv]}`) : null)
+export const isLook = (id: string | null | undefined): boolean => !!id && isFamily(id) && isLookRow(id.slice(PRE.length))
 /** is everything said in this picture said by the one it is about (his line, and what he says back) */
 export const isEcho = (id: string | null | undefined): boolean => !!id && isFamily(id) && isEchoRow(id.slice(PRE.length).split('/')[0]!)
 /** the picture a mission ends on (end-rows.ts); `endSays`: the last words of the one who asked are said in it as well */

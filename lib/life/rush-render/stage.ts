@@ -11,6 +11,7 @@
 import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {createHandPass, createShown} from './handThing'
+import {frontPage, snapshots} from './look/housePrint'
 import {createMood} from './moodThing'
 import {screenLang} from '../hood/lang'
 import {onLips, type LipsOff, type MoodNow} from '../hood/mood'
@@ -59,7 +60,7 @@ import {placesLook} from '@/lib/life/hood/places/worker'
 import {createStills} from './stills'
 import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, ceilingFor, pictureStream, storeFor} from './look/stream'
-import {BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
+import {BODIES, BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
 import {coldKeeper, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
@@ -1775,7 +1776,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   wayArrow.renderOrder = 3; wayArrow.visible = false; dayFix(wayArrow); scene.add(wayArrow); let wayTurn = 0, /** how far the thing he is after was at the last frame */ aimOff = Infinity
   let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
-  const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, handPass = createHandPass({scene, keep, club: clubThing}), shown = createShown({tongue: screenLang, ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
+  const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, front = (m: THREE.MeshStandardMaterial) => frontPage(m, {town: townOfClub(spec.skin, skin.town), lite, banned: h => bannedColour(h, skin), own: skin.p, keep}), snap = snapshots(keep), handPass = createHandPass({scene, keep, club: clubThing, front, snap}), shown = createShown({tongue: screenLang, ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing, front, snap}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
   // the light of a first time (hood/firsts.ts → glow): soft behind him, never yellow, and specks that rise through it
   const AURA_MOTES = 26; let aura: {halo: THREE.Sprite; motes: THREE.Points; at: Float32Array; t: number; now: number} | null = null
   const auraAt = (g: number, x: number, y: number, z: number, tall: number, dt: number, live: boolean): void => { if (!aura && g <= 0) return
@@ -2664,6 +2665,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     } else {
       rim.position.set(lx + 1.4, ly + 2.2, lz - 1.2); fill.position.set(lx - 1.2, ly + 1.8, lz + 1.6)
     }
+    // (in his own rooms they keep off the walls: a hand from the plaster the fill burned a white sun beside the clock, 29.12.2026)
+    { const hr = level.hood?.home, id = hr ? roomAt(hr, lx, lz) : null, q = hr && id ? hr.rooms[id] : null, off = (v: number, a: number, b: number) => b - a < 2.6 ? (a + b) / 2 : Math.max(a + 1.3, Math.min(b - 1.3, v))
+      if (q) for (const l of [rim, fill]) { l.position.x = off(l.position.x, q.x0, q.x1); l.position.z = off(l.position.z, q.z0, q.z1) } }
     // in an act the light that follows him is a glow round him, not a lamp a hand away from whoever stands on the next step (a woman of the end burned white, 25.12.2026)
     if (af) { const up = rim.position.y; rim.position.y = up + 1.5; fill.position.y += 1.3; rim.intensity *= 1.7; fill.intensity *= 1.7 }
     if (lampLights.length) { const near = lampZ.filter(z => z < sim.z + 30).slice(0, lampLights.length / 2 + 1); lampLights.forEach((l, k) => { const z = near[Math.floor(k / 2)] ?? -9999; l.position.set((k % 2 ? 1 : -1) * (level.half - 0.2), 6, z) }) }
@@ -3265,7 +3269,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     { const th = film?.thing ?? null, by = th?.of === 'other' ? named.get(film!.cast[0]?.who ?? '') ?? hero : hero
       // (a thing's height is over the film's own ground too, as the hands' are; what lies or rolls on the street keeps the street's)
       const under = th?.at ? stood.get(hero)?.y ?? hero.position.y : 0, over = under > 0.5 ? under : under * Math.min(1, Math.max(0, ((th?.at?.y ?? 0) - 0.2) / 0.4))
-      shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
+      shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {photo: film?.photo, kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
@@ -3339,7 +3343,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (n <= BREATH && (jump || (view.film && (++laidTick & 7) === 0))) n += lay.owed()
       // (never twice in a row for a lens that only glides: what could not be laid is then drawn on first use, and he goes on)
       // (whoever has just come into the street brings all he wears: several together were 16.5 MB in the frame that first drew them)
-      const worn = crowdOwes(); n += worn
+      // (and their bodies: three who came round a corner at once were 15 MB of shapes in the one frame that first drew them, 29.12.2026)
+      const body = troupe ? lay.bodies(troupe.roots(), BODIES) : 0, worn = crowdOwes() + (body > BODIES ? body : 0); n += worn
       if (n > BREATH && (jump || worn > BREATH || performance.now() - laidEnd > 400)) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void layNow(); return }
     }
     // a computer too: the cut out of the opening film handed over 50 MB in one frame (29.12.2026). The picture before it stays the few frames it takes
@@ -3619,7 +3624,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     { let sent = 0; while (wornDue.length) { if (run !== restRun) return; const w = stream.due(wornDue[0]!); if (sent && sent + w > PORTION.bytes) { await pause(); sent = 0; continue } sent += w; putCrowd(1) } }
     await sendStreet(() => run !== restRun)
     if (cold) { let n = 0, sent = 0; for (const t of cold.due()) { if (run !== restRun) return; const w = stream.due(t); if (n && sent + w > PORTION.bytes) { await pause(); n = sent = 0 } if (upload(t)) { n++; sent += w } } }
-    await lay.lay(null, () => run !== restRun); if (run !== restRun) return
+    // (whoever came into the picture while the rest was being laid is laid too, before it is drawn: on a slow card that takes seconds)
+    for (let i = 0; i < 4 && (!i || lay.owed() > BREATH); i++) { await lay.lay(null, () => run !== restRun); if (run !== restRun) return }
     // (and nobody else draws the street in the same frame: twice was 1,365 draws in one breath)
     renderer.shadowMap.needsUpdate = true; composer.render(); await nextFrame(); if (run !== restRun) return; resting = false; laidEnd = performance.now() }
   /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow

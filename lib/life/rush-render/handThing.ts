@@ -8,7 +8,8 @@
 import * as THREE from 'three'
 import {HAND, handNow, type Handover, type HandNow, type HandThing} from '@/lib/life/hood/speech/handover'
 import {PAGE, type FilmThing} from '@/lib/life/hood/triumph'
-import {clothPrint, newsprint, packetPrint, paintedParts, photoPrint, RADIO_FACE, radioPrint, stickerPrint} from './human/print'
+import type {PhotoId} from '../photographs'
+import {clothPrint, newsprint, packetPrint, paintedParts, blankPrint, RADIO_FACE, radioPrint, stickerPrint} from './human/print'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 type G = THREE.BufferGeometry
@@ -85,14 +86,14 @@ export type HandPass = {
   /** after both of them are posed: the thing goes into the palms as they are */
   place(palm: (who: 'them' | 'hero', side: 'l' | 'r', at: THREE.Vector3) => boolean, eyes: (who: 'them' | 'hero', at: THREE.Vector3) => boolean, eye: THREE.Vector3): void
 }
-export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}}): HandPass {
+export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** what a newspaper is printed with, once it has come (look/housePrint.ts) */ front?: (m: THREE.MeshStandardMaterial) => void; /** the photograph, printed on its card */ snap?: (m: THREE.MeshStandardMaterial, id: PhotoId) => void}): HandPass {
   const F = forms(o.club), made = new Map<HandThing, THREE.Mesh>()
   let cur: (Handover & {at: string}) | null = null, due: (Handover & {at: string}) | null = null, was = 9, calm = 0, t = 0, N: HandNow = handNow(0), them: HandAt | null = null, hero: HandAt = {x: 0, z: 0, chest: 1}, seen = false, apart = 1
   const ax = new THREE.Vector3(1, 0, 0), S = {them: {reach: null, reachL: null, look: 0, grip: 0} as HandSide, hero: {reach: null, reachL: null, look: 0, grip: 0} as HandSide}
   const vg = new THREE.Vector3(), vt = new THREE.Vector3(), vl = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
   const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion()
   const mesh = (k: HandThing): THREE.Mesh => { let m = made.get(k)
-    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
+    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? blankPrint() : newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); if (f.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial); if (f.map === 'photo') o.snap?.(m.material as THREE.MeshStandardMaterial, 'fence'); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
     return m }
   const drop = () => { cur = null; seen = false; for (const m of made.values()) m.visible = false }
   const giver = () => cur!.from === 'them' ? 'them' as const : 'hero' as const, taker = () => cur!.from === 'them' ? 'hero' as const : 'them' as const
@@ -199,15 +200,16 @@ const packetPiece = (top: boolean): G => { const h = top ? PK.top : PK.h - PK.to
     // (torn paper: the edge between the two is ragged)
     if (top ? P.getY(i) < 0 : P.getY(i) > 0) P.setY(i, P.getY(i) + (((i * 7919) % 13) / 13 - 0.5) * 0.007) }
   g.computeVertexNormals(); return g }
-export type ShownPic = {/** the shirt of the season, drawn */ kit?: THREE.Texture | null; /** what is printed on a packet */ name?: string; /** the face of the first sticker */ card?: THREE.Texture | null}
+export type ShownPic = {/** which photograph the scene is about */ photo?: PhotoId; /** the shirt of the season, drawn */ kit?: THREE.Texture | null; /** what is printed on a packet */ name?: string; /** the face of the first sticker */ card?: THREE.Texture | null}
 export type ShownThing = {/** what he has in his hands in this picture; after he is posed, the thing goes into the palms as they are */ place(thing: FilmThing | null, palm: (side: 'l' | 'r', at: THREE.Vector3) => boolean, eye: THREE.Vector3, pic?: ShownPic, /** his height, metres */ tall?: number): void}
 /** what he shows them after it worked (hood/triumph.ts) */
-export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** the alphabet of his street: what is painted on a sheet is in it */ tongue?: () => 'en' | 'he' | 'el'}): ShownThing {
+export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** the alphabet of his street: what is painted on a sheet is in it */ tongue?: () => 'en' | 'he' | 'el'; /** what a newspaper is printed with, once it has come (look/housePrint.ts) */ front?: (m: THREE.MeshStandardMaterial) => void; /** the photograph, printed on its card */ snap?: (m: THREE.MeshStandardMaterial, id: PhotoId) => void}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
   const get = (id: HandThing | Sheet | 'hoop' | 'loaf' | 'slip' | 'sticker' | 'hat' | 'hatful' | 'coats' | 'phone' | 'camera' | 'papers') => { let q = made.get(id)
     if (!q && id === 'ball' && o.ball) { const m = o.ball(); m.visible = false; o.scene.add(m); q = {m, w: 0}; made.set(id, q) }
     if (!q) { const big = isPrinted(id) || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slip' ? SLIP : id === 'sticker' ? STICKER : id === 'hat' ? hat(o.club) : id === 'hatful' ? hatful(o.club) : id === 'coats' ? COATS : id === 'phone' ? PHONE : id === 'camera' ? CAMERA : id === 'papers' ? PAPERS : F[id as HandThing]
-      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(isPrinted(id) ? {map: o.keep(clothPrint(id, o.club, o.tongue?.())), roughness: 1, side: THREE.DoubleSide} : f?.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? photoPrint() : f.map === 'sticker' ? stickerPrint(o.club) : newsprint()), roughness: f.map === 'sticker' ? 0.45 : 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+      const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(isPrinted(id) ? {map: o.keep(clothPrint(id, o.club, o.tongue?.())), roughness: 1, side: THREE.DoubleSide} : f?.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? blankPrint() : f.map === 'sticker' ? stickerPrint(o.club) : newsprint()), roughness: f.map === 'sticker' ? 0.45 : 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
+      if (f?.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial)
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
   // the shirt, and the packet with the card in it: made when a film asks for them
@@ -257,7 +259,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       const fm = folded.front.material as THREE.MeshStandardMaterial; if (fm.map !== pic.kit) { fm.map = pic.kit; fm.needsUpdate = true }
       const ok = palm('r', a), two = palm('l', b); folded.front.visible = folded.under.visible = ok; if (!ok) return
       if (two) a.lerp(b, 0.5); c.subVectors(eye, a); basis(folded.under, c, -0.35); folded.under.position.copy(a).addScaledVector(y, 0.085).addScaledVector(z, 0.035); folded.front.quaternion.copy(folded.under.quaternion); folded.front.position.copy(folded.under.position); return }
-    const q = get(thing.id)
+    const q = get(thing.id); if (thing.id === 'photo') o.snap?.(q.m.material as THREE.MeshStandardMaterial, pic.photo ?? 'fence')
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
     if (thing.at) { laid(q, thing, eye); return }
     const okR = palm('r', a)

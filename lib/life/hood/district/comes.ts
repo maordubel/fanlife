@@ -42,12 +42,13 @@ export function arrives(open: (x: number, z: number) => boolean, from: P, me: P)
 }
 
 /** somebody across town sets off from round the corner: open ground a short walk behind him, where the lens is not looking */
-export function roundTheCorner(open: (x: number, z: number) => boolean, me: P & {heading: number}, /** he asked a moment ago and nobody could come from behind him: any side will do (at the middle of the pitch, facing one way, nobody ever came; 29.12.2026) */ anySide = false): P | null {
-  for (const r of [COMES.round, COMES.round - 3, COMES.round + 3, COMES.round - 6]) for (const off of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.5, -1.5, ...(anySide ? [1.9, -1.9, 2.3, -2.3, 2.7, -2.7, Math.PI] : [])]) {
+export function roundTheCorner(open: (x: number, z: number) => boolean, me: P & {heading: number}, /** how many times they have set off and not arrived: then any side will do, and each time another (at the middle of the pitch, facing one way, nobody ever came; 29.12.2026) */ tries = 0): P | null {
+  const ways: P[] = []
+  for (const r of [COMES.round, COMES.round - 3, COMES.round + 3, COMES.round - 6]) for (const off of [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.5, -1.5, ...(tries ? [1.9, -1.9, 2.3, -2.3, 2.7, -2.7, Math.PI] : [])]) {
     const a = me.heading + Math.PI + off, x = me.x + Math.sin(a) * r, z = me.z + Math.cos(a) * r
-    if (open(x, z) && arrives(open, {x, z}, me)) return {x, z}
+    if (open(x, z) && arrives(open, {x, z}, me)) { if (!tries) return {x, z}; if (ways.push({x, z}) > tries) return {x, z} }
   }
-  return null
+  return ways.length ? ways[tries % ways.length]! : null
 }
 
 /** where one of the cast book's people stands in this street, and the body that is him there (rule life-they-come-themselves) */
@@ -62,7 +63,7 @@ export function bodyOf(level: Level, who: string): Carrier | null {
 export const canCome = (level: Level, who: string): boolean => { const p = level.hood?.people.find(q => q.id === who); return p ? !p.gone && !p.beside : !!castSpotOf(level, who) && level.standers.some(s => s.cast?.id === who) }
 
 /** they set off for him; null when this street has no such person or no way to him */
-export function setOff(run: HoodRun, who: string, anySide = false): Comes | null {
+export function setOff(run: HoodRun, who: string, tries = 0): Comes | null {
   const {level, sim} = run; if (!canCome(level, who)) return null
   const p: {x: number; z: number; from?: P} = level.hood!.people.find(q => q.id === who) ?? castSpotOf(level, who)!
   const open = (x: number, z: number) => ground(level, x, z), gap = Math.hypot(p.x - sim.x, p.z - sim.z)
@@ -70,7 +71,7 @@ export function setOff(run: HoodRun, who: string, anySide = false): Comes | null
   const flat = level.hood!.home, indoors = !!flat && !!roomAt(flat, p.x, p.z) && !roomAt(flat, sim.x, sim.z)
   // (whoever sits at a table gets up beside his chair first: his own way is read by the step itself)
   const seated = !!level.hood!.people.find(q => q.id === who)?.seat, near = gap <= COMES.far && !indoors && (seated || arrives(open, p, sim))
-  const from = near ? {x: p.x, z: p.z} : gap > COMES.round || indoors ? roundTheCorner(open, sim, anySide) : null; if (!from) return null
+  const from = near ? {x: p.x, z: p.z} : gap > COMES.round || indoors ? roundTheCorner(open, sim, tries) : null; if (!from) return null
   const actor = bodyOf(level, who); if (!actor) return null
   p.from = {x: p.x, z: p.z}; carryTo(actor, from.x, from.z)
   return {run, who, actor, x: from.x, z: from.z, leg: 'to', t: 0, stuck: 0, side: 1, ...(near ? {} : {corner: from})}

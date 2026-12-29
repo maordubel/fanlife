@@ -203,10 +203,12 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}
 }
 
-/** a night he only heard: by the radio at home or in the street. A day that begins at the family table and goes on to the ground is a match he saw */
-export function heardIt(m: Pick<Mission, 'id' | 'place' | 'approaches'>, flags: StoryPlay['state']['flags']): boolean {
+/** the matchday chapters that are lived by the radio at home (a day that only begins at the family table ends in the stand, whichever way he takes) */
+const BY_THE_RADIO: ReadonlySet<string> = new Set(['first-noise'])
+/** a night he only heard: by the radio at home or in the street */
+export function heardIt(m: Pick<Mission, 'id' | 'approaches'>, flags: StoryPlay['state']['flags']): boolean {
   const way = m.approaches.find(a => a.id === flags[`story:how:${m.id}`])
-  return (m.place === 'home' && !way?.steps.some(s => s.do === 'reach' && s.at === 'ground')) || !!way?.stays || witnessOf(flags, m.id) === 'heard-outside'
+  return BY_THE_RADIO.has(m.id) || !!way?.stays || witnessOf(flags, m.id) === 'heard-outside'
 }
 
 export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in goes on, and so does his day in it (next-up.ts) */ stays?: boolean; cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
