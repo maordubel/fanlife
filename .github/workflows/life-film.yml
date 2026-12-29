@@ -1,5 +1,6 @@
 # LIFE · the film kit: renders the shots of scripts/life/film/plan.json in Blender (Cycles, CPU) from the game's own people and
-# grounds, in parallel on the free runners. Runs when a branch changes the plan, and by hand. Frames: artifacts, three days.
+# grounds, in parallel on the free runners. Runs when a branch's plan is not main's, and by hand
+# (a branch that only takes main in would render main's film again and fill the runners). Frames: artifacts, three days.
 # The people and the town are written out ONCE and shared: a stretch rendered from its own copy would jump at the seam.
 name: LIFE film
 on:
@@ -14,19 +15,23 @@ concurrency: {group: 'life-film-${{ github.sha }}'}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {jobs: '${{ steps.p.outputs.jobs }}', air: '${{ steps.p.outputs.air }}', town: '${{ steps.p.outputs.town }}', people: '${{ steps.p.outputs.people }}'}
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}', air: '${{ steps.p.outputs.air }}', town: '${{ steps.p.outputs.town }}', go: '${{ steps.p.outputs.go }}', people: '${{ steps.p.outputs.people }}'}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - id: p
         run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && git fetch -q --depth=1 origin main && git diff --quiet FETCH_HEAD HEAD -- scripts/life/film/plan.json; then
+            echo "the plan is main's: nothing to render"; printf 'go=false\njobs=[]\nair=[]\n' >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
           echo "jobs=$(node scripts/life/film/plan.mjs ground)" >> "$GITHUB_OUTPUT"
           echo "air=$(node scripts/life/film/plan.mjs air)" >> "$GITHUB_OUTPUT"
           echo "town=$(node scripts/life/film/plan.mjs town)" >> "$GITHUB_OUTPUT"
           echo "people=$(node scripts/life/film/plan.mjs people)" >> "$GITHUB_OUTPUT"
   people: # "people": <run id> in the plan takes the people of an earlier run
     needs: plan
-    if: needs.plan.outputs.people == ''
+    if: needs.plan.outputs.go == 'true' && needs.plan.outputs.people == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

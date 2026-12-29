@@ -224,6 +224,9 @@ export function promptAt(p: {x: number; y: number; visible: boolean}, w: number,
   const side = Math.min(120, w * 0.34)
   return {x: Math.min(w - side, Math.max(side, p.x)), y: Math.min(h * 0.74, Math.max(h * 0.27, p.y))}
 }
+/** do two things on the glass touch, or come nearer than `gap`? */
+export const rectsMeet = (a: Box, b: Box, gap = 0): boolean => a.left - gap < b.right && a.right + gap > b.left && a.top - gap < b.bottom && a.bottom + gap > b.top
+type Box = {left: number; right: number; top: number; bottom: number}
 /** a face is never under it: does the prompt that stands at `at` (its foot in the middle there, `bw` × `bh` big) lie over one of these heads? `was`: it does already, so it must be well clear before it comes back */
 export function overFace(at: {x: number; y: number}, bw: number, bh: number, heads: readonly ({x: number; y: number; r: number} | null)[], was = false): boolean {
   const gap = was ? 18 : 2
