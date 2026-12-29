@@ -53,6 +53,8 @@ async function films(p, only) {
   for (const [name, want, ask] of [['won', 'won-', () => window.__hoodWon('half-a-loaf')], ['packet', 'got-packet', () => window.__hoodFirst('packet')], ['shirt', 'got-shirt', () => window.__hoodWon('six-short')], ['mood', 'later-mavro', () => window.__hoodMood('later-mavro')], ['day', 'day-turn', null]]) { if (only && !only.includes(name)) continue
     for (let n = 0; !(await free()); n++) { if (n > 300) throw new Error('he never got away from who speaks to him'); await notNow(); await p.waitForTimeout(400) }
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
+    // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
+    if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
     const from = Date.now(); let seen = null, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'over' })
     while (Date.now() - from < 300000) { const f = await on(); if (f) { const id = f.split(' ')[0]; if (id.startsWith(want)) seen = id } else if (ask ? seen || Date.now() - from > 60000 : day === 'over') break; else if (ask) await notNow()
       const c = await p.evaluate(() => { const g = window.__hoodGl?.(); return [g?.card?.mb ?? 0, g?.textures ?? 0] }); mb = Math.max(mb, c[0]); textures = Math.max(textures, c[1]); await p.waitForTimeout(250) }
