@@ -161,7 +161,7 @@ import {setSfxSink} from '@/lib/life/hood/sfx'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
 import {passedBar, WAY, wayOpen, wayX} from '@/lib/life/hood/places/wayIn'
-import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
+import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, rowY, rowZ, standHeight, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
 import {rivalNight, type RivalId} from '@/lib/life/hood/rivals/ground'
@@ -1538,7 +1538,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // (his own flat is no part of the street, though a body may stand in both: a boy of the street stood inside the wall, 28.12.2026)
     const home = level.hood?.home, inside = (x: number, z: number) => !!home && roomAt(home, x, z) !== null, at = inside(here.x, here.z)
     if (fam && (at ? !atHome(id!, m.place) : filmWith(id!) === 'dad' && playRef.current.state.done.includes('the-empty-seat'))) { then(false); return }
-    const ground = (x: number, z: number) => openGround(level, x, z) && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))
+    // (and everybody of it on one floor: under the gate the ground is the street's, on the terrace it is the terrace's; the lens went up to the rail while they stood below it, 29.12.2026)
+    const rise = (x: number, z: number) => (st0 ? standHeight(st0, x, z) : null) ?? 0, own = rise(here.x, here.z)
+    const ground = (x: number, z: number) => openGround(level, x, z) && Math.abs(rise(x, z) - own) < 0.05 && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))
     // (and nobody of the street, and no table of it, stands between the lens and them. Where he stands may be a doorway: then
     // it is a few steps from it, on ground he could have walked to; and where nothing is clear, the ground will do)
     const by = level.hood!.people.filter(q => (!id || q.id !== filmWith(id)) && !(id === 'turn-jam' && q.id === 'neighbour')), seats = level.hood?.city?.seats, tables = at || !seats ? [] : [...seats.cafes, ...seats.beach], idle = at ? [] : level.standers.filter(q => !q.hidden && Math.hypot(q.x - here.x, q.z - here.z) < 9)
@@ -1549,12 +1551,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (set) near.sort((p, q) => off(p) - off(q))
     const age = playRef.current.state.age, upright = window.innerWidth < window.innerHeight * 0.8, standing: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(age).height, v: 0}
     let spot = here, room: ReturnType<typeof turnRoom> = null
-    const air = at ? inside : (x: number, z: number) => openGround(level, x, z), worldAt = (q: {x: number; z: number}, r: NonNullable<typeof room>): FilmWorld => ({hero: q, who: r.at, toward: r.toward, won: standing, tall: upright, small: age < 12, ...(st0 && inStand(st0, q.x, q.z) ? {floor: st0.floor} : {})})
-    if (id && filmCan() && (fam || TURN_HOME.includes(id) === at)) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen, r => { const f = worldAt(q, r); return filmSees(id, fam ? {...f, absent: at ? nobodyElse(id) : filmAbsent(id, f, ground)} : f, fam && at ? ground : (x, z) => openGround(level, x, z), air) }); if (room) { spot = q; break } } if (room) break }
+    const air = at ? inside : (x: number, z: number) => openGround(level, x, z), worldAt = (q: {x: number; z: number}, r: NonNullable<typeof room>): FilmWorld => ({hero: q, who: r.at, toward: r.toward, won: standing, tall: upright, small: age < 12, ...(rise(q.x, q.z) ? {floor: rise(q.x, q.z)} : {})})
+    // (whoever walks with him that day stood between the lens and Dad, 29.12.2026: first where nobody of the street is in the way of any picture of it)
+    const free = (x: number, z: number) => air(x, z) && !by.some(q => Math.hypot(q.x - x, q.z - z) < 0.6) && !idle.some(q => Math.hypot(q.x - x, q.z - z) < 0.5)
+    if (id && filmCan() && (fam || TURN_HOME.includes(id) === at)) for (const [stands, seen, sight] of [[clear, true, free], [clear, true, air], [clear, false, air], [ground, false, air]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen, r => { const f = worldAt(q, r); return filmSees(id, fam ? {...f, absent: at ? nobodyElse(id) : filmAbsent(id, f, ground)} : f, sight === free ? (x, z) => free(x, z) && (at ? ground(x, z) : openGround(level, x, z)) : fam && at ? ground : (x, z) => openGround(level, x, z), sight) }); if (room) { spot = q; break } } if (room) break }
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
-    filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(st0 && inStand(st0, spot.x, spot.z) ? {floor: st0.floor} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+    filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(rise(spot.x, spot.z) ? {floor: rise(spot.x, spot.z)} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
     leadRead.current = saidWhole(id) ? runMs(saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm, w])

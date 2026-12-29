@@ -50,8 +50,10 @@ async function films(p, only) {
   const held = [], on = () => p.evaluate(() => window.__hoodFilmT?.() ?? null), free = () => p.evaluate(() => window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.())
   // somebody may be talking to him (the first one is his father): he says "not now", the last answer of a talk, and is in the street again
   const notNow = () => p.evaluate(() => { if (Date.now() - (window.__no ?? 0) < 1500) return; const b = [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1); if (b) { window.__no = Date.now(); b.click() } })
+  const sayOn = () => p.evaluate(() => { if (![...document.querySelectorAll('[data-foot] button')].some(x => x.getClientRects().length)) document.querySelector('[data-life="hood-talk"] button[data-face]')?.click() })
   for (const [name, want, ask] of [['won', 'won-', () => window.__hoodWon('half-a-loaf')], ['packet', 'got-packet', () => window.__hoodFirst('packet')], ['shirt', 'got-shirt', () => window.__hoodWon('six-short')], ['mood', 'later-mavro', () => window.__hoodMood('later-mavro')], ['day', 'day-turn', null]]) { if (only && !only.includes(name)) continue
-    for (let n = 0; !(await free()); n++) { if (n > 300) throw new Error('he never got away from who speaks to him'); await notNow(); await p.waitForTimeout(400) }
+    // (a slow machine says a line slowly: what is said to him is tapped on, like anybody does, until there is something to answer)
+    for (let n = 0; !(await free()); n++) { if (n > 600) throw new Error('he never got away from who speaks to him'); await notNow(); if (n % 5 === 4) await sayOn(); await p.waitForTimeout(400) }
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
