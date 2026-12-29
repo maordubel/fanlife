@@ -19,7 +19,7 @@ import {hoodWord} from '../../words'
 import type {HoodClub} from '../../level'
 import {hoodLevel} from '../../level'
 import type {PersonId} from '../../types'
-import {applyEffect, beatsAfter, complicationTalk, finishStory, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
+import {applyEffect, beatsAfter, complicationTalk, finishStory, homeAfter, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
 import {timeline} from '../../liveMatch'
 import {endsInside} from '../job'
@@ -183,7 +183,9 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
         target = null
       } else if (e.k === 'say' && play.plan && e.key.startsWith('story.s.')) {
         screen += readOf(e.key); readLines([e.key]); if (at.cur) at.cur.lines++
-      } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`) }
+      } else if (e.k === 'step' && play.plan) { play = stepDone(play); if (at.cur) at.cur.steps++; if (firstStep < 0) firstStep = now(); beat('step', `${play.plan}#${e.next}`)
+        // (after a match whose last word waits at home the road is cut: story/play.ts → homeAfter. What the whistle asks was answered in the ground)
+        const home = homeAfter(run, {...play, choice: play.choice ?? 'answered'}); if (home) { run.sim.x = home.x; run.sim.z = home.z; run.sim.vx = 0; run.sim.vz = 0 } }
       else if (e.k === 'pickup') beat('pickup', e.kind)
       else if (e.k === 'job' && e.state === 'done' && play.plan) {
         // a matchday chapter that ends at the barrier is kick-off: the bot lives the match through, on the match's own clock, and

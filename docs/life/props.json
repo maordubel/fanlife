@@ -2,11 +2,11 @@
  "before": {
   "object": 13,
   "act": 342,
-  "model": 250,
-  "nothing": 1927
+  "model": 251,
+  "nothing": 1928
  },
  "now": {
-  "object": 2042,
+  "object": 2044,
   "act": 36,
   "model": 120,
   "nothing": 334
@@ -25,9 +25,9 @@
   "bag": 4,
   "banner": 8,
   "key": 3,
+  "newspaper": 11,
   "pen": 7,
   "coin": 9,
-  "newspaper": 11,
   "drum": 9,
   "cup": 7,
   "shoes": 2,
@@ -53,8 +53,8 @@
   "chalk": 1,
   "badge": 3,
   "book": 1,
-  "money": 4,
   "cap": 7,
+  "money": 4,
   "sheet": 2,
   "plate": 2,
   "letter": 3,

@@ -19,9 +19,10 @@ import {TRACKS, stationId, withTrack} from '@/lib/life/hood/story/tracks'
 import {livedFlag, livedMark} from '@/lib/life/hood/story/lived'
 import {climbs, endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
 import {newLife} from '@/lib/life/hood/story'
-import {newPlay, wantsClose, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
+import {homeAfter, newPlay, wantsClose, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
 import {TURN_INSIDE} from '@/lib/life/hood/story/way-acts'
 import {timeline} from '@/lib/life/hood/liveMatch'
+import {sliceMatch} from '@/lib/life/hood/story/slice'
 
 const last = (oc: MatchOutcome, how: MatchHow = 'there', by = 'dad', day = 10) => noteMatch({}, {mission: 'a-night', oc, how, by, day})
 const WHO: EchoWho[] = ['dad', 'mate', 'kiosk', 'neighbour', 'mum']
@@ -104,6 +105,12 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     const m = missionById('hta-two-gates')!, base = newPlay(withTrack(newLife(), 'hapoel-tel-aviv')), mark = (end: 'full-time' | 'left') => ({...base, plan: 'hta-two-gates/dads-gate', asked: false, choice: null, state: {...base.state, flags: {...base.state.flags, [livedFlag(m.id)]: livedMark({end, by: 'dad', minute: 90})}}})
     expect(whistleOwed(m, mark('full-time'))).toBe(true); expect(whistleOwed(m, {...mark('full-time'), asked: true})).toBe(false); expect(whistleOwed(m, {...mark('full-time'), choice: 'stay-your-end'})).toBe(false); expect(whistleOwed(m, mark('left'))).toBe(false); expect(whistleOwed(missionById('hta-how-many')!, mark('full-time'))).toBe(false)
   })
+  it('when the match is over and answered, the road home is cut: from the rail to his own street, and not before', () => {
+    const at = (step: number, before = 'story.o.reach.barrier') => ({job: 'active', sim: {x: 0, z: -1640, step}, level: {start: {x: 27, z: 3}, hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {key: before}, {x: 28, z: 1}]}}) as unknown as HoodRun
+    const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
+    expect(homeAfter(at(3), play)).toEqual({x: 27, z: 3}); expect(homeAfter(at(3), {...play, choice: null})).toBeNull(); expect(homeAfter(at(2), play)).toBeNull(); expect(homeAfter(at(3, 'story.o.reach.ground'), play)).toBeNull()
+    expect(homeAfter(at(3), {...play, plan: 'her-seat/carry'})).toBeNull(); expect(homeAfter(at(3), {...play, plan: null})).toBeNull()
+  })
   it('the last word of a night that ends at home waits for home: it is not put to him in the stand', () => {
     const at = (x: number, z: number) => ({job: 'active', sim: {x, z, step: 3}, level: {hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {}, {x: 28, z: 1}]}}) as unknown as HoodRun
     const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
@@ -149,7 +156,7 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
     expect(at).toBeGreaterThan(0); expect(h).toContain("!nights[mid]?.match && !between.current && !livedAs(pl.state.flags, mid)")
     // the kick-off, their faces, the whistle, in that order; he may walk out; and nothing of the match itself is told
     const order = ["playFilm('kick-off'", "over('left')", "playFilm('closing-minutes'", "cue('whistle'); cue('roar')", "over('full-time')"]; for (const s of order) expect(body, s).toContain(s)
-    expect(body.indexOf("playFilm('closing-minutes'")).toBeLessThan(body.indexOf("over('full-time')")); expect(body).not.toMatch(/goal|whistle-won|whistle-lost|the-goal/)
+    expect(body.indexOf("playFilm('closing-minutes'")).toBeLessThan(body.indexOf("over('full-time')")); expect(body).not.toMatch(/goal|whistle-won|whistle-lost|the-goal/); expect(sliceMatch({from: 0, ask: 0, last: 0}).events.map(e => e.kind)).toEqual(['half', 'end'])
     const turnsOnIt = MISSIONS.filter(m => m.turnAtWhistle && m.lived?.end === 'home'); expect(turnsOnIt.map(m => m.id)).toContain('f04-round')
   })
 

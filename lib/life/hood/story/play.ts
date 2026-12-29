@@ -377,6 +377,17 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
   return !L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < 9 ? m : null
 }
 
+/**
+ * The match is over, what it asked is answered, and the last word waits at home: the stairs, the crowd and the road are cut
+ * (rule life-pace-chain 2), and he is in his own street. Where he stands then, or null while there is still something for him
+ * in the ground. A turn of the home he comes back to is no reason to stay.
+ */
+export function homeAfter(run: HoodRun, play: StoryPlay): {x: number; z: number} | null {
+  const m = play.plan && run.job === 'active' ? missionById(play.plan.split('/')[0]!) : null, j = run.level.hood?.jobs[0]
+  if (!m || m.lived?.end !== 'home' || !j || run.sim.step !== j.from + j.steps - 1 || run.level.steps?.[run.sim.step - 1]?.key !== 'story.o.reach.barrier') return null
+  return m.turnAtWhistle && m.complication && !play.choice ? null : {x: run.level.start.x, z: run.level.start.z}
+}
+
 /** a step of the open mission was done: the complication may be put to him again if he walked away from it */
 export const stepDone = (play: StoryPlay): StoryPlay => (play.asked && !play.choice ? {...play, asked: false} : play)
 
