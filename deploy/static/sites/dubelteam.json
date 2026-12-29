@@ -1,2 +1,5 @@
 {"root":"site","spa":false,"cleanUrls":true,"notFound":"404.html",
- "headers":[{"source":".*","headers":{"referrer-policy":"strict-origin-when-cross-origin"}}]}
+ "scheduled":["^/podcast/[a-z]+/feed\\.xml$"],
+ "redirects":[{"source":"^/podcast/(en|he)/audio/(\\d\\d[a-z]?)\\.mp3$","destination":"https://raw.githubusercontent.com/maordubel/dubelteam/podcast-audio/$1/$2.mp3","status":302}],
+ "headers":[{"source":".*","headers":{"referrer-policy":"strict-origin-when-cross-origin"}},
+  {"source":"^/podcast/","headers":{"access-control-allow-origin":"*"}}]}
