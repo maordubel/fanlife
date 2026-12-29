@@ -24,9 +24,10 @@ import {beside, cumOf, drive, droneK, lineOf as busWay, passed, shelterOf, rideC
 import {openStep, personNear, startHood, stepHood, type HoodEvent, type HoodRun} from '@/lib/life/hood/run'
 import {HOOD_WORDS, hoodWord, type HoodKey} from '@/lib/life/hood/words'
 import {offGrass, onGrass as gatherGrass, type OnGrass} from '@/lib/life/hood/district/grass'
-import {HIS_MATCH, saysIt} from '@/lib/life/hood/story/his-match'
+import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
 import {byOf} from '@/lib/life/hood/story/givers'
-import {canCome, COMES, comesStep, homeward, letGo, putBack, setOff, staysWith, whoComes, type Comes} from '@/lib/life/hood/district/comes'
+import {byTheRadio, calledBack, goesIn, yesInside} from '@/lib/life/hood/district/indoors'
+import {bringTo, canCome, COMES, comesStep, homeward, letGo, putBack, setOff, staysWith, whoComes, type Comes} from '@/lib/life/hood/district/comes'
 import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, streetYawAt, walkPace, type Input} from '@/lib/life/rush/sim'
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
@@ -188,7 +189,7 @@ import {BACK_IN_TIME, dayLines} from '@/lib/life/hood/story/matchday-day'
 import {KEPT_SEE_LINE, TITLE_NIGHT, arrivalLine, besideNow, companyOn, keptBack, keptFlag, keptPhase, metFlag as titleMet, titleTick, viewOwed} from '@/lib/life/hood/story/title-night'
 import {RAISE_FOR, arrivesAt, holdWord, isMatchScene, nightAtEnd, raiseNow, sceneOfId, surgeNow} from '@/lib/life/hood/story/matchday-scenes'
 import {COUNTS_IT_IN, IN_THE_END} from '@/lib/life/hood/story/challenge/table'
-import {barrierSpot, holdsAtBarrier, sliceLine, sliceOf} from '@/lib/life/hood/story/job'
+import {barrierSpot, CAST_SAYS, holdsAtBarrier, sliceLine, sliceOf, voiceOf} from '@/lib/life/hood/story/job'
 import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {livedAs, livedFlag, livedMark, metAt, turnInMatch} from '@/lib/life/hood/story/lived'
 import {busySec, handedOn, matchHour, onGrass, SEES_IT, sliceAge, sliceHour, sliceMatch, secondOf, sliceSec, SLICES, type Slice} from '@/lib/life/hood/story/slice'
@@ -324,7 +325,7 @@ import {GestureCard} from './GestureCard'
 import {AFTER_LOSS_VIEW, ENDING, LONG_WAY, LONG_WAY_VIEW, atTheDoor, comfortAfter, comfortFlag, comfortFor, type Comfort, longWayAfter, longWayNow, wayHomeAfter, wayHomeNow, wayHomeView, type LongWay, type WayHome} from '@/lib/life/hood/gesture'
 import {noteFlag, noteHow, noteOf} from '@/lib/life/hood/note'
 import {BEEN, knowsPlace, notebookOf, TOLD, placeAt, tracksGiver} from '@/lib/life/hood/notebook'
-import {offerNow, stepSpot} from '@/lib/life/hood/opening'
+import {offerNow, openLook, stepSpot} from '@/lib/life/hood/opening'
 import {stickAt as stickPush, STICK} from '@/lib/life/hood/stick'
 import {strollShare, strutStart, strutStep} from '@/lib/life/hood/strut'
 import {hoodWay} from '@/lib/life/hood/way'
@@ -763,7 +764,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the match on the kitchen radio (`lib/clubs/life/radio-match.ts`): the sides, the day and who scored as the archive has them, or no name and no day
   const radioNight = nights['open-radio'] ?? null, radio = useMemo(() => radioOf(radioNight), [radioNight])
   const radioVars = useMemo(() => radio ? {rSides: radio.sides.map(clubShown).join(' – '), rDay: slateDate(radio.on), rName: clubShown(radio.names[0] ?? ''), rName2: clubShown(radio.names[1] ?? '')} : {rSides: storyWord('story.radio.sides' as never, {}), rDay: storyWord('story.radio.day' as never, {}), rName: '', rName2: ''}, [radio, langGen]) // eslint-disable-line react-hooks/exhaustive-deps
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.') ? {neighbour: storyVars.neighbour, efi: storyVars.efi} : {}), ...(k.startsWith('sp.radio.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
+  const castNow = () => { const m = missionById(playRef.current.plan?.split('/')[0] ?? ''); return m ? speakerRef.current(byOf(m)) : '' }
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...(k === CAST_SAYS ? {who: castNow()} : {}), ...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.') ? {neighbour: storyVars.neighbour, efi: storyVars.efi} : {}), ...(k.startsWith('sp.radio.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
   /** a place's first-visit line (words: hood.reveal.<id>), or nothing for a place without one */
   const revealLine = (id: string): string | undefined => { const k = 'hood.reveal.' + id, v = hoodWord(k); return v && v !== k ? v : undefined }
 
@@ -1033,6 +1035,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     { const pl = playRef.current, c = closingBefore(key, pl.plan, pl.state); if (c) { setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [closeFlag(c.mission)]: 'owed'}}}); callForRef.current(c.act, c.mission); return } }
     // (between that and the game nobody is told again what he has already brought)
     { const pl = playRef.current, c = closingOwed(pl.plan, pl.state); if (c && key !== c.line) { if (!callRef.current && !actOpen.current) callForRef.current(c.act, c.mission); return } }
+    // his father's last word of it is said by the radio, not at the table on the pavement (indoors.ts)
+    { const m = missionById(playRef.current.plan?.split('/')[0] ?? '') ?? null, c = m?.converge; if (m && c?.do === 'talk' && c.who === who && c.say === key) intoHouseRef.current(m, true) }
     // a person of the street with a drama of his own this week plays it before anything else he says (story/drama)
     // (but the match he lived comes first with everybody: the drama is there the next time, rule life-football-is-the-spine 5, 14)
     const ofMatch = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? matchEcho(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
@@ -1049,7 +1053,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // a step's line that opens a real act (story/script): the act opens when this talk ends
     sayRef.current = key.startsWith('story.s.') ? key : null
     // a step's own line is played as written; anything else a person says comes from the story (offers, ways, idle words)
-    const pm = playRef.current.plan ? missionById(playRef.current.plan.split('/')[0]!) : null, voiced = key.startsWith('story.s.') && pm ? saysIt(pm.id, who, pm.giver, byOf(pm)) : null
+    const pm = playRef.current.plan ? missionById(playRef.current.plan.split('/')[0]!) : null, voiced = key.startsWith('story.s.') && pm ? voiceOf(pm, playRef.current.plan!.split('/')[1] ?? '', who) : null
     let script = key.startsWith('story.s.') ? endSaid(talkScript(who, key, {job: 'active', giver: who, offerKey: ''}), key, playRef.current.choice) : storyTalk(playRef.current, who, hereNow)
     // THE MATCH STAYS WITH HIM (story/match-stays.ts, rule life-football-is-the-spine): the days after a night he lived, whoever he meets speaks of it first
     if (voiced) script = {...script, cast: voiced, nodes: Object.fromEntries(Object.entries(script.nodes).map(([k, n]) => [k, {...n, speaker: voiced}]))}
@@ -1111,7 +1115,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    * out first, and a question he walked away from comes back). `night`: the end asks its leader whether he is on tonight.
    */
   /** who is walking over to him, whose errand has already been brought to him, and how long he has been left to himself (comes.ts) */
-  const grassRef = useRef<OnGrass | null>(null), comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), sentRef = useRef(false), /** what the one who is walking over is about to say, and what he had open when they set off: a yes said to somebody else on the way, and they keep it for another time */ errandRef = useRef<{t: TalkScript; plan: string | null} | null>(null)
+  const /** when somebody last set off to him with a word of the way he is on */ wordAt = useRef(-9), grassRef = useRef<OnGrass | null>(null), comesRef = useRef<Comes | null>(null), cameRef = useRef(new Set<string>()), idleRef = useRef(0), sentRef = useRef(false), /** what the one who is walking over is about to say, and what he had open when they set off: a yes said to somebody else on the way, and they keep it for another time */ errandRef = useRef<{t: TalkScript; plan: string | null} | null>(null)
   const callRef = useRef<{act: ActId; mission: string | null; asked: boolean; at: number; /** he left it once: it is put to him again */ again?: true; night?: string} | null>(null), tonightRef = useRef(false)
   /** the QA stand only: the scene an act is opened in */
   const qaV = useRef<string | undefined>(undefined)
@@ -1494,8 +1498,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   playFilmRef.current = playFilm
   /** it worked, and he is seen having it: what he brought, who comes round, the one line of whoever asked (triumph.ts); then what comes next */
   const playWon = useCallback((won: Won, giver: string, then: () => void) => {
-    const run = runRef.current!, p = level.hood!.people.find(q => q.id === giver), here = {x: run.sim.x, z: run.sim.z}
-    const room = p && filmCan() ? wonRoom(here, p, won.pals, (x, z) => openGround(level, x, z)) : null
+    const run = runRef.current!, p = level.hood!.people.find(q => q.id === giver), ok = (x: number, z: number) => openGround(level, x, z)
+    // (in the flat it is seen from where there is room for it: indoors.ts)
+    if (p && giver === 'dad' && level.hood!.home && roomAt(level.hood!.home, p.x, p.z) && !wonRoom(run.sim, p, 0, ok)) intoHouseRef.current(missionById(playRef.current.state.done.at(-1) ?? '') ?? null, false, true)
+    const here = {x: run.sim.x, z: run.sim.z}, room = p && filmCan() ? wonRoom(here, p, won.pals, ok) : null
     // (what he won today is remembered for the whole of the day, seen or told: mood.ts → won)
     { const c = playRef.current; setPlay({...c, state: {...c.state, flags: {...c.state.flags, [WON_DAY]: dayIndex(c.state.week, c.state.day)}}}) }
     if (!p || !room) { then(); return }
@@ -1510,8 +1516,17 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [level, startFilm, setPlay, w])
   const saysRef = useRef<{key: string; says: readonly Say[]} | null>(null)
   const endWords = useRef<(id: string) => readonly Breath[]>(() => [])
+  /** a scene of the house goes on in the house, however it was called from the pavement: the two of them are by the radio (indoors.ts) */
+  const intoHouse = useCallback((m: Mission | null, end = false, /** he is in already, and what comes next has no room where he stands */ again = false) => {
+    const run = runRef.current, home = level.hood?.home; if (!run || !m || !home || !(again ? roomAt(home, run.sim.x, run.sim.z) : goesIn(m, home, run.sim, end) || calledBack(m, home, run.sim, level.hood?.people.find(q => q.id === m.giver)))) return
+    const spot = byTheRadio(home, (x, z) => openGround(level, x, z)); if (!spot) return
+    const c = bringTo(run, m.giver, spot.at, comesRef.current); if (!c) { comesRef.current = null; return }
+    comesRef.current = c; errandRef.current = null; offRef.current = null
+    run.sim.x = spot.hero.x; run.sim.z = spot.hero.z; run.sim.heading = spot.hero.heading; run.sim.vx = 0; run.sim.vz = 0
+  }, [level]), intoHouseRef = useRef(intoHouse); intoHouseRef.current = intoHouse
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void, /** not the turn of `m` itself: what is said of its match in the days after */ film: TurnFilmId | null = null) => {
+    if (!film || isEnd(film)) intoHouse(m)
     const run = runRef.current!, id = film ?? TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
     // what the match asks him is seen on the step he stands on, with whoever this night has beside him (stand-turns.ts)
     if (id && inTheStand(id)) {
@@ -1565,7 +1580,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(rise(spot.x, spot.z) ? {floor: rise(spot.x, spot.z)} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
     leadRead.current = saidWhole(id) ? runMs(isEnd(id) ? endWords.current(id) : isEcho(id) ? beatsOf('x', w(last.caption!)) : saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
-  }, [level, startFilm, w])
+  }, [level, startFilm, w, intoHouse])
   /** how it ended (end-rows.ts): the last words of the one who asked, and what came of it, over one picture where he stands; then the card, which does not say it again */
   const endSeen = useRef<string | null>(null)
   const seeEnd = useCallback((m: Mission, then: () => void, /** there is no ground for it here */ or: () => void) => {
@@ -1671,10 +1686,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the pavement outside the door he lives behind, and a point up his street from it */
   const doorstep = (): {x: number; z: number; to: {x: number; z: number}} | null => {
     const hv = homeVenue(playRef.current.state.flags), vp = hv ? level.hood?.venues?.[hv] : null, hm = level.hood?.home
+    const byDad = !vp && hm ? stepSpot({door: hm.door, giver: level.hood?.people.find(q => q.id === 'dad') ?? {x: hm.door.x, z: hm.door.z - 6}, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hm, x, z) !== null}) : null
     const at = vp ? (level.hood?.city ? doorReturn(level, {door: vp.door, face: {x: 0, z: -vp.dir}}) : {x: vp.door.x, z: vp.door.z - vp.dir * 1.4})
-      : hm ? stepSpot({door: hm.door, giver: level.hood?.people.find(q => q.id === 'dad') ?? {x: hm.door.x, z: hm.door.z - 6}, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hm, x, z) !== null}) : null
+      : byDad
     if (!at || !openGround(level, at.x, at.z)) return null
-    const yaw = level.hood?.city ? streetYawAt(level, at.x, at.z) : null, sg = yaw === null ? 1 : Math.sign(Math.sin(yaw) * (level.goal.x - at.x) + Math.cos(yaw) * (level.goal.z - at.z)) || 1
+    // (at his parents' door his father is at his table: he comes out and sees him; else he looks up his street, never at a wall)
+    if (byDad) return {x: at.x, z: at.z, to: {x: at.x + Math.sin(byDad.heading) * 60, z: at.z + Math.cos(byDad.heading) * 60}}
+    const yaw0 = level.hood?.city ? streetYawAt(level, at.x, at.z) : null, sg0 = yaw0 === null ? 1 : Math.sign(Math.sin(yaw0) * (level.goal.x - at.x) + Math.cos(yaw0) * (level.goal.z - at.z)) || 1
+    const yaw = yaw0 === null ? null : openLook(at, sg0 > 0 ? yaw0 : yaw0 + Math.PI, (x, z) => openGround(level, x, z)), sg = 1
     return {x: at.x, z: at.z, to: yaw === null ? {x: at.x, z: at.z + (Math.sign(level.goal.z - at.z) || -1) * 60} : {x: at.x + Math.sin(yaw) * sg * 60, z: at.z + Math.cos(yaw) * sg * 60}}
   }
   const nightTo = useRef<{st: StoryPlay['state']; seen: number; to: number} | null>(null)
@@ -2226,6 +2245,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         upRef.current = up.at === 'out' ? {...up, home: true} : null } else upRef.current = null }
       setJobState(run.job); setObjIx(openStep(run)); dirty = true
       offRef.current = setsOff(run.sim.t, run.sim)
+      // (what he said yes to is in the house: the next word of it is said there, indoors.ts)
+      if (yesInside(a.mission, a.approach)) intoHouseRef.current(a.mission)
       // the loading mark runs until the chapter's first step is live (the sim loop), or the cap
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true; turnIdle.current = TURN.still }
@@ -2487,7 +2508,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         window.setTimeout(say, 700); return } }
     if (pendingDone.current) window.setTimeout(() => afterwardRef.current(), 0)
     // a turn that waited for this game is put to him now (story/play.ts → wantsComplication)
-    else if (m?.turnAfterGame) window.setTimeout(() => afterwardRef.current(), 900)
+    else if (m?.turnAfterGame) { intoHouseRef.current(m); window.setTimeout(() => afterwardRef.current(), 900) }
   }, [setPlay, cue, persist, showBanner, w])
   /** MISSED IT → Try again: the life exactly as it stood before the decision (no film again, no second ticket or keep), and the offer again */
   const missRetry = useCallback(() => {
@@ -2947,7 +2968,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (!comesRef.current) { const first = wokeRef.current && !!feelRef.current.pending && free && !cameRef.current.has('first')
               const who = first ? fm?.giver ?? 'dad' : wokeRef.current || later ? null : whoComes({free, plan: pl.plan, giver: fm && ON_THE_LINE.has(fm.id) ? null : bringer(pl), mission: fm?.id, came: cameRef.current, idle: idleRef.current + (nextOfMorning(pl.state) ? COMES.rest - 1.2 : 0) /* (they are on the grass with him, and the match goes on) */})
               if (who && (first ? idleRef.current > 0.9 : true)) { cameRef.current.add(first ? 'first' : fm!.id); if (first && fm) cameRef.current.add(fm.id); comesRef.current = setOff(run, who); /* the pane goes first, then she comes out about it */ if (comesRef.current && fm?.id === 'the-window' && stageRef.current?.smash?.()) cue('glass', true); if (!comesRef.current && fm && who !== fm.giver) { noWayRef.current = {id: fm.id, who}; cameRef.current.delete(fm.id) } } }
-            if (comesRef.current && playing_) { const cs = comesStep(comesRef.current, run, STEP, askedOrPlaying() || staysWith(pl, comesRef.current.who, run.job === 'active' ? level.steps[run.sim.step] : null, focusOf(pl)?.giver)), was = comesRef.current.leg; comesRef.current = cs.c
+            // the next thing is a word from whoever gave it to him, and they are not here: they walk over with it (whose-line.ts)
+            const word = pl.plan && run.job === 'active' && level.steps[run.sim.step]?.key === CAST_SAYS ? byOf(missionById(pl.plan.split('/')[0]!)!) : null
+            if (word && free && !comesRef.current && Math.hypot(level.steps[run.sim.step]!.x - run.sim.x, level.steps[run.sim.step]!.z - run.sim.z) > 2.6 && run.sim.t - wordAt.current > 2) { wordAt.current = run.sim.t; comesRef.current = setOff(run, word) }
+            if (comesRef.current && playing_) { const cs = comesStep(comesRef.current, run, STEP, askedOrPlaying() || staysWith(pl, comesRef.current.who, run.job === 'active' ? level.steps[run.sim.step] : null, word ?? focusOf(pl)?.giver)), was = comesRef.current.leg; comesRef.current = cs.c
               // he was too far or too quick for them: nothing was said, so they come again a little later, and the chapter behind them is not kept waiting for good
               if (was === 'to' && cs.c?.leg === 'home' && !cs.here && !errandRef.current && fm && cs.c.who === bringer(pl)) { cameRef.current.delete(fm.id); idleRef.current = 0 }
               const er = errandRef.current; if (er && (cs.here || !cs.c || cs.c.leg === 'home')) { errandRef.current = null; if (free && er.plan === pl.plan) { openScript(er.t); acc = 0; break } /* he was busy when they came: they come again */ if (fm) cameRef.current.delete(fm.id) }

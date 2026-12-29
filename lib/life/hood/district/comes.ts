@@ -8,7 +8,8 @@
  * on it or he is too far away to see it. One time per thing they have to say: a "later" is respected, and nobody nags.
  */
 import {openGround} from '../../rush/sim'
-import {roomAt} from '@/lib/life/hood/places/home'
+import {homeWays, roomAt} from '@/lib/life/hood/places/home'
+import {wayTo} from '../steer'
 import type {Level} from '../../rush/level'
 import {carry, carryTo, type Carrier} from '../companion'
 import {besideSeat, TABLE, tableOf} from './dadTable'
@@ -78,13 +79,25 @@ export function setOff(run: HoodRun, who: string): Comes | null {
 /** the words he still owes them, and they him, are where they stand now, not on the spot they left */
 const bind = (c: Comes): void => { const h = c.actor.home; for (const s of c.run.level.steps) if (s.kind === 'talk' && !c.actor.bodies.includes(s) && Math.hypot(s.x - h.x, s.z - h.z) < 0.3) c.actor.bodies.push(s) }
 
+/** the scene has gone in, or out (indoors.ts): whoever is in it with him is there, at his side, and walks home from there when it is over */
+export function bringTo(run: HoodRun, who: string, at: P, was: Comes | null): Comes | null {
+  if (was && was.who === who && was.run === run) { carryTo(was.actor, at.x, at.z); const {corner: _, ...c} = was; return {...c, x: at.x, z: at.z, leg: 'with', t: 0, stuck: 0} }
+  putBack(was)
+  if (!canCome(run.level, who)) return null
+  const actor = bodyOf(run.level, who), p: {x: number; z: number; from?: P} = run.level.hood!.people.find(q => q.id === who) ?? castSpotOf(run.level, who)!; if (!actor) return null
+  p.from = {x: p.x, z: p.z}; carryTo(actor, at.x, at.z)
+  return {run, who, actor, x: at.x, z: at.z, leg: 'with', t: 0, stuck: 0, side: 1}
+}
+
 /** one step of the street. `here` is said once: they stand in front of him. `stay`: something is still open between them, so they stay with him, and walk along when he walks; after it they go home. */
 export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c: Comes | null; here: boolean} {
   const {sim, level} = run, seat = level.hood?.people.find(q => q.id === c.who)?.seat
   // whoever sits at a table gets up beside his chair first and walks round it, never through it or through his friend
   const tb = seat ? tableOf(seat) : null, off = (x: number, z: number) => (tb ? Math.hypot(x - tb.x, z - tb.z) : Infinity), rising = off(c.x, c.z) < TABLE.round
   const open = (x: number, z: number) => ground(level, x, z) && (rising || off(x, z) >= TABLE.round)
-  const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : to)
+  // (in and out of the flat is by its door, and from one room to another by the doorway)
+  const flat = level.hood?.home ?? null, door = (to: P): P => (flat && (roomAt(flat, c.x, c.z) || roomAt(flat, to.x, to.z)) ? wayTo({walk: Infinity, crossings: [], sideW: 0, rooms: homeWays(flat)}, c, to) : to)
+  const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : door(to))
   if (c.run !== run) { // a fresh street (the yes itself lays one): the same person, where he stands, on their way home
     const actor = bodyOf(level, c.who); if (!actor) return {c: null, here: false}
     const p: {from?: P} = level.hood!.people.find(q => q.id === c.who) ?? castSpotOf(level, c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
@@ -112,9 +125,9 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   if (left < (c.corner ? 0.6 : 0.15) || (gap > COMES.seen && away > COMES.seen) || (c.corner && gap > COMES.round + 3) || c.stuck > COMES.lost) return {c: letGo(c), here: false}
   // back to his chair the way he left it: to its side, and down
   const by = seat && !rising ? besideSeat(seat, c) : null
-  const s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h, Math.min(left, COMES.pace * dt), c.side)
+  const to = door(by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h), out = to !== h && to !== by, s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, to, Math.min(left, COMES.pace * dt), c.side)
   // (a step that brings them no nearer is no step: they are turning on the spot)
-  const nearer = !!s && Math.hypot(h.x - s.x, h.z - s.z) < left - COMES.pace * dt * 0.1
+  const nearer = !!s && (out ? Math.hypot(to.x - s.x, to.z - s.z) < Math.hypot(to.x - c.x, to.z - c.z) - COMES.pace * dt * 0.1 : Math.hypot(h.x - s.x, h.z - s.z) < left - COMES.pace * dt * 0.1)
   return {c: put(s ? {...c, ...s, t, stuck: nearer ? Math.max(0, c.stuck - dt) : c.stuck + dt} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}
 }
 

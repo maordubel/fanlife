@@ -10926,6 +10926,7 @@
     "lib/life/hood/district/build.ts",
     "lib/life/hood/district/comes.ts",
     "lib/life/hood/district/direction.ts",
+    "lib/life/hood/district/indoors.ts",
     "lib/life/hood/district/level.ts",
     "lib/life/hood/entry.ts",
     "lib/life/hood/family-turns.ts",

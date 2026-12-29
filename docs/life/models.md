@@ -353,7 +353,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `blender/rooms/way-leo` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5856 | 137 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-new` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 5492 | 129 | 8.1 · 6.33 · 11.72 | roomKit |
 | `blender/rooms/way-old` | stadium, tunnel, stairs, turnstile, matchday, stand | any | every club | 7740 | 172 | 8.1 · 6.48 · 11.72 | roomKit |
-| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +195 |
+| `rush/models/home` | room, home, furniture | any | every club | 3436 | 285 | 8.99 · 2.64 · 6.09 | page, CityMap, HoodHost +196 |
 
 ## Grounds
 

@@ -15988,6 +15988,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.o.reach.school`: “To the school gate”
 - `story.o.reach.station`: “To the travel hub”
 - `story.o.talk.barry`: “Over to the man with the kit bag”
+- `story.o.talk.cast`: “A word with [who]”
 - `story.o.talk.coach`: “Over to the coach”
 - `story.o.talk.dad`: “Talk to Dad”
 - `story.o.talk.kiosk`: “Ask at Rafi’s kiosk”

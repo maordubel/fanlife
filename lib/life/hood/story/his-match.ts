@@ -8,5 +8,3 @@ export const HIS_MATCH: readonly string[] = ['md20-bench', 'md21-first-touch', '
 type V = {x: number; z: number}
 /** who is there, and where round the middle of the pitch they stand (metres): the friend on it, the coach on his line, the bag in the corner */
 export const ON_THE_GRASS: Readonly<Record<string, V>> = {mate: {x: -3.2, z: 2.6}, coach: {x: 4.2, z: -2.4}, barry: {x: 4.4, z: 2.8}}
-/** who really says a line the chapter wrote for one of the street's four: the man who gave him the chapter */
-export const saysIt = (mission: string, who: string, giver: string, by: string): string | null => (HIS_MATCH.includes(mission) && who === giver && by !== giver ? by : null)
