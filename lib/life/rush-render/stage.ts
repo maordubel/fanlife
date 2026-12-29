@@ -3728,6 +3728,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       farAt.set(1e9, 0, 0); for (let i = 0; first && picCap && i < 16 && !stop(); i++) { aim(0.1); await nextFrame() }
       // (and the lens has come to rest by then: what it shows from there goes up in portions too, before the picture is drawn whole)
       if (first && picCap && !stop()) { await sendStreet(stop); if (!stop()) await lay.lay(null, stop) }
+      // a phone that took the card in these last portions is waited for here as well (reports of 29.12.2026: taken 15.7 s into the
+      // loading, and the loading card went 3 ms later over a street with no card under it; the page was closed while it was built again)
+      if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
       if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
         for (const till = performance.now() + STANDS_MS; !stop() && performance.now() < till;) await nextFrame()
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }

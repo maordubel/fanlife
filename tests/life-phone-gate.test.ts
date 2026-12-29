@@ -21,4 +21,8 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(ci).toMatch(/run: npm run life:phone-gate/); expect(ci).toMatch(/needs: \[[^\]]*\bphone\b[^\]]*\]/)
     expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).not.toMatch(/continue-on-error|\n    if:/)
   })
+  it('refuses a loading card that goes while the graphics card is away', () => {
+    expect(judge(run({wasLost: true, lost: 1, held: 90, early: true}))).toHaveLength(1)
+    expect(judge(run({wasLost: true, lost: 1, held: 90, early: false, loading: true}))).toHaveLength(0)
+  })
 })
