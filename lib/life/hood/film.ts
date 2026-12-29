@@ -17,7 +17,8 @@ import {FIRST_FILMS, FIRST_FILM_IDS, type FirstFilmId} from './firsts'
 import {castEntry} from './castBook'
 import {TURN_SHOTS, TURN_FILM_IDS, type TurnFilmId} from './turns'
 import {isMood, MOOD_FILMS, type FilmLips, type MoodFilmId, type MoodNow} from './mood'
-import {ANSWER_FILMS, ANSWER_IDS, type AnswerFilmId} from './answers'
+import {ANSWER_FILMS, ANSWER_IDS, answersTo, type AnswerFilmId} from './answers'
+import {isFamily} from './family-turns'
 import {WON_FILMS, WON_FILM_IDS, type FilmThing, type Won, type WonFilmId} from './triumph'
 import type {MusicTrack} from './music'
 import {paperCues, paperLength, paperTurn, DIVE} from './paper/engine'
@@ -755,9 +756,20 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
 
 /** the whole of a turn and of each of its answers is in the open: the lens, everybody in it, and the air between them (a stall's own
  *  wall stood in front of him at the kiosk, 29.12.2026) */
-export function filmSees(id: TurnFilmId, w: FilmWorld, open: (x: number, z: number) => boolean): boolean {
-  return ([id, ...ANSWER_IDS.filter(a => a.startsWith(`${id}/`))] as FilmId[]).every(f => { const L = filmLength(f), n = Math.ceil(L / 0.45)
-    return Array.from({length: n + 1}, (_, i) => filmFrame(f, (L * i) / n, w)).every(p => open(p.cam.x, p.cam.z) && [p.hero, ...p.cast].every((b, i) => open(b.x, b.z) && (i > 1 || [0.25, 0.5, 0.75].every(q => open(mix(p.cam.x, b.x, q), mix(p.cam.z, b.z, q)))))) })
+export function filmSees(id: TurnFilmId, w: FilmWorld, open: (x: number, z: number) => boolean, /** where the lens and the air may be, when that is more than where a body may (a chair is under it, at home) */ air = open): boolean {
+  return ([id, ...answersTo(id)] as FilmId[]).every(f => { const L = filmLength(f), n = Math.ceil(L / 0.45)
+    for (let i = 0; i <= n; i++) { const p = filmFrame(f, (L * i) / n, w); if (!air(p.cam.x, p.cam.z)) return false
+      if (![p.hero, ...p.cast].every((b, j) => open(b.x, b.z) && (j > 1 || [0.25, 0.5, 0.75].every(q => air(mix(p.cam.x, b.x, q), mix(p.cam.z, b.z, q)))))) return false }
+    return true })
+}
+/** in his own flat only the one it is about is there */
+export const nobodyElse = (id: TurnFilmId): string[] => { const g = geoOf({hero: {x: 0, z: 0}, who: {x: 0, z: 3}, toward: {x: 10, z: 0}} as FilmWorld); return (FILMS[id].shots[0]!.at(0, g).more ?? []).map(c => c.who).filter((q): q is string => !!q) }
+/** the people about, in a turn filmed from a row, are as many as there is ground for: whoever would stand in a wall is not there */
+export function filmAbsent(id: TurnFilmId, w: FilmWorld, open: (x: number, z: number) => boolean): string[] {
+  if (!isFamily(id)) return []
+  const out = new Set<string>(), L = filmLength(id), n = Math.ceil(L / 0.4)
+  for (let i = 0; i <= n; i++) for (const c of filmFrame(id, (L * i) / n, w).cast) if (c.who !== FILMS[id].with && !open(c.x, c.z)) out.add(c.who)
+  return [...out]
 }
 /** where a film leaves his body when it hands him back (null: where it found him) */
 export function filmEnds(id: FilmId, w: FilmWorld): {x: number; z: number; face: number} | null {

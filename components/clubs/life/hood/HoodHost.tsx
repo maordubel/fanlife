@@ -31,6 +31,9 @@ import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, str
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
 import {answerFilm} from '@/lib/life/hood/answers'
+import {atHome, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
+import {saysOf} from '@/lib/life/hood/family-says'
+import type {Say} from './FilmSay'
 import {inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
 import {STAND_WITH, askSpot} from '@/lib/life/hood/stand-turns'
 import {guideFlag, guideNext, type GuideId} from '@/lib/life/hood/guide-first'
@@ -204,7 +207,7 @@ import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turn
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, WON_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
-import {filmSees, turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {filmAbsent, filmSees, nobodyElse, turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -1502,6 +1505,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     leadRead.current = filmLength(id) - filmShots(id).at(-1)!.dur + runMs(beatsOf(giver, saidOnly(w(won.line))), b => b.text ?? '') / 1000 + 0.5
     afterFilm.current = then; startFilm()
   }, [level, startFilm, setPlay, w])
+  const saysRef = useRef<{key: string; says: readonly Say[]} | null>(null)
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void) => {
     const run = runRef.current!, id = TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
@@ -1529,8 +1533,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       leadRead.current = filmLength(id) - last.dur + runMs(beatsOf('n', w(last.caption!)), b => b.text ?? '') / 1000 + 0.5
       afterFilm.current = () => then(true); startFilm(); return
     }
+    // (Dad is not at the ground, nor in the street, once his seat is empty: he listens at home; and a stranger does not stand in the flat)
+    const fam = isFamily(id)
     // (his own flat is no part of the street, though a body may stand in both: a boy of the street stood inside the wall, 28.12.2026)
     const home = level.hood?.home, inside = (x: number, z: number) => !!home && roomAt(home, x, z) !== null, at = inside(here.x, here.z)
+    if (fam && (at ? !atHome(id!, m.place) : filmWith(id!) === 'dad' && playRef.current.state.done.includes('the-empty-seat'))) { then(false); return }
     const ground = (x: number, z: number) => openGround(level, x, z) && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))
     // (and nobody of the street, and no table of it, stands between the lens and them. Where he stands may be a doorway: then
     // it is a few steps from it, on ground he could have walked to; and where nothing is clear, the ground will do)
@@ -1542,12 +1549,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (set) near.sort((p, q) => off(p) - off(q))
     const age = playRef.current.state.age, upright = window.innerWidth < window.innerHeight * 0.8, standing: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(age).height, v: 0}
     let spot = here, room: ReturnType<typeof turnRoom> = null
-    if (id && filmCan() && TURN_HOME.includes(id) === at) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen, r => filmSees(id, {hero: q, who: r.at, toward: r.toward, won: standing, tall: upright, small: age < 12}, (x, z) => openGround(level, x, z))); if (room) { spot = q; break } } if (room) break }
+    const air = at ? inside : (x: number, z: number) => openGround(level, x, z), worldAt = (q: {x: number; z: number}, r: NonNullable<typeof room>): FilmWorld => ({hero: q, who: r.at, toward: r.toward, won: standing, tall: upright, small: age < 12, ...(st0 && inStand(st0, q.x, q.z) ? {floor: st0.floor} : {})})
+    if (id && filmCan() && (fam || TURN_HOME.includes(id) === at)) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen, r => { const f = worldAt(q, r); return filmSees(id, fam ? {...f, absent: at ? nobodyElse(id) : filmAbsent(id, f, ground)} : f, fam && at ? ground : (x, z) => openGround(level, x, z), air) }); if (room) { spot = q; break } } if (room) break }
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
-    filmRef.current = {id, t: 0, world: {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined, at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
-    leadRead.current = filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
+    filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(st0 && inStand(st0, spot.x, spot.z) ? {floor: st0.floor} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+    leadRead.current = saidWhole(id) ? runMs(saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm, w])
   /** a turn: seen first, then only the answers are left; else told and asked */
@@ -3891,7 +3899,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   function wd(k: string, extra: Record<string, string> = {}): string { return w(k, {...FARES, ...extra}) }
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   /** who says this line of a turn's own scene: as it is staged, not whoever gave the mission (28.12.2026: the commentary came out of Dad's mouth) */
-  function turnVoice(caption: string | null | undefined) { const film = filmRef.current?.id, m = Object.keys(TURN_FILMS).find(k => TURN_FILMS[k] === film), b = m ? beatSaid(m, caption) : null, who = (b?.who === 'them' ? TURN_SHOTS[film as TurnFilmId].with ?? (g => (g ? byOf(g) : undefined))(missionById(m!)) : b?.who) ?? 'n', told = !b || who === 'n' || who === 'hero' || who === 'crowd' || who === 'radio' || b.as === 'aside'
+  /** the line of a turn that is not staged, breath by breath: what is quoted is said by the one it is about, the rest is told */
+  function turnSays(caption: string) { const film = filmRef.current!.id, with0 = TURN_SHOTS[film as TurnFilmId].with, who = with0 && !with0.includes(':') && with0 !== 'steward' && with0 !== 'kid' ? with0 : null, key = `${film}|${screenLang()}`
+    if (saysRef.current?.key !== key) saysRef.current = {key, says: saysOf(w(caption), with0 ?? 'crowd').map(b => b.who === 'n' ? {...b, name: null, face: null, ink: 'other' as const} : {...b, ...(with0 ? {} : {as: 'phone' as const}), name: (who && voiceName(who)) || null, face: who ? voiceFace(who) : null, ink: who && ourSide(who) ? 'side' as const : 'other' as const})}
+    return saysRef.current.says }
+  function turnVoice(caption: string | null | undefined) { if (caption && saidWhole(filmRef.current?.id ?? '')) return {who: 'n', name: null, face: null, ink: 'other' as const, says: turnSays(caption)}
+    const film = filmRef.current?.id, m = Object.keys(TURN_FILMS).find(k => TURN_FILMS[k] === film), b = m ? beatSaid(m, caption) : null, who = (b?.who === 'them' ? TURN_SHOTS[film as TurnFilmId].with ?? (g => (g ? byOf(g) : undefined))(missionById(m!)) : b?.who) ?? 'n', told = !b || who === 'n' || who === 'hero' || who === 'crowd' || who === 'radio' || b.as === 'aside'
     return {who, as: b?.as ?? ('aside' as const), name: told ? null : voiceName(who) || null, face: told ? null : voiceFace(who), ink: who === 'hero' ? 'hero' as const : ourSide(who) ? 'side' as const : 'other' as const} }
   function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }
   function voiceFace(who: string): string | null { return who === 'crowd' || who === 'radio' || who === 'n' ? null : speakerFace(who) }

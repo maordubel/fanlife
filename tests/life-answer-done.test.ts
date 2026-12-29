@@ -2,11 +2,12 @@ import {describe, expect, it} from 'vitest'
 import {ANSWER_FILMS, ANSWER_IDS, answerFilm} from '@/lib/life/hood/answers'
 import {TURN_FILMS, TURN_FILM_IDS, TURN_SHOTS, type TurnFilmId} from '@/lib/life/hood/turns'
 import {filmEnds, filmFrame, filmLength, filmLive, turnHeld, type FilmFrame, type FilmWorld} from '@/lib/life/hood/film'
+import {familyLeaves} from '@/lib/life/hood/family-turns'
 import {TURN_ACTS} from '@/lib/life/hood/story/call'
 import {missionById} from '@/lib/life/hood/story'
 
 const world = (tall: number): FilmWorld => ({hero: {x: 0, z: 0}, who: {x: 0, z: 3}, toward: {x: 10, z: 0}, small: tall < 1.5, tall: true, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', v: 0, tall}})
-const turnOf = (id: string): TurnFilmId => TURN_FILM_IDS.find(t => id.startsWith(`${t}/`))!
+const TURN_OF = new Map(ANSWER_IDS.map(id => [id as string, TURN_FILM_IDS.find(t => id.startsWith(`${t}/`))!])), turnOf = (id: string): TurnFilmId => TURN_OF.get(id)!
 
 /** he has left the picture, and that is the answer */
 const GOES = ['turn-lace/go', 'turn-window/tell-dad', 'turn-wire/save-it']
@@ -41,7 +42,7 @@ describe('LIFE · the answer is done (answers.ts)', () => {
     const across = (f: FilmFrame, p: {x: number; z: number}): number => { const d = Math.atan2(f.cam.lx - f.cam.x, f.cam.lz - f.cam.z), a = Math.atan2(p.x - f.cam.x, p.z - f.cam.z) - d; return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) > 1.5 ? 9 : Math.abs(Math.tan(a)) / (Math.tan((f.cam.fov * Math.PI) / 360) * (390 / 844)) }
     const out: string[] = []
     for (const tall of [1.16, 1.5, 1.78]) for (const id of ANSWER_IDS) { const f = filmFrame(id, filmLength(id) - 0.05, world(tall), 0), w = ANSWER_FILMS[id].with, o = w ? f.cast.find(c => c.who === w || c.who === 'mate' || c.who === 'dad') : null
-      const h = across(f, f.hero), q = o ? across(f, o) : 0; if ((h > 1.75 && !GOES.includes(id)) || (q > 1 && !ALONE.includes(id))) out.push(`${id} ${tall} ${h.toFixed(2)} ${q.toFixed(2)}`) }
+      const h = across(f, f.hero), q = o ? across(f, o) : 0; const left = familyLeaves(id); if ((h > 1.75 && !GOES.includes(id)) || (q > 1 && !left && !ALONE.includes(id))) out.push(`${id} ${tall} ${h.toFixed(2)} ${q.toFixed(2)}`) }
     expect(out).toEqual([])
   })
 })

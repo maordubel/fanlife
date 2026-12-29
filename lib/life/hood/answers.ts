@@ -5,11 +5,12 @@
  * shot, from where everybody stands, by the lens that was already there; no words, he has just read them. Pure.
  */
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
+import {FAMILY_ANSWERS, type FamilyAnswerId} from './family-turns'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {along, BIG, clapping, points, runAt, viewer, OLD_A, SONG_ROW, scarfUp, placed, behind, beside, besideTall, chestOf, facing, handBy, hatAt, hatOn, headOf, holds, hop, hush, MAN, sip, strayAt, tugging} from './stand-turns'
 import {ASKER, AT_FOOT, COACH_BENCH, COACH_LINE, FAR_BOY, HIS_BALL, KITMAN, PASSER, ballAt, eye, folder, hand, shirtHeld, spot, turned, writes} from './team-turns'
 import {AT_HIS, CRATE, DAD_GOES, GOAL, KEEPS_ORDER, SELLER, coinAt, crateAt, inPalm, rushes, showsIt, LAUGHER, MUM_BY, PAL, RAFI, boxAt, boxHeld, caller, coats, crowdOf, emptyHands, hatWay, hatful, keeper, laugher, lookers, outside, pal, palmful, paper, paperUp} from './young-turns'
-import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILM_IDS, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
+import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing?: ReturnType<Shot['at']>['thing']}
@@ -605,13 +606,20 @@ const SHOTS = {
     return {cam: swing(p.cam, {x: q.x, y: 1.3 * T, z: q.z, lx: l.x, ly: 1.2, lz: l.z, fov: g.tall ? 60 : 45}, k / 0.55), thing: {id: 'megaphone', up: 0, at: h, turn: 0}, hero: does(p.hero, {mood: 'worried', speed: go > 0.02 && go < 0.98 ? 2.4 : 0, speak: k > 0.36 && k < 0.52 ? 0.8 : 0, look: at3(M, 1.6), handR: k > 0.36 && k < 0.75 ? hand(M, faceTo(M, at), 0.2, 0.12, 1.02) : null, grip: 0.7}, {...at, face: round(p.hero.face, f, ease(k / 0.2))}), other: {...DAD_GOES(g, 7 + 2.8 * k), face: up > 0.8 ? faceTo(DAD_GOES(g, 9), g.H) : p.other.face, pose: {...p.other.pose, speed: 0}},
       more: rushes(g, 7 + 2.8 * k).map(m => (m.who === 'steward' ? {...m, face: round(faceTo(M, at), faceTo(M, spot(g, 6, -1)), up), pose: {...m.pose, look: up > 0.5 ? at3(spot(g, 6, -1), 1.6) : at3(at, 0.9 * T), bend: 0.18 * go * (1 - up), speak: up > 0.8 ? 0.9 : 0, handR: h, grip: 0.8}} : m))} }, {open: true, marks: [{at: 1.95, cue: 'static'}]}),
 } satisfies Readonly<Record<string, Shot>>
-export type AnswerFilmId = keyof typeof SHOTS
+export type AnswerFilmId = keyof typeof SHOTS | FamilyAnswerId
 function mix2(a: V, b: V, k: number): V { return {x: mix(a.x, b.x, k), z: mix(a.z, b.z, k)} }
 
-export const ANSWER_IDS = Object.keys(SHOTS) as AnswerFilmId[]
-export const ANSWER_FILMS = Object.fromEntries(ANSWER_IDS.map(id => { const turn = TURN_FILM_IDS.find(t => id.startsWith(`${t}/`))!
+const ALL_SHOTS: Readonly<Record<AnswerFilmId, Shot>> = {...SHOTS, ...FAMILY_ANSWERS}
+export const ANSWER_IDS = Object.keys(ALL_SHOTS) as AnswerFilmId[]
+/** the turn an answer belongs to */
+export const turnOfAnswer = (id: string): TurnFilmId => id.slice(0, id.indexOf('/')) as TurnFilmId
+export const ANSWER_FILMS = Object.fromEntries(ANSWER_IDS.map(id => [id, {with: TURN_SHOTS[turnOfAnswer(id)].with, after: null, shots: [ALL_SHOTS[id]],
   // (what he walked in it he has walked: the street takes him where the picture left him)
-  return [id, {with: TURN_SHOTS[turn].with, after: null, shots: [SHOTS[id]], ends: (g: Geo) => { const h = SHOTS[id].at(1, g).hero; return {x: h.x, z: h.z, face: h.face} }} satisfies Film] })) as Record<AnswerFilmId, Film>
+  ends: (g: Geo) => { const h = ALL_SHOTS[id].at(1, g).hero; return {x: h.x, z: h.z, face: h.face} }} satisfies Film])) as Record<AnswerFilmId, Film>
+const BY_TURN = new Map<string, AnswerFilmId[]>()
+for (const id of ANSWER_IDS) { const t = turnOfAnswer(id), l = BY_TURN.get(t); if (l) l.push(id); else BY_TURN.set(t, [id]) }
+/** every answer that has a picture, of one turn */
+export const answersTo = (turn: string): readonly AnswerFilmId[] => BY_TURN.get(turn) ?? []
 /** the picture of an answer to a mission's turn (`story:answer:<choice>`), if it has one */
 export function answerFilm(mission: string | null | undefined, effect: string | null | undefined): AnswerFilmId | null {
   const m = /^story:answer:(.+)$/.exec(effect ?? ''), t = mission ? TURN_FILMS[mission] : undefined, id = m && t ? `${t}/${m[1]}` : null
