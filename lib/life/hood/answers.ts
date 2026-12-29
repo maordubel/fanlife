@@ -551,7 +551,7 @@ const SHOTS = {
 
   /* the man on the paper */
   // one step, and he takes the paper down from between them
-  'turn-laugh/stand-by-him': done('turn-laugh', 2.5, (p, k, g) => { const T = tallOf(g), step = ease((k - 0.06) / 0.3), down = ease((k - 0.42) / 0.26), at = spot(g, 0.42 * step, 0), up = mix(0.75, -0.35, down), c = paperUp(g, up)
+  'turn-laugh/stand-by-him': done('turn-laugh', 2.5, (p, k, g) => { const T = tallOf(g), step = ease((k - 0.06) / 0.3), down = ease((k - 0.42) / 0.26), at = spot(g, 0.42 * step, 0), up = mix(0.75, 0, down), c = paperUp(g, up)
     return {thing: paper(g, up), cam: swing(p.cam, eye(g, 1.0, 0.66, 1.04, LAUGHER(g), 0.84 * T, 58), k / 0.55), hero: does(p.hero, {mood: 'neutral', bend: 0, speed: k > 0.06 && k < 0.34 ? 0.9 : 0, look: at3(LAUGHER(g), 0.93 * T), handR: step > 0.6 ? {x: c.x, y: c.y + 0.1, z: c.z} : null, grip: 0.7}, {...at, face: faceTo(at, LAUGHER(g))}),
       more: [does(laugher(g, up), {mood: k > 0.4 ? 'worried' : 'surprised', joy: 0, look: k > 0.5 ? at3(at, 0.93 * T) : c}), ...lookers(g, 1, 'surprised')]} }, {marks: [{at: 1.15, cue: 'page'}]}),
   // on the one hand, and on the other

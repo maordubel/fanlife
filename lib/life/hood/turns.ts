@@ -336,7 +336,7 @@ export const TURN_SHOTS: Readonly<Record<TurnFilmId, Film>> = {
  */
 /** where the lens stands at home (ahead of him, to its side), and it sees them past the chairs: nothing stands on the line between */
 const HOME_LENS: readonly (readonly [number, number])[] = [[0.1, 1.5], [-1, 1.3]]
-export function turnRoom(id: StreetTurnId, hero: V, heading: number, stands: (x: number, z: number) => boolean, /** a first choice of ground: where nothing of the room is in the picture's way */ seen = false): {at: V; toward: V} | null {
+export function turnRoom(id: StreetTurnId, hero: V, heading: number, stands: (x: number, z: number) => boolean, /** a first choice of ground: where nothing of the room is in the picture's way */ seen = false, /** out of doors: every picture of it is open from its lens to who is in it (film.ts → filmSees) */ sees?: (r: {at: V; toward: V}) => boolean): {at: V; toward: V} | null {
   const need = TURN_ROOM[id], all = (o: V, u: V, n: readonly number[]) => n.every(q => { const p = add(o, u, q); return stands(p.x, p.z) })
   for (const turn of [0, 0.5, -0.5, 1, -1, 1.6, -1.6, 2.3, -2.3, Math.PI]) {
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}
@@ -353,7 +353,8 @@ export function turnRoom(id: StreetTurnId, hero: V, heading: number, stands: (x:
         'turn-jam': () => over() && all(hero, a, [-1.6, -0.8, 0.8, 1.6]) && all(add(hero, d, 1.6), a, [-1.6, 1.6]),
         'turn-loaf': () => over() && all(hero, a, [0.8, 1.5]), 'turn-news': () => over() && all(hero, a, [0.8, 1.5]), 'turn-hook': () => over() && all(hero, a, [0.8, 1.5]), 'turn-swap': over, 'turn-sheet': over, 'turn-box': over, 'turn-bank': () => over() && all(add(hero, d, 0.5), a, [-0.95, -1.3, 0.8, 1.7]), 'turn-size': () => over() && all(add(hero, d, 0.95), a, [0.62]) && all(add(hero, d, 0.3), a, [-0.7, -1.05]) && all(add(hero, d, -1), a, [-0.85, -1.15]) && all(add(hero, d, -2.2), a, [-0.9]), 'turn-lost': () => over() && all(add(hero, d, 2), a, [-1, 1]) && all(hero, a, [-1, 0.8, 1.3]) && all(add(hero, d, 4), a, [-0.8, 0.8]), 'turn-coats': () => over() && all(add(hero, d, 2), a, [-1.6, -0.8, 0.7]) && all(add(hero, d, 3.3), a, [-1, 1]), 'turn-laugh': () => over() && all(add(hero, d, 0.72), a, [0.7, 1.4]) && all(add(hero, d, 2.3), a, [-0.6, 0.6]), 'turn-hatful': () => over() && all(add(hero, d, 1.6), a, [-0.5, 0.4]) && all(add(hero, d, 2.9), a, [-0.75, 0.35]), 'turn-last': () => over() && all(add(hero, d, 0.95), a, [0.6, 0.95]) && all(add(hero, d, 1.5), a, [0.1]) && all(add(hero, d, 3.1), a, [0.95]), 'turn-gold': () => beside() && all(add(hero, d, 0.66), a, [0.4, 0.8, 1.6]), 'turn-wire': () => over() && all(add(hero, d, 1.1), a, [0.7]) && all(hero, a, [0.8, 1.5]) && all(add(hero, d, 1.45), a, [-0.3]), 'turn-queue': () => over() && all(hero, a, [-0.6, 0.6, 1.2]) && all(add(hero, d, 1.1), a, [-0.5, 0.5]) && all(add(hero, d, 1.8), a, [-0.45, 0.45])}
       const past = () => HOME_LENS.every(([u, s]) => [0.2, 0.4, 0.6, 0.8, 1].every(k => { const p = add(add(hero, d, mix(0.5, u, k)), a, s * k); return stands(p.x, p.z) }))
-      if ((fits[id] ?? over)() && (!seen || !TURN_HOME.includes(id) || past())) return {at: add(hero, d, 3), toward: add(hero, a, 10)} }
+      const room = {at: add(hero, d, 3), toward: add(hero, a, 10)}
+      if ((fits[id] ?? over)() && (!seen || (TURN_HOME.includes(id) ? past() : !sees || sees(room)))) return room }
   }
   return null
 }

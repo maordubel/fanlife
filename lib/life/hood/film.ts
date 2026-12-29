@@ -753,6 +753,12 @@ export function filmFrame(id: FilmId, t: number, w: FilmWorld, prevShot = -1): F
   return {...(isBridge(id) && !s.street && !s.glide ? {span: i !== prevShot && !w.still ? [f.cam, shotAt(0.5).cam, shotAt(1).cam] : [f.cam]} : {}), sec, street: s.street, glide: s.glide, ...(s.glide && i !== prevShot && !w.still ? {sky: [shotAt(0.5).cam, shotAt(1).cam].reduce((x, y) => (y.ly - y.y > x.ly - x.y ? y : x))} : {}), flood: s.flood?.(w.still ? 0.5 : k), air: s.air, roar, empty: s.empty, open: s.open, fx: s.fx ?? null, id, shot: i, cut: i !== prevShot, k, cam: f.cam, hero: held(f.hero), cast: [...(w.listening || film.with === null ? [] : [{...held(f.other), who: (own(film.with) ? null : w.by) ?? film.with}]), ...(f.more ?? []).filter(m => !m.who || !w.absent?.includes(m.who)).map(m => ({...held(m), who: m.who}))], thing: f.thing ?? null, mood: f.mood ?? null, lips: f.lips, shirtOn: f.shirtOn, glow: f.glow, lens: s.lens, mark: s.mark, clock: typeof s.clock === 'function' ? s.clock(k, geo) : s.clock, caption: (s.captionBy ? s.captionBy(geo) : s.caption) ?? null, insert: s.insert ?? null, done: t >= total, prop: f.prop ?? null, scarf: f.scarf, kidScarf: f.kidScarf}
 }
 
+/** the whole of a turn and of each of its answers is in the open: the lens, everybody in it, and the air between them (a stall's own
+ *  wall stood in front of him at the kiosk, 29.12.2026) */
+export function filmSees(id: TurnFilmId, w: FilmWorld, open: (x: number, z: number) => boolean): boolean {
+  return ([id, ...ANSWER_IDS.filter(a => a.startsWith(`${id}/`))] as FilmId[]).every(f => { const L = filmLength(f), n = Math.ceil(L / 0.45)
+    return Array.from({length: n + 1}, (_, i) => filmFrame(f, (L * i) / n, w)).every(p => open(p.cam.x, p.cam.z) && [p.hero, ...p.cast].every((b, i) => open(b.x, b.z) && (i > 1 || [0.25, 0.5, 0.75].every(q => open(mix(p.cam.x, b.x, q), mix(p.cam.z, b.z, q)))))) })
+}
 /** where a film leaves his body when it hands him back (null: where it found him) */
 export function filmEnds(id: FilmId, w: FilmWorld): {x: number; z: number; face: number} | null {
   const f = FILMS[id].ends; if (!f || w.stay) return null

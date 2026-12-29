@@ -204,7 +204,7 @@ import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turn
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, WON_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
-import {turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
+import {filmSees, turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
 import {MISSIONS} from '@/lib/life/hood/story'
@@ -1536,8 +1536,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the wire belongs to the set: they stand by it, and Dad is the one over it
     const set = id === 'turn-wire' && at && home ? radioIn(home) : null, off = (q: {x: number; z: number}) => Math.abs(Math.hypot(set!.x - q.x, set!.z - q.z) - 2)
     if (set) near.sort((p, q) => off(p) - off(q))
+    const age = playRef.current.state.age, upright = window.innerWidth < window.innerHeight * 0.8, standing: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(age).height, v: 0}
     let spot = here, room: ReturnType<typeof turnRoom> = null
-    if (id && filmCan() && TURN_HOME.includes(id) === at) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen); if (room) { spot = q; break } } if (room) break }
+    if (id && filmCan() && TURN_HOME.includes(id) === at) for (const [stands, seen] of [[clear, true], [clear, false], [ground, false]] as const) { for (const q of near) { room = turnRoom(id, q, set ? Math.atan2(set.x - q.x, set.z - q.z) : run.sim.heading, stands, seen, r => filmSees(id, {hero: q, who: r.at, toward: r.toward, won: standing, tall: upright, small: age < 12}, (x, z) => openGround(level, x, z))); if (room) { spot = q; break } } if (room) break }
     if (!id || !room) { then(false); return }
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
