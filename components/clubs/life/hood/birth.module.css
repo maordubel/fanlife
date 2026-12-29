@@ -1,0 +1,18 @@
+/* LIFE · the opening film's glass (BirthGlass.tsx): words on the picture itself, no panel under them; the shade behind them is their own */
+.glass { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--lg-cream); }
+.grade, .grain, .dark { position: absolute; inset: 0; }
+.dark { background: var(--life-scene-black); }
+.grade[data-grade='gold'] { background: radial-gradient(ellipse at 55% 42%, transparent 38%, color-mix(in srgb, var(--life-scene-black) 72%, transparent) 104%); backdrop-filter: sepia(.2) saturate(1.12) contrast(1.07); }
+.grade[data-grade='day'] { background: radial-gradient(ellipse at 50% 46%, transparent 56%, color-mix(in srgb, var(--life-scene-black) 40%, transparent) 108%); backdrop-filter: saturate(.86) contrast(1.05); }
+.grade[data-grade='night'] { background: radial-gradient(ellipse at 50% 46%, transparent 48%, color-mix(in srgb, var(--life-scene-black) 66%, transparent) 106%); backdrop-filter: saturate(1.08) contrast(1.08); }
+.grain { opacity: .09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.title { position: absolute; inset-inline: 0; margin: 0 auto; inline-size: fit-content; max-inline-size: min(100% - 40px, 46rem); text-align: center; text-wrap: balance; text-shadow: 0 2px 18px color-mix(in srgb, var(--life-scene-black) 80%, transparent), 0 1px 3px color-mix(in srgb, var(--life-scene-black) 70%, transparent); }
+.title[data-as='huge'] { inset-block-start: 24%; max-inline-size: none; white-space: nowrap; font: var(--fw-head) min(24vmax, 18rem, calc(150vw / var(--n, 6)))/.86 var(--lg-head); color: color-mix(in srgb, var(--life-club, var(--lg-cream)) 74%, var(--lg-cream)); transform: rotate(4deg) translateY(calc(var(--in) * -18%)); text-shadow: none; }
+.title[data-as='year'] { inset-block-start: 40%; font: var(--fw-head) clamp(4.5rem, 17vmin, 11rem)/1 var(--lg-head); font-variant-numeric: lining-nums; letter-spacing: var(--ls-tight); transform: rotate(-7deg) scale(calc(1 + var(--in) * .22)); }
+.title[data-as='line'], .title[data-as='top'], .title[data-as='centre'] { font: var(--fw-strong) clamp(1.6rem, 5.6vmin, 3.3rem)/1.28 'Frank Ruhl Libre', var(--lg-body); }
+.title[data-as='line'] { inset-block-end: calc(12% + var(--lg-safe-b, 0px)); }
+.title[data-as='top'] { inset-block-start: calc(13% + var(--lg-safe-t, 0px)); }
+.title[data-as='centre'] { inset-block-start: 44%; font-size: clamp(1.8rem, 6.4vmin, 3.8rem); }
+.title[data-k='five'] { inset-block-start: 15%; }
+@media (orientation: portrait) { .title[data-as='line'] { inset-block-end: calc(17% + var(--lg-safe-b, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .title { transform: none; } }

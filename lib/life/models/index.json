@@ -2165,6 +2165,7 @@
     "lib/life/rush-render/acts/throng.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/acts/wind.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/city.ts",
     "lib/life/rush-render/hood.ts",
     "lib/life/rush-render/life.ts",
@@ -2208,6 +2209,7 @@
     "lib/life/rush-render/acts/hush.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/wind.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/hallBowl.ts",
@@ -2722,6 +2724,7 @@
     "lib/life/hood/story/script/chapters.ts",
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/bloomfieldAsset.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",
     "lib/life/types.ts",
@@ -3125,6 +3128,7 @@
     "lib/life/hood/story/script/chapters.ts",
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/bloomfieldAsset.ts",
     "lib/life/rush-render/look/bloomfieldOld.ts",
     "lib/life/types.ts",
@@ -3286,6 +3290,7 @@
     "lib/life/hood/strut.ts",
     "lib/life/hood/studio.ts",
     "lib/life/hood/voice.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/human/age.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
@@ -3333,6 +3338,7 @@
     "lib/life/hood/strut.ts",
     "lib/life/hood/walk.ts",
     "lib/life/rush-render/acts/level.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/human/age.ts",
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
@@ -4673,6 +4679,7 @@
     "lib/life/hood/ambient.ts",
     "lib/life/hood/looks.ts",
     "lib/life/hood/studio.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/human/castWear.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
@@ -5717,6 +5724,69 @@
    "usedIn": []
   },
   {
+   "id": "film/baby",
+   "kind": "prop",
+   "tags": [
+    "opening film",
+    "home",
+    "person",
+    "baby"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/film/baby.glb",
+   "phone": null,
+   "far": null,
+   "kb": 291,
+   "phoneKb": null,
+   "tris": 13000,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    1.01,
+    1.15,
+    0.95
+   ],
+   "source": "https://sketchfab.com/3d-models/sleeping-baby-f64d9f687a2e458883d72489adfa5fba",
+   "usedIn": [
+    "lib/life/rush-render/acts/panes.ts",
+    "lib/life/rush-render/birth.ts"
+   ]
+  },
+  {
+   "id": "film/crib",
+   "kind": "prop",
+   "tags": [
+    "opening film",
+    "home",
+    "furniture",
+    "crib"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/film/crib.glb",
+   "phone": null,
+   "far": null,
+   "kb": 155,
+   "phoneKb": null,
+   "tris": 4186,
+   "farTris": null,
+   "draws": 1,
+   "size": [
+    2,
+    1.79,
+    1.65
+   ],
+   "source": "https://sketchfab.com/3d-models/old-baby-crib-b945651a5fa841b7aef4ea4da81fcc39",
+   "usedIn": [
+    "lib/life/rush-render/birth.ts"
+   ]
+  },
+  {
    "id": "products/coach-ticket",
    "kind": "prop",
    "tags": [
@@ -6234,7 +6304,6 @@
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/handThing.ts",
     "lib/life/rush-render/human/human.ts",
-    "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/school.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/venue.ts",
@@ -6948,7 +7017,8 @@
    "source": "https://polyhaven.com/a/modern_ceiling_lamp_01",
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
-    "lib/life/rush-render/acts/panes.ts"
+    "lib/life/rush-render/acts/panes.ts",
+    "lib/life/rush-render/birth.ts"
    ]
   },
   {
@@ -7598,7 +7668,9 @@
     1.39
    ],
    "source": "https://polyhaven.com/a/dining_table",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/birth.ts"
+   ]
   },
   {
    "id": "props/display-shelves",
@@ -7685,6 +7757,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_cabinet",
    "usedIn": [
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -8725,7 +8798,8 @@
    ],
    "source": "https://polyhaven.com/a/ClassicNightstand_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/birth.ts"
    ]
   },
   {
@@ -8845,6 +8919,7 @@
    ],
    "source": "https://polyhaven.com/a/standing_picture_frame_01",
    "usedIn": [
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/homeStory.ts"
    ]
   },
@@ -10156,7 +10231,8 @@
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/birth.ts"
    ]
   },
   {
@@ -10427,6 +10503,7 @@
    "source": "https://polyhaven.com/a/WoodenChair_01",
    "usedIn": [
     "lib/life/hood/district/streetSeats.ts",
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/district.ts"
    ]
   },
@@ -12760,6 +12837,7 @@
    ],
    "source": "open model refined in Blender (scripts/life/studio/objects; content/manual/asset-provenance.json)",
    "usedIn": [
+    "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/look/fleet.ts"
    ]
   },

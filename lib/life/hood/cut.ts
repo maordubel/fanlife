@@ -24,6 +24,18 @@ export function cutDue(o: {from: P; to: CutTarget | null; busy: boolean}): boole
   return Math.hypot(o.to.x - o.from.x, o.to.z - o.from.z) >= CUT_MIN
 }
 
+/**
+ * A CHILD'S LONG ROAD IS NOT WALKED (owner, 29.12.2026: he asked for both, the near street and this). In childhood a road
+ * across the town is begun on his own feet and cut by itself once he is on his way: the picture dips and he is before the
+ * gate. From thirteen the town opens and the road is his (the tap, the bus, the bicycle).
+ */
+export const CHILD_CUT = {/** under this age */ to: 13, /** a road at least this long, m */ road: 150, /** walked, or come nearer, before the cut, m */ walked: 32} as const
+/** `from` where he stood when the step became his; `busy` a film, a ride, a card */
+export function childCutDue(o: {age: number; at: P; from: P | null; to: CutTarget | null; busy: boolean}): boolean {
+  if (o.busy || o.age >= CHILD_CUT.to || !o.from || o.to?.kind !== 'step') return false
+  return Math.hypot(o.to.x - o.at.x, o.to.z - o.at.z) >= CHILD_CUT.road && Math.hypot(o.at.x - o.from.x, o.at.z - o.from.z) >= CHILD_CUT.walked
+}
+
 /** where the cut hands him back: on the line in from where he stands, CUT_SHORT short of the target (or the nearest open
  * ground a little further out, side to side), facing it. `heading` is the sim's (atan2(dx, dz)). */
 export function cutSpot(from: P, to: P, ok: (x: number, z: number) => boolean): (P & {heading: number}) | null {

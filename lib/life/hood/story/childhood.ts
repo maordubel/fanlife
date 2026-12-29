@@ -34,7 +34,7 @@ export const CHILDHOOD: Mission[] = ([
     approaches: [
       a('crates', [get('kiosk', 'bag', 3), talk('kiosk', 'story.s.six-short.kiosk')], [{money: 6}, {bond: 'kiosk', n: 2}]),
       a('car', [talk('neighbour', 'story.s.six-short.neighbour'), get('home', 'cloth'), talk('neighbour', 'story.s.six-short.neighbour.paid')], [{money: 6}, {bond: 'neighbour', n: 2}]),
-      a('bottles', [get('corner', 'bottle', 2), get('pitch', 'bottle', 2), get('school', 'bottle', 2)], [{money: 6}, {rep: 1}]),
+      a('bottles', [get('corner', 'bottle', 2), get('home', 'bottle', 2), get('kiosk', 'bottle', 2)], [{money: 6}, {rep: 1}]),
     ],
     complication: {choices: [{id: 'dad', effects: [{bond: 'dad', n: 1}, {flag: 'story:shirt', v: 'with-dad'}]}, {id: 'owe', effects: [{flag: 'story:owes-kiosk'}, {bond: 'kiosk', n: 1}]}, {id: 'wardrobe', effects: [{flag: 'story:shirt', v: 'dads-old'}, {bond: 'dad', n: 2}]}]},
     converge: talk('kiosk', 'story.s.six-short.shirt'),
@@ -115,9 +115,9 @@ export const CHILDHOOD: Mission[] = ([
   {
     ...child, id: 'the-banner', age: 11, giver: 'mate', place: 'pitch', day: 'any', template: 'banner-march',
     approaches: [
-      a('buy-paint', [get('kiosk', 'paint', 2), get('home', 'cloth'), go('pitch')], [{money: -3}], {money: 3}),
-      a('art-room', [go('school'), get('school', 'paint', 2), get('school', 'cloth') /* the art room spares both: no second walk home for the sheet */, go('pitch')], [{rep: 1}]),
-      a('old-sheets', [talk('neighbour', 'story.s.the-banner.neighbour'), get('home', 'paint'), go('pitch')], [{bond: 'neighbour', n: 1}]),
+      a('buy-paint', [get('kiosk', 'paint', 2), get('home', 'cloth'), go('corner')], [{money: -3}], {money: 3}),
+      a('art-room', [go('school'), get('school', 'paint', 2), get('school', 'cloth') /* the art room spares both: no second walk home for the sheet */, go('corner')], [{rep: 1}]),
+      a('old-sheets', [talk('neighbour', 'story.s.the-banner.neighbour'), get('home', 'paint'), go('corner')], [{bond: 'neighbour', n: 1}]),
     ],
     complication: {choices: [{id: 'start-again', effects: [{bond: 'mate', n: 1}]}, {id: 'leave-it', effects: [{rep: 1}, {flag: 'story:banner', v: 'crooked'}]}]},
     converge: talk('mate', 'story.s.the-banner.after'),

@@ -28,6 +28,8 @@ import {streetKit} from '@/lib/life/hood/era'
 import {fittings, hem, matchNight, planter, shirt, towel} from './balconyFinish'
 import {cover, entrance, ironwork, leaf} from './streetFinish'
 import {label, shelfShade} from './wares'
+import {paperTown, priced} from '@/lib/life/paperwork'
+import {housePaper, pin, pinUp} from './housePrint'
 import {districtOf, relief, profiles} from './relief'
 import {cityOf} from '@/lib/life/hood/city'
 
@@ -170,7 +172,15 @@ const AWN: Record<TownId, [string, string][]> = {
   other: [['#6e7680', '#e2dccf']],
 }
 
-export function dressTown(x: TownCtx): Town {
+/** the Athenian periptero alone, for a real street that has a corner of its own for it (look/district.ts) */
+export function pitchPeriptero(x: TownCtx, at: {x: number; z: number}): THREE.LOD {
+  const corner: {at: {x: number; z: number}; made?: THREE.Group} = {at}; dressTown(x, corner)
+  const g = corner.made!, stand = new THREE.LOD(); stand.name = 'his-periptero'
+  g.traverse(o => { const m = o as THREE.InstancedMesh; if (m.isInstancedMesh) { m.computeBoundingSphere(); m.frustumCulled = true } })
+  // it leaves the lens where the street's small things do (district.ts cityDetail)
+  stand.position.copy(g.position); g.position.set(0, 0, 0); stand.addLevel(g, 0); stand.addLevel(new THREE.Object3D(), x.lite ? 90 : 170); return stand
+}
+export function dressTown(x: TownCtx, corner?: {at: {x: number; z: number}; made?: THREE.Group}): Town {
   const {level, lite, keep, rnd, glowTex} = x
   const district = districtOf(x.clubId)
   const row = x.row ?? townRow(CLUB_TOWN[x.clubId] ?? (x.town === 'other' ? 'eur' : x.town))
@@ -191,6 +201,8 @@ export function dressTown(x: TownCtx): Town {
   const claim = (px: number, pz: number, r: number) => { taken.push({x: px, z: pz, r}) }
   const ticks: ((t: number, dt: number, sim: {x: number; z: number}) => void)[] = []
   const shirts = ['#3b4250', '#6b6f78', '#e6e0d4', '#5a4a3e', '#2e3a4a', '#7a5a48', '#4a5a4e', '#8c8678'].map(c => ok(c))
+
+  if (corner) { corner.made = periptero(corner.at.x, corner.at.z, x.year ?? null, mulberry(71)); return {} as Town }
 
   /* ───────────── the fronts: 3D modules on the walls ───────────── */
   let frontGroup: THREE.Group | null = null
@@ -770,8 +782,8 @@ export function dressTown(x: TownCtx): Town {
   }
 
   // the periptero (Athens) on the kiosk's corner: racks of papers, a cigarette wall, the fridge, papers pegged on the side
-  if (row.kiosk === 'periptero' && level.hood) periptero(level.hood.kiosk.x, level.hood.kiosk.z)
-  function periptero(kx: number, kz: number) {
+  if (row.kiosk === 'periptero' && level.hood) periptero(level.hood.kiosk.x, level.hood.kiosk.z, level.hood.year ?? null)
+  function periptero(kx: number, kz: number, year: number | null, rnd: () => number = x.rnd) {
     const g = new THREE.Group(); g.position.set(kx, 0.17, kz); root.add(g)
     const body = ok('#5c6e66', '#5f646c')
     const box = keep(new THREE.BoxGeometry(1, 1, 1)), add = (m: THREE.Material, px: number, py: number, pz: number, sx: number, sy: number, sz: number) => { const o = new THREE.Mesh(box, m); o.position.set(px, py, pz); o.scale.set(sx, sy, sz); g.add(o); return o }
@@ -922,8 +934,13 @@ export function dressTown(x: TownCtx): Town {
       for (let k = 0; k < 16; k++) { const side = k < 8 ? 1 : -1, j = k % 8; put(pap, k, -0.6 + j * 0.2, 1.9 - (j % 2) * 0.05, side * 1.22, 0, 1, 1, 1); pap.setColorAt(k, C(['#e8e2d4', '#d8d2c4', '#ece8de', '#c8c2b4'][j % 4]!)) } pap.count = 16
     }
     const sign = new THREE.Mesh(keep(new THREE.PlaneGeometry(2.4, 0.42)), keep(new THREE.MeshBasicMaterial({map: keep(canvasTex(256, 48, c => { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); signMarks(c, 256, 48, '#efe8dc', rnd); if (district) { c.fillStyle = '#1b1e26'; c.fillRect(0, 0, 256, 48); c.strokeStyle = '#a4abae'; c.strokeRect(3, 3, 250, 42); c.font = headFont(29); c.textAlign = 'center'; c.fillStyle = '#efe8dc'; c.fillText('ΠΕΡΙΠΤΕΡΟ', 128, 35) } })), toneMapped: false}))); sign.rotation.y = Math.PI / 2; sign.position.set(district ? 1.56 : 0.97, 2.25, 0); g.add(sign)
+    /* the kiosk man's own paper (look/housePrint.ts): prices in drachmas from the canopy, his cards under the shelf, the weeklies pegged under the racks */
+    g.add(pinUp([...(priced(paperTown(row.town), year ?? 0) ? [pin('k-board', 'x+', 1.5, 1.98, 0.72, 0.5)] : []), ...(['c-coffee', 'c-seeds', 'c-leah', 'c-credit'] as const).map((id, i) => pin(id, 'x+', 1.15, 0.88, 0.85 - i * 0.56, 0.2, (i % 2 ? 1 : -1) * 0.025)),
+      ...(['m-line', 'm-wave', 'm-chips', 'm-motor'] as const).map((id, i) => pin(id, 'z-', 0.62 - i * 0.4, 1.62, -1.212, 0.44, (i % 2 ? 1 : -1) * 0.03)), ...(['d-front', 'd-sport'] as const).map((id, i) => pin(id, 'z+', -0.72 + i * 0.4, 1.6, 1.212, 0.48, (i ? 1 : -1) * 0.02)), pin('k-ices', 'z+', -0.5, 0.95, 1.212, 0.66)],
+    housePaper({town: row.town, lite, banned: x.banned, own: '#2b2e33', keep}), 'kiosk-paper', keep))
     const crates = inst(fb(0.4, 0.3, 0.3, 0, 0.15, 0), std('#6a7280', {roughness: 0.7}), 5, g); for (let k = 0; k < 5; k++) put(crates, k, -0.4 + (k % 2) * 0.1, (Math.floor(k / 2)) * 0.31, -1.55 - (k % 2) * 0.35, rnd() * 0.3); crates.count = 5
-    const gl = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffc28a').multiplyScalar(0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); gl.position.set(2.2, 0.02, 0); g.add(gl)
+    const gl = new THREE.Mesh(keep(new THREE.PlaneGeometry(6, 6).rotateX(-Math.PI / 2)), keep(new THREE.MeshBasicMaterial({map: glowTex, color: C('#ffb592').multiplyScalar(corner ? 0.24 : 0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); gl.position.set(2.2, 0.02, 0); g.add(gl)
+    gl.name = 'kiosk-pool'; return g
   }
 
   // the grocery (Tel Aviv): fruit in crates on the pavement, stacked bottle crates, the lit shop behind

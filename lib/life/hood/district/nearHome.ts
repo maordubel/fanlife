@@ -6,16 +6,17 @@
  * walked metres from the door in Tel Aviv, the court 591, the Athens school 748. The four places a childhood runs between
  * are set here instead, round his own door. Tel Aviv's court is a real one: the pitch mapped behind Tel Nordau School. The
  * others are ours by design, so they carry no real place's name. Points are in the district file's own metres.
+ * The mate waits between his door and the kiosk (29.12.2026): the first errands go one way down the street, not to both its ends.
  */
 import type {District, RoomId} from './build'
 
 type Near = Partial<Record<RoomId, {x: number; z: number; /** the mapped place that stands there */ osm?: true}>>
 export const NEAR_HOME: Readonly<Record<string, Near>> = {
-  'hapoel-tel-aviv': {kiosk: {x: 18, z: -30}, corner: {x: 2, z: 38}, pitch: {x: -18, z: 117, osm: true}},
-  panathinaikos: {kiosk: {x: 20, z: -2}, corner: {x: 20, z: -40}, pitch: {x: 7, z: 36}, school: {x: 60, z: -30}},
+  'hapoel-tel-aviv': {kiosk: {x: 18, z: -30}, corner: {x: 15, z: -14}, pitch: {x: -18, z: 117, osm: true}},
+  panathinaikos: {kiosk: {x: 20, z: -2}, corner: {x: 17, z: -14}, pitch: {x: 7, z: 36}, school: {x: 60, z: -30}},
 }
 /** the longest walk from his door to each of them, metres (held by tests/life-near-home.test.ts) */
-export const NEAR_MAX: Readonly<Partial<Record<RoomId, number>>> = {kiosk: 60, corner: 70, pitch: 130, school: 180}
+export const NEAR_MAX: Readonly<Partial<Record<RoomId, number>>> = {kiosk: 60, corner: 35, pitch: 130, school: 180}
 
 /** the district with its childhood round his door: `dx` is how far the file was moved (level.ts → centred) */
 export function nearHome(d: District, dx = 0): District {
