@@ -65,11 +65,14 @@ export const comingSec = (s: Slice, t: number): number | null => {
   return first + ((s.from - first) / LEAD) * (t < run ? Math.max(0, t) : run + 5 * (1 - Math.exp(-(t - run) / 5)))
 }
 /** the second of the match clock he is at: `t0`/`base` his place and the second he reached it at, `came` when he was through the gate */
-export function sliceSec(p: {s: Slice; came: number | null; t0: number | null; base: number}, t: number): number | null {
+export function sliceSec(p: {s: Slice; came: number | null; t0: number | null; base: number; /** the match was here when this moment was said to him: it is never seen earlier than that */ least?: number}, t: number): number | null {
   if (p.s.from === null) return null
-  const sec = p.t0 === null ? p.base > 0 ? p.base /* (he has been standing in it: next-up.ts) */ : comingSec(p.s, p.came === null ? 0 : t - p.came)! : p.base + (t - p.t0)
+  const sec = p.t0 === null ? p.base > 0 ? p.base /* (he has been standing in it: next-up.ts) */ : Math.max(p.least ?? 0, comingSec(p.s, p.came === null ? 0 : t - p.came)!) : p.base + (t - p.t0)
   return p.s.rest ? Math.min(sec, HALF + 1.5) : sec
 }
+/** the match he stands in as he says yes to its next moment, whatever way he takes it by: it goes on from the second it is at, and a whistle he has heard is not blown again */
+export const handedOn = (was: {of: string; s: Slice; came: number | null; t0: number | null; base: number; heard: number; least?: number} | null, id: string, t: number): {came: number | null; base: number; heard: number; least: number} =>
+  was?.of !== `${id}/` ? {came: null, base: 0, heard: 0, least: 0} : {came: was.came, base: was.t0 === null ? 0 : sliceSec(was, t) ?? 0, heard: was.heard, least: was.least ?? 0}
 /** how long this moment of his has lasted: from the second it is written for, so nothing is asked before it has happened */
 export const sliceAge = (p: {s: Slice; t0: number; base: number}, t: number): number => (p.s.from === null ? t - p.t0 : p.base + (t - p.t0) - p.s.from)
 /** what the grass shows at second `sec`: the game, or null when there is none on it (the warm-up, the break) */
@@ -90,9 +93,10 @@ export function matchHour(s: Slice, sec: number | null, was: number, ticks: numb
   if (sec === null || sec >= END) return ticks
   return Math.max(was, Math.min(ticks, hourAt(sec) + 1))
 }
-/** while his hands are busy (a game of this moment) the match goes on, but the whistle that is not part of this moment waits for him: nobody comes out of the last minutes after the end */
+/** while his hands are busy (a game of this moment) the match goes on as far as the second it asks him at, however long he plays, so the next moment of it is still ahead; and the whistle that is not part of this moment waits for him: nobody comes out of the last minutes after the end */
 export function busySec(s: Slice, sec: number): number {
   if (s.from === null) return sec
+  sec = Math.min(sec, s.from + s.ask)
   for (const w of [HALF, END]) if (s.from < w && s.from + s.last < w) return Math.min(sec, Math.max(s.from, w - 12))
   return sec
 }

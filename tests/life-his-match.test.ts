@@ -14,6 +14,11 @@ import {answerFilm} from '@/lib/life/hood/answers'
 import {missionStart} from '@/lib/life/hood/daylight'
 
 describe('the morning he plays himself', () => {
+  for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: a street opened again in the middle of it has all of them on the grass, though he stands there (29.12.2026)`, async () => {
+    const {lifeHood} = await import('./helpers/lifeHood').catch(() => ({lifeHood: null as never})), {startHood} = await import('@/lib/life/hood/run'), {onGrass} = await import('@/lib/life/hood/district/grass')
+    const run = startHood(lifeHood(club)), p = run.level.hood!.places.find(q => q.id === 'pitch')!; run.sim.x = p.x; run.sim.z = p.z
+    expect(onGrass(null, run, true, true, null)!.there.map(t => t.who).sort()).toEqual(['barry', 'coach', 'mate'])
+  })
   for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: one morning, whichever way he takes each of them`, () => {
     for (const way of [0, 1, 2]) for (const pick of [0, 1]) {
       let s = startAt(club, HIS_MATCH[0]!); const day = [s.week, s.day]

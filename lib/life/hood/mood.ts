@@ -151,13 +151,15 @@ export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': fi
 export const moodCutSeen = (id: MoodFilmId): string => `mood:${id}`
 /** between one and the next, days of the life */
 export const MOOD_REST = 5, MOOD_DAY = 'mood:day'
+/** a grown man's cigarette and a grown man's beer */
+const ADULTS: ReadonlySet<MoodFilmId> = new Set(['later-mavro', 'later-sunny'])
 /** which one the hours that go by now may be told over: his next, by the hour they end at; null: the light alone, as it was */
-export function moodDue(o: {flags: Readonly<Record<string, unknown>>; hours: {from: number; to: number}; /** `dayIndex` */ day: number; /** a first match, a funeral, a night that hurts: nothing is laid over those */ quiet?: boolean}): MoodFilmId | null {
+export function moodDue(o: {flags: Readonly<Record<string, unknown>>; hours: {from: number; to: number}; /** `dayIndex` */ day: number; /** a first match, a funeral, a night that hurts: nothing is laid over those */ quiet?: boolean; /** he has won something today: no cigarette and no beer comes after it, or it would look like the prize */ won?: boolean}): MoodFilmId | null {
   if (o.quiet || ahead(o.hours.from, o.hours.to) < 60) return null
   const last = o.flags[MOOD_DAY]; if (typeof last === 'number' && o.day - last < MOOD_REST) return null
   // (a match is seen by the light it goes out in, and a beer is the end of a day)
   const fits: Readonly<Record<MoodFilmId, boolean>> = {'later-mavro': o.hours.to >= 16 * 60, 'later-sunny': o.hours.to >= 17 * 60, /* daylight, for two boys and a bottle each */ 'later-leah': o.hours.from >= 9 * 60 && o.hours.to > o.hours.from && o.hours.to <= 18.5 * 60, 'later-seeds': o.hours.to >= 12 * 60, 'later-wave': o.hours.to >= 14 * 60}
-  return MOOD_IDS.find(id => fits[id] && !o.flags[moodCutSeen(id)]) ?? null
+  return MOOD_IDS.find(id => fits[id] && !(o.won && ADULTS.has(id)) && !o.flags[moodCutSeen(id)]) ?? null
 }
 /** ground for it: he and the man, and the lens beside them; which way it is, or null */
 export function moodRoom(hero: V, heading: number, stands: (x: number, z: number) => boolean): {at: V; toward: V} | null {

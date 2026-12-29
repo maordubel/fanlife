@@ -14,7 +14,7 @@ export function judge(r, limits = LIMITS) {
   if (r.wasLost && r.held !== null && r.held > limits.heldAfter) bad.push(`after the card was taken away it still holds ${r.held} MB of pictures; the limit is then ${limits.heldAfter}`)
   if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
   if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
-  if (r.films && r.films.length < 4) bad.push('the films were not all played')
+  if (r.films && r.films.length < (r.asked ?? 5)) bad.push('the films were not all played')
   for (const f of r.films ?? []) if (!f.film) bad.push(`the film "${f.name}" never opened, so it was not measured`)
   for (const e of r.errors) bad.push(`page error: ${e}`)
   return bad

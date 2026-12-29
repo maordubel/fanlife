@@ -94,8 +94,10 @@ describe('LIFE · a small moment of a matchday happens in a match', () => {
     expect(c).toBeLessThanOrEqual(18 * 60 + 43)
   })
   it('a game of his never swallows a whistle that is not part of the moment', () => {
-    expect(busySec(SLICES['md15-last-stretch']!, 400)).toBe(258); expect(busySec(SLICES['md06-run']!, 200)).toBe(123)
-    expect(busySec(SLICES['md16-whistle']!, 280)).toBe(280); expect(busySec(SLICES['md11-halftime']!, 140)).toBe(140); expect(busySec(SLICES['md09-argument']!, 300)).toBe(300)
+    // however long he plays, the match is at the second it asks him at, and never past a whistle that is not his
+    for (const [id, s] of Object.entries(SLICES)) if (s.from !== null) { expect(busySec(s, 400), id).toBeLessThanOrEqual(s.from + s.ask); if (s.from < 135 && !s.rest) expect(busySec(s, 400), id).toBeLessThan(135) }
+    expect(busySec(SLICES['md06-run']!, 200)).toBe(SLICES['md06-run']!.from! + 7)
+    expect(busySec(SLICES['md16-whistle']!, 280)).toBe(274); expect(busySec(SLICES['md11-halftime']!, 138)).toBe(138); expect(busySec(SLICES['md09-argument']!, 286)).toBe(286)
     for (const s of Object.values(SLICES)) if (s.from !== null) expect(busySec(s, s.from)).toBe(s.from)
   })
 })

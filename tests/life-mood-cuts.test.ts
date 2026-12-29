@@ -40,6 +40,8 @@ describe('LIFE · mood cuts: a small thing somebody does while the hours go by (
     // the soft drink is the daylight's: never a morning before nine, never after dark; the beer is the evening's
     expect(due([], h(15))).toBe('later-leah'); expect(due([], h(11, 6))).toBeNull(); expect(due(['later-mavro'], h(18))).toBe('later-leah'); expect(due(['later-mavro', 'later-leah'], h(16.5))).toBe('later-seeds'); expect(due(['later-mavro', 'later-leah'], h(18))).toBe('later-sunny')
     expect(due(MOOD_IDS, h(20))).toBeNull()
+    // a cigarette and a beer never come after something he won today: they are nobody's prize
+    for (const to of [16, 18, 20, 22]) expect(['later-mavro', 'later-sunny']).not.toContain(moodDue({flags: {}, hours: h(to), day, won: true})); expect(moodDue({flags: {}, hours: h(18), day, won: true})).toBe('later-leah')
   })
   it('it is played only where there is ground for him, for the lens and for the way between them', () => {
     const open = moodRoom({x: 0, z: 0}, 0, () => true)!; expect(open).toBeTruthy(); expect(Math.hypot(open.at.x, open.at.z)).toBeCloseTo(3)

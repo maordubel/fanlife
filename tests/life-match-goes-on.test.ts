@@ -3,7 +3,7 @@ vi.mock('server-only', () => ({}))
 import {accept, endDay, missionById, resolve, stepsOf} from '@/lib/life/hood/story/director'
 import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {sliceLine, sliceOf} from '@/lib/life/hood/story/job'
-import {SLICES, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
+import {busySec, handedOn, SLICES, sliceMatch, sliceSec} from '@/lib/life/hood/story/slice'
 import {focusOf, newPlay, startAt} from '@/lib/life/hood/story/play'
 import {filmCues, filmFrame, REST_WHISTLE, type FilmWorld} from '@/lib/life/hood/film'
 import type {StoryState} from '@/lib/life/hood/story/types'
@@ -69,6 +69,20 @@ describe('the next moment of a match', () => {
       expect(from).toBeLessThan(whistle); const said = sliceSec({s: k, came: 0, t0: 0, base: from}, upBreath(up))!
       expect(said).toBeGreaterThan(whistle + 1); expect(sliceSec({s: k, came: 0, t0: null, base: said}, upBreath(up) + 4)).toBe(said) }
     expect(hearsFrom({id: 'md08-goal', who: 'dad', at: 'rail'})).toBeNull()
+  })
+  it('one half-time: whatever way he says yes by, the match goes on from where it is and no whistle is blown twice (29.12.2026)', () => {
+    for (const [id, kind] of [['md16-whistle', 'end'], ['md11-halftime', 'half']] as const) { const s = SLICES[id]!, up: NextUp = {id, who: 'dad', at: 'rail'}, base = hearsFrom(up)!, was = {of: `${id}/`, s, came: 100, t0: 100, base, heard: 0}, yes = 100 + upBreath(up) + 3
+      was.heard = sliceSec(was, yes)!; const on = {s, t0: null, ...handedOn(was, id, yes)}, whistle = sliceMatch(s).events.find(e => e.kind === kind)!.t
+      expect(on.heard).toBeGreaterThan(whistle)
+      for (const t of [0, 1, 5, 14, 60]) expect(sliceSec(on, yes + t), `${id} ${t}`).toBeGreaterThanOrEqual(was.heard) }
+    // (somebody else's moment hands nothing on)
+    expect(handedOn({of: 'md08-goal/', s: SLICES['md08-goal']!, came: 1, t0: 1, base: 90, heard: 95}, 'md16-whistle', 9)).toEqual({came: null, base: 0, heard: 0, least: 0})
+  })
+  it('the next moment is never earlier in the match than the last one left it, however long he played', () => {
+    for (const [was, next] of [['md05-kickoff', 'md08-goal'], ['md04-response', 'md11-halftime'], ['md12-back', 'md07-flag'], ['md08-goal', 'md16-whistle']] as const) { const a = SLICES[was]!, b = SLICES[next]!
+      // (the game ends where it asks him, and the picture of his answer goes on from there)
+      expect(busySec(a, 1e4)).toBeLessThanOrEqual(a.from! + a.ask); const left = a.from! + a.last + 3
+      for (const t of [0, 2, 6, 20]) expect(sliceSec({s: b, came: 0, t0: null, base: 0, least: left}, t)).toBeGreaterThanOrEqual(left); expect(left, `${was} ${next}`).toBeLessThan(b.from!) }
   })
   it('the glass says how far the match has gone, never how it stands, in every language', () => {
     for (const id of [...Object.keys(SLICES).filter(x => !SLICES[x]!.kick), 'md18-way-out']) for (const at of ['rail', 'under', 'out'] as NextUp['at'][]) { const u = upSlate({id, who: 'dad', at})
