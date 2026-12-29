@@ -1,6 +1,6 @@
 import {readdirSync, readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
-import {overFace, promptAt} from '@/lib/life/hood/hud'
+import {overFace, promptAt, rectsMeet} from '@/lib/life/hood/hud'
 import {inkFor} from '@/lib/life/hood/shell'
 import {clubLife} from '@/lib/clubs/life/pack'
 import {loadClub} from '@/lib/clubs/resolver'
@@ -29,6 +29,20 @@ describe('the prompt beside the thing', () => {
     const head = {x: 180, y: 360, r: 55}, over = (x: number, y: number, was = false) => overFace({x, y}, 214, 48, [null, head], was)
     expect(over(244, 388)).toBe(true); expect(over(244, 300)).toBe(false); expect(over(244, 470)).toBe(false)
     expect(over(180, 298)).toBe(false); expect(over(180, 298, true)).toBe(true); expect(overFace({x: 180, y: 360}, 214, 48, [null])).toBe(false)
+  })
+})
+
+describe('one thing at a time on the glass', () => {
+  it('the mark at the side steps back from the prompt, and does not flicker at its edge', () => {
+    const pill = {left: 100, right: 314, top: 300, bottom: 348}, tag = (right: number) => ({left: right - 120, right, top: 310, bottom: 334})
+    expect(rectsMeet(tag(140), pill, 4)).toBe(true); expect(rectsMeet(tag(90), pill, 4)).toBe(false); expect(rectsMeet(tag(90), pill, 18)).toBe(true); expect(rectsMeet({...tag(200), top: 400, bottom: 424}, pill, 18)).toBe(false)
+    expect(css('hood.module.css')).toMatch(/\.lgEdge\[data-on='true'\][^}]*}\s*\.lgEdge\[data-hush='true'\] \{ opacity: 0; }/)
+  })
+  it('what the street tells him waits while a game or a film is in front of him', () => {
+    const host = readFileSync(DIR + 'HoodHost.tsx', 'utf8'), quiet = /const quiet = ([^\n]+)/.exec(host)![1]!
+    for (const q of ['!actOpen.current', '!filmRef.current', '!playRef.current.plan']) expect(quiet).toContain(q)
+    expect(host).toContain('useHoldLane(!!playAct)')
+    for (const q of ['comfortFor({', 'dreamNews(', 'toldBy({']) expect(/if \(fno % \d+ === \d+ && (\w+)[^\n]*(?:\n[^\n]*)?$/.exec(host.slice(0, host.lastIndexOf(q)))?.[1], q).toBe('quiet')
   })
 })
 
