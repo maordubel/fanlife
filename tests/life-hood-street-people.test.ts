@@ -9,7 +9,7 @@ import {HOLD_NAMES} from '@/lib/life/rush-render/human/holds'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {IDLE_KINDS, isYellow, phoneIn, seedOf, signatureIdle, streetNext, streetRow, streetWear} from '@/lib/life/hood/streetWear'
-import {MAX_AIR, groundFromHit, standY} from '@/lib/life/rush-render/human/footing'
+import {MAX_AIR, groundFromHit, putElsewhere, standY} from '@/lib/life/rush-render/human/footing'
 
 const read = (p: string) => readFileSync(p, 'utf8')
 // a 1970s and a 2010s street (constants, so the timeline guard reads no stamped year here)
@@ -105,6 +105,8 @@ describe('everybody stands on the ground', () => {
   })
   it('a cut or a first frame puts him there at once; a hop in the stand is allowed off the floor', () => {
     expect(standY(3, 0.17, 1 / 30, true)).toBe(0.17)
+    // a film that ends on the grass gives him back at the rail: he is on the terrace at once, not rising through it (29.12.2026)
+    expect(putElsewhere({x: 0, z: -1658}, 0, -1639.5)).toBe(true); expect(putElsewhere({x: 0, z: 0}, 0.2, 0.2)).toBe(false); expect(putElsewhere(undefined, 0, 0)).toBe(false)
     expect(standY(NaN, 0.1, 1 / 30)).toBe(0.1)
     expect(standY(0.3, 0, 1 / 30, false, true)).toBeGreaterThan(MAX_AIR)
   })

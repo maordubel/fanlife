@@ -1915,7 +1915,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       // the narrator, years later: what happened, in his own voice (under five it is Dad's side of it: no voice)
       cinemaRef.current?.push(voCut(w(turnKey(cm, playRef.current.plan)), shellRef.current.name || null, {under5: playRef.current.state.age < 5, quiet: true})) }
     // a shared chapter's last word, on its last step (story/play.ts → wantsClose)
-    else if (!askedOrPlaying()) { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
+    // (never over the picture of the place he has just left: what is said of home waits until home is on the glass)
+    else if (!askedOrPlaying() && run.sim.t >= turnAgain.current && !stageRef.current?.laying()) { const zm = wantsClose(run, playRef.current); if (zm) { setPlay({...playRef.current, closing: true}); const z = closeTalk(zm); if (z) openScript(z) } }
   }, [sl, setPlay, nightOf, club.id, persist, showBanner, w, go, openScript, showNotes, playFilm, putTurn, cue])
 
   afterwardRef.current = afterward
@@ -3173,7 +3174,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           } }
         // the match is over and answered, and the last word waits at home: the road there is cut, once (story/play.ts → homeAfter)
         if (sp && fno % 10 === 7 && scr === 'playing' && !holdRef.current && !between.current && !matchEnd.current && !filmRef.current && !askedOrPlaying() && !pgStood.current && sim.t >= turnAgain.current && inStand(sp, sim.x, sim.z)) { const pl = playRef.current, at = livedAs(pl.state.flags, pl.plan?.split('/')[0] ?? '')?.end === 'full-time' ? homeAfter(run, pl) : null
-          if (at) { sim.x = at.x; sim.z = at.z; sim.vx = 0; sim.vz = 0; sim.heading = Math.PI; wholeOn.current = null; outSince.current = null; landDay(clockRef.current + 30); slateRef.current(true); setObjIx(openStep(run)); window.setTimeout(persist, 0) } }
+          if (at) { sim.x = at.x; sim.z = at.z; sim.vx = 0; sim.vz = 0; sim.heading = Math.PI; wholeOn.current = null; outSince.current = null; landDay(clockRef.current + 30); slateRef.current(true); turnAgain.current = sim.t + 1.4; setObjIx(openStep(run)); window.setTimeout(persist, 0) } }
         // (the game of a night with no row is on the grass while he is in the ground, and after its whistle it is over)
         if (wholeOn.current && !between.current && fno % 10 === 3 && !(sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z) || inTunnel(sp, sim.x, sim.z)))) wholeOn.current = null
         // the small moments of a matchday (story/slice.ts): their piece of a match, from the gate to the end of the moment
