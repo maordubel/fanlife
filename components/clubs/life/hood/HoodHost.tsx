@@ -1521,8 +1521,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (id === 'turn-lost' && st0 && !inStand(st0, here.x, here.z)) { then(false); return } // (put to him again on his way home, it is told)
     if (id === 'turn-lost' && st0 && filmCan()) {
       const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, hero = {x: 0, z: st0.pitch.z1 - 6}, m0 = liveM.current?.night.match
+      // (it is the one who stood at the rail with him that is lost, whoever he came to the ground with)
+      const way = playRef.current.plan?.split('/')[1], by = besideOnNight({mission: m.id, way, choice: null, by: companyOn(m, way), age: ps.age, dadHome: ps.done.includes('the-empty-seat')})
       setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0
-      filmRef.current = {id, t: 0, world: {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined, won: {thing: null, up: m0?.result === 'won', mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}, hero, who: {x: hero.x, z: hero.z - 3}, toward: {x: hero.x + 10, z: hero.z}, floor: st0.pitch.y, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+      filmRef.current = {id, t: 0, world: {by: by ?? undefined, won: {thing: null, up: m0?.result === 'won', mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}, hero, who: {x: hero.x, z: hero.z - 3}, toward: {x: hero.x + 10, z: hero.z}, floor: st0.pitch.y, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
       leadRead.current = filmLength(id) - last.dur + runMs(beatsOf('n', w(last.caption!)), b => b.text ?? '') / 1000 + 0.5
       afterFilm.current = () => then(true); startFilm(); return
     }
