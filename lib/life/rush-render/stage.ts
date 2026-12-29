@@ -3636,7 +3636,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // a card given back starts empty
   let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
   { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { stream.hold(ceilingFor(phone, true)); cold?.tighten() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
-    const again = () => { if (restRun < 0) return; forgetCard(); const done = () => { away = null; home() }; if (resting && !lightRest && !lostRest) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(++restRun).finally(done) }
+    const again = () => { if (restRun < 0) return; forgetCard(); const done = () => { away = null; home() }; if (resting && !lightRest && !lostRest) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(layRun = ++restRun).finally(done) }
     canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => { canvas.removeEventListener('webglcontextlost', taken); canvas.removeEventListener('webglcontextrestored', again); home() }}) }
   /** the lens is in the dark sky and another place comes: what the last one left on the card is given back first */
   const tidy = () => { if (picCap && cold && warmOn && !resting) cold.tidy(performance.now() / 1000, 3) }
@@ -3646,7 +3646,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let lightRest = false, /** it stands still because the card was taken, not because a film plays */ lostRest = false
   const rest = (on: boolean, light = false): Promise<void> | null => {
     if (!picCap || (!on && !resting)) return null
-    const run = ++restRun
+    const run = ++restRun; if (!on) layRun = run // (the street coming back after a film: lost again meanwhile, it is laid again)
     if (on && light && !resting && !gpuHurt()) { resting = lightRest = true; composer.setSize(32, 32); return Promise.resolve() }
     if (!on && lightRest) { lightRest = false; applyScale(); resting = false; return null }
     lightRest = false

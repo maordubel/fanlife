@@ -53,6 +53,9 @@ describe('LIFE · turns filmed from a row (family-rows.ts)', () => {
   it('what is quoted in a turn’s line is said, the rest is told, and no word of it is lost but a bare tag', () => {
     expect(saysOf('“It’s only a game,” he says. He has never said that before.', 'neighbour').map(b => b.who)).toEqual(['neighbour', 'n', 'n'])
     expect(saysOf('Training’s over. An empty stand. Dad stays.', 'dad').every(b => b.who === 'n')).toBe(true)
+    expect(saysOf('הקול אומר “יו״ר”. אתה נעצר במקום.', 'w').map(b => b.who)).toEqual(['n', 'n'])
+    expect(saysOf('“Was this yours first?” Dad: “Mine, actually.”', 'child').map(b => b.who)).toEqual(['child', 'dad'])
+    expect(saysOf('“אפשר ללכת הביתה עכשיו?” הבטחת שאפשר.', 'w').map(b => b.who)).toEqual(['w', 'n'])
     expect(saysOf('“עוד משהו?” הוא שואל.', 'kiosk').map(b => b.who)).toEqual(['kiosk'])
     expect(saysOf('«Μείνε», λέει. Και κλείνει το ρολό του μαγαζιού.', 'kiosk').map(b => b.who)).toEqual(['kiosk', 'n', 'n'])
   })
