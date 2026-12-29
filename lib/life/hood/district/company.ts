@@ -5,7 +5,9 @@ import {streetObject} from './direction'
 
 // Only approaches where the scene already sends both children to the same activity.
 // No inferred friendship, new choice or mission completion.
-const together=new Set(['open-wall/pass','open-wall/shoot','f05-after/exact','f05-after/topic','f08-table/sit','f08-table/game'])
+const together=new Set(['open-wall/pass','open-wall/shoot','f05-after/exact','f05-after/topic','f08-table/sit','f08-table/game',
+  // his friend walks to school beside him, and is not a walk back for the last word (29.12.2026)
+  'monday-colours/open','monday-colours/under','monday-colours/badges','missing-square/swap','missing-square/play-for-it'])
 type Binding={step:Step;x:number;z:number}
 export type Company={run:HoodRun;plan:string;actor:Carrier;trail:Companion;bindings:Binding[]}
 export function leaveCompany(c:Company|null){
