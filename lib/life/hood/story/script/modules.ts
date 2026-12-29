@@ -139,7 +139,7 @@ const CHILD: Chapter[] = [
     ways: [
       w('stay', [go('ground')], [sf('MD15', 'end', 'stayed'), sf('MD15', 'saw')]),
       w('help', [talk('dad', s('md15-last-stretch', 'help'))], [sf('MD15', 'end', 'helped'), sf('MD15', 'saw'), {bond: 'dad', n: 1}]),
-      w('early', [talk('dad', s('md15-last-stretch', 'early')), go('corner')], [sf('MD15', 'end', 'left-early'), sf('MD15', 'second-hand')]),
+      w('early', [talk('dad', s('md15-last-stretch', 'early')), go('corner')], [sf('MD15', 'end', 'left-early'), sf('MD15', 'second-hand')], {stays: true}),
     ],
     turn: [c('minutes', sf('MD15', 'thought', 'minutes')), c('home', sf('MD15', 'thought', 'home'))],
     close: null, aftermath: [sf('MD15', 'chose')]}),

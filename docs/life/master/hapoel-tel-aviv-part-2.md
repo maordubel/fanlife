@@ -1,5 +1,37 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 32–48 · Alex — The shift that costs `cb-alex`
+
+*First meeting · The colleague abroad · The shop floor · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Alex: To finish work while there is still light outside.
+- **What changes:** Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
+- **Playable action:** He chooses: Keep your word, miss the night / Ask to move it again / Find him a replacement
+- **Establishing shot:** Wide on The shop floor (Dalal on Kol Israel Haverim), midday, 14:00, 2010. Slate: Dalal on Kol Israel Haverim · midday · 14:00 · 2010.
+- **Blocking:** Alex at The shop floor: Fixes mistakes quietly — and finds people began to count on it too much; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Alex and him, a two-shot at the hook. Close: on the turning point (“The swap you owe him falls on a big night for your team. “You said Tu…”). Hold on Alex after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Keep your word, miss the night → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · Ask to move it again → “He does. He writes the new date in red.” · Find him a replacement → “He takes it. Not the same, but honest.”
+- **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
+- **Contract (§4):** hook “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · need: Alex wants: To finish work while there is still light outside. · collision “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · approaches: 3 answers · play: the conversation · complication: Keep your word, miss the night / Ask to move it again / Find him a replacement · payoff “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · aftermath: Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
+
+- **What he wants today:** To finish work while there is still light outside.
+- **His hands:** Fixes mistakes quietly — and finds people began to count on it too much.
+- **Warms to:** A clear return date. · **Cools at:** “Sometime.”
+- **Seen before a word:** Alex, eyes on the clock
+
+> The swap you owe him falls on a big night for your team. “You said Tuesday.”
+
+- **Keep your word, miss the night** `keep` → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · fondness +2, trust +2 · later: “He writes your next date in his diary first.”
+- **Ask to move it again** `beg` → “He does. He writes the new date in red.” · fondness +0, trust -1 · later: “He asks for the date in writing.”
+- **Find him a replacement** `pay` → “He takes it. Not the same, but honest.” · fondness +1, trust +1 · later: “He hands you the keys without asking for a date.”
+
 ### Age 32–48 · Neta — What they kept singing `cb-neta-katamin`
 
 *First meeting · The bass player · The press desk · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
@@ -15950,6 +15982,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.o.reach.pitch`: “To the pitch”
 - `story.o.reach.school`: “To the school gate”
 - `story.o.reach.station`: “To the travel hub”
+- `story.o.talk.barry`: “Over to the man with the kit bag”
+- `story.o.talk.coach`: “Over to the coach”
 - `story.o.talk.dad`: “Talk to Dad”
 - `story.o.talk.kiosk`: “Ask at Rafi’s kiosk”
 - `story.o.talk.mate`: “Find Ofir”

@@ -52,7 +52,7 @@ export function roundTheCorner(open: (x: number, z: number) => boolean, me: P & 
 /** where one of the cast book's people stands in this street, and the body that is him there (rule life-they-come-themselves) */
 const castSpotOf = (level: Level, who: string) => level.hood?.cast?.find(c => c.id === who) ?? null
 /** the body that comes: one of the street's four (companion.ts), or a cast book person's own */
-function bodyOf(level: Level, who: string): Carrier | null {
+export function bodyOf(level: Level, who: string): Carrier | null {
   const four = carry(who, level.hood?.people ?? [], level.standers); if (four) return four
   const c = castSpotOf(level, who), own = level.standers.filter(s => s.cast?.id === who); if (!c || !own.length) return null
   return {home: {x: c.x, z: c.z}, bodies: [c, ...own]}

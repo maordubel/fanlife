@@ -20,7 +20,7 @@ export const SPEECH_WORDS: Record<string, string> = {
   'sp.radio.0': '…{rSides}!',
   'sp.radio.1': 'And here they come *again*, and he’s—',
   'sp.radio.2': 'No! Not *now*!',
-  'sp.radio.3': 'They’ve all got the match. We’ve got *rain*.',
+  'sp.radio.3': 'They’ve all got the match. We’ve got *static*.',
   'sp.radio.4': 'You. The only free *arm* in the house.',
   'sp.radio.a.aerial': 'Give me the aerial.',
   'sp.radio.a.sill': 'I can reach the window.',

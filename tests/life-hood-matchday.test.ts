@@ -113,10 +113,10 @@ describe('LIFE · a matchday chapter ends inside the ground (story/job.ts → en
   it('moves the last step to the barrier for the chapters that go to the match, and for no other', () => {
     const inside = MISSIONS.filter(m => endsInside(level, m)).map(m => m.id)
     // (a big night is the whole day, to the whistle: rule life-matchday-day C, so no-ticket and the title night end inside too)
-    expect(inside).toEqual(expect.arrayContaining(['lead-the-way', 'the-end', 'the-new-gate', 'the-way-in', 'the-same-step', 'their-first', 'no-ticket', 'nobody-went-home']))
+    expect(inside).toEqual(expect.arrayContaining(['lead-the-way', 'the-end', 'the-new-gate', 'the-way-in', 'the-same-step', 'their-first', 'no-ticket', 'nobody-went-home', /* the neighbour's own place in the stand is asked about IN the stand, with the match in front of them (28.12.2026) */ 'her-seat']))
     // the gate's own films stay at the gate; the coach door stays a coach door; a chapter that ends on a person stays with the person
     // (the three gate films play AT the gate and the night is then lived in the stand: arrival.ts → WALK_IN_AT_GATE)
-    for (const id of ['too-dear', 'her-seat', 'six-short']) expect(inside, id).not.toContain(id)
+    for (const id of ['too-dear', 'six-short']) expect(inside, id).not.toContain(id)
     for (const id of inside) { const m = missionById(id)!
       // (a way that stays away from the ground is not held at the barrier: no-ticket's radio, on the kiosk's crate)
       for (const a of m.approaches) { if (!endsInside(level, m, a.id)) { expect(a.stays, `${id}/${a.id}`).toBe(true); expect(toHoodJob(level, m, a.id).steps.some(s => s.key === 'story.o.reach.barrier'), `${id}/${a.id}`).toBe(false); continue }

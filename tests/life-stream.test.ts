@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {beforeEach, describe, expect, it} from 'vitest'
-import {asked, CARD, ceilingFor, packOf, pictureStream, readsWith, storeBytes, storeFor, STORE, SURE, TAIL, takeIn} from '@/lib/life/rush-render/look/stream'
+import {asked, CARD, ceilingFor, HEAVY, packOf, pictureStream, readsWith, storeBytes, storeFor, STORE, SURE, TAIL, takeIn} from '@/lib/life/rush-render/look/stream'
 
 type Mip = {data: Uint8Array; width: number; height: number}
 const mips = (side: number): Mip[] => { const out: Mip[] = []; for (let s = side; s >= 1; s /= 2) out.push({data: new Uint8Array(s * s), width: s, height: s}); return out }
@@ -44,6 +44,11 @@ describe('LIFE · every picture on the card is as large as it is seen (rule life
     const t = pic(), c = card(); c.s.ask(t, 900, 3); c.s.put(t)
     let now = await run(c, () => c.s.ask(t, 200, 40), 0, 3); now = await run(c, () => c.s.ask(t, 900, 40), now, 2); expect(c.log).toEqual([1024])
     await run(c, () => c.s.ask(t, 200, 40), now, 12); expect(c.up.get(t)).toBe(256)
+  })
+  it('on a computer whose card is heavy, what is larger than it is seen goes down within a breath or two', async () => {
+    const after = async (n: number) => { const ts: THREE.Texture[] = [], c = card(CARD.desk); for (let i = 0; i < n; i++) { const t = pic(); ts.push(t); c.s.ask(t, 4000, 3); c.s.put(t) } const all = c.s.bytes(); await run(c, () => { for (const t of ts) c.s.ask(t, 200, 40) }, 0, 4); return [all, c.s.bytes()] as const }
+    const light = await after(20), heavy = await after(300)
+    expect(light[1]).toBe(light[0]); expect(heavy[0]).toBeGreaterThan(HEAVY); expect(heavy[1]).toBeLessThanOrEqual(HEAVY)
   })
   it('the ceiling holds: the far ones give, the near ones keep all of theirs', async () => {
     const near = Array.from({length: 4}, () => pic()), far = Array.from({length: 40}, () => pic()), max = 20 * 1048576, c = card(max)

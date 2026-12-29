@@ -16,6 +16,13 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.open-wall.offer': [b('mate', 'wall.1', {as: 'shout', mood: 'laugh', gesture: 'wave'}), b('hero', 'wall.2', {shot: 'close'}), b('mate', 'wall.3', {mood: 'smile', gesture: 'point', shot: 'two'})],
   'story.s.open-wall.pass': [b('mate', 'wall.pass.1', {mood: 'warm', gesture: 'point'}), b('hero', 'wall.pass.2', {}), b('mate', 'wall.pass.3', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
   'story.s.open-wall.shoot': [b('mate', 'wall.shoot.1', {as: 'whisper', mood: 'neutral', gesture: 'point'}), b('hero', 'wall.shoot.2', {}), b('mate', 'wall.shoot.3', {mood: 'smile'})],
+  /* turns that are seen before they are asked (turns.ts) */
+  'story.m.the-wall.c': [b('n', 'note.turn.1', {as: 'aside'}), b('n', 'note.turn.2', {as: 'aside'})],
+  'story.m.monday-colours.c': [b('n', 'stare.turn.1', {as: 'aside'}), b('n', 'stare.turn.2', {as: 'aside'})],
+  'story.m.lead-the-way.c': [b('n', 'small.turn.1', {as: 'aside'}), b('n', 'small.turn.2', {as: 'aside'})],
+  'story.m.know-in-time.c': [b('n', 'two.turn.1', {as: 'aside'}), b('n', 'two.turn.2', {as: 'aside'}), b('n', 'two.turn.3', {as: 'aside'})],
+  'story.m.the-window.c': [b('n', 'window.turn.1', {as: 'aside'}), b('n', 'window.turn.2', {as: 'aside'})],
+  'story.m.no-ticket.c': [b('n', 'stub.turn.1', {as: 'aside'}), b('n', 'stub.turn.2', {as: 'aside'})],
   'story.m.open-wall.c': [b('n', 'wall.turn.1', {as: 'aside'}), b('n', 'wall.turn.2', {as: 'aside'}), b('n', 'wall.turn.3', {as: 'aside', shot: 'close'})],
   // the hook: whose scarf is that
   'story.s.open-wall.end': [b('mate', 'wall.end.1', {mood: 'laugh', gesture: 'shoulder'}), b('hero', 'wall.end.2', {shot: 'close', prop: 'scarf'}), b('mate', 'wall.end.3', {mood: 'worried', gesture: 'shrug', shot: 'two'}), b('mate', 'wall.end.4', {as: 'whisper', mood: 'smile'})],

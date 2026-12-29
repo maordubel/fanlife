@@ -93,10 +93,10 @@ export const CHILDHOOD: Mission[] = ([
     approaches: [
       a('carry', [get('home', 'bag'), talk('neighbour', 'story.s.her-seat.walk')], [{bond: 'neighbour', n: 2}]),
       a('ahead', [get('home', 'bag'), go('ground')], [{rep: 1}, {bond: 'neighbour', n: 1}]),
-      a('sandwiches', [get('kiosk', 'sandwich', 2), get('home', 'bag'), talk('neighbour', 'story.s.her-seat.walk')], [{money: -2}, {bond: 'neighbour', n: 3}], {money: 2}),
+      a('sandwiches', [get('kiosk', 'sandwich', 2), get('home', 'bag')], [{money: -2}, {bond: 'neighbour', n: 3}], {money: 2}),
     ],
     complication: {choices: [{id: 'hold', effects: [{rep: 1}]}, {id: 'share', effects: [{bond: 'mate', n: 1}]}]},
-    converge: talk('neighbour', 'story.s.her-seat.after'),
+    converge: go('ground'), lived: {turn: 'gate', end: 'stand', last: 'story.s.her-seat.after'},
     aftermath: [{flag: 'story:heard-her-story'}, {bond: 'dad', n: 1}],
   },
   /* 7 — somebody else's first time */
@@ -116,7 +116,7 @@ export const CHILDHOOD: Mission[] = ([
     ...child, id: 'the-banner', age: 11, giver: 'mate', place: 'pitch', day: 'any', template: 'banner-march',
     approaches: [
       a('buy-paint', [get('kiosk', 'paint', 2), get('home', 'cloth'), go('corner')], [{money: -3}], {money: 3}),
-      a('art-room', [go('school'), get('school', 'paint', 2), get('home', 'cloth'), go('corner')], [{rep: 1}]),
+      a('art-room', [go('school'), get('school', 'paint', 2), get('school', 'cloth') /* the art room spares both: no second walk home for the sheet */, go('corner')], [{rep: 1}]),
       a('old-sheets', [talk('neighbour', 'story.s.the-banner.neighbour'), get('home', 'paint'), go('corner')], [{bond: 'neighbour', n: 1}]),
     ],
     complication: {choices: [{id: 'start-again', effects: [{bond: 'mate', n: 1}]}, {id: 'leave-it', effects: [{rep: 1}, {flag: 'story:banner', v: 'crooked'}]}]},
@@ -161,8 +161,8 @@ const side = {stage: 'child', kind: 'side', template: null, episode: null, compl
 /** optional, once each: they open as the life goes on and never block it */
 export const CHILDHOOD_SIDES: Mission[] = [
   ...HALF_SCARF_CHILD,
-  {...side, id: 'old-photo', age: 6, giver: 'dad', place: 'home', approaches: [a('look', [go('home')], [{bond: 'dad', n: 1}])], converge: talk('dad', 'story.s.old-photo.dad'), aftermath: [{flag: 'story:saw-photo'}]},
-  {...side, id: 'lost-ball', age: 7, giver: 'mate', place: 'pitch', needs: {has: ['story:done:first-noise']}, approaches: [a('search', [go('pitch'), get('corner', 'bag')], [{bond: 'mate', n: 1}]), a('ask', [talk('neighbour', 'story.s.lost-ball.neighbour')], [{bond: 'neighbour', n: 1}])], converge: talk('mate', 'story.s.lost-ball.mate'), aftermath: [{rep: 1}]},
+  {...side, id: 'old-photo', age: 6, giver: 'dad', place: 'home', approaches: [a('look', [go('home')], [{bond: 'dad', n: 1}])], complication: {choices: [{id: 'wipe', effects: [{rep: 1}]}, {id: 'whose', effects: [{bond: 'dad', n: 1}]}]}, converge: talk('dad', 'story.s.old-photo.dad'), aftermath: [{flag: 'story:saw-photo'}]},
+  {...side, id: 'lost-ball', age: 7, giver: 'mate', place: 'pitch', needs: {has: ['story:done:first-noise']}, approaches: [a('search', [go('pitch'), get('corner', 'bag')], [{bond: 'mate', n: 1}]), a('ask', [talk('neighbour', 'story.s.lost-ball.neighbour')], [{bond: 'neighbour', n: 1}])], complication: {choices: [{id: 'arm', effects: [{rep: 1}]}, {id: 'older', effects: [{bond: 'mate', n: 1}]}]}, converge: talk('mate', 'story.s.lost-ball.mate'), aftermath: [{rep: 1}]},
   {...side, id: 'pay-back', age: 8, giver: 'kiosk', place: 'kiosk', needs: {has: ['story:owes-kiosk'], money: 1}, approaches: [a('coin', [get('home', 'coin')], [{money: -1}]), a('work', [get('kiosk', 'bag', 2)], [{bond: 'kiosk', n: 1}])], converge: talk('kiosk', 'story.s.pay-back.kiosk'), aftermath: [{flag: 'story:owes-kiosk', v: false}, {bond: 'kiosk', n: 1}]},
   {...side, id: 'radio-aerial', age: 10, giver: 'neighbour', place: 'home', needs: {has: ['story:done:the-way-in']}, approaches: [a('fix', [get('kiosk', 'tape'), go('home')], [{bond: 'neighbour', n: 1}]), a('swap', [talk('dad', 'story.s.radio-aerial.dad')], [{bond: 'dad', n: 1}])], converge: talk('neighbour', 'story.s.radio-aerial.neighbour'), aftermath: [{money: 2}]},
 ]

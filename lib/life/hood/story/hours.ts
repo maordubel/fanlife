@@ -8,6 +8,8 @@
  *
  * The big nights keep the gold hour before kick-off: nothing here moves a match, and no kick-off hour is claimed.
  */
+import {SLICES, sliceHour} from './slice'
+
 const at = (h: number, m = 0) => h * 60 + m
 
 /** the week's small preparations are breakfast talk: the kitchen table, before anybody has gone anywhere, so the day they
@@ -44,7 +46,9 @@ export const SCENE_HOURS: Readonly<Record<string, number>> = {
   'loyal-paint': at(9, 40), 'loyal-taxi': at(15, 0), 'street-taxi': at(23, 10), 'travel-last-rider': at(23, 10), 'display-lift-home': at(21, 40), 'home-two-keys': at(21, 0),
   'life-tuesday': at(7, 20), 'r-dist-s3': at(19, 40), 'r-abroad-s2': at(23, 40), 'curator-opening': at(18, 0), 'musician-paid-set': at(19, 30), 'r-owner-s3': at(8, 0),
   'drive-car-park': at(10, 0), 'drive-the-street': at(17, 0), 'drive-the-lights': at(18, 40), 'drive-the-theory': at(19, 30), 'drive-the-test': at(7, 0), 'drive-the-retest': at(16, 0),
-  'md01-turnstile': at(16, 20), 'md02-green': at(16, 30), 'md03-warmup': at(16, 20), 'md16-whistle': at(21, 36), 'md18-way-out': at(21, 38),
+  'md01-turnstile': at(16, 20), 'md02-green': at(16, 30), 'md18-way-out': at(18, 39),
+  // (the small moments of a match: the hour is the minute of the match they happen in, story/slice.ts)
+  ...Object.fromEntries(Object.entries(SLICES).map(([id, s]) => [id, sliceHour(s)])),
   'school-run': at(7, 40), 'street-two-homes': at(7, 50), 'found-morning': at(7, 0),
   /* ── the scenes of the modules ── */
   'm01-frequency': at(20, 5), 'm02-left-foot': at(17, 0), 'm03-rafis-bank': at(15, 0), 'm04-last-square': at(16, 0), 'm05-gold': at(21, 10),

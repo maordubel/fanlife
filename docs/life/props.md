@@ -2,13 +2,13 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19590 story lines read, 3554 name a thing a hand could hold, in 1300 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2536.
+19596 story lines read, 3554 name a thing a hand could hold, in 1300 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2538.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2045 (81%) |
+| an object drawn on the glass | 13 | 2047 (81%) |
 | the mini-game that is about it | 344 | 37 (1%) |
-| a model in the room, or in the street | 250 | 120 (5%) |
+| a model in the room, or in the street | 252 | 120 (5%) |
 | **nothing, the word alone** | 1929 | **334 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
@@ -176,17 +176,17 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | shirt | 100 | 80 | 4 | 8 | 8 |
 | ball | 84 | 63 | 5 | 6 | 10 |
 | box | 70 | 58 | · | 1 | 11 |
-| card | 68 | 53 | 4 | 1 | 10 |
+| card | 67 | 52 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |
 | bag | 56 | 46 | 1 | 5 | 4 |
 | banner | 54 | 45 | · | 1 | 8 |
 | key | 53 | 48 | · | 2 | 3 |
+| newspaper | 50 | 34 | · | 5 | 11 |
 | pen | 50 | 43 | · | · | 7 |
 | coin | 49 | 37 | 1 | 2 | 9 |
-| newspaper | 49 | 33 | · | 5 | 11 |
 | drum | 47 | 36 | 1 | 1 | 9 |
 | cup | 47 | 38 | · | 2 | 7 |
-| shoes | 44 | 41 | · | 1 | 2 |
+| shoes | 45 | 42 | · | 1 | 2 |
 | two-tickets | 43 | 34 | 1 | 2 | 6 |
 | note | 43 | 35 | · | 2 | 6 |
 | album | 40 | 29 | 2 | 5 | 4 |
@@ -209,9 +209,9 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | chalk | 20 | 19 | · | · | 1 |
 | badge | 19 | 15 | 1 | · | 3 |
 | book | 19 | 17 | · | 1 | 1 |
+| cap | 19 | 10 | · | 2 | 7 |
 | money | 18 | 12 | 1 | 1 | 4 |
 | poster | 18 | 17 | · | 1 | · |
-| cap | 18 | 9 | · | 2 | 7 |
 | ballot | 16 | 16 | · | · | · |
 | camera | 16 | 15 | · | 1 | · |
 | sheet | 16 | 14 | · | · | 2 |

@@ -22,6 +22,11 @@ export function standY(y: number, ground: number, dt: number, snap = false, hop 
   return hop ? eased : Math.min(eased, ground + MAX_AIR)
 }
 
+/** he was put somewhere else (a film's end, a cut across the town): nobody walks or runs this far between two looks at the ground
+ *  under him. He stands there at once, and never rises to it through a terrace */
+export const JUMPED = 1.5
+export const putElsewhere = (was: {x: number; z: number} | undefined, x: number, z: number): boolean => !!was && Math.hypot(was.x - x, was.z - z) > JUMPED
+
 /** the ground under a point from what a downward ray hit (null: nothing): a hit below the road is the road, and a
  *  surface a few centimetres up (a slab) gets the shadow's own lift so the soles are on it, not in it */
 export function groundFromHit(hitY: number | null): number {

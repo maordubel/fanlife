@@ -130,7 +130,7 @@ const EN = {
   'film.hook.walk-home-lost': 'The longest walk home. And next week you go back anyway.', 'film.hook.walk-home-drew': 'Not a win, not a loss. Still a story somebody will tell.',
   'film.hook.morning-after': 'The paper is out. Your name isn’t in it. Your night is.', 'film.hook.shirt-in-street': 'Somebody on this street is wearing your year.',
   'film.hook.new-day': 'A new day. Somebody out there is already waiting for you.', 'film.hook.act-child': 'Small hands. The same story, starting again.',
-  'film.the-goal.1': 'It’s in.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.radio': 'You turn to tell him. He is at home, by the radio.', 'film.the-goal.4': 'You will always know where you were.',
+  'film.the-goal.1': 'It’s in.', 'film.two.beside': 'Dad looked at you first.', 'film.two.grown': 'Now you hold him.', 'film.two.alone': 'You turn to an empty place.', 'film.two.lifted': 'Now you are the shoulders.', 'film.sky.again': 'You were small here once.', 'film.the-goal.small': 'You never saw it. You were in the air.', 'film.the-goal.kid': 'You lift them the way you were lifted.', 'film.the-goal.man': 'Strangers’ arms. Then his.', 'film.the-goal.radio': 'You turn to tell him. He is at home, by the radio.', 'film.the-goal.4': 'You will always know where you were.',
   'hood.stand.roar': 'A roar from inside the ground', 'hood.stand.roar.sub': 'It went in without you.',
   'film.their-first.1': 'A small hand pulls at his sleeve.', 'film.their-first.2': '“Stay close. At the gate you hold my hand.”',
   'hood.cup.tab': 'Cupboard', 'hood.tab.map': 'Map', 'hood.tab.bag': 'Bag', 'hood.tab.album': 'Album', 'hood.tab.note': 'Notebook', 'hood.tab.all': 'Your things', 'hood.pause.cupboard': 'The cupboard', 'hood.cup.kicker': 'What a life kept', 'hood.cup.title': 'The cupboard', 'hood.cup.pride': 'things kept', 'hood.cup.money': 'Pocket money · {n}',
@@ -527,7 +527,8 @@ const EN = {
   'hood.route.turnback.family.n': 'Not this gate. Gate {gate}, round the side, at halfway.',
   'hood.route.turnback.ultras': 'Not tonight. The lads are at the end, behind the goal.',
   'hood.route.turnback.ultras.n': 'Not tonight. The lads are at Gate {gate}, behind the goal.',
-  'hood.md.clock': '{minute}′', 'hood.md.now': 'The match is on. Eyes on the pitch', 'hood.md.soon': 'You’re in. Any moment now', 'hood.md.clock.staged': 'Score at full time', 'hood.md.clock.staged.label': 'When this night’s goals came is not on record, so none is played on the clock. The record’s score comes at the whistle.',
+  'hood.up.on': 'The match goes on', 'hood.up.half': 'Half-time', 'hood.up.after': 'After the whistle',
+  'hood.md.clock': '{minute}′', 'hood.md.now': 'The match is on. Eyes on the pitch', 'hood.md.soon': 'You’re in. Any moment now', 'hood.md.break': 'Half-time. Breathe', 'hood.md.after': 'It is over. Nobody goes home yet', 'hood.md.clock.staged': 'Score at full time', 'hood.md.clock.staged.label': 'When this night’s goals came is not on record, so none is played on the clock. The record’s score comes at the whistle.',
   'hood.md.roar.us': 'A roar from inside the ground', 'hood.md.roar.them': 'A long groan from inside the ground',
   /* the writer's pass: the neighbour's last scene, and the echoes of the scenes that had none */
   'hood.scene.the-balcony.see': 'The balcony is empty', 'hood.scene.the-balcony.kicker': 'The corner · the late years', 'hood.scene.the-balcony.title': 'The balcony', 'hood.scene.the-balcony.say': 'Her radio is still on, low. The door is on the latch.',

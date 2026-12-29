@@ -6,7 +6,7 @@
  * approved archive, dated to the day, sourced, that say the club won a title, a final, a European night, a derby or by five
  * or more; one a year, with the scorers only where the club's own match record names them. This file lives them:
  *
- *   greatNights   the nights he can live around this age: the year he is in and the one before, never after the story
+ *   greatNights   the nights he can live around this age: the year he is in (the one before when the story steps over it), never after the story
  *                 year, never before he is six (so never before his birth)
  *   greatAt       what a great night has for him here, today (one a day):
  *                   the build-up and the night   who he goes with is read from his life (Dad when he is a boy, the mate,
@@ -93,11 +93,13 @@ export const nightId = (k: string) => `gn-${k}`, morningId = (k: string) => `gn-
 export const GREAT_WATCH = 'gn-watch', GREAT_TODAY = 'gn-today'
 const dayFlag = (k: string) => `gn-day:${k}`, ageFlag = (k: string) => `gn-age:${k}`, withFlag = (k: string) => `gn-with:${k}`, inFlag = (k: string) => `gn-in:${k}`
 
-/** the nights he can live around this age: the year he is in and the one before; never after it, never before he is six */
+/** the ages the story's main chapters stop at (a test holds them to the director's) */
+export const STORY_AGES: ReadonlySet<number> = new Set([6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 28, 30, 31, 33, 34, 36, 38, 40, 41, 42, 44, 46, 48, 50, 56, 60])
+/** the nights he can live around this age: those of the year he is in (the street never talks in one year about "this week" of another), and those of the year before only when the story steps over that year; never after it, never before he is six */
 export function greatNights(rows: readonly GreatRow[], born: number | null, age: number): GreatRow[] {
   if (born === null) return []
   const now = born + age
-  return rows.filter(r => r.night.precision === 'day' && !!r.night.on && r.night.sources.length > 0 && r.night.year >= born + GREAT_FIRST_AGE && r.night.year <= now && r.night.year >= now - 1)
+  return rows.filter(r => r.night.precision === 'day' && !!r.night.on && r.night.sources.length > 0 && r.night.year >= born + GREAT_FIRST_AGE && r.night.year <= now && r.night.year >= (STORY_AGES.has(age - 1) ? now : now - 1))
 }
 
 /* ─────────── who he goes with: read from his life, never chosen for him by a dice ─────────── */

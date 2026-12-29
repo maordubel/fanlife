@@ -22,6 +22,8 @@ export function putDown<T>(seen: ReadonlyMap<T, number>, now: number, rest: numb
   return out.sort((a, b) => a[1] - b[1]).slice(0, most).map(x => x[0])
 }
 
+/** how large a person is to his picture (m): his height, and room for a tall one */
+export const MAN = 2
 /** a computer holds a wider circle, for longer */
 export const WIDE = {near: 170, door: 24, rest: 45} as const
 
@@ -35,7 +37,7 @@ export type ColdDeps = {
   /** sends one picture up again, cut for this device */ send: (t: THREE.Texture) => void
   /** the renderer's own book of what it holds is told */ forget: (t: THREE.Texture, wornBy: readonly THREE.Material[]) => void
 }
-export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
+export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** how large this thing is seen from this very lens: its pictures are asked for at that size, before anybody sends them */ want(o: THREE.Mesh): void; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number, /** and nothing goes up in it: the cut sends what it needs in portions */ quiet?: boolean): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
   const reach: {-readonly [K in keyof typeof COLD]: number} = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
@@ -105,7 +107,9 @@ export function coldKeeper(d: ColdDeps): Cold {
     if (!s && (o as unknown as THREE.SkinnedMesh).isSkinnedMesh) { ball.center.setFromMatrixPosition(o.matrixWorld); ball.radius = 1.5; s = ball }
     const far = s ? Math.min(Math.hypot(s.center.x - me.x, s.center.z - me.z), s.center.distanceTo(d.cam.position)) - s.radius : 0
     const w = eachWide(o), n = w === null ? null : eachNear(o, me)
-    for (const t of ts) d.ask(t, w ?? (s ? s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
+    // (a man is as large as he is tall: asked for as three metres of him, one 96 pixels high had a picture of 1024, and ten stood round him, 29.12.2026)
+    const man = (o as unknown as THREE.SkinnedMesh).isSkinnedMesh
+    for (const t of ts) d.ask(t, w ?? (s ? man ? MAN : s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
   }
   const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
   function lent(t: THREE.Texture): boolean { return !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture }
@@ -119,7 +123,7 @@ export function coldKeeper(d: ColdDeps): Cold {
   let round: Round | null = null, turns = 0
   const begin = (now: number): Round => ({turn: ++turns, at: now, todo: [{o: d.scene, on: true}], away: [], met: new Set()})
   /** looks at so many things of the street; true when the round is done */
-  const visit = (r: Round, many: number): boolean => {
+  const visit = (r: Round, many: number, quiet = false): boolean => {
     const me = d.me()
     for (let n = 0; n < many; n++) {
       const it = r.todo.pop(); if (!it) return true
@@ -128,7 +132,7 @@ export function coldKeeper(d: ColdDeps): Cold {
         for (const m of mats(mesh)) r.met.add(m)
         { const k = (mesh as unknown as THREE.SkinnedMesh).skeleton; if (k && (up || !bones.has(k))) bones.set(k, r.at) }
         const s = where(mesh)
-        if (wanted(mesh, s, up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) { const ts = of(m, r.turn); ask(mesh, s, ts, me) ; for (const t of ts) { seen.set(t, r.at); if (cold.delete(t)) d.send(t) } } }
+        if (wanted(mesh, s, up, me)) { seen.set(mesh.geometry, r.at); for (const m of mats(mesh)) { const ts = of(m, r.turn); ask(mesh, s, ts, me) ; for (const t of ts) { if (quiet && cold.has(t)) { r.away.push(mesh); continue } seen.set(t, r.at); if (cold.delete(t)) d.send(t) } } }
         else r.away.push(mesh)
       }
       for (const c of it.o.children) r.todo.push({o: c, on: up})
@@ -169,14 +173,15 @@ export function coldKeeper(d: ColdDeps): Cold {
         tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); for (const t of tex) if (cold.has(t)) out.add(t) }
       return [...out]
     },
-    tidy(now, rest) {
+    tidy(now, rest, quiet) {
       const was = reach.rest; lens(); round = null; reach.rest = rest
       // (a round for each handful: `most` in one look is a frame's worth, and nothing is drawn but sky)
-      try { const r = begin(now); visit(r, Infinity); for (let i = 0; i < 6; i++) { const n = seen.size; finish(r); if (seen.size === n) break } } finally { reach.rest = was }
+      try { const r = begin(now); visit(r, Infinity, quiet); for (let i = 0; i < 6; i++) { const n = seen.size; finish(r); if (seen.size === n) break } } finally { reach.rest = was }
       next = now + COLD.every
     },
     tighten() { if (!d.wide) Object.assign(reach, TIGHT) },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
+    want(o) { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()) },
     isCold: t => cold.has(t),
     near(o, within) { const s = where(o), me = d.me(); return !s || Math.hypot(s.center.x - me.x, s.center.z - me.z) - s.radius < within },
     reset() { round = null; seen.clear(); cold.clear(); waiting.clear(); bones.clear() },

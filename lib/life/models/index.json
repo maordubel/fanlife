@@ -3282,6 +3282,11 @@
     "lib/life/flowArtSpec.ts",
     "lib/life/hood/acts/people.ts",
     "lib/life/hood/acts/scenes/sprites.ts",
+    "lib/life/hood/echo-rows.ts",
+    "lib/life/hood/end-rows-grown.ts",
+    "lib/life/hood/end-rows.ts",
+    "lib/life/hood/family-kit.ts",
+    "lib/life/hood/family-rows.ts",
     "lib/life/hood/strut.ts",
     "lib/life/hood/studio.ts",
     "lib/life/hood/voice.ts",
@@ -3403,6 +3408,8 @@
    "usedIn": [
     "lib/life/hood/acts/people.ts",
     "lib/life/hood/acts/scenes/sprites.ts",
+    "lib/life/hood/family-kit.ts",
+    "lib/life/hood/family-rows.ts",
     "lib/life/rush-render/human/human.ts",
     "lib/life/rush-render/human/kit.ts",
     "lib/life/rush-render/life.ts",
@@ -5843,7 +5850,8 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -5912,7 +5920,8 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/products.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -6015,7 +6024,8 @@
    "usedIn": [
     "lib/life/products.ts",
     "lib/life/rush-render/look/district.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -6051,7 +6061,8 @@
    "usedIn": [
     "lib/life/products.ts",
     "lib/life/rush-render/look/district.ts",
-    "lib/life/rush-render/look/hallBowl.ts"
+    "lib/life/rush-render/look/hallBowl.ts",
+    "lib/life/rush-render/moodThing.ts"
    ]
   },
   {
@@ -6257,6 +6268,11 @@
     "lib/life/hood/acts/scenes/tables.ts",
     "lib/life/hood/acts3d/foggedRead.ts",
     "lib/life/hood/acts3d/hush.ts",
+    "lib/life/hood/answers.ts",
+    "lib/life/hood/end-rows-grown.ts",
+    "lib/life/hood/end-rows.ts",
+    "lib/life/hood/family-kit.ts",
+    "lib/life/hood/family-rows.ts",
     "lib/life/hood/ink.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/places/venue.ts",
@@ -6266,11 +6282,13 @@
     "lib/life/hood/speech/speech.ts",
     "lib/life/hood/speech/staged-first.ts",
     "lib/life/hood/spray.ts",
+    "lib/life/hood/stand-turns.ts",
     "lib/life/hood/story/call.ts",
     "lib/life/hood/story/drama/players.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/hood/story/ultras.ts",
     "lib/life/hood/studio.ts",
+    "lib/life/hood/team-turns.ts",
     "lib/life/hood/thingWords.ts",
     "lib/life/hood/triumph.ts",
     "lib/life/hood/turns.ts",
@@ -6729,6 +6747,7 @@
     "lib/life/content/script.ts",
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
+    "lib/life/hood/answers.ts",
     "lib/life/hood/city/aek-athens.ts",
     "lib/life/hood/city/atalanta.ts",
     "lib/life/hood/city/celtic.ts",
@@ -6740,6 +6759,10 @@
     "lib/life/hood/city/panathinaikos.ts",
     "lib/life/hood/city/st-pauli.ts",
     "lib/life/hood/city/types.ts",
+    "lib/life/hood/end-rows-grown.ts",
+    "lib/life/hood/end-rows.ts",
+    "lib/life/hood/family-kit.ts",
+    "lib/life/hood/family-rows.ts",
     "lib/life/hood/flowRef.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/places/venueDress.ts",
@@ -6754,6 +6777,7 @@
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/hood/thingWords.ts",
     "lib/life/hood/triumph.ts",
+    "lib/life/hood/young-turns.ts",
     "lib/life/rush-render/acts/matchday.ts",
     "lib/life/rush-render/acts/panes.ts",
     "lib/life/rush-render/acts/set.ts",
@@ -10902,6 +10926,7 @@
     "lib/life/hood/district/direction.ts",
     "lib/life/hood/district/level.ts",
     "lib/life/hood/entry.ts",
+    "lib/life/hood/family-turns.ts",
     "lib/life/hood/level.ts",
     "lib/life/hood/liveMatch.ts",
     "lib/life/hood/map/atlas.ts",
@@ -11045,6 +11070,8 @@
     "lib/fanlife/collector/auction.ts",
     "lib/life/bridge.ts",
     "lib/life/checklist.ts",
+    "lib/life/hood/answers.ts",
+    "lib/life/hood/family-kit.ts",
     "lib/life/hood/firsts.ts",
     "lib/life/hood/kitWear.ts",
     "lib/life/hood/story/drama/arcs-grown.ts",
@@ -11054,6 +11081,7 @@
     "lib/life/hood/story/script/modules.ts",
     "lib/life/hood/story/script/paths-young.ts",
     "lib/life/hood/triumph.ts",
+    "lib/life/hood/young-turns.ts",
     "lib/life/rush-render/figure.ts",
     "lib/life/rush-render/handThing.ts",
     "lib/life/rush-render/look/cityKit.ts",

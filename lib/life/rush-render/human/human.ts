@@ -156,11 +156,13 @@ export type Troupe = {
   wear(fig: THREE.Object3D, look: LookRow | null): void
   /** who is drawn as a person this frame: the nearest `max` to the eye (the player and whoever speaks first); `cam` lets a
    *  waiting look be put on while he is out of the frame (swap.ts) */
-  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number}, cam?: THREE.Camera): void
+  update(eye: THREE.Vector3, speaker?: THREE.Object3D | null, lens?: {reach: number; minRank: number; /** whoever the shot is on stays in it, however near the lens */ keep?: (who: THREE.Object3D) => boolean}, cam?: THREE.Camera): void
   /** the picture is behind the boot card (`true`, the start: a look goes on at once) or open (it waits for an unseen moment) */
   unseen(on: boolean): void
   /** his look is on its way, or waits for a moment nobody sees */
   coming(fig: THREE.Object3D): boolean
+  /** a body of his own stands there, not the plain figure that keeps his place */
+  here(fig: THREE.Object3D): boolean
   /** the lens cut: every look that is waiting goes on in this frame */
   cut(): void
   /** resolves when every look asked for so far (or only `fig`'s) has arrived or failed; the boot card's gate waits on it (arrivals.ts) */
@@ -259,9 +261,12 @@ export function humanPoint(fig: THREE.Object3D | null | undefined, what: 'head' 
  */
 const g1 = new THREE.Vector3(), g2 = new THREE.Vector3(), g3 = new THREE.Vector3(), g4 = new THREE.Vector3()
 /** a palm, the crown of his head, a wrist, or the tip of his first finger: what a hand holds, what a head wears, what is wound round an arm */
-export type GripAt = 'l' | 'r' | 'h' | 'n' | 'wl' | 'wr' | 'kl' | 'kr' | 'il' | 'ir'
+export type GripAt = /** where the thumb and the first finger of his right hand meet */ 'tr' | /** his lips, and the way he faces */ 'm' | 'l' | 'r' | 'h' | 'n' | 'wl' | 'wr' | 'kl' | 'kr' | 'il' | 'ir'
 export function humanGrip(fig: THREE.Object3D | null | undefined, side: GripAt, at: THREE.Vector3, axis: THREE.Vector3): boolean {
   const h = humanOf(fig); if (!h?.model || !h.skinned) return false
+  if (side === 'm') { const rig = h.rig; if (!rig) return false; h.root.updateWorldMatrix(true, false); h.model.updateWorldMatrix(false, false); h.model.localToWorld(lips(rig, at)); h.b.head!.getWorldQuaternion(LIP_Q); axis.set(0, 0, 1).applyQuaternion(rig.j.head.q.clone().multiply(rig.A.q.head!.clone().invert())).transformDirection(h.model.matrixWorld); return true }
+  if (side === 'tr') { const i = h.model.getObjectByName('index_03_r'), t = h.model.getObjectByName('thumb_03_r'), w = h.b.hand_r; if (!i || !t || !w) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true)
+    i.getWorldPosition(at); t.getWorldPosition(axis); at.lerp(axis, 0.5); w.getWorldPosition(g1); axis.subVectors(at, g1).normalize(); at.addScaledVector(axis, 0.018 * h.scale); return true }
   // the crown of his head, and which way it is up: a hat goes where the head goes
   if (side === 'h') { const hd = h.b.head; if (!hd) return false; h.root.updateWorldMatrix(true, false); h.model.updateMatrixWorld(true); hd.getWorldPosition(at); axis.set(0, 1, 0); at.y += 0.115 * h.scale; return true }
   // the foot of his neck, over the shoulders, and the way his chest looks: what is laid round him goes with him (acts/wind.ts)
@@ -924,6 +929,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       inflight.set(p, h); void p.finally(() => inflight.delete(p))
     },
     unseen(on) { hidden = on },
+    here(fig) { const h = humanOf(fig); return !h || !!h.model },
     coming(fig) { const h = humanOf(fig); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
     cut() { cutNow = true },
     async dressing(fig) { const only = fig ? humanOf(fig) : null
@@ -956,7 +962,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       const near = x.lite && x.crowded?.() ? LOD_CROWD : LOD_BODY
       order.forEach((h, i) => {
         // nobody walks through the lens: a head within reach of it is not in the picture (lens.ts)
-        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
+        if (lens) { const cut = h.dist < 1e8 && (h.o.rank ?? 2) >= lens.minRank && h.root !== speaker && !lens.keep?.(h.root) && (h.root.getWorldPosition(v1), inLens(eye, v1.x, v1.y, v1.z, h.o.height, lens.reach))
           if (cut || lensHidden(h.root)) lensHide(h.root, cut) } else if (lensHidden(h.root)) lensHide(h.root, false)
         // a face's small parts are a pixel or two past FINE metres: each was a draw call of its own, for every person
         if (h.dist < 1e8) { h.root.getWorldPosition(v1); const far = (h.o.rank ?? 2) > 0 && v1.distanceTo(eye) > FINE
@@ -1290,7 +1296,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
   // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
-  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? st.idle ?? (h.bare && !(h.drum && h.o.idle === 'drum') ? emptyHands(h.bare, h.o.idle!) : h.o.idle!) : undefined
+  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? st.idle ?? (st.empty ? emptyHands(h.bare ?? '', h.o.idle!) : h.bare && !(h.drum && h.o.idle === 'drum') ? emptyHands(h.bare, h.o.idle!) : h.o.idle!) : undefined
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
   const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing
@@ -1471,6 +1477,7 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
       // what he carries hangs from an arm that hangs, walking or standing: never held out level by a talking hand
       else if (s === 'l' && h.carries && !sit && !kneel) { W.key = 'bag'; W.at = AT.set(0.26 * k, rig.A.hipY - 0.14 * k, (0.02 + 0.05 * Math.sin(S.ph * Math.PI * 2) * moving) * k); W.shape = SHAPES.grip; W.straight = 0.6 }
       if (st.joins?.hand === s && to) W.shape = mixShape(SHAPES.rest, SHAPES.grip, st.joins.over ? 0.86 : 0.34); else if (st.grip && st.tip !== s && st.flat !== true && st.flat !== s && !under && to) /* a hand that has nothing in it does not hold: it hangs open beside him (fists on nothing, 25.12.2026) */ { W.shape = mixShape(W.shape, SHAPES.grip, st.grip); W.grasp = Math.min(1, st.grip) }
+      if (s === 'r' && st.pinch && to) W.shape = mixShape(SHAPES.rest, SHAPES.pinch, st.pinch)
       const a = h.arms![s]
       layOne(rig, h.arms!, s, W, dt, live)
       // (a child on his shoulders, somebody in his arms: that is not his own body)

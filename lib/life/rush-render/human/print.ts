@@ -27,7 +27,26 @@ export function paintedParts(list: readonly (readonly [THREE.BufferGeometry, str
 /** a supporter's cloth, painted by hand on the kitchen floor: a hemmed sheet, one broad stroke of the brush across it with a ball
  *  in the middle and two thin lines, the paint thicker and thinner and run at its lower edge. Theirs is grey, its big letters
  *  crossed out: nobody's colours and nobody's name. No words on either */
-export function clothPrint(k: 'loot' | 'banner', club: {a: string; b: string}): THREE.DataTexture {
+/** the word two boys paint on a sheet, letter by letter as the brush goes (0 … 1 across, 0 … 1 down): one shout, in the alphabet of the
+ *  street. Its last letter may have come out the wrong way round (story: the-banner) */
+type Stroke = readonly (readonly [number, number])[]
+const ring = (from: number, to: number): Stroke => Array.from({length: 13}, (_, i) => { const a = from + (to - from) * i / 12; return [0.5 + 0.44 * Math.cos(a), 0.5 + 0.5 * Math.sin(a)] as const })
+const SHOUT: Readonly<Record<'en' | 'he' | 'el', readonly (readonly Stroke[])[]>> = {
+  en: [[ring(-0.75, -5.2), [[0.56, 0.56], [0.92, 0.56], [0.92, 0.9]]], [ring(0, 6.3)], [[[0.02, 1], [0.5, 0], [0.98, 1]], [[0.22, 0.64], [0.78, 0.64]]], [[[0.12, 0], [0.12, 1], [0.84, 1]]]],
+  // (it is read from the right: the last of them is the first from the left)
+  he: [[[[0.16, -0.24], [0.16, 0.12], [0.86, 0.12], [0.84, 0.5], [0.4, 1]]], [[[0.32, 0.06], [0.58, 0.06], [0.58, 1]]], [[[0.2, 0.06], [0.62, 0.06], [0.68, 0.6], [0.8, 1]], [[0.66, 0.66], [0.16, 1]]]],
+  el: [[[[0.84, 0], [0.14, 0], [0.14, 1]]], [[[0.14, 0], [0.14, 1]], [[0.86, 0], [0.18, 0.52], [0.88, 1]]], [ring(0, 6.3)], [[[0.02, 1], [0.5, 0], [0.98, 1]]]],
+}
+/** which one is wrong: the one that says so at a glance */
+const WRONG = {en: 3, he: 0, el: 0} as const
+/** is there paint here (`u`, `v` over the whole sheet, `rag` the edge of the brush)? */
+function painted(tongue: 'en' | 'he' | 'el', odd: boolean, u: number, v: number, rag: number): boolean {
+  const L = SHOUT[tongue], cell = 0.86 / L.length, i = Math.floor((u - 0.07) / cell); if (i < 0 || i >= L.length) return false
+  let x = ((u - 0.07) / cell - i - 0.12) / 0.76; const y = (v - 0.27 - 0.03 * Math.sin(i * 2.3 + 1)) / 0.52; if (odd && i === WRONG[tongue]) x = 1 - x
+  // (as thick across as it is down: the sheet is twice as wide as it is high)
+  const kx = cell * 0.76 * 2, ky = 0.52, t = 0.052 + rag
+  return L[i]!.some(s => s.some((p, n) => { const q = s[n + 1]; if (!q) return false; const ax = p[0] * kx, ay = p[1] * ky, dx = q[0] * kx - ax, dy = q[1] * ky - ay, f = Math.max(0, Math.min(1, ((x * kx - ax) * dx + (y * ky - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x * kx - ax - dx * f, y * ky - ay - dy * f) < t })) }
+export function clothPrint(k: 'loot' | 'banner' | 'shout' | 'shout-odd', club: {a: string; b: string}, tongue: 'en' | 'he' | 'el' = 'en'): THREE.DataTexture {
   const w = 384, h = 192, px = new Uint8Array(w * h * 4), hex = (c: string) => { const q = new THREE.Color(c); return [q.r, q.g, q.b].map(v => Math.round((v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255)) as [number, number, number] }
   const noise = (x: number, y: number) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v) }, soft = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, s = (q: number) => q * q * (3 - 2 * q); return (noise(i, j) * (1 - s(u)) + noise(i + 1, j) * s(u)) * (1 - s(v)) + (noise(i, j + 1) * (1 - s(u)) + noise(i + 1, j + 1) * s(u)) * s(v) }
   const sheet = hex(k === 'loot' ? '#8a8d8c' : '#efe7d6'), paint = hex(k === 'loot' ? '#dedbd2' : club.a), dark = hex(k === 'loot' ? '#33363a' : club.b)
@@ -35,7 +54,10 @@ export function clothPrint(k: 'loot' | 'banner', club: {a: string; b: string}): 
     let c: readonly number[] = sheet, m = 1 - 0.1 * soft(x / 46, r / 30) - 0.05 * noise(x, r)
     const rag = (soft(x / 9, r / 40) - 0.5) * 0.035, drip = Math.max(0, soft(x / 5, 3) - 0.72) * 0.5, streak = 0.82 + 0.3 * soft(x / 60, r / 2.2)
     const ink = (on: boolean, col: readonly number[]) => { if (on) { c = col; m = Math.min(1.08, streak) } }
-    if (k === 'banner') {
+    if (k === 'shout' || k === 'shout-odd') { ink(painted(tongue, k === 'shout-odd', u + rag * 0.12, v - drip * 0.1, rag * 0.35), paint)
+      // (a line of the other colour under it, as far as the tin went)
+      ink(v > 0.88 + rag && v < 0.94 + rag && u > 0.1 && u < 0.9 + rag * 2 && !painted(tongue, k === 'shout-odd', u, v, 0), Math.min(...dark) > 200 ? paint : dark) }
+    else if (k === 'banner') {
       // three strokes of the big brush, each a different length, and a ball beside them, both patched in the paint that was left
       const bar = (v0: number, u1: number) => v > v0 + rag && v < v0 + 0.17 + rag + drip * 0.4 && u > 0.36 + rag * 2 && u < u1 + rag * 3
       ink(bar(0.14, 0.95) || bar(0.68, 0.88), paint); ink(bar(0.41, 0.8), k === 'banner' && Math.min(...dark) > 200 ? [Math.round(paint[0] * 0.5), Math.round(paint[1] * 0.5), Math.round(paint[2] * 0.5)] : dark)
@@ -105,5 +127,25 @@ export function photoPrint(): THREE.CanvasTexture {
   // the light of the years in one corner, and a crease
   const old = g.createRadialGradient(W, 0, 20, W, 0, 330); old.addColorStop(0, 'rgba(255,240,214,.6)'); old.addColorStop(1, 'rgba(255,240,214,0)'); g.fillStyle = old; g.fillRect(0, 0, W, H); g.restore()
   g.strokeStyle = 'rgba(120,104,80,.4)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(330, 0); g.lineTo(W, 74); g.stroke()
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+}
+
+/** a sticker of the album: a white edge, the stand behind him, a man of ours with his arms up, his back to us (nobody's face), and the bar with a name too small to read */
+export function stickerPrint(club: {a: string; b: string}): THREE.CanvasTexture {
+  const W = 192, H = 256, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
+  g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(12, 12, W - 24, H - 58); g.clip()
+  const sky = g.createLinearGradient(0, 0, 0, 90); sky.addColorStop(0, '#7fb0cf'); sky.addColorStop(1, '#cfe2ea'); g.fillStyle = sky; g.fillRect(0, 0, W, H)
+  // the far stand, its people a grain of his club's colours; the grass
+  g.fillStyle = '#7d7f86'; g.beginPath(); g.moveTo(0, 74); g.lineTo(W, 62); g.lineTo(W, 142); g.lineTo(0, 142); g.fill()
+  for (let i = 0; i < 420; i++) { g.fillStyle = [club.a, club.b, '#d9b596', '#3a3a40'][i % 4]!; g.fillRect((i * 61.8) % W, 76 + ((i * 37.7) % 62), 4, 5) }
+  g.fillStyle = '#5f8f4a'; g.fillRect(0, 142, W, H); g.fillStyle = '#6d9e55'; g.fillRect(0, 160, W, 18)
+  // him, from behind: both arms up
+  g.lineCap = 'round'; g.strokeStyle = club.a; g.lineWidth = 24; g.beginPath(); g.moveTo(70, 112); g.lineTo(44, 70); g.moveTo(122, 112); g.lineTo(148, 70); g.stroke()
+  g.strokeStyle = '#c99873'; g.lineWidth = 15; g.beginPath(); g.moveTo(44, 70); g.lineTo(38, 34); g.moveTo(148, 70); g.lineTo(154, 34); g.stroke()
+  g.fillStyle = club.a; g.beginPath(); g.moveTo(60, 104); g.quadraticCurveTo(96, 90, 132, 104); g.lineTo(126, 188); g.lineTo(66, 188); g.fill()
+  g.fillStyle = club.b; g.fillRect(64, 186, 64, 30); g.fillRect(78, 95, 36, 5)
+  g.fillStyle = '#c99873'; g.fillRect(87, 80, 18, 17); g.fillStyle = '#2c231d'; g.beginPath(); g.ellipse(96, 64, 18, 22, 0, 0, Math.PI * 2); g.fill()
+  g.restore()
+  g.fillStyle = club.a; g.fillRect(12, H - 40, W - 24, 28); g.fillStyle = club.b; g.fillRect(24, H - 30, 74, 8); g.beginPath(); g.arc(W - 30, H - 26, 9, 0, Math.PI * 2); g.fill()
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
