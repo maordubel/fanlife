@@ -74,7 +74,7 @@ export function dressHood(x: HoodCtx): HoodDress {
 
   /* the kiosk stall (a periptero is already there in Athens): Rafi's kiosk after THE WORKER's (look/places.ts) */
   if (skin.town !== 'ath') { const k = hood.kiosk
-    dressKiosk({detailed: x.detailed, scene, at: k, skin, look: x.look ?? placesLook('', hood.year), night, keep, banned: x.banned, rnd, year: hood.year})
+    dressKiosk({detailed: x.detailed, lite: x.lite, scene, at: k, skin, look: x.look ?? placesLook('', hood.year), night, keep, banned: x.banned, rnd, year: hood.year})
     if (night && !x.lite) { const l = new THREE.PointLight('#ffcdb0', 7.5, 8, 1.6) /* was 22: a lamp at head height burned the pavement and whatever stood under it white */; l.position.set(k.x + 1.8, 1.8, k.z); add(l); x.lights?.push(l) } }
 
   /* the kiosk's roller shutter, drawn half down over the lit wares the morning after a loss he lived (one plane, hidden

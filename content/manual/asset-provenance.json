@@ -2675,6 +2675,23 @@
       ]
     },
     {
+      "key": "life-paperwork",
+      "kind": "generated",
+      "origin": "procedural",
+      "folder": "public/life/paperwork",
+      "sourceUrl": null,
+      "sourceTitle": "FanLife LIFE • the paper of a neighbourhood (posters, weeklies, notes, price board), drawn as vectors by scripts/life/paperwork/sheet.mjs (own work; the house fonts and two SIL OFL handwriting fonts)",
+      "treatment": [
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "הפוסטרים, השבועונים, הפתקים על המקרר ולוח המחירים של הקיוסק, גיליון לכל עיר. צוירו כולם בסקריפט שבמאגר. כל שם בהם בדוי; אין בו מותג, להקה, סרט או אדם אמיתיים.",
+      "match": [
+        "*.webp"
+      ]
+    },
+    {
       "key": "life-hall-ads",
       "kind": "generated",
       "origin": "procedural",

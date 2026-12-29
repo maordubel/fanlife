@@ -42,13 +42,15 @@ export const smokes = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k
 
 
 /** print a sheet: `cells` id → [x, y, w, h], `ads` id → (w, h) => svg. Always the same sheet from the same seed */
-export async function printSheet({cells: CELLS, sheet: SHEET, ads: ADS, dir, name, seed: s0, constants, build: KEY, folds: folded = () => true, css: more = ''}) {
+export async function printSheet({cells: CELLS, sheet: SHEET, ads: ADS, dir, name, seed: s0, constants, build: KEY, mark = `${KEY} = '`, folds: folded = () => true, css: more = ''}) {
 const out = path.join(root, 'public/life', dir); mkdirSync(out, {recursive: true})
 const cells = Object.entries(CELLS).map(([id, [x, y, w, h]]) => `<svg style="position:absolute;left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${ADS[id](w, h)}</svg>`).join('')
 const browser = await chromium.launch({executablePath: exe, args: ['--no-sandbox']})
 const page = await browser.newPage({viewport: {width: SHEET.w, height: SHEET.h}})
 await page.setContent(`<!doctype html><meta charset=utf-8><style>${css}${more}body{margin:0;background:${PAPER}}</style><body>${cells}</body>`)
 await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.querySelectorAll('image')].map(i => { const m = new Image(); m.src = i.getAttribute('href'); return m.decode() })) })
+// a line that says how wide it may be (`data-max`) is measured in its real face and made smaller until it fits
+await page.evaluate(() => { for (const t of document.querySelectorAll('text[data-max]')) { const w = t.getComputedTextLength(), m = +t.dataset.max; if (w > m) t.setAttribute('font-size', +t.getAttribute('font-size') * m / w) } })
 const shot = await page.screenshot({type: 'png'}); await browser.close()
 
 // the press and the years: grain, a thin ink, soft folds, darker edges; always the same sheet from the same numbers
@@ -79,5 +81,5 @@ for (const w of [2048, 1024]) {
   writeFileSync(path.join(out, `${name}-${w}.webp`), webp); hash.update(webp); console.log(`${name}-${w}.webp`, webp.length)
 }
 const file = path.join(root, constants), build = hash.digest('hex').slice(0, 8)
-writeFileSync(file, readFileSync(file, 'utf8').replace(new RegExp(`${KEY} = '[^']*'`), `${KEY} = '${build}'`)); console.log(KEY, build)
+writeFileSync(file, readFileSync(file, 'utf8').replace(new RegExp(`${mark}[^']*'`), `${mark}${build}'`)); console.log(KEY, build)
 }

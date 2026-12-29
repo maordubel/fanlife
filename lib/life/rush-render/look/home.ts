@@ -18,6 +18,7 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {flatOf, grainBox, loadRoomKit, stainWood, type RoomKit} from './roomKit'
 import {wallArt} from './wallArt'
 import {loadHomeSet, type ShopSet} from './shopSet'
+import {housePaper, type HousePaper} from './housePrint'
 
 export type HomeCtx = {
   scene: THREE.Scene; plan: HomePlan; skin: VoxelSkin; lite: boolean
@@ -41,7 +42,7 @@ export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scar
   /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
   /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void
   /** the flat's own group (the phone's door cull binds to it, look/phoneCull.ts) */ group: THREE.Group
-  /** the rooms made in Blender (`roomKit.ts`): true once they stand in the flat, false if this town has none or they failed */ real: Promise<boolean>} {
+  /** the rooms made in Blender (`roomKit.ts`): true once they stand in the flat, false if this town has none or they failed */ real: Promise<boolean>; /** the street's own paper, for his posters (housePrint.ts) */ paper: HousePaper} {
   const {plan: p, keep, std} = c
   // the whole flat in one group: the stage draws it only while he is in it or near its door (behind the facade it is never seen)
   const scene = new THREE.Group(); scene.name = 'home'; c.scene.add(scene)
@@ -215,10 +216,15 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
         put(darkM0, {x0: cx - 0.01, x1: cx + 0.01, z0: zb + 0.15, z1: zb + 0.17}, top + hgt, top + hgt + 0.3) }
       continue }
     if (b.id === 'fridge') { const old = era === '80s' || era === '90s', body = keep(std(old ? '#e9e2d0' : '#e6e7e8', {roughness: old ? 0.4 : 0.3, metalness: old ? 0 : 0.2}))
-      put(body, {...b, x0: b.x0 + 0.02}, y, y + b.h - (old ? 0.08 : 0)).castShadow = true
-      if (old) put(body, {x0: b.x0 + 0.06, x1: b.x1 - 0.04, z0: b.z0 + 0.04, z1: b.z1 - 0.04}, y + b.h - 0.08, y + b.h)
-      put(keep(std('#9aa0a6', {roughness: 0.3, metalness: 0.7})), {x0: b.x0 - 0.02, x1: b.x0 + 0.02, z0: b.z1 - 0.14, z1: b.z1 - 0.1}, y + (old ? 1.0 : 0.95), y + (old ? 1.3 : 1.4))
-      if (!old) put(keep(std('#b9bcc0', {roughness: 0.4})), {x0: b.x0 - 0.005, x1: b.x0 + 0.005, z0: b.z0 + 0.02, z1: b.z1 - 0.02}, y + 1.08, y + 1.1)
+      // a body of pressed enamel: its corners and its two doors are round, the freezer's small door over the large one, a dark
+      // line of rubber between them, a chromed handle on each, the vent at its foot, and the shade it stands in
+      const zc = (b.z0 + b.z1) / 2, zw = b.z1 - b.z0, soft = (m: THREE.Material, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, k: number) => { const o = new THREE.Mesh(keep(new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, c.lite ? 2 : 4, k)), m); o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); o.receiveShadow = true; scene.add(o); return o }
+      const k = old ? 0.055 : 0.02, seam = y + 1.28, chrome = keep(std('#b4b9be', {roughness: 0.22, metalness: 0.85})), rubber = keep(std('#3c3b39', {roughness: 0.9}))
+      soft(body, b.x0 + 0.05, b.x1, y + 0.05, y + b.h, b.z0, b.z1, k).castShadow = true
+      put(rubber, {x0: b.x0 + 0.03, x1: b.x0 + 0.07, z0: b.z0 + 0.03, z1: b.z1 - 0.03}, y, y + b.h - 0.05)
+      soft(body, b.x0, b.x0 + 0.05, y + 0.12, seam - 0.006, b.z0 + 0.004, b.z1 - 0.004, 0.02); soft(body, b.x0, b.x0 + 0.05, seam + 0.006, y + b.h - 0.012, b.z0 + 0.004, b.z1 - 0.004, 0.02)
+      for (const [y0, y1] of [[seam - 0.3, seam - 0.05], [seam + 0.05, seam + 0.2]] as const) soft(chrome, b.x0 - 0.032, b.x0 - 0.012, y0, y1, b.z1 - 0.085, b.z1 - 0.062, 0.009)
+      for (let q = 0; q < 3; q++) put(chrome, {x0: b.x0 + 0.024, x1: b.x0 + 0.03, z0: zc - zw * 0.34, z1: zc + zw * 0.34}, y + 0.03 + q * 0.025, y + 0.04 + q * 0.025)
       continue }
     if (b.id.startsWith('wall')) { cutWall(put(keep(std('#dccfb8', {roughness: 0.92})), b, y, y + b.h)); continue }
     if (b.id === 'table' || b.id === 'kitchen-table' || b.id === 'desk') {
@@ -428,7 +434,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
   kitTakes.push(...dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all}).kitTakes)
   // and the family who lives in them: Dad's chair, Mum's blanket, the boy's things by his age (`homeStory.ts`)
-  const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second})
+  const inSet: (() => THREE.Object3D[])[] = [], paperInk = c.banned('#c4202c') ? c.skin.p : null
+  const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second, town: kit.town, ink: paperInk, baked: f => { inSet.push(f) }})
 
   const lights: THREE.PointLight[] = [...story.lights]
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 34 : 22, 15, 1.7) /* well over his head: at the lamp's own height it burnt his hair pale */; l.position.set((q.x0 + q.x1) / 2, top + 0.6, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
@@ -475,7 +482,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     for (const w of low) w.m.visible = false
     for (const o of away) o.visible = false
     away.length = 0; low.length = 0
-    for (const o of before) if (!(o as THREE.Light).isLight && o !== doorScarf) o.visible = false
+    for (const o of before) if (!(o as THREE.Light).isLight && o !== doorScarf && o.name !== 'his-posters') o.visible = false
+    for (const f of inSet) scene.add(...f())
     return true
   }, () => false)
   const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : setP.then(done => done || loadRoomKit(asset, c.lite, {
@@ -492,7 +500,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
 
   let shown = true
   const show = (on: boolean) => { if (on === shown) return; shown = on; scene.visible = on; for (const l of lights) l.visible = on }
-  return {lights, doorScarf, cut, show, group: scene, real: realP}
+  return {lights, doorScarf, cut, show, group: scene, real: realP, paper: housePaper({town: kit.town, lite: c.lite, ink: paperInk, keep})}
 }
 
 /* the flat set alive (home_set.py's fans and television, in Blender's own metres: bx from the facade, by = −z from the

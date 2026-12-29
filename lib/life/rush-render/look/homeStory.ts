@@ -22,6 +22,9 @@ import {roomEnv, surfaceMaterial} from './surfaces'
 import {rugTexture} from './rug'
 import {wallArt, type WallArt} from './wallArt'
 import {placeProp} from './props'
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import {fridgeNotes} from '@/lib/life/paperwork'
+import {housePaper, lay, pin, pinUp, type Pinned} from './housePrint'
 
 export type StoryCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean; age: number
@@ -29,6 +32,8 @@ export type StoryCtx = {
   std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial
   keep: <T extends {dispose(): void}>(x: T) => T
   put: (mat: THREE.Material, r: Rect, y0: number, y1: number) => THREE.Mesh
+  /** whose paper it is, and the one ink it is printed in where our red would insult (housePrint.ts) */ town?: string | null; ink: string | null
+  /** what stands in the baked flat too: called when the set has come (it hides everything drawn before it) */ baked?: (f: () => THREE.Object3D[]) => void
 }
 
 /** a small canvas texture, painted once */
@@ -163,15 +168,22 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       put(wire, {x0: st.x0 + 0.08, x1: st.x0 + 0.4, z0: rz, z1: rz + 0.42}, top, top + 0.015)
       for (let k = 0; k < 6; k++) { const d = add(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 18), plate, st.x0 + 0.24, top + 0.12, rz + 0.05 + k * 0.065); d.rotation.x = Math.PI / 2 }
       pieces.push('plate-rack') }
-    // the drawings on the fridge door, held by magnets: a stadium, a sun, a family of four
+    // the fridge door: what the house writes to itself (lib/life/paperwork.ts), each held by a magnet. In the baked flat
+    // the door looks into the kitchen (home_set.py, `fridge`: FY1), in the drawn ones to the back wall
     const fr = thing('fridge')
-    if (fr) { const draw = painted(keep, 256, 128, g => { g.fillStyle = '#f4f0e6'; g.fillRect(0, 0, 256, 128)
-        const sheet = (x: number, rot: number, f: (g: CanvasRenderingContext2D) => void) => { g.save(); g.translate(x + 38, 64); g.rotate(rot); g.fillStyle = '#fbf8f0'; g.fillRect(-36, -48, 72, 96); g.lineWidth = 3; f(g); g.restore() }
-        sheet(4, -0.08, g => { g.strokeStyle = '#3a7a3a'; g.strokeRect(-28, -10, 56, 34); g.strokeStyle = club; g.beginPath(); g.moveTo(-28, -10); g.lineTo(0, -34); g.lineTo(28, -10); g.stroke() })
-        sheet(90, 0.06, g => { g.strokeStyle = '#d4862a'; g.beginPath(); g.arc(0, -16, 14, 0, 6.3); g.stroke(); for (let k = 0; k < 8; k++) { g.beginPath(); g.moveTo(Math.cos(k) * 18, -16 + Math.sin(k) * 18); g.lineTo(Math.cos(k) * 26, -16 + Math.sin(k) * 26); g.stroke() } g.strokeStyle = '#3f5f9a'; g.beginPath(); g.moveTo(-30, 30); g.lineTo(30, 30); g.stroke() })
-        sheet(176, -0.03, g => { g.strokeStyle = '#2b2622'; for (const [x, h] of [[-22, 34], [-8, 30], [6, 20], [18, 16]] as const) { g.beginPath(); g.arc(x, 20 - h, 5, 0, 6.3); g.moveTo(x, 25 - h); g.lineTo(x, 34); g.stroke() } g.strokeStyle = club; g.beginPath(); g.moveTo(-28, 36); g.lineTo(26, 36); g.stroke() }) })
-      if (draw) { const dm = mat('#ffffff', {map: draw, roughness: 0.9}), xf = fr.x0 - 0.004
-        const pl = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.6, 0.3)), dm); pl.rotation.y = -Math.PI / 2; pl.position.set(xf, y + 1.05, (fr.z0 + fr.z1) / 2); c.scene.add(pl); pieces.push('fridge-drawings') } }
+    if (fr) { const paper = housePaper({town: c.town, lite, ink: c.ink, keep}), ids = fridgeNotes(age), W = fr.x1 - fr.x0, D = fr.z1 - fr.z0
+      const spots = [[-0.17, 1.12, 0.21, -0.05], [0.16, 1.02, 0.3, 0.04], [-0.17, 0.86, 0.2, 0.05], [0.02, 0.66, 0.17, -0.02]] as const
+      const list = (baked: boolean) => ids.map((id, i): Pinned => { const [q, h, tall, r] = spots[i]!
+        return baked ? pin(id, 'z-', (fr.x0 + fr.x1) / 2 - q * (W / 0.66), y + h, fr.z0 - 0.006, tall, r) : pin(id, 'x-', fr.x0 - 0.008, y + h, (fr.z0 + fr.z1) / 2 + q * (D / 0.66), tall, r) })
+      const magnets = (q: readonly Pinned[]) => q.map(n => { const g = new THREE.CylinderGeometry(0.014, 0.016, 0.008, 12); if (n.right[0]) g.rotateX(Math.PI / 2); else g.rotateZ(Math.PI / 2); return g.translate(n.at[0], n.at[1] + n.h / 2 - 0.022, n.at[2]) })
+      const both = (baked: boolean) => { const q = list(baked), m = pinUp(q, paper, 'fridge-notes', keep), dots = new THREE.Mesh(keep(mergeGeometries(magnets(q))!), mat(club, {roughness: 0.35})); dots.name = 'fridge-magnets'; m.add(dots); return m }
+      const drawn = both(false); c.scene.add(drawn); pieces.push('fridge-notes')
+      c.baked?.(() => { drawn.removeFromParent(); return [both(true)] }) }
+    // what is being read: his two weeklies on the desk (once he reads), the sports pages on the kitchen table
+    { const dk = thing('desk'), t2 = thing('kitchen-table'), paper = housePaper({town: c.town, lite, ink: c.ink, keep}), read: Pinned[] = []
+      if (dk && age >= 7) read.push(lay('m-line', 'x+', dk.x0 + 0.36, y + dk.h + 0.012, dk.z0 + 0.26, 0.3, 0.14), lay('m-chips', 'x+', dk.x0 + 0.34, y + dk.h + 0.016, dk.z0 + 0.42, 0.3, -0.2))
+      if (t2) read.push(lay('d-sport', 'z+', (t2.x0 + t2.x1) / 2 + 0.34, y + t2.h + 0.014, (t2.z0 + t2.z1) / 2 + 0.16, 0.4, 0.16))
+      if (read.length) { const m = () => pinUp(read, paper, 'house-reading', keep), d = m(); c.scene.add(d); pieces.push('house-reading'); c.baked?.(() => { d.removeFromParent(); return [m()] }) } }
     // the bread under its cloth and the basil on the counter
     const ct = thing('counter')
     if (ct) { put(mat('#c08a52', {roughness: 0.9}), {x0: ct.x1 - 0.5, x1: ct.x1 - 0.22, z0: ct.z0 + 0.1, z1: ct.z0 + 0.34}, y + ct.h, y + ct.h + 0.1)

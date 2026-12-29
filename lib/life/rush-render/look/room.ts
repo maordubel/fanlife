@@ -12,8 +12,10 @@ import * as THREE from 'three'
 import type {HomePlan} from '@/lib/life/hood/places/home'
 import type {RoomDress} from '@/lib/life/hood/room'
 import {roomKey} from '@/lib/life/hood/room'
+import {POSTERS} from '@/lib/life/paperwork'
+import {pin, pinUp, type HousePaper} from './housePrint'
 
-export type RoomCtx = {parent: THREE.Object3D; plan: HomePlan; club: string; second: string}
+export type RoomCtx = {parent: THREE.Object3D; plan: HomePlan; club: string; second: string; /** the street's paper (housePrint.ts) */ paper?: HousePaper}
 
 const canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture | null => {
   if (typeof document === 'undefined') return null
@@ -53,12 +55,12 @@ const shirtTex = (club: string, second: string) => canvas(200, 200, g => {
 export function dressRoom(c: RoomCtx): {set(d: RoomDress): void; dispose(): void} {
   const p = c.plan, B = p.rooms.room, y = p.y, things = new Map(p.things.map(t => [t.id, t]))
   const bed = things.get('bed')!, desk = things.get('desk')!, cup = things.get('cupboard')!, wallA = things.get('wall-a')!
-  let group: THREE.Group | null = null, key = ''
+  let group: THREE.Group | null = null, hung: THREE.Object3D | null = null, key = ''
   const owned: {dispose(): void}[] = []
   const own = <T extends {dispose(): void}>(x: T) => { owned.push(x); return x }
   const box = own(new THREE.BoxGeometry(1, 1, 1)), plane = own(new THREE.PlaneGeometry(1, 1))
   const mat = (o: THREE.MeshStandardMaterialParameters) => own(new THREE.MeshStandardMaterial({roughness: 0.85, ...o}))
-  const clear = () => { if (group) { group.parent?.remove(group); group = null } while (owned.length > 2) owned.pop()!.dispose() }
+  const clear = () => { hung?.removeFromParent(); hung = null; if (group) { group.parent?.remove(group); group = null } while (owned.length > 2) owned.pop()!.dispose() }
 
   const set = (d: RoomDress) => {
     const k = roomKey(d); if (k === key) return; key = k; clear()
@@ -86,9 +88,11 @@ export function dressRoom(c: RoomCtx): {set(d: RoomDress): void; dispose(): void
     for (let i = 0; i < d.stubs; i++) { const col = i % 4, row = Math.floor(i / 4), x = bed.x1 + 0.25 + col * 0.2, yy = y + 1.55 - row * 0.17
       const s = slab('#f1e6cc', x - 0.075, x + 0.075, yy - 0.06, yy + 0.06, B.z0 + 0.005, B.z0 + 0.012); s.rotation.z = ((i * 37) % 9 - 4) * 0.02
       slab(c.club, x - 0.075, x + 0.075, yy + 0.03, yy + 0.05, B.z0 + 0.012, B.z0 + 0.016) }
-    // the posters he adds as he grows: the club's colour and cream, on the back wall between the desk and the doorway
-    for (let i = 0; i < d.posters; i++) { const z = desk.z1 + 0.35 + i * 0.42; if (z > B.z1 - 0.3) break
-      flat(null, 0.34, 0.48, new THREE.Vector3(B.x0 + 0.013, y + 1.95 - (i % 2) * 0.12, z), new THREE.Euler(0, Math.PI / 2, 0), i % 2 ? '#efe8d8' : c.club) }
+    // the posters he adds as he grows, ours (lib/life/paperwork.ts): two on the far wall past the bed, the rest along the wall
+    // of the doorway. They hang in the baked flat as in the drawn one (home.ts keeps `his-posters`), so they are not the group's
+    if (d.posters && c.paper) { const x0 = wallA.x0 + 0.85, list = POSTERS.slice(0, d.posters).map((id, i) => { const r = ((i * 37) % 7 - 3) * 0.008, h = id === 'p-sea' ? 0.52 : 0.8
+        return i < 2 ? pin(id, 'z+', bed.x1 + 1.3 + i * 0.6, y + 1.55, B.z0 + 0.024, h, r) : pin(id, 'z-', x0 + (i - 2) * 0.68, y + 1.6, wallA.z0 - 0.012, h, r) })
+      hung = pinUp(list, c.paper, 'his-posters', own); c.parent.add(hung) }
     // the toys: a ball and a car at six, the ball alone from ten
     if (d.toys === 2) { slab('#b8322e', rugX - 0.5, rugX - 0.32, y, y + 0.08, rugZ + 0.35, rugZ + 0.45); slab('#2e5fb8', rugX - 0.48, rugX - 0.34, y + 0.08, y + 0.13, rugZ + 0.36, rugZ + 0.44) }
   }
