@@ -3576,7 +3576,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const perM = () => renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))
   let planAt = 0
   /** a computer's bodies carry pictures of 1024, up to 44 MB each: they go up before they are seen, so much a frame (a phone has its own way: cutPeople, layNow) */
-  const AHEAD = 9e6; let aheadSum = 0
+  const AHEAD = 9e6, HIS_ROOM = 7; let aheadSum = 0
   const weighs = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
   const aheadOf = (o: THREE.Object3D): boolean => { if (picCap) return true
     const ts: THREE.Texture[] = []; o.traverse(n => { for (const m of ([] as THREE.Material[]).concat((n as THREE.Mesh).material ?? [])) texOf(m, ts) })
@@ -3800,9 +3800,10 @@ export function createStage(o: {/** the whole street is too much for this comput
     // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
     // up inside the first frame of the film, and it stood still
     if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
-      // (who stands near him and is not in the picture yet, his father at the end of the film: a body's pictures are 44 MB on a computer,
-      // and they went up in the one frame that first drew him)
-      for (const r of troupe?.roots() ?? []) if (Math.hypot(r.position.x - first.sim.x, r.position.z - first.sim.z) < ROUND) do { await nextFrame(); aheadSum = 0 } while (!stop() && !aheadOf(r))
+      // (the film opens far from him; at its end he stands in his room, and the room and who is in it went up in that one frame,
+      // 50 MB. What is round him goes up now, so much a frame)
+      const round: THREE.Object3D[] = []; scene.traverse(o => { if ((o as THREE.Mesh).isMesh && cold?.near(o as THREE.Mesh, HIS_ROOM)) round.push(o) })
+      for (const o of round) while (!stop() && !aheadOf(o)) { await nextFrame(); aheadSum = 0 }
       if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
     const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
