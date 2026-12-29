@@ -1,0 +1,62 @@
+/** LIFE · what the card is handed when the street opens (29.12.2026): the lamps as one loop, a face in half floats, and a
+ *  computer that gets its programs by the handful */
+import {readdirSync, readFileSync, statSync} from 'node:fs'
+import {join} from 'node:path'
+import * as THREE from 'three'
+import {describe, expect, it} from 'vitest'
+import {asLoop, lampsInOneLoop, LOOP} from '@/lib/life/rush-render/look/lightLoop'
+import {half, halves, lighten, lightFaces} from '@/lib/life/rush-render/look/morphCard'
+
+const files = (d: string): string[] => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? files(p) : /\.tsx?$/.test(n) ? [p] : [] })
+const back = (h: number) => THREE.DataUtils.fromHalfFloat(h)
+
+describe('the lamps are one loop', () => {
+  it('fits the three that is installed, and a second time changes nothing', () => {
+    lampsInOneLoop()
+    const now = THREE.ShaderChunk.lights_fragment_begin
+    expect(now).toContain(LOOP)
+    expect(now).not.toMatch(/unroll_loop_start\s*for \( int i = 0; i < NUM_POINT_LIGHTS/)
+    expect(asLoop(now)).toBe(now)
+    // the sun and the spot stay as three writes them: there is one of each
+    expect(now).toContain('NUM_DIR_LIGHTS')
+  })
+  it('says so when three writes its lamps another way', () => { expect(() => asLoop('for ( int i = 0; ; ) {}')).toThrow() })
+  it('no small lamp of the game casts a shadow picture: the loop has no room for one', () => {
+    for (const f of files('lib/life')) { const s = readFileSync(f, 'utf8')
+      for (const [, name] of s.matchAll(/(?:const|let)\s+(\w+)\s*=\s*(?:keep\()?new THREE\.PointLight\(/g)) expect(s, `${f}: ${name}`).not.toMatch(new RegExp(`\\b${name}\\.castShadow\\s*=\\s*true`)) }
+  })
+})
+
+describe('a face in half floats', () => {
+  it('holds a point to a few hundredths of a millimetre', () => {
+    for (const v of [0, 1, -1, 0.05, -0.0312, 0.0007, 1.8, -0.00002, 6e-8]) expect(Math.abs(back(half(v)) - v), String(v)).toBeLessThan(Math.max(3e-8, Math.abs(v) / 2000))
+    expect(back(half(1e9))).toBe(65504)
+    expect([...halves(new Float32Array([0, 1]))]).toEqual([0, 0x3c00])
+  })
+  it('reads the floats when the card asks, and lets them go once they are there', () => {
+    const raw = new Float32Array(8), t = new THREE.DataArrayTexture(raw as never, 2, 1, 1); t.type = THREE.FloatType
+    expect(lighten(t)).toBe(true)
+    raw[4] = 0.5 // three fills it after it has made it
+    const data = (t.image as unknown as {data: Uint16Array | null}).data!
+    expect(data).toBeInstanceOf(Uint16Array); expect(back(data[4]!)).toBe(0.5); expect(t.type).toBe(THREE.HalfFloatType)
+    t.onUpdate?.(t as never)
+    expect((t.image as unknown as {data: unknown}).data).toBeNull()
+  })
+  it('leaves every other array of pictures as it is', () => {
+    lightFaces()
+    const t = new THREE.DataArrayTexture(new Uint8Array(4) as never, 1, 1, 1); t.needsUpdate = true
+    expect(t.type).toBe(THREE.UnsignedByteType); expect(t.version).toBeGreaterThan(0)
+    const m = new THREE.DataArrayTexture(new Float32Array(4) as never, 1, 1, 1); m.type = THREE.FloatType; m.needsUpdate = true
+    expect(m.type).toBe(THREE.HalfFloatType); expect(m.version).toBeGreaterThan(0)
+  })
+})
+
+describe('a computer opens like a phone does', () => {
+  const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+  it('never sends the whole town to its compiler in one breath, and never waits for it without an end', () => {
+    expect(s).toContain('const states = onHand || deskHood ? []')
+    expect(+/DESK_COMPILE_MS = ([\d_]+)/.exec(s)![1]!.replace('_', '')).toBeLessThanOrEqual(20_000)
+    expect(s).toMatch(/if \(deskHood\) void joinLater\(await spreadCompile\(/)
+  })
+  it('its first picture goes to the card in portions behind the loading', () => { expect(s).toMatch(/deskHood && first && !away[\s\S]{0,200}lay\.lay\(null/) })
+})
