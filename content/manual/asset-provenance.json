@@ -2552,6 +2552,28 @@
       "noteHe": "סריקות אמיתיות של רחובות תל אביב־יפו ואתונה (פוטוגרמטריה וסורק לייזר) ברישיון CC BY 4.0, באישור הבעלים 19.12.2026. כל יוצר מקבל קרדיט בעמוד הקרדיטים ובמרשם הייבוא. נחתכו, פושטו לתקציב משולשים, טקסטורות WebP, ובתל אביב הוסר צהוב (כלל 8)."
     },
     {
+      "key": "life-opening-film-cc-by",
+      "kind": "prop",
+      "origin": "free-licence",
+      "folder": "public/life/film",
+      "match": [
+        "manifest.json",
+    "baby.glb",
+        "crib.glb"
+      ],
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "Sketchfab, CC BY 4.0: \"Sleeping Baby\" by Syral86 (f64d9f687a2e458883d72489adfa5fba) and \"Old Baby Crib\" by Rukas (b945651a5fa841b7aef4ea4da81fcc39), 29.12.2026",
+      "treatment": [
+        "crop",
+        "simplify-mesh",
+        "resize",
+        "encode-webp",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "התינוק הישן והעריסה בסרט הפתיחה של LIFE (`lib/life/rush-render/birth.ts`), ברישיון CC BY 4.0. התינוק נחתך (הרגליים אינן נראות מתחת לשמיכה) ושניהם פושטו לתקציב משולשים; השמיכה, הכרית, העגלה והצעיף נבנו כאן בקוד. קרדיט ליוצרים בעמוד הקרדיטים ובמרשם הייבוא."
+    },
+    {
       "key": "life-street-scan-old-jaffa",
       "kind": "prop",
       "origin": "third-party-archive",

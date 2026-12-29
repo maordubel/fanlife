@@ -1,0 +1,19 @@
+{
+ "note": "LIFE: the models of the opening film that were not made here (lib/life/rush-render/birth.ts)",
+ "models": [
+  {
+   "id": "baby",
+   "title": "Sleeping Baby",
+   "author": "Syral86",
+   "url": "https://sketchfab.com/3d-models/sleeping-baby-f64d9f687a2e458883d72489adfa5fba",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "crib",
+   "title": "Old Baby Crib",
+   "author": "Rukas",
+   "url": "https://sketchfab.com/3d-models/old-baby-crib-b945651a5fa841b7aef4ea4da81fcc39",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ]
+}
