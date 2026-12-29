@@ -26,4 +26,9 @@ describe('LIFE · what is far and small is not drawn (rule life-card-in-portions
     const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(src).toMatch(/warmBusy = false; detail\?\.again\(\)/); expect(src).toMatch(/detail\?\.again\(\); try \{ render\(first\.sim, first\.view/)
   })
+  it('the loading draws the street he will stand in: a new life in the open, with nothing to pick up that the story keeps back', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), first = host.slice(host.indexOf('const firstStand ='), host.indexOf('const firstStand =') + 1200)
+    expect(first).toContain('openSpot(club.id'); expect(first).toContain('bare: true')
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toContain('!view.bare')
+  })
 })
