@@ -16,21 +16,29 @@ const QUIET = `
   [class*="ad-slot"],[class*="adslot"],[id*="google_ads"],ins.adsbygoogle,[aria-label="Advertisement"],[data-ad],.fc-consent-root,#cookie,[class*="cookie"],[class*="consent"]{display:none!important}
   *{animation-duration:0s!important;transition-duration:0s!important;caret-color:transparent!important}`
 
+/** a screen with next to nothing on it is a loader, whatever it says */
+export const isLoader = words => { const w = String(words || '').replace(/\s+/g, ' ').trim(); return w.length < 40 || (w.length < 140 && /kick-?off soon|loading|one moment/i.test(w)) }
+const waiting = page => page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && e.textContent.trim() && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) && e.checkVisibility?.() !== false).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight }).map(e => e.textContent).join(' ')).then(isLoader).catch(() => false)
+
 export async function capture(page, route, {play = false, scroll = 0} = {}) {
   await page.goto(SITE + route, {waitUntil: 'domcontentloaded', timeout: 30000}).catch(() => {})
   await page.waitForLoadState('load', {timeout: 8000}).catch(() => {})
   await page.waitForTimeout(1500)
   await page.addStyleTag({content: QUIET}).catch(() => {})
-  // the small floating ad card and its ✕, if the page drew one
-  await page.evaluate(() => document.querySelectorAll('[class*="ad"] button, [aria-label*="lose ad" i]').forEach(b => b.closest('[class*="ad"]')?.remove())).catch(() => {})
+  // the small floating ad card and its ✕, if the page drew one. Only a class that IS an ad: "ad" anywhere in a class also
+  // matched "shadow" and "heading", and removed the whole game from its own picture (found 29.12.2026)
+  await page.evaluate(() => document.querySelectorAll('[aria-label*="lose ad" i], [class~="ad"] button').forEach(b => b.closest('[class~="ad"],[class^="ad-"],[class*=" ad-"],[data-ad],aside')?.remove())).catch(() => {})
   // the gate's "How to play" sheet opens over the game: close it, the game itself is the shot
   for (let i = 0; i < 2; i++) { const c = page.getByRole('button', {name: /^close$/i}).first(); if (await c.isVisible().catch(() => false)) { await c.click().catch(() => {}); await page.waitForTimeout(700) } }
   if (play) {
-    const go = page.getByRole('button', {name: /^(kick off|start|play|let'?s go|deal|spin)/i}).first()
+    const go = page.getByRole('button', {name: /^(gate ?\d* ?)?(kick off|start|play|let'?s go|deal|spin)/i}).first()
     if (await go.isVisible().catch(() => false)) { await go.click().catch(() => {}); await page.waitForTimeout(1800) }
   }
   if (scroll) { await page.evaluate(y => window.scrollTo(0, y), scroll); await page.waitForTimeout(400) }
   await page.waitForTimeout(600)
+  // the shot is the game or there is no shot: a loader ("Kick-off soon") went out inside a phone in December 2026
+  for (let i = 0; i < 10 && await waiting(page); i++) await page.waitForTimeout(1000)
+  if (await waiting(page)) throw Error(`${route}: still loading`)
   return page.screenshot({type: 'png'})
 }
 

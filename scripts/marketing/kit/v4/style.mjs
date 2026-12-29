@@ -5,6 +5,7 @@
  *  from The Weekly in small doses: the FAN LIFE badge in Shrikhand, Ultra numerals, halftone dots, grain.
  *  This file is the stylesheet and the page shell; templates.mjs fills it. */
 import path from 'node:path'
+import {SCENE_CSS} from './scenes.mjs'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -54,12 +55,12 @@ html,body{margin:0;background:#000}
 .plate .tone{position:absolute;inset:0;background:var(--tone,#FFFBF2);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 .plate .line{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .foot{position:relative;z-index:4;flex:none;margin:0 64px 58px;display:flex;align-items:center;justify-content:space-between;padding-top:34px;border-top:3px dashed color-mix(in srgb,var(--on) 40%,transparent)}
-.foot .u{font:800 20px/1 Archivo;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.foot .u{white-space:nowrap;font:800 20px/1 Archivo;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .btn{display:inline-flex;align-items:center;gap:22px;height:78px;padding:0 34px;background:var(--btn,#FFFBF2);color:var(--btnText,#15130F);font:italic 900 34px/1 Archivo;font-stretch:78%;text-transform:uppercase;box-shadow:8px 8px 0 #15130F;white-space:nowrap}
 .btn b{font-style:normal;font-size:38px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.ans{border:3px solid color-mix(in srgb,var(--on) 55%,transparent);display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px;background:rgba(255,255,255,.03)}
-.ans .num{font-size:46px;color:var(--hot,#D71920)}
+.ans{display:flex;align-items:center;gap:20px;padding:0 24px 0 0;background:#FFFBF2;color:#15130F;box-shadow:8px 8px 0 #000;min-width:0}
+.ans .num{align-self:stretch;display:flex;align-items:center;justify-content:center;width:92px;flex:none;font-size:50px;background:var(--key,#D71920);color:var(--keyOn,#FFFBF2)}
 .ans b{font:italic 900 50px/1 Archivo;font-stretch:74%;text-transform:uppercase}
 .row{display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:2px solid color-mix(in srgb,var(--on) 22%,transparent)}
 .row img{width:96px;height:96px;object-fit:contain;flex:none}
@@ -70,8 +71,12 @@ html,body{margin:0;background:#000}
 .cell .num{font-size:26px;color:var(--hot,#E8432B)}
 .cell b{font:italic 900 30px/.98 Archivo;font-stretch:74%;text-transform:uppercase}
 .split{position:absolute;inset:0;z-index:0}
-.dare{position:relative;z-index:6;flex:none;margin:0 64px 22px;align-self:flex-start;transform:rotate(-2deg);background:var(--hot,#D71920);color:var(--bg);padding:14px 24px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+.dare{position:relative;z-index:6;flex:none;margin:0 64px 22px;align-self:flex-start;transform:rotate(-2deg);background:var(--dareBg,#15130F);color:var(--dareOn,#FFFBF2);padding:14px 24px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
 .dare span{font:italic 900 40px/1 Archivo;font-stretch:76%;text-transform:uppercase;white-space:nowrap}
+/* a story leaves the top and the bottom to Instagram's own buttons (rule 022: 260 px each) */
+.story .top{padding-top:228px}
+.story .body{padding-top:26px!important}
+.story .foot{margin-bottom:292px}
 /* motion (stories): each [data-in] element enters once; the frame grabber seeks every animation to the frame's time */
 @keyframes up{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
 @keyframes left{from{transform:translateX(-140px);opacity:0}to{transform:none;opacity:1}}
@@ -85,11 +90,13 @@ html,body{margin:0;background:#000}
 .motion [data-in=up]{animation-name:up}.motion [data-in=left]{animation-name:left}.motion [data-in=right]{animation-name:right}
 .motion [data-in=pop]{animation-name:pop}.motion [data-in=slam]{animation-name:slam;animation-duration:.55s}.motion [data-in=wipe]{animation-name:wipe;animation-duration:.9s}
 .motion [data-kb]{animation:kb 7s ease-out both}
+${SCENE_CSS}
+.motion .dare{animation-fill-mode:both}
 .motion [data-pulse]{animation:pulse 1.2s ease-in-out 2.4s infinite}
 `
 
 /** the whole page: one post, sized for a feed (1080 × 1350) or a story (1080 × 1920) */
 export function shell(inner, {story = false, motion = false, vars = '', light = false} = {}) {
   const h = story ? 1920 : 1350
-  return `<!doctype html><html${/[\u0370-\u03FF]/.test(inner) ? ' lang="el"' : ''}><head><meta charset="utf-8"><style>${FACES}${CSS}</style></head><body><script>addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-d]').forEach(e=>{e.style.animationDelay=e.dataset.d+'s'}))</script><div class="post${motion ? ' motion' : ''}${light ? ' light' : ''}" style="height:${h}px;${vars}">${inner}</div></body></html>`
+  return `<!doctype html><html${/[\u0370-\u03FF]/.test(inner) ? ' lang="el"' : ''}><head><meta charset="utf-8"><style>${FACES}${CSS}</style></head><body><script>addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-d]').forEach(e=>{e.style.animationDelay=e.dataset.d+'s'}))</script><div class="post${motion ? ' motion' : ''}${light ? ' light' : ''}${story ? ' story' : ''}" style="height:${h}px;${vars}">${inner}</div></body></html>`
 }
