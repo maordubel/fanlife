@@ -6,6 +6,7 @@
  * family-kit.ts like a turn. `told`: the one in the picture is not the one who said the first sentence, so that has had its own
  * picture (triumph.ts), and only the second is said over this one. What is put on him for the first time (firsts.ts) has no row.
  */
+import {GROWN_ENDS} from './end-rows-grown'
 import type {Row} from './family-kit'
 
 export type EndRow = Omit<Row, 'replies'> & {told?: true}
@@ -94,4 +95,5 @@ export const END_ROWS: Readonly<Record<string, EndRow>> = {
   'who-holds-the-tickets': {who: 'mate', at: 'near', does: 'say', then: 'laugh', lens: 'into', his: ['smile', 'smile'], mood: ['laugh', 'laugh'], thing: ['ticket', 'h']},
   'f10-way': {who: 'organiser', at: 'near', does: 'say', then: 'wave', lens: 'out', his: ['smile', 'laugh'], mood: ['smile', 'smile'], crowd: ['pal', 3, 'sing'], cue: 'swell'},
   'f11-last': {who: 'crowd-dudu', at: 'beside', does: 'say', then: 'laugh', lens: 'face', his: ['neutral', 'laugh'], mood: ['warm', 'laugh']},
+  ...GROWN_ENDS,
 }

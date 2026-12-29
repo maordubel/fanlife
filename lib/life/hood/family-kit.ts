@@ -119,7 +119,7 @@ export function picture(row: Row, g: Geo, K: number, L: number): Pic {
 type Eye = {p: V; y: number; l: V; ly: number; fov: number}
 /** where the lens looks: from him toward the other one, never so far that he is out of the picture himself */
 const toward = (g: Geo, m: V, k: number): V => { const D = Math.hypot(m.x - g.H.x, m.z - g.H.z) || 1, q = Math.min(k, (k * 1.45) / D); return {x: mix(g.H.x, m.x, q), z: mix(g.H.z, m.z, q)} }
-const eyes: {[k in 'over' | 'close' | 'two']: (g: Geo, m: V, h: number) => Eye} & {face: (g: Geo) => Eye; whole: (g: Geo) => Eye; round: (g: Geo, m: V, u: number) => Eye; thing: (g: Geo, t: P3) => Eye} = {
+const eyes: {[k in 'over' | 'close' | 'two']: (g: Geo, m: V, h: number) => Eye} & {face: (g: Geo) => Eye; whole: (g: Geo) => Eye; round: (g: Geo, m: V, u: number) => Eye; thing: (g: Geo, t: P3, wide?: boolean) => Eye} = {
   over: (g: Geo, m: V, h: number): Eye => ({p: spot(g, -1.35, 0.54), y: 1.07 * tallOf(g), l: toward(g, m, 0.72), ly: 0.8 * h, fov: 58}),
   close: (g: Geo, m: V, h: number): Eye => ({p: spot(g, -1.05, 0.62), y: 1.02 * tallOf(g), l: toward(g, m, 0.66), ly: 0.84 * h, fov: 55}),
   // on his own face, with the other one's shoulder nowhere in the way
@@ -130,8 +130,10 @@ const eyes: {[k in 'over' | 'close' | 'two']: (g: Geo, m: V, h: number) => Eye} 
   /** two side by side, seen from before them */
   /** round two who stand side by side: 0 before them, 1 behind them, looking where they look */
   round: (g: Geo, m: V, u: number): Eye => { const c = {x: mix(g.H.x, m.x, 0.5), z: mix(g.H.z, m.z, 0.5)}, q = Math.PI * mix(0.1, 0.94, u), r = mix(2.55, 2.45, u); return {p: add(add(c, g.d, r * Math.cos(q)), g.a, r * Math.sin(q)), y: mix(0.98, 1.12, u) * tallOf(g), l: add(c, g.d, 0.5 * u), ly: 0.8 * tallOf(g), fov: mix(54, 58, u)} },
-  thing: (g: Geo, t: P3): Eye => ({p: add(add(t, g.a, 0.7), g.d, -0.46), y: Math.max(0.45, t.y + 0.16), l: t, ly: t.y, fov: 42}),
+  // (a page or a set held in two hands is as wide as they are: from this near only the fists were in it, 29.12.2026)
+  thing: (g: Geo, t: P3, wide = false): Eye => ({p: add(add(t, g.a, wide ? 0.84 : 0.7), g.d, wide ? -0.7 : -0.46), y: Math.max(0.45, t.y + (wide ? 0.3 : 0.16)), l: t, ly: t.y + (wide ? 0.06 : 0), fov: wide ? 48 : 42}),
 }
+const WIDE: ReadonlySet<string> = new Set(['newspaper', 'papers', 'radio', 'box', 'book', 'poster', 'shirt', 'kit', 'scarf', 'flag', 'banner', 'loot', 'boots', 'coat', 'megaphone'])
 /** which side of the two the lens ends on */
 const sideOf = (row: Row): boolean => row.lens === 'over' || row.lens === 'out'
 const lens = (g: Geo, e: Eye): FilmCam => ({x: e.p.x, y: e.y, z: e.p.z, lx: e.l.x, ly: e.ly, lz: e.l.z, fov: g.tall ? e.fov : e.fov - 14})
@@ -142,14 +144,14 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
   const go = (a: Eye, b: Eye, from = 0, to = 1) => between(E(a), E(b), mix(ease((K - from) / (to - from)), K, 0.12))
   // (two side by side: the lens goes round them by their open side, never through them)
   if (row.at === 'beside') { const behind = sideOf(row), round = (u: number) => eyes.round(g, m, u)
-    if ((row.lens === 'off' || row.lens === 'into') && t) return row.lens === 'off' ? go(eyes.thing(g, t), round(0), 0.3, 0.8) : go(round(0), eyes.thing(g, t), 0.25, 0.85)
+    if ((row.lens === 'off' || row.lens === 'into') && t) return row.lens === 'off' ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), round(0), 0.3, 0.8) : go(round(0), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.25, 0.85)
     const u = mix(ease((K - 0.2) / 0.62), K, 0.12); return E(round(behind ? u : 1 - u)) }
-  if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
+  if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
   switch (row.lens) {
     case 'over': return go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'face': return go(eyes.over(g, M, hh), eyes.face(g), 0.45, 0.92)
-    case 'off': return t ? go(eyes.thing(g, t), eyes.over(g, M, hh), 0.35, 0.8) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
-    case 'into': return t ? go(eyes.over(g, M, hh), eyes.thing(g, t), 0.35, 0.85) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
+    case 'off': return t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.over(g, M, hh), 0.35, 0.8) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
+    case 'into': return t ? go(eyes.over(g, M, hh), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.35, 0.85) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'side': return go(eyes.two(g, M, hh), eyes.close(g, M, hh), 0.3, 0.9)
     case 'down': return go(eyes.whole(g), eyes.over(g, M, hh), 0.1, 0.75)
     case 'out': return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
