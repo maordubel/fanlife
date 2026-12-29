@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
-import {COLD, coldKeeper, putDown} from '@/lib/life/rush-render/look/cold'
+import {COLD, MAN, coldKeeper, putDown} from '@/lib/life/rush-render/look/cold'
 
 /** a street of walls, one every 100 m, each with its own picture */
 function street(n: number) {
@@ -60,7 +60,7 @@ describe('what the card puts down (rule life-phone-card)', () => {
     const b = got.get((benches.material as THREE.MeshStandardMaterial).map!)!, p = got.get((man.material as THREE.MeshStandardMaterial).map!)!
     // (a cut of the lens asks for one thing by itself, and at the same size: its picture is never sent whole first, 29.12.2026)
     const all = got.get((man.material as THREE.MeshStandardMaterial).map!)!; got.clear(); k.want(man); expect(got.get((man.material as THREE.MeshStandardMaterial).map!)).toEqual(all); expect(got.size).toBe(1); k.look(1)
-    expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(3)
+    expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(MAN)
   })
   it('out of a film into his own street: the other place is put down at once, and nothing of the new one goes up in that breath', () => {
     const s = street(6), t = s.stand(0, 0, COLD.rest * 3); expect(s.card.has(s.map(0))).toBe(true); expect(s.card.has(s.map(5))).toBe(false)

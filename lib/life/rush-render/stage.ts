@@ -3333,16 +3333,15 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // a computer too: the cut out of the opening film handed over 50 MB in one frame (29.12.2026). The picture before it stays the few frames it takes
     if (!picCap && cold && warmOn && !warming && !resting) {
-      const far = laidOnce ? laidAt.distanceToSquared(cam.position) : 0, jump = !laidOnce || far > 400 || laidTurn.angleTo(cam.quaternion) > 0.7
+      const far = laidOnce ? laidAt.distanceToSquared(cam.position) : 0
       laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion)
       // (out of a film and into his own street: what the other place left on the card is given back first, it stayed there most of a minute)
       if (far > 14400 && !view.film) cold.tidy(performance.now() / 1000, 0, true)
-      // (a lens that only glides, somebody he turns to: what the street's round is about to wake in one frame is counted too)
-      let wakes = 0; if (!jump) for (const t of cold.due()) if (!uploaded.has(t)) wakes += stream.due(t)
-      if (jump || wakes > DESK_BREATH) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
-        if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return }
-        // (few enough for this very frame: at the size they are seen too, never whole on first use)
-        for (const t of due) { uploaded.delete(t); upload(t) } }
+      // whatever this very picture shows and the card does not hold, after a cut or as he walks: at the size it is seen, never whole on
+      // first use (ten of them, 40 MB, went up inside the first picture of a talk)
+      const due = lensOwes(); let n = 0; for (const t of due) n += whole(t)
+      if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return }
+      for (const t of due) sendSeen(t)
     }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
@@ -3597,7 +3596,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     try { return stream.put(t) } catch { return true /* drawn on first use instead */ }
   }
   /** what nobody has looked at for a while leaves the card, and comes back before it is seen (look/cold.ts) */
-  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { upload(t) }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) uploaded.delete(m) }}) : null
+  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { upload(t) }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) { uploaded.delete(m); upWhole.delete(m) } }}) : null
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   /** a phone's card is given its work in portions: the next one waits until it has finished the last (look/layIn.ts) */
   const pause = () => (picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
@@ -3608,15 +3607,21 @@ export function createStage(o: {/** the whole street is too much for this comput
   const layNow = async (): Promise<void> => { const run = layRun = ++restRun; resting = true; await sendStreet(() => run !== restRun)
     if (cold) { let n = 0, sent = 0; for (const t of cold.due()) { if (run !== restRun) return; const w = stream.due(t); if (n && sent + w > PORTION.bytes) { await pause(); n = sent = 0 } if (upload(t)) { n++; sent += w } } }
     await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; laidEnd = performance.now(); renderer.shadowMap.needsUpdate = true; composer.render() }
-  /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow computer it had not come to them yet */
-  const lensOwes = (): THREE.Texture[] => { const f = new THREE.Frustum(), ts: THREE.Texture[] = []; cam.updateMatrixWorld(); f.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
-    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return; const own: THREE.Texture[] = []; for (const x of ([] as THREE.Material[]).concat(m.material)) texOf(x, own); if (own.some(t => !onCard(t))) { ts.push(...own); cold?.want(m) } })
-    return [...new Set(ts)].filter(t => !onCard(t)) }
+  /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow
+   *  computer it had not come to them yet. Asked every frame, so a cloth that is all up is looked at once, until something of it is put down */
+  let upWhole = new WeakSet<THREE.Material>(), /** what the card would not take is not asked again and again: the picture never waits for it */ refused = new WeakSet<THREE.Texture>()
+  const sendSeen = (t: THREE.Texture): boolean => { const w = whole(t); uploaded.delete(t); const up = upload(t); if (w && !onCard(t)) refused.add(t); return up }
+  const lensOwes = (): THREE.Texture[] => { const f = new THREE.Frustum(), ts = new Set<THREE.Texture>(); cam.updateMatrixWorld(); f.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
+    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return
+      const all = Array.isArray(m.material) ? m.material : [m.material]; if (all.every(x => upWhole.has(x)) || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return
+      let owes = false; for (const x of all) { const own: THREE.Texture[] = []; texOf(x, own); const off = own.filter(t => !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture); if (off.length) { owes = true; for (const t of off) ts.add(t) } else upWhole.add(x) }
+      if (owes) cold?.want(m) })
+    return [...ts] }
   /** the pictures of a computer's cut, so much a frame, and each as large as this lens sees it: sent whole, and made smaller seconds
    *  later, they stood on the card beside everything else (393 MB where the street asks for 330, 29.12.2026) */
   const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => stream.due(t)
   const sendCut = async (due: readonly THREE.Texture[]): Promise<void> => { const run = layRun = ++restRun; resting = true; let sent = 0
-    for (const t of due) { if (run !== restRun) return; const w = whole(t); if (sent && sent + w > DESK_BREATH) { await nextFrame(); sent = 0 } uploaded.delete(t); if (upload(t)) sent += w }
+    for (const t of due) { if (run !== restRun) return; const w = whole(t); if (sent && sent + w > DESK_BREATH) { await nextFrame(); sent = 0 } if (sendSeen(t)) sent += w }
     if (run === restRun) { resting = false; laidEnd = performance.now() } }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
   /** the pictures of what is in reach that are not up yet, two at a time, before anything that wears them is drawn */
@@ -3624,7 +3629,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let resting = false
   /** pictures that arrive for a wall already standing: sent cut, one a frame, before the wall reads them */
   async function sendPictures(ts: THREE.Texture[]) { for (const t of ts) { if (restRun < 0) return; if (!resting && upload(t)) await nextFrame() } }
-  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset() }
+  const forgetCard = () => { uploaded = new WeakSet(); cold?.reset(); stream.reset(); lay.reset(); upWhole = new WeakSet(); refused = new WeakSet() }
   /** everything in reach goes up again, a few a frame, and only then is the street drawn. Only what is in reach: the whole
    *  town in one breath, straight after the phone had taken the card, is what closed the page (reports of 25.12.2026) */
   const sharpen = async (run: number | null): Promise<void> => { const t0 = performance.now(); cold?.look(t0 / 1000)
@@ -3667,11 +3672,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   keep({dispose: () => { restRun = -1e9 }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
-  const cutPeople = () => { if (warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) {
-    if (picCap) { sendUnder(r, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }); continue }
-    // (a computer: somebody who has just come is asked for at the size he is seen; what the street put down stays down until it wakes it)
-    const fresh: THREE.Texture[] = []; sendUnder(r, uploaded, t => { if (cold?.isCold(t)) uploaded.delete(t); else if (!onCard(t)) fresh.push(t) })
-    if (fresh.length) { r.traverse(o => { const m = o as THREE.Mesh; if (m.material && m.geometry) cold?.want(m) }); for (const t of fresh) try { stream.put(t) } catch { /* drawn on first use instead */ } } } }
+  const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }) }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
   scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled

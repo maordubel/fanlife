@@ -22,6 +22,8 @@ export function putDown<T>(seen: ReadonlyMap<T, number>, now: number, rest: numb
   return out.sort((a, b) => a[1] - b[1]).slice(0, most).map(x => x[0])
 }
 
+/** how large a person is to his picture (m): his height, and room for a tall one */
+export const MAN = 2
 /** a computer holds a wider circle, for longer */
 export const WIDE = {near: 170, door: 24, rest: 45} as const
 
@@ -105,7 +107,9 @@ export function coldKeeper(d: ColdDeps): Cold {
     if (!s && (o as unknown as THREE.SkinnedMesh).isSkinnedMesh) { ball.center.setFromMatrixPosition(o.matrixWorld); ball.radius = 1.5; s = ball }
     const far = s ? Math.min(Math.hypot(s.center.x - me.x, s.center.z - me.z), s.center.distanceTo(d.cam.position)) - s.radius : 0
     const w = eachWide(o), n = w === null ? null : eachNear(o, me)
-    for (const t of ts) d.ask(t, w ?? (s ? s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
+    // (a man is as large as he is tall: asked for as three metres of him, one 96 pixels high had a picture of 1024, and ten stood round him, 29.12.2026)
+    const man = (o as unknown as THREE.SkinnedMesh).isSkinnedMesh
+    for (const t of ts) d.ask(t, w ?? (s ? man ? MAN : s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
   }
   const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
   function lent(t: THREE.Texture): boolean { return !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture }

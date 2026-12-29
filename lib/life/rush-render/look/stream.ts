@@ -96,6 +96,8 @@ export const ceilingFor = (phone: boolean, hurt: boolean, memory?: number): numb
 const REACH = [Infinity, 160, 120, 90, 70, 55, 42, 32, 24, 18, 13, 9, 6, 4] as const
 /** seconds a picture is larger than it need be before it is sent smaller (a step back and forth is not a reason) */
 const CALM = 5
+/** and when the card of a computer holds this much, what is larger than it is seen waits a second for that: a talk by the kiosk asked for 369 MB and stood at 384 (29.12.2026) */
+export const HEAVY = 330 * 1048576
 
 /** how many texels the longest side of a picture should have for a thing this wide, this far, on this glass. `perM`: pixels a metre fills at one metre; `span`: how much of the picture the thing shows (a poster on a sheet of forty) */
 export const asked = (width: number, metres: number, perM: number, span = 1): number => (SURE * perM * width) / Math.max(0.6, metres) / Math.min(1, Math.max(0.02, span))
@@ -192,9 +194,10 @@ export function pictureStream(d: StreamDeps): Stream {
       turn++
     },
     step(now, many = 2) {
-      let n = many
+      let n = many, small = many * 2
       queue = queue.filter(r => {
         const at = goal(r, less); if (!r.now || !r.t.size || !at || at === r.now) return false
+        if (at < r.now && !less && used > HEAVY && r.over && now - r.over > 1) { const p = packOf(first(r)); if (p && !has(p, at)) { bring(p, now); return true } if (small-- <= 0) return true; send(r, at); return false }
         if (n <= 0) return true
         if (at < r.now && !less && !(r.over && now - r.over > CALM)) return true
         // (what does not fit waits for the room the others give)
