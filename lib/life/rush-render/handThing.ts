@@ -93,7 +93,7 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
   const vg = new THREE.Vector3(), vt = new THREE.Vector3(), vl = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0)
   const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), M = new THREE.Matrix4(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion()
   const mesh = (k: HandThing): THREE.Mesh => { let m = made.get(k)
-    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? blankPrint() : newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); if (f.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial); if (f.map === 'photo') o.snap?.(m.material as THREE.MeshStandardMaterial, 'fence'); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
+    if (!m) { const f = F[k]; m = new THREE.Mesh(o.keep(f.geo()), o.keep(new THREE.MeshStandardMaterial(f.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? blankPrint() : newsprint()), roughness: f.rough} : {vertexColors: true, roughness: f.rough ?? 0.8}))); if (f.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial); if (f.map === 'photo') o.snap?.(m.material as THREE.MeshStandardMaterial, 'together'); m.castShadow = true; m.visible = false; m.name = `hand:${k}`; o.scene.add(m); made.set(k, m) }
     return m }
   const drop = () => { cur = null; seen = false; for (const m of made.values()) m.visible = false }
   const giver = () => cur!.from === 'them' ? 'them' as const : 'hero' as const, taker = () => cur!.from === 'them' ? 'hero' as const : 'them' as const
@@ -212,6 +212,8 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       if (f?.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial)
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
     return q }
+  /** a photograph is printed whoever has it, the main thing of the picture or one beside it (a white card was given away in the-box, 29.12.2026) */
+  const show = (id: Parameters<typeof get>[0], pic: ShownPic) => { const q = get(id); if (id === 'photo') o.snap?.(q.m.material as THREE.MeshStandardMaterial, pic.photo ?? 'together'); return q }
   // the shirt, and the packet with the card in it: made when a film asks for them
   let folded: {front: THREE.Mesh; under: THREE.Mesh} | null = null, kit: THREE.Mesh | null = null, pk: {body: THREE.Mesh; top: THREE.Mesh; card: THREE.Mesh} | null = null
   const c = new THREE.Vector3(), basis = (m: THREE.Mesh, face: THREE.Vector3, lean = 0) => { z.copy(face).normalize(); x.crossVectors(y.set(0, 1, 0), z).normalize(); y.crossVectors(z, x); m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); if (lean) m.rotateX(lean) }
@@ -232,7 +234,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
   return {place(thing, palm, eye, pic = {}, tall = 1.76) {
     const near = new Set<string>(); for (let u = thing; u; u = u.also ?? null) near.add(u.id)
     for (const [k, q] of made) if (!near.has(k)) q.m.visible = false
-    for (let u = thing?.also ?? null; u; u = u.also ?? null) if (u.at) laid(get(u.id as HandThing), u, eye)
+    for (let u = thing?.also ?? null; u; u = u.also ?? null) if (u.at) laid(show(u.id as HandThing, pic), u, eye)
     if (kit && thing?.id !== 'kit') kit.visible = false
     if (folded && !(thing?.id === 'shirt' && pic.kit)) folded.front.visible = folded.under.visible = false
     if (pk && thing?.id !== 'packet') pk.body.visible = pk.top.visible = pk.card.visible = false
@@ -259,7 +261,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       const fm = folded.front.material as THREE.MeshStandardMaterial; if (fm.map !== pic.kit) { fm.map = pic.kit; fm.needsUpdate = true }
       const ok = palm('r', a), two = palm('l', b); folded.front.visible = folded.under.visible = ok; if (!ok) return
       if (two) a.lerp(b, 0.5); c.subVectors(eye, a); basis(folded.under, c, -0.35); folded.under.position.copy(a).addScaledVector(y, 0.085).addScaledVector(z, 0.035); folded.front.quaternion.copy(folded.under.quaternion); folded.front.position.copy(folded.under.position); return }
-    const q = get(thing.id); if (thing.id === 'photo') o.snap?.(q.m.material as THREE.MeshStandardMaterial, pic.photo ?? 'together')
+    const q = show(thing.id, pic)
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
     if (thing.at) { laid(q, thing, eye); return }
     const okR = palm('r', a)

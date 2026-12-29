@@ -2,8 +2,10 @@
 import {createHash} from 'node:crypto'
 import {readdirSync, readFileSync} from 'node:fs'
 import sharp from 'sharp'
-import {describe, expect, it} from 'vitest'
+import * as THREE from 'three'
+import {describe, expect, it, vi} from 'vitest'
 import {lookFilm} from '@/lib/life/hood/family-turns'
+import {createShown} from '@/lib/life/rush-render/handThing'
 import {PHOTO_BUILD, photoOf, photoSrc, type PhotoId} from '@/lib/life/photographs'
 
 const IDS = Object.keys(PHOTO_BUILD) as PhotoId[]
@@ -19,5 +21,11 @@ describe('the photographs', () => {
   })
   it('each goes to the scene that tells of it', () => {
     expect(photoOf(lookFilm('family-photo'))).toBe('fence'); expect(photoOf('turn-f01-drawer')).toBe('fence'); expect(photoOf('fam-old-photo')).toBe('shoulders'); expect(photoOf(null)).toBe('together'); for (const own of ['fam-the-photo', 'fam-press-cropped', 'fam-f20-picture']) expect(photoOf(own), 'his own years are not his father’s').toBe('together')
+  })
+  it('is printed also when it is not the main thing of the picture (the one he gives away in the-box)', () => {
+    const g = new Proxy({}, {get: () => () => ({addColorStop() {}}), set: () => true}); vi.stubGlobal('document', {createElement: () => ({getContext: () => g})})
+    const got: (PhotoId | undefined)[] = [], shown = createShown({scene: new THREE.Scene(), keep: x => x, club: {a: '#c8102e', b: '#ffffff'}, snap: (_m, id) => { got.push(id) }})
+    shown.place({id: 'box', up: 0, at: {x: 0, y: 1, z: 0}, also: {id: 'photo', up: 0, at: {x: 0.3, y: 1, z: 0}}}, () => false, new THREE.Vector3(0, 1.5, 2), {photo: 'together'})
+    vi.unstubAllGlobals(); expect(got).toEqual(['together'])
   })
 })
