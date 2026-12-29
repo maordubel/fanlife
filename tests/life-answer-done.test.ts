@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {ANSWER_FILMS, ANSWER_IDS, answerFilm} from '@/lib/life/hood/answers'
+import {isEcho} from '@/lib/life/hood/family-turns'
 import {TURN_FILMS, TURN_FILM_IDS, TURN_SHOTS, type TurnFilmId} from '@/lib/life/hood/turns'
 import {filmEnds, filmFrame, filmLength, filmLive, turnHeld, type FilmFrame, type FilmWorld} from '@/lib/life/hood/film'
 import {familyLeaves} from '@/lib/life/hood/family-turns'
@@ -18,7 +19,7 @@ describe('LIFE · the answer is done (answers.ts)', () => {
   it('every answer to a turn that is seen has its act: a picture of its own, or a game that is itself the going', () => {
     for (const [m, turn] of Object.entries(TURN_FILMS)) for (const c of missionById(m)!.complication!.choices) {
       const film = answerFilm(m, `story:answer:${c.id}`); expect(film !== null || `${m}/${c.id}` in TURN_ACTS, `${m}/${c.id}`).toBe(true); if (film) expect(film).toBe(`${turn}/${c.id}`) }
-    for (const id of ANSWER_IDS) expect(Object.entries(TURN_FILMS).some(([m, t]) => t === turnOf(id) && missionById(m)!.complication!.choices.some(c => `${t}/${c.id}` === id)), id).toBe(true)
+    for (const id of ANSWER_IDS) if (!isEcho(id)) expect(Object.entries(TURN_FILMS).some(([m, t]) => t === turnOf(id) && missionById(m)!.complication!.choices.some(c => `${t}/${c.id}` === id)), id).toBe(true)
     expect(answerFilm('the-wall', 'hood:map')).toBeNull(); expect(answerFilm(null, 'story:answer:run-it')).toBeNull()
   })
   it('goes on from the picture he was asked in: nobody jumps, nobody new, nothing in a hand jumps', () => {

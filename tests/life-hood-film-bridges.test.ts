@@ -4,7 +4,8 @@ import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, isDayTurn, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {ANSWER_IDS} from '@/lib/life/hood/answers'
-import {saidWhole} from '@/lib/life/hood/family-turns'
+import {isEcho, saidWhole} from '@/lib/life/hood/family-turns'
+import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {isMood} from '@/lib/life/hood/mood'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
 import {hoodWord} from '@/lib/life/hood/words'
@@ -40,6 +41,7 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
       if (id === 'cold-open') continue // (the picture under the cold open's own two lines)
       if (id === 'first-time') continue // (no caption: the narrator says its lines, held by tests/life-first-time.test.ts)
       if (/^(won|got)-/.test(id)) continue // (its line is the mission's own last word: tests/life-the-win-is-seen.test.ts and life-first-times.test.ts hold those)
+      if (isEcho(id)) { for (const k of filmWords(id)) expect(STORY_WORDS[k as keyof typeof STORY_WORDS], k).not.toMatch(/\d/); continue } // (what is said of a match in the days after it: match-words.ts)
       if (isAnswer(id)) { expect(filmWords(id), id).toEqual([]); continue } // (what he does once he has answered: his own answer was the word, tests/life-answer-done.test.ts)
       if (saidWhole(id)) continue // (the mission's own line, breath by breath: tests/life-turn-seen.test.ts)
       if (isDayTurn(id)) { expect(filmWords(id), id).toEqual([]); continue } // (the scene it leads into says its own line: tests/life-day-is-a-day.test.ts)

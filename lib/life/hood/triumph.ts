@@ -9,9 +9,10 @@
  */
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import type {HandThing} from './speech/handover'
+import {WINS} from './wins'
 
 /** what is held up besides the things that pass between hands: a sheet two arms wide, theirs (no club's colours) and ours */
-export type WonThing = HandThing | 'loot' | 'banner' | /** the sheet of two boys with one word on it */ 'shout' | /** the same, one letter the wrong way round */ 'shout-odd'
+export type WonThing = HandThing | 'camera' | 'papers' | 'slip' | 'sticker' | 'loot' | 'banner' | /** the sheet of two boys with one word on it */ 'shout' | /** the same, one letter the wrong way round */ 'shout-odd'
 export type WonMood = /** arms, noise, everybody round him */ 'cheer' | /** a hand on the shoulder, a smile */ 'warm' | /** somebody stands next to him */ 'quiet'
 export type Won = {/** it is his for the first time, and is filmed as that (firsts.ts) */ got?: Got; thing: WonThing | null; /** held high over his head in both hands (a cloth) */ up: boolean; mood: WonMood; /** friends of his own who come round (0 … 4) */ pals: number; /** which of them have ground to stand on here (wonRoom); absent: all */ room?: readonly number[]; /** what is said first (null: nothing) */ first: string | null; line: string; /** which of the ways it is filmed */ v: number; /** his height, metres */ tall: number}
 export type WonFilmId = 'won-up' | 'won-thing' | 'won-warm'
@@ -42,6 +43,8 @@ export const WON: Readonly<Record<string, Row>> = {
   // grown
   'own-seat': {thing: 'card'}, 'away-abroad': {thing: 'coin', pals: 3}, 'the-coach': {thing: 'note', pals: 3}, 'the-promise': {thing: 'ticket', pals: 1}, 'the-new-gate': {thing: 'ticket'}, 'train-last-sub': {thing: 'ball', mood: 'cheer', pals: 3},
   'crowd-sings-late': {thing: 'megaphone', mood: 'cheer', pals: 4}, 'print-line': {thing: 'scarf', mood: 'cheer', pals: 2}, 'print-cutoff': {thing: 'poster', pals: 2}, 'the-key': {thing: 'key', got: 'dear'}, 'intl-scarf': {thing: 'scarf', pals: 2}, 'm17-two-circles': {},
+  // and the chapters of the grown life, a line each
+  ...WINS,
 }
 /** what it cost is what it is about: nobody lifts his arms here, whatever the night was */
 export const QUIET: ReadonlySet<string> = new Set(['the-steps', 'stand-through-it', 'gang-after-loss', 'raj-after-a-loss', 'the-drift', 'the-far-job', 'the-empty-seat', 'dads-last-away', 'dads-cupboard', 'dads-stories', 'other-half', 'grounded', 'the-only-bus', 'f12-face', 'handed-on', 'the-shutters', 'hall-last-hands', 'the-news', 'badge-duty', 'scout-bad-day', 'rubber-band'])

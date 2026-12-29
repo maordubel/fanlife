@@ -31,7 +31,7 @@ import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, str
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
 import {answerFilm} from '@/lib/life/hood/answers'
-import {atHome, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
+import {atHome, echoFilm, echoReply, isEcho, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
 import {saysOf} from '@/lib/life/hood/family-says'
 import type {Say} from './FilmSay'
 import {inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
@@ -192,7 +192,7 @@ import {barrierSpot, holdsAtBarrier, sliceLine, sliceOf} from '@/lib/life/hood/s
 import {hearsFrom, nextUp, restOf, stepsBehind, upBreath, upSlate, type NextUp} from '@/lib/life/hood/story/next-up'
 import {livedAs, livedFlag, livedMark, metAt, turnInMatch} from '@/lib/life/hood/story/lived'
 import {busySec, handedOn, matchHour, onGrass, SEES_IT, sliceAge, sliceHour, sliceMatch, secondOf, sliceSec, SLICES, type Slice} from '@/lib/life/hood/story/slice'
-import {MATCH_CLOSINGS, MATCH_RESTS, MATCH_MIND, MATCH_VOW, besideOnNight, closingDue, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
+import {MATCH_CLOSINGS, MATCH_RESTS, MATCH_MIND, MATCH_VOW, besideOnNight, closingDue, echoAnswer, matchEcho, echoSaid, halfRow, halfSaid, halfTalk, lastMatch, mindAnswer, mindOf, noteMatch, vowLine, withEcho} from '@/lib/life/hood/story/match-stays'
 import {ahead as aheadOf, applyEffects, midMatchday, landsOn, nextMissions as offersOf, nextOfMorning, inMorning, toMatchday, visitHeard, visitNow} from '@/lib/life/hood/story/director'
 import {radioFlag, radioNow, seasonOnRadio} from '@/lib/life/hood/streetRadio'
 import {STREET_KEEPS, mendedOf, oldManNight, rivalAtTheEnd} from '@/lib/life/hood/streetPeople'
@@ -1082,6 +1082,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (echo) { script = withEcho(script, echo); const p0 = playRef.current; setPlay({...p0, state: {...p0.state, flags: echoSaid(p0.state.flags, echo)}}); window.setTimeout(persist, 0) }
     // a night held at the barrier is not left by a word (play.ts → withoutDrop)
     if (holdRef.current) script = withoutDrop(script)
+    if (echo) { seeEchoRef.current(script, echo, s => { setTalk({script: s, id: s.start}); go({t: 'talk'}) }); return }
     setTalk({script, id: script.start}); go({t: 'talk'})
   }, [go, nights, club.things, club.born, slipToday, dadName, storyFor, playStory, discoverCity, level, firstMade])
   const openTalkRef = useRef(openTalk); openTalkRef.current = openTalk
@@ -1507,8 +1508,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [level, startFilm, setPlay, w])
   const saysRef = useRef<{key: string; says: readonly Say[]} | null>(null)
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
-  const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void) => {
-    const run = runRef.current!, id = TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
+  const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void, /** not the turn of `m` itself: what is said of its match in the days after */ film: TurnFilmId | null = null) => {
+    const run = runRef.current!, id = film ?? TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
     // what the match asks him is seen on the step he stands on, with whoever this night has beside him (stand-turns.ts)
     if (id && inTheStand(id)) {
       const st = level.hood!.stand, ps = playRef.current.state, way = playRef.current.plan?.split('/')[1], at = st && filmCan() && inStand(st, here.x, here.z) && here.z >= st.walkway.z0 ? askSpot(id, st, here.x, here.z) : null
@@ -1559,9 +1560,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}
     setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = spot.x; run.sim.z = spot.z
     filmRef.current = {id, t: 0, world: {...(fam ? {absent: at ? nobodyElse(id) : filmAbsent(id, worldAt(spot, room), ground), ...(rise(spot.x, spot.z) ? {floor: rise(spot.x, spot.z)} : {})} : {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined}), at: set ?? undefined, won, hero: spot, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
-    leadRead.current = saidWhole(id) ? runMs(saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
+    leadRead.current = saidWhole(id) ? runMs(isEcho(id) ? beatsOf('x', w(last.caption!)) : saysOf(w(last.caption!), 'n'), b => b.text ?? '') / 1000 + 0.5 : filmLength(id) - last.dur + (last.caption ? runMs(beatsOf('n', w(last.caption)), b => b.text ?? '') / 1000 : 0) + 0.5
     afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm, w])
+  /** what somebody says of the match he lived (echo-rows.ts): seen first, and he answers it there; else it is a talk like any other */
+  const seeEcho = useCallback((script: TalkScript, r: {id: string}, open: (s: TalkScript) => void) => {
+    const id = lastMatch(playRef.current.state.flags)?.mission, m = id ? missionById(id) : null, film = echoFilm(r.id)
+    if (!m || !film) { open(script); return }
+    seeTurn(m, seen => { if (seen) turnOpen.current = true; open(seen ? {...script, nodes: {...script.nodes, [script.start]: {...script.nodes[script.start]!, told: true}}} : script) }, film)
+  }, [seeTurn]), seeEchoRef = useRef(seeEcho); seeEchoRef.current = seeEcho
   /** a turn: seen first, then only the answers are left; else told and asked */
   const putTurn = useCallback((m: Mission): boolean => {
     const c = complicationTalk(m, playRef.current.state, playRef.current.plan); if (!c) return false
@@ -2162,6 +2169,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (s.effect?.startsWith('hood:match:')) { const st = playRef.current.state, mind = mindAnswer(s.effect), e = echoAnswer(s.effect)
       if (mind && holdRef.current) setPlay({...playRef.current, state: {...st, flags: {...st.flags, [MATCH_MIND]: `${holdRef.current}|${mind}`}}})
       else if (e) { const nx = applyEffects(st, [{bond: e.who, n: 1}]).state; setPlay({...playRef.current, state: e.vow ? {...nx, flags: {...nx.flags, [MATCH_VOW]: e.vow}} : nx}) }
+      // (he says it, and what is said back to him is said in the same picture; then whatever else that person had for him)
+      { const af = e && s.node && turnStays.current && filmCan() ? echoReply(s.effect) : null, stood = turnStays.current, on = s.node?.next ?? null
+        if (af && stood) { turnOpen.current = false; setTalk(null); setFilmTitle(null)
+          filmRef.current = {id: af, t: 0, world: stood.world, shot: -1, cues: filmCues(af), frame: null}; leadRead.current = runMs(beatsOf('x', w(s.node!.line)), b => b.text ?? '') / 1000 + 0.5
+          afterFilm.current = () => { const n = on ? talk.script.nodes[on] : null; if (n) { setTalk({script: talk.script, id: n.id}); go({t: 'talk'}); heardOf(n) } else endTalk() }; startFilm(); window.setTimeout(persist, 0); return } }
       if (s.node) setTalk({...talk, id: s.node.id}); else endTalk()
       window.setTimeout(persist, 0); return }
     if (s.effect === 'hood:flare') { setTalk(null); go({t: 'talkEnd'}); if (playRef.current.state.age >= FLARE_AGE) setAct(GATE_FLARE); return }
@@ -3047,7 +3059,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // his mother, the first time he is back in their flat after a night he lived (story/match-stays.ts): she saw how he came home
         if (fno % 20 === 7 && scr === 'playing' && !filmRef.current && !playRef.current.plan && !actOpen.current && !callRef.current && !wokeRef.current && !pendingDone.current && !bridgeQ.current.length && sim.t - filmEnd.current > 2 && !(comesRef.current && comesRef.current.leg !== 'to') && !!level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) !== null) {
           const r = matchEcho(ps.flags, {who: 'mum', age: ps.age, day: dayIndex(ps.week, ps.day)})
-          if (r) { setPlay({...playRef.current, state: {...ps, flags: echoSaid(ps.flags, r)}}); openScript(withEcho(null, r)); window.setTimeout(persist, 0) } }
+          if (r) { setPlay({...playRef.current, state: {...ps, flags: echoSaid(ps.flags, r)}}); seeEchoRef.current(withEcho(null, r), r, openScript); window.setTimeout(persist, 0) } }
         // the first offer of a life that woke in his room: made when he is out beside his father (opening.ts)
         if (wokeRef.current && fno % 6 === 0 && scr === 'playing') { const pt = feelRef.current.pending
           if (!pt) wokeRef.current = false
@@ -3904,10 +3916,10 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a voice of a beat (rule life-speech): the crowd, the radio and the teller have no name and no face of their own */
   /** who says this line of a turn's own scene: as it is staged, not whoever gave the mission (28.12.2026: the commentary came out of Dad's mouth) */
   /** the line of a turn that is not staged, breath by breath: what is quoted is said by the one it is about, the rest is told */
-  function turnSays(caption: string) { const film = filmRef.current!.id, with0 = TURN_SHOTS[film as TurnFilmId].with, who = with0 && !with0.includes(':') && with0 !== 'steward' && with0 !== 'kid' ? with0 : null, key = `${film}|${screenLang()}`
-    if (saysRef.current?.key !== key) saysRef.current = {key, says: saysOf(w(caption), with0 ?? 'crowd').map(b => b.who === 'n' ? {...b, name: null, face: null, ink: 'other' as const} : {...b, ...(with0 ? {} : {as: 'phone' as const}), name: (who && voiceName(who)) || null, face: who ? voiceFace(who) : null, ink: who && ourSide(who) ? 'side' as const : 'other' as const})}
+  function turnSays(caption: string) { const film = filmRef.current!.id, with0 = filmWith(film) ?? null, who = with0 && !with0.includes(':') && with0 !== 'steward' && with0 !== 'kid' ? with0 : null, key = `${film}|${screenLang()}`
+    if (saysRef.current?.key !== key) saysRef.current = {key, says: (isEcho(film) ? beatsOf(with0 ?? 'crowd', w(caption)) : saysOf(w(caption), with0 ?? 'crowd')).map(b => b.who === 'n' ? {...b, name: null, face: null, ink: 'other' as const} : {...b, ...(with0 ? {} : {as: 'phone' as const}), name: (who && voiceName(who)) || null, face: who ? voiceFace(who) : null, ink: who && ourSide(who) ? 'side' as const : 'other' as const})}
     return saysRef.current.says }
-  function turnVoice(caption: string | null | undefined) { if (caption && saidWhole(filmRef.current?.id ?? '')) return {who: 'n', name: null, face: null, ink: 'other' as const, says: turnSays(caption)}
+  function turnVoice(caption: string | null | undefined) { if (caption && (isEcho(filmRef.current?.id) || saidWhole(filmRef.current?.id ?? ''))) return {who: 'n', name: null, face: null, ink: 'other' as const, says: turnSays(caption)}
     const film = filmRef.current?.id, m = Object.keys(TURN_FILMS).find(k => TURN_FILMS[k] === film), b = m ? beatSaid(m, caption) : null, who = (b?.who === 'them' ? TURN_SHOTS[film as TurnFilmId].with ?? (g => (g ? byOf(g) : undefined))(missionById(m!)) : b?.who) ?? 'n', told = !b || who === 'n' || who === 'hero' || who === 'crowd' || who === 'radio' || b.as === 'aside'
     return {who, as: b?.as ?? ('aside' as const), name: told ? null : voiceName(who) || null, face: told ? null : voiceFace(who), ink: who === 'hero' ? 'hero' as const : ourSide(who) ? 'side' as const : 'other' as const} }
   function voiceName(who: string): string { return who === 'crowd' || who === 'radio' ? '' : speakerName(who) || (names[who] ?? '') }

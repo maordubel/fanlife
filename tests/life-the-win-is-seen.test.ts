@@ -3,7 +3,7 @@ import {MISSIONS} from '@/lib/life/hood/story'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {QUIET, WON, WON_FILM_IDS, isCloth, palAt, nearOne, saidOnly, wonAfter, wonFilm, wonRoom, type Won} from '@/lib/life/hood/triumph'
 import {FILM_IDS, filmFrame, filmLength, type FilmWorld} from '@/lib/life/hood/film'
-import {HAND_FORMS} from '@/lib/life/rush-render/handThing'
+import {SHOWN_FORMS} from '@/lib/life/rush-render/handThing'
 
 const W = STORY_WORDS as Record<string, string>
 const ask = (id: string, o: Partial<Parameters<typeof wonAfter>[0]> = {}) => { const m = MISSIONS.find(q => q.id === id)!; return wonAfter({id, kind: m.kind, way: m.approaches[0]!.id, choice: null, said: W[`story.m.${id}.done`], tall: 1.3, night: false, nth: 0, ...o}) }
@@ -16,7 +16,7 @@ describe('LIFE · after it worked, he is seen having it (rule life-the-win-is-se
   it('every row and every quiet one is a mission, and what he shows has a form', () => {
     const ids = new Set(MISSIONS.map(m => m.id))
     for (const [id, r] of Object.entries(WON)) { expect(ids.has(id), id).toBe(true); const m = MISSIONS.find(q => q.id === id)!
-      if (r.thing && !['loot', 'banner', 'shout'].includes(r.thing)) expect(HAND_FORMS as string[], `${id}: ${r.thing}`).toContain(r.thing)
+      if (r.thing) expect(SHOWN_FORMS, `${id}: ${r.thing}`).toContain(r.thing)
       if (r.way) expect(m.approaches.map(a => a.id), id).toContain(r.way)
       if (r.choice) expect(m.complication!.choices.map(c => c.id), id).toContain(r.choice)
       expect(QUIET.has(id), `${id} is told both ways`).toBe(false) }

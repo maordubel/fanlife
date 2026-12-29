@@ -56,6 +56,8 @@ const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> 
 })
 /** which things there is a form for (the test holds it to the hood's list) */
 export const HAND_FORMS = Object.keys(forms({a: '#888888', b: '#ffffff'})) as HandThing[]
+/** and what only a film holds up (createShown) */
+export const SHOWN_FORMS: readonly string[] = [...HAND_FORMS, 'loot', 'banner', 'shout', 'shout-odd', 'hoop', 'loaf', 'slip', 'sticker', 'hat', 'hatful', 'coats', 'phone', 'camera', 'papers']
 
 export type HandSide = {reach: THREE.Vector3 | null; reachL: THREE.Vector3 | null; /** 0 … 1: his eyes are on the thing */ look: number; grip: number}
 export type HandAt = {/** the feet */ x: number; z: number; /** how high his chest is */ chest: number}

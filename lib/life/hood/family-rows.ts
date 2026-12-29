@@ -11,6 +11,8 @@ const ROOF: Row = {who: 'dad', at: 'near', does: 'folded', then: 'look', lens: '
 
 export const FAMILY = {
   /* ── the spine ── */
+  'old-photo': {who: 'dad', at: 'near', does: 'look', then: 'look', lens: 'into', his: ['surprised', 'smile'], mood: ['warm', 'smile'], hero: 'hold', thing: ['photo', 'h'], replies: {wipe: ['work', 'smile'], whose: ['show', 'warm']}},
+  'lost-ball': {who: 'mate', at: 'near', does: 'crouch', then: 'say', lens: 'down', his: ['worried', 'surprised'], mood: ['worried', 'smile'], thing: ['ball', 'x'], cue: 'thud', replies: {arm: ['kneel', 'worried'], older: ['shrug', 'laugh']}},
   'wrong-shirt': {who: 'dad', at: 'beside', does: 'look', then: 'down', lens: 'over', his: ['neutral', 'worried'], mood: ['warm', 'worried'], cue: 'crowd', roar: 0.05, replies: {'beside-him': 'look', 'run-ahead': 'run'}},
   'first-away': {who: 'man:3', at: 'near', does: 'look', then: 'ear', lens: 'side', his: ['neutral', 'worried'], crowd: ['pal', 3, 'main'], cue: 'swell', replies: {wait: 'look', go: ['with', 'neutral'], 'next-coach': ['say', 'neutral']}},
   'the-end': {who: 'boy:3', at: 'far', does: 'shout', then: 'up', lens: 'down', his: ['surprised', 'worried'], mood: ['laugh', 'laugh'], hero: 'hold', thing: ['box', 'h'], crowd: ['boy', 3, 'laugh'], cue: 'crowd', replies: {shield: 'up', detour: 'go'}},
