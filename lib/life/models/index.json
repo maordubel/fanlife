@@ -866,6 +866,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/hartov.ts",
     "lib/life/rush-render/look/shopSet.ts"
    ]
   },
@@ -11038,6 +11039,56 @@
    ]
   },
   {
+   "id": "city/hartov/front",
+   "kind": "street",
+   "tags": [
+    "workshop",
+    "factory",
+    "machine",
+    "CNC",
+    "entrance",
+    "door",
+    "sign"
+   ],
+   "use": "Har-Tov, HaTehiya 14, opposite Bloomfield",
+   "from": null,
+   "to": null,
+   "town": "tlv",
+   "club": "hapoel-tel-aviv",
+   "file": "/life/city/hartov/front.glb",
+   "phone": null,
+   "far": null,
+   "kb": 399,
+   "phoneKb": null,
+   "tris": 6098,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    6.65,
+    3.5,
+    6.56
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "components/clubs/life/hood/Studio.tsx",
+    "components/fanlife/screens/SubmitLot.tsx",
+    "lib/fanlife/collector/auction.ts",
+    "lib/life/hood/acts3d/cab.ts",
+    "lib/life/hood/acts3d/types.ts",
+    "lib/life/hood/keepArt.ts",
+    "lib/life/hood/realGoods.ts",
+    "lib/life/hood/story/script/cards.ts",
+    "lib/life/hood/story/tracks/panathinaikos.ts",
+    "lib/life/rush-render/acts/last.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/hartov.ts",
+    "lib/life/rush-render/look/shopSet.ts",
+    "lib/life/universal/content/night.ts",
+    "lib/life/universal/screenplay/adulthood.ts",
+    "lib/life/universal/screenplay/town.ts"
+   ]
+  },
+  {
    "id": "city/kit/kit",
    "kind": "street",
    "tags": [
@@ -12010,6 +12061,7 @@
    "usedIn": [
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
+    "lib/life/hood/district/hatehiya.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts"

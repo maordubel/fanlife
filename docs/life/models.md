@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-412 models. 88 of them are named by no file of the game's code: the first place to look for something new.
+413 models. 88 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -135,6 +135,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
+| `city/hartov/front` | workshop, factory, machine, CNC, entrance, door, sign | any | hapoel-tel-aviv | 6098 | 399 | 6.65 · 3.5 · 6.56 | Studio, SubmitLot, auction +13 |
 | `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +20 |
 | `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +19 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
@@ -164,7 +165,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `studio/street/crates-bottles` | crate, bottles, kiosk, carry | any | every club | 7945 | 673 | 0.72 · 0.4 · 0.82 | things |
 | `studio/street/crates-empty` | crate, carry, obstacle, market | any | every club | 4999 | 617 | 1.08 · 0.57 · 0.42 | things |
 | `studio/street/crates-fruit` | crate, fruit, market, carry, obstacle | any | every club | 13999 | 1002 | 1.09 · 0.45 · 0.76 | things |
-| `studio/street/dumpster` | bin, obstacle, alley | any | every club | 1803 | 565 | 1.64 · 1.3 · 1.32 | sneak, types, ultras +2 |
+| `studio/street/dumpster` | bin, obstacle, alley | any | every club | 1803 | 565 | 1.64 · 1.3 · 1.32 | sneak, types, hatehiya +3 |
 | `studio/street/dumpster-open` | bin, obstacle, alley | any | every club | 1706 | 481 | 1.51 · 1.27 · 1.6 | things |
 | `studio/street/kiosk-shelf-el` | kiosk, shelf, snacks | any | ath | 13408 | 767 | 1.62 · 1.01 · 0.26 | **not named in code** |
 | `studio/street/kiosk-shelf-he` | kiosk, shelf, snacks | any | tlv | 13408 | 766 | 1.62 · 1.01 · 0.26 | **not named in code** |
@@ -400,7 +401,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, ear, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +5 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
-| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
+| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, hartov +1 |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
 | `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
 | `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |

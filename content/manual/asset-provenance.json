@@ -2558,7 +2558,7 @@
       "folder": "public/life/film",
       "match": [
         "manifest.json",
-    "baby.glb",
+        "baby.glb",
         "crib.glb"
       ],
       "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -4253,6 +4253,31 @@
       ],
       "confidence": 2,
       "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
+    },
+    {
+      "key": "life-hartov",
+      "kind": "backdrop",
+      "origin": "maor-upload",
+      "folder": "public/life/city/hartov",
+      "match": [
+        "front.webp",
+        "front-m.webp",
+        "glass.webp",
+        "inside.webp",
+        "inside-m.webp",
+        "sign.webp",
+        "sign-m.webp",
+        "front.glb"
+      ],
+      "sourceUrl": "https://dubelteam.wixsite.com/har-tov-eng",
+      "sourceTitle": "Har-Tov's own site: the photographs of its entrance and its machines; the front is built in Blender off them (scripts/life/blender/hartov)",
+      "treatment": [
+        "crop",
+        "grade",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "חזית המפעל ברחוב התחייה 14, שנבנתה בבלנדר לפי תמונת הכניסה המקורית. האותיות בשלט נלקחו מהתמונה עצמה; שמות של חברות אחרות הושמטו."
     }
   ]
 }

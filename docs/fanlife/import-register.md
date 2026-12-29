@@ -164,3 +164,20 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | Five hair repositories the owner named, read and not copied: `ch-bas/rocketbox-threejs` (MIT; its rule that hair cards are fully rough is followed), `azakhary/humanoit` (MIT; tapered ribbons per lock, the idea alone), `criel2019/hair-material` and `aryan246cs/avatar-app-mobile` (no licence that allows shipping its files, the second says educational use: nothing taken, only what they teach), `minifaceorg/miniface-facial-motion-capture` (MIT with attribution, by Pooya Moradi M. and Sercan Altundas; the idea of a light spring for hair with no physics engine, written anew in `human/hairSwing.ts`, credited there) | `lib/life/rush-render/human/groom.ts`, `scripts/life/faces/strands.py` → `public/life/assets/hair/strands.webp`, drawn here | ours | in use 26.12.2026 (rule life-hair-grows) |
 | side-b.danagreen.art (Dana Akerman Green's game of Tel Aviv, summer 1995), named by the owner | nothing: looked at, not copied | no licence published; holds real album covers, brands and magazines | rejected 29.12.2026; own versions drawn instead (rule life-town-paper) |
 | Handwriting: Gveret Levin (Hebrew) and Mansalva (Greek), from fontsource | `scripts/life/paperwork/fonts/`, with their licences; used only to print the sheets, never served to a page | SIL OFL 1.1 | in use 29.12.2026 (rule life-town-paper) |
+
+## The game studio list (owner, 29.12.2026): fourteen tools, looked at one by one
+
+| Tool | Licence | State |
+|---|---|---|
+| Claude-Code-Game-Studios | MIT | in use: installed as the `dubel-game-studio` plugin (its roles and reviews) |
+| mcp-for-blender | GPL-3 (tool only) | not added: Blender is driven directly here (`bpy`, headless), the same power without a server. Used that way for Har-Tov (`scripts/life/blender/hartov`) |
+| infinigen | BSD-3 | candidate, offline: Blender's own procedural world; its scenes are millions of triangles and would be baked down |
+| TRELLIS.2 | MIT | candidate: needs an NVIDIA card with 24 GB; we have none and rent none (free tiers only) |
+| UniRig | MIT | candidate, the same card; our people are already rigged on one skeleton |
+| HY-Motion-1.0 | Tencent community licence | **rejected**: the licence leaves out the EU, the UK and South Korea |
+| HunyuanVideo-Foley | Tencent community licence | **rejected**: the same line; and only the owner's own recordings play in LIFE |
+| kokoro | Apache-2.0 | in use (`life-voice.yml`) |
+| ACE-Step-1.5 | MIT | candidate for outgoing films; needs a graphics card |
+| hyperframes | Apache-2.0 | in use for films and trailers |
+| unity-mcp, LLMUnity, Mirror | MIT, Apache-2.0, MIT | rejected: Unity only (engine migration ruled out, above) |
+| ramenvr/autopilot | Apache-2.0 | rejected: drives Unity, Unreal, Godot and Roblox; the web game has `life:playtest`, `life:phone-gate` and "LIFE frames" |

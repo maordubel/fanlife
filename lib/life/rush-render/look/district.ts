@@ -7,6 +7,8 @@
 import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
+import {worksKit} from '@/lib/life/hood/district/hatehiya'
+import {createHartov, hartovFront, isHartov, type Hartov} from './hartov'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -48,7 +50,7 @@ import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
 import {addSolids, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
-import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
+import {kerbDraws, streetTrees, hatehiyaRow, trunkSolids} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
@@ -224,7 +226,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the family's car has its place by the door before anything else is laid
   { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5})
     // a tree was there before the bench: nothing is set down on a trunk (seen in Athens: a trunk up through a café table)
-    if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
+    if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18})
+    if (LAID) for (const t of hatehiyaRow(d, x.year ?? 0)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -348,6 +351,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
+  /** the works opposite the ground: its own front in the long wall on HaTehiya (rule life-hartov-front) */
+  let hartov: Hartov | null = null as Hartov | null
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -411,7 +416,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
           // a side with a yard outside it has balconies too
           const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : {})})
+          const works = isHartov(d.club, b.id, {L, nz})
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: works ? hartovFront(workshopFront(b.id * 8 + i, L, h, !!st)) : workshopFront(b.id * 8 + i, L, h, !!st)} : {})})
+          if (works) hartov = createHartov({parent: G, wall: fronts[fronts.length - 1]!, lite: x.lite, keep, send: x.sendPictures})
           run += L; continue
         }
         for (const [y0, y1, cc] of [[0, Math.min(3, h), plinth], [Math.min(3, h), h, tint]] as const) {
@@ -625,10 +632,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
-  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); cityKit?.update(eye) }
+  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); hartov?.update(eye); cityKit?.update(eye) }
   // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
   if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
+  if (hartov) { const was = setEvening, h = hartov; h.setEvening(x.night ? 1 : 0); setEvening = lit => { was?.(lit); h.setEvening(lit) } }
   return {courtTrees: !!(x.pieces && x.groves), fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on
     if (matchdayG?.userData.overGate) { gatePlate ??= G.parent?.getObjectByName('gate-plate'); if (gatePlate) gatePlate.visible = !on } }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
@@ -910,7 +918,9 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   for (let k = kerbDraws(d, x.town); k > 0; k--) rnd()
   // the neighbourhood court's own (places/court.ts): the same Blender trees, on its lot; without the kit look/court.ts draws them
   if (x.pieces && x.groves) x.pieces(x.groves.map(t => ({m: t.palm ? 'tree_palm' : 'tree_young', x: t.x, y: 0, z: t.z, ry: t.x * 6.28, sx: t.k ?? (t.palm ? 0.72 : 0.8), sy: t.k ?? (t.palm ? 0.72 : 0.8), wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0})))
-  for (const t of streetTrees(d, x.lots, x.town)) {
+  // (the row before the works opposite the ground stands from its own year: solid here, the walk's list holds no year)
+  const row = hatehiyaRow(d, x.year ?? 0); SOLIDS?.push(...trunkSolids(row))
+  for (const t of [...streetTrees(d, x.lots, x.town), ...row]) {
     // Blender's trees where the kit stands: a forked trunk and a crown of leaves, not a ball (scripts/life/blender/city/geo.py)
     if (x.pieces) {
       const m = t.kind === 'palm' ? 'tree_palm' : t.kind === 'orange' ? 'tree_young' : t.k < 0.8 ? 'tree_young' : 'tree_ficus', s = t.kind === 'palm' ? t.k / 9 : t.kind === 'orange' ? 0.95 : Math.min(1.15, 0.86 * t.k)
@@ -2160,6 +2170,19 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
     // the pupils' bicycles in the school's rack
     void THINGS.stand('bicycle', list.filter(p => p.use === 'school').flatMap(p => [-0.75, 0.15, 0.6].map(u => ({x: p.x + Math.cos(p.ry) * u + Math.sin(p.ry) * 0.35, z: p.z - Math.sin(p.ry) * u + Math.cos(p.ry) * 0.35, ry: p.ry + 0.06 * u}))))
     for (const use of new Set(list.map(p => p.use))) void THINGS.stand(use, list.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
+  }
+  // the garages round the ground (hatehiya.ts): their tyres, crates and skips by the wall, and the oil before their shutters
+  const kit = worksKit(d, q => !!roadAt(d, q.x, q.z, 0)), stood = kit.things.filter(p => { const f = {x: p.x, z: p.z, ry: p.ry, hw: p.w / 2, hl: p.d / 2}
+    if (!free(p, 0.3) || phones.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 1.4) || (LAID && LAID.taken(f, -0.04)) || inWall(WALLS, f, -0.04)) return false
+    LAID?.add(f); return true })
+  if (stood.length) {
+    solidsOf(UNIT_BOX, stood.map(p => ({x: p.x, y: 0.5, z: p.z, ry: p.ry, sx: p.w, sz: p.d})))
+    for (const use of ['tyres', 'crates', 'dumpster'] as const) void THINGS.stand(use, stood.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
+  }
+  if (kit.stains.length) {
+    const spot = canvas(128, 128, ctx => { for (let i = 0; i < 26; i++) { const a = byPlace({x: i, z: 3}) * 6.28, o = byPlace({x: i, z: 5}) ** 1.4 * 38, r = 5 + 20 * byPlace({x: i, z: 9}) * (1 - o / 60), g = ctx.createRadialGradient(64 + Math.cos(a) * o, 64 + Math.sin(a) * o, 0, 64 + Math.cos(a) * o, 64 + Math.sin(a) * o, r); g.addColorStop(0, 'rgba(255,255,255,.42)'); g.addColorStop(0.7, 'rgba(255,255,255,.26)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128) } }, x.keep)
+    const oil = x.keep(new THREE.MeshStandardMaterial({map: spot, color: '#1d1a18', roughness: 0.42, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8}))
+    batch(G, x.keep, new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), oil, kit.stains.map(p => ({x: p.x, y: 0.035, z: p.z, ry: p.ry, sx: p.r, sz: p.r * 0.8})), false, 'district-oil')
   }
 }
 /** the paints of the street's cars, by era (before 1995: the older palette) */
