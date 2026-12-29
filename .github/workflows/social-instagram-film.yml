@@ -1,0 +1,30 @@
+name: Social · Instagram film
+# Puts the owner-approved film sheets (scripts/life/film/sheets, the `instagram` part) on the business Instagram account at
+# their hour (scripts/marketing/ig-film.mjs). Instagram keeps nothing for later, so the hours of the open campaign stand here;
+# a run finds what is due, never posts the same caption twice, and the next run makes good a missed one.
+on:
+  schedule:
+    - cron: '3 10,14,17,19 30 12 *'   # 30.12.2026, a little before 12:20, 16:20, 19:20 and 21:20 Athens
+    - cron: '50 19 30 12 *'           # and once after the last, for anything that was missed
+  workflow_dispatch:
+    inputs:
+      dry: {description: 'Only check the sheets and the account', type: boolean, default: true}
+      film: {description: 'One sheet to put out now (empty: whatever is due)', type: string, default: ''}
+permissions: {contents: read}
+concurrency: {group: social-instagram-film, cancel-in-progress: false}
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      META_PAGE_ID: ${{ vars.META_PAGE_ID }}
+      META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      DRY: ${{ inputs.dry && '1' || '' }}
+      FILM: ${{ inputs.film }}
+      NOW: ${{ inputs.film && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: node scripts/marketing/ig-film.mjs
