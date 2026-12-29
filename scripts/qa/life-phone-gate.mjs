@@ -64,8 +64,8 @@ async function films(p, only) {
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
-    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'failed' })
-    // (the day has its own two waits, for the night to come and for the film to end, and fails by them: a slow machine took 248 seconds over
+    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, e => { day = 'failed'; console.log(`        (day: ${String(e.message).slice(0, 160)})`) })
+    // (the day has its own two waits, for the night to come and for the film to move, and fails by them: a slow machine took 248 seconds over
     // it and a slower one was cut off at 300 in the middle of it, 29.12.2026)
     while (ask ? Date.now() - from < 300000 : day !== 'failed') { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id
         // (a film's clock goes one short step a picture, and a machine that takes seconds over a picture never saw the end of one: every
@@ -88,7 +88,11 @@ async function dayTurns(p) {
       const b = [...document.querySelectorAll('button')].filter(x => x.getClientRects().length); (document.querySelector('[data-foot] button') || b.find(x => x.closest('[role=dialog]')) || b.find(x => x.dataset.primary === 'true') || b[0])?.click() })
     await p.waitForTimeout(400)
   }
-  await p.waitForFunction(() => window.__hoodShell?.screen !== 'film', null, {timeout: 240000, polling: 400}); await p.waitForTimeout(8000)
+  // it plays to its end, however slow the machine: what is refused is a film that stands still for a minute and a half (a runner at half
+  // the speed was still in the middle of a film that moved, after 240 seconds: 29.12.2026)
+  const now = () => p.evaluate(() => (window.__hoodShell?.screen === 'film' ? window.__hoodFilmT?.() ?? '' : null))
+  for (let at = await now(), moved = Date.now(); at !== null;) { await p.waitForTimeout(400); const f = await now(); if (f !== at) { at = f; moved = Date.now() } else if (Date.now() - moved > 90000) throw new Error(`the film of the day stood still at ${at}`) }
+  await p.waitForTimeout(8000)
 }
 
 async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh}) {
