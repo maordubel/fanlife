@@ -16,7 +16,7 @@ export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'poin
 /** where the one it is about stands, and how he came there */
 export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
-export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, over his shoulder (FilmWorld.lies) */ 'lies'
+export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, from the side it is read (FilmWorld.lies) */ 'lies'
 export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'kid' | 'steward', n: number, does: Doing | 'pass' | 'leave' | 'come' | 'sing' | 'ahead' | 'main']
 export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
@@ -140,6 +140,8 @@ const WIDE: ReadonlySet<string> = new Set(['newspaper', 'papers', 'radio', 'box'
 const sideOf = (row: Row): boolean => row.lens === 'over' || row.lens === 'out'
 const lens = (g: Geo, e: Eye): FilmCam => ({x: e.p.x, y: e.y, z: e.p.z, lx: e.l.x, ly: e.ly, lz: e.l.z, fov: g.tall ? e.fov : e.fov - 14})
 const between = (a: FilmCam, b: FilmCam, k: number): FilmCam => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k), lx: mix(a.lx, b.lx, k), ly: mix(a.ly, b.ly, k), lz: mix(a.lz, b.lz, k), fov: mix(a.fov, b.fov, k)})
+/** the side a sheet on the table is read from (housePrint.ts → lay, 'z-'): his father's chair, whichever side he came from */
+const READ: V = {x: 0, z: -1}
 function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): FilmCam {
   const who = row.who && row.at !== 'none', M = who ? m : spot(g, 2.2, 0), hh = who ? h : tallOf(g), E = (e: Eye) => lens(g, e)
   // (never quite still, however long he reads)
@@ -150,7 +152,7 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
     const u = mix(ease((K - 0.2) / 0.62), K, 0.12); return E(round(behind ? u : 1 - u)) }
   // (what is told of is in the picture from its first word: it came in at the last third of it, 29.12.2026)
   if (row.lens === 'on' && t) { const e = eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')); return go({...e, fov: e.fov + 7}, e, 0, 1) }
-  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = dirTo(l, g.H), e = {p: add(add(l, u, 0.5), {x: u.z, z: -u.x}, 0.1), y: l.y + 0.62, l: add(l, u, 0.02), ly: l.y, fov: 50}; return go({...e, fov: 57}, e, 0, 1) }
+  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = g.lies ? READ : dirTo(l, g.H), e = {p: add(add(l, u, 0.4), {x: u.z, z: -u.x}, 0.07), y: l.y + 0.74, l: add(l, u, 0.03), ly: l.y, fov: 50}; return go({...e, fov: 55}, e, 0, 1) }
   if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
   switch (row.lens) {
     case 'over': return go(eyes.over(g, M, hh), eyes.close(g, M, hh))
