@@ -25,7 +25,7 @@ import type {HoodJob, PersonId} from '../types'
 import {accept as acceptMission, SKIP, ahead, applyEffects, endDay, isFinished, missionById, MISSIONS, nextChapter, newLife, nextMissions, resolve, stageOf, stepsOf, visitNow, walkAway, waits} from './director'
 import {cityStory} from '../district/direction'
 import {routeTo} from '../district'
-import {climbs, sliceOf, toHoodJob, walkableNear, type StoryJobPlan} from './job'
+import {CAST_SAYS, climbs, sliceOf, toHoodJob, walkableNear, type StoryJobPlan} from './job'
 import {MOMENTS, momentFlag} from './moments'
 import {layFinds} from './challenge/run'
 import {remembered} from './remember'
@@ -496,7 +496,7 @@ export type Beat =
   /** a directed moment: one picture, one line, three things his hands can do (`hood/gesture.ts`) */
   | {k: 'gesture'; id: 'long-way' | 'way-home' | 'after-loss' | 'scene' | /** the line under the cutting (hood/caption.ts) */ 'caption' | /** the shirt in the kiosk's window (hood/shirtEye.ts) */ 'eye' | /** the contact strip: which frame to print (hood/shutter.ts) */ 'print' | /** the away list: the way, then one place short (hood/trip.ts) */ 'trip'; mission: string | null}
   /** the feel pass: the paper the morning after a dated matchday (the headline is the archive row's), his name in the caption */
-  | {k: 'paper'; mission: string; night: ArchiveRef; age: number}
+  | {k: 'paper'; mission: string; night: ArchiveRef; age: number; /** he was not there: he heard it */ heard?: boolean}
   /** the feel pass: the stage looked back on — his ways, the Box, the people, the Heart (`feel/voice.ts → recapOf`) */
   | {k: 'recap'; stage: string}
 
@@ -510,7 +510,7 @@ export function beatsAfter(o: {mission: Mission; approach: string; events: Story
   if (o.mission.kind === 'main' && o.night && o.canWatch) out.push({k: 'watch', mission: o.mission.id, night: o.night})
   if (o.mission.kind !== 'standing') out.push({k: 'aftermath', mission: o.mission.id, night: o.mission.kind === 'main' ? o.night : null, delta: o.delta, approach: o.approach})
   for (const e of o.events) {
-    if (e.k === 'bridge') { const next = nextChapter(o.state); out.push({k: 'chapter', from: e.from, to: e.to, next: next?.id ?? null, stage: stageOf(e.to)}) }
+    if (e.k === 'bridge') { /* (the card of a new year names a chapter only when that chapter is what comes: it said "the drawer", and the street sent him to somebody on the roof, 29.12.2026) */ const c = nextChapter(o.state), next = visitNow(o.state) ? null : c; out.push({k: 'chapter', from: e.from, to: e.to, next: next?.id ?? null, stage: stageOf(e.to)}) }
     if (e.k === 'stage-end') out.push({k: 'stage-end', stage: e.stage})
   }
   return out
@@ -539,6 +539,18 @@ export function giversOf(play: StoryPlay, here: HereNow = () => false): {main: s
 
 /* ───────────── the test's player ───────────── */
 
+/** how long somebody of the cast book takes to walk over with his word (HoodHost: setOff) */
+const COMES_OVER = 5
+/**
+ * The bots' half of rule life-whose-line: a line of somebody of the cast book is brought to him by them, so a bot does not walk to
+ * where they live (a coach behind a fence; three bots walked at it to the end of their time). Asked every frame with what it last gave back.
+ */
+export function castComes(run: HoodRun, since: number, dt: number): number {
+  const st = run.job === 'active' ? run.level.steps[run.sim.step] : undefined
+  if (st?.key !== CAST_SAYS || Math.hypot(st.x - run.sim.x, st.z - run.sim.z) <= st.r) return 0
+  if (since + dt < COMES_OVER) return since + dt
+  st.x = run.sim.x; st.z = run.sim.z; return 0
+}
 /**
  * Walks to a person the way RUSH's own bot walks to a talk step (it routes along the streets and waits at the kerb),
  * and presses talk when close. The real level and the real sim are only read.

@@ -7,7 +7,7 @@
 import {castEntry} from './castBook'
 import type {Film, FilmActor, FilmCam, FilmMood, FilmPose, Geo, Shot, V} from './film'
 import {hand, spot, turned} from './team-turns'
-import {add, at3, ease, faceTo, mix, tallOf, type FilmThing} from './triumph'
+import {add, at3, ease, faceTo, mix, PAGE, tallOf, type FilmThing} from './triumph'
 
 type P3 = {x: number; y: number; z: number}
 type More = FilmActor & {who: string}
@@ -18,7 +18,7 @@ export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
 export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out'
 export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'kid' | 'steward', n: number, does: Doing | 'pass' | 'leave' | 'come' | 'sing' | 'ahead' | 'main']
-export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | 'show' | 'point'
+export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
 export type Reply = Act | readonly [Act, FilmMood?, FilmThing['id']?]
 export type Row = {/** the one it is about (null: he is alone with it) */ who: string | null; at: Place; does: Doing; /** … and then */ then?: Doing; lens: Lens; /** his face, before and after */ his?: readonly [FilmMood, FilmMood]; /** theirs */ mood?: readonly [FilmMood, FilmMood]; hero?: Doing; /** a thing, and who has it (`x`: it lies between them) */ thing?: readonly [FilmThing['id'], 'h' | 'o' | 'x']; crowd?: Crowd; cue?: string; roar?: number; flood?: boolean; replies: Readonly<Record<string, Reply>>}
@@ -54,7 +54,9 @@ function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; th
     case 'ear': return {lookDown: 0.3, bend: 0.06, handR: T ?? hand(p, f, 0.06, 0.1, 0.9 * h)}
     case 'up': return {look: o.eyes, joy: 1, speak: 0.8, ...(T ? has : {handR: hand(p, f, 0.08, 0.2, (1.14 + 0.03 * wave(k, 3)) * h), handL: hand(p, f, 0.08, -0.2, (1.14 - 0.03 * wave(k, 3)) * h)})}
     case 'wave': return {look: o.eyes, joy: 0.4, handR: hand(p, f, 0.12, 0.22 + 0.08 * wave(k, 4), 1.06 * h), ...(T ? {handL: hand(p, f, 0.2, -0.1, 0.6 * h)} : {})}
-    case 'work': return {look: T ?? hand(p, f, 0.36, 0, 0.45 * h), bend: 0.26, handR: T ?? hand(p, f, 0.34, 0.1 + 0.05 * wave(k, 3), 0.47 * h), handL: hand(p, f, 0.34, -0.12 + 0.04 * wave(k, 2), 0.47 * h), grip: 0.6}
+    // (a page or a photograph is in one hand, and the other goes over it: the one that held it was the one that wiped, 29.12.2026)
+    case 'work': if (T && o.thing && PAGE.has(o.thing)) return {look: T, bend: 0.18, handL: at3(add(T, r, -0.03), T.y), handR: at3(add(T, r, 0.02 + 0.045 * wave(k, 3)), T.y + 0.05 + 0.02 * wave(k, 4)), grip: 0.6}
+      return {look: T ?? hand(p, f, 0.36, 0, 0.45 * h), bend: 0.26, handR: T ?? hand(p, f, 0.34, 0.1 + 0.05 * wave(k, 3), 0.47 * h), handL: hand(p, f, 0.34, -0.12 + 0.04 * wave(k, 2), 0.47 * h), grip: 0.6}
     case 'write': { const q = hand(p, f, 0.29, -0.04, 0.63 * h); return {look: q, bend: 0.1, handL: at3(add(q, r, -0.09), q.y - 0.02), handR: at3(add(q, r, 0.03 + 0.03 * wave(k, 3)), q.y + 0.03), grip: 0.7} }
     case 'crouch': return {kneel: 1, look: T ?? o.eyes, bend: 0.16, handR: T ?? hand(p, f, 0.28, 0.1, 0.32 * h), handL: hand(p, f, 0.28, -0.1, 0.32 * h)}
     case 'pull': return {look: o.eyes, handR: o.pull ?? hand(p, f, 0.34, 0.05, 0.8 * h), grip: 0.8}
@@ -97,7 +99,7 @@ const AWAY: ReadonlySet<Doing> = new Set(['back', 'away'])
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing: FilmThing | null; /** where the thing is, for whoever takes it from there */ at: P3 | null; holder: 'h' | 'o' | 'x' | null}
 const DIM = (id: string) => (CLOTH.has(id) ? {} : {})
 /** the thing in the picture: a cloth hangs from the hands of whoever has it; everything else is where his hand is */
-const shown = (id: FilmThing['id'], at: P3, of: 'h' | 'o' | 'x'): FilmThing => ({id, up: 0, ...DIM(id), ...(CLOTH.has(id) && of !== 'x' ? {of: of === 'o' ? 'other' as const : 'hero' as const} : {at})})
+const shown = (id: FilmThing['id'], at: P3, of: 'h' | 'o' | 'x'): FilmThing => ({id, up: 0, ...DIM(id), ...(CLOTH.has(id) && of !== 'x' ? {of: of === 'o' ? 'other' as const : 'hero' as const} : of === 'x' ? {at} : {at, held: true as const})})
 
 /** the whole picture of a turn, `K` 0 … 1 of all of it */
 export function picture(row: Row, g: Geo, K: number, L: number): Pic {
@@ -159,7 +161,7 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
 }
 
 /* ── the acts he answers with ── */
-const LONG: Partial<Record<Act, number>> = {with: 2.7, give: 2.5, take: 2.5, go: 2.4, run: 2.2, call: 2.4, write: 2.4, work: 2.4, kneel: 2.4, shake: 2.3, shoulder: 2.4, quiet: 2.2}
+const LONG: Partial<Record<Act, number>> = {'ear-to': 2.8, with: 2.7, give: 2.5, take: 2.5, go: 2.4, run: 2.2, call: 2.4, write: 2.4, work: 2.4, kneel: 2.4, shake: 2.3, shoulder: 2.4, quiet: 2.2}
 const CUES: Partial<Record<Act, string>> = {go: 'step', run: 'step', with: 'step', give: 'click', take: 'click', shake: 'click', up: 'swell', keep: 'click', write: 'page', drop: 'click'}
 /** he leaves the picture, or the one beside him is not who it is about */
 export const LEAVES: ReadonlySet<Act> = new Set(['go', 'run', 'away', 'quiet', 'hide'])
@@ -188,6 +190,9 @@ function answer(row: Row, r: Reply, L: number): Shot {
       case 'shrug': base('look'); hp = {...hp, ...(had === 'h' ? {} : {handR: null, handL: null, gesture: 'shrug'})}; break
       case 'wave': base('wave', 'wave'); mood = 'smile'; theirs = feel ?? 'smile'; break
       case 'ear': base('ear'); mood = 'warm'; if (own) { of = 'h'; at = atMine('ear'); hp = hold('ear', at) } break
+      // (up to him, and the thing itself to the side of his head: he is down on a knee for it, or bends)
+      case 'ear-to': { if (who) nearer(0.66); const low = row.does === 'crouch' || row.then === 'crouch', ear = hand(M, mf, 0.05, -0.15, (low ? 0.57 : 0.88) * h); of = 'h'; at = tid ? near3(had ? p.at : rest(H, hf, T, 1), ear, ease((k - 0.12) / 0.36), ear) : null
+        hp = {...hold('look', null), look: at3(M, (low ? 0.56 : 0.9) * h), handR: at, grip: 0.7}; mp = {...themHold(low ? 'crouch' : 'look', null), look: k < 0.5 ? at : at3(H, 0.92 * T)}; mood = 'smile'; theirs = feel ?? 'smile'; break }
       case 'point': base('point'); mood = 'warm'; break
       case 'look': { base('look'); const far = spot(g, 6, side ? 0.4 : -2.4), y = 1.7; hf = turned(p.hero.face, faceTo(H0, far), e * 0.75); mf = who ? turned(p.other.face, faceTo(m0, far), late * 0.8) : 0; hp = {...hp, look: at3(far, y)}; mp = {...mp, look: late > 0.4 ? at3(far, y) : at3(H0, 0.92 * T)}; mood = 'warm'; break }
       case 'phone': base('look'); of = 'h'; at = near3(had === 'h' && tid === 'phone' ? p.at : rest(H, hf, T, 1), heldAt('phone', H, hf, T, k), e, H as P3); hp = doing('phone', H, hf, T, k, {eyes: at3(M, h), thing: 'phone', at}); if (!who) cam = eyes.face(g); mood = 'warm'; break

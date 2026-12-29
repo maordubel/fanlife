@@ -108,6 +108,22 @@ export function packetPrint(club: {a: string; b: string}, name: string): THREE.C
 
 /** a small old snapshot, faded brown, with a white edge: a father and his boy from behind on the terrace steps, the pitch and the
  *  lights before them. Nobody's face, nobody's colours, no date */
+/** the face of the family's transistor, after the owner's own drawing of it (public/life/worker/universal/propRadio.webp): black, a field of small round holes, and a tall window
+ *  with a white needle on a scale and one red line. The lowest strip is plain white: the parts that carry only their own colour read there */
+export const RADIO_FACE = {w: 512, h: 344, strip: 24} as const
+export function radioPrint(): THREE.CanvasTexture {
+  const W = RADIO_FACE.w, H = RADIO_FACE.h - RADIO_FACE.strip, cv = document.createElement('canvas'); cv.width = W; cv.height = RADIO_FACE.h; const g = cv.getContext('2d')!
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, RADIO_FACE.h)
+  const body = g.createLinearGradient(0, 0, W, H); body.addColorStop(0, '#3a3b3e'); body.addColorStop(0.5, '#232427'); body.addColorStop(1, '#17181a'); g.fillStyle = body; g.fillRect(0, 0, W, H)
+  g.strokeStyle = '#4c4d51'; g.lineWidth = 5; g.strokeRect(5, 5, W - 10, H - 10)
+  for (let r = 0; r < 17; r++) for (let c = 0; c < 19; c++) { const x = 32 + c * 15.4, y = 38 + r * 15.4; g.fillStyle = '#58595d'; g.beginPath(); g.arc(x + 0.9, y + 1.1, 4.6, 0, 7); g.fill(); g.fillStyle = '#08090a'; g.beginPath(); g.arc(x, y, 4.3, 0, 7); g.fill() }
+  const X = 352, Y = 34, w = 118, h = H - 68; g.fillStyle = '#8f9194'; g.fillRect(X - 6, Y - 6, w + 12, h + 12); g.fillStyle = '#2c2a27'; g.fillRect(X, Y, w, h)
+  const glow = g.createLinearGradient(X, 0, X + w, 0); glow.addColorStop(0, 'rgba(236,224,196,.1)'); glow.addColorStop(0.5, 'rgba(236,224,196,.34)'); glow.addColorStop(1, 'rgba(236,224,196,.1)'); g.fillStyle = glow; g.fillRect(X, Y, w, h)
+  g.fillStyle = '#d9cfb8'; for (let i = 0; i < 23; i++) { const y = Y + 12 + i * (h - 24) / 22, l = i % 4 ? 11 : 24; g.fillRect(X + 12, y, l, 2.4); g.fillRect(X + w - 12 - l, y, l, 2.4) }
+  g.fillStyle = '#f6f1e6'; g.fillRect(X + w / 2 - 2.5, Y + 8, 5, h - 16); g.fillStyle = '#c3262b'; g.fillRect(X + 30, Y + h * 0.56, w - 60, 6)
+  g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + w * 0.6, Y); g.lineTo(X + w * 0.2, Y + h); g.lineTo(X, Y + h); g.fill()
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+}
 export function photoPrint(): THREE.CanvasTexture {
   const W = 420, H = 300, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
   g.fillStyle = '#f4efe2'; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(20, 18, W - 40, H - 50); g.clip()

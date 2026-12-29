@@ -135,7 +135,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +20 |
+| `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +21 |
 | `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +19 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
 | `scans/ath/ath-graffiti-row` | place, scan, graffiti, row | any | panathinaikos | 17987 | 398 | 30.44 · 7.06 · 4.54 | scans |

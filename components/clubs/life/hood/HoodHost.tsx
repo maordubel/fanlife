@@ -32,7 +32,7 @@ import {IDLE, STEP, doorReturn, handBack, openGround, standSpot, stepTarget, str
 import {bootAge, heroBody} from '@/lib/life/rush-render/human/age'
 import {packetRoom} from '@/lib/life/hood/firsts'
 import {answerFilm} from '@/lib/life/hood/answers'
-import {atHome, echoFilm, echoReply, endFilmOf, endOf, endSays, isEcho, isEnd, isFamily, saidWhole} from '@/lib/life/hood/family-turns'
+import {atHome, echoFilm, echoReply, endFilmOf, endOf, endSays, isEcho, isEnd, isFamily, momentFilm, momentReply, saidWhole} from '@/lib/life/hood/family-turns'
 import {saysOf} from '@/lib/life/hood/family-says'
 import type {Say} from './FilmSay'
 import {inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
@@ -2175,7 +2175,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     window.setTimeout(persist, 0)
     afterward()
   }, [go, persist, afterward, showBanner, w, playBridge, nights, openWorker, club.id, setPlay])
-  const onGo = useCallback(() => { if (!talk) return; const s = advance(talk.script, talk.id); if (s.node) setTalk({...talk, id: s.node.id}); else endTalk() }, [talk, endTalk])
+  const onGo = useCallback(() => { if (!talk) return; const s = advance(talk.script, talk.id)
+    // the small thing he does himself at the last line: the picture of it is there before he is asked (moment-rows.ts)
+    const n = s.node, mo = n?.choices?.length ? momentReply(n.choices[0]!.effect) : null, mm = mo ? missionById(n!.choices![0]!.effect!.split(':')[2]!) : null
+    if (n && mm && filmCan()) { const script = talk.script; setTalk(null)
+      seeTurn(mm, seen => { if (seen) turnOpen.current = true; setTalk({script: seen ? {...script, nodes: {...script.nodes, [n.id]: {...n, told: true}}} : script, id: n.id}); go({t: 'talk'}) }, momentFilm(mm.id)); return }
+    if (n) setTalk({...talk, id: n.id}); else endTalk() }, [talk, endTalk, seeTurn, go])
   const handledTalk=useRef<typeof talk>(null)
   const onChoose = useCallback((i: number) => {
     if (!talk) return
@@ -2263,6 +2268,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     { const af = !s.node && out.play !== before && turnStays.current && filmCan() ? answerFilm(before.plan?.split('/')[0], s.effect) : null, stood = turnStays.current
       if (af && stood) { turnOpen.current = false; setTalk(null); setFilmTitle(null)
         filmRef.current = {id: af, t: 0, world: stood.world, shot: -1, cues: filmCues(af), frame: null}; leadRead.current = 0; afterFilm.current = () => endTalk(); startFilm(); window.setTimeout(persist, 0); return } }
+    { const af = s.node && turnStays.current && filmCan() ? momentReply(s.effect) : null, stood = turnStays.current
+      if (af && stood) { turnOpen.current = false; setTalk(null); setFilmTitle(null)
+        filmRef.current = {id: af, t: 0, world: stood.world, shot: -1, cues: filmCues(af), frame: null}; leadRead.current = runMs(beatsOf('x', w(s.node!.line)), b => b.text ?? '') / 1000 + 0.5; afterFilm.current = () => endTalk(); startFilm(); window.setTimeout(persist, 0); return } }
     // one save per accept: endTalk saves when the talk ends here; a talk that goes on saves once, deferred
     if (s.node) { setTalk({...talk, id: s.node.id}); heardOf(s.node); if (dirty) window.setTimeout(persist, 0) } else endTalk()
   }, [discoverCity,talk, heardOf, endTalk, sl, setPlay, showBanner, w, persist, showNotes, cue, cinemaAccept])
@@ -4134,7 +4142,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (b.k === 'paper') {
       // the paper the morning after: its headline is the archive row's own; his name is in the crowd photo's caption
       const s8 = view(b.night, 'result').slate
-      return {kind: 'aftermath', kicker: w('feel.paper.kicker'), title: s8?.result ?? s8?.title ?? '', lines: [w('feel.paper.caption', {name: shell.name || heroDefault, age: String(b.age)}), w('feel.paper.line')], chips: [],
+      return {kind: 'aftermath', kicker: w('feel.paper.kicker'), title: s8?.result ?? s8?.title ?? '', lines: [b.heard ? w('feel.paper.heard') : w('feel.paper.caption', {name: shell.name || heroDefault, age: String(b.age)}), w('feel.paper.line')], chips: [],
         archive: s8 ? {kicker: w('story.archive.paper'), date: s8.date ? slateDate(s8.date) : null, result: s8.result, title: s8.title, titleLocale: s8.titleLocale, source: s8.publisher ? w('story.archive.source', {publisher: s8.publisher}) : null} : null, plate: plateFor(b.mission, 2), paper: WORKER_PAPER, go: w('story.card.continue')}
     }
     if (b.k === 'recap') {

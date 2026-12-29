@@ -2,8 +2,8 @@
  * LIFE · the hood — THE FIRST MINUTES, DIRECTED (owner, 25.12.2026: "meetings with characters, scripted and directed, a full
  * experience … the opening more inviting, flowing, rhythmic and sweeping, with a hook in several places"; rule life-first-minutes).
  *
- * The street's first six meetings: the wall, the dead radio, the shirt in the window, the drawer, the scarf on the chair and the
- * loaf. Each one opens on somebody busy with something of his own, is played face to face in short beats, and its last beat
+ * The street's first eight meetings: the wall, the dead radio, the loaf, the voice on the dial, the big boy's left side, the shirt in
+ * the window, the drawer and the scarf on the chair. Each one opens on somebody busy with something of his own, is played face to face in short beats, and its last beat
  * leaves a question that the NEXT chapter answers (`HOOKS`). The script's nodes, choices and effects are untouched.
  */
 import type {Beat} from './speech'
@@ -60,6 +60,17 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.half-a-loaf.offer': [b('dad', 'loaf.1', {mood: 'warm', gesture: 'give', prop: 'coin'}), b('hero', 'loaf.2', {cut: true}), b('dad', 'loaf.3', {over: true, mood: 'neutral', gesture: 'point'}), b('dad', 'loaf.4', {as: 'whisper', mood: 'worried', gesture: 'nod'})],
   'story.s.half-a-loaf.yards': [b('mate', 'loaf.yards.1', {as: 'whisper', mood: 'worried', gesture: 'point', prop: 'ball'}), b('hero', 'loaf.yards.2', {shot: 'close'}), b('mate', 'loaf.yards.3', {as: 'shout', mood: 'laugh', shot: 'two'})],
   'story.s.half-a-loaf.road': [b('mate', 'loaf.road.1', {mood: 'smile', gesture: 'point'}), b('hero', 'loaf.road.2', {shot: 'close'}), b('mate', 'loaf.road.3', {mood: 'laugh', gesture: 'shrug', shot: 'two'})],
+  /* the voice on the dial (M01): the football is at the very end of the news, and then the set is Mum's */
+  'story.m.m01-frequency.offer': [b('dad', 'freq.1', {as: 'whisper', mood: 'worried', gesture: 'nod', prop: 'radio'}), b('hero', 'freq.2', {}), b('dad', 'freq.3', {as: 'whisper', mood: 'smile', gesture: 'point'}), b('dad', 'freq.4', {as: 'whisper', mood: 'worried', gesture: 'shrug'})],
+  'story.s.m01-frequency.dial': [b('dad', 'freq.dial.1', {as: 'whisper', mood: 'worried', gesture: 'open'}), b('hero', 'freq.dial.2', {shot: 'close'}), b('dad', 'freq.dial.3', {as: 'whisper', mood: 'surprised', shot: 'two'})],
+  'story.s.m01-frequency.window': [b('dad', 'freq.window.1', {mood: 'neutral', gesture: 'point'}), b('hero', 'freq.window.2', {}), b('dad', 'freq.window.3', {as: 'whisper', mood: 'worried', gesture: 'nod'})],
+  'story.s.m01-frequency.yard': [b('mate', 'freq.yard.1', {as: 'shout', mood: 'laugh', gesture: 'wave'}), b('hero', 'freq.yard.2', {shot: 'close'}), b('mate', 'freq.yard.3', {mood: 'laugh', gesture: 'point', shot: 'two'})],
+  'story.s.m01-frequency.end': [b('dad', 'freq.end.1', {as: 'whisper', mood: 'smile', gesture: 'nod'}), b('hero', 'freq.end.2', {}), b('dad', 'freq.end.3', {as: 'whisper', mood: 'surprised', gesture: 'point', shot: 'two'})],
+  /* one down in the yard (M02): everybody knows who scored, and nobody knows how to stop him */
+  'story.m.m02-left-foot.offer': [b('mate', 'left.1', {as: 'shout', mood: 'worried', gesture: 'wave'}), b('hero', 'left.2', {}), b('mate', 'left.3', {mood: 'worried', gesture: 'point'}), b('mate', 'left.4', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'close'})],
+  'story.s.m02-left-foot.thread': [b('mate', 'left.thread.1', {as: 'whisper', mood: 'worried', gesture: 'nod'}), b('hero', 'left.thread.2', {cut: true}), b('mate', 'left.thread.3', {as: 'shout', over: true, mood: 'laugh', gesture: 'point'})],
+  'story.s.m02-left-foot.shoot': [b('mate', 'left.shoot.1', {as: 'whisper', mood: 'neutral', gesture: 'point'}), b('hero', 'left.shoot.2', {shot: 'close'}), b('mate', 'left.shoot.3', {mood: 'laugh', shot: 'two'})],
+  'story.s.m02-left-foot.end': [b('mate', 'left.end.1', {mood: 'surprised', gesture: 'point'}), b('hero', 'left.end.2', {shot: 'close'}), b('mate', 'left.end.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'})],
   /* the news (M01), and who has come to hear them; the knot on the stairs (M06) */
   'story.m.m01-frequency.c': [b('n', 'freq.turn.1', {as: 'aside'}), b('n', 'freq.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.m06-double-knot.c': [b('n', 'knot.turn.1', {as: 'aside'}), b('n', 'knot.turn.2', {as: 'aside', shot: 'close'})],
@@ -85,6 +96,12 @@ export const FIRST_ANSWERS: Readonly<Record<string, Answer>> = {
   'story.m.f02-colour.a.wear': {key: 'sp.chair.a.wear', reply: [b('dad', 'chair.a.wear.r', {mood: 'proud'})]},
   'story.m.f02-colour.a.carry': {key: 'sp.chair.a.carry', reply: [b('dad', 'chair.a.carry.r', {mood: 'warm', gesture: 'nod'})]},
   'story.m.f02-colour.a.leave': {key: 'sp.chair.a.leave', reply: [b('dad', 'chair.a.leave.r', {mood: 'smile', gesture: 'shrug'})]},
+  'story.m.m01-frequency.a.dial': {key: 'sp.freq.a.dial', reply: [b('dad', 'freq.a.dial.r', {as: 'whisper', mood: 'worried', gesture: 'nod'})]},
+  'story.m.m01-frequency.a.window': {key: 'sp.freq.a.window', reply: [b('dad', 'freq.a.window.r', {mood: 'worried', gesture: 'point'})]},
+  'story.m.m01-frequency.a.yard': {key: 'sp.freq.a.yard', reply: [b('dad', 'freq.a.yard.r', {mood: 'smile', gesture: 'wave'})]},
+  'story.m.m02-left-foot.a.thread': {key: 'sp.left.a.thread', reply: [b('mate', 'left.a.thread.r', {mood: 'proud', gesture: 'thumb'})]},
+  'story.m.m02-left-foot.a.shoot': {key: 'sp.left.a.shoot', reply: [b('mate', 'left.a.shoot.r', {mood: 'surprised', gesture: 'shrug'})]},
+  'story.m.m02-left-foot.a.wall': {key: 'sp.left.a.wall', reply: [b('mate', 'left.a.wall.r', {mood: 'worried', gesture: 'nod'})]},
   'story.m.half-a-loaf.a.the-yards': {key: 'sp.loaf.a.yards'},
   'story.m.half-a-loaf.a.the-road': {key: 'sp.loaf.a.road', reply: [b('dad', 'loaf.a.road.r', {mood: 'worried', gesture: 'shrug'})]},
 }

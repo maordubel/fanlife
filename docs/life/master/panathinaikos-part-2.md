@@ -19668,6 +19668,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.paper`
 
 - `feel.paper.caption`: “In the crowd: Marios, age [age]”
+- `feel.paper.heard`: “You did not see it. You heard it. Now it is in print.”
 - `feel.paper.kicker`: “The paper, the morning after”
 - `feel.paper.line`: “Dad cuts it out. It goes in the Box.”
 

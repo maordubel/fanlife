@@ -12,6 +12,7 @@
  */
 import {rng} from '@/lib/life/rush/level'
 import {IDLE, STEP, botInput, type Input} from '@/lib/life/rush/sim'
+import {watchForNight} from '@/lib/life/watch/resolve'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 import {startHood, stepHood, type HoodRun} from '../../run'
 import {advance, choose, nodeOf, type TalkScript} from '../../talk'
@@ -19,7 +20,7 @@ import {hoodWord} from '../../words'
 import type {HoodClub} from '../../level'
 import {hoodLevel} from '../../level'
 import type {PersonId} from '../../types'
-import {applyEffect, beatsAfter, complicationTalk, finishStory, homeAfter, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
+import {applyEffect, beatsAfter, castComes, complicationTalk, finishStory, homeAfter, newPlay, openingBeat, stepDone, storyLevel, storyTalk, syncOffers, walkToTalk, wantsComplication, type Beat, type StoryLevel, type StoryPlay} from '../play'
 import {nextMissions} from '../director'
 import {timeline} from '../../liveMatch'
 import {endsInside} from '../job'
@@ -148,6 +149,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
 
   let stuck = false, empty = 0
   const cap = Math.ceil(seconds / STEP) + 1000
+  let came = 0
   while (now() < seconds && !o.until?.(play)) {
     if (++frames > cap) { stuck = true; break }
     let input: Input = IDLE
@@ -169,6 +171,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
       else if (b.press) { const r = glassPress(g); glass = r.g; glassEv(r.ev) }
       if (glass) glass = glassHold(glass, b.hold)
     }
+    came = castComes(run, came, STEP)
     const x0 = run.sim.x, z0 = run.sim.z
     const ev = stepHood(run, input)
     sim += STEP
@@ -203,7 +206,7 @@ export function playthrough(o: PlaythroughOpts): FeelReport {
         if (m.kind === 'main') { chapters++; worstWait = Math.max(worstWait, waitRun); waitRun = 0 } else if (m.kind === 'side') sides++; else { standing++; waitRun++ }
         beat('finish', m.id)
         const night = m.kind === 'main' ? nights[m.id] ?? null : null
-        const list = beatsAfter({mission: m, approach: fin.approach, events: fin.events, delta: fin.delta, state: fin.play.state, night, canWatch: !!night})
+        const list = beatsAfter({mission: m, approach: fin.approach, events: fin.events, delta: fin.delta, state: fin.play.state, night, canWatch: !!(night && watchForNight(o.club.id, night))})
         play = fin.play
         if (fs) {
           const n = feelAfterCards(fs, {run, sl, play, cards: list, mission: m, delta: fin.delta, events: fin.events, night})

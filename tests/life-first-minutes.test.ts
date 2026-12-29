@@ -15,10 +15,10 @@ describe('LIFE · the first minutes are directed (rule life-first-minutes)', () 
   it('every line of the first chapters is played in beats, face to face', () => {
     for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
       let s = startAt(club); const seen: string[] = []
-      for (let i = 0; i < 6; i++) { const m = nextMissions(s)[0]!.mission; seen.push(m.id)
+      for (let i = 0; i < 9; i++) { const m = nextMissions(s)[0]!.mission; seen.push(m.id)
         expect(STAGED[`story.m.${m.id}.offer`], m.id).toBeTruthy()
         s = {...s, done: [...s.done, m.id], open: null, age: Math.max(s.age, m.age), flags: {...s.flags, [`story:done:${m.id}`]: true}} }
-      expect(seen).toEqual(['open-radio', 'open-wall', 'first-noise', 'six-short', 'f01-drawer', 'f02-colour'])
+      expect(seen).toEqual(['open-radio', 'open-wall', 'first-noise', 'half-a-loaf', 'm01-frequency', 'm02-left-foot', 'six-short', 'f01-drawer', 'f02-colour'])
     }
   })
   it('each meeting leaves a question, on its very last beat, for a chapter that is there', () => {

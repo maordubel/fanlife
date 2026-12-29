@@ -11,6 +11,7 @@ import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {missionById, storyNights, STORY_WORDS} from '@/lib/life/hood/story'
 import type {HoodClub} from '@/lib/life/hood/level'
+import {OF_A_YEAR} from '@/lib/life/hood/story/order'
 import {playthrough, summary} from '@/lib/life/hood/story/feel/playthrough'
 import {CHALLENGES, clockOf} from '@/lib/life/hood/story/challenge/table'
 import {CALLBACKS} from '@/lib/life/hood/story/feel/voice'
@@ -55,7 +56,11 @@ describe('the first half hour keeps its pacing budgets', {timeout: 300_000}, () 
     // (nine, it was ten: no ticket is now lived at the barrier to the whistle, rule life-matchday-day C (owner 21.12.2026).
     // Measured on this playthrough: no-ticket/fence took 359 s here against 79 s on main, where it ended with Dad at the
     // gate; that one night moves the tenth chapter past the half hour. The way in was already held at the barrier on main.)
-    expect(x.chapters).toBeGreaterThanOrEqual(9)
+    // (eight, it was nine: the year of six is lived before it turns, order.ts → OF_A_YEAR, 29.12.2026. The voice on the dial and the left
+    // foot stood on no playthrough at all until then; they take 51 s here, and the last night of the half hour starts after it. What
+    // he lives in the half hour did not shrink: twenty-six missions, it was twenty-five, and the three of the year are all among them)
+    expect(x.chapters).toBeGreaterThanOrEqual(8); expect(x.chapters + x.sides).toBeGreaterThanOrEqual(26)
+    for (const y of OF_A_YEAR) { const at = x.missions.findIndex(m => m.id === y); expect(at, y).toBeGreaterThan(-1); expect(at, y).toBeLessThan(x.missions.findIndex(m => m.id === 'six-short')) }
   })
 })
 

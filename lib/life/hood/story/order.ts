@@ -20,6 +20,14 @@ import {CHAPTERS, CHAPTERS_LATE} from './script'
 export const CORE: readonly string[] = [...CHAPTERS, ...CHAPTERS_LATE].map(c => c.id)
 const CORE_SET = new Set(CORE)
 export const isCore = (id: string): boolean => CORE_SET.has(id)
+/**
+ * Rule 5 (29.12.2026, played from the first morning): A YEAR IS LIVED BEFORE IT TURNS. The bread with half the scarf, the
+ * voice he finds on the dial and the left foot against the wall are written for the boy of six, and nobody of six ever
+ * met them: the first match turned the year the moment it ended, and they lay in the list of a boy of seven under
+ * the next chapter. So these few hold their year open, in this order; they hold nothing once the year is behind him.
+ */
+export const OF_A_YEAR: readonly string[] = ['half-a-loaf', 'm01-frequency', 'm02-left-foot']
+export const isOfAYear = (id: string): boolean => OF_A_YEAR.includes(id)
 /** the shared chapters lived before the main chapter of their own age (the first morning comes before the first match) */
 export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open-wall'])
 /** a club's own station whose recorded night came before the night the main chapter of the same age stands on: that

@@ -21,6 +21,7 @@ import type {HoodClub} from '../../level'
 import {closingOwed} from '../closing'
 import {applyEffects, missionById, nextMissions, nextOfMorning} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
+import {witnessOf} from '../miss'
 import {MATCHDAY, type Effect, type Mission, type StoryEvent} from '../types'
 import {startChallenge, tickChallenge, outcomeOf, playOutcome, type ChallengeRun, type ChallengeNote, type PlayAsk, findSpots} from '../challenge/run'
 import {CLEAN, SLIP, PLAY_CLEAN, PLAY_PART, clockOf, playWord, type Challenge} from '../challenge/table'
@@ -204,13 +205,15 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
 
 export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in goes on, and so does his day in it (next-up.ts) */ stays?: boolean; cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
   const {play, mission: m} = o, notes: FeelNote[] = [], cards: Beat[] = []
+  // (as old as he was that night, though the year has turned since; and in the crowd's picture only when he was in the crowd: he had sat at home by the radio, 29.12.2026)
+  const year = o.events.find(e => e.k === 'bridge'), age = year?.k === 'bridge' ? year.from : play.state.age, how = play.state.flags[`story:how:${m.id}`], heard = m.place === 'home' || !!m.approaches.find(a => a.id === how)?.stays || witnessOf(play.state.flags, m.id) === 'heard-outside'
   for (const b of o.cards) {
     if (b.k === 'stage-end') cards.push({k: 'recap', stage: b.stage})
     cards.push(b)
     // the morning after a dated matchday: the paper, its headline the archive row's own, his name in the caption
-    if (b.k === 'aftermath' && m.kind === 'main' && m.day === 'matchday' && o.night) cards.push({k: 'paper', mission: m.id, night: o.night, age: play.state.age})
+    if (b.k === 'aftermath' && m.kind === 'main' && m.day === 'matchday' && o.night) cards.push({k: 'paper', mission: m.id, night: o.night, age, ...(heard ? {heard} : {})})
     // the morning after the matchday chain's first day: back in time to that night's paper (rule life-matchday-day C)
-    else if (b.k === 'aftermath' && o.back) cards.push({k: 'paper', mission: m.id, night: o.back, age: play.state.age})
+    else if (b.k === 'aftermath' && o.back) cards.push({k: 'paper', mission: m.id, night: o.back, age, ...(heard ? {heard} : {})})
   }
   // the day moved on: if he ended it far up the road (the ground), the next one starts at the front door — nobody walks
   // a dead street back home between two chapters

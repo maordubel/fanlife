@@ -39,14 +39,14 @@ export function watchFor(clubId: string, q: WatchQuery): WatchAnswer | null {
 
 /**
  * The watch moment after a mission that stands on a real night: the night's highlights or our film of the night or its
- * season (`watchFor`), otherwise our own film about the club, labelled as a film about the club and not about the night;
- * otherwise nothing. Only recorded ids, as everywhere in this layer.
+ * season (`watchFor`), otherwise our own film about the club, labelled as a film about the club and not about the night, when
+ * all of it had happened by then (a boy of six in 1985 was offered the double of 2000, 29.12.2026); otherwise nothing. Only recorded ids, as everywhere in this layer.
  */
 export function watchForNight(clubId: string, night: {factId: string; on: string | null} | null): WatchAnswer | null {
   // by the archive row itself (the hunt keys its films by the row's id) and by its day
   const a = night ? watchFor(clubId, {matchId: night.factId, matchDate: night.on}) : null
   if (a) return a
-  const film = OUR_FILMS.find(f => f.clubId === clubId && f.form === 'film' && isYoutubeId(f.youtubeId))
+  const film = OUR_FILMS.find(f => f.clubId === clubId && f.form === 'film' && isYoutubeId(f.youtubeId) && !!night?.on && f.matchDates.length > 0 && f.matchDates.every(d => d <= night.on!))
   return film ? {highlights: null, moreHighlights: [], ourFilm: film, ourFilmFit: 'club'} : null
 }
 
