@@ -74,7 +74,7 @@
   {
    "name": "street-east",
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-37,z:-1717,heading:Math.PI*0.5})",
+   "js": "({x:-30,z:-1719,heading:Math.PI*0.5})",
    "wait": 9000,
    "ui": false,
    "w": 1280,

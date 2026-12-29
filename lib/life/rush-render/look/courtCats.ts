@@ -5,13 +5,11 @@
  */
 import * as THREE from 'three'
 import {inCourt, WORKS, type WorksCourt} from '@/lib/life/hood/district/hatehiya'
-import type {Coat} from '@/lib/life/hood/pets'
 import {loadPet, newPlay, playPet, standPet, type PetBody, type PetPlay} from './petBody'
 
 type V = {x: number; z: number}
-const coat = (base: string): Coat => ({base, patch: base, nose: '#c98b86', eyes: '#7fa64a'})
-/** ginger, black, cream, brown tabby, grey, sand */
-export const COURT_COATS: readonly Coat[] = ['#e39a52', '#3a3836', '#fff4e2', '#a98a6a', '#b4b6ba', '#dcc29a'].map(coat)
+/** the light their fur gives back, over the home cat's painted grey: ginger, black, cream, brown tabby, grey, sand */
+export const COURT_COATS: readonly (readonly [number, number, number])[] = [[2.7, 1.15, 0.42], [0.16, 0.15, 0.15], [3.2, 2.75, 2.1], [1.25, 0.82, 0.5], [1, 1, 1.02], [2.2, 1.6, 0.95]]
 /** how many years one of them is there, and how far apart the three come and go */
 export const CAT_YEARS = {stay: 12, apart: 4} as const
 /** which coats are in the court in a year: three different ones, one of them changing every four years */
@@ -36,7 +34,8 @@ export function createCourtCats(x: {parent: THREE.Group; court: WorksCourt; year
     if (!asked && off < 45) { asked = true; void loadPet('tul-lod1').then(src => {
       if (!src || gone) return
       courtCoats(x.year).forEach((c, i) => {
-        const b = standPet(src, x.keep, COURT_COATS[c]!, !x.lite); if (!b) return
+        const b = standPet(src, x.keep, undefined, !x.lite); if (!b) return
+        ;(b.mesh.material as THREE.MeshStandardMaterial).color.setRGB(...COURT_COATS[c]! as [number, number, number])
         b.group.name = 'court-cat'; const q = CAT_PLACES[i]!; b.group.position.set(at[i]!.x, i === 2 && x.year >= WORKS.board ? 0.155 : 0.034, at[i]!.z)
         b.group.rotation.y = 'look' in q ? face(at[i]!, inCourt(x.court, q.look.x, q.look.y)) : face(at[0]!, bowl); x.parent.add(b.group); cats.push({b, p: newPlay(i === 2 ? 'asleep' : 'sit')})
       })

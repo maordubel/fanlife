@@ -163,6 +163,11 @@ export function dressWideCity(x: Ctx): WideDress & {/** resolves once the city s
 /** stand the city up now (exported for the budget test; the street goes through `dressWideCity`) */
 export function standWide(x: Ctx, c: WideCity) { return drain(standWideSteps(x, c)) }
 
+/** a building's height: the map gives 12 m to every one nobody measured, and a shed of that height is a tower on a lawn
+ *  (two of them stood before Bloomfield, 29.12.2026): what is no bigger than a room is one storey */
+export const wideHeight = (h: number, area: number) => h === UNMEASURED && Math.abs(area) < 25 ? 3 : Math.max(3, h)
+const UNMEASURED = 12
+
 /** the same, as steps for the idle-time runner: it yields between small batches of footprints and ground pieces */
 export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number}, void> {
   const B = x.district.bounds, R = WIDE_REACH
@@ -196,7 +201,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     if (++seen % 150 === 0) yield
     const b = c.buildings[i]!
     if (tris + 3 * n > budget) continue
-    const p = b.p, h = Math.max(3, b.h), ccw = signedArea(p) > 0
+    const p = b.p, area = signedArea(p), h = wideHeight(b.h, area), ccw = area > 0
     const base = palette[(i * 2654435761 >>> 0) % palette.length]!
     let tx = 0, tz = 0; for (let k = 0; k < n; k++) { tx += p[k * 2]!; tz += p[k * 2 + 1]! }
     // (a phone's alone: a desk keeps the one mesh it had)

@@ -245,7 +245,7 @@ def face(x0, x1, y, z0, z1): return ((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0,
 def wall(a, b, z0, z1): return ((*a, z0), (*b, z0), (*b, z1), (*a, z1))
 sign = quads('sign', [(face(DX - .16, DX + DW + .16, D - .104, 2.06, 2.74), (0, 0, 1, 1))])
 # cutout.png: left half a curtain of leaves that hangs; right, above, a bush; right, below, two metres of the blue railing
-RAIL, VINE, BUSH = (.5, 0, 1, .5), (0, 0, .5, 1), (.5, .5, 1, 1)
+RAIL, VINE, BUSH = (.5, .004, 1, .496), (.004, 0, .492, .996), (.512, .512, .996, .996)
 def run(a, b, z0, z1, uv, step, wob=0.):
     a, b = Vector(a), Vector(b); n = max(1, round((b - a).length / step)); out = []
     for i in range(n):
