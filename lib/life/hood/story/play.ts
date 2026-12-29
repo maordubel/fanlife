@@ -379,13 +379,15 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
 
 /**
  * The match is over, what it asked is answered, and the last word waits at home: the stairs, the crowd and the road are cut
- * (rule life-pace-chain 2), and he is in his own street. Where he stands then, or null while there is still something for him
+ * (rule life-pace-chain 2), and he is in his own street, before whoever has the last word there. Where he stands then and which way he looks, or null while there is still something for him
  * in the ground. A turn of the home he comes back to is no reason to stay.
  */
-export function homeAfter(run: HoodRun, play: StoryPlay): {x: number; z: number} | null {
+export function homeAfter(run: HoodRun, play: StoryPlay): {x: number; z: number; face: number} | null {
   const m = play.plan && run.job === 'active' ? missionById(play.plan.split('/')[0]!) : null, j = run.level.hood?.jobs[0]
   if (!m || m.lived?.end !== 'home' || !j || run.sim.step !== j.from + j.steps - 1 || run.level.steps?.[run.sim.step - 1]?.key !== 'story.o.reach.barrier') return null
-  return m.turnAtWhistle && m.complication && !play.choice ? null : {x: run.level.start.x, z: run.level.start.z}
+  if (m.turnAtWhistle && m.complication && !play.choice) return null
+  const st = run.level.start, L = run.level.steps![run.sim.step]!, dx = L.x - st.x, dz = L.z - st.z, d = Math.hypot(dx, dz) || 1, k = Math.max(0, d - 1.7) / d
+  return {x: st.x + dx * k, z: st.z + dz * k, face: Math.atan2(dx, dz)}
 }
 
 /** a step of the open mission was done: the complication may be put to him again if he walked away from it */

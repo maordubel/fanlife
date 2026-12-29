@@ -108,7 +108,7 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
   it('when the match is over and answered, the road home is cut: from the rail to his own street, and not before', () => {
     const at = (step: number, before = 'story.o.reach.barrier') => ({job: 'active', sim: {x: 0, z: -1640, step}, level: {start: {x: 27, z: 3}, hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {key: before}, {x: 28, z: 1}]}}) as unknown as HoodRun
     const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
-    expect(homeAfter(at(3), play)).toEqual({x: 27, z: 3}); expect(homeAfter(at(3), {...play, choice: null})).toBeNull(); expect(homeAfter(at(2), play)).toBeNull(); expect(homeAfter(at(3, 'story.o.reach.ground'), play)).toBeNull()
+    const h = homeAfter(at(3), play)!; expect(Math.hypot(h.x - 28, h.z - 1)).toBeCloseTo(1.7, 3); expect(Math.sin(h.face)).toBeGreaterThan(0); expect(homeAfter(at(3), {...play, choice: null})).toBeNull(); expect(homeAfter(at(2), play)).toBeNull(); expect(homeAfter(at(3, 'story.o.reach.ground'), play)).toBeNull()
     expect(homeAfter(at(3), {...play, plan: 'her-seat/carry'})).toBeNull(); expect(homeAfter(at(3), {...play, plan: null})).toBeNull()
   })
   it('the last word of a night that ends at home waits for home: it is not put to him in the stand', () => {

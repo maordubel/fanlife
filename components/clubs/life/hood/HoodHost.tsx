@@ -3174,7 +3174,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
           } }
         // the match is over and answered, and the last word waits at home: the road there is cut, once (story/play.ts → homeAfter)
         if (sp && fno % 10 === 7 && scr === 'playing' && !holdRef.current && !between.current && !matchEnd.current && !filmRef.current && !askedOrPlaying() && !pgStood.current && sim.t >= turnAgain.current && inStand(sp, sim.x, sim.z)) { const pl = playRef.current, at = livedAs(pl.state.flags, pl.plan?.split('/')[0] ?? '')?.end === 'full-time' ? homeAfter(run, pl) : null
-          if (at) { sim.x = at.x; sim.z = at.z; sim.vx = 0; sim.vz = 0; sim.heading = Math.PI; wholeOn.current = null; outSince.current = null; landDay(clockRef.current + 30); slateRef.current(true); turnAgain.current = sim.t + 1.4; setObjIx(openStep(run)); window.setTimeout(persist, 0) } }
+          if (at) { const q = handBack(level, at.x, at.z); sim.x = q.x; sim.z = q.z; sim.vx = 0; sim.vz = 0; sim.heading = at.face; wholeOn.current = null; outSince.current = null; landDay(clockRef.current + 30); if (goneBy.current) goneBy.current.days = 0 /* (the evening of that same match) */; slateRef.current(true); turnAgain.current = sim.t + 1.4; setObjIx(openStep(run)); window.setTimeout(persist, 0) } }
         // (the game of a night with no row is on the grass while he is in the ground, and after its whistle it is over)
         if (wholeOn.current && !between.current && fno % 10 === 3 && !(sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z) || inTunnel(sp, sim.x, sim.z)))) wholeOn.current = null
         // the small moments of a matchday (story/slice.ts): their piece of a match, from the gate to the end of the moment
