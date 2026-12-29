@@ -3519,7 +3519,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         else fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
         { const sc = filmScoreAt(fm.id, fm.t, fm.world.touched); if (!sc && filmHasScore(fm.id)) soundRef.current?.music(null, 0, 0.12)
-          if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * Math.min(1, musicVol.current / 0.8), fm.t, sc.open) ?? null; if (at !== null && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
+          if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * Math.min(1, musicVol.current / 0.8), fm.t, sc.open) ?? null; if (at !== null && !fm.wait?.on && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) { const c = fm.cues.shift()!; cue(c.cue, c.seen) }
         while (fm.says?.length && fm.says[0]!.at <= fm.t) narrate(fm.says.shift()!.say)
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)

@@ -28,4 +28,9 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(ci).toMatch(/run: npm run life:phone-gate/); expect(ci).toMatch(/needs: \[[^\]]*\bphone\b[^\]]*\]/)
     expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).not.toMatch(/continue-on-error|\n    if:/)
   })
+  it('a card lost while a cut is being laid is rebuilt in portions, not in one frame', () => {
+    const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    for (const lays of ['const layNow = async', 'const sendCut = async']) expect(src.slice(src.indexOf(lays)).split('\n')[0], lays).toMatch(/const run = layRun = \+\+restRun; resting = true/)
+    expect(src).toMatch(/if \(!resting \|\| lightRest \|\| layRun === restRun\) \{ \+\+restRun; lightRest = false; resting = lostRest = true \}/)
+  })
 })

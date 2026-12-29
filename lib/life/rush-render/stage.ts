@@ -3597,7 +3597,9 @@ export function createStage(o: {/** the whole street is too much for this comput
   const pause = () => (picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
   const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
   let laidOnce = false, laidTick = 0, /** when the last laying ended (ms) */ laidEnd = -1e9, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
-  const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await sendStreet(() => run !== restRun)
+  // (whose rest it is: a card lost while a cut is being laid is rebuilt in portions like any other loss, not in the next frame)
+  let layRun = -1
+  const layNow = async (): Promise<void> => { const run = layRun = ++restRun; resting = true; await sendStreet(() => run !== restRun)
     if (cold) { let n = 0, sent = 0; for (const t of cold.due()) { if (run !== restRun) return; const w = stream.due(t); if (n && sent + w > PORTION.bytes) { await pause(); n = sent = 0 } if (upload(t)) { n++; sent += w } } }
     await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; laidEnd = performance.now(); renderer.shadowMap.needsUpdate = true; composer.render() }
   /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow computer it had not come to them yet */
@@ -3606,7 +3608,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     return [...new Set(ts)].filter(t => !onCard(t)) }
   /** the pictures of a computer's cut, so much a frame */
   const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
-  const sendCut = async (due: readonly THREE.Texture[]): Promise<void> => { const run = ++restRun; resting = true; let sent = 0
+  const sendCut = async (due: readonly THREE.Texture[]): Promise<void> => { const run = layRun = ++restRun; resting = true; let sent = 0
     for (const t of due) { if (run !== restRun) return; const w = whole(t); if (sent && sent + w > DESK_BREATH) { await nextFrame(); sent = 0 } uploaded.delete(t); if (upload(t)) sent += w }
     if (run === restRun) { resting = false; laidEnd = performance.now() } }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
@@ -3633,7 +3635,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   // a card given back starts empty
   let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
-  { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { stream.hold(ceilingFor(phone, true)); cold?.tighten() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest) { ++restRun; lightRest = false; resting = lostRest = true } }
+  { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { stream.hold(ceilingFor(phone, true)); cold?.tighten() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
     const again = () => { if (restRun < 0) return; forgetCard(); const done = () => { away = null; home() }; if (resting && !lightRest && !lostRest) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(++restRun).finally(done) }
     canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => { canvas.removeEventListener('webglcontextlost', taken); canvas.removeEventListener('webglcontextrestored', again); home() }}) }
   /** the lens is in the dark sky and another place comes: what the last one left on the card is given back first */
