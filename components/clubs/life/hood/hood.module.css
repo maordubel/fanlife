@@ -505,6 +505,7 @@
 /* ── GUIDANCE (lib/life/hood/guide.ts): the soft glow at the edge of the glass toward what he is after, and the what-now line ── */
 .lgEdge { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 25; pointer-events: none; opacity: 0; transition: opacity var(--m-move) var(--e-out); will-change: transform; }
 .lgEdge[data-on='true'] { opacity: 1; }
+.lgEdge[data-hush='true'] { opacity: 0; }
 .lgEdge i { position: absolute; inline-size: 52px; block-size: 52px; margin-inline-start: -26px; margin-block-start: -26px; border-radius: 50%; }
 /* one clear pointer: a cream arrow head on a dark disc, turned toward the thing; it does not fade in and out */
 .lgEdge i::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--lg-panel); border: 2px solid var(--lg-cream); }
