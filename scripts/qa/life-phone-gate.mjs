@@ -49,7 +49,9 @@ async function login(browser) {
 async function films(p) {
   const held = [], on = () => p.evaluate(() => window.__hoodFilmT?.() ?? null)
   for (const [name, ask] of [['won', () => window.__hoodWon('half-a-loaf')], ['packet', () => window.__hoodFirst('packet')], ['mood', () => window.__hoodMood('later-mavro')], ['day', () => window.__hoodDay(22 * 60)]]) {
-    await p.waitForFunction(() => window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.(), null, {timeout: 120000, polling: 300})
+    // somebody may be talking to him by now (the first one is his father): he says "not now", the last answer of a talk, and is in the street
+    await p.waitForFunction(() => { if (window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.()) return true
+      const b = [...document.querySelectorAll('[data-foot] button, [role=dialog] button')].filter(x => x.getClientRects().length); if (Date.now() - (window.__no ?? 0) > 1500) { window.__no = Date.now(); b.at(-1)?.click() } return false }, null, {timeout: 120000, polling: 300})
     await p.evaluate(ask); const from = Date.now(); let seen = null, mb = 0, textures = 0
     while (Date.now() - from < 240000) { const f = await on(); if (f) seen ??= f.split(' ')[0]; else if (seen || Date.now() - from > 60000) break
       const c = await p.evaluate(() => { const g = window.__hoodGl?.(); return [g?.card?.mb ?? 0, g?.textures ?? 0] }); mb = Math.max(mb, c[0]); textures = Math.max(textures, c[1]); await p.waitForTimeout(250) }

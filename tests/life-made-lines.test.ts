@@ -16,7 +16,7 @@ import heMade from '@/lib/life/hood/i18n/made.he.json'
 import elMade from '@/lib/life/hood/i18n/made.el.json'
 import {holes} from '@/lib/life/hood/i18n/lines'
 import {newLife} from '@/lib/life/hood/story/director'
-import {FAR_FARE, TRIP_AGE, farAway, greatAt, greatKey, greatRowsOf, memoryDrama, morningDrama, nightDrama, nightId, type Built, type GreatRow} from '@/lib/life/hood/story/drama/great'
+import {FAR_FARE, TRIP_AGE, farAway, greatAt, greatKey, greatRowsOf, memoryDrama, morningDrama, nightDrama, nightId, STORY_AGES, type Built, type GreatRow} from '@/lib/life/hood/story/drama/great'
 import {PLAYER_MEETS} from '@/lib/life/hood/story/drama/players'
 
 const TABLES: Record<'he' | 'el', Record<string, string>> = {he: heMade, el: elMade}
@@ -83,7 +83,7 @@ describe('a great night is told as it was', () => {
     const r = rows.find(x => !farAway(x) && x.night.year - born <= 12)!, said = (n: number) => nightDrama(r, life({age: r.night.year - born, flags: Object.fromEntries(Array.from({length: n}, (_, i) => [`gn-day:z${i}`, '1:1']))}), 'home').drama.lines[1]!.text
     expect(new Set([0, 1, 2, 3, 4, 5, 6].map(said)).size).toBe(7)
     for (let age = 8; age < 40; age++) {
-      const mine = rows.filter(x => x.night.year === born + age || x.night.year === born + age - 1); if (mine.length < 2) continue
+      const mine = rows.filter(x => x.night.year === born + age || (!STORY_AGES.has(age - 1) /* (a year the story steps over is told a year later) */ && x.night.year === born + age - 1)); if (mine.length < 2) continue
       const first = greatAt({rows, born, place: 'home', state: life({age})})!; expect(first.row.night.on).toBe(mine[0]!.night.on)
       const late = greatAt({rows, born, place: 'ground', state: life({age, week: 40, day: 2, flags: {[`dr:${nightId(greatKey(mine[1]!))}`]: 'in', [`dr:${nightId(greatKey(mine[1]!))}-am`]: 'x', [`gn-day:${greatKey(mine[1]!)}`]: '1:1'}})})
       expect(late?.kind === 'night' ? late.row.night.on! > mine[1]!.night.on! : true).toBe(true)

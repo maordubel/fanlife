@@ -7,6 +7,7 @@
  * converge, every printed word exists and holds no Hapoel or Israel name, no date and no score, and a seeded life
  * walked from six to forty-eight with the director's semantics never runs out of missions, for every core club.
  */
+import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
 import {isLead, isMonday, isPrep} from '@/lib/life/hood/story/heist'
 import {expired, heldBy, isCore, isLocal} from '@/lib/life/hood/story/order'
 import {MOVE_OUT, mustMove} from '@/lib/life/hood/story/grownup'
@@ -177,6 +178,9 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   // the one prep a big night waits for stands where the night will stand (heist.ts → LEAD)
   const lead = sides.filter(x => isLead(x.m))
   const all = [...main, ...lead, ...sides.filter(x => !isLead(x.m) && !main.some(y => y.m.id === x.m.id)), ...standing].filter(o => o.ways.length > 0)
+  // in the morning he plays himself the next of its five comes before everything (rule life-the-match-goes-on, 9)
+  const morn = s.flags['day:his-match'] === s.week * 7 + s.day ? HIS_MATCH[HIS_MATCH.indexOf(s.done.at(-1) ?? '') + 1] : undefined, mi = HIS_MATCH.includes(s.done.at(-1) ?? '') ? all.findIndex(o => o.m.id === morn) : -1
+  if (mi >= 0) return [all[mi]!, ...all.slice(0, mi), ...all.slice(mi + 1)]
   // in the middle of a matchday its next small moment, the one that follows from the last, comes before what can wait for tomorrow (rule life-a-day-is-a-day)
   const was = BY_ID.get(s.done.at(-1) ?? ''), hour = (m: Mission) => m.hour ?? 16 * 60 + 50, later = (m: Mission) => m.day === 'matchday' && !isMonday(m) && hour(m) >= hour(was!)
   if (s.day !== MATCHDAY || s.flags['day:matchday'] !== s.week || !was || was.kind === 'main' || was.day !== 'matchday' || !all[0] || later(all[0].m)) return all

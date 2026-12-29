@@ -137,7 +137,7 @@ describe('Gate 7 fires once', () => {
     const trig = host.slice(host.indexOf('if (extraGate && scr'), host.indexOf('enterRoute(extraGate.stand, night)') + 40)
     for (const g of ["scr === 'playing'", '!filmRef.current', '!busRef.current', '!carRef.current?.driving', '!groundShut()', '!gateNights.current.has(night)', 'sim.t - gateCutAt.current > 5', 'atStreetGate(extraGate', 'gateNights.current.add(night)']) expect(trig).toContain(g)
     // the playable door is shut in the shut years too, and the run resets the once-a-night record
-    expect(host).toMatch(/else if \(scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
+    expect(host).toMatch(/else if \((?:!upRef[^\n]*? && )?scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
     expect(host).toMatch(/gateCutAt\.current = -1e9; gateNights\.current\.clear\(\)/)
   })
 })
@@ -177,7 +177,7 @@ describe('review of #867: the scripted gate, a fresh run, and a gate that is not
     // both ways in check it before letting him in; the door pushes him back to the street side
     expect(host.match(/turnBack\(club\.id, /g)?.length).toBe(2)
     expect(host).toMatch(/if \(tb\) \{ sim\.z = sp\.wallZ \+ 1\.5;[^\n]*sendBack\(tb\) \}/)
-    expect(host).toMatch(/else if \(scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
+    expect(host).toMatch(/else if \((?:!upRef[^\n]*? && )?scr === 'playing' && !filmRef\.current && !groundShut\(\) && sim\.z < sp\.wallZ && inTunnel/)
     for (const lang of ['en', 'he', 'el'] as const) for (const k of ['hood.route.turnback.family', 'hood.route.turnback.family.n', 'hood.route.turnback.ultras', 'hood.route.turnback.ultras.n']) {
       const t = lang === 'en' ? HOOD_WORDS[k] : ((lang === 'he' ? he : el) as Record<string, string>)[k]
       expect(t, `${lang} ${k}`).toBeTruthy(); expect(t!.replace('{gate}', ''), `${lang} ${k}`).not.toMatch(/\d/)

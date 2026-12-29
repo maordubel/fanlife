@@ -87,7 +87,7 @@ describe('body language of his own', () => {
   })
   it('the stage dresses the street from here and gives the cast their tic', () => {
     const s = read('lib/life/rush-render/stage.ts')
-    expect(s).toContain('streetNext(lookMemory, seed'); expect(s).toContain('signatureIdle(p.cast!.id'); expect(s).toContain("signatureIdle(id, null")
+    expect(s).toContain('streetNext(lookMemory, seed'); expect(s).toContain('? bookFig(p.cast.id'); expect(s).toContain('idle: signatureIdle(id, work ??'); expect(s).toContain("signatureIdle(id, null")
     // instances are packed, never hidden by a zero matrix (life-street-weight rule 1)
     expect(s).not.toMatch(/makeScale\(0, 0, 0\)/)
   })
