@@ -105,7 +105,9 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=${fresh ? 'title&filmwait=1&filmrate=1.01' : 'play'}${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
     // a new life the way a player starts one: the title, his name, the opening film on its own set, and the street under its last light
     if (fresh) { await p.waitForFunction(() => window.__hoodShell?.screen === 'title', null, {timeout: 420000, polling: 500}); await p.evaluate(() => window.__hoodShell.go({t: 'new'})); await p.waitForSelector('form', {timeout: 60000}); await p.evaluate(() => document.querySelector('form').requestSubmit()) }
-    await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: 420000, polling: 500})
+    // (a computer's picture takes six seconds in software and the opening film runs for 33 of its own: 29.12.2026, main came out of it
+    //  just inside seven minutes and the next branch, drawing the same, was cut off at 32.4. The wait is the machine's, no limit is moved by it)
+    await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: desk && fresh ? 720000 : 420000, polling: 500})
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
     // what the card holds afterwards is read when the street has drawn itself a dozen times, a third of a second on a phone: it gives
