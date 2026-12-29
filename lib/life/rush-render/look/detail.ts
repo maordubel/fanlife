@@ -15,6 +15,8 @@ export type Detail = {
   scan(): void
   /** from where the lens stands: a share of the list each frame, so no frame pays for all of it */
   update(eye: THREE.Vector3): void
+  /** the next look goes over all of them: before a picture that has to be right at once, and when things were given back to the camera */
+  again(): void
   /** round the mirror's own draw: `true` before it, `false` after */
   mirror(on: boolean): void
   readonly count: number
@@ -26,7 +28,7 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
   const items: Item[] = [], seen = new WeakSet<THREE.Object3D>()
   // how far a thing of one metre's radius is drawn; bigger things proportionally farther
   const REACH = lite ? 44 : 110, MIRROR = lite ? 6 : 30, SMALL = 2.6
-  const v = new THREE.Vector3(), sc = new THREE.Vector3(), eyeAt = new THREE.Vector3()
+  const v = new THREE.Vector3(), sc = new THREE.Vector3(), eyeAt = new THREE.Vector3(1e9, 0, 0)
   let cursor = 0, /** the lens has a place */ looked = false
   function scan() {
     const had = items.length
@@ -48,9 +50,14 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
       items.push({o, c, r: Math.max(0.35, r), near: true, held: false})
     })
     // (what has just come is judged at once: a town's worth of it stood in the picture until its turn came, 1,362 draws where the street has 340; phone gate, 29.12.2026)
-    if (looked) for (let i = had; i < items.length; i++) judge(items[i]!)
+    if (looked) for (let i = had; i < items.length; i++) { items[i]!.o.updateWorldMatrix(true, false); judge(items[i]!) }
   }
-  const judge = (it: Item) => { const reach = REACH * it.r, near = dist2(it) < reach * reach; if (near !== it.near) { it.near = near; if (near) it.o.layers.enable(0); else it.o.layers.mask = FAR } }
+  const judge = (it: Item) => { const reach = REACH * it.r, near = dist2(it) < reach * reach; if (near !== it.near) { it.near = near; if (near) it.o.layers.enable(0); else it.o.layers.mask = FAR }
+    // (somebody else held it back to make it ready, and gave it back to the picture though it is far: it goes out again. A town's worth of it
+    // came back so on a slow loading, 1,362 draws; phone gate, 29.12.2026)
+    else if (!near && it.o.layers.isEnabled(0)) it.o.layers.mask = FAR }
+  /** everything is judged in the next frame, not a part of it */
+  const again = () => { eyeAt.set(1e9, 0, 0) }
   const dist2 = (it: Item) => { v.copy(it.c).applyMatrix4(it.o.matrixWorld).sub(eyeAt); v.y = 0; return v.lengthSq() }
   function update(eye: THREE.Vector3) {
     // (the lens jumped: a cut to a place ends on its door, and a hundred and sixty a frame brought it back half a second late)
@@ -63,7 +70,7 @@ export function createDetail(scene: THREE.Scene, lite: boolean): Detail {
     else for (const it of items) if (it.held) { it.held = false; it.o.layers.mask = 1 }
   }
   scan()
-  return {scan, update, mirror, get count() { return items.length }}
+  return {scan, update, again, mirror, get count() { return items.length }}
 }
 
 /** the meshes under anything marked `userData.noMirror` that do not light (an unlit material, not additive): the wet

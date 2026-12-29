@@ -3700,7 +3700,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (what has no picture to wait for is ready now)
       for (const o of shown) { const own: THREE.Texture[] = []; for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) texOf(m, own); if (!own.length) o.layers.enable(0) }
       for (const t of new Set(freshTex)) if (upload(t) && ++k % 3 === 0) await nextFrame() }).catch(() => undefined)
-      .finally(() => { shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false })
+      .finally(() => { shown.forEach(o => o.layers.enable(0)); for (const o of fresh) for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material)) settled.add(m); warmBusy = false; detail?.again() })
   }
   /** three's compileAsync, without its two traps (engine round, 15.12.2026: the soak caught both): a material whose program
    *  is gone by the time it is checked threw inside a timer ("reading 'isReady'"), and then the promise never settled, so
@@ -3827,13 +3827,13 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (the way the street draws every frame, with all that he cannot see left out)
       // on High the phone took it 0.6 s after the loading had gone (report 20261228140648). If it falls it falls under the loading card
       // (what leaves out the unseen looks round a little at a time: it is let finish first, drawing nothing. Measured: 1,439 draws in this frame without it, 700 with it)
-      detail?.scan(); farAt.set(1e9, 0, 0); for (let i = 0; first && picCap && i < 16 && !stop(); i++) { aim(0.1); await nextFrame() }
+      detail?.scan(); detail?.again(); farAt.set(1e9, 0, 0); for (let i = 0; first && picCap && i < 16 && !stop(); i++) { aim(0.1); await nextFrame() }
       // (and the lens has come to rest by then: what it shows from there goes up in portions too, before the picture is drawn whole)
       if (first && picCap && !stop()) { await sendStreet(stop); if (!stop()) await lay.lay(null, stop) }
       // a phone that took the card in these last portions is waited for here as well (reports of 29.12.2026: taken 15.7 s into the
       // loading, and the loading card went 3 ms later over a street with no card under it; the page was closed while it was built again)
       if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))])
-      if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
+      if (first && picCap && !stop()) { for (let i = 0; i < 2 && !stop(); i++) { while (resting && !stop()) await nextFrame(); detail?.again(); try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await pause() }
         for (const till = performance.now() + STANDS_MS; !stop() && performance.now() < till;) await nextFrame()
         if (away) await Promise.race([away, new Promise<void>(r => setTimeout(r, 60000))]) }
       lateLamps(lamps)
