@@ -113,7 +113,7 @@ import {wearLivery} from '@/lib/club-livery'
 import {Talk, type Said} from './Talk'
 import {Remark} from './Bubble'
 import {rowSpot, standFlag, standKey, standLine, type StandWhen} from '@/lib/life/hood/story/match-stand'
-import {beatsOf, runMs, unquote, type Beat} from '@/lib/life/hood/speech/speech'
+import {beatsOf, runMs, unquote, type Beat as Breath} from '@/lib/life/hood/speech/speech'
 import {beatSaid, STAND_TALKS} from '@/lib/life/hood/speech/staged'
 import {onPhone} from '@/lib/life/hood/speech/where'
 import {besideHim, ourSide, talkView} from '@/lib/life/hood/speech/view'
@@ -1509,7 +1509,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     afterFilm.current = then; startFilm()
   }, [level, startFilm, setPlay, w])
   const saysRef = useRef<{key: string; says: readonly Say[]} | null>(null)
-  const endWords = useRef<(id: string) => readonly Beat[]>(() => [])
+  const endWords = useRef<(id: string) => readonly Breath[]>(() => [])
   /** what changes under his feet happens before he is asked about it (turns.ts); with no ground for it here it is told, as it was */
   const seeTurn = useCallback((m: Mission, then: (seen: boolean) => void, /** not the turn of `m` itself: what is said of its match in the days after */ film: TurnFilmId | null = null) => {
     const run = runRef.current!, id = film ?? TURN_FILMS[m.id], here = {x: run.sim.x, z: run.sim.z}
