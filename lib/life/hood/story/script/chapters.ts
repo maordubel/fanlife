@@ -80,7 +80,7 @@ export const CHAPTERS: readonly Chapter[] = [
     aftermath: [{rep: 1}],
     acts: {[s('f03-window', 'count')]: 'coin-count'}},
   /* F04 — one more round: the day at the ground, lost on the grass */
-  {id: 'f04-round', scenes: ['F04-S1', 'F04-S2', 'F04-S4', 'F04-S3'], age: 9, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'f03-window', mood: 'fast', verbs: ['four-journeys', 'find-my-people'], fail: 'soft',
+  {id: 'f04-round', scenes: ['F04-S1', 'F04-S2', 'F04-S4', 'F04-S3'], age: 9, giver: ['dad', 'dad'], place: 'ground', day: 'matchday', after: 'f03-window', mood: 'fast', verbs: ['four-journeys', 'find-my-people'], fail: 'soft', /* the whistle it turns on is one he has heard: the match is lived first */ template: 'kickoff-run', lived: {turn: 'whistle', end: 'home'},
     ways: [
       {id: 'go', steps: [talk('dad', s('f04-round', 'go')), go('ground')], fx: [sf('F04', 'plan', 'with-lead'), {bond: 'dad', n: 1}], challenge: {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'}},
       {id: 'yard', steps: [go('pitch'), talk('mate', s('f04-round', 'yard')), go('ground')], fx: [sf('F04', 'plan', 'yard'), {bond: 'mate', n: 1}], challenge: {kind: 'timed', clock: {reason: 'kickoff', seconds: 120}}},

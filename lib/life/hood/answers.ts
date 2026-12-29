@@ -527,7 +527,7 @@ const SHOTS = {
     return {cam: toBoth(p, g, k), thing: {id: 'coin', up: 0, at: {...h, y: h.y + 0.03}}, hero: does(p.hero, {mood: hers > 0.5 ? 'warm' : 'neutral', bend: 0.02, speak: k > 0.1 && k < 0.75 ? 0.6 : 0, look: hers > 0.5 ? at3(M, 1.5) : at3(R, 1.5), handR: h, handL: null, palm: false, grip: 0.8}, {face: round(faceTo(g.H, R), faceTo(g.H, M), 0.35 + 0.35 * hers)}),
       other: does(p.other, {look: hers > 0.5 ? at3(M, 1.5) : h}), more: put(p, does(who(p, 'mum'), {mood: k > 0.7 ? 'warm' : 'surprised', look: hers > 0.3 ? h : at3(R, 1.5), bend: 0.08 * hers}))} }),
   // his fist shuts on them, and up it goes as if it were full
-  'turn-bank/bluff': done('turn-bank', 2.5, (p, k, g) => { const T = tallOf(g), R = RAFI(g), c = palmful(g), up = ease((k - 0.16) / 0.26), to = hand(g.H, faceTo(g.H, R), 0.3, 0.02, 1.12 * T), h = {x: mix(c.x, to.x, up), y: mix(c.y, to.y, up) + 0.02 * Math.sin(k * 40) * (k > 0.45 && k < 0.8 ? 1 : 0), z: mix(c.z, to.z, up)}
+  'turn-bank/bluff': done('turn-bank', 2.5, (p, k, g) => { const T = tallOf(g), R = RAFI(g), c = palmful(g), up = ease((k - 0.16) / 0.26), to = hand(g.H, faceTo(g.H, R), 0.36, 0.02, 0.93 * T), h = {x: mix(c.x, to.x, up), y: mix(c.y, to.y, up) + 0.02 * Math.sin(k * 40) * (k > 0.45 && k < 0.8 ? 1 : 0), z: mix(c.z, to.z, up)}
     return {cam: toBoth(p, g, k), thing: k < 0.1 ? p.thing : null, hero: does(p.hero, {mood: 'smile', joy: 0.6 * up, bend: 0, look: at3(R, 1.55), handR: h, handL: null, palm: false, grip: 1}, {face: round(p.hero.face, faceTo(g.H, R), ease(k / 0.2))}),
       other: does(p.other, {mood: k > 0.55 ? 'smile' : 'surprised', look: up > 0.5 ? h : at3(g.H, 0.9 * T), bend: 0.05}), more: put(p, does(who(p, 'mum'), {mood: k > 0.4 ? 'warm' : 'surprised', look: k > 0.5 ? at3(R, 1.55) : h}))} }, {marks: [{at: 0.2, cue: 'coins'}, {at: 1.3, cue: 'coins'}]}),
   // he asks her, and one more comes down into his palm
@@ -560,7 +560,7 @@ const SHOTS = {
       more: [does(laugher(g, 0.75 - 0.35 * b1), {mood: k > 0.6 ? 'neutral' : 'surprised', joy: 0}), ...lookers(g, 1, k > 0.6 ? 'warm' : 'neutral')]} }),
   // it is said, and he does not like the sound of it
   'turn-laugh/say-it': done('turn-laugh', 2.7, (p, k, g) => { const T = tallOf(g), said = ease((k - 0.55) / 0.2), L = LAUGHER(g)
-    return {thing: paper(g, 0.75 - 0.6 * said), cam: swing(p.cam, eye(g, 1.15, 0.72, 1.04, spot(g, 0.8, 0), 0.82 * T, 58), (k - 0.42) / 0.45), hero: does(p.hero, {mood: 'worried', speak: k > 0.12 && k < 0.5 ? 0.6 : 0, lookDown: 0.45 * said, look: said > 0.4 ? at3(spot(g, 0.5, 0.1), 0.25 * T) : at3(L, 0.92 * T), gesture: said > 0.3 ? 'shrug' : null}),
+    return {thing: paper(g, 0.75 - 0.6 * said), cam: swing(p.cam, eye(g, 1.15, 0.72, 1.04, spot(g, 0.6, 0.12), 0.82 * T, 60), (k - 0.25) / 0.5), hero: does(p.hero, {mood: 'worried', speak: k > 0.12 && k < 0.5 ? 0.6 : 0, lookDown: 0.45 * said, look: said > 0.4 ? at3(spot(g, 0.5, 0.1), 0.25 * T) : at3(L, 0.92 * T), gesture: said > 0.3 ? 'shrug' : null}),
       more: [does(laugher(g, 0.75 - 0.6 * said), {mood: said > 0.2 ? 'surprised' : 'smile', joy: 0}), ...lookers(g, 1, said > 0.3 ? 'surprised' : 'neutral')]} }),
 
   /* the box, and two empty hands */

@@ -1516,6 +1516,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       leadRead.current = filmLength(id) - last.dur + runMs(beatsOf('n', w(last.caption!)), b => b.text ?? '') / 1000 + 0.5
       afterFilm.current = () => then(true); startFilm(); return
     }
+    // the end of a match spills over the fence: it is seen on the grass itself, and he is back at his place after it (young-turns.ts)
+    const st0 = level.hood?.stand
+    if (id === 'turn-lost' && st0 && filmCan() && inStand(st0, here.x, here.z)) {
+      const ps = playRef.current.state, last = TURN_SHOTS[id].shots.at(-1)!, hero = {x: 0, z: st0.pitch.z1 - 6}, m0 = liveM.current?.night.match
+      setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0
+      filmRef.current = {id, t: 0, world: {by: companyOn(m, playRef.current.plan?.split('/')[1]) ?? undefined, won: {thing: null, up: m0?.result === 'won', mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(ps.age).height, v: 0}, hero, who: {x: hero.x, z: hero.z - 3}, toward: {x: hero.x + 10, z: hero.z}, floor: st0.pitch.y, tall: window.innerWidth < window.innerHeight * 0.8, small: ps.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues(id), frame: null}
+      leadRead.current = filmLength(id) - last.dur + runMs(beatsOf('n', w(last.caption!)), b => b.text ?? '') / 1000 + 0.5
+      afterFilm.current = () => then(true); startFilm(); return
+    }
     // (his own flat is no part of the street, though a body may stand in both: a boy of the street stood inside the wall, 28.12.2026)
     const home = level.hood?.home, inside = (x: number, z: number) => !!home && roomAt(home, x, z) !== null, at = inside(here.x, here.z)
     const ground = (x: number, z: number) => openGround(level, x, z) && (at ? inside(x, z) : !inside(x, z) && !inside(x - 0.4, z))

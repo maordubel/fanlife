@@ -62,6 +62,10 @@ export type Chapter = {
   verbs: QuestId[]
   /** its turn is about the game just played, so it is asked after it (play.ts → wantsComplication) */
   turnAfterGame?: true
+  /** a match he is at, from the gate to the whistle, and where its turn and its last word belong (story/lived.ts) */
+  lived?: import('../lived').Lived
+  /** the kind of night the archive is asked for (rush/templates.ts) */
+  template?: string | null
   /** the say keys of its steps that open a real act, and which */
   acts?: Readonly<Record<string, ActId>>
 }
