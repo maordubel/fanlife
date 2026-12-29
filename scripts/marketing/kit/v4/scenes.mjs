@@ -81,8 +81,10 @@ export function readFact(raw) {
 }
 
 /** two crests and the score, big enough to read in a thumbnail */
+/** a name with no crest: its longest word fits the plate whole ("ANORTHOSI/S" went out on 29.12.2026) */
+export const nameSize = n => Math.min(50, Math.floor(410 / Math.max(1, ...String(n || '').split(/\s+/).map(w => w.length))))
 export function scoreboard({home, away, score, hc, ac}, big = false) {
-  const side = (n, c, dir) => `<div class="side" data-in="${dir}" data-d=".45">${c ? `<img src="${c}" alt="">` : ''}<b${c ? '' : ' class="alone"'}>${esc(n)}</b></div>`
+  const side = (n, c, dir) => `<div class="side" data-in="${dir}" data-d=".45">${c ? `<img src="${c}" alt="">` : ''}<b${c ? '' : ` class="alone" style="font-size:${nameSize(n)}px"`}>${esc(n)}</b></div>`
   return `<div class="board${big ? ' big' : ''}">${side(home, hc, 'left')}<p class="num" data-in="slam" data-d=".8">${esc(score)}</p>${side(away, ac, 'right')}</div>`
 }
 
