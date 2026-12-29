@@ -244,6 +244,9 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
 .stickZone { position: absolute; inset-block: 32% 0; inset-inline-start: 0; inline-size: 56%; pointer-events: auto; touch-action: none; }
 .hud[data-hand='left'] .stickZone { inset-inline: auto 0; }
 
+/* he is on his way and nobody is near: the buttons step back, and are whole again the moment he stops or reaches for one */
+.hud[data-touch='true'][data-calm='true'][data-near='false'] :is(.acts, .ride):not(:active) { opacity: .6; }
+
 /* a play glass is up: the status row steps back so the strip is the one thing */
 .hud[data-quiet='true'] .stub { display: none; }
 
@@ -261,15 +264,16 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   .title, .title[data-long='true'] { font-size: var(--fs-5); -webkit-line-clamp: 1; }
   .job { min-block-size: 30px; margin-block-start: 2px; padding: 3px 0; }
   .job b { line-height: var(--lh-3); }
-  .head:has(.cut) .way { display: none; }
+  .head:has(.cut) .way, .mast[data-line='free']:has(.cut) .way { display: none; }
   button.job::before { inset-block: -34px -8px; }
   .mast[data-line='free'] { display: flex; align-items: center; gap: var(--s-2); }
   .mast[data-line='free'] .titles { display: none; }
   .mast[data-line='free'] .job { flex: 1; min-inline-size: 0; margin: 0; border: 0; min-block-size: 40px; }
   .mast[data-line='free'] .job b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--t-md); }
   .hud { --map: 76px; }
-  .ride { inline-size: 48px; padding: 0; }
-  .ride span { display: none; }
+  /* the way he goes: a button of the pill's own family, with its name under it like the rest */
+  .ride { inline-size: 52px; block-size: 52px; padding: 0; gap: 2px; grid-auto-flow: row; place-content: center; }
+  .ride span { font-size: var(--fs-1); line-height: 1; white-space: nowrap; }
   /* somebody is in reach: the talk button is lit in the pill, the wheels wait; its words stand beside him, never twice */
   .hud[data-near='true'] .ride, .use[data-at='rest'] { display: none; }
 }

@@ -41,7 +41,7 @@ export type Look = {tone: number; hair: number; top: number; pants: number; kit:
 
 /** a car on a fixed line: across a crossing (`x`) or along the road (`z`) */
 /** a car; on a real street (the city district) it drives `path` (its lane's points) and `axis`/`lane` are unused */
-export type Car = {path?: Lane; axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number; /** city cars: seconds spent standing for somebody in front (sim.ts) */ held?: number}
+export type Car = {path?: Lane; axis: 'x' | 'z'; lane: number; dir: 1 | -1; v: number; p0: number; span: readonly [number, number]; len: number; wid: number; police: boolean; colour: number; /** city cars: seconds spent standing for somebody in front (sim.ts) */ held?: number; /** its driving (traffic.ts): the pace it goes at now, its brake lamps and its lean on the springs (0 … 1, −1 … 1), seconds held up at a crossing, corners turned */ now?: number; brake?: number; lean?: number; wait?: number; turned?: boolean; turns?: number}
 /** somebody walking the same way, looping between two points */
 export type Walker = {/** the city district: the pavement he walks, out and back */ path?: Lane; x: number; z0: number; v: number; span: readonly [number, number]; look: Look}
 /** somebody standing: a fan at the gate, a face in the crowd */
@@ -239,11 +239,18 @@ export const SURGE_DAMP = 0.94
 
 /* ───────────── positions as functions of time ───────────── */
 
-const wrap = (v: number, a: number, b: number) => { const w = b - a; return a + ((((v - a) % w) + w) % w) }
+export const wrap = (v: number, a: number, b: number) => { const w = b - a; return a + ((((v - a) % w) + w) % w) }
 
+/** half of what lies between a car's axles (m) */
+const AXLE = 1.3
 export function carAt(c: Car, t: number): {x: number; z: number; /** a city car: the way its lane runs (laneAt) */ head?: number} {
   // `held`: seconds the car has waited for somebody in front of it (sim.ts): it stands, it never drives through a body
-  if (c.path) { const total = c.path.cum[c.path.cum.length - 1]!; return laneAt(c.path, wrap(c.p0 + c.v * (t - (c.held ?? 0)), 0, total)) }
+  // its two axles are on the line and its body between them: it swings through a corner, it does not click round it
+  if (c.path) {
+    const total = c.path.cum[c.path.cum.length - 1]!, u = wrap(c.p0 + c.v * (t - (c.held ?? 0)), 0, total)
+    const f = laneAt(c.path, Math.min(total, u + AXLE)), r = laneAt(c.path, Math.max(0, u - AXLE)), dx = f.x - r.x, dz = f.z - r.z
+    return {x: (f.x + r.x) / 2, z: (f.z + r.z) / 2, head: dx * dx + dz * dz < 0.25 ? f.head : Math.atan2(-dx, -dz)}
+  }
   const p = c.axis === 'x' ? wrap(c.p0 + c.dir * c.v * t, c.span[0], c.span[1]) : c.p0 - c.v * t
   return c.axis === 'x' ? {x: p, z: c.lane} : {x: c.lane, z: p}
 }

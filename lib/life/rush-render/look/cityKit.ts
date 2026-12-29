@@ -359,7 +359,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         if (!s.box.length) s.box = s.puts.map(matrixOf)
         s.puts.forEach((p, i) => {
           // the storeys over the second are light even beside him: they are ten metres from his eye
-          const l = state === 0 && Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, p.y - 1.6)) < R.near ? 0 : 1; if (l === 1 && d > R.mid * 0.6 && p.m.startsWith('d_')) return
+          const l = state === 0 && Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, p.y - 1.6)) < R.near ? 0 : 1; if (l === 1 && (p.m === 'd_cable' || d > R.mid * 0.6 && p.m.startsWith('d_'))) return // (a wire thinner than a pixel is a row of flickering dashes: only beside him)
           lay(p, s.box[i]!, l); if (d < 30) cast(p)
         })
       }

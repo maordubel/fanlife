@@ -116,9 +116,17 @@ export function CardLane({reduced}: {reduced?: boolean}) {
   // the banner (a popup) heads the column, the toasts under it
   const top = list.filter(x => x.card.kind === 'toast' || x.card.kind === 'popup').sort((a, b) => b.layer - a.layer)
   const stamp = list.find(x => x.card.kind === 'stamp')
+  // how deep the lane runs now: a sound written as words stands under it, never across a card (perf.module.css .cap)
+  const lane = useRef<HTMLOListElement | null>(null)
+  useEffect(() => {
+    const el = lane.current, page = document.documentElement
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => page.style.setProperty('--lane-h', `${Math.round(el.offsetHeight)}px`)); ro.observe(el)
+    return () => { ro.disconnect(); page.style.removeProperty('--lane-h') }
+  }, [])
   return (
     <>
-      <ol className={c.lane} dir={langDir(screenLang())} aria-live="polite" data-life="hood-lane" data-reduced={!!reduced}>
+      <ol ref={lane} className={c.lane} dir={langDir(screenLang())} aria-live="polite" data-life="hood-lane" data-reduced={!!reduced}>
         {top.map(({card, phase}) => {
           const v = card.view
           if (v.t === 'banner') return <li key={card.id} className={c.banner} data-major={v.major} data-thing={v.thing ? 'true' : undefined} data-phase={phase}>{v.thing && <KeepObject art={v.thing.art} id={v.thing.id} year={v.thing.year} className={c.bannerThing} />}<b>{v.title}</b>{v.sub && <span>{v.sub}</span>}</li>
