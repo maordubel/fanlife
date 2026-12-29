@@ -19,7 +19,7 @@ import {TRACKS, stationId, withTrack} from '@/lib/life/hood/story/tracks'
 import {livedFlag, livedMark} from '@/lib/life/hood/story/lived'
 import {climbs, endsInside, holdsAtBarrier, toHoodJob} from '@/lib/life/hood/story/job'
 import {newLife} from '@/lib/life/hood/story'
-import {newPlay, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
+import {newPlay, wantsClose, wantsComplication, whistleOwed} from '@/lib/life/hood/story/play'
 import {TURN_INSIDE} from '@/lib/life/hood/story/way-acts'
 import {timeline} from '@/lib/life/hood/liveMatch'
 
@@ -103,6 +103,11 @@ describe('LIFE · football is the spine (rule life-football-is-the-spine)', () =
   it('a question he looked away from at the whistle is still owed on his way home, and one he answered is not', () => {
     const m = missionById('hta-two-gates')!, base = newPlay(withTrack(newLife(), 'hapoel-tel-aviv')), mark = (end: 'full-time' | 'left') => ({...base, plan: 'hta-two-gates/dads-gate', asked: false, choice: null, state: {...base.state, flags: {...base.state.flags, [livedFlag(m.id)]: livedMark({end, by: 'dad', minute: 90})}}})
     expect(whistleOwed(m, mark('full-time'))).toBe(true); expect(whistleOwed(m, {...mark('full-time'), asked: true})).toBe(false); expect(whistleOwed(m, {...mark('full-time'), choice: 'stay-your-end'})).toBe(false); expect(whistleOwed(m, mark('left'))).toBe(false); expect(whistleOwed(missionById('hta-how-many')!, mark('full-time'))).toBe(false)
+  })
+  it('the last word of a night that ends at home waits for home: it is not put to him in the stand', () => {
+    const at = (x: number, z: number) => ({job: 'active', sim: {x, z, step: 3}, level: {hood: {jobs: [{from: 0, steps: 4}]}, steps: [{}, {}, {}, {x: 28, z: 1}]}}) as unknown as HoodRun
+    const play = {...newPlay(newLife()), plan: 'f04-round/go', asked: true, choice: 'post'}
+    expect(wantsClose(at(0, -1640), play)).toBeNull(); expect(wantsClose(at(30, 2), play)?.id).toBe('f04-round')
   })
   it('the last minutes are filmed only while it is open, late, and never on top of a goal', () => {
     const o = {seconds: 270, us: 0, them: 0, next: 270}

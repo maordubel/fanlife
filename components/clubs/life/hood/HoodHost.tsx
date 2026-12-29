@@ -1592,7 +1592,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const was = filmRef.current?.id
     if (was && filmWaiting(playRef.current.state.flags, playRef.current.state.age)?.id === was) { const cur = playRef.current.state; setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, ...yearSeen(cur.flags, was)}}}); window.setTimeout(persist, 0) }
     // a film that hands him back somewhere else (film.ts → ends): his body is where the film left it, facing the same way
-    { const fm = filmRef.current, run = runRef.current, at = fm && run ? filmEnds(fm.id, fm.world) : null
+    // (the grass was the film's: he is at his place at the rail again when its last picture goes)
+    if (was?.startsWith('turn-lost/') && runRef.current) { const run = runRef.current, sp = barrierSpot(run.level); if (sp) { run.sim.x = sp.x; run.sim.z = sp.z; run.sim.vx = 0; run.sim.vz = 0 } }
+    { const fm = filmRef.current, run = runRef.current, at = fm && run && !was?.startsWith('turn-lost/') ? filmEnds(fm.id, fm.world) : null
       if (at && run) { const q = handBack(run.level, at.x, at.z); run.sim.x = q.x; run.sim.z = q.z; run.sim.heading = at.face; run.sim.vx = 0; run.sim.vz = 0 } }
     // (a day going by that is skipped lands on its hour, wherever in the night it was left)
     const hours = filmRef.current?.world?.hours
@@ -1930,17 +1932,19 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = run.sim.t; cue('whistle'); cue('swell'); playFilm('kick-off', end, id)
   }
 
+  /** the walk is over where the match begins: its glass ends as it stands, and the one who walked with him is given back to the street */
+  const walkOver = (run: HoodRun) => { if (pgRef.current?.skill === 'pace') { const g = pgRef.current; pgApply.current({g, ev: [{k: 'end', result: glassLeave(g)}]}) } pgWalk.current(run) }
   /** the same for a night whose last word waits at home (story/lived.ts): its whole match at the rail, and no row to say anything of it. The kick-off,
    *  the ball on the grass for a while, the slate as the last minutes come, their faces, the whistle, and what the whistle asks. He may walk out of it */
   wholeMatch.current = id => {
     const run = runRef.current!, st0 = run.level.hood?.stand, m = missionById(id), c0 = clockRef.current % 1440, sim = run.sim
     if (!st0 || !m) return
-    between.current = true; holdRef.current = id; feelInside(feelRef.current); setFeelHud(v => v && {...v, clock: null}); setWaypoint(null); waypointRef.current = null; outSince.current = null; setObjIx(-1); pgWalk.current(run); stageRef.current?.actSoon?.('level')
+    between.current = true; holdRef.current = id; feelInside(feelRef.current); setFeelHud(v => v && {...v, clock: null}); setWaypoint(null); waypointRef.current = null; outSince.current = null; setObjIx(-1); setSliceNow('now'); walkOver(run); stageRef.current?.actSoon?.('level')
     const mine = () => runRef.current === run && holdRef.current === id && playRef.current.plan?.split('/')[0] === id
     const over = (end: 'full-time' | 'left') => {
       const p0 = playRef.current, asks = end === 'full-time' && !!m.turnAtWhistle && !p0.choice && !p0.asked
       setPlay({...p0, ...(asks ? {asked: true} : {}), state: {...p0.state, flags: {...p0.state.flags, [livedFlag(id)]: livedMark({end, by: end === 'full-time' ? companyNow() : null, minute: end === 'full-time' ? 90 : 45}), ...(end === 'full-time' ? {'story:been-inside': true} : {})}}})
-      holdRef.current = null; between.current = false; outSince.current = null; setObjIx(openStep(run)); window.setTimeout(persist, 0); if (asks) putTurnRef.current(m) }
+      holdRef.current = null; between.current = false; outSince.current = null; setSliceNow(null); setObjIx(openStep(run)); window.setTimeout(persist, 0); if (asks) putTurnRef.current(m) }
     // each piece waits for the one before it, for whatever is up, and for the seconds he has stood there (a pause stops them)
     const after = (sec: number, then: () => void) => { const t0 = sim.t, tick = () => { if (!mine()) { between.current = false; return }
       if (inStand(st0, sim.x, sim.z) || atBarrier(st0, sim.x, sim.z)) outSince.current = null; else if (outSince.current === null) outSince.current = sim.t
@@ -1948,7 +1952,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (filmRef.current || shellRef.current.screen !== 'playing' || sim.t - t0 < sec) { window.setTimeout(tick, 300); return } then() }; tick() }
     const late = () => { if (clockAt === undefined) clockRef.current += Math.max(0, c0 + 95 - clockRef.current % 1440); slateRef.current()
       after(3, () => { const c = playRef.current; playFilm('closing-minutes', () => { const c1 = playRef.current; setPlay({...c1, state: {...c1.state, flags: {...c1.state.flags, [MATCH_CLOSINGS]: Number(c.state.flags[MATCH_CLOSINGS] ?? 0) + 1}}})
-        after(3, () => { if (clockAt === undefined) clockRef.current += 8; cue('whistle'); cue('roar'); after(1.6, () => over('full-time')) }) }, id) }) }
+        after(3, () => { if (clockAt === undefined) clockRef.current += 8; cue('whistle'); cue('roar'); setSliceNow('after'); after(1.6, () => over('full-time')) }) }, id) }) }
     const ps = playRef.current.state, key = `w${ps.week}d${ps.day}`
     if (ps.flags['stand:kick-off'] === key) { after(12, late); return }
     setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, 'stand:kick-off': key}}}); kicked.current = sim.t; cue('whistle'); cue('swell'); playFilm('kick-off', () => after(16, late), id)
@@ -3132,7 +3136,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         }
         // a night whose last word waits at home (story/lived.ts): it is held at his place like any other, and the way home opens after it
         if (fno % 10 === 0 && scr === 'playing' && !holdRef.current && run.job === 'active' && run.level.steps[sim.step - 1]?.key === 'story.o.reach.barrier') { const pl = playRef.current, mid = pl.plan?.split('/')[0] ?? '', mm = missionById(mid)
-          if (mm?.lived?.end === 'home' && nights[mid]?.match && !livedAs(pl.state.flags, mid)) { holdRef.current = mid; feelInside(feelRef.current); setFeelHud(v => v && {...v, clock: null}); setWaypoint(null); waypointRef.current = null; outSince.current = null; setObjIx(-1); pgWalk.current(run) }
+          if (mm?.lived?.end === 'home' && nights[mid]?.match && !livedAs(pl.state.flags, mid)) { holdRef.current = mid; feelInside(feelRef.current); setFeelHud(v => v && {...v, clock: null}); setWaypoint(null); waypointRef.current = null; outSince.current = null; setObjIx(-1); walkOver(run) }
           else if (mm?.lived?.end === 'home' && mm.turnAtWhistle && !nights[mid]?.match && !between.current && !livedAs(pl.state.flags, mid) && sp && (inStand(sp, sim.x, sim.z) || atBarrier(sp, sim.x, sim.z))) wholeMatch.current(mid) }
         // the chapter finishes at full time, or when he walks out of the ground with only what he has lived (liveMatch.ts → chapterEnd)
         { const hd = holdRef.current, Lh = liveM.current

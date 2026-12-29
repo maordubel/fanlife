@@ -371,7 +371,10 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
   const j = run.level.hood!.jobs[0]
   if (!m?.close || !j || play.state.flags[closeFlag(m.id)] !== undefined) return null
   if (m.complication && !play.choice) return null
-  return run.sim.step === j.from + j.steps - 1 ? m : null
+  if (run.sim.step !== j.from + j.steps - 1) return null
+  // (what is asked at home is asked at home: not in the stand he has yet to walk out of)
+  const L = m.lived?.end === 'home' ? run.level.steps?.[run.sim.step] : null
+  return !L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < 9 ? m : null
 }
 
 /** a step of the open mission was done: the complication may be put to him again if he walked away from it */
