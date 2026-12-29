@@ -939,7 +939,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
   /** he is on the stand, or in the way in to it */
   let amongThem = false
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem, ahead: o => aheadOf(o), ground: (x, z) => groundAt(x, z)}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem, ground: (x, z) => groundAt(x, z)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
@@ -3258,7 +3258,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const under = th?.at ? stood.get(hero)?.y ?? hero.position.y : 0, over = under > 0.5 ? under : under * Math.min(1, Math.max(0, ((th?.at?.y ?? 0) - 0.2) / 0.4))
       shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
-    aheadSum = 0; troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
+    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
     // where he got off, it waits on its stand until he is far from it
@@ -3330,6 +3330,13 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (n <= BREATH && (jump || (view.film && (++laidTick & 7) === 0))) n += lay.owed()
       // (never twice in a row for a lens that only glides: what could not be laid is then drawn on first use, and he goes on)
       if (n > BREATH && (jump || performance.now() - laidEnd > 400)) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void layNow(); return }
+    }
+    // a computer too: the cut out of the opening film handed over 50 MB in one frame (29.12.2026). The picture before it stays the few frames it takes
+    if (!picCap && cold && warmOn && !warming && !resting) {
+      const jump = laidOnce && (laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7)
+      laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion)
+      if (jump) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
+        if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return } }
     }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
@@ -3575,13 +3582,6 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** pixels a metre fills on the glass at one metre */
   const perM = () => renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))
   let planAt = 0
-  /** a computer's bodies carry pictures of 1024, up to 44 MB each: they go up before they are seen, so much a frame (a phone has its own way: cutPeople, layNow) */
-  const AHEAD = 9e6, HIS_ROOM = 7; let aheadSum = 0
-  const weighs = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
-  const aheadOf = (o: THREE.Object3D): boolean => { if (picCap) return true
-    const ts: THREE.Texture[] = []; o.traverse(n => { for (const m of ([] as THREE.Material[]).concat((n as THREE.Mesh).material ?? [])) texOf(m, ts) })
-    for (const t of new Set(ts)) { if (uploaded.has(t)) continue; const w = weighs(t); if (aheadSum && aheadSum + w > AHEAD) return false; if (upload(t)) aheadSum += w }
-    return true }
   const upload = (t: THREE.Texture): boolean => {
     if (uploaded.has(t)) return false
     if (t.userData.size) { uploaded.add(t); try { return stream.put(t) } catch { return true } } // (look/painted.ts)
@@ -3600,6 +3600,15 @@ export function createStage(o: {/** the whole street is too much for this comput
   const layNow = async (): Promise<void> => { const run = ++restRun; resting = true; await sendStreet(() => run !== restRun)
     if (cold) { let n = 0, sent = 0; for (const t of cold.due()) { if (run !== restRun) return; const w = stream.due(t); if (n && sent + w > PORTION.bytes) { await pause(); n = sent = 0 } if (upload(t)) { n++; sent += w } } }
     await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; laidEnd = performance.now(); renderer.shadowMap.needsUpdate = true; composer.render() }
+  /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow computer it had not come to them yet */
+  const lensOwes = (): THREE.Texture[] => { const f = new THREE.Frustum(), ts: THREE.Texture[] = []; cam.updateMatrixWorld(); f.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
+    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return; for (const x of ([] as THREE.Material[]).concat(m.material)) texOf(x, ts) })
+    return [...new Set(ts)].filter(t => !onCard(t)) }
+  /** the pictures of a computer's cut, so much a frame */
+  const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
+  const sendCut = async (due: readonly THREE.Texture[]): Promise<void> => { const run = ++restRun; resting = true; let sent = 0
+    for (const t of due) { if (run !== restRun) return; const w = whole(t); if (sent && sent + w > DESK_BREATH) { await nextFrame(); sent = 0 } uploaded.delete(t); if (upload(t)) sent += w }
+    if (run === restRun) { resting = false; laidEnd = performance.now() } }
   const streetPictures = () => { const ts: THREE.Texture[] = []; scene.traverse(o => { const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (m) for (const x of Array.isArray(m) ? m : [m]) texOf(x, ts) }); return new Set(cold ? ts.filter(t => !cold.isCold(t)) : ts) }
   /** the pictures of what is in reach that are not up yet, two at a time, before anything that wears them is drawn */
   const sendStreet = async (stop: () => boolean): Promise<void> => { let n = 0; for (const t of streetPictures()) { if (stop()) return; if (upload(t) && ++n % 2 === 0) await pause() } }
@@ -3800,10 +3809,6 @@ export function createStage(o: {/** the whole street is too much for this comput
     // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
     // up inside the first frame of the film, and it stood still
     if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
-      // (the film opens far from him; at its end he stands in his room, and the room and who is in it went up in that one frame,
-      // 50 MB. What is round him goes up now, so much a frame)
-      const round: THREE.Object3D[] = []; scene.traverse(o => { if ((o as THREE.Mesh).isMesh && cold?.near(o as THREE.Mesh, HIS_ROOM)) round.push(o) })
-      for (const o of round) while (!stop() && !aheadOf(o)) { await nextFrame(); aheadSum = 0 }
       if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
     const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {

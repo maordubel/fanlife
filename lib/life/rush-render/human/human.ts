@@ -379,7 +379,7 @@ function scarfRing(keep: <T extends {dispose(): void}>(g: T) => T): {ring: THREE
     const g = whole.clone(), out: number[] = []; for (let f = 0; f < ix.count; f += 6) if (((f / 6) % N % 5 > 2) === second) for (let k = 0; k < 6; k++) out.push(ix.getX(f + k)); g.setIndex(out); return keep(g) }
   const r = {ring: cut(false), ringB: cut(true)}; whole.dispose(); return r
 }
-export function createTroupe(x: {/** the height of the ground at a point: each sole finds its own (ground.ts) */ ground?: FloorAt; /** he is among the people of a stand */ crowded?: () => boolean; /** a look that waits for its moment: its pictures go to the card a few a frame meanwhile; true once they are there */ ahead?: (look: THREE.Object3D) => boolean; expressive?: boolean; streetLight?: boolean; /** his own face and hair, where the street's light is not (a film; rule life-one-face-every-club) */ ownFaces?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
+export function createTroupe(x: {/** the height of the ground at a point: each sole finds its own (ground.ts) */ ground?: FloorAt; /** he is among the people of a stand */ crowded?: () => boolean; expressive?: boolean; streetLight?: boolean; /** his own face and hair, where the street's light is not (a film; rule life-one-face-every-club) */ ownFaces?: boolean; max: number; lite: boolean; year?: () => number | null; /** the club's colour for a cloth that was drawn in red (colour.ts clubCloth): the same people wear every club */ cloth?: (hex: string) => string}): Troupe {
   const mats = new Map<string, THREE.Material>(), own: {dispose(): void}[] = [], all: Human[] = [], faces: Face[] = [], floor = x.ground ? keptFloor(x.ground, () => performance.now()) : undefined
   const keep = <T extends {dispose(): void}>(d: T) => { own.push(d); return d }
   const portraits = new Map<THREE.BufferGeometry, THREE.BufferGeometry>()
@@ -813,7 +813,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
   // who was given a look (kept across a recast: the boy grows, his look is chosen again by the stage)
   const looks = new Map<Human, LookRow>()
   // looks that have arrived and wait for a moment nobody sees (swap.ts); the files still on their way (the boot card's gate)
-  const waiting = new Map<Human, {a: CharAsset; look: LookRow; at: number; /** frames it was asked for, and whether he was new then */ n?: number; fresh?: boolean}>(), inflight = new Map<Promise<unknown>, Human>()
+  const waiting = new Map<Human, {a: CharAsset; look: LookRow; at: number}>(), inflight = new Map<Promise<unknown>, Human>()
   let hidden = true, cutNow = false
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
   const lensF = new THREE.Frustum(), spv = new THREE.Matrix4(), sb = new THREE.Sphere()
@@ -1005,10 +1005,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
           if (gone || h.dead || looks.get(h) !== w.look) { waiting.delete(h); continue }
           h.root.getWorldPosition(v1)
           const drawn = h.dist < 1e8, inView = drawn && (!cam || frustum.intersectsSphere(bs.set(v1.setY(v1.y + h.o.height / 2), Math.max(0.8, h.o.height * 0.7))))
-          w.fresh ??= now - (h.madeAt ?? 0) < 0.7
-          // (44 MB of pictures in the one frame that first drew his father, on a computer: 29.12.2026. A few frames at most, then it goes on as it is)
-          const there = x.ahead?.(w.a.scene) ?? true; if (!there && (w.n = (w.n ?? 0) + 1) < 10) continue
-          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at, fresh: w.fresh})) continue
+          if (!swapNow({unseen: hidden, cut: cutNow, inView, dist: drawn ? v1.distanceTo(eye) : Infinity, heldFor: now - w.at, fresh: now - (h.madeAt ?? 0) < 0.7})) continue
           waiting.delete(h); strip(h); build(h, w.a)
         }
       }
