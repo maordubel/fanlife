@@ -3333,7 +3333,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // a computer too: the cut out of the opening film handed over 50 MB in one frame (29.12.2026). The picture before it stays the few frames it takes
     if (!picCap && cold && warmOn && !warming && !resting) {
-      const jump = laidOnce && (laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7)
+      const jump = !laidOnce || laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7
       laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion)
       if (jump) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
         if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return } }
