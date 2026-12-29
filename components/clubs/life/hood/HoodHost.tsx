@@ -3062,7 +3062,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const Lt = liveFor(tv), evs = liveDue(Lt.tl, Lt.sent, liveSec(Lt, sim.t))
             if (evs.length) { Lt.sent += evs.length; sayLive(Lt, evs, wk ? 'work' : 'tv') } } }
         // (what the street tells him waits while a game or a film is in front of him: its picture is its own, and the news keeps)
-        const quiet = scr === 'playing' && !playRef.current.plan && !actOpen.current && !filmRef.current
+        const quiet = scr === 'playing' && !playRef.current.plan && !actOpen.current && !filmRef.current && !sliceRef.current && !upRef.current /* (nor over the match he stands in, between two moments of it) */
         // after a loss (gesture.ts): the next time he stands in the living room, Dad has left the radio on
         if (fno % 30 === 15 && quiet && level.hood?.home && roomAt(level.hood.home, sim.x, sim.z) === 'living') { const cur = playRef.current.state, cm = cur.done.includes('the-empty-seat') ? null : comfortFor({done: cur.done, nights, flags: cur.flags})
           if (cm) { setBeats([{k: 'gesture', id: 'after-loss', mission: cm}]); go({t: 'story'}) } }
@@ -3072,7 +3072,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // from a friend (matchday.ts): a goal of a night he lived and never saw, heard or caught on the radio is told him by
         // his mate the next time he stands beside him, once
         if (fno % 30 === 0 && quiet) { const mt = level.hood!.people.find(q => q.id === 'mate')
-          if (mt && !sliceRef.current && !upRef.current /* (beside him in the stand he is watching this one: another afternoon is told on the way, or on Monday) */ && Math.hypot(mt.x - sim.x, mt.z - sim.z) < TOLD_R) { const cur = playRef.current.state, tb = toldBy({done: cur.done, nights, flags: cur.flags})
+          if (mt && Math.hypot(mt.x - sim.x, mt.z - sim.z) < TOLD_R) { const cur = playRef.current.state, tb = toldBy({done: cur.done, nights, flags: cur.flags})
             if (tb) { setPlay({...playRef.current, state: {...cur, flags: {...cur.flags, [goalFlag(tb.of)]: 'told'}}}); cue('objective')
               showBanner('major', hoodWord('hood.told.title', {who: namesRef.current.mate ?? hoodWord('hood.who.mate')}), hoodWord('hood.told.sub', {result: tb.result})); window.setTimeout(persist, 0) } } }
         // the match, after kick-off: what the clock reaches is said where he stands: in the stand he sees it (the first goal of ours is the film), anywhere else he hears it
