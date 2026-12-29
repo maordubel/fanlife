@@ -50,6 +50,8 @@ import {dressCourt} from './look/court'
 import {hallTrees} from './look/hallStreet'
 import {dressPlaces, type Places} from './look/places'
 import {createFleet} from './look/fleet'
+import {createBeams} from './look/beams'
+import {createShatter} from './look/shatter'
 import {createHomeLens} from './look/homeLens'
 import {carCabin, carPaints, carShell, cityGlowTexture, dressDistrict, type BusRide, type DistrictDress} from './look/district'
 import {loadKit, SHADOW_LAYER} from './look/kit'
@@ -206,6 +208,8 @@ export type Stage = {
   setBusRide?(r: BusRide | null): void
   /** a new run: no bicycle stands in the street from the one before */
   leaveBike?(): void
+  /** a ball goes through a window near him: the nearest flat wall he can see loses a pane (look/shatter.ts). Answers where, and the way it looks; null: there is no such wall here */
+  smash?(): {x: number; z: number; nx: number; nz: number} | null
   /** the city place the story points at now: its silhouette on the horizon is lit (look/horizon.ts) */
   cityFocus?(id: string | null): void
   /** QA: the city's horizon (what stands at which bearing) */
@@ -842,6 +846,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const carCols = allowed(['#ece8de', '#2c3a55', '#7a7f89', '#1d1f24', '#9a3a2c', '#3f5f4c'], skin)
   const policeA = bannedColour('#ff2b2b', skin) ? '#f4f4f4' : '#ff2b2b', policeB = bannedColour('#2b6bff', skin) ? '#f4f4f4' : '#2b6bff'
   const heroCar = level.place === 'road'
+  const DIVE = 0.016, BRAKES = new THREE.Color(2.4, 2.4, 2.4), TAILS = new THREE.Color(1, 1, 1)
   // (the hood keeps one more: the family car, parked by the door or driven by him: setFamilyCar)
   const famIx = level.cars.length + (heroCar ? 1 : 0), nCars = famIx + (level.hood ? 1 : 0)
   let famCar: {x: number; z: number; heading: number; colour: string} | null = null, famDriving = false, famPaint = ''
@@ -857,20 +862,22 @@ export function createStage(o: {/** the whole street is too much for this comput
       cab: new THREE.InstancedMesh(cabG, keep(std(cityCar ? '#354b61' : '#151821', {roughness: 0.1, metalness: cityCar ? 0.6 : 0.7})), nCars),
       wheel: new THREE.InstancedMesh(wheelG, keep(std('#111216')), nCars * 4),
       head: new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.12, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#fff3e4').multiplyScalar(night ? 5 : 1.4), toneMapped: false})), nCars * 2),
-      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff3a2a').multiplyScalar(night ? 3 : 1.2), toneMapped: false})), nCars * 2),
+      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff1a10').multiplyScalar(night ? 1.8 : 1.1), toneMapped: false})), nCars * 2),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
     level.cars.forEach((c, i) => { carColour[i] = C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!) })
     if (heroCar) carColour[level.cars.length] = C(skin.p)
     for (let i = 0; i < nCars; i++) { carColour[i] ??= C('#ffffff'); cars.body.setColorAt(i, carColour[i]!) }
-    cars.bar.setColorAt(0, C('#333333')) // both colour attributes exist before the first compile (packed slots change them later)
+    cars.tail.setColorAt(0, TAILS); cars.bar.setColorAt(0, C('#333333')) // both colour attributes exist before the first compile (packed slots change them later)
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
   }
+  /** what its headlamps and its brake lamps lay on the road after dark */
+  const beams = nCars && cityCar ? createBeams(scene, keep, Math.min(nCars, lite ? 24 : 48), lite ? 80 : 120) : null
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
   /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
      nothing still costs every triangle). The traffic is a few hundred cars over the whole district; past the haze or behind
      the lens a car is not drawn, and a slot takes a car's paint only when another car moves into it. */
-  let carN = 0, barN = 0, lampN = 0, famAt = '', famOn = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
+  let carN = 0, barN = 0, lampN = 0, tailN = 0, famAt = '', famOn = 0, carDirty = false, carFar2 = 0, carEx = 0, carEz = 0
   const carOwner = Int32Array.from({length: Math.max(1, nCars)}, (_, i) => i)
   // (a desk draws every car as it did: only the packing, which drops the bars scaled to nothing and the car at 1e5)
   const rolled = new Set<THREE.Object3D>()
@@ -886,10 +893,10 @@ export function createStage(o: {/** the whole street is too much for this comput
   const fleet = () => { const f = districtDress?.fleet ?? laneFleet; return f?.ready ? f : null }
   // (the neighbourhood's mission is always at dusk: the hour of the day says whether it is dark yet)
   const dark = () => { return day ? day.light.lit > 0.25 : night }
-  const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number) => {
+  const placeCar = (car: number, x: number, z: number, yaw: number, police: boolean, t: number, brake = 0, lean = 0) => {
     if (!cars || !carSeen(x, z) || staged?.(x, z)) return
     const f = fleet(), real = f?.car(car)
-    if (f) f.drive(car, x, z, yaw + Math.PI / 2, car === famIx || police ? carColour[car] : undefined)
+    if (f) f.drive(car, x, z, yaw + Math.PI / 2, car === famIx || police ? carColour[car] : undefined, lean * DIVE)
     const i = carN++
     if (carOwner[i] !== car) { carOwner[i] = car; cars.body.setColorAt(i, carColour[car]!); carDirty = true }
     carObj.position.set(x, 0, z); carObj.rotation.set(0, yaw, 0); carObj.updateMatrix()
@@ -904,9 +911,14 @@ export function createStage(o: {/** the whole street is too much for this comput
     // the lit lamps sit in the real car's own
     const nose = real ? real.size[1]! / 2 : 2.2, lampY = real ? real.size[2]! * 0.43 : 0.8, lampZ = real ? real.size[0]! * 0.36 : 0.55, lampR = real ? 0.6 : 1
     // a real car's lamps are painted on it: they are lit only after dark, and never on a car that stands parked by the door
-    if (!real || (dark() && (car !== famIx || famOn > t))) { const l = lampN; lampN += 2
-      for (const [k, sd] of [[0, 1], [1, -1]] as const) { put(cars.head, l + k, nose - (real ? 0.1 : 0), lampY, sd * lampZ, lampR, lampR, lampR)
-        put(cars.tail, l + k, -nose + 0.02, real ? lampY + 0.06 : 0.9, sd * (real ? real.size[0]! * 0.38 : 0.62), real ? 0.03 : 0.06, real ? 0.09 : 0.14, 0.24) } }
+    const lit = !real || (dark() && (car !== famIx || famOn > t)), stops = brake > 0.4
+    // (a real car is a shell: from in front its tail lamps would shine through it, from behind its headlamps)
+    const before = (carEx - x) * Math.cos(yaw) - (carEz - z) * Math.sin(yaw), fore = !real || before > -nose, aft = !real || before < nose
+    if (lit && fore) { const l = lampN; lampN += 2; for (const [k, sd] of [[0, 1], [1, -1]] as const) put(cars.head, l + k, nose - (real ? 0.1 : 0), lampY, sd * lampZ, lampR, lampR, lampR) }
+    // its brake lamps, by day too: larger and brighter than the tail lamps they are part of
+    if ((lit || stops) && aft) { const l = tailN, big = stops ? 1.35 : 1
+      for (const [k, sd] of [[0, 1], [1, -1]] as const) { put(cars.tail, l + k, -nose + 0.02, real ? lampY + 0.06 : 0.9, sd * (real ? real.size[0]! * 0.38 : 0.62), real ? 0.03 : 0.06, (real ? 0.09 : 0.14) * big, 0.24 * big); cars.tail.setColorAt(l + k, stops ? BRAKES : TAILS) } tailN += 2 }
+    if (lit && real && beams && dark()) beams.lay(x, z, yaw, nose, brake, Math.hypot(x - carEx, z - carEz))
     if (!police) return
     // the light bar is the police car's alone: packed like the rest, never a bar scaled to nothing on every other car
     const on = Math.sin(t * 16) > 0, b = barN, top = real ? real.size[2]! + 0.06 : 1.95; barN += 2
@@ -1575,17 +1587,22 @@ export function createStage(o: {/** the whole street is too much for this comput
   // frame at a phone's drawing scale, a grain is a whole pixel and the picture flickers
   const stillGrain = lite || phone
   const grade = new ShaderPass({
-    uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
+    uniforms: {uGrain: {value: stillGrain ? 0 : 1}, uHalo: {value: 0}, uCity: {value: realCity ? 1 : 0}, tDiffuse: {value: null}, uTime: {value: 0}, uSpeed: {value: 0}, uSwing: {value: 0}, uHeart: {value: 0}, uFlash: {value: 0}, uTint: {value: C(skin.p)}, uAspect: {value: 1}, uNight: {value: dusk ? 0.55 : night ? 1 : 0}, uClose: {value: 0}, uWarm: {value: 0}, uFocus: {value: 0},
       // the grade of the street's years, measured off THE WORKER's plates of the same places (lib/life/hood/era.ts → eraGrade)
       uEraWarm: {value: level.hood ? eraGrade(level.hood.year).warm : 1}, uEraSat: {value: level.hood ? eraGrade(level.hood.year).sat : 1}, uEraLift: {value: level.hood ? eraGrade(level.hood.year).lift : 0}, uEraCon: {value: level.hood ? eraGrade(level.hood.year).con : 1}},
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uGrain,uHalo,uCity,uTime,uSpeed,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uGrain,uHalo,uCity,uTime,uSpeed,uSwing,uFlash,uAspect,uHeart,uNight,uClose,uWarm,uFocus,uEraWarm,uEraSat,uEraLift,uEraCon; uniform vec3 uTint; varying vec2 vUv;
       float h(float n){ return fract(sin(n)*43758.5453); }
       void main(){ vec2 p=vUv-.5; p.x*=uAspect; float r=length(p); vec2 dir=normalize(vUv-.5+1e-5);
         // a lens: a hair of colour fringing at the edge always, more at speed
         float ca=(.0004+.0016*uSpeed)*r*r*2.4;
         vec3 c=vec3(texture2D(tDiffuse,vUv+dir*ca).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-dir*ca).b);
         c=max(c,0.);
+        // motion, as a shutter leaves it: at a run the rim streams outward, as the lens swings round it smears sideways.
+        // The middle, where he is, stays sharp; standing still it costs nothing
+        if(uSpeed+abs(uSwing)>.03){ float m=smoothstep(.2,.75,r); if(m>.01){ vec2 v=((vUv-.5)*.055*uSpeed+vec2(uSwing,0.))*m; vec3 b=c;
+          for(int i=1;i<6;i++) b+=max(texture2D(tDiffuse,clamp(vUv-v*(float(i)*.2),.001,.999)).rgb,0.);
+          c=mix(c,b/6.,m); } }
         // Threshold bright HDR sources in the existing grade. No second framebuffer.
         if (uHalo > .0 && uNight > .05) {
           vec2 off = 2.0 / vec2(textureSize(tDiffuse,0));
@@ -1611,8 +1628,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         // saturation up, then a filmic S round middle grey: blacks that are black, whites that keep their colour
         l=dot(c,vec3(.2126,.7152,.0722)); c=max(mix(vec3(l),c,1.02*uEraSat),0.); c*=vec3(uEraWarm,1.,1./uEraWarm); c+=uEraLift*.18; // a saturated light pushed past zero would be NaN under pow: a black hole
         c=pow(c/.18,vec3(mix(1.1,1.015,uCity)*uEraCon))*.18;
-        // speed: streaks at the rim; tired: a heartbeat that darkens the edge in the club's colour
-        float a=atan(p.y,p.x); float n=h(floor(a*70.)+floor(uTime*14.)); c+=smoothstep(.93,1.,n)*smoothstep(.42,1.05,r)*uSpeed*.22*vec3(.9,.95,1.);
+        // tired: a heartbeat that darkens the edge in the club's colour
         float beat=pow(max(0.,sin(uTime*7.5)),6.)*uHeart;
         // the vignette: a real lens falls off at the corners; a close-up tightens it
         c*=mix(1.,1.-smoothstep(.3-beat*.15,1.12-uClose*.2,r),mix(.7,.29,uCity)+uHeart*.18+uClose*.1); c=mix(c,c*uTint*1.5,beat*.25*smoothstep(.3,.9,r));
@@ -1718,6 +1734,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       g.userData.boyOf = b.height; named.set(who, g) }
   }
   const camPos = new THREE.Vector3(level.start.x, 2, level.start.z + 4), camLook = new THREE.Vector3(level.start.x, 1.4, level.start.z - 6)
+  let pan = 0, panYaw = 0, hudLift = 0
   let t = 0, shake = 0, speedFx = 0, flash = 0, heart = 0, lastHits = 0, lastCaught = 0
   let poleDodge = 0
   // the street's lens has its own direction: it comes round behind the way he walks, lazily (steer.ts → lensYaw)
@@ -1778,6 +1795,27 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (p === scene) return true
     }
     return false
+  }
+  const shatter = createShatter(scene, keep)
+  function smash(): {x: number; z: number; nx: number; nz: number} | null {
+    gatherSolids(); if (!occluders) return null
+    const look = Math.atan2(camLook.x - camPos.x, camLook.z - camPos.z), hx = hero.position.x, hz = hero.position.z
+    const wall = (x: number, z: number, dx: number, dz: number) => { rayFrom.set(x, 1.75, z); rayCaster.set(rayFrom, rayDir.set(dx, 0, dz)); rayCaster.near = 0; rayCaster.far = 20; const h = rayCaster.intersectObjects(occluders!, false).find(q => visibleBlocker(q.object)); rayCaster.far = Infinity; return h ? h.point.clone() : null }
+    // what is before his eyes first, then a little to each side
+    const half = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect)
+    for (const turn of [0.5, -0.5, 0.7, -0.7, 0.85, -0.85, 0.3, -0.3, 1.2, -1.2, 1.7, -1.7]) {
+      const a = look + turn * half, dx = Math.sin(a), dz = Math.cos(a), sx = -dz * 0.55, sz = dx * 0.55, p = wall(hx, hz, dx, dz); if (!p || Math.hypot(p.x - hx, p.z - hz) < 4) continue
+      const l = wall(hx + sx, hz + sz, dx, dz), r = wall(hx - sx, hz - sz, dx, dz); if (!l || !r) continue
+      // one flat wall: the three points lie on one line
+      const wx = l.x - r.x, wz = l.z - r.z, len = Math.hypot(wx, wz); if (len < 0.4 || len > 2.4 || Math.abs((p.x - r.x) * wz - (p.z - r.z) * wx) / len > 0.04) continue
+      let nx = wz / len, nz = -wx / len; if (nx * dx + nz * dz > 0) { nx = -nx; nz = -nz }
+      // and nothing stands between it and the lens
+      const px = p.x + nx * 0.06, pz = p.z + nz * 0.06, from = cam.position, away = Math.hypot(px - from.x, 1.75 - from.y, pz - from.z)
+      rayCaster.set(rayFrom.copy(from), rayDir.set(px - from.x, 1.75 - from.y, pz - from.z).normalize()); rayCaster.far = away - 0.25
+      const shut = rayCaster.intersectObjects(occluders!, false).some(q => visibleBlocker(q.object)); rayCaster.far = Infinity; if (shut) continue
+      shatter.pane(px, pz, nx, nz, Math.floor(p.x * 31 + p.z * 17)); return {x: px, z: pz, nx, nz}
+    }
+    return null
   }
   let occluders: THREE.Object3D[] | null = null, occGen = 0, occGeo = -1, occAt = -Infinity, under = false
   /** the solid things a lens may not pass. Gathered again when something new has been drawn since (a building's own model lands
@@ -2072,19 +2110,20 @@ export function createStage(o: {/** the whole street is too much for this comput
       // a city car faces the way its lane runs (laneAt's head: 0 = toward −z; the car is drawn nose to +x), never sideways or
       // backwards down its street (owner's reports, 19.12.2026: "cars running to the different directions")
       lensNow()
-      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; carDirty = false; fleet()?.begin()
+      carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; tailN = 0; beams?.begin(); carDirty = false; fleet()?.begin()
       if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, scene.userData.air ?? (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
-      level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t) })
+      level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t, c.brake, c.lean) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
         // a car with no place yet is not drawn at all
         if (famCar) { const at = `${famCar.x.toFixed(2)}:${famCar.z.toFixed(2)}`; if (at !== famAt) { if (famAt) famOn = t + 4; famAt = at }
           if (famPaint !== famCar.colour) { famPaint = famCar.colour; carColour[famIx]!.set(famCar.colour); carOwner.fill(-1) } placeCar(famIx, famCar.x, famCar.z, Math.PI / 2 + (famCar.heading - Math.PI) * -1, false, t) }
       }
-      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; cars.head.count = cars.tail.count = lampN; cars.bar.count = barN
+      const drawn = fleet() ? 0 : carN; cars.body.count = cars.cab.count = drawn; cars.wheel.count = drawn * 4; cars.head.count = lampN; cars.tail.count = tailN; beams?.end(); cars.bar.count = barN
       for (const m of Object.values(cars)) m.instanceMatrix.needsUpdate = true
       if (carDirty && cars.body.instanceColor) cars.body.instanceColor.needsUpdate = true
+      if (tailN && cars.tail.instanceColor) cars.tail.instanceColor.needsUpdate = true
       if (barN && cars.bar.instanceColor) cars.bar.instanceColor.needsUpdate = true
     }
 
@@ -3192,7 +3231,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (cam.near !== near) cam.near = near }
     // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
     // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)
-    { const lift = !view.film && cam.aspect < 0.8 ? talkK * (0.22 - 0.17 * pairK /* two people from head to foot, and no panel under them: the tall one's head stays in */) : 0
+    // walking the street on an upright phone it rides up a little too: his feet stand clear of the buttons under them
+    { const street = view.cam === 'chase' && !view.arena && !view.brief && !view.ending && !portraitQA && !homeRoom ? 1 : 0; hudLift += (street - hudLift) * Math.min(1, dt * 3)
+      const lift = !view.film && cam.aspect < 0.8 ? Math.max(talkK * (0.22 - 0.17 * pairK /* two people from head to foot, and no panel under them: the tall one's head stays in */), hudLift * 0.07) : 0
       if (lift > 0.002) cam.setViewOffset(1000 * cam.aspect, 1000, 0, 1000 * lift, 1000 * cam.aspect, 1000)
       else if (cam.view?.enabled) cam.clearViewOffset() }
     if (shot && level.hood?.hall && placesDress) hallCamera(cam, level.hood.hall, shot)
@@ -3231,10 +3272,15 @@ export function createStage(o: {/** the whole street is too much for this comput
       if(sim.ride==='scooter') hero.position.y=(stood.get(hero)?.y ?? 0)+.15
     }
     if (famDriving || busRide) { hero.visible = false; hands.visible = false }
-    speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
+    speedFx += (((sim.sprinting || (heroCar && sim.speed > 20)) ? 1 : sp > 7 ? 0.8 : sp > 4 ? 0.35 : 0) * (reduced ? 0 : 1) - speedFx) * Math.min(dt * 4, 1)
     heart += ((tired && !view.ending ? 1 : 0) - heart) * Math.min(dt * 3, 1)
     flash = Math.max(0, flash - dt * 2.4)
     grade.uniforms.uHalo!.value = pilotCity && !lite && gov === 0 && fxTier === 0 && !reduced ? 1 : 0
+    shatter.step(dt); if (shatter.there && Math.hypot(shatter.there.x - sim.x, shatter.there.z - sim.z) > 70) shatter.clear()
+    { // how far the lens swings while the shutter is open (half a 60th), in widths of the picture; a cut is not a swing
+      const e = cam.matrixWorld.elements, yaw = Math.atan2(e[8]!, e[10]!), by = Math.atan2(Math.sin(yaw - panYaw), Math.cos(yaw - panYaw)); panYaw = yaw
+      const rate = dt > 0 && Math.abs(by) < 0.25 && !view.film && !reduced ? by / dt : 0, wide = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect)
+      pan += (THREE.MathUtils.clamp(rate / 120 / wide, -0.03, 0.03) - pan) * Math.min(1, dt * 14); grade.uniforms.uSwing!.value = Math.abs(pan) < 0.002 ? 0 : pan }
     grade.uniforms.uSpeed!.value = view.ending ? 0 : speedFx; grade.uniforms.uHeart!.value = reduced ? 0 : heart; grade.uniforms.uFlash!.value = flash * 0.5; grade.uniforms.uTime!.value = t; grade.uniforms.uClose!.value = Math.max(closeK, view.ending ? 1 : 0)
     // something arrived this frame (a look, a passer-by, a board): built off the camera before it is ever drawn
     if (warmOn && !warmBusy && addGen !== seenGen && warmGap <= 0) { seenGen = addGen; warmGap = 3; warmNew() } else if (warmGap > 0) warmGap--
@@ -3835,7 +3881,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const stills = (asks: readonly import('../hood/acts/people').StillAsk[], fine = false) => photographer && !resting ? photographer.shoot(asks, fine) : []
   return {tidy, heroPhoto, stills, dress, actSoon, peopled: () => (!level.hood?.stand || !troupe ? 2 : peopled), crowd: () => crowdNow, pick: pickAt, photo: () => { try { composer.render(); return o.canvas.toDataURL('image/jpeg', 0.86) } catch { return null } }, shopping, setShopHeld: (shop, url) => { for (const k of ['club', 'fanlife'] as const) shopDress[k]?.held(k === shop ? url : null) }, setShops: o => { for (const k of ['club', 'fanlife'] as const) { const u = o[k]; if (u) shopDress[k]?.setShirts(u) } }, warm: warmUp, rest, settle: (capMs?: number) => arrivals.settle(capMs), programs, textures, render, resize, viewYaw, steerYaw, look: (dy, dp) => { lookPend += dy; lookPitch = THREE.MathUtils.clamp(lookPitch + dp, -0.45, 0.6); lookT = performance.now() / 1000 }, pet: () => { const p = pets?.now(); return p ? {x: p.dog.x, z: p.dog.z, mode: p.dog.mode, asks: p.dog.act === 'wait', cat: {x: p.cat.x, z: p.cat.z, up: p.cat.up}} : null },
     petPlay: what => { pets?.play(what, {x: hero.position.x, z: hero.position.z, face: what === 'kick' ? viewYaw() : hero.rotation.y}); petAct = {what, t: 0} },
-    ray: (nx, ny) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); return {o: [cam.position.x, cam.position.y, cam.position.z], d: [v.x, v.y, v.z]} }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, handsAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
+    ray: (nx, ny) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize(); return {o: [cam.position.x, cam.position.y, cam.position.z], d: [v.x, v.y, v.z]} }, project, personAt: id => hoodDress?.at(id) ?? null, captionAt, voiceAt, handsAt, setAge, setRoom: d => roomDressing?.set(d), setGone, setClock, setFamilyCar: (c, driving) => { famCar = c; famDriving = !!c && driving }, leaveBike: () => { parked = false; mountK = 0; fastK = 0; riding = false; bikeOff.x = 0; bikeOff.z = 0 }, setBusRide: r => { busRide = r }, smash, cityFocus: id => { horizonFocus = id; horizon?.focus(id) }, cityHorizon: () => horizon?.probe() ?? null, setBoards: (urls, crest) => bills?.show(urls, crest), setStickers: (list, wing) => { faces = list; faceWing = wing ?? null; faceT = 1 }, shirt: () => wornKit?.id ?? '', stickerFaces: () => stickerIx.map(i => (pickups[i]!.item.userData.face as string | null | undefined) ?? null), bills: () => bills?.probe() ?? null, people: peopleProbe, street: () => hoodDress ? {shutter: hoodDress.shut, bodies: lifeDress?.bodies() ?? {}} : null, stats, profile, portrait: p => { portraitQA = p; const f = p ? portraitFig(p.who) : null, h = humanOf(f); f?.updateWorldMatrix(true, true); if (!h) return null
     // the face in numbers, from the posed, skinned geometry in the world (metres): skull top (Head mesh), eye line and one
     // eyeball (Eyes mesh), hair top, feet; head height = 2 × (skull top − eye line) (the eyes sit half way down a head)
     const wbox = (name: string) => { const o = h.model?.getObjectByName(name); if (!o) return null; const bx = new THREE.Box3(); o.updateWorldMatrix(true, true); o.traverse(n => { const sm = n as THREE.SkinnedMesh; if (!sm.isMesh) return; if (sm.isSkinnedMesh) { sm.computeBoundingBox(); bx.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } else { sm.geometry.computeBoundingBox(); bx.union(sm.geometry.boundingBox!.clone().applyMatrix4(sm.matrixWorld)) } }); return bx.isEmpty() ? null : bx }
