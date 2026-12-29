@@ -1034,7 +1034,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // (between that and the game nobody is told again what he has already brought)
     { const pl = playRef.current, c = closingOwed(pl.plan, pl.state); if (c && key !== c.line) { if (!callRef.current && !actOpen.current) callForRef.current(c.act, c.mission); return } }
     // a person of the street with a drama of his own this week plays it before anything else he says (story/drama)
-    if (!key.startsWith('story.s.')) { const f = storyFor(who); if (f) { playStory(f); return } }
+    // (but the match he lived comes first with everybody: the drama is there the next time, rule life-football-is-the-spine 5, 14)
+    const ofMatch = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? matchEcho(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
+    if (!key.startsWith('story.s.') && !ofMatch) { const f = storyFor(who); if (f) { playStory(f); return } }
     // he spoke to the first giver himself, before the offer opened: this is that offer, and it is not made twice (life-one-yes)
     // (what he has to say belongs to another hour: the day goes by first, and then he comes with it)
     { const fm = playRef.current.plan || wokeRef.current || key.startsWith('story.s.') ? null : focusOf(playRef.current), t = fm && (bringer() ?? fm.giver) === who ? turnWantRef.current() : null
@@ -1051,7 +1053,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     let script = key.startsWith('story.s.') ? endSaid(talkScript(who, key, {job: 'active', giver: who, offerKey: ''}), key, playRef.current.choice) : storyTalk(playRef.current, who, hereNow)
     // THE MATCH STAYS WITH HIM (story/match-stays.ts, rule life-football-is-the-spine): the days after a night he lived, whoever he meets speaks of it first
     if (voiced) script = {...script, cast: voiced, nodes: Object.fromEntries(Object.entries(script.nodes).map(([k, n]) => [k, {...n, speaker: voiced}]))}
-    const echo = !key.startsWith('story.s.') && !playRef.current.plan && !holdRef.current ? matchEcho(playRef.current.state.flags, {who, age: playRef.current.state.age, day: dayIndex(playRef.current.state.week, playRef.current.state.day)}) : null
+    const echo = ofMatch
     // The street knows (streetTalk.ts): before anybody offers him anything he talks about the club, from its own record
     // for the year this life is in. A mission is reached through a conversation, not picked off a list.
     if (!key.startsWith('story.s.') && !playRef.current.plan && (who === 'dad' || who === 'mate' || who === 'kiosk' || who === 'neighbour')) {
