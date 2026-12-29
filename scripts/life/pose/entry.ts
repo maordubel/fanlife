@@ -23,11 +23,11 @@ const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 async function ready() { for (const c of CAST) await loadChar(c); looks = await lookIndex(); await wait(600); return looks.map(l => ({asset: l.asset, role: l.role, age: l.age, rig: l.rig ?? null})) }
 
-export async function row(o: Pick<Shot, 'who' | 'lite' | 'year' | 'decade' | 'room'> & Partial<Pick<Shot, 'pose'>>): Promise<{troupe: Troupe; figs: T.Group[]; scene: T.Scene}> {
+export async function row(o: Pick<Shot, 'who' | 'lite' | 'year' | 'decade' | 'room'> & Partial<Pick<Shot, 'pose'>> & {ground?: (x: number, z: number) => number}): Promise<{troupe: Troupe; figs: T.Group[]; scene: T.Scene}> {
   const scene = new T.Scene(); scene.background = new T.Color('#b9bfc6')
   scene.add(new T.HemisphereLight(o.room ? '#f3d9c4' : '#ffffff', '#8f8a80', o.room ? .75 : 1.9)); const sun = new T.DirectionalLight('#fff3e0', o.room ? 1.6 : 2.4); if (o.room) sun.position.set(-3, 3, -3); else sun.position.set(2, 5, 4); scene.add(sun)
   const floor = new T.Mesh(new T.PlaneGeometry(60, 20).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({color: '#8b8a86', roughness: 1})); scene.add(floor)
-  const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: !!o.lite, year: () => o.year ?? 1995, cloth: hx => o.who[0]?.club === 'panathinaikos' ? clubCloth(hx, '#00693c', c => /^#(?:[c-f].[0-4]|[89ab].[0-3])/i.test(c)) : hx}); scene.add(troupe.shadows)
+  const troupe = createTroupe({streetLight: true, expressive: true, max: 64, lite: !!o.lite, ground: o.ground, year: () => o.year ?? 1995, cloth: hx => o.who[0]?.club === 'panathinaikos' ? clubCloth(hx, '#00693c', c => /^#(?:[c-f].[0-4]|[89ab].[0-3])/i.test(c)) : hx}); scene.add(troupe.shadows)
   troupe.unseen(true)
   const figs = o.who.map((p, i) => {
     const opt: HumanOptions = {top: ['#b3262c', '#2c5f8a', '#e9e4da', '#3f6b4a'][i % 4]!, pants: '#3d5878', hair: '#2a1d16', height: p.height, child: p.child, rank: p.rank ?? 1, idle: p.idle, seed: p.seed ?? i * 37 + 5, hero: p.hero, face: p.face, drop: p.story ? NEVER_WORN[p.story] : undefined, ...(p.phase === undefined ? {} : {phase: p.phase, pace: 1})}
@@ -107,8 +107,28 @@ async function shoot(o: Shot) {
   for (const f of R.figs) { const h = humanOf(f); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false }
   gl.render(R.scene, cam); R.troupe.dispose()
 }
+/** people on ground that is not level, or before each other's faces (rule life-feet-and-gaze). `off`: as it was before the rule */
+async function together(o: {kind: 'kerb' | 'step' | 'meet'; off?: boolean; w: number; h: number; seconds?: number; side?: number}) {
+  if (!gl) { gl = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); gl.toneMapping = T.ACESFilmicToneMapping; document.body.append(gl.domElement) }
+  gl.setSize(o.w, o.h); const EDGE = 0.17, meet = o.kind === 'meet'
+  const who: Who[] = meet ? [{cast: 'father', height: 1.8}, {cast: 'boy', height: 1.25, child: true}, {cast: 'mother', height: 1.66}, {cast: 'teen', height: 1.74}, {cast: 'girl', height: 1.22, child: true}, {cast: 'grandfather', height: 1.74}] as Who[]
+    : [{cast: 'boy', height: 1.3, child: true}, {cast: 'mother', height: 1.66}, {cast: 'father', height: 1.8}, {cast: 'grandmother', height: 1.6}] as Who[]
+  const n = who.length, at = (i: number) => meet ? (i >> 1) * 2.1 - 2.1 + (i % 2 ? 0.5 : -0.5) : (i - (n - 1) / 2) * 1.2
+  const ground = (x: number, z: number) => meet ? 0 : o.kind === 'step' ? (z < 0 ? EDGE : 0) : who.some((_, i) => x >= at(i) && x < at(i) + 0.6) ? EDGE : 0
+  const R = await row({who, ground})
+  if (!meet) for (let i = 0; i < (o.kind === 'step' ? 1 : n); i++) { const b = new T.Mesh(o.kind === 'step' ? new T.BoxGeometry(12, EDGE, 3) : new T.BoxGeometry(0.6, EDGE, 1.2), new T.MeshStandardMaterial({color: '#c9c3b8', roughness: 1})); b.position.set(o.kind === 'step' ? 0 : at(i) + 0.3, EDGE / 2, o.kind === 'step' ? -1.5 : 0); R.scene.add(b) }
+  R.figs.forEach((f, i) => { const h = humanOf(f)!; if (o.off) { h.floor = undefined; h.look = undefined }
+    f.position.set(at(i) + (o.kind === 'kerb' ? 0.02 : 0), 0, 0); f.rotation.y = meet ? (i % 2 ? -Math.PI / 2 : Math.PI / 2) : 0; f.position.y = ground(f.position.x, o.kind === 'step' ? -1 : 0) })
+  const dt = 1 / 60, S = o.seconds ?? 3
+  for (let t = 0; t < S; t += dt) R.figs.forEach((f, i) => { let y = ground(f.position.x, f.position.z)
+    if (o.kind === 'step') { f.position.z = -1.25 * (S - dt - t) + 0.12 - i * 0.1; y = ground(f.position.x, f.position.z); y = f.position.y + (y - f.position.y) * Math.min(1, dt * 12); if (y - ground(f.position.x, f.position.z) > 0.015) y = ground(f.position.x, f.position.z) + 0.015; f.position.y = y }
+    f.updateMatrixWorld(true); pose(f, meet ? {speed: 0, gaze: true, lookY: 0, talk: i % 2 === 0, awake: true} : {speed: o.kind === 'step' ? 1.25 : 0}, t, dt) })
+  const cam = new T.PerspectiveCamera(meet ? 16 : 14, o.w / o.h, 0.1, 40), a = o.side ?? (meet ? 0 : 0.5); cam.position.set(Math.sin(a) * 11, meet ? 1.5 : 2.4, Math.cos(a) * 11); cam.lookAt(0, meet ? 1.25 : 0.55, 0); cam.updateMatrixWorld()
+  R.troupe.update(cam.position, null, undefined, cam); for (const f of R.figs) { const h = humanOf(f); if (h?.model) h.model.visible = true; if (h?.classic) h.classic.visible = false }
+  gl.render(R.scene, cam); R.troupe.dispose()
+}
 function missingPortraits(){
   return [...REGISTER,'moshe-sinai'].filter(id=>!IN_STREET.includes(id)
     && !castWear(id==='michel'?'organiser':id) && !archive.some(a=>a.id===id))
 }
-Object.assign(window, {__pose: {ready, shoot, missingPortraits, archive:archive.map(a=>a.id)}})
+Object.assign(window, {__pose: {ready, shoot, together, missingPortraits, archive:archive.map(a=>a.id)}})

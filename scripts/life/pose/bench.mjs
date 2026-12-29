@@ -5,7 +5,8 @@
  *     --yaw 0.6 --view hands|upper|full --set bodies|street|canon --size 1800x700 --at 4
  *
  * A pose is an idle of the street (`pockets`), a gesture (`g:open`), `sit`, `sit-talk`, `talk`, `walk`, `run`, or a body of the
- * crowd, baked once and held still (`still:cheer`; `far:cheer` its light body).
+ * crowd, baked once and held still (`still:cheer`; `far:cheer` its light body). `kerb`, `step` and `meet` are people on ground
+ * that is not level and before each other's faces; `kerb:off` as it was before (rule life-feet-and-gaze).
  */
 import {build} from 'esbuild'
 import {chromium} from 'playwright'
@@ -55,6 +56,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     await B.page.setViewportSize({width: w, height: h})
     for (const p of names.length ? names : [...IDLES, ...GESTURES.map(g => 'g:' + g), 'sit', 'sit-talk', 'talk', 'walk', 'run']) {
+      if (/^(kerb|step|meet)(:off)?$/.test(p)) {
+        await B.page.evaluate(o => window.__pose.together(o), {kind: p.split(':')[0], off: p.endsWith(':off'), w, h, seconds: Number(opt.at || 3), ...(opt.yaw ? {side: Number(opt.yaw)} : {})})
+        await sharp(await B.page.locator('canvas').screenshot({type: 'png'})).jpeg({quality: 88}).toFile(path.join(out, `${p.replace(':', '-')}${opt.tag || ''}.jpg`)); console.log(p); continue
+      }
       const who = SETS[opt.set || 'bodies'].map(x => ({...x}))
       await B.page.evaluate(o => window.__pose.shoot(o), {who, ...poseOf(p), seconds: Number(opt.at || 3), yaw: Number(opt.yaw || 0), view: opt.view || 'full', w, h})
       await sharp(await B.page.locator('canvas').screenshot({type: 'png'})).jpeg({quality: 88}).toFile(path.join(out, `${p.replace(':', '-')}${opt.tag || ''}.jpg`)); console.log(p)

@@ -43,8 +43,9 @@ function heads(d: NonNullable<ReturnType<typeof def3d>>, s: Act, figs: THREE.Obj
   const all = [d.hero(s as never) as ArenaActor, ...((d.cast?.(s as never) ?? []) as (ArenaActor & {who: string})[])].slice(0, MANY) as (ArenaActor & {who?: string})[]
   return all.map((a, i) => { const who = i ? a.who! : 'hero', q = a.pose, f = (who === 'kid' ? boys : who === 'mum' ? women : who === 'dad' ? men : figs)[i]!
     f.position.set(-a.at.u, a.at.y, a.at.v); f.rotation.y = a.face
-    for (let k = 0; k < 6; k++) { f.updateMatrixWorld(true); pose(f, {...q, sit: !!q.sit, reach: q.reachR ? {x: -q.reachR.u, y: q.reachR.y, z: q.reachR.v} : null, reachL: q.reachL ? {x: -q.reachL.u, y: q.reachL.y, z: q.reachL.v} : null} as unknown as Pose, t + k / 5, 0.2) }
+    for (let k = 0; k < 6; k++) { f.updateMatrixWorld(true); pose(f, {...q, cycle: q.cycle ? {...q.cycle, size: 1} : null, sit: !!q.sit, reach: q.reachR ? {x: -q.reachR.u, y: q.reachR.y, z: q.reachR.v} : null, reachL: q.reachL ? {x: -q.reachL.u, y: q.reachL.y, z: q.reachL.v} : null} as unknown as Pose, t + k / 5, 0.2) }
     const H = humanOf(f as never)!, r = H.rig!; f.updateMatrixWorld(true); readRig(r); const k = r.A.k, up = r.j.head.p.clone().sub(r.j.neck_01.p).normalize()
+    if (!Number.isFinite(r.j.head.p.x)) throw new Error(`${who} has no place in the world: a broken body passes every other question here`)
     const at = (n: number) => { const p = r.j.head.p.clone().addScaledVector(up, n * k); H.model!.localToWorld(p); return {u: -p.x, y: p.y, v: p.z} }
     return {who, crown: at(0.17), chin: at(-0.01), to: a.face} })
 }

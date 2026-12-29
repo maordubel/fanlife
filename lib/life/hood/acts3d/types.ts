@@ -24,12 +24,13 @@ import type {WindScene} from './wind'
 import type {LiftScene} from './lift'
 import type {PapersScene} from './papers'
 import type {FoggedScene} from './fogged'
+import type {ColoursScene} from './colours'
 
 export type L3 = {u: number; y: number; v: number}
 export type Stars = 0 | 1 | 2 | 3
 export type Kind = 'kick' | 'carry' | 'run' | 'rope' | 'chant' | 'spray' | 'frisk' | 'sneak' | 'convoy' | 'march' | 'wake' | 'cloth' | 'mosaic' | 'press' | 'capo' | 'stall' | 'swap' | 'toss' | 'paw' | 'hand' | 'cab' | 'mark' | 'up' | 'ride' | 'bus' | 'rally' | 'caps' | 'moves' | 'roof' | PlugKind
 /** the acts entered as one file each (`plug.ts`) */
-export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'square' | 'aerial' | 'wind' | 'lift' | 'papers' | 'fogged'
+export type PlugKind = 'throng' | 'hush' | 'level' | 'turn' | 'panes' | 'face' | 'flight' | 'square' | 'aerial' | 'wind' | 'lift' | 'papers' | 'fogged' | 'colours'
 
 /** a body in the act's picture: where, which way (local yaw: 0 faces +v, positive turns toward -u), and how */
 export type ArenaPose = {speed?: number; gesture?: 'kick' | 'cheer' | 'lift' | 'hold' | 'point' | 'wave' | null; celebrate?: boolean; carry?: boolean; effort?: number; joy?: number; lean?: number; lookDown?: number; crouch?: number; knees?: boolean; panting?: boolean; scarfUp?: boolean
@@ -130,7 +131,7 @@ export type RallyScene = {k: 'rally'; ball: L3; due: {u: number; k: number; mine
 export type CapsScene = {k: 'caps'; caps: readonly {u: number; v: number; yaw: number; mine: boolean; out: boolean; counts: boolean}[]; left: [number, number]; ready: {u: number; v: number; mine: boolean} | null; line: {from: L3; a: number; len: number; p: number} | null; patches: readonly {k: 'sand' | 'wet'; u: number; v: number; r: number}[]; best: {u: number; v: number; mine: boolean; gap: number} | null; look: boolean; score: [number, number]}
 /** the give and go (moves.ts) */
 export type MovesScene = {k: 'moves'; /** on the neighbourhood court itself: its own goal, lines and fence, nothing of the yard's */ court?: true; ball: L3; path: readonly L3[]; spot: {u: number; v: number; k: number} | null; mine: boolean; left: number; goalV: number; postU: number; net: {u: number; y: number; k: number} | null}
-export type ArenaScene = FoggedScene | PapersScene | LiftScene | WindScene | SquareScene | AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
+export type ArenaScene = ColoursScene | FoggedScene | PapersScene | LiftScene | WindScene | SquareScene | AerialScene | FlightScene | ThrongScene | HushScene | LevelScene | TurnScene | PanesScene | FaceScene | RallyScene | CapsScene | MovesScene | RoofScene | UpScene | RideScene | BusScene | HandScene | CabScene | MarkScene | StallScene | SwapScene | TossScene | PawScene | ClothScene | MosaicScene | PressScene | CapoScene | SneakScene | ConvoyScene | MarchScene | WakeScene | FriskScene | KickScene | CarryScene | RunScene | RopeScene | ChantScene | SprayScene
 
 export type ArenaFrame = {
   act: ActId
@@ -165,7 +166,9 @@ export type Anchor = {x: number; z: number; /** world yaw of local +v (atan2(dx,
 export type Touch3 = {k: 'down' | 'move' | 'up'; p: Pt; t: number; aim: L3 | null; /** the glass, width over height */ aspect?: number; /** which finger (two thumbs: wake.ts) */ id?: number}
 
 /** one physical act played in the street */
-export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number}
+export type Act3dState = {act: ActId; kind: Kind; t: number; done: boolean; lv: number; limit: number; assist: boolean; fx: ArenaFx[]; seed: number
+  /** the word the shell calls out over the glass, and once more at the end (ActWorld.tsx reads it on every act): no act keeps anything else under this name */
+  call?: ActCall | null}
 export type Act3dDef<S extends Act3dState = Act3dState> = {
   kind: Kind
   start(o: {act: ActId; seed: number; level: number; mode?: string; v?: string; /** false: the sea is not a run away in this town */ coast?: boolean; /** another go, how often he has done this job, the best he ever did at it (plug.ts → record), and less motion */ again?: boolean; times?: number; best?: number; still?: boolean}): S
