@@ -28,6 +28,15 @@
    "h": 720
   },
   {
+   "name": "hartov-cats",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-65,z:-1735.8,heading:Math.PI})",
+   "wait": 15000,
+   "ui": false,
+   "w": 1280,
+   "h": 720
+  },
+  {
    "name": "hartov-door",
    "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
    "js": "({x:-60.6,z:-1737.2,heading:Math.PI})",

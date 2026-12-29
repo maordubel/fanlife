@@ -272,21 +272,27 @@ if A.look:
     c = bpy.data.cameras.new('c'); c.lens = lens; q = bpy.data.objects.new('c', c); q.location = at; q.rotation_euler = [math.radians(v) for v in turn]; sc.collection.objects.link(q); sc.camera = q
     L = bpy.data.lights.new('sun', 'SUN'); L.energy = 2.6; L.angle = .02; k = bpy.data.objects.new('sun', L); k.rotation_euler = (math.radians(-32), math.radians(14), 0); sc.collection.objects.link(k)
     sc.render.resolution_x, sc.render.resolution_y = 1120, 760; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.render.filepath = f'{A.out}/look{A.look}.png'; bpy.ops.render.render(write_still=True); sys.exit()
-def bake(o, name, kind, samples, px, **kw):
+def bake(o, name, kind, samples, px, onto=None, **kw):
     sc.cycles.samples = samples
-    im = bpy.data.images.new(name, px, px, float_buffer=False); im.colorspace_settings.name = 'sRGB'
+    im = onto or bpy.data.images.new(name, px, px, float_buffer=False); im.colorspace_settings.name = 'sRGB'
     for m in o.data.materials: n = m.node_tree.nodes; t = n.get('bake') or n.new('ShaderNodeTexImage'); t.name = 'bake'; t.image = im; n.active = t
-    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.bake(type=kind, margin=3, **kw); im.filepath_raw = f'{A.out}/{name}.png'; im.file_format = 'PNG'; im.save()
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.bake(type=kind, margin=3, use_clear=onto is None, **kw); im.filepath_raw = f'{A.out}/{name}.png'; im.file_format = 'PNG'; im.save(); return im
 import time; t0 = time.time(); tell = lambda w: print(w, round(time.time() - t0), 's', flush=True)
 for o in (court, street, office): unwrap(o); tell('unwrapped ' + o.name)
-sc.world.light_settings.distance = 4.
-street.location.y = 60; rail.hide_render = green.hide_render = sign.hide_render = True
-for o, px in ((court, A.px), (street, A.px // 2)): bake(o, o.name + '-colour', 'DIFFUSE', 4, px, pass_filter={'COLOR'}); bake(o, o.name + '-ao', 'AO', A.samples, px); tell('baked ' + o.name)
-bake(office, 'office', 'COMBINED', 96, 768); tell('baked office')
-street.location.y = 0
+# what came later is baked apart, so its shade is not on the wall in the years before it
 bpy.ops.object.select_all(action='DESELECT'); court.select_set(True); bpy.context.view_layer.objects.active = court; nw = court.data.attributes['now'].data; pick = [nw[i].value > 0 for i in range(len(nw))]
 court.data.polygons.foreach_set('select', pick); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.object.mode_set(mode='OBJECT'); court.data.polygons.foreach_set('select', pick); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT')
 now = next(o for o in sc.objects if o.name.startswith('court.')); now.name = 'now'
+sc.world.light_settings.distance = 4.
+street.location.y = 60; rail.hide_render = green.hide_render = sign.hide_render = True
+for o, px, late in ((court, A.px, now), (street, A.px // 2, None)):
+    for kind, n, kw in (('DIFFUSE', 4, dict(pass_filter={'COLOR'})), ('AO', A.samples, {})):
+        name = o.name + ('-ao' if kind == 'AO' else '-colour'); now.hide_render = True; im = bake(o, name, kind, n, px, **kw)
+        if late: now.hide_render = False; bake(late, name, kind, n, px, onto=im, **kw)
+    tell('baked ' + o.name)
+now.hide_render = True
+bake(office, 'office', 'COMBINED', 96, 768); tell('baked office')
+street.location.y = 0
 for o in (court, street, now, office):
     keep = bpy.data.materials.new('hartov-' + o.name); o.data.materials.clear(); o.data.materials.append(keep)
     for a in ('tex', 'now'): o.data.attributes.remove(o.data.attributes[a])

@@ -79,6 +79,11 @@ function frontMaterial(): THREE.MeshLambertMaterial {
   return m
 }
 
+const UNMEASURED = 12
+/** a building's height: the map gives 12 m to every one nobody measured, and a shed of that height is a tower on a lawn
+ *  (29.12.2026): what is no bigger than a room is one storey */
+export const wideHeight = (h: number, area: number) => h === UNMEASURED && Math.abs(area) < 25 ? 3 : Math.max(3, h)
+
 export type WideDress = {/** the hour: how much of the lamps is on, 0 … 1 */ setEvening(lit: number): void; /** QA: what was stood up */ probe(): {buildings: number; triangles: number; ground: number} | null; dispose(): void}
 
 type Ctx = {group: THREE.Group; district: District; lite: boolean; banned: (hex: string) => boolean; /** ms after the street opens before the work starts (default: at once, in idle time) */ delay?: number
@@ -163,11 +168,6 @@ export function dressWideCity(x: Ctx): WideDress & {/** resolves once the city s
 /** stand the city up now (exported for the budget test; the street goes through `dressWideCity`) */
 export function standWide(x: Ctx, c: WideCity) { return drain(standWideSteps(x, c)) }
 
-/** a building's height: the map gives 12 m to every one nobody measured, and a shed of that height is a tower on a lawn
- *  (two of them stood before Bloomfield, 29.12.2026): what is no bigger than a room is one storey */
-export const wideHeight = (h: number, area: number) => h === UNMEASURED && Math.abs(area) < 25 ? 3 : Math.max(3, h)
-const UNMEASURED = 12
-
 /** the same, as steps for the idle-time runner: it yields between small batches of footprints and ground pieces */
 export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number}, void> {
   const B = x.district.bounds, R = WIDE_REACH
@@ -186,6 +186,8 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
     if (covers.some(k => Math.hypot(cx / n - k.x, cz / n - k.z) < k.r)) continue // a real scan stands there (look/scans.ts)
     // the club's own ground is built whole in the street: the far city's grey block of it would stand in front of its piers
     if (wall && (inPoly(wall, {x: cx / n, z: cz / n}) || Array.from({length: n}, (_, k) => ({x: b.p[k * 2]!, z: b.p[k * 2 + 1]!})).some(q => inPoly(wall, q)))) continue
+    // a shed inside the district, where he walks: the street has its own, and this would be a blank grey box on a lawn
+    if (d === 0 && b.h === UNMEASURED && Math.abs(signedArea(b.p)) < 25) continue
     pick.push({i, score: d / (1 + b.h / 18), n})
   }
   yield

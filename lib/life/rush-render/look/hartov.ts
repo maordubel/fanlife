@@ -40,7 +40,7 @@ export function createHartov(x: {parent: THREE.Group; court: WorksCourt; h: numb
   const cats = createCourtCats({parent: G, court: c, year: x.year, lite: x.lite, keep: x.keep})
   // in the evening the court's lamps are on: its own colours, a little of them, without the day. The office (a man in the shade at
   // his screen, behind the window left of the door) has its own lamp all day
-  const glow = () => { for (const m of own) m.emissiveIntensity = 0.34 * lit; work?.color.setScalar(0.7 + 0.3 * lit) }
+  const glow = () => { for (const m of own) m.emissiveIntensity = 0.18 * lit; work?.color.setScalar(0.7 + 0.3 * lit) }
   const picture = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${DIR}${n}${x.lite ? '-m' : ''}.webp`); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = x.lite ? 4 : 8; return t }
   async function load() {
     const [g, court, street, sign, cutout, office] = await Promise.all([new GLTFLoader().loadAsync(DIR + 'court.glb'), picture('court'), picture('street'), picture(board), picture('cutout'), picture('office')])
