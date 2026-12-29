@@ -39,7 +39,7 @@ describe('a face in half floats', () => {
     raw[4] = 0.5 // three fills it after it has made it
     const data = (t.image as unknown as {data: Uint16Array | null}).data!
     expect(data).toBeInstanceOf(Uint16Array); expect(back(data[4]!)).toBe(0.5); expect(t.type).toBe(THREE.HalfFloatType)
-    t.onUpdate?.(t as never)
+    const sent = t.onUpdate as unknown as (x: THREE.Texture) => void; sent(t)
     expect((t.image as unknown as {data: unknown}).data).toBeNull()
   })
   it('leaves every other array of pictures as it is', () => {
