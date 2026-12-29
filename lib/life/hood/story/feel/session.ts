@@ -203,10 +203,16 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}
 }
 
+/** a night he only heard: by the radio at home or in the street. A day that begins at the family table and goes on to the ground is a match he saw */
+export function heardIt(m: Pick<Mission, 'id' | 'place' | 'approaches'>, flags: StoryPlay['state']['flags']): boolean {
+  const way = m.approaches.find(a => a.id === flags[`story:how:${m.id}`])
+  return (m.place === 'home' && !way?.steps.some(s => s.do === 'reach' && s.at === 'ground')) || !!way?.stays || witnessOf(flags, m.id) === 'heard-outside'
+}
+
 export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in goes on, and so does his day in it (next-up.ts) */ stays?: boolean; cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
   const {play, mission: m} = o, notes: FeelNote[] = [], cards: Beat[] = []
   // (as old as he was that night, though the year has turned since; and in the crowd's picture only when he was in the crowd: he had sat at home by the radio, 29.12.2026)
-  const year = o.events.find(e => e.k === 'bridge'), age = year?.k === 'bridge' ? year.from : play.state.age, how = play.state.flags[`story:how:${m.id}`], heard = m.place === 'home' || !!m.approaches.find(a => a.id === how)?.stays || witnessOf(play.state.flags, m.id) === 'heard-outside'
+  const year = o.events.find(e => e.k === 'bridge'), age = year?.k === 'bridge' ? year.from : play.state.age, heard = heardIt(m, play.state.flags)
   for (const b of o.cards) {
     if (b.k === 'stage-end') cards.push({k: 'recap', stage: b.stage})
     cards.push(b)

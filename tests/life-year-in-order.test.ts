@@ -4,7 +4,8 @@ import {watchForNight} from '@/lib/life/watch/resolve'
 import {accept, ahead, endDay, newLife, nextChapter, nextMissions, resolve, visitNow, waits, yearHolds} from '@/lib/life/hood/story/director'
 import {OF_A_YEAR} from '@/lib/life/hood/story/order'
 import {beatsAfter} from '@/lib/life/hood/story/play'
-import {missionById} from '@/lib/life/hood/story'
+import {heardIt} from '@/lib/life/hood/story/feel/session'
+import {MISSIONS, missionById} from '@/lib/life/hood/story'
 import {OF_THE_DAY, setWorker, workerFor} from '@/lib/life/hood/story/drama/worker'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
 import {MATCHDAY, type StoryState} from '@/lib/life/hood/story/types'
@@ -41,6 +42,11 @@ describe('LIFE · a year is lived before it turns (rule life-a-year-is-lived)', 
       const {out, how} = upTo(id), list = beatsAfter({mission: missionById(id)!, approach: how, events: out.events, delta: {money: 0, rep: 0, bonds: {}, kept: []} as never, state: out.state, night: null, canWatch: false}), c = list.find(b => b.k === 'chapter')
       if (c?.k === 'chapter') expect(c.next, id).toBe(visitNow(out.state) ? null : nextChapter(out.state)?.id ?? null)
     }
+  })
+  it('the paper says "you heard it" only of a night he did not go to', () => {
+    const went = (id: string, how: string) => !heardIt(missionById(id)!, {[`story:how:${id}`]: how})
+    expect(went('first-noise', 'kiosk-first')).toBe(false); expect(went('sunday-table', 'three-seats')).toBe(true); expect(went('sunday-table', 'dads-pace')).toBe(true); expect(went('sunday-table', 'the-flask')).toBe(false)
+    for (const m of MISSIONS.filter(x => x.kind === 'main' && x.day === 'matchday')) for (const a of m.approaches) if (!a.stays && a.steps.some(s => s.do === 'reach' && s.at === 'ground')) expect(went(m.id, a.id), `${m.id}/${a.id}`).toBe(true)
   })
   it('no film is offered before what it tells has happened', () => {
     for (const club of ['hapoel-tel-aviv', 'panathinaikos']) for (const on of ['1984-10-20', '1986-12-06', '1990-05-26']) { const w = watchForNight(club, {factId: 'none', on}); if (w?.ourFilm) expect(w.ourFilm.matchDates.every(d => d <= on), `${club} ${on}`).toBe(true) }

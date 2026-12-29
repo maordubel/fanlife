@@ -106,8 +106,6 @@ export function packetPrint(club: {a: string; b: string}, name: string): THREE.C
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 
-/** a small old snapshot, faded brown, with a white edge: a father and his boy from behind on the terrace steps, the pitch and the
- *  lights before them. Nobody's face, nobody's colours, no date */
 /** the face of the family's transistor, after the owner's own drawing of it (public/life/worker/universal/propRadio.webp): black, a field of small round holes, and a tall window
  *  with a white needle on a scale and one red line. The lowest strip is plain white: the parts that carry only their own colour read there */
 export const RADIO_FACE = {w: 512, h: 344, strip: 24} as const
@@ -124,6 +122,8 @@ export function radioPrint(): THREE.CanvasTexture {
   g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + w * 0.6, Y); g.lineTo(X + w * 0.2, Y + h); g.lineTo(X, Y + h); g.fill()
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
+/** a small old snapshot, faded brown, with a white edge: a father and his boy from behind on the terrace steps, the pitch and the
+ *  lights before them. Nobody's face, nobody's colours, no date */
 export function photoPrint(): THREE.CanvasTexture {
   const W = 420, H = 300, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d')!
   g.fillStyle = '#f4efe2'; g.fillRect(0, 0, W, H); g.save(); g.beginPath(); g.rect(20, 18, W - 40, H - 50); g.clip()

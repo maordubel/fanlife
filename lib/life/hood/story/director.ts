@@ -68,7 +68,7 @@ const STATIONS: readonly Mission[] = MISSIONS.filter(isStation)
 const nextStation = (state: StoryState): Mission | undefined => STATIONS.find(m => !state.done.includes(m.id) && holds(state, m.needs) && state.age <= (m.until ?? Infinity))
 
 /** a small thing of this very year he has not lived yet, in the order it is written (order.ts → OF_A_YEAR): the year does not turn before it */
-export const yearHolds = (state: StoryState): Mission | undefined => OF_A_YEAR.map(id => BY_ID.get(id)).find(m => !!m && m.age === state.age && !state.done.includes(m.id) && holds(state, m.needs))
+export const yearHolds = (state: StoryState): Mission | undefined => OF_A_YEAR.map(id => BY_ID.get(id)).find(m => !!m && m.age === state.age && !state.done.includes(m.id) && holds(state, m.needs) && !expired(state, m))
 
 /** the age the life moves on to: the youngest of the next main chapter, the next shared chapter and the next night of his club not yet lived (null: nothing ahead) */
 export function nextAge(state: StoryState): number | null {

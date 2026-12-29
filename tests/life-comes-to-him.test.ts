@@ -25,6 +25,8 @@ describe('they come to him (rule life-one-yes)', () => {
     const p = roundTheCorner(all, {x: 0, z: 0, heading: 0})!
     expect(p.z).toBeLessThan(-5)
     expect(roundTheCorner(() => false, {x: 0, z: 0, heading: 0})).toBeNull()
+    // nothing opens behind him: asked a second time, they come from wherever the street does
+    const ahead = (_x: number, z: number) => z > 1 || Math.hypot(_x, z) < 0.5; expect(roundTheCorner(ahead, {x: 0, z: 0, heading: 0})).toBeNull(); expect(roundTheCorner(ahead, {x: 0, z: 0, heading: 0}, true)).not.toBeNull()
   })
   it('comes once for each thing, never over a mission, and not before he has had a moment of his own', () => {
     const o = {free: true, plan: null, giver: 'dad', mission: 'open-radio', came: new Set<string>(), idle: COMES.rest}

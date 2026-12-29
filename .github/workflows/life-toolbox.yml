@@ -31,7 +31,8 @@ jobs:
           mv "$RUNNER_TEMP/ACE-Step-1.5-$ACE_COMMIT" "$RUNNER_TEMP/ace"
           pip install --quiet torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet 'transformers>=4.51.0,<4.58.0' 'diffusers>=0.37.0' 'scipy' 'soundfile' 'loguru' 'einops' 'accelerate>=1.12.0' 'diskcache' 'numba>=0.63.1' 'vector-quantize-pytorch>=1.27.15' 'torchcodec>=0.9.1' 'torchao>=0.16.0,<0.17.0' toml 'peft>=0.18.0' lightning lycoris-lora matplotlib requests psutil 'gradio==6.2.0'
-      - run: python scripts/life/composer/compose.py "$RUNNER_TEMP/ace" "$RUNNER_TEMP/out" "${{ inputs.cues }}"
+      - run: python scripts/life/composer/compose.py "$RUNNER_TEMP/ace" "$RUNNER_TEMP/out" "$CUES"
+        env: {CUES: "${{ inputs.cues }}"}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: life-composer, path: '${{ runner.temp }}/out/*.*', retention-days: 14, if-no-files-found: warn}

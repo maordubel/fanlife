@@ -24,9 +24,9 @@ const folded = (w: number, h: number, a: string, b: string, n: number): G => pai
 /** the family's transistor (owner's drawing, propRadio): the face is a picture on its two broad sides, the case, the two milled wheels on its edge and the telescopic aerial are bodies */
 export const transistor = (): G => {
   const plain = (g: G): G => { const uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, 0.5, 0.02); return g }
-  const face = (back: boolean): G => { const g = new THREE.PlaneGeometry(0.19, 0.117), uv = g.attributes.uv as THREE.BufferAttribute, lo = RADIO_FACE.strip / RADIO_FACE.h; for (let i = 0; i < uv.count; i++) uv.setY(i, lo + uv.getY(i) * (1 - lo)); return back ? g.rotateY(Math.PI).translate(0, 0, -0.0265) : g.translate(0, 0, 0.0265) }
+  const face = (back: boolean): G => { const g = new THREE.PlaneGeometry(0.19, 0.117), uv = g.attributes.uv as THREE.BufferAttribute, lo = RADIO_FACE.strip / RADIO_FACE.h; for (let i = 0; i < uv.count; i++) uv.setY(i, lo + uv.getY(i) * (1 - lo)); return back ? g.rotateY(Math.PI).translate(0, 0, -0.0335) : g.translate(0, 0, 0.0335) }
   const up = (g: G) => plain(g).rotateZ(0.27).translate(-0.082, 0.07, -0.012)
-  return paintedParts([[plain(new RoundedBoxGeometry(0.2, 0.125, 0.052, 2, 0.009)), '#26272a'], [face(false), '#ffffff'], [face(true), '#ffffff'],
+  return paintedParts([[plain(new RoundedBoxGeometry(0.2, 0.125, 0.066, 2, 0.009)), '#26272a'], [face(false), '#ffffff'], [face(true), '#ffffff'],
     ...[0.032, -0.03].map(y => [plain(rod(0.0155, 0.0155, 0.013, 0.1045, y, 0, 18)), '#3c3d41'] as const), ...[0.032, -0.03].map(y => [plain(rod(0.011, 0.011, 0.0145, 0.1045, y, 0, 18)), '#8b8d92'] as const),
     [plain(box(0.018, 0.01, 0.016, -0.084, 0.0665, -0.012)), '#8b8d92'], [up(rod(0.0036, 0.0036, 0.075, 0.037)), '#b9bcc2'], [up(rod(0.0027, 0.0027, 0.07, 0.109)), '#c8ccd2'], [up(rod(0.0019, 0.0019, 0.055, 0.171)), '#d6d9de'], [up(new THREE.SphereGeometry(0.0052, 10, 8).translate(0.2, 0, 0)), '#d6d9de']])
 }
