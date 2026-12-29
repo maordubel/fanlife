@@ -35,7 +35,7 @@ export type ColdDeps = {
   /** sends one picture up again, cut for this device */ send: (t: THREE.Texture) => void
   /** the renderer's own book of what it holds is told */ forget: (t: THREE.Texture, wornBy: readonly THREE.Material[]) => void
 }
-export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
+export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** how large this thing is seen from this very lens: its pictures are asked for at that size, before anybody sends them */ want(o: THREE.Mesh): void; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
   const reach: {-readonly [K in keyof typeof COLD]: number} = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
@@ -177,6 +177,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     },
     tighten() { if (!d.wide) Object.assign(reach, TIGHT) },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
+    want(o) { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()) },
     isCold: t => cold.has(t),
     near(o, within) { const s = where(o), me = d.me(); return !s || Math.hypot(s.center.x - me.x, s.center.z - me.z) - s.radius < within },
     reset() { round = null; seen.clear(); cold.clear(); waiting.clear(); bones.clear() },

@@ -3336,7 +3336,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       const jump = !laidOnce || laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7
       laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion)
       if (jump) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
-        if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return } }
+        if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return }
+        // (few enough for this very frame: at the size they are seen too, never whole on first use)
+        for (const t of due) { uploaded.delete(t); upload(t) } }
     }
     if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
@@ -3604,10 +3606,11 @@ export function createStage(o: {/** the whole street is too much for this comput
     await lay.lay(null, () => run !== restRun); if (run !== restRun) return; resting = false; laidEnd = performance.now(); renderer.shadowMap.needsUpdate = true; composer.render() }
   /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow computer it had not come to them yet */
   const lensOwes = (): THREE.Texture[] => { const f = new THREE.Frustum(), ts: THREE.Texture[] = []; cam.updateMatrixWorld(); f.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
-    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return; for (const x of ([] as THREE.Material[]).concat(m.material)) texOf(x, ts) })
+    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return; const own: THREE.Texture[] = []; for (const x of ([] as THREE.Material[]).concat(m.material)) texOf(x, own); if (own.some(t => !onCard(t))) { ts.push(...own); cold?.want(m) } })
     return [...new Set(ts)].filter(t => !onCard(t)) }
-  /** the pictures of a computer's cut, so much a frame */
-  const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
+  /** the pictures of a computer's cut, so much a frame, and each as large as this lens sees it: sent whole, and made smaller seconds
+   *  later, they stood on the card beside everything else (393 MB where the street asks for 330, 29.12.2026) */
+  const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => stream.due(t)
   const sendCut = async (due: readonly THREE.Texture[]): Promise<void> => { const run = layRun = ++restRun; resting = true; let sent = 0
     for (const t of due) { if (run !== restRun) return; const w = whole(t); if (sent && sent + w > DESK_BREATH) { await nextFrame(); sent = 0 } uploaded.delete(t); if (upload(t)) sent += w }
     if (run === restRun) { resting = false; laidEnd = performance.now() } }

@@ -30,6 +30,8 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
   })
   it('a card lost while a cut is being laid is rebuilt in portions, not in one frame', () => {
     const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    // a computer's cut asks how large each picture is seen before it is sent, and weighs what will really go (393 MB on the card where 380 is the limit)
+    { const owes = src.slice(src.indexOf('const lensOwes ='), src.indexOf('const sendCut = async')); expect(owes).toContain('cold?.want(m)'); expect(owes).toContain('stream.due(t)') }
     for (const lays of ['const layNow = async', 'const sendCut = async']) expect(src.slice(src.indexOf(lays)).split('\n')[0], lays).toMatch(/const run = layRun = \+\+restRun; resting = true/)
     // … and lost a second time while the street is coming back (his phone lost it three times in one sitting, report 20261229105556)
     expect(src).toMatch(/void comeBack\(layRun = \+\+restRun\)/); expect(src).toMatch(/const run = \+\+restRun; if \(!on\) layRun = run/)

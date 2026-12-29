@@ -58,6 +58,8 @@ describe('what the card puts down (rule life-phone-card)', () => {
     const k = coldKeeper({scene, cam, me: () => ({x: 0, z: 0}), pictures: (m, out) => { out.push((m as THREE.MeshStandardMaterial).map!) }, onCard: () => false, send: () => undefined, forget: () => undefined, ask: (t, w, far, span) => got.set(t, {w, far, span})})
     k.look(0)
     const b = got.get((benches.material as THREE.MeshStandardMaterial).map!)!, p = got.get((man.material as THREE.MeshStandardMaterial).map!)!
+    // (a cut of the lens asks for one thing by itself, and at the same size: its picture is never sent whole first, 29.12.2026)
+    const all = got.get((man.material as THREE.MeshStandardMaterial).map!)!; got.clear(); k.want(man); expect(got.get((man.material as THREE.MeshStandardMaterial).map!)).toEqual(all); expect(got.size).toBe(1); k.look(1)
     expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(3)
   })
   it('a body nobody sees any more puts down the sheet of its bones, and one that is seen keeps it', () => {
