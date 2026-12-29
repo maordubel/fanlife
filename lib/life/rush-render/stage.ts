@@ -3652,7 +3652,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (on && light && !resting && !gpuHurt()) { resting = lightRest = true; composer.setSize(32, 32); return Promise.resolve() }
     if (!on && lightRest) { lightRest = false; applyScale(); resting = false; return null }
     lightRest = false
-    if (on) { resting = true; lostRest = false; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
+    if (on) { resting = true; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); lostRest = false; return Promise.resolve() }
     return (async () => {
       await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
       await comeBack(run)
