@@ -62,6 +62,14 @@ describe('what the card puts down (rule life-phone-card)', () => {
     const all = got.get((man.material as THREE.MeshStandardMaterial).map!)!; got.clear(); k.want(man); expect(got.get((man.material as THREE.MeshStandardMaterial).map!)).toEqual(all); expect(got.size).toBe(1); k.look(1)
     expect(b.w).toBeCloseTo(2, 1); expect(b.far).toBeCloseTo(29, 1); expect(p.far).toBeCloseTo(40, 1); expect(p.w).toBe(3)
   })
+  it('out of a film into his own street: the other place is put down at once, and nothing of the new one goes up in that breath', () => {
+    const s = street(6), t = s.stand(0, 0, COLD.rest * 3); expect(s.card.has(s.map(0))).toBe(true); expect(s.card.has(s.map(5))).toBe(false)
+    s.me.z = 500; s.cam.position.set(0, 2, 480); s.cam.lookAt(0, 2, 520); const sent = s.log.sent
+    s.keeper.tidy(t + 0.1, 0, true)
+    expect(s.card.has(s.map(0))).toBe(false); expect(s.log.sent).toBe(sent); expect(s.keeper.due()).toContain(s.map(5))
+    // and it has what it shows the moment the street goes on
+    s.keeper.frame(t + 0.2); expect(s.card.has(s.map(5))).toBe(true)
+  })
   it('a body nobody sees any more puts down the sheet of its bones, and one that is seen keeps it', () => {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), body = () => { const m = new THREE.SkinnedMesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial()), b = new THREE.Bone(); m.add(b); m.bind(new THREE.Skeleton([b])); m.frustumCulled = false; m.skeleton.computeBoneTexture(); scene.add(m); return m }
     const near = body(), gone = body(), hidden = body(); scene.updateMatrixWorld(true); hidden.visible = false

@@ -3333,9 +3333,13 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // a computer too: the cut out of the opening film handed over 50 MB in one frame (29.12.2026). The picture before it stays the few frames it takes
     if (!picCap && cold && warmOn && !warming && !resting) {
-      const jump = !laidOnce || laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7
+      const far = laidOnce ? laidAt.distanceToSquared(cam.position) : 0, jump = !laidOnce || far > 400 || laidTurn.angleTo(cam.quaternion) > 0.7
       laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion)
-      if (jump) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
+      // (out of a film and into his own street: what the other place left on the card is given back first, it stayed there most of a minute)
+      if (far > 14400 && !view.film) cold.tidy(performance.now() / 1000, 0, true)
+      // (a lens that only glides, somebody he turns to: what the street's round is about to wake in one frame is counted too)
+      let wakes = 0; if (!jump) for (const t of cold.due()) if (!uploaded.has(t)) wakes += stream.due(t)
+      if (jump || wakes > DESK_BREATH) { let n = 0; const due = lensOwes(); for (const t of due) n += whole(t)
         if (n > DESK_BREATH) { if (view.film?.wait) view.film.wait.on = true; if (view.arena?.hold) view.arena.hold.on = true; void sendCut(due); return }
         // (few enough for this very frame: at the size they are seen too, never whole on first use)
         for (const t of due) { uploaded.delete(t); upload(t) } }
@@ -3663,7 +3667,11 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   keep({dispose: () => { restRun = -1e9 }})
   /** a person dressed since the last frame is drawn in this one (never hidden for it), so his pictures go up cut before it */
-  const cutPeople = () => { if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) sendUnder(r, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }) }
+  const cutPeople = () => { if (warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) {
+    if (picCap) { sendUnder(r, uploaded, t => { try { stream.put(t) } catch { /* drawn on first use instead */ } }); continue }
+    // (a computer: somebody who has just come is asked for at the size he is seen; what the street put down stays down until it wakes it)
+    const fresh: THREE.Texture[] = []; sendUnder(r, uploaded, t => { if (cold?.isCold(t)) uploaded.delete(t); else if (!onCard(t)) fresh.push(t) })
+    if (fresh.length) { r.traverse(o => { const m = o as THREE.Mesh; if (m.material && m.geometry) cold?.want(m) }); for (const t of fresh) try { stream.put(t) } catch { /* drawn on first use instead */ } } } }
   // what has been through it and stands on the camera: a real piece takes over from its stand-in only then (look/props.ts)
   const settled = new WeakSet<THREE.Material>()
   scene.userData.settled = ((m) => !warmOn || settled.has(m)) as Settled
