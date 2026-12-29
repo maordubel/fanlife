@@ -2666,6 +2666,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       try { if (storeRef.current?.getItem(ranKey) === build) return; storeRef.current?.setItem(ranKey, build) } catch { return }
       if (owner && !rehearsal) sendBox(ranReport(club.id, build, {...stageRef.current?.stats(), ...(handheld() ? {} : {gpu: cardName()})}, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
     }
+    // a street that is still not open after a minute says so by itself: a computer that never opened left no trace, because a page
+    // the player closes is not a page that was killed (29.12.2026)
+    const slow = window.setTimeout(() => { if (alive && !document.hidden && !warmRep.current) { box('still opening', held()); if (owner && !rehearsal) sendBox(boxReport(club.id, 'still opening after a minute', readBox(storeRef.current), {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]})) } }, 60_000)
     seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); howItRan(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
     // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
@@ -2701,7 +2704,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     }).catch(e => { if (alive) { failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
-    return () => { alive = false; window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
+    return () => { alive = false; window.clearTimeout(slow); window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
   }, [level, spec, club.skin, qualityEff, reducedStage, people, probe, prefsOn])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age

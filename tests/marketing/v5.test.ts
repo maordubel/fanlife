@@ -56,6 +56,21 @@ describe('social pictures v5 (owner, 29.12.2026): one thing to look at, and it i
     expect(isLoader('01/12 0:21 CLOCK 0 PTS Back to the UEFA Cup night against Porto. Whose header arrives in the 47th minute? Didier Agathe Henrik Larsson')).toBe(false)
   })
 
+  it('real names and real products keep their shape', async () => {
+    const {nameSize} = await import('../../scripts/marketing/kit/v4/scenes.mjs'), {fillWords} = await import('../../scripts/marketing/kit/v4/prerender.mjs')
+    expect(nameSize('Velež')).toBe(50)
+    expect(nameSize('Anorthosis')).toBeLessThan(45) // went out as "ANORTHOSI / S"
+    expect(fillWords('New in the shop: {name}.', {name: 'Mostar!'})).toBe('New in the shop: Mostar!')
+  })
+
+  it('only what is worn is worn to the match', async () => {
+    const {shopDare} = await templates()
+    expect(shopDare({title: 'Cup Winners! · Spun Polyester Lumbar Pillow', kind: 'more'})).toBe('The best seat in the house')
+    expect(shopDare({title: 'Red Or Dead · Hoodie', kind: 'more'})).toBe('Wear it to the next match')
+    expect(shopDare({title: 'Scarf Up · Mug', kind: 'more'})).toBe('Your club with every morning coffee')
+    expect(shopDare({title: 'Something new', kind: 'more'})).toBe('Tag the one who needs this')
+  })
+
   it('a live card becomes a full-height story on its own ground', async () => {
     // @ts-expect-error plain ESM shared by the tick and the GitHub backup
     const {tall} = await import('../../scripts/marketing/meta-publish.mjs')

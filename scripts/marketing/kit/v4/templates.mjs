@@ -632,6 +632,11 @@ const DARE = {'L-GATE': 'Bet you can’t do it first time', 'L-LIFE': 'Your club
   'L-CLUB': 'Tag the mate who goes with you', 'L-SALE': 'Gone when it’s gone', 'L-RUMBLE': 'Your five beat your mate’s five?', 'L-KITS': 'Which one did you wear?', 'L-YT': 'Send it to the one who was there', 'L-ALBUM': 'Got all of them? Prove it.', 'L-HUB': 'Tag the mate who supports the wrong club'}
 const SHOP_DARE = {framed: 'Put it where your mates can see it', poster: 'Put it where your mates can see it', canvas: 'Put it where your mates can see it', mug: 'Your club with every morning coffee',
   'kids-tee': 'Start them young', puzzle: 'A thousand pieces of your club', sticker: 'Stick it everywhere', 'phone-case': 'Your club in your pocket', tote: 'Carry your club everywhere'}
+/** the shop's random pick arrives without a kind, so its own name says what it is: a cushion is never "worn to the match" */
+const SHOP_WORDS = [[/kids|youth|toddler|baby/i, SHOP_DARE['kids-tee']], [/hoodie|shirt|\btee\b|sweat|jacket|jersey|\bcap\b|\bhat\b|beanie|scarf|socks?\b|tank|polo|shorts|joggers|sneakers|shoes/i, 'Wear it to the next match'],
+  [/pillow|cushion|blanket|\brug\b|duvet/i, 'The best seat in the house'], [/mug|cup of|tumbler|bottle|glass\b/i, SHOP_DARE.mug], [/poster|canvas|print\b|framed|tapestry|flag|clock/i, SHOP_DARE.poster], [/puzzle/i, SHOP_DARE.puzzle],
+  [/sticker|magnet/i, SHOP_DARE.sticker], [/phone|case\b/i, SHOP_DARE['phone-case']], [/tote|\bbag\b|backpack/i, SHOP_DARE.tote]]
+export const shopDare = d => { const [name, ...what] = String(d?.title || '').split(' · '); const says = what.length ? what.join(' ') : name; return SHOP_DARE[d?.kind] || SHOP_WORDS.find(([re]) => re.test(says))?.[1] || (d?.kind && d.kind !== 'more' ? DARE['L-SHOP'] : 'Tag the one who needs this') }
 /** the same dare under every post is wallpaper: the topics that run daily have several, and a post always keeps its own */
 const MORE = {
   'L-GATE': ['Bet you can’t do it first time', 'Your mate already tried', 'One go. No excuses.', 'Your dad would get this one'],
@@ -640,7 +645,7 @@ const MORE = {
   'L-DEBATE': ['Pick a side. No fence-sitting.', 'Friendships have ended over less', 'There is a wrong answer'],
   'L-YT': ['Send it to the one who was there', 'Press play. No skipping.'],
 }
-export const dareFor = (t, d) => d?.dare === '' ? '' : d?.dare || (t === 'L-SHOP' && SHOP_DARE[d?.kind]) || (t === 'T11-SPICY' && d?.shirtFor && 'Yours, or your dad’s?') || (t === 'L-FACT' && ({first: 'Tag whoever took you', years: 'One for him. One for you.'})[readFact(d?.fact).kind]) || (MORE[t] && pickOf(MORE[t], d?.fact || d?.question || d?.headline || d?.name || t)) || DARE[t] || ''
+export const dareFor = (t, d) => d?.dare === '' ? '' : d?.dare || (t === 'L-SHOP' && shopDare(d)) || (t === 'T11-SPICY' && d?.shirtFor && 'Yours, or your dad’s?') || (t === 'L-FACT' && ({first: 'Tag whoever took you', years: 'One for him. One for you.'})[readFact(d?.fact).kind]) || (MORE[t] && pickOf(MORE[t], d?.fact || d?.question || d?.headline || d?.name || t)) || DARE[t] || ''
 
 const MAP = {'L-GATE': gate, 'L-LIFE': life, 'L-LOADING': loading, 'L-LEGENDS': legends, 'L-FACT': fact, 'T10-NERDS': quiz, 'L-QUIZ': quiz, 'L-DEBATE': debate, 'T9-OTD': otd, 'T11-SPICY': spicy,
   'L-FILM': film, 'L-SLIDE': slide, 'L-NUMBERS': numbers, 'L-CARD': card, 'L-DUBID-SYSTEM': (d, o) => system(d, o, 'dubid'), 'L-OFFSIDES-SYSTEM': (d, o) => system(d, o, 'offsides'),

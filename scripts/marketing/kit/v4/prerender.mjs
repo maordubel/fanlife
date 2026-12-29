@@ -15,7 +15,7 @@ import {clubId, REPO as REPO_ROOT} from './assets.mjs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 
-export const V4_VERSION = '5.0'
+export const V4_VERSION = '5.2'
 /** the asset folders a picture is drawn from (kits, stickers, crests, the kit itself): when any of them changes on main,
  *  every pending picture in the window is drawn again (owner, 24.11.2026: always the newest files before publishing) */
 export const ASSET_DIRS = ['public/album', 'public/club-kits', 'public/crests', 'public/brand', 'scripts/marketing/kit']
@@ -170,7 +170,7 @@ async function youtube(ids, frame = 2) {
   }
   return null
 }
-export const fillWords = (s, w) => String(s ?? '').replace(/\{(product|name|price|title|percent|ends)\}/g, (m, k) => w[k] ?? m)
+export const fillWords = (s, w) => String(s ?? '').replace(/\{(product|name|price|title|percent|ends)\}/g, (m, k) => w[k] ?? m).replace(/([!?…])\.(?=\s|$)/g, '$1')
 /** campaigns waiting for a feature: released the first run after the feature's file is on main */
 /** the frame campaign also waits for real product mock-ups (the owner's rule: products are shown as the product, never
  *  as a drawing): art/shop/frame-xi-*.jpg, a real Printify mock-up of a personal print */
@@ -186,7 +186,7 @@ async function screenFor(page, kit, dir) {
     : name === 'LEGENDS MANAGER' || d.brand === 'legends' ? '/all-football/legends'
     : PLAN_SCREEN[kit.t] && (id || kit.t === 'L-MARKET') ? PLAN_SCREEN[kit.t](id) : null
   if (!route || d.noScreen || (kit.t === 'L-MARKET' && (d.image || d.photo))) return null
-  try { const f = path.join(dir, `screen-${route.replace(/\W+/g, '-')}.png`); writeFileSync(f, await capture(page, route, {play: kit.t !== 'L-CLUB' && kit.t !== 'L-MARKET'})); return f } catch { return null }
+  try { const f = path.join(dir, `screen-${route.replace(/\W+/g, '-')}.png`); writeFileSync(f, await capture(page, route, {play: kit.t !== 'L-CLUB' && kit.t !== 'L-MARKET', scroll: route === '/all-football/legends' ? 700 : 0})); return f } catch { return null }
 }
 
 async function main() {

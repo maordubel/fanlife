@@ -1,8 +1,8 @@
 /** What one frame may hand to a phone's graphics card, and what the card may hold (docs/rules/life-card-in-portions.md). Measured
  *  28.12.2026: the version that crashed handed over 22 programs and 39 MB of shapes in a frame; the repaired one 7 and 10.
- *  Lowered the same day (14 and 22 before), with the turn of the day measured as well.
+ *  Lowered the same day (22 before) with the turn of the day measured as well, and again on 29.12.2026 (14 before).
  *  These are lowered when a round makes the game lighter. They are never raised to let a round pass. */
-export const LIMITS = {programs: 14, shapes: 11e6, pictures: 16e6, /** things drawn in one frame */ draws: 900, /** megabytes of pictures held (look/stream.ts CARD) */ held: 190, /** and once the phone has taken the card away: less than before it fell */ heldAfter: 130, /** a frame with more draws than this is the street itself */ street: 150}
+export const LIMITS = {programs: 12, shapes: 11e6, pictures: 16e6, /** things drawn in one frame */ draws: 900, /** megabytes of pictures held (look/stream.ts CARD) */ held: 190, /** and once the phone has taken the card away: less than before it fell */ heldAfter: 130, /** a frame with more draws than this is the street itself */ street: 150}
 
 /** why this run is refused; empty: it may go up */
 export function judge(r, limits = LIMITS) {
@@ -20,3 +20,7 @@ export function judge(r, limits = LIMITS) {
   for (const e of r.errors) bad.push(`page error: ${e}`)
   return bad
 }
+
+/** The same for a computer on High (29.12.2026: it had never been opened by any check, and it sent 182 programs in one breath: the
+ *  opening film stood still for minutes). A computer may hold more; what one frame hands over is held just as short. Only go down */
+export const DESK = {...LIMITS, programs: 16, shapes: 12e6, pictures: 45e6, draws: 2200, held: 380}
