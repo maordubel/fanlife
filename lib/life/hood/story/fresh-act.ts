@@ -27,7 +27,7 @@ export const withRecent = (flags: Readonly<Record<string, unknown>>, act: string
  *  smaller fault, a phone that turns into coins is the bigger one. `*` stands for every mission with that ending. */
 export const NAMED: ReadonlySet<string> = new Set([
   'street-taxi/call-home', 'r-way-s3/the-phone', 'sunday-call/ring', 'pao-call-me/wait-call',
-  'ul07-dads-car/sit', 'ul07-dads-car/quiet', 'monday-colours/open', 'monday-colours/under', 'papers/round', '*-thing/radio', 'grounded/under-the-pillow', 'radio-check/listen', 'night-four-ways/the-radio', 'local-hta/radio',
+  'ul07-dads-car/sit', 'ul07-dads-car/quiet', 'monday-colours/open', 'monday-colours/under', 'their-saturday/radio-in-one-ear', 'their-saturday/go-to-theirs', 'papers/round', '*-thing/radio', 'grounded/under-the-pillow', 'radio-check/listen', 'night-four-ways/the-radio', 'local-hta/radio',
   '*-thing/flag', 'ul02-marker/banner',
   'the-road/the-fare', 'the-coach/the-tin', 'bio-away/the-fare', 'm10-rival-bus/cab', 'travel-last-rider/the-fund', 'r-way-s1/the-fund', 'r-comm-s1/the-tin',
   'missing-square/packets', 'too-dear/sell-the-album', 'dads-hero/read-both', 'street-the-name/the-margin', 'musician-paid-set/the-credit', 'curator-hanger/the-donor-note',
