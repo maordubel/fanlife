@@ -40,7 +40,7 @@ describe('LIFE · QA round, 30.11.2026: the bridge queue, the glass and the one 
     // on the glass the two are one sequence: the year opens as the walk ends, with no street between them
     expect(host).toMatch(/was\?\.startsWith\('walk-home'\) && shellRef\.current\.screen === 'playing'[^\n]*playBridgeRef\.current/)
     // one tap ends one film: the second tap, or a held Escape, never takes the film that has just opened
-    expect(host).toContain('performance.now() - filmFrom.current >= 500'); expect(host).toContain('onSkip={skipFilm}'); expect(host).toMatch(/if \(!e\.repeat\) skipFilm\(\)/)
+    expect(host).toContain('performance.now() - filmFrom.current < 500) return'); expect(host).toContain('onSkip={skipFilm}'); expect(host).toMatch(/if \(!e\.repeat\) skipFilm\(\)/)
     // nobody walks up to him with the new year's news before its film
     expect(host).toMatch(/const free = playing_ [^\n]*!bridgeQ\.current\.some\(q => q\.ages \|\| q\.id\.startsWith\('walk-home'\)\)/)
     // nor under the title of the act: they set off as it leaves, and a talk or a game he opens himself takes the glass from it

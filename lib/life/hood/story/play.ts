@@ -12,6 +12,7 @@
  *     the time card when the life moves on a year or more.
  * Nothing is done for him: every step is still his own walk or his own talk.
  */
+import {OPEN_SPOTS} from '../opening'
 import {lifeSeed, looseFound, looseOut, looseSpot} from '../packets'
 import {commitMatchday} from './matchday-card'
 import {hoodWay} from '../way'
@@ -129,7 +130,9 @@ export function stickerSpots(base: Level): {x: number; z: number}[] {
   out.push(along(ground, 1 / 3, 1), along(ground, 2 / 3, -1))
   // a club whose hood lacks a place still has six (the old spread along the street)
   for (let k = 0; out.length < 6; k++) out.push({x: (k % 2 ? 1 : -1) * kerb, z: Math.round(base.goal.z * (0.2 + 0.15 * k))})
-  return out.slice(0, 6)
+  // the place a life opens on is kept clear (opening.ts → OPEN_SPOTS): one that would lie at his feet, or in the lens behind him, lies up the street instead, on the pavement
+  const s = OPEN_SPOTS[h.city?.district.club ?? '']
+  return out.slice(0, 6).map(p => s && Math.hypot(p.x - s.x, p.z - s.z) < 9 ? {x: s.x + Math.sin(s.heading) * 17 + Math.cos(s.heading) * 5, z: s.z + Math.cos(s.heading) * 17 - Math.sin(s.heading) * 5} : p)
 }
 
 /** the one sticker that lies in the neighbourhood this week (packets.ts), as the level's own pickup; null once he has it */
