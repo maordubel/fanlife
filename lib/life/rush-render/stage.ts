@@ -939,7 +939,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // the player's own body and his father's must be loaded (a teenager preloads teen and father, never the boy)
   /** he is on the stand, or in the way in to it */
   let amongThem = false
-  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem, ground: (x, z) => groundAt(x, z)}) : null
+  const troupe: Troupe | null = level.hood && o.people !== 'classic' && charNow(heroBody(o.heroAge ?? spec.age).cast) && charNow('father') ? createTroupe({max: lite ? 8 : 16, lite, year: () => streetYear(), cloth: hx => clubCloth(hx, skin.p, c => bannedColour(c, skin)), expressive: pilotCity && !reduced, streetLight: !!districtOf(spec.skin), ownFaces: true, crowded: () => amongThem, ahead: o => aheadOf(o), ground: (x, z) => groundAt(x, z)}) : null
   if (troupe) scene.add(troupe.shadows)
   // the far bodies are a phone's (a desk keeps every person as he was drawn)
   if (troupe && lite) scene.add(troupe.far)
@@ -3258,7 +3258,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const under = th?.at ? stood.get(hero)?.y ?? hero.position.y : 0, over = under > 0.5 ? under : under * Math.min(1, Math.max(0, ((th?.at?.y ?? 0) - 0.2) / 0.4))
       shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
-    troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
+    aheadSum = 0; troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
     // where he got off, it waits on its stand until he is far from it
@@ -3575,6 +3575,13 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** pixels a metre fills on the glass at one metre */
   const perM = () => renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))
   let planAt = 0
+  /** a computer's bodies carry pictures of 1024, up to 44 MB each: they go up before they are seen, so much a frame (a phone has its own way: cutPeople, layNow) */
+  const AHEAD = 9e6; let aheadSum = 0
+  const weighs = (t: THREE.Texture) => { const im = t.image as {width?: number; height?: number} | undefined; return (im?.width ?? 0) * (im?.height ?? 0) * 4 }
+  const aheadOf = (o: THREE.Object3D): boolean => { if (picCap) return true
+    const ts: THREE.Texture[] = []; o.traverse(n => { for (const m of ([] as THREE.Material[]).concat((n as THREE.Mesh).material ?? [])) texOf(m, ts) })
+    for (const t of new Set(ts)) { if (uploaded.has(t)) continue; const w = weighs(t); if (aheadSum && aheadSum + w > AHEAD) return false; if (upload(t)) aheadSum += w }
+    return true }
   const upload = (t: THREE.Texture): boolean => {
     if (uploaded.has(t)) return false
     if (t.userData.size) { uploaded.add(t); try { return stream.put(t) } catch { return true } } // (look/painted.ts)
@@ -3795,8 +3802,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
       // (who stands near him and is not in the picture yet, his father at the end of the film: a body's pictures are 44 MB on a computer,
       // and they went up in the one frame that first drew him)
-      const them: THREE.Texture[] = []; for (const r of troupe?.roots() ?? []) if (Math.hypot(r.position.x - first.sim.x, r.position.z - first.sim.z) < ROUND) r.traverse(o => { for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material ?? [])) texOf(m, them) })
-      let sum = 0; for (const t of new Set(them)) { if (stop()) break; const im = t.image as {width?: number; height?: number} | undefined, w = (im?.width ?? 0) * (im?.height ?? 0) * 4; if (sum && sum + w > 9e6) { await nextFrame(); sum = 0 } if (upload(t)) sum += w }
+      for (const r of troupe?.roots() ?? []) if (Math.hypot(r.position.x - first.sim.x, r.position.z - first.sim.z) < ROUND) do { await nextFrame(); aheadSum = 0 } while (!stop() && !aheadOf(r))
       if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
     const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
