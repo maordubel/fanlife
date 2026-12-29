@@ -56,6 +56,7 @@ describe('LIFE · turns filmed from a row (family-rows.ts)', () => {
     expect(saysOf('הקול אומר “יו״ר”. אתה נעצר במקום.', 'w').map(b => b.who)).toEqual(['n', 'n'])
     expect(saysOf('“Was this yours first?” Dad: “Mine, actually.”', 'child').map(b => b.who)).toEqual(['child', 'dad'])
     expect(saysOf('“אפשר ללכת הביתה עכשיו?” הבטחת שאפשר.', 'w').map(b => b.who)).toEqual(['w', 'n'])
+    expect(saysOf('Σε τραβάει από το μανίκι. «Πάμε σπίτι τώρα;»', 'w').map(b => b.who)).toEqual(['n', 'w'])
     expect(saysOf('“עוד משהו?” הוא שואל.', 'kiosk').map(b => b.who)).toEqual(['kiosk'])
     expect(saysOf('«Μείνε», λέει. Και κλείνει το ρολό του μαγαζιού.', 'kiosk').map(b => b.who)).toEqual(['kiosk', 'n', 'n'])
   })

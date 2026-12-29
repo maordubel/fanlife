@@ -3636,7 +3636,9 @@ export function createStage(o: {/** the whole street is too much for this comput
   // a card given back starts empty
   let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
   { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { stream.hold(ceilingFor(phone, true)); cold?.tighten() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
-    const again = () => { if (restRun < 0) return; forgetCard(); const done = () => { away = null; home() }; if (resting && !lightRest && !lostRest) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(layRun = ++restRun).finally(done) }
+    // (the last one back opens the loading, not an earlier one that was cut off; and a card that comes home while the street is being laid was empty until now)
+    let backs = 0
+    const again = () => { if (restRun < 0) return; emptied = true; forgetCard(); const mine = ++backs, done = () => { if (mine !== backs || lostRest) return; away = null; home() }; if (resting && !lightRest && !lostRest && layRun !== restRun) { done(); return } lightRest = lostRest = false; resting = true; void comeBack(layRun = ++restRun).finally(done) }
     canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', again); keep({dispose: () => { canvas.removeEventListener('webglcontextlost', taken); canvas.removeEventListener('webglcontextrestored', again); home() }}) }
   /** the lens is in the dark sky and another place comes: what the last one left on the card is given back first */
   const tidy = () => { if (picCap && cold && warmOn && !resting) cold.tidy(performance.now() / 1000, 3) }
@@ -3650,7 +3652,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (on && light && !resting && !gpuHurt()) { resting = lightRest = true; composer.setSize(32, 32); return Promise.resolve() }
     if (!on && lightRest) { lightRest = false; applyScale(); resting = false; return null }
     lightRest = false
-    if (on) { resting = true; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
+    if (on) { resting = true; lostRest = false; for (const t of streetPictures()) if (!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) t.dispose(); forgetCard(); composer.setSize(32, 32); return Promise.resolve() }
     return (async () => {
       await new Promise<void>(r => setTimeout(r, 250)) // the film's card is given back a moment after its picture closes
       await comeBack(run)

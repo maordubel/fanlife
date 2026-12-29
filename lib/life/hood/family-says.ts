@@ -16,7 +16,7 @@ export function saysOf(text: string, who: string): Beat[] {
   for (const m of text.matchAll(QUOTE)) {
     // (a word in quotes inside what is told, the voice that says “chairman”, is not a line of anybody's)
     const said = m[1]!, after = text.slice(m.index! + m[0].length)
-    if (wordsOf(said) <= 3 && !/[.?!…,]$/.test(said.trim()) && !(/^\s*,/.test(after) && SAYS.test(after.split(/[.?!]/)[0]!)) && text.trim() !== m[0]) continue
+    if (wordsOf(said) <= 3 && !/[.?!…,;\u037e]$/.test(said.trim()) && !(/^\s*,/.test(after) && SAYS.test(after.split(/[.?!]/)[0]!)) && text.trim() !== m[0]) continue
     tell(text.slice(at, m.index)); out.push(...beatsOf(his, said)); his = who; at = m.index! + m[0].length }
   tell(text.slice(at)); return out.length ? out : beatsOf('n', text)
 }
