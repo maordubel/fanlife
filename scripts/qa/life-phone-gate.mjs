@@ -32,7 +32,12 @@ function watch(lose) {
   for (const k of ['compressedTexImage2D', 'compressedTexSubImage2D']) tell(k, a => { f.pictures += a[a.length - 1]?.byteLength ?? 0 })
   for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) tell(k, () => { f.draws++ })
   const turn = () => { if (f.programs || f.shapes || f.pictures || f.draws) log.push(f); f = nu(); requestAnimationFrame(turn) }; requestAnimationFrame(turn)
-  if (lose) { const id = setInterval(() => { if (!gl || made < lose) return; clearInterval(id); const e = gl.getExtension('WEBGL_lose_context'); window.__lost = performance.now(); e.loseContext(); setTimeout(() => e.restoreContext(), 260) }, 20) }
+  const loading = () => (window.__hoodShell?.screen ?? 'boot') === 'boot'
+  const take = back => { const e = gl.getExtension('WEBGL_lose_context'), was = loading(); window.__lost = performance.now(); e.loseContext(); setTimeout(() => { window.__early = was && !loading(); window.__inLoad = was; e.restoreContext() }, back) }
+  // 'late': the bar is full, the portions are laid (their small target is put down), and only his first picture is left: where the
+  // owner's phone took it on 29.12.2026
+  if (lose === 'late') tell('deleteFramebuffer', () => { if (gl && !window.__lost && document.querySelector('[role=progressbar][aria-valuenow="100"]')) take(1500) })
+  else if (lose) { const id = setInterval(() => { if (!gl || made < lose) return; clearInterval(id); take(260) }, 20) }
 }
 
 async function login(browser) {
@@ -93,12 +98,15 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk}) {
     await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: 420000, polling: 500})
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
+    // what the card holds afterwards is read when the street has drawn itself a dozen times, a third of a second on a phone: it gives
+    // back with every picture it draws, and in software a picture takes two seconds (136 MB at the 2nd, 111 at the 10th)
+    if (lose) await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, LIMITS.street, {timeout: 240000, polling: 500})
     // a computer stood still on the opening film: the film has to run, and the street after it has to be reached by itself
     if (desk) await p.waitForFunction(() => window.__hoodShell?.screen === 'playing', null, {timeout: 240000, polling: 500})
     if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
     if (plays) shown = await films(p, plays === true ? null : plays)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
-  const seen = await p.evaluate(() => ({frames: window.__frames, lost: window.__lost ?? null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
+  const seen = await p.evaluate(() => ({frames: window.__frames, lost: window.__lost ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
   await p.screenshot({path: path.join(out, `${name}.png`), timeout: 90000}).catch(() => undefined); await c.close()
   const r = {...seen, reached, errors, wasLost: !!lose, held: seen.held === null ? null : Math.max(seen.held, ...shown.map(f => f.mb)), films: plays ? shown : null, asked: plays === true ? 5 : plays?.length ?? 0}, bad = judge(r, desk ? DESK : LIMITS), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
   writeFileSync(path.join(out, `${name}.json`), JSON.stringify(r))
@@ -112,6 +120,6 @@ let browser, bad = 0
 try {
   browser = await chromium.launch({executablePath: process.env.GATE_CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']})
   const cookies = await login(browser), only = process.env.GATE_ONLY
-  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv'}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'panathinaikos-opens', club: 'panathinaikos', plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
+  for (const x of [{name: 'hapoel-opens', club: 'hapoel-tel-aviv'}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'panathinaikos-opens', club: 'panathinaikos', plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true}]) if (!only || x.name.includes(only)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }
 if (bad) { console.log('\nThis update would strain a phone. It does not go up until the numbers are back under the limit (docs/rules/life-card-in-portions.md).'); process.exit(1) }

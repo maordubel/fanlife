@@ -140,7 +140,7 @@ describe('the static server for the Dubel Team sites (deploy/static/server.mjs)'
   const {load,makeServer}=await import('../deploy/static/server.mjs')
   const srv=makeServer(load(dir));await new Promise<void>(r=>srv.listen(0,'127.0.0.1',()=>r()))
   const port=(srv.address() as {port:number}).port
-  return {get:(p:string)=>fetch(`http://127.0.0.1:${port}${p}`),close:()=>srv.close(),dir}
+  return {get:(p:string,init?:RequestInit)=>fetch(`http://127.0.0.1:${port}${p}`,init),close:()=>srv.close(),dir}
  }
  it('serves files, clean URLs and the single-page fallback, and never leaves the folder',async()=>{
   const s=await setup({root:'site',spa:true,rewrites:[{source:'^/admin/?$',destination:'/admin.html'}]},{'index.html':'INDEX','admin.html':'ADMIN','assets/a-1234abcd.js':'JS','about.html':'ABOUT'})
@@ -163,5 +163,20 @@ describe('the static server for the Dubel Team sites (deploy/static/server.mjs)'
  it('answers a missing page with the site 404 page when it has one',async()=>{
   const s=await setup({root:'site',spa:false,notFound:'404.html'},{'index.html':'I','404.html':'GONE'})
   try{const r=await s.get('/nope');expect(r.status).toBe(404);expect(await r.text()).toBe('GONE')}finally{s.close()}
+ })
+ it('holds a podcast episode back until its hour, and seeks inside a file (29.12.2026)',async()=>{
+  const item=(t:string,at:Date)=>`<item><title>${t}</title><pubDate>${at.toUTCString()}</pubDate></item>\n`
+  const xml=`<rss><channel><pubDate>x</pubDate>\n${item('OUT',new Date(Date.now()-6e4))}${item('NEXT',new Date(Date.now()+6e5))}<item><title>UNDATED</title></item></channel></rss>`
+  const s=await setup({root:'site',spa:false,scheduled:['^/podcast/[a-z]+/feed\\.xml$'],redirects:[{source:'^/podcast/(en|he)/audio/(\\d\\d)\\.mp3$',destination:'https://audio.example/$1/$2.mp3',status:302}]},{'index.html':'I','podcast/en/feed.xml':xml,'clip.mp3':'0123456789'})
+  try{
+   const feed=await s.get('/podcast/en/feed.xml');const body=await feed.text()
+   expect(body).toContain('OUT');expect(body).not.toContain('NEXT');expect(body).not.toContain('UNDATED');expect(body).toContain('</channel>')
+   expect(Number(feed.headers.get('content-length'))).toBe(Buffer.byteLength(body))
+   const r=await s.get('/podcast/en/audio/07.mp3',{redirect:'manual'});expect([r.status,r.headers.get('location')]).toEqual([302,'https://audio.example/en/07.mp3'])
+   const part=await s.get('/clip.mp3',{headers:{range:'bytes=2-4'}});expect([part.status,await part.text(),part.headers.get('content-range')]).toEqual([206,'234','bytes 2-4/10'])
+   expect(await (await s.get('/clip.mp3',{headers:{range:'bytes=-3'}})).text()).toBe('789')
+   expect((await s.get('/clip.mp3',{headers:{range:'bytes=50-'}})).status).toBe(416)
+   const whole=await s.get('/clip.mp3');expect([whole.status,await whole.text()]).toEqual([200,'0123456789'])
+  }finally{s.close()}
  })
 })

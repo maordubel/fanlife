@@ -37,4 +37,8 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(src).toMatch(/void comeBack\(layRun = \+\+restRun\)/); expect(src).toMatch(/const run = \+\+restRun; if \(!on\) layRun = run/)
     expect(src).toMatch(/if \(!resting \|\| lightRest \|\| layRun === restRun\) \{ \+\+restRun; lightRest = false; resting = lostRest = true \}/)
   })
+  it('refuses a loading card that goes while the graphics card is away', () => {
+    expect(judge(run({wasLost: true, lost: 1, held: 90, early: true}))).toHaveLength(1)
+    expect(judge(run({wasLost: true, lost: 1, held: 90, early: false, loading: true}))).toHaveLength(0)
+  })
 })
