@@ -49,6 +49,8 @@ export const GOLD_MEMORIES: readonly {key: string; when: (s: S) => boolean; to: 
   // the thread is the fence's: with Dad through the front, or on the crate by the radio, the card is of that night
   {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'ask-dad'), to: 'story.m.no-ticket.aftermath.with-dad'},
   {key: 'story.m.no-ticket.aftermath', when: s => met(s, 'story:how:no-ticket', 'radio'), to: 'story.m.no-ticket.aftermath.radio'},
+  // with a wire in his ear he knows very well how his own ended
+  {key: 'story.m.their-saturday.aftermath', when: s => met(s, 'story:how:their-saturday', 'radio-in-one-ear'), to: 'story.m.their-saturday.aftermath.radio'},
   // the very end: the mate's idle word after the walk home
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'stop-at-the-corner'), to: 'story.gold.the-way-home.stop-at-the-corner'},
   {key: 'story.idle.mate', when: s => met(s, 'story:met:the-way-home', 'straight-home'), to: 'story.gold.the-way-home.straight-home'},
@@ -336,6 +338,8 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'lead-the-way', when: is('act:colours:lit', 'wall'), key: 'story.mem.colours.wall'},
   {mission: 'lead-the-way', when: is('act:colours:lit', 'half'), key: 'story.mem.colours.half'},
   {mission: 'lead-the-way', when: is('act:colours:lit', 'few'), key: 'story.mem.colours.few'},
+  // the line of a small pitch (acts3d/ear.ts): a year on, going home from another match, the one who looked says what was there
+  ...(['both', 'all', 'level', 'most', 'some', 'few'] as const).map(k => ({mission: 'count-them-back', when: is('act:ear:watched', k), key: `story.mem.ear.${k}`})),
   ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'
