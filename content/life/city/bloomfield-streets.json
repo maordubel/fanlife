@@ -2,6 +2,9 @@
  "about": "The streets round Bloomfield as they stood: the city register's footprints (hapoel-tel-aviv.tlv.json) plus what stood before the rebuild and is in no register, traced from the municipality's own air photograph of 1997 and checked against 2008 (gisn.tel-aviv.gov.il, WM/IView2Ortho1997WM and 2008WM; the pictures themselves are not kept here). Heights of traced sheds are read from their shadows, plus or minus a metre.",
  "at": [34.76164, 32.05188],
  "reach": 330,
+ "courts": {
+  "13138": {"from": 29.5, "wide": 14, "deep": 15}
+ },
  "raised": {
   "8173": 2005,
   "71210": 2019,

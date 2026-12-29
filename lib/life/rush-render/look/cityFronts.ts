@@ -85,9 +85,6 @@ export const storeysOf = (h: number): number => Math.max(1, Math.round(h / STORE
 /** whether a wall can carry the kit at all */
 export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 0.3 && w.h >= 3
 
-/** a ground bay left open: something of its own stands in it (hartov.ts), and the kit lays nothing there */
-export const OPEN = 'open'
-
 /** a front composed by hand, for the places the story looks at: its columns, its ground floor, its colours */
 export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number}
 
@@ -170,7 +167,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
   const stair = plan.indexOf('S'), door = stair >= 0 ? stair : n > 2 ? 1 + Math.floor(dice(w.id, 13) * (n - 2)) : n === 2 ? 0 : -1, way = w.side ? -1 : door
   const shops = ath ? ['s_kafeneio', 's_fournos', 's_books', 's_panto', 'g_shutter'] : ['s_records', 's_cafe', 's_grocer', 's_barber', 'g_shutter'], first = Math.floor(dice(w.id, 14) * shops.length)
   for (let b = 0; b < n; b++) {
-    const set = o.ground?.[b]; if (set === OPEN) continue; if (set) { put(set, b + 0.5, 0)
+    const set = o.ground?.[b]; if (set) { put(set, b + 0.5, 0)
       // (a workshop's bare bay is lived beside too: bills, a creeper, the rain's pipe; the grey box by the ground, 24.12.2026)
       if (w.own && set === 't_blank') { const r = dice(w.id, 90 + b); if (r < 0.4 && w.L > 1.6) put(ath ? 'd_billsG' : 'd_bills', b, 1.15, {dx: 0.3, free: true, out: 0.012}); else if (r < 0.7) put('d_climb', b, 0, {free: true, out: 0.02}); else put('d_pipe', b + 0.5, 0, {dx: 1.1}) }
       continue }

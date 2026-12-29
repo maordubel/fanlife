@@ -1,55 +1,64 @@
 {
  "frames": [
   {
+   "name": "hartov-gate",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-63.2,z:-1718.5,heading:Math.PI})",
+   "wait": 15000,
+   "ui": false,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "hartov-passage",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-62.2,z:-1727.6,heading:Math.PI})",
+   "wait": 15000,
+   "ui": false,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "name": "hartov-court",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-60.6,z:-1733.6,heading:Math.PI})",
+   "wait": 15000,
+   "ui": false,
+   "w": 1280,
+   "h": 720
+  },
+  {
    "name": "hartov-door",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-95.0,z:-1724.6,heading:Math.PI})",
-   "wait": 9000,
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-60.6,z:-1737.2,heading:Math.PI})",
+   "wait": 15000,
    "ui": false,
    "w": 1280,
    "h": 720
   },
   {
-   "name": "hartov-street",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-81,z:-1716,heading:Math.PI*1.25})",
-   "wait": 9000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-across",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-89,z:-1704,heading:Math.PI})",
-   "wait": 9000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-2023",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30&born=2010",
-   "js": "({x:-81,z:-1717.5,heading:Math.PI*1.25})",
-   "wait": 9000,
+   "name": "hartov-2008",
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=1995",
+   "js": "({x:-60.6,z:-1735.5,heading:Math.PI})",
+   "wait": 15000,
    "ui": false,
    "w": 1280,
    "h": 720
   },
   {
    "name": "hartov-evening",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:40",
-   "js": "({x:-94.5,z:-1722.0,heading:Math.PI})",
-   "wait": 9000,
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:40&born=2010",
+   "js": "({x:-61.6,z:-1732,heading:Math.PI})",
+   "wait": 15000,
    "ui": false,
    "w": 1280,
    "h": 720
   },
   {
    "name": "hartov-phone",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-95,z:-1723.4,heading:Math.PI})",
-   "wait": 9000,
+   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+   "js": "({x:-61.4,z:-1733,heading:Math.PI})",
+   "wait": 15000,
    "ui": false,
    "screen": 2
   },

@@ -4260,24 +4260,29 @@
       "origin": "maor-upload",
       "folder": "public/life/city",
       "match": [
-        "hartov/front.webp",
-        "hartov/front-m.webp",
-        "hartov/glass.webp",
-        "hartov/inside.webp",
-        "hartov/inside-m.webp",
-        "hartov/sign.webp",
-        "hartov/sign-m.webp",
-        "hartov/front.glb"
+        "hartov/court.webp",
+        "hartov/court-m.webp",
+        "hartov/street.webp",
+        "hartov/street-m.webp",
+        "hartov/office.webp",
+        "hartov/office-m.webp",
+        "hartov/cutout.webp",
+        "hartov/cutout-m.webp",
+        "hartov/sign-old.webp",
+        "hartov/sign-old-m.webp",
+        "hartov/sign-new.webp",
+        "hartov/sign-new-m.webp",
+        "hartov/court.glb"
       ],
       "sourceUrl": "https://dubelteam.wixsite.com/har-tov-eng",
-      "sourceTitle": "Har-Tov's own site: the photographs of its entrance and its machines; the front is built in Blender off them (scripts/life/blender/hartov)",
+      "sourceTitle": "Built in Blender (scripts/life/blender/hartov) after photographs of the building the owner gave; the old board is off Har-Tov's own site, the new one is set in the house's own type",
       "treatment": [
         "crop",
         "grade",
         "encode-webp"
       ],
       "confidence": 2,
-      "noteHe": "חזית המפעל ברחוב התחייה 14, שנבנתה בבלנדר לפי תמונת הכניסה המקורית. האותיות בשלט נלקחו מהתמונה עצמה; שמות של חברות אחרות הושמטו."
+      "noteHe": "התחייה 14: חזית הרחוב, החצר הפנימית וכניסת המפעל, נבנו בבלנדר לפי תמונות שמסר הבעלים. השלט הישן נלקח מאתר המפעל, החדש נכתב מחדש; שמות של חברות אחרות הושמטו."
     }
   ]
 }

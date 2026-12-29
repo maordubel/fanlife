@@ -135,7 +135,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
-| `city/hartov/front` | workshop, factory, machine, CNC, entrance, door, sign | any | hapoel-tel-aviv | 6098 | 399 | 6.65 · 3.5 · 6.56 | Studio, SubmitLot, auction +13 |
+| `city/hartov/court` | workshop, factory, court, gallery, railing, passage, parking, entrance, door, sign, office | any | hapoel-tel-aviv | 10346 | 580 | 14.66 · 10.6 · 17.12 | HoodHost, drawn, castBook +11 |
 | `city/kit/kit` | street, houses, fronts, balconies, windows, doors | any | every club | 19316 | 1069 | 6.92 · 12.01 · 7.49 | AdminShops, catalog, auction +20 |
 | `rush/models/bin` | bin, obstacle | any | every club | 424 | 32 | 0.73 · 1.07 · 0.73 | Studio, flight, run +19 |
 | `rush/models/rush-props` | obstacle, street | any | every club | 1678 | 129 | 2.51 · 0.58 · 1.77 | **not named in code** |
@@ -393,7 +393,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
 | `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +4 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +8 |
-| `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1318 | 39 | 10.7 · 0.19 · 12.55 | arena, set |
+| `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1318 | 39 | 10.7 · 0.19 · 12.55 | arena, set, hartov |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 26 | 0.22 · 0.66 · 0.66 | matchday, set |
 | `games/doors` | door, storeroom, wall, yard, night | any | every club | 1596 | 58 | 14 · 5.56 · 12.4 | set, ultras, bloomfieldOld |
 | `games/doorway` | door, doorway, alley, hiding place | any | every club | 110 | 13 | 0.72 · 2.51 · 1.91 | flight, papers, set +1 |
@@ -401,7 +401,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, ear, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +5 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
-| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, hartov +1 |
+| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
 | `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
 | `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |
@@ -441,7 +441,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/signal` | traffic light, signal, street, road | any | every club | 90 | 9 | 0.42 · 3.3 · 0.38 | set, square, throng +2 |
 | `games/stall` | market stall, market, fruit, awning, street | any | every club | 2176 | 74 | 1.55 · 2.55 · 2.9 | arena, flight, hands +4 |
 | `games/store` | storeroom, room, warehouse, inside, rival | any | every club | 2142 | 71 | 6.4 · 2.8 · 15.05 | set, turn, ultras |
-| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3632 | 122 | 21.2 · 10.71 · 8.5 | aerial, arena, close +15 |
+| `games/street` | street, road, houses, convoy, march, modular | any | every club | 3632 | 122 | 21.2 · 10.71 · 8.5 | aerial, arena, close +16 |
 | `games/table` | cafe table, table, stickers, cards | any | every club | 3978 | 115 | 6 · 2.99 · 6.3 | aerial, flight, hands +14 |
 | `games/tabor` | drum, tabor, march, music, supporters | any | every club | 732 | 31 | 0.52 · 0.3 · 0.51 | flight, set, ultras |
 | `games/touch` | touchline, pitch, boards, ball boy, ground | any | every club | 1474 | 42 | 34 · 0.71 · 25.02 | face, hands, last +2 |

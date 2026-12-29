@@ -1,64 +1,72 @@
 /**
- * LIFE · Har-Tov, precision machining, HaTehiya 14 (rule life-hartov-front): the works opposite Bloomfield, its entrance as it
- * is. The front (the board, the open leaf, the bars, the painted concrete) and the room behind the door are built in Blender
- * off the works' own photograph (scripts/life/blender/hartov) and stand in two bays of the long works' own wall, which the
- * city kit leaves open for them (cityFronts.ts → OPEN). They come when he comes near; until then the bays are dim glass.
+ * LIFE · the works on HaTehiya, number 14, and Har-Tov at the end of their court (rule life-hartov-front): the block walls on
+ * their blue frame, the open ground floor he walks in under, the galleries round the court, the door. Built in Blender after
+ * the owner's photographs (scripts/life/blender/hartov). The city kit lays nothing on the walls this draws (hatehiya.ts →
+ * courtDraws). It comes when he comes near; until then plain walls in its colours stand there.
  */
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
-import {WORKS} from '@/lib/life/hood/district/hatehiya'
-import {baysOf, OPEN, storeysOf, type Composed, type FrontWall} from './cityFronts'
+import {createCourtCats} from './courtCats'
+import {beforeWorks, inCourt, WORKS, type WorksCourt} from '@/lib/life/hood/district/hatehiya'
 
 type V = {x: number; z: number}
 type Keep = <T extends {dispose(): void}>(v: T) => T
-/** the works' building in the city's plan (13138: the long bar on HaTehiya), and what of its street wall is Har-Tov's */
-export const HARTOV = {club: WORKS.club, building: WORKS.building, bays: 2, w: 6.654, h: 3.5, paint: '#516879'} as const
+/** the size it was built at: the court, the building's height, two bays of the street wall */
+export const HARTOV = {w: 14, d: 15, h: 10.5, bays: 9.8} as const
 const DIR = '/life/city/hartov/'
-/** from how far it is asked for: before the kit takes the far wall down (cityKit.ts → REACH.mid) */
-export const HARTOV_REACH = {lite: 74, desk: 118} as const
+/** from how far it is asked for */
+export const HARTOV_REACH = {lite: 90, desk: 150} as const
 
-/** is this the wall Har-Tov's door is in: the works' long side on the street */
-export const isHartov = (club: string, building: number, w: {L: number; nz: number}): boolean => club === HARTOV.club && building === HARTOV.building && w.L > 60 && w.nz > 0.8
-/** the works' front with Har-Tov's bays left open, in the building's blue-grey */
-export function hartovFront(own: Composed): Composed {
-  return {...own, ground: own.ground?.map((g, b) => b < HARTOV.bays ? OPEN : g), paint: HARTOV.paint, wall: '#c9ccca'}
+/** where the street wall's lengths stand, each two bays wide: metres from the wall's east end, and how much it is stretched */
+export function streetBays(c: WorksCourt): {t: number; sx: number}[] {
+  return [[0, c.from], [c.from + c.wide, c.wall.L]].flatMap(([a, b]) => { const n = Math.max(1, Math.round((b! - a!) / HARTOV.bays)), w = (b! - a!) / n; return Array.from({length: n}, (_, i) => ({t: a! + i * w, sx: w / HARTOV.bays})) })
 }
-/** where the front stands: its left end as the street sees it, its turn, how much the wall stretches it */
-export function hartovPlace(w: FrontWall): {x: number; z: number; ry: number; sx: number; sy: number; door: V} {
-  const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), from = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0 ? w.a : w.e
-  const sx = w.L / baysOf(w.L) * HARTOV.bays / HARTOV.w, sy = w.h / storeysOf(w.h) / HARTOV.h, d = WORKS.door
-  return {x: from.x, z: from.z, ry, sx, sy, door: {x: from.x + tx * d + w.nx * 1.2, z: from.z + tz * d + w.nz * 1.2}}
-}
+/** which board hangs over the door, and whether the court has its plants and its deck: both came with the new one */
+export const boardOf = (year: number): 'sign-old' | 'sign-new' => year >= WORKS.board ? 'sign-new' : 'sign-old'
 
 export type Hartov = {update(eye: V): void; setEvening(lit: number): void}
-export function createHartov(x: {parent: THREE.Group; wall: FrontWall; lite: boolean; keep: Keep; send?: (t: THREE.Texture[]) => Promise<void>}): Hartov {
-  const p = hartovPlace(x.wall), G = new THREE.Group(), reach = x.lite ? HARTOV_REACH.lite : HARTOV_REACH.desk
-  G.name = 'district-hartov'; G.position.set(p.x, 0, p.z); G.rotation.y = p.ry; G.scale.set(p.sx, p.sy, 1); x.parent.add(G)
-  // what is seen in the open bays before the front has come (and on a line that never brings it)
-  const dim = new THREE.Mesh(x.keep(new THREE.PlaneGeometry(HARTOV.w, HARTOV.h)), x.keep(new THREE.MeshStandardMaterial({color: '#4c5c68', roughness: 0.9}))); dim.position.set(HARTOV.w / 2, HARTOV.h / 2, -0.02); dim.name = 'hartov-dim'; G.add(dim)
-  let asked = false, gone = false, lit = 0, room: THREE.MeshBasicMaterial | null = null
+export function createHartov(x: {parent: THREE.Group; court: WorksCourt; h: number; year: number; lite: boolean; keep: Keep; send?: (t: THREE.Texture[]) => Promise<void>}): Hartov {
+  const c = x.court, G = new THREE.Group(), reach = x.lite ? HARTOV_REACH.lite : HARTOV_REACH.desk, sy = x.h / HARTOV.h, ry = Math.atan2(c.wall.nx, c.wall.nz), at = inCourt(c, 0, 0), eyeAt = inCourt(c, c.wide / 2, 0), board = boardOf(x.year)
+  G.name = 'district-hartov'; x.parent.add(G)
+  // what stands there before it has come: the blue band, the block over it, the dark under it (and a line that never brings it keeps them)
+  const plain: THREE.Mesh[] = []
+  for (const [t0, t1, ground] of [[0, c.from, true], [c.from, c.from + c.wide, false], [c.from + c.wide, c.wall.L, true]] as const) for (const [y0, y1, colour] of [[0, 2.95, '#4a4f53'], [2.95, 3.5, '#1d56c4'], [3.5, HARTOV.h, '#9b9183']] as const) {
+    if (!y0 && !ground) continue
+    const m = new THREE.Mesh(x.keep(new THREE.PlaneGeometry(t1 - t0, (y1 - y0) * sy)), x.keep(new THREE.MeshStandardMaterial({color: colour, roughness: 0.9}))), q = beforeWorks(c.wall, (t0 + t1) / 2, 0)
+    m.position.set(q.x, (y0 + y1) / 2 * sy, q.z); m.rotation.y = ry; m.name = 'hartov-plain'; plain.push(m); G.add(m)
+  }
+  let asked = false, gone = false, lit = 0; let work: THREE.MeshBasicMaterial | null = null; const own: THREE.MeshStandardMaterial[] = []
   x.keep({dispose() { gone = true }})
-  // the tubes are on all day: by day the room is dimmer than the street, in the evening it is the light on the pavement
-  const glow = () => room?.color.setScalar(0.72 + 0.28 * lit)
-  const picture = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${DIR}${n}${x.lite && n !== 'glass' ? '-m' : ''}.webp`); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = x.lite ? 4 : 8; return t }
+  const cats = createCourtCats({parent: G, court: c, year: x.year, lite: x.lite, keep: x.keep})
+  // in the evening the court's lamps are on: its own colours, a little of them, without the day. The office (a man in the shade at
+  // his screen, behind the window left of the door) has its own lamp all day
+  const glow = () => { for (const m of own) m.emissiveIntensity = 0.34 * lit; work?.color.setScalar(0.7 + 0.3 * lit) }
+  const picture = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(`${DIR}${n}${x.lite ? '-m' : ''}.webp`); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = x.lite ? 4 : 8; return t }
   async function load() {
-    const [g, front, inside, sign, glass] = await Promise.all([new GLTFLoader().loadAsync(DIR + 'front.glb'), picture('front'), picture('inside'), picture('sign'), picture('glass')])
-    const all = [front, inside, sign, glass], meshes: THREE.Mesh[] = []; g.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh) })
+    const [g, court, street, sign, cutout, office] = await Promise.all([new GLTFLoader().loadAsync(DIR + 'court.glb'), picture('court'), picture('street'), picture(board), picture('cutout'), picture('office')])
+    const all = [court, street, sign, cutout, office], meshes: THREE.Mesh[] = []; g.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh) })
     for (const m of meshes) { (m.material as THREE.Material).dispose(); if (gone) m.geometry.dispose(); else x.keep(m.geometry) }
     for (const t of all) if (gone) t.dispose(); else x.keep(t)
     if (gone) return
     await x.send?.(all); if (gone) return
-    room = x.keep(new THREE.MeshBasicMaterial({map: inside})); glow()
-    const by: Record<string, THREE.Material> = {
-      front: x.keep(new THREE.MeshStandardMaterial({map: front, roughness: 0.82, metalness: 0})), inside: room,
-      sign: x.keep(new THREE.MeshStandardMaterial({map: sign, roughness: 0.55, metalness: 0})),
-      glass: x.keep(new THREE.MeshStandardMaterial({map: glass, roughness: 0.25, metalness: 0, transparent: true, depthWrite: false})),
+    const std = (map: THREE.Texture, o: THREE.MeshStandardMaterialParameters = {}) => x.keep(new THREE.MeshStandardMaterial({map, roughness: 0.85, metalness: 0, ...o})), leaf = std(cutout, {alphaTest: 0.45, side: THREE.DoubleSide}), room = std(court, {emissive: '#fff1dd', emissiveMap: court, emissiveIntensity: 0})
+    work = x.keep(new THREE.MeshBasicMaterial({map: office}))
+    const by: Record<string, THREE.Material> = {court: room, now: room, street: std(street), sign: std(sign, {roughness: 0.55, emissive: '#fff1dd', emissiveMap: sign, emissiveIntensity: 0}), rail: leaf, green: leaf, office: work!}
+    own.push(room, by.sign as THREE.MeshStandardMaterial); glow()
+    for (const m of meshes) {
+      const k = Object.keys(by).find(k => m.name.startsWith(k)); if (!k || (k === 'now' || k === 'green') && x.year < WORKS.board) continue
+      if (k === 'street') {
+        const list = streetBays(c), im = x.keep(new THREE.InstancedMesh(m.geometry, by.street!, list.length)), o = new THREE.Object3D()
+        list.forEach((b, i) => { const q = beforeWorks(c.wall, b.t, 0); o.position.set(q.x, 0, q.z); o.rotation.y = ry; o.scale.set(b.sx, sy, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix) })
+        im.name = 'hartov-street'; im.castShadow = !x.lite; im.receiveShadow = true; im.computeBoundingSphere(); G.add(im); continue
+      }
+      m.material = by[k]!; m.name = `hartov-${k}`; m.receiveShadow = true; m.castShadow = !x.lite && k !== 'sign' && k !== 'rail' && k !== 'office'
+      m.position.set(at.x, 0, at.z); m.rotation.set(0, ry, 0); m.scale.set(c.wide / HARTOV.w, sy, c.deep / HARTOV.d); G.add(m)
     }
-    for (const m of meshes) { const k = Object.keys(by).find(k => m.name.startsWith(k)); if (!k) continue; m.material = by[k]!; m.name = `hartov-${k}`; m.receiveShadow = k === 'front' || k === 'sign'; m.position.set(0, 0, 0); G.add(m) }
-    G.remove(dim)
+    for (const m of plain) G.remove(m)
   }
   return {
-    update(eye) { if (!asked && Math.hypot(eye.x - p.door.x, eye.z - p.door.z) < reach) { asked = true; void load().catch(() => { /* the bays stay dim */ }) } },
+    update(eye) { cats.update(eye); if (!asked && Math.hypot(eye.x - eyeAt.x, eye.z - eyeAt.z) < reach) { asked = true; void load().catch(() => { /* the plain walls stay */ }) } },
     setEvening(l) { lit = Math.max(0, Math.min(1, l)); glow() },
   }
 }

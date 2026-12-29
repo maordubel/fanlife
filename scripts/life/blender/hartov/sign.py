@@ -1,7 +1,7 @@
 """LIFE · the board of Har-Tov, taken off the works' own photograph (rule life-hartov-front): every letter is the painter's.
 sign_rect.jpg is the board straightened out of the photograph; here its letters are refilled with clean paint, the wire that hangs
 before it is taken away, and the band stays an amber no Hapoel screen reads as yellow (lib/isYellow.ts).
-  python -I sign.py DIR   (writes DIR/sign.png)"""
+  python -I sign.py DIR   (writes DIR/sign-old.png)"""
 import cv2,sys,os,numpy as np
 r=cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sign_rect.jpg')); os.chdir(sys.argv[1]); H,W=r.shape[:2]
 # the wire that hangs in front of the board is not the board's
@@ -36,6 +36,6 @@ xx=np.arange(W*S)[None,:]; g=np.exp(-(W*S-xx)/70.)*.34+np.exp(-xx/40.)*.12+np.ex
 o=o*(1-g[...,None])+C('#77726a')[None,None]*g[...,None]
 for x in range(60,W*S,int(W*S/14)):
     for y in(14,H*S-14): cv2.circle(o,(x,y),5,(82,84,90),-1,cv2.LINE_AA)
-o=np.clip(o,0,255).astype(np.uint8); cv2.imwrite('sign.png',cv2.resize(o,(2048,664),interpolation=cv2.INTER_AREA))
+o=np.clip(o,0,255).astype(np.uint8); cv2.imwrite('sign-old.png',cv2.resize(o,(2048,664),interpolation=cv2.INTER_AREA))
 h=o.reshape(-1,3)[::97].astype(float); mx=h.max(1);mn=h.min(1);d=mx-mn
 hue=60*(((h[:,1]-h[:,0])/np.maximum(d,1))%6); y=(h[:,2]==mx)&(d/np.maximum(mx,1)>=.35)&(mx>89)&(hue>=38)&(hue<=70); print('yellow share',y.mean())

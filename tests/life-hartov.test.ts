@@ -1,74 +1,73 @@
 import {existsSync, readFileSync, statSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import city from '@/public/life/city/hapoel-tel-aviv.json'
+import {openCourt, type District} from '@/lib/life/hood/district/build'
+import {inWall} from '@/lib/life/hood/district/clear'
+import {onRoad} from '@/lib/life/hood/district/footprints'
+import {courtDraws, courtKit, inCourt, worksCourt, worksKit, worksWall, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {sightAt, sightsOf} from '@/lib/life/hood/district/sights'
-import {worksKit} from '@/lib/life/hood/district/hatehiya'
 import {hatehiyaRow} from '@/lib/life/hood/district/streetTrees'
 import {hoodWord} from '@/lib/life/hood/words'
-import {baysOf, frontPieces, OPEN, workshopFront, type FrontWall} from '@/lib/life/rush-render/look/cityFronts'
-import {HARTOV, HARTOV_REACH, hartovFront, hartovPlace, isHartov} from '@/lib/life/rush-render/look/hartov'
+import {workshopFront} from '@/lib/life/rush-render/look/cityFronts'
+import {bowlRound, CAT_PLACES, courtCoats} from '@/lib/life/rush-render/look/courtCats'
+import {boardOf, HARTOV, HARTOV_REACH, streetBays} from '@/lib/life/rush-render/look/hartov'
 
-const DIR = 'public/life/city/hartov/'
-type B = {id: number; h: number; kind: string; p: {x: number; z: number}[]}
-const works = (city as unknown as {buildings: B[]}).buildings.find(b => b.id === HARTOV.building)!
-/** the works' walls as district.ts hands them over: the outward side is the one away from its middle */
-const walls = works.p.map((a, i): FrontWall => {
-  const e = works.p[(i + 1) % works.p.length]!, L = Math.hypot(e.x - a.x, e.z - a.z), c = works.p.reduce((s, q) => ({x: s.x + q.x / works.p.length, z: s.z + q.z / works.p.length}), {x: 0, z: 0})
-  let nx = (e.z - a.z) / L, nz = -(e.x - a.x) / L; if (((a.x + e.x) / 2 - c.x) * nx + ((a.z + e.z) / 2 - c.z) * nz < 0) { nx = -nx; nz = -nz }
-  return {id: 1, a, e, nx, nz, L, h: works.h, main: false, side: false, open: true} as FrontWall
-})
-const his = walls.filter(w => isHartov(HARTOV.club, works.id, w))
+const DIR = 'public/life/city/hartov/', d = city as unknown as District, works = d.buildings.find(b => b.id === WORKS.building)!
+const court = worksCourt(d)!, wall = worksWall(d)!, foot = (q: {x: number; z: number}, r = 0.3) => ({...q, ry: 0, hw: r, hl: r})
 
 describe('LIFE · Har-Tov, HaTehiya 14 (rule life-hartov-front)', () => {
-  it('is one door, in the long works opposite the ground, at its east end', () => {
-    expect(works.kind).toBe('industrial'); expect(his).toHaveLength(1)
-    const w = his[0]!, p = hartovPlace(w); expect(w.L).toBeGreaterThan(60); expect(p.x).toBe(Math.min(w.a.x, w.e.x)) // (the city's plan runs west with x)
-    // it fills its bays and no more, and is hardly stretched
-    expect(p.sx * HARTOV.w).toBeCloseTo(w.L / baysOf(w.L) * HARTOV.bays, 5); for (const s of [p.sx, p.sy]) { expect(s).toBeGreaterThan(0.95); expect(s).toBeLessThan(1.05) }
+  it('is entered from HaTehiya, under the front range, into a court; its door is at the end (owner, 29.12.2026)', () => {
+    expect(works.kind).toBe('industrial'); expect(wall.nz).toBeGreaterThan(0.9); expect(wall.L).toBeGreaterThan(65)
+    expect(court.wide).toBeCloseTo(HARTOV.w, 0); expect(court.deep).toBeCloseTo(HARTOV.d, 0)
+    // from the road before the gate to the door nothing stands in his way: no wall, no post, no car
+    const {solids, cars} = courtKit(court, 2026), stop = [...solids.map(q => ({x: q.x, z: q.z, ry: Math.atan2(wall.nx, wall.nz), hw: q.w / 2, hl: q.l / 2})), ...cars.map(q => ({...q, hw: 0.98, hl: 2.32}))]
+    for (let y = -2; y <= court.deep - 0.8; y += 0.5) { const q = inCourt(court, y < 9 ? court.wide / 2 : WORKS.door, y); expect(inWall([works], foot(q))).toBe(false); for (const s of stop) expect(Math.hypot(s.x - q.x, s.z - q.z)).toBeGreaterThan(Math.min(1.5, Math.hypot(s.hw, s.hl))) }
+    expect(inWall([works], foot(inCourt(court, WORKS.door, court.deep + 0.6)))).toBe(true); expect([3, 5, 7].some(o => !!onRoad(d, inCourt(court, 7, -o).x, inCourt(court, 7, -o).z, 0))).toBe(true)
+    for (const c of cars) expect(inWall([works], {...c, hw: 0.98, hl: 2.32})).toBe(false)
   })
-  it('stands in no other city and no other house', () => {
-    for (const club of ['panathinaikos', 'maccabi-tel-aviv', 'barcelona']) expect(isHartov(club, works.id, his[0]!)).toBe(false)
-    expect(isHartov(HARTOV.club, 13137, his[0]!)).toBe(false)
+  it('is cut into the footprint by the plan itself, so a new build of the city keeps it', () => {
+    const p = [{x: 0, z: 0}, {x: 60, z: 0}, {x: 55, z: -20}, {x: 5, z: -20}], o = {from: 20, wide: 14, deep: 15}, cut = [{x: 20, z: 0}, {x: 20, z: -15}, {x: 34, z: -15}, {x: 34, z: 0}]
+    for (const q of [p, [...p].reverse()]) { const r = openCourt(q, o); expect(r).toHaveLength(8); for (const c of cut) expect(r.some(v => Math.hypot(v.x - c.x, v.z - c.z) < 0.11)).toBe(true) }
+    expect(JSON.parse(readFileSync('content/life/city/bloomfield-streets.json', 'utf8')).courts[WORKS.building]).toEqual({from: Math.round(court.from * 2) / 2, wide: 14, deep: 15})
   })
-  it('has its bays to itself: the city kit lays no shutter over it, and lays every other bay as before', () => {
-    const w = his[0]!, own = workshopFront(9, w.L, w.h, true), put = frontPieces({...w, own: hartovFront(own)}, {town: 'tlv', year: 1997}), low = put.filter(p => p.cell && p.cell[1] === 0)
-    expect(hartovFront(own).ground!.filter(g => g === OPEN)).toHaveLength(HARTOV.bays)
-    expect(low.map(p => p.cell![0]).sort((a, b) => a - b)).toEqual(Array.from({length: baysOf(w.L) - HARTOV.bays}, (_, i) => i + HARTOV.bays))
-    // the storeys over it stand on it as they did
-    expect(put.filter(p => p.cell && p.cell[1] === 1 && p.cell[0] < HARTOV.bays)).toHaveLength(HARTOV.bays)
+  it('stands in no other city, and draws the street wall and the court: the kit keeps the walls behind', () => {
+    for (const club of ['panathinaikos', 'maccabi-tel-aviv', 'barcelona']) expect(worksCourt({...d, club})).toBeNull()
+    const own = works.p.map((a, i) => courtDraws(court, a, works.p[(i + 1) % works.p.length]!)); expect(own.filter(Boolean)).toHaveLength(5)
+    const bays = streetBays(court); expect(bays).toHaveLength(6); for (const b of bays) { expect(b.sx).toBeGreaterThan(0.95); expect(b.sx).toBeLessThan(1.05); expect(b.t < court.from - 1 || b.t > court.from + court.wide - 0.1).toBe(true) }
   })
-  it('is asked for before the kit takes the far wall down (cityKit.ts → REACH)', () => {
-    const src = readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8'), mids = [...src.matchAll(/mid: (\d+)/g)].map(m => +m[1]!).filter(n => n > 0)
-    expect(Math.min(...mids)).toBeLessThan(HARTOV_REACH.lite); expect(Math.max(...mids)).toBeLessThan(HARTOV_REACH.desk)
+  it('hangs the blue board until 2010 and the red and white one after it (owner, 29.12.2026)', () => {
+    expect([1978, 1999, 2010].map(boardOf)).toEqual(['sign-old', 'sign-old', 'sign-old']); expect([2011, 2026].map(boardOf)).toEqual(['sign-new', 'sign-new'])
+    expect(courtKit(court, 2010).solids.length).toBeLessThan(courtKit(court, 2011).solids.length)
   })
-  it('is named once to whoever stands at its door, in his own language', () => {
-    // the same door in the picture and in the walk, also when the city's plan is moved to his home (level.ts moves it by 23 m)
+  it('has three cats by their bowls in every year, never the same three for long (owner, 29.12.2026)', () => {
+    for (let y = 1965; y < 2032; y++) { const now = courtCoats(y); expect(new Set(now).size).toBe(3); expect(courtCoats(y + 12)).not.toEqual(now); expect(courtCoats(y + 1).filter((c, i) => c !== now[i]).length).toBeLessThan(2) }
+    for (const p of CAT_PLACES) { const q = inCourt(court, p.x, p.y); expect(inWall([works], foot(q, 0.2))).toBe(false); for (const c of courtKit(court, 2026).cars) expect(Math.hypot(c.x - q.x, c.z - q.z)).toBeGreaterThan(3) }
+    let k = 0; for (let t = 0; t < 80; t += 0.05) { const r = bowlRound(t, 1.02); expect(Math.abs(r.k - k)).toBeLessThan(0.05); k = r.k }
+  })
+  it('is named once to whoever stands in the court, in his own language, wherever the plan is moved to', () => {
     for (const by of [0, 23]) {
-      const moved = {club: HARTOV.club, buildings: [{...works, p: works.p.map(q => ({x: q.x + by, z: q.z}))}], route: [{x: 0, z: 0}, {x: 1, z: 0}], streets: [], rooms: []} as never, q = hartovPlace(his[0]!).door
-      expect(sightAt(sightsOf(moved), q.x + by, q.z, new Set())?.id).toBe('hartov'); const at = sightsOf(moved).find(z => z.id === 'hartov')!.at; expect(Math.hypot(at.x - q.x - by, at.z - q.z)).toBeLessThan(0.3)
+      const moved = {club: WORKS.club, buildings: [{...works, p: works.p.map(q => ({x: q.x + by, z: q.z}))}], route: [{x: 0, z: 0}, {x: 1, z: 0}], streets: [], rooms: []} as never, q = inCourt(court, WORKS.door, court.deep - 1.5), s = sightAt(sightsOf(moved), q.x + by, q.z, new Set())
+      expect(s?.id).toBe('hartov'); expect(sightAt(sightsOf(moved), q.x + by, q.z, new Set(['hartov'] as const))).toBeNull(); expect(hoodWord(s!.key)).toContain('Har-Tov')
+      for (const [l, name] of [['he', 'הר-טוב'], ['el', 'Χαρ-Τοβ']] as const) expect((JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8')) as Record<string, string>)[s!.key]).toContain(name)
     }
-    const d = hartovPlace(his[0]!).door, list = sightsOf({club: HARTOV.club, buildings: [works], route: [{x: 0, z: 0}, {x: 1, z: 0}], streets: [], rooms: []} as never), s = sightAt(list, d.x, d.z, new Set())
-    expect(sightAt(list, d.x, d.z, new Set(['hartov'] as const))).toBeNull(); expect(hoodWord(s!.key)).toContain('Har-Tov')
-    for (const [l, name] of [['he', 'הר-טוב'], ['el', 'Χαρ-Τοβ']] as const) expect((JSON.parse(readFileSync(`lib/life/hood/i18n/${l}.json`, 'utf8')) as Record<string, string>)[s!.key]).toContain(name)
     expect(sightsOf({club: 'panathinaikos', route: [{x: 0, z: 0}, {x: 1, z: 0}], streets: [], rooms: []} as never).some(q => q.id === 'hartov')).toBe(false)
   })
-  it('has the row of trees of the air photograph before it, from the year it was planted, and none in its doorway', () => {
-    const d = city as never, row = hatehiyaRow(d, 2023), w = his[0]!, door = hartovPlace(w).door
-    expect(hatehiyaRow(d, 2014)).toHaveLength(0); expect(row.length).toBeGreaterThan(6)
-    for (const t of row) { const out = (t.x - w.a.x) * w.nx + (t.z - w.a.z) * w.nz; expect(out).toBeGreaterThan(1.8); expect(out).toBeLessThan(3); expect(Math.hypot(t.x - door.x, t.z - door.z)).toBeGreaterThan(3.2) }
+  it('has the row of trees of the air photograph on its street, from the year it was planted, and none in the gate', () => {
+    const row = hatehiyaRow(d, 2023); expect(hatehiyaRow(d, 2014)).toHaveLength(0); expect(row.length).toBeGreaterThan(5)
+    for (const t of row) { const out = (t.x - wall.a.x) * wall.nx + (t.z - wall.a.z) * wall.nz; expect(out).toBeGreaterThan(1.8); expect(out).toBeLessThan(3); expect(Math.hypot(t.x - inCourt(court, 7, 0).x, t.z - inCourt(court, 7, 0).z)).toBeGreaterThan(4) }
   })
-  it('stands in a quarter of garages: no home with shutters and flower pots by the works, and garage things by the walls (owner, 29.12.2026)', () => {
-    const near = (city as unknown as {buildings: (B & {real?: boolean; levels: number})[]}).buildings.filter(b => b.real && b.levels <= 3 && b.p.every(q => q.x > -205 && q.x < 62 && q.z > -1830 && q.z < -1700))
+  it('stands in a quarter of garages: no home with shutters and flower pots by the works, and garage things by the walls', () => {
+    const near = d.buildings.filter(b => b.real && b.levels <= 3 && b.p.every(q => q.x > -205 && q.x < 62 && q.z > -1830 && q.z < -1700))
     expect(near.length).toBeGreaterThan(25); expect(near.filter(b => b.kind !== 'industrial').map(b => b.id)).toEqual([])
     for (const id of [3, 9, 14, 77]) expect(workshopFront(id, 40, 7, true).ground).not.toContain('g_home')
-    const kit = worksKit(city as never, () => true), door = hartovPlace(his[0]!).door
+    const kit = worksKit(d, () => true), gate = inCourt(court, 7, 0)
     expect(new Set(kit.things.map(t => t.use))).toEqual(new Set(['tyres', 'crates', 'dumpster'])); expect(kit.stains.length).toBeGreaterThan(20)
-    for (const t of kit.things) expect(Math.hypot(t.x - door.x, t.z - door.z)).toBeGreaterThan(4)
-    expect(worksKit({...(city as object), club: 'panathinaikos'} as never, () => true)).toEqual({things: [], stains: []})
+    for (const t of kit.things) expect(Math.hypot(t.x - gate.x, t.z - gate.z)).toBeGreaterThan(6)
+    expect(worksKit({...d, club: 'panathinaikos'}, () => true)).toEqual({things: [], stains: []})
   })
   it('is light: one small shape, and the phone has its own pictures', () => {
-    const g = readFileSync(DIR + 'front.glb'), j = JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12)).toString('utf8')) as {nodes: {name: string}[]; images?: unknown[]}
-    expect(j.nodes.map(n => n.name).sort()).toEqual(['front', 'glass', 'inside', 'sign']); expect(j.images ?? []).toHaveLength(0); expect(g.length).toBeLessThan(500_000)
-    for (const n of ['front', 'inside', 'sign']) { expect(existsSync(`${DIR}${n}.webp`)).toBe(true); expect(statSync(`${DIR}${n}-m.webp`).size).toBeLessThan(statSync(`${DIR}${n}.webp`).size) }
+    const g = readFileSync(DIR + 'court.glb'), j = JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12)).toString('utf8')) as {nodes: {name: string}[]; images?: unknown[]}
+    expect(j.nodes.map(n => n.name).sort()).toEqual(['court', 'green', 'now', 'office', 'rail', 'sign', 'street']); expect(j.images ?? []).toHaveLength(0); expect(g.length).toBeLessThan(700_000); expect(HARTOV_REACH.lite).toBeLessThan(HARTOV_REACH.desk)
+    for (const n of ['court', 'street', 'office', 'cutout', 'sign-old', 'sign-new']) { expect(existsSync(`${DIR}${n}.webp`)).toBe(true); expect(statSync(`${DIR}${n}-m.webp`).size).toBeLessThan(statSync(`${DIR}${n}.webp`).size) }
   })
 })

@@ -7,8 +7,8 @@
 import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
-import {worksKit} from '@/lib/life/hood/district/hatehiya'
-import {createHartov, hartovFront, isHartov, type Hartov} from './hartov'
+import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
+import {createHartov, type Hartov} from './hartov'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -351,8 +351,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
-  /** the works opposite the ground: its own front in the long wall on HaTehiya (rule life-hartov-front) */
-  let hartov: Hartov | null = null as Hartov | null
+  /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
+  const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: x.year ?? 2026, lite: x.lite, keep, send: x.sendPictures}) : null
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -411,14 +411,13 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       let run = 0; const fronts: FrontWall[] = [], dressed = !!cityKit && b.kind !== 'civic'
       for (let i = 0; i < p.length; i++) {
         const a = p[i]!, e = p[(i + 1) % p.length]!, L = Math.hypot(e.x - a.x, e.z - a.z); if (L < 0.05) continue
+        if (court && b.id === WORKS.building && courtDraws(court, a, e)) { run += L; continue }
         if (dressed && fitsKit({L, h})) {
           const mx = (a.x + e.x) / 2, mz = (a.z + e.z) / 2, turn = inside(p, {x: mx + (e.z - a.z) / L * 0.4, z: mz - (e.x - a.x) / L * 0.4}) ? -1 : 1, nx = (e.z - a.z) / L * turn, nz = -(e.x - a.x) / L * turn
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
           // a side with a yard outside it has balconies too
           const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
-          const works = isHartov(d.club, b.id, {L, nz})
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: works ? hartovFront(workshopFront(b.id * 8 + i, L, h, !!st)) : workshopFront(b.id * 8 + i, L, h, !!st)} : {})})
-          if (works) hartov = createHartov({parent: G, wall: fronts[fronts.length - 1]!, lite: x.lite, keep, send: x.sendPictures})
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : {})})
           run += L; continue
         }
         for (const [y0, y1, cc] of [[0, Math.min(3, h), plinth], [Math.min(3, h), h, tint]] as const) {
@@ -2280,6 +2279,15 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       cabins.push({x: p.x - Math.sin(ry) * 0.15, y: 1.22, z: p.z - Math.cos(ry) * 0.15, ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
       for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: p.x + Math.cos(ry) * wx + Math.sin(ry) * wz, y: 0.32, z: p.z - Math.sin(ry) * wx + Math.cos(ry) * wz, ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
     }
+  }
+  // the court on HaTehiya (hatehiya.ts): its posts and tubs are solid, and two of its people's cars stand in it
+  const court = worksCourt(d), inside = court ? courtKit(court, x.year ?? 2026) : null
+  if (court && inside) solidsOf(UNIT_BOX, inside.solids.map(q => ({x: q.x, y: 0.5, z: q.z, ry: Math.atan2(court.wall.nx, court.wall.nz), sx: q.w, sz: q.l})))
+  for (const q of inside?.cars ?? []) {
+    const len = old ? 4.1 : 4.4, foot = {x: q.x, z: q.z, ry: q.ry, hw: 0.98, hl: 2.32}; if (inWall(WALLS, foot, 0.05) || LAID?.taken(foot, 0.05)) continue
+    LAID?.add(foot); bodies[Math.floor(byPlace(q) * paints.length)]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
+    cabins.push({x: q.x - Math.sin(q.ry) * 0.15, y: 1.22, z: q.z - Math.cos(q.ry) * 0.15, ry: q.ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
+    for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: q.x + Math.cos(q.ry) * wx + Math.sin(q.ry) * wz, y: 0.32, z: q.z - Math.sin(q.ry) * wx + Math.cos(q.ry) * wz, ry: q.ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
   }
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
