@@ -10,14 +10,14 @@
  */
 import * as THREE from 'three'
 
-const f = new Float32Array(1), u = new Uint32Array(f.buffer)
+const ONE = 1 << 23, f = new Float32Array(1), u = new Uint32Array(f.buffer)
 /** a full float as a half, rounded to the nearest. Pure (three's own warns and tables: this one runs over millions of zeros) */
 export function half(v: number): number {
   if (v === 0) return 0
-  f[0] = v; const x = u[0]!, sign = (x >>> 16) & 0x8000, e = ((x >>> 23) & 0xff) - 112, m = x & 0x7fffff
+  f[0] = v; const x = u[0]!, sign = (x >>> 16) & 0x8000, e = ((x >>> 23) & 0xff) - 112, m = x & (ONE - 1)
   if (e >= 31) return sign | 0x7bff
   if (e > 0) return sign | Math.min(0x7bff, (e << 10) + ((m + 0x1000) >>> 13))
-  return e < -10 ? sign : sign | (((m | 0x800000) + (1 << (13 - e))) >>> (14 - e))
+  return e < -10 ? sign : sign | (((m | ONE) + (1 << (13 - e))) >>> (14 - e))
 }
 export function halves(a: Float32Array): Uint16Array { const out = new Uint16Array(a.length); for (let i = 0; i < a.length; i++) { const v = a[i]!; if (v !== 0) out[i] = half(v) } return out }
 
