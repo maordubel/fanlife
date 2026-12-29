@@ -151,4 +151,8 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.forty-people.c': [b('n', 'forty-people.turn.1', {as: 'aside'}), b('n', 'forty-people.turn.2', {as: 'aside'}), b('n', 'forty-people.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.count-them-back.c': [b('n', 'count-them-back.turn.1', {as: 'aside'}), b('n', 'count-them-back.turn.2', {as: 'aside'}), b('n', 'count-them-back.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.r-owner-s3.c': [b('n', 'r-owner-s3.turn.1', {as: 'aside'}), b('n', 'r-owner-s3.turn.2', {as: 'aside'})],
+  'story.m.old-photo.offer': [b('them', 'old-photo.offer.1', {mood: 'warm', gesture: 'point'}), b('them', 'old-photo.offer.2', {mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.m.old-photo.c': [b('n', 'old-photo.turn.1', {as: 'aside'}), b('n', 'old-photo.turn.2', {as: 'aside'}), b('n', 'old-photo.turn.3', {as: 'aside', shot: 'close'})],
+  'story.m.lost-ball.offer': [b('them', 'lost-ball.offer.1', {mood: 'worried', gesture: 'open'}), b('them', 'lost-ball.offer.2', {mood: 'neutral', gesture: 'point'})],
+  'story.m.lost-ball.c': [b('n', 'lost-ball.turn.1', {as: 'aside'}), b('n', 'lost-ball.turn.2', {as: 'aside'}), b('n', 'lost-ball.turn.3', {as: 'aside', shot: 'close'})],
 }

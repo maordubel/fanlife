@@ -74,7 +74,7 @@ import {portraitOf} from '@/lib/life/hood/portraits'
 import {WORKER_CLUB, WORKER_PLACES, fillPorted, loadWorker, workerDrama, workerFor, workerNext, workerTalkNow} from '@/lib/life/hood/story/drama/worker'
 import {registerBuilt} from '@/lib/life/hood/story/drama'
 import {addHoodWords} from '@/lib/life/hood/words'
-import {addStoryWords, storyKnown} from '@/lib/life/hood/story/words'
+import {addStoryWords, storyKnown, STORY_WORDS} from '@/lib/life/hood/story/words'
 import {playerMeet, playerFace, signedKeepWords, type MeetPlace} from '@/lib/life/hood/story/drama/players'
 import {greatAt, nightDays, waitingNow, greatKeepWords, greatRowsOf, greatWatch, greatYears} from '@/lib/life/hood/story/drama/great'
 import {checkInDue, CHECK_INS} from '@/lib/life/hood/story/drama/checkins'
@@ -3560,7 +3560,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // (under a coat nothing goes up: the scarf stays where the story put it, lentCoat.ts)
         const coat = underCoat(playRef.current.plan), raised = coat ? null : raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
         return {scarf: (has && wearRef.current && !coat) || raised === 'scarf', raise: !!raised, smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc && !coat ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
-        talk: tn && feel && !stay && !onPhone(tn.line) ? (c => c && Math.hypot(c.x - sim.x, c.z - sim.z) < 3.2 /* one of the cast book's people is filmed on himself, when he stands there */ ? talkView(tk!.script.who, {...tn, who: c.id as PersonId}, feel, saidNow.current, typingRef.current) : tk!.script.cast ? null /* and nobody else with his mouth shut is filmed under his name */ : !tk!.script.narration || besideHim(tn, sim, level.hood?.people) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current) : null)(tk!.script.cast ? level.hood?.cast?.find(q => q.id === tk!.script.cast) : null) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
+        talk: tn && feel && !stay && !onPhone(tn.line) ? (c => c && Math.hypot(c.x - sim.x, c.z - sim.z) < 3.2 /* one of the cast book's people is filmed on himself, when he stands there */ ? talkView(tk!.script.who, {...tn, who: c.id as PersonId}, feel, saidNow.current, typingRef.current, STORY_WORDS[tn.line] ?? HOOD_WORDS[tn.line]) : tk!.script.cast ? null /* and nobody else with his mouth shut is filmed under his name */ : !tk!.script.narration || besideHim(tn, sim, level.hood?.people) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current, STORY_WORDS[tn.line] ?? HOOD_WORDS[tn.line]) : null)(tk!.script.cast ? level.hood?.cast?.find(q => q.id === tk!.script.cast) : null) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
         if (cr && cr.phase === 'play') {
