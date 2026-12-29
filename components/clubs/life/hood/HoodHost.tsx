@@ -1887,7 +1887,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       }
       // it worked: he is seen having it, here, before anything is told about it (triumph.ts). Not over a night the whistle has just told,
       // nor before a chapter's own film of the same moment
-      const won = witness || fail || matchEnd.current || filmAfter(fid0) ? null : wonAfter({id: fid0, kind: fin.mission.kind, way: fin.approach, choice: fin.choice, said: w(`story.m.${fid0}.done`), tall: heroBody(fin.play.state.age).height, night: !!night, nth: Number(fin.play.state.flags[WON_COUNT] ?? 0)})
+      const won = witness || fail || matchEnd.current || filmAfter(fid0) ? null : wonAfter({id: fid0, kind: fin.mission.kind, way: fin.approach, choice: fin.choice, said: w(`story.m.${fid0}.done`), tall: heroBody(fin.play.state.age).height, night: !!night, nth: Number(fin.play.state.flags[WON_COUNT] ?? 0), flags: fin.play.state.flags})
       if (won) playWon(won, fin.mission.giver, rest); else rest()
       }
       if (fail) { missLand.current = land; setMissFail(fail); cue('click'); go({t: 'missed'}); return }

@@ -16,9 +16,10 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(judge(run({wasLost: true, lost: 5000}))).toEqual([]); expect(judge(run({wasLost: true, lost: 5000, held: 150}))).toHaveLength(1)
   })
   it('the films he sees on the way are measured too: one that never opened, or was too much, refuses the update', () => {
-    const four = ['won', 'packet', 'mood', 'day'].map(name => ({name, film: name, mb: 97, textures: 200}))
-    expect(judge(run({films: four}))).toEqual([]); expect(judge(run({films: four.slice(1)}))).toHaveLength(1)
-    expect(judge(run({films: four.map((f, i) => (i ? f : {...f, film: null}))}))).toHaveLength(1)
+    const five = ['won', 'packet', 'shirt', 'mood', 'day'].map(name => ({name, film: name, mb: 97, textures: 200}))
+    expect(judge(run({films: five}))).toEqual([]); expect(judge(run({films: five.slice(1)}))).toHaveLength(1)
+    expect(judge(run({films: five.map((f, i) => (i ? f : {...f, film: null}))}))).toHaveLength(1)
+    expect(judge(run({films: five.slice(3, 4), asked: 1}))).toEqual([]); expect(judge(run({films: [], asked: 1}))).toHaveLength(1)
     expect(readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')).toContain("{name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}")
   })
   it('the limits only go down, and the gate stands before every merge', () => {

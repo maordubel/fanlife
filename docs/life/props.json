@@ -1,20 +1,20 @@
 {
  "before": {
   "object": 13,
-  "act": 341,
+  "act": 342,
   "model": 250,
-  "nothing": 1922
+  "nothing": 1927
  },
  "now": {
-  "object": 2038,
+  "object": 2042,
   "act": 36,
   "model": 120,
-  "nothing": 332
+  "nothing": 334
  },
  "open": {
   "radio": 13,
+  "scarf": 17,
   "ticket": 13,
-  "scarf": 16,
   "photo": 16,
   "coat": 20,
   "shirt": 8,
@@ -22,8 +22,8 @@
   "box": 11,
   "card": 10,
   "list": 4,
+  "bag": 4,
   "banner": 8,
-  "bag": 3,
   "key": 3,
   "pen": 7,
   "coin": 9,

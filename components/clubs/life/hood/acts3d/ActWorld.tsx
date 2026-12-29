@@ -12,8 +12,8 @@
  * little on a slip (never under reduced motion), chalk, sparks and dust fly in the street, a sound and a buzz.
  */
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
-import {def3d, endsAt, frameOf, lensNow, newAct3d, placeSaid, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
-import type {ActCall, ArenaCam} from '@/lib/life/hood/acts3d/types'
+import {def3d, endsAt, frameOf, lensNow, newAct3d, placeSaid, shaped, type Act3dState, type Anchor, type ArenaFrame, type L3} from '@/lib/life/hood/acts3d'
+import type {ArenaCam} from '@/lib/life/hood/acts3d/types'
 import {carryTilt, type CarryS} from '@/lib/life/hood/acts3d/carry'
 import {liveCue} from '@/lib/life/hood/acts/touchGuide'
 import {dive,KICK3, type KickS} from '@/lib/life/hood/acts3d/kick'
@@ -99,7 +99,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   onDone: (r: ActResult, end: {x: number; z: number} | null) => void
 }) {
   const wrap = useRef<HTMLDivElement>(null)
-  const make = useCallback((sd: number, again?: {best?: number}) => newAct3d(act, {seed: sd, level, mode, v, coast, times, best: again?.best ?? best, ...(again ? {again: true} : {}), still: reduced}), [act, level, mode, v, coast, times, best, reduced])
+  const make = useCallback((sd: number, again?: {best?: number}) => shaped(newAct3d(act, {seed: sd, level, mode, v, coast, times, best: again?.best ?? best, ...(again ? {again: true} : {}), still: reduced}), typeof window === 'undefined' ? 0 : window.innerWidth / window.innerHeight), [act, level, mode, v, coast, times, best, reduced])
   const [st] = useState(()=>({current:make(seed)})), [demo] = useState(()=>({current:make(DEMO.seed)})), demoT = useRef(0), demoEnd = useRef(0)
   /** nobody stands in the picture yet (stage.ts): the film and the act wait, five seconds at the very most */
   const hold = useRef({on: true}), held = useRef(0)
@@ -125,7 +125,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
       life.current += dt
       // the part of the glass the street is seen through (the shell's stub covers the rest): the act is framed in its middle
       const box = wrap.current, field = box?.querySelector('[data-life="act-field"]')
-      if (box) { const r = box.getBoundingClientRect(), f = field?.getBoundingClientRect(); if (r.height > 0) view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}} }
+      if (box) { const r = box.getBoundingClientRect(), f = field?.getBoundingClientRect(); if (r.height > 0) { view.current = {aspect: r.width / r.height, center: f && f.height > 40 ? {x: (f.left + f.width / 2 - r.left) / r.width, y: (f.top + f.height / 2 - r.top) / r.height} : {x: 0.5, y: 0.5}}; shaped(st.current, view.current.aspect) } }
       if(paused.current||document.hidden){if(st.current.kind==='kick')(st.current as KickS).charge=null;raf=requestAnimationFrame(loop);return}
       const ph = phase.current, j = juice.current
       let s = st.current
@@ -140,7 +140,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
       } else {
         const {frozen} = juiceStep(j, dt, null, s.done)
         // a goal is seen twice as long as it takes: the world slows for a breath as the net takes it
-        const big = (s as unknown as {call?: ActCall | null}).call, slow = !still.current && s.kind === 'kick' && big?.good && s.t - big.at < 0.3 ? 0.32 : 1
+        const big = s.call, slow = !still.current && s.kind === 'kick' && big?.good && s.t - big.at < 0.3 ? 0.32 : 1
         // the hit-stop: on a hit the act stands still for a heartbeat (60–90 ms); the street goes on
         if (ph === 'play' && !frozen && !s.done) feel(d.step(s, dt * slow), 'step')
         if (ph === 'play' && s.done && !stamped.current) { stamped.current = true; actStamp(d.result(s).tier ?? 'missed'); window.setTimeout(() => finish.current(), still.current ? 0 : 1250) }
@@ -240,7 +240,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   // the line of the hand stands at the top: nobody speaks on it, and nobody speaks over a face
   const cueUp = playing && !s.done
   // what the friend in it says, over his own head (or from behind, when he is behind you)
-  const lastCall = (s as unknown as {call?: ActCall | null}).call
+  const lastCall = s.call
   const bark = (playing || s.done) && !(lastCall && s.t - lastCall.at < 1.2) ? d.say?.(s) ?? null : null, mateAt = bark ? (bark.who === 'hero' ? frameRef.current?.hero.at : frameRef.current?.cast.find(c => c.who === bark.who)?.at) : null
   const low = !!bark && bark.who !== 'hero' && !!frameRef.current?.cast.some(c => c.who === bark.who && (c.pose.sit || c.pose.knees)) // (who sits or kneels speaks from lower)
   const named = bark ? thingOnCard(null, bark.key) : undefined, barkThing = named?.id === 'bag' ? undefined : named // (the bag he shouts about is in the picture, in its own colour)
@@ -252,7 +252,7 @@ export function ActWorld({w, act, seed, mode, v, coast, tall, level = 0, reduced
   const aside = !heard && !under && !feet && mouth?.front ? (mouth.x <= 0.02 ? '36%' : mouth.x >= 0.98 ? '64%' : null) : null
   const busLeft = kind === 'run' ? Math.max(0, (s as RunS).depart - s.t) : 0
   // the word stamped over the picture on a big moment, and how hard the road rushes past
-  const last = (s as unknown as {call?: ActCall | null}).call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null
+  const last = s.call ?? null, called = last && flow.phase === 'play' && !flow.paused && (s.done || s.t - last.at < 1.15) ? last : null
   const rush = kind === 'run' && playing && !still.current ? Math.max(0, ((s as RunS).speed - RUN.jog) / (RUN.max - RUN.jog)) * ((s as RunS).stumble > 0 ? 0 : 1) : 0
   const cue = liveCue(act, s, false, w), runS = kind === 'run' ? s as RunS : null
   // the line teaches the first ball, his turn at you, the first strides and a choice; after that the picture is left alone

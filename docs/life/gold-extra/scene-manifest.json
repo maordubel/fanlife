@@ -5985,24 +5985,24 @@
     "wants": "the dry rival: A long pause before the punchline.",
     "changes": "You out-sang him. · Twenty minutes of numbers, enjoyed. · He expected that.",
     "action": "He chooses: Sing louder / Argue numbers back / Ignore him",
-    "establishing": "Wide on The ground, the gold hour, 17:30. Slate: The ground · the gold hour · 17:30.",
-    "blocking": "the dry rival at The ground: Makes a gesture a second earlier that is easy to miss; he comes in from the street side; nobody walks him there.",
+    "establishing": "Wide on Travel hub, midday, 14:00. Slate: Travel hub · midday · 14:00.",
+    "blocking": "the dry rival at Travel hub: Makes a gesture a second earlier that is easy to miss; he comes in from the street side; nobody walks him there.",
     "camera": [
-     "Wide: The ground at 17:30.",
+     "Wide: Travel hub at 14:00.",
      "Medium: the dry rival and him, a two-shot at the hook.",
      "Close: on the turning point (“You sing like you’re winning. (beat) You aren’t.”), and on every line the script marks close.",
      "Hold on the dry rival after each choice: the reply is the payoff, the face before the words."
     ],
     "prop": "none in his hands: the faces carry it",
-    "lighting": "the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.",
-    "sound": "the street’s air (amb-park, 8%). The words over the ambience, no music under them; music only at the release.",
+    "lighting": "midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.",
+    "sound": "the street’s air (amb-park, 12%). The words over the ambience, no music under them; music only at the release.",
     "choiceTiming": "3 choices after 1 line, on the last one; leaving is always open.",
     "reaction": [
      "Sing louder → the dry rival: “…that’s not an argument.”",
      "Argue numbers back → “Twenty minutes of numbers. You both enjoy it more than the game.”",
      "Ignore him → the dry rival: “Expected.”"
     ],
-    "handoff": "the act terrace-echo. Then control returns in the street at The ground.",
+    "handoff": "the act terrace-echo. Then control returns in the street at Travel hub.",
     "contract": {
      "hook": "“You sing like you’re winning. (beat) You aren’t.”",
      "need": "the dry rival wants: A long pause before the punchline.",
@@ -6068,24 +6068,24 @@
     "wants": "the dry rival: A long pause before the punchline.",
     "changes": "The last penalty was yours. · You gave the kid the kick. Both teams lifted him. · You refereed. Neutral, nearly.",
     "action": "He chooses: Take the last penalty / Give the last one to the youngest / Referee instead",
-    "establishing": "Wide on The ground, the gold hour, 17:30. Slate: The ground · the gold hour · 17:30.",
-    "blocking": "the dry rival at The ground: Makes a gesture a second earlier that is easy to miss; he comes in from the street side; nobody walks him there.",
+    "establishing": "Wide on Travel hub, midday, 14:00. Slate: Travel hub · midday · 14:00.",
+    "blocking": "the dry rival at Travel hub: Makes a gesture a second earlier that is easy to miss; he comes in from the street side; nobody walks him there.",
     "camera": [
-     "Wide: The ground at 17:30.",
+     "Wide: Travel hub at 14:00.",
      "Medium: the dry rival and him, a two-shot at the hook.",
      "Close: on the turning point (“Five a side, your lot against mine. Penalties decide. (beat) You lose.”).",
      "Hold on the dry rival after each choice: the reply is the payoff, the face before the words."
     ],
     "prop": "none in his hands: the faces carry it",
-    "lighting": "the gold hour (17:30): the sun 11° up in the north; the first lamps and windows coming on; exposure 1.10.",
-    "sound": "the street’s air (amb-park, 8%). The words over the ambience, no music under them; music only at the release.",
+    "lighting": "midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.",
+    "sound": "the street’s air (amb-park, 12%). The words over the ambience, no music under them; music only at the release.",
     "choiceTiming": "3 choices after 1 line, on the last one; leaving is always open.",
     "reaction": [
      "Take the last penalty → “He dives the wrong way. He says it was statistically the right way.”",
      "Give the last one to the youngest → “The kid scores. Both teams lift him.”",
      "Referee instead → the dry rival: “A neutral. From your lot. Now I’ve seen it all.”"
     ],
-    "handoff": "the act penalty-wall. Then control returns in the street at The ground.",
+    "handoff": "the act penalty-wall. Then control returns in the street at Travel hub.",
     "contract": {
      "hook": "“Five a side, your lot against mine. Penalties decide. (beat) You lose.”",
      "need": "the dry rival wants: A long pause before the punchline.",

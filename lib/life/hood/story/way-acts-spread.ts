@@ -107,7 +107,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'md23-defend/cut': 'first-touch',
   'md24-shirt-after/log': 'kit-detective',
   'md24-shirt-after/return': 'pocket-check',
-  'monday-colours/badges': 'sticker-triangle',
   'move-out/the-flat-across-town': 'radio-dial',
   'move-up-across/the-quiet': 'radio-dial',
   'oly-dont-throw/old-ticket': 'drawer-pull',

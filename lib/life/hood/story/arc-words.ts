@@ -507,6 +507,7 @@ const EN = {
   // what the crew's games left with him (ultras.ts), said by the people years later
   'story.mem.close.let-go': 'He takes the little hand before you can. “This one I do not let go of either.”',
   'story.mem.fogged.two': 'At the stop his window mists over. He draws half of something, and waits.', 'story.mem.fogged.quiet': 'At the stop his window mists over. He draws one small ring, and leaves you room.',
+  'story.mem.colours.wall': '“You’re the one from the yard. My sister held hers up because of you.”', 'story.mem.colours.half': '“You held it up at school. My sister said so. Half the yard.”', 'story.mem.colours.few': '“My sister says you were the first. She only had hers in her bag.”',
   'story.mem.papers.neighbour': '“You’re the boy with the bin.”', 'story.mem.papers.kiosk': '“Nobody ever heard you, sir. Only my brakes.”', 'story.mem.papers.dad': 'Dad: “From the back page, always. You brought me one.”',
   'story.mem.md08.told.net': '“The ball was still spinning.”', 'story.mem.md08.told.scorer': '“He ran the wrong way.”', 'story.mem.md08.told.keeper': '“The keeper just sat down.”', 'story.mem.md08.told.man': '“A big man was crying.”',
   'story.mem.md08.told.dad': '“Only sky, and you down there.”', 'story.mem.md08.later.dad': 'Dad: “You told me: only sky, and me. I only saw you.”',

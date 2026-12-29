@@ -145,8 +145,8 @@ const EN = {
   /* 4a · monday-colours */
   'story.m.monday-colours.title': 'Monday Colours',
   'story.m.monday-colours.offer': '“Everyone’s wearing theirs to school on Monday. Everyone. You in?”',
-  'story.m.monday-colours.again': '“Monday. Colours. Don’t forget.”', 'story.m.monday-colours.done': '“Told you. Half the yard.”',
-  'story.m.monday-colours.a.open': 'Scarf on, out in the open', 'story.m.monday-colours.a.under': 'Under the jumper, show it at the gate', 'story.m.monday-colours.a.badges': 'Badges from the kiosk for the two of you',
+  'story.m.monday-colours.again': '“Monday. Colours. Don’t forget.”', 'story.m.monday-colours.done': '“Told you. They all had one.”',
+  'story.m.monday-colours.a.open': 'Scarf up, out in the open', 'story.m.monday-colours.a.under': 'Under the jumper, show it at the gate', 'story.m.monday-colours.a.badges': 'Badges from the kiosk for the two of you',
   'story.m.monday-colours.c': 'By the gate, a kid from the other lot looks you up and down and has something to say about it.',
   'story.m.monday-colours.c.stand': 'Stand there and say nothing', 'story.m.monday-colours.c.laugh': 'Laugh first, with {mate}',
   'story.m.monday-colours.aftermath': 'By the last bell the whole yard knows which side of the street you are from.',

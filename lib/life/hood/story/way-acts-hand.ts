@@ -170,7 +170,7 @@ const HAND: Readonly<Record<string, string>> = {
   'ul04-shove/distance': 'phone-call cuff-roll', 'ul04-shove/steward': 'find-my-people touchline-mic', 'ul05-banner/refuse': 'four-journeys', 'ul05-banner/took-part': 'ticket-desk three-yeses',
   'ul06-gate/accept': 'drawer-pull dads-pace', 'ul07-dads-car/own-it': 'keepsake-give',
   'ul08-loud-one/not-mine': 'ticket-desk three-yeses', 'ul09-split/match': 'terrace-echo four-sightlines', /* alone between the two halves, he sees who stands where */ 'ul09-split/neutral': 'who-was-there', 'ul10-interview/read': 'ticket-desk drawer-pull',
-  'monday-colours/under': 'cuff-roll pocket-check',
+
   'handed-on/let-them-choose': 'drawer-pull shirt-memory pocket-check',
   'no-ticket/radio': 'crate-shift',
   'the-key/the-old-radio': 'radio-dial',

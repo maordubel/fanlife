@@ -2,6 +2,7 @@
  * LIFE · the hood — THE MORNING HE PLAYS (rule life-the-match-goes-on, 9): the bench, the first ball, the same run, the last
  * job and the shirt are one match of the boys, on one morning. No day goes by inside it, and nobody comes between.
  */
+import {readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
 import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
@@ -15,8 +16,11 @@ import {missionStart} from '@/lib/life/hood/daylight'
 
 describe('the morning he plays himself', () => {
   for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: a street opened again in the middle of it has all of them on the grass, though he stands there (29.12.2026)`, async () => {
-    const {lifeHood} = await import('./helpers/lifeHood').catch(() => ({lifeHood: null as never})), {startHood} = await import('@/lib/life/hood/run'), {onGrass} = await import('@/lib/life/hood/district/grass')
-    const run = startHood(lifeHood(club)), p = run.level.hood!.places.find(q => q.id === 'pitch')!; run.sim.x = p.x; run.sim.z = p.z
+    const {hoodLevel} = await import('@/lib/life/hood/level'), {cityLevel} = await import('@/lib/life/hood/district/level'), {startHood} = await import('@/lib/life/hood/run'), {onGrass} = await import('@/lib/life/hood/district/grass')
+    const lv = cityLevel(hoodLevel({id: club, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: club === 'panathinaikos' ? 1963 : 1976} as never, 1), JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as never, 1)
+    const run = startHood(lv), p = run.level.hood!.places.find(q => q.id === 'pitch')!; run.sim.x = p.x; run.sim.z = p.z
+    // (in the middle of play nobody comes out of the air before his eyes)
+    expect(onGrass(null, run, true, false, null)!.there).toEqual([])
     expect(onGrass(null, run, true, true, null)!.there.map(t => t.who).sort()).toEqual(['barry', 'coach', 'mate'])
   })
   for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: one morning, whichever way he takes each of them`, () => {

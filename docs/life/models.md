@@ -447,7 +447,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/walk-80s` | crowd, supporters, walking, riding, march, instanced | –1994 | every club | 4157 | 153 | 0.67 · 1.81 · 1.05 | set |
 | `games/wall-end` | wall, end, street, ball, ground | any | every club | 4246 | 123 | 18 · 9.62 · 17 | hands, set |
 | `games/washing` | washing line, laundry, balcony, alley, street | any | every club | 232 | 12 | 5.91 · 1.96 · 9.52 | flight, set, ultras |
-| `games/yard` | yard, bricks, wall, paving, sand, wet stone, school, street, football | any | every club | 12636 | 338 | 28 · 10.57 · 26.43 | hush, set, ultras +2 |
+| `games/yard` | yard, bricks, wall, paving, sand, wet stone, school, street, football | any | every club | 12636 | 338 | 28 · 10.57 · 26.43 | colours, hush, set +3 |
 
 ## Animals
 
