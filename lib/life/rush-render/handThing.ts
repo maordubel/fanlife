@@ -205,8 +205,9 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
     if (thing.id !== 'ball' && thing.id !== 'hoop') { basis(q.m, c.subVectors(eye, q.m.position)); return }
     q.m.rotation.set(at.z / 0.11, 0, -at.x / 0.11) }
   return {place(thing, palm, eye, pic = {}, tall = 1.76) {
-    for (const [k, q] of made) if (k !== thing?.id && k !== thing?.also?.id) q.m.visible = false
-    if (thing?.also?.at) laid(get(thing.also.id as HandThing), thing.also, eye)
+    const near = new Set<string>(); for (let u = thing; u; u = u.also ?? null) near.add(u.id)
+    for (const [k, q] of made) if (!near.has(k)) q.m.visible = false
+    for (let u = thing?.also ?? null; u; u = u.also ?? null) if (u.at) laid(get(u.id as HandThing), u, eye)
     if (kit && thing?.id !== 'kit') kit.visible = false
     if (folded && !(thing?.id === 'shirt' && pic.kit)) folded.front.visible = folded.under.visible = false
     if (pk && thing?.id !== 'packet') pk.body.visible = pk.top.visible = pk.card.visible = false

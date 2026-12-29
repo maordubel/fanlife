@@ -62,7 +62,7 @@ export const SCRIPT_WORDS: Record<string, string> = {
     s: {count: '“Coins in a row against the card. That’s how you count.”', 'old-one': '“My old one? Top of the wardrobe. It’s big on you.”', crates: '“Heavy at the bottom, glass at the top.”', end: '“So? Let’s see you.”'}}),
   ...ch('f04-round', {title: 'One more round', offer: '“Leaving soon. Twenty minutes. Make them count.”', again: '“The ground. Today. Which way are you coming?”', done: '“Bigger day than you thought.”',
     a: {go: 'Go out with him', yard: 'Play in the yard first, then run', help: 'Help at home, then go with the kiosk'},
-    c: 'The whistle. The fence opens and the whole crowd is on the grass. He is gone.', cc: {search: 'Go and find him', post: 'Hold the goalpost and wait', steward: 'Ask the steward to call him'},
+    c: 'The whistle. The fence opens and the whole crowd is on the grass. He is gone.', cc: {search: 'Go and find him', post: 'Stay where he left you, and wait', steward: 'Ask the steward to call him'},
     z: 'Later, in the kitchen. There is a scrap of paper on the table.', zz: {keep: 'Keep the scrap you got', person: 'Leave the scrap, keep the person', hear: 'Ask him to tell it again'},
     after: 'You were handed something that day. A scrap, or the story.',
     s: {go: '“Stay where I can feel your hand.”', yard: '“One more round and we run. Promise.”', help: '“I’m going up anyway. Walk with me.”', end: '“Where were you? No, tell me slowly.”'}}),

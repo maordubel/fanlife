@@ -36,6 +36,8 @@ export const LINES: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.f05-after.c': [b('n', 'coats.turn.1', {as: 'aside'}), b('n', 'coats.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.dads-hero.c': [b('n', 'laugh.turn.1', {as: 'aside'}), b('n', 'laugh.turn.2', {as: 'aside'}), b('n', 'laugh.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.the-box.c': [b('n', 'box.turn.1', {as: 'aside'}), b('n', 'box.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.f03-window.c': [b('n', 'size.turn.1', {as: 'aside'}), b('n', 'size.turn.2', {as: 'aside', shot: 'close'})],
+  'story.m.f04-round.c': [b('n', 'lost.turn.1', {as: 'aside'}), b('n', 'lost.turn.2', {as: 'aside'}), b('n', 'lost.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.too-dear.c': [b('n', 'hatful.turn.1', {as: 'aside'}), b('n', 'hatful.turn.2', {as: 'aside'}), b('n', 'hatful.turn.3', {as: 'aside', shot: 'close'})],
   'story.m.the-banner.c': [b('n', 'sheet.turn.1', {as: 'aside'}), b('n', 'sheet.turn.2', {as: 'aside', shot: 'close'})],
   'story.m.m04-last-square.c': [b('n', 'last.turn.1', {as: 'aside'}), b('n', 'last.turn.2', {as: 'aside', shot: 'close'})],
