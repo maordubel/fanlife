@@ -18,6 +18,7 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import {flatOf, grainBox, loadRoomKit, stainWood, type RoomKit} from './roomKit'
 import {wallArt} from './wallArt'
 import {loadHomeSet, type ShopSet} from './shopSet'
+import {ballsFor} from './balls'
 import {housePaper, pin, pinUp} from './housePrint'
 import {CUTTINGS, OVER_DESK} from '@/lib/life/paperwork'
 
@@ -377,8 +378,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     { const month = pinUp([pin('n-month', 'x-', K.x1 - 0.012, y + 1.55, K.z1 - 1.125, 0.54)], sheet, 'kitchen-calendar', keep); scene.add(month); hang(month) }
     put(keep(std(second, {roughness: 0.95})), {x0: st.x0 + 0.66, x1: st.x0 + 0.69, z0: st.z1 - 0.5, z1: st.z1 - 0.2}, y + 0.45, y + 0.85) }
   // his room: the ball under the bed, a shelf of annuals, yesterday's socks, the lamp on the desk
-  { const m0 = mark(), ball = new THREE.Mesh(keep(new THREE.IcosahedronGeometry(0.11, 1)), cream); ball.position.set(bd0().x1 - 0.5, y + 0.11, bd0().z1 + 0.25); ball.castShadow = true; scene.add(ball)
-    swap(m0, 'ball', {x: bd0().x1 - 0.5, y, z: bd0().z1 + 0.25, turn: 0.7, h: 0.22})  // two old leather balls, one gone soft
+  { const ball = ballsFor(keep, c.lite).mesh('school'); ball.position.set(bd0().x1 - 0.5, y + 0.11, bd0().z1 + 0.25); ball.rotation.set(0.5, 0.7, 0.2); scene.add(ball)  // (the two old leather ones read as rocks)
     put(wood('#5e3f29'), {x0: B.x0, x1: B.x0 + 0.2, z0: B.z1 - 1.5, z1: B.z1 - 0.4}, y + 1.45, y + 1.48)
     for (let k = 0; k < 7; k++) put(keep(std([club, '#3b4250', '#efe8d8', '#7c3b34'][k % 4]!, {roughness: 0.9})), {x0: B.x0 + 0.02, x1: B.x0 + 0.17, z0: B.z1 - 1.45 + k * 0.1, z1: B.z1 - 1.37 + k * 0.1}, y + 1.48, y + 1.7 + (k % 3) * 0.02)
     put(cream, {x0: bd0().x1 + 0.2, x1: bd0().x1 + 0.34, z0: bd0().z1 + 0.5, z1: bd0().z1 + 0.58}, y, y + 0.03)
@@ -404,7 +404,8 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     // Those hang over the coloured blocks the kit has there (scripts/life/blender/rooms/flat.py, `poster`: the same places)
     { const cut = CUTTINGS.slice(0, Math.min(CUTTINGS.length, Math.ceil(look.flat.posters / 2) + 1)).map((id, k) => pin(id, 'z+', bd.x0 + 0.34 + k * 0.42, y + 2.14 + (k % 2) * 0.05, B.z0 + 0.014, 0.42, (k % 2 ? 1 : -1) * 0.04))
       const dx = p.things.find(b => b.id === 'desk')!.x0, z = B.z1 - 0.1 - 0.026
-      scene.add(pinUp(cut, sheet, 'his-cuttings', keep)); const over = pinUp([pin(OVER_DESK[0], 'z-', dx + 1.46, y + 1.525, z, 0.82), pin(OVER_DESK[1], 'z-', dx + 2.25, y + 1.575, z, 0.6), pin(OVER_DESK[2], 'z-', dx + 3.025, y + 1.5, z, 0.76)], sheet, 'over-his-desk', keep)
+      scene.add(pinUp(cut, sheet, 'his-cuttings', keep)); const over = pinUp([pin(OVER_DESK[0], 'z-', dx + 1.46, y + 1.525, z, 0.82), pin(OVER_DESK[1], 'z-', dx + 2.25, y + 1.575, z, 0.6), pin(OVER_DESK[2], 'z-', dx + 3.025, y + 1.5, z, 0.76),
+        pin('d-front', 'z-', dx + 0.47, y + 1.49, z, 0.46, 0.03), pin('m-wave', 'z-', dx + 0.8, y + 1.52, z - 0.002, 0.34, -0.05), pin('n-slip', 'z-', dx + 1.0, y + 1.42, z - 0.004, 0.24, 0.04)], sheet, 'over-his-desk', keep)
       scene.add(over); hang(over) }
     if (look.flat.fan) for (const [fx, fz] of [[L.x0 + 0.4, L.z1 - 0.4], [B.x0 + 2.5, B.z0 + 0.35]] as const) {
       put(darkM, {x0: fx - 0.16, x1: fx + 0.16, z0: fz - 0.16, z1: fz + 0.16}, y, y + 0.04); put(darkM, {x0: fx - 0.02, x1: fx + 0.02, z0: fz - 0.02, z1: fz + 0.02}, y, y + 1.15)

@@ -52,7 +52,7 @@ export type TownCtx = {
   /** where the dusk rig already stood something on the pavement (trees, stalls, bins, stops), so nothing lands on it */
   taken: {x: number; z: number; r: number}[]
 }
-export type Town = {/** the Athenian periptero, for a real street that has a corner of its own for it (look/district.ts) */ periptero(at: {x: number; z: number}, year: number | null): THREE.Group; /** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; /** where a car stands at a side street's kerb: the real cars park there (fleet.ts) */ curb: readonly {x: number; y?: number; z: number; ry: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
+export type Town = {/** QA probe: the town's row and how many of each of its own things stand in the street */ extras(): {town: string; made: Record<string, number>}; fronts(list: Front[]): void; /** everything now standing on the pavement (trees, bins, stops, people), for the street's paper to keep clear of */ blockers(): {x: number; z: number; r: number}[]; /** where a car stands at a side street's kerb: the real cars park there (fleet.ts) */ curb: readonly {x: number; y?: number; z: number; ry: number}[]; update(sim: {x: number; z: number}, t: number, dt: number): void; dispose(): void}
 
 const C = (h: THREE.ColorRepresentation) => new THREE.Color(h)
 const fb = (w: number, h: number, d: number, px: number, py: number, pz: number) => new THREE.BoxGeometry(w, h, d).translate(px, py, pz)
@@ -172,7 +172,15 @@ const AWN: Record<TownId, [string, string][]> = {
   other: [['#6e7680', '#e2dccf']],
 }
 
-export function dressTown(x: TownCtx): Town {
+/** the Athenian periptero alone, for a real street that has a corner of its own for it (look/district.ts) */
+export function pitchPeriptero(x: TownCtx, at: {x: number; z: number}): THREE.LOD {
+  const corner: {at: {x: number; z: number}; made?: THREE.Group} = {at}; dressTown(x, corner)
+  const g = corner.made!, stand = new THREE.LOD(); stand.name = 'his-periptero'
+  g.traverse(o => { const m = o as THREE.InstancedMesh; if (m.isInstancedMesh) { m.computeBoundingSphere(); m.frustumCulled = true } })
+  // it leaves the lens where the street's small things do (district.ts cityDetail)
+  stand.position.copy(g.position); g.position.set(0, 0, 0); stand.addLevel(g, 0); stand.addLevel(new THREE.Object3D(), x.lite ? 90 : 170); return stand
+}
+export function dressTown(x: TownCtx, corner?: {at: {x: number; z: number}; made?: THREE.Group}): Town {
   const {level, lite, keep, rnd, glowTex} = x
   const district = districtOf(x.clubId)
   const row = x.row ?? townRow(CLUB_TOWN[x.clubId] ?? (x.town === 'other' ? 'eur' : x.town))
@@ -193,6 +201,8 @@ export function dressTown(x: TownCtx): Town {
   const claim = (px: number, pz: number, r: number) => { taken.push({x: px, z: pz, r}) }
   const ticks: ((t: number, dt: number, sim: {x: number; z: number}) => void)[] = []
   const shirts = ['#3b4250', '#6b6f78', '#e6e0d4', '#5a4a3e', '#2e3a4a', '#7a5a48', '#4a5a4e', '#8c8678'].map(c => ok(c))
+
+  if (corner) { corner.made = periptero(corner.at.x, corner.at.z, x.year ?? null, mulberry(71)); return {} as Town }
 
   /* ───────────── the fronts: 3D modules on the walls ───────────── */
   let frontGroup: THREE.Group | null = null
@@ -1093,7 +1103,6 @@ export function dressTown(x: TownCtx): Town {
   function keepDispose(f: () => void) { keep({dispose: f}) }
 
   return {
-    periptero: (at, year) => periptero(at.x, at.z, year, mulberry(71)),
     extras: () => ({town: row.town, made: {...extrasMade}}), curb,
     fronts, blockers: () => taken,
     update(sim, t, dt) { flick(t); for (const f of ticks) f(t, dt, sim) },

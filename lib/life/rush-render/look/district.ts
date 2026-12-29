@@ -35,7 +35,7 @@ import {housePaper, paperQuads, pin} from './housePrint'
 import {bent, hangOutdoor, outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {boardAds, roofAds, streetAds} from '@/lib/life/outdoorAds'
 import {reflectStreet} from './vehicleFinish'
-import {painted, dressTown, shopTexture, type Front as TownFront} from './town'
+import {painted, dressTown, pitchPeriptero, shopTexture, type Front as TownFront} from './town'
 import {DUSK} from './dusk'
 import {facadeMetres, flowFits, flowPieces, flowSize, flowUrl, loadFlowManifest, type FlowPiece} from './flowArt'
 import {yellowBanned} from '@/lib/brand/yellowBan'
@@ -548,6 +548,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // plants and units, built for the made-up street), carried onto the real walls; the rest the light ones below
   const townFrame: {tick?: (sim: V, t: number, dt: number) => void} = {}
   const towned = dressTownFronts(x, G, walls, d, townFrame)
+  // the kiosk man of his street stood on a bare pavement in Athens: his periptero, on the corner the level keeps for it
+  if (x.town === 'ath' && x.stall && x.glowTex) { const k = pitchPeriptero({scene: new THREE.Group(), level: madeUpRow(8), town: x.town, clubId: d.club, lite: x.lite, year: x.year, keep: x.keep, rnd: x.rnd, glowTex: x.glowTex, banned: x.banned, taken: []}, x.stall)
+    if (!x.night) k.getObjectByName('kiosk-pool')?.removeFromParent(); G.add(k) }
   const shopLabels: Label[] = []
   dressFronts(x, G, walls.slice(towned), roofs, d, shopLabels)
   void dressPictures(x, G, picWalls, d)
@@ -2421,6 +2424,8 @@ export function townCells(G: THREE.Group, fg: THREE.Object3D, keep: DistrictCtx[
 
 /* ───────────── the town's own fronts on the real walls: town.ts builds them on a made-up straight row (every wall laid
    end to end on one side), and each piece is then carried to its real wall by that wall's own placement ───────────── */
+/** a street that is not there: the straight row town.ts builds on */
+const madeUpRow = (walk: number) => ({half: 4, walk, bounds: {x0: -40, x1: 40, z0: -2, z1: 0}, goal: {x: 0, z: -1, r: 1}, crossings: [], side: 0, start: {x: 0, z: 0}, areas: [], blocks: []} as unknown as import('@/lib/life/rush/level').Level)
 function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: District, frame: {tick?: (sim: V, t: number, dt: number) => void}): number {
   if (!x.glowTex || x.town === 'other' || !walls.length) return 0
   const route = d.route ?? []
@@ -2428,7 +2433,7 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
   if (route.length > 1) { const dr = (w: Wall) => segDist(route, {x: (w.a.x + w.e.x) / 2, z: (w.a.z + w.e.z) / 2}); const k = new Map(walls.map(w => [w, dr(w)])); walls.sort((a, b) => k.get(a)! - k.get(b)!) }
   let N = 0; for (let run = 0, cap = x.lite ? 1800 : 3600; N < walls.length && run < cap; N++) run += walls[N]!.L
   const WALK = 8
-  const fake = {half: 4, walk: WALK, bounds: {x0: -40, x1: 40, z0: -2, z1: 0}, goal: {x: 0, z: -1, r: 1}, crossings: [], side: 0, start: {x: 0, z: 0}, areas: [], blocks: []} as unknown as import('@/lib/life/rush/level').Level
+  const fake = madeUpRow(WALK)
   const holder = new THREE.Group()
   let town: ReturnType<typeof dressTown>
   try { town = dressTown({scene: holder, level: fake, town: x.town, clubId: d.club, lite: x.lite, year: x.year, keep: x.keep, rnd: x.rnd, glowTex: x.glowTex, banned: x.banned, taken: []}) } catch { return 0 }
@@ -2463,8 +2468,6 @@ function dressTownFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], d: Distr
     if (ls.isLineSegments) { const a = ls.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { p3.fromBufferAttribute(a, i); const s = slotAt(p3.z); if (s) { p3.applyMatrix4(s.M); a.setXYZ(i, p3.x, p3.y, p3.z) } } a.needsUpdate = true; ls.geometry.computeBoundingSphere(); ls.frustumCulled = true }
   })
   root.remove(fg); G.add(fg); fg.name = 'district-town-fronts'
-  // the kiosk man of his street stood on a bare pavement: the made-up street has no corner, so the periptero is set on the real one
-  if (x.town === 'ath' && x.stall) { const k = town.periptero(x.stall, x.year); k.name = 'his-periptero'; const pool = k.getObjectByName('kiosk-pool'); if (pool) pool.visible = x.night; G.add(k) }
   townCells(G, fg, x.keep, x.lite)
   frame.tick = (sim, t, dt) => { try { town.update(sim, t, dt) } catch { /* the laundry keeps still */ } }
   return N
