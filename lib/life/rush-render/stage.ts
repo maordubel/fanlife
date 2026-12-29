@@ -1686,7 +1686,7 @@ export function createStage(o: {/** the whole street is too much for this comput
 
   /* ───────────── the frame ───────────── */
   let heroWas: {x: number; z: number} | null = null
-  let actFar = false, filmed = false, wasFilm = false, gateMan: THREE.Group | null = null
+  let actFar = false, filmed = false, wasFilm = false
   const watchers: THREE.Group[] = []
   /** a person of the cast book in his own body, face, height and clothes (castWear.ts), the colours through the club's policy: the one who stands in the street, and the same one when a film asks for him */
   const bookFig = (id: string, look: Look, off?: number, work?: string): THREE.Group => {
@@ -1700,6 +1700,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   /** the bodies a scene or a turn asks for by name and the street does not keep: the big one, the men of the street, the yard's other boys */
   const summon = (who: string): void => {
+    // the man who keeps the order of the ground, in his bib: at the gate of an act, and on the grass (hood/young-turns.ts)
+    if (who === 'steward' && troupe && !named.has(who)) { const g = sceneFig('steward', castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set('steward', g); watchers.push(g) }
     // Mum, on her feet in her own home (acts3d, hood/turns.ts)
     if (who === 'mum' && troupe && !named.has('mum')) { const g = sceneFig('rachel', MOTHER.body, {top: MOTHER.top ?? '#8a5a4a', pants: MOTHER.pants, hair: MOTHER.hair, height: MOTHER.height, face: 'rachel', scarf: null, pack: false, rank: 1, seed: 62, drop: ['Acc_glasses_round']}, () => figOf({kit: false, female: true, hairStyle: 'bun', top: '#8a5a4a', longSleeves: true, pants: '#2e3240', hair: HAIR[1], skinTone: SKIN_TONES[2]}), 'woman'); scene.add(g); named.set('mum', g); watchers.push(g); troupe.wear(g, lookOf('mum') ?? null) }
     // one of the cast book's people (hood/team-turns.ts: the coach, the man with the bag, the one with the folder): the very one of the street
@@ -2458,8 +2460,6 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (af.scene.k === 'wind') (hero.userData as FigureData).scarf?.forEach(o => { o.visible = false })
       // on a Monday it is in his fist and in his mate's, so it is at nobody's neck (acts/colours.ts); it is back when the act is over
       if (af.scene.k === 'colours') for (const f of [hero, named.get('mate')]) (f?.userData as FigureData | undefined)?.scarf?.forEach(o => { if (!inFist.has(o)) inFist.set(o, o.visible); o.visible = false })
-      // the man at the gate: one body in a steward's bib, made the first time an act has a gate
-      if (!gateMan && troupe && wa.cast.some(c => c.who === 'steward')) { gateMan = sceneFig('steward', castFor({female: false, grey: false, heavy: true, pick: 3}), {top: '#1d222b', pants: '#1d222b', height: 1.84, scarf: null, rank: 1, steward: true, drop: ['Acc_glasses_round']}, () => figOf({kit: false, vest: true, top: '#22262f', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(gateMan); named.set('steward', gateMan) }
       // the men with the torches: plain dark coats of nobody's colour, made the first time an act has one
       for (const c of wa.cast) if (troupe && c.who.startsWith('guard:') && !named.has(c.who)) { const i = Number(c.who.slice(6)), g = sceneFig(c.who, castFor({female: false, grey: i === 1, heavy: i !== 1, pick: 5 + i}), {top: ['#2b2f38', '#3a332d', '#2c3633'][i % 3]!, pants: '#1d222b', height: 1.8 + 0.03 * i, scarf: null, rank: 2, drop: ['Acc_glasses_round']}, () => figOf({kit: false, top: '#2b2f38', longSleeves: true, pants: '#22262f', hair: HAIR[2], hairStyle: 'short', skinTone: SKIN_TONES[3]})); scene.add(g); named.set(c.who, g); watchers.push(g) }
       // his mother at the stove and at the table (acts3d/hush.ts), the old man behind his door (acts3d/flight.ts): at home, not in the street, so made here
