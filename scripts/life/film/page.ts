@@ -9,14 +9,18 @@ import {createCloths} from '@/lib/kit/worn/cloth'
 import {loadKitBook} from '@/lib/kit/worn/book'
 import {standPlan} from '@/lib/life/hood/places/stand'
 import {oldBowl} from '@/lib/life/rush-render/look/bloomfieldOld'
+import {loadOldBloomfield, type OldPart} from '@/lib/life/rush-render/look/bloomfieldAsset'
+import {outdoorPaper, outdoorQuads} from '@/lib/life/rush-render/look/outdoorPrint'
+import {leoforosBoards} from '@/lib/life/rush-render/look/leoforosBowl'
 import {HALL, hallCentre, hallPlan} from '@/lib/life/hood/places/hall'
 import {loadHallAsset} from '@/lib/life/rush-render/look/hallAsset'
 import {buildHall} from '@/lib/life/rush-render/look/hallBowl'
 
-const RED = '#c8102e', WHITE = '#f7f4ee'
+let RED = '#c8102e'; const WHITE = '#f7f4ee'
+const INK: Record<string, string> = {'hapoel-tel-aviv': '#c8102e', panathinaikos: '#0b7a3b'}
 type Key = {t: number; p: Pose}
 export type Who = {name: string; cast: CastId; height: number; look?: string; lead?: string; kit?: string; top?: string; child?: boolean; scarf?: boolean; grey?: boolean; rank?: number; at?: [number, number, number]; turn?: number; phase?: number; pose: Pose | Key[]; on?: string; sit?: [number, number, number]; face?: Record<string, number>; aim?: Record<string, [number, number, number]>; sway?: number}
-export type Ask = {people?: Who[]; frames?: number; fps?: number; warm?: number; year?: number; set?: 'bloomfield-old' | 'hall' | null; setYear?: number; hallShot?: string}
+export type Ask = {people?: Who[]; frames?: number; fps?: number; warm?: number; year?: number; club?: string; set?: 'bloomfield-old' | 'hall' | 'leoforos' | null; setYear?: number; hallShot?: string}
 
 /* ───────── writing out ───────── */
 type Mesh = Record<string, unknown>
@@ -87,6 +91,7 @@ function touch(f: T.Object3D, w: Who, t: number) {
 const handOf = (f: T.Object3D, s: string) => { let h: T.Object3D | null = null; f.traverse(o => { if (o.name === 'middle_01_' + s) h ??= o }); return h ? (h as T.Object3D).getWorldPosition(new T.Vector3()).toArray() : null }
 
 async function dump(o: Ask) {
+  RED = INK[o.club ?? 'hapoel-tel-aviv'] ?? RED
   chunks.length = 0; at = 0; images.clear(); baked.clear()
   const hands: Record<string, unknown[]> = {}, out: Mesh[] = [], F = o.frames ?? 1, fps = o.fps ?? 30, scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 0.56, 0.05, 80); cam.position.set(0, 1.5, 4); cam.lookAt(0, 1.2, 0); scene.add(cam)
   const c = document.createElement('canvas'), gl = new T.WebGLRenderer({canvas: c}); gl.setSize(64, 64)
@@ -95,6 +100,14 @@ async function dump(o: Ask) {
     const show = bowl.show as unknown as (y: number, v: string) => boolean; for (let i = 0; !show(o.setYear ?? 1994, 'ultras') && i < 300; i++) await new Promise(r => setTimeout(r, 100))
     bowl.day(false); await new Promise(r => setTimeout(r, 900)); show(o.setYear ?? 1994, 'ultras'); bowl.update(1, 0); gl.render(scene, cam)
     for (const m of meshes(scene)) out.push(one(m, 'set', false))
+  }
+  if (o.set === 'leoforos') { // the measured inside, in the ground's own frame: every stand, and our own boards round the grass
+    const kept = <X extends {dispose(): void}>(x: X) => x, seats = (o.setYear ?? 2026) >= 2001, m = await loadOldBloomfield((seats ? 'leoforos/inside-seats' : 'leoforos/inside-terrace') as OldPart, {lite: false, keep: kept} as never)
+    const g = new T.Group(); scene.add(g); for (const [name, mesh] of m!.nodes) if (!/-mix\./.test(name)) { mesh.name = name; g.add(mesh) }
+    const all = [...leoforosBoards('family', seats), ...leoforosBoards('ultras', seats)].filter((b, i, l) => l.indexOf(b) === i)
+    let shownYet = false; const paper = outdoorPaper({lite: false, ink: RED, keep: kept, alive: () => true, shown: () => { shownYet = true }}), ads = new T.Mesh(outdoorQuads(all), paper); ads.name = 'ads'; g.add(ads)
+    for (let i = 0; !shownYet && i < 100; i++) { gl.render(scene, cam); await new Promise(r => setTimeout(r, 100)) } gl.render(scene, cam)
+    for (const x of meshes(g)) out.push({...one(x, 'set', false), path: x.name})
   }
   if (o.set === 'hall') {
     const plan = hallPlan(-60, 5, 40), asset = await loadHallAsset(false), hall = buildHall(plan, {ink: '#c8102e', paper: '#f4efe4', name: 'HAPOEL', initials: 'HTA'}, {year: o.setYear ?? 2004, night: true, shot: undefined} as never, false, false, asset), q = hallCentre(plan)
@@ -105,7 +118,7 @@ async function dump(o: Ask) {
   }
   const who = o.people ?? []
   if (who.length) {
-    const troupe = createTroupe({max: who.length + 4, lite: false, year: () => o.year ?? 1995, streetLight: true, ownFaces: true, expressive: true, cloth: (h: string) => clubCloth(h, RED, () => false)} as never), cloths = createCloths({lite: false}), book = await loadKitBook('hapoel-tel-aviv'), rows = await lookIndex(), cl = {primary: '#888888', secondary: WHITE, trim: WHITE, pattern: 'plain' as const}
+    const troupe = createTroupe({max: who.length + 4, lite: false, year: () => o.year ?? 1995, streetLight: true, ownFaces: true, expressive: true, cloth: (h: string) => clubCloth(h, RED, () => false)} as never), cloths = createCloths({lite: false}), book = await loadKitBook(o.club ?? 'hapoel-tel-aviv'), rows = await lookIndex(), cl = {primary: '#888888', secondary: WHITE, trim: WHITE, pattern: 'plain' as const}
     scene.add(troupe.shadows, troupe.far)
     const figs: T.Object3D[] = []
     for (const w of who) {

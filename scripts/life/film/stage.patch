@@ -1,8 +1,7 @@
 diff --git a/lib/life/rush-render/stage.ts b/lib/life/rush-render/stage.ts
-index 1fd6e976..f495f84f 100644
 --- a/lib/life/rush-render/stage.ts
 +++ b/lib/life/rush-render/stage.ts
-@@ -327,7 +327,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+@@ -329,7 +329,7 @@
    // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
    // a phone in a real city has its own ladder, above one drawn pixel per CSS pixel (look/sharp.ts)
    const sharp = lite && realCity ? !phone && !gpuHurt() ? deskCityLadder(window.devicePixelRatio, deskCard() === 'soft') : phoneCityLadder(window.devicePixelRatio, (navigator as Navigator & {deviceMemory?: number}).deviceMemory, gpuHurt()) : null
@@ -11,7 +10,7 @@ index 1fd6e976..f495f84f 100644
    renderer.setPixelRatio(dprMax * (sharp ? sharp.scales[sharp.start]! : 1))
    renderer.info.autoReset = false
    // a shader's log is read only when something is wrong in development: in play, reading it waits for the compile to finish
-@@ -1631,7 +1631,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+@@ -1633,7 +1633,7 @@
    const sharpGov = sharp ? sharpGovernor(sharp) : null
    let slowT = 0, slowCityFrames = 0, gov = sharp ? sharp.start : 0, govMs = 16.7, govHold = 0, mirrorN = lite ? 2 : 1, viewW = 1, viewH = 1, frames = 0, lastCalls = 0, lastTris = 0
    duskDress?.mirrorEvery(mirrorN)
@@ -20,15 +19,15 @@ index 1fd6e976..f495f84f 100644
    const govern = (ms: number) => {
      // a stall (a tab coming back, a shader compiling) is not the device's speed
      // Three consecutive very slow frames are sustained overload. Previously the
-@@ -3122,6 +3122,7 @@ export function createStage(o: {/** the whole street is too much for this comput
+@@ -3125,6 +3125,7 @@
      if (cold && warmOn && !warmBusy && !resting) cold.frame(performance.now() / 1000)
      if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
      cutPeople()
 +    { (globalThis as any).__adStage = {scene, cam, renderer}; const A = (globalThis as unknown as {__adCam?: number[]}).__adCam; if (A) { cam.position.set(A[0]!, A[1]!, A[2]!); cam.lookAt(A[3]!, A[4]!, A[5]!); cam.fov = A[6]!; cam.far = A[7] ?? 2500; if (A[8] && scene.fog) (scene.fog as any).density = A[8]; cam.updateProjectionMatrix() } }
-     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
-     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
-     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
-@@ -3573,10 +3574,11 @@ export function createStage(o: {/** the whole street is too much for this comput
+     // more for the first time than one frame may send (his first street, a new place, a cut across the town): laid in
+     // portions, and shown when it is whole (look/layIn.ts). The picture before it stays until then
+     if (picCap && warmOn && !warming && (!laidOnce || laidAt.distanceToSquared(cam.position) > 400 || laidTurn.angleTo(cam.quaternion) > 0.7)) { laidOnce = true; laidAt.copy(cam.position); laidTurn.copy(cam.quaternion); if (lay.owed() > BREATH) { void layNow(); return } }
+@@ -3612,10 +3613,11 @@
    const actSoon = (kind: import('../hood/acts3d/types').ArenaFrame['scene']['k']) => { /* who is in the scene has his look here before it opens: nobody changes in front of him */ if ((kind === 'hush' || kind === 'flight') && troupe && lookRows.length) for (const m of [kind === 'hush' ? motherLook() : null, storyLook('elder', 32, spec.skin, lookRows)]) if (m) void loadLook(m, !lite).catch(() => undefined)
      void arena?.soon(kind).then(g => { if (g) return compileSafe(g, cam, scene) }).catch(() => undefined) }
    /** what he has on, put on him: every frame, and by hand while the street behind a screen stands still (`dress`) */
