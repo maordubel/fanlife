@@ -1,6 +1,6 @@
 /**
  * LIFE · THE OPENING FILM, the pictures (timeline and words: `lib/life/hood/birthFilm.ts`). A set of its own, drawn by the
- * game's renderer while the city is still on its way behind it: a room in the low sun, a lane down to the sea, a pram, an old
+ * game's renderer on the card the street has given back (`birthLive.ts`): a room in the low sun, a lane down to the sea, a pram, an old
  * street, the club's own measured ground, a stand at night. The people are the game's people, the fronts are the city kit's,
  * the cars the fleet's. Whatever is the club's (colours, crest, ground, town) comes in `BirthFacts`: no club is written here.
  */
@@ -34,7 +34,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a
 const ROOM: Light = {key: '#ffb066', k: 9.5, from: [-5.4, 3.35, 0.9], at: [0.2, 0.6, -0.1], sky: '#c98f5e', ground: '#5a3420', hemi: 0.62, env: 0.16, exp: 0.86, back: '#1c0f08', fill: ['#ffb27a', 5.5, [1.7, 1.9, 1.9]], reach: 3.6}
 const DAY: Light = {key: '#ffe3c4', k: 2.7, from: [7, 9, 9], sky: '#dce6ee', ground: '#8d7f70', hemi: 1.05, env: 0.55, exp: 0.86, back: '#cfd6d8', fog: ['#cfd4d2', 45, 230], reach: 14}
 const LIGHTS: Record<BirthShot, Light> = {
-  name: ROOM, yours: ROOM, cot: ROOM, asleep: {...ROOM, k: 7, from: [-2.6, 3.9, -3.4], at: [0, 0.5, 0], fill: ['#ffc391', 7.5, [0.9, 1.75, 1.7]]},
+  name: ROOM, land: ROOM, cot: ROOM, asleep: {...ROOM, k: 7, from: [-2.6, 3.9, -3.4], at: [0, 0.5, 0], fill: ['#ffc391', 7.5, [0.9, 1.75, 1.7]]},
   lane: {key: '#ffbf80', k: 4.4, from: [-9, 7.5, -13], sky: '#e8c39a', ground: '#7a5638', hemi: 0.85, env: 0.4, exp: 0.84, back: '#e9c596', fog: ['#e7c192', 30, 260], reach: 15},
   pram: {...DAY, k: 1.7, hemi: 1.35, from: [3, 7, 1], reach: 3}, scarf: {...DAY, k: 1.7, hemi: 1.35, from: [3, 7, 1], reach: 3}, walk: DAY, 'walk-near': DAY,
   ground: {...DAY, key: '#ffdcb6', k: 3, from: [14, 13, 16], reach: 34, fog: ['#d5d8d3', 70, 340]},
@@ -45,7 +45,7 @@ const ONE = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const wob = (n: number) => { const h = Math.sin(n * 12.9898) * 43758.5453; return h - Math.floor(h) }
 const NAVY = '#24375f', CREAM = '#efe8da'
 
-export type BirthFilm = {scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** everything the first pictures need is here */ ready: Promise<void>; /** every set is here */ whole: Promise<void>; frame(t: number, dt: number, aspect: number): void; /** the picture's exposure at this moment */ exposure(): number; dispose(): void}
+export type BirthFilm = {scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** everything the first pictures need is here */ ready: Promise<void>; /** every set is here */ whole: Promise<void>; frame(t: number, dt: number, aspect: number): void; /** the picture's exposure at this moment */ exposure(): number; /** the sets a shot is played on, and all of them */ setsOf(id: BirthShot): readonly THREE.Group[]; sets(): readonly THREE.Group[]; dispose(): void}
 
 export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boolean; banned?: (hex: string) => boolean}): BirthFilm {
   const f = o.facts, lite = !!o.lite, banned = o.banned ?? (() => false), own: {dispose(): void}[] = []; let gone = false
@@ -66,7 +66,7 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
   // the scarf: the club's two colours, its name across the middle, its crest at both ends
   const scarf = canvas(1536, 184, (g, w, h) => { g.fillStyle = f.p; g.fillRect(0, 0, w, h); g.fillStyle = f.s; g.fillRect(0, 10, w, 7); g.fillRect(0, h - 17, w, 7)
     for (const e of [0, 1]) { const x0 = e ? w - 330 : 90; for (let i = 0; i < 5; i++) g.fillRect(x0 + i * 52, 26, 24, h - 52); g.fillStyle = f.p; g.beginPath(); g.arc(x0 + 116, h / 2, 74, 0, 7); g.fill(); g.fillStyle = f.s; mark(g, x0 + 116, h / 2, 122) }
-    word(g, f.name.toUpperCase(), w / 2, h / 2 + 4, 104, w - 800, f.s); knit(g, w, h); g.fillStyle = f.s; for (const x of [0, w - 26]) for (let y = 0; y < h; y += 9) g.fillRect(x, y, 26, 5) }); marked.push(scarf)
+    word(g, f.name.toLocaleUpperCase('el') /* (Greek capitals carry no accent; Latin ones are the same) */, w / 2, h / 2 + 4, 104, w - 800, f.s); knit(g, w, h); g.fillStyle = f.s; for (const x of [0, w - 26]) for (let y = 0; y < h; y += 9) g.fillRect(x, y, 26, 5) }); marked.push(scarf)
   const flag = canvas(768, 512, (g, w, h) => { for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? f.s : f.p; g.fillRect(i * w / 7, 0, w / 7 + 1, h) } g.fillStyle = f.p; g.beginPath(); g.arc(w / 2, h / 2, 128, 0, 7); g.fill(); mark(g, w / 2, h / 2, 214); knit(g, w, h) }); marked.push(flag)
   const pennant = canvas(256, 384, (g, w, h) => { g.clearRect(0, 0, w, h); g.beginPath(); g.moveTo(6, 4); g.lineTo(w - 6, 4); g.lineTo(w / 2, h - 6); g.closePath(); g.fillStyle = f.p; g.fill(); g.lineWidth = 9; g.strokeStyle = f.s; g.stroke(); mark(g, w / 2, 118, 142) }); marked.push(pennant)
   const quilt = canvas(512, 512, (g, w, h) => { g.fillStyle = '#cdbfa6'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const x = (i + 0.5 + (j % 2) / 2) * 64, y = (j + 0.5) * 64, r = g.createRadialGradient(x, y, 2, x, y, 42); r.addColorStop(0, 'rgba(240,228,206,.38)'); r.addColorStop(1, 'rgba(120,96,70,.16)'); g.fillStyle = r; g.fillRect(x - 32, y - 32, 64, 64); g.fillStyle = 'rgba(168,140,108,.5)'; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill() } })
@@ -296,7 +296,9 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
       case 'window': {
         const lift = 1.33 + 0.02 * Math.sin(sec * 4), z = -1.36; act(boy, 0.45, 0.12, z, Math.PI - 0.5, {mood: 'laugh', joy: 1, awake: true, busy: true, lookDown: -0.25, reach: P(0.88, lift, z - 0.16), reachL: P(0.02, lift, z - 0.3), palm: true, grip: 0.8})
         held.position.set(0.45, lift - 0.04, z - 0.23); held.rotation.y = -0.16; const p = held.geometry.getAttribute('position') as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const x = heldFlat.getX(i); p.setXYZ(i, x, heldFlat.getY(i) - 0.07 * Math.cos(x * 2.9) + 0.004 * Math.sin(x * 30), 0.02 * Math.sin(x * 9 + sec * 2)) } p.needsUpdate = true; held.geometry.computeVertexNormals()
-        return {p: [mix(-0.4, -0.2, ease(k)), 1.34, mix(0.35, 0.1, ease(k))], l: [0.5, 1.24, -1.6], fov: 40, hold: 0.66}
+        // he holds it up to the evening and the ground on the roofs; then the lens rises over his scarf and goes out through the pane, the zoom closing as it flies
+        const n = ease(sec / 1.7), o = clamp((sec - 1.35) / 1.95), q = o * o * (2.2 - 1.2 * o)
+        return {p: [mix(mix(-0.4, -0.2, n), 0.84, ease(o * 1.25)), mix(1.34, 1.66, ease(o * 1.5)), mix(mix(0.35, 0.1, n), -2.62, q)], l: [mix(0.5, 1.02, ease(o * 1.3)), mix(1.24, 2.16, ease(o)), mix(-1.6, -4.2, ease(o * 1.4))], fov: mix(40, 33, ease(o * 1.6)), hold: mix(0.66, 0.5, ease(o))}
       }
       default: return {p: [0, 1.4, 3], l: [0, 1, 0], fov: 36}
     }
@@ -319,6 +321,6 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
     for (const [fig, p] of acted) for (let i = 0; i < (cut ? 14 : 1); i++) pose(fig, p, t + (cut ? (i - 14) * 0.05 : 0), cut ? 0.05 : dt)
     troupe.update(cam.position, null, undefined, cam); kit.update(cam.position); kit2.update(cam.position); for (const x of more) x.update(cam.position); if (street.visible) { fleet.begin(); fleet.update(cam) }
   }
-  return {scene, cam, ready, whole, frame, exposure: () => exp, dispose() { gone = true; troupe.dispose(); for (const x of own.reverse()) x.dispose(); scene.clear() }}
+  return {scene, cam, ready, whole, frame, exposure: () => exp, setsOf: id => sets[id] ?? [], sets: () => groups, dispose() { gone = true; troupe.dispose(); for (const x of own.reverse()) x.dispose(); scene.clear() }}
 }
 export const BIRTH_IDS = BIRTH_SHOTS.map(s => s.id)

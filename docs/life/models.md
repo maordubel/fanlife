@@ -12,14 +12,14 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `assets/cast/father` | father | any | every club | 45488 | 2194 |  | UiQa, HoodHost, characters +19 |
 | `assets/cast/father_heavy` | father, heavy | any | every club | 43704 | 2089 |  | castWear, human, kit +5 |
 | `assets/cast/girl` | girl | any | every club | 46776 | 1738 |  | people, sprites, family-kit +9 |
-| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, castWear, human +5 |
+| `assets/cast/grandfather` | grandfather | any | every club | 40454 | 2443 |  | flowArtSpec, castWear, human +4 |
 | `assets/cast/grandmother` | grandmother | any | every club | 41026 | 2106 |  | human, kit, life |
 | `assets/cast/look-fan-man-00s` | fan, man, supporter, crowd, terrace | 2000–2009 | every club | 31904 | 1413 |  | looks, terracePeople |
 | `assets/cast/look-fan-man-20s` | fan, man, supporter, crowd, terrace | 2020– | every club | 29422 | 1245 |  | looks, terracePeople |
 | `assets/cast/look-fan-man-80s` | fan, man, supporter, crowd, terrace | 1978–1989 | every club | 30848 | 1345 |  | looks, terracePeople |
 | `assets/cast/look-fan-older-00s` | fan, older, supporter, crowd, terrace | 2000–2009 | every club | 28755 | 1807 |  | looks, terracePeople |
 | `assets/cast/look-fan-older-20s` | fan, older, supporter, crowd, terrace | 2020– | every club | 30857 | 1555 |  | looks, terracePeople |
-| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks, terracePeople, stage |
+| `assets/cast/look-fan-older-80s` | fan, older, supporter, crowd, terrace | 1978–1989 | every club | 27415 | 1881 |  | looks, terracePeople |
 | `assets/cast/look-fan-teen-00s` | fan, teen, supporter, crowd, terrace | 2000–2009 | every club | 28846 | 1439 |  | looks, terracePeople |
 | `assets/cast/look-fan-teen-20s` | fan, teen, supporter, crowd, terrace | 2020– | every club | 29662 | 1341 |  | looks, terracePeople |
 | `assets/cast/look-fan-teen-80s` | fan, teen, supporter, crowd, terrace | 1978–1989 | every club | 29662 | 1388 |  | looks, terracePeople |
@@ -266,7 +266,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/hydrant` | hydrant | any | every club | 2914 | 498 | 0.87 · 0.8 · 0.32 | **not named in code** |
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | panes, home |
-| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | fixtures, home, where +6 |
+| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | look-rows, fixtures, home +7 |
 | `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | keepArt, venueDress, hapoel-tel-aviv +7 |
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | keepArt, thingWords, home +3 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |

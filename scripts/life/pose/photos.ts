@@ -4,7 +4,7 @@ import {pose, type Pose} from '@/lib/life/rush-render/figure'
 import {humanOf} from '@/lib/life/rush-render/human/human'
 import {row, type Who} from './entry'
 
-type One = Who & {x: number; z: number; turn: number; y?: number; p: Pose; /** nothing on his lip yet */ bare?: boolean; /** a card in his right hand */ card?: boolean}
+type One = Who & {x: number; z: number; turn: number; y?: number; p: Pose; /** nothing on his lip yet */ bare?: boolean; /** a card in his right hand */ card?: boolean; /** he sits on somebody's shoulders: his legs come down over the chest, not behind the back */ legs?: boolean; /** whose shoes his hands hold (which one of the picture) */ shoes?: number}
 type Photo = {who: One[]; cam: [number, number, number]; look: [number, number, number]; fov: number; set: 'fence' | 'gate' | 'lift' | 'pitch'; w: number; h: number}
 const std = (color: string, o: T.MeshStandardMaterialParameters = {}) => new T.MeshStandardMaterial({color, roughness: 0.95, ...o})
 const box = (s: T.Scene, m: T.Material, w: number, h: number, d: number, x: number, y: number, z: number, r = 0) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.y = r; b.castShadow = b.receiveShadow = true; s.add(b); return b }
@@ -37,13 +37,19 @@ function build(s: T.Scene, kind: Photo['set']) {
   }
 }
 let gl: T.WebGLRenderer | null = null
+/** a bone turned so that what hangs from it lies this way (in the world) */
+const aim = (m: T.Object3D, bone: string, child: string, x: number, y: number, z: number) => { const b = m.getObjectByName(bone), c = m.getObjectByName(child); if (!b || !c) return; m.updateWorldMatrix(true, true)
+  const from = c.getWorldPosition(new T.Vector3()).sub(b.getWorldPosition(new T.Vector3())).normalize(), q = new T.Quaternion().setFromUnitVectors(from, new T.Vector3(x, y, z).normalize()), w = b.getWorldQuaternion(new T.Quaternion()).premultiply(q), up = b.parent!.getWorldQuaternion(new T.Quaternion()).invert(); b.quaternion.copy(up.multiply(w)) }
+const legs = (m: T.Object3D) => { for (const [s, k] of [['l', 1], ['r', -1]] as const) { aim(m, `thigh_${s}`, `calf_${s}`, k * 0.42, -0.2, 1); aim(m, `calf_${s}`, `foot_${s}`, k * -0.06, -1, 0.1); aim(m, `foot_${s}`, `ball_${s}`, k * 0.12, -0.45, 1) } m.updateWorldMatrix(true, true) }
 async function photo(o: Photo) {
   if (!gl) { gl = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); gl.toneMapping = T.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; document.body.append(gl.domElement) }
   gl.setSize(o.w, o.h); const R = await row({who: o.who}); build(R.scene, o.set)
   for (const x of [...R.scene.children]) if ((x as T.Light).isLight) R.scene.remove(x)
   R.scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', 1.25)); const sun = new T.DirectionalLight('#ffffff', 2.9); sun.position.set(-3.4, 5.2, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -7, right: 7, top: 7, bottom: -4}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; R.scene.add(sun)
   o.who.forEach((w, i) => { const f = R.figs[i]!; f.position.set(w.x, w.y ?? 0, w.z); f.rotation.y = w.turn })
-  for (let t = 0; t < 3.2; t += 1 / 30) o.who.forEach((w, i) => pose(R.figs[i]!, w.p, t + i * 0.7, 1 / 30))
+  const shoe = (i: number, s: string) => { const v = humanOf(R.figs[i]!)?.model?.getObjectByName(`foot_${s}`)?.getWorldPosition(new T.Vector3()); return v ? {x: v.x + (s === 'l' ? 0.05 : -0.05), y: v.y - 0.03, z: v.z + 0.03} : null }
+  const mine = o.who.map((w, i) => ({w, i})).sort((a, b) => (a.w.shoes === undefined ? 0 : 1) - (b.w.shoes === undefined ? 0 : 1)) // (who holds is posed after whom he holds)
+  for (let t = 0; t < 3.2; t += 1 / 30) for (const {w, i} of mine) { pose(R.figs[i]!, w.shoes === undefined ? w.p : {...w.p, reach: shoe(w.shoes, 'r'), reachL: shoe(w.shoes, 'l'), grip: 0.6}, t + i * 0.7, 1 / 30); const m = humanOf(R.figs[i]!)?.model; if (w.legs && m) legs(m) }
   const cam = new T.PerspectiveCamera(o.fov, o.w / o.h, 0.1, 120); cam.position.set(...o.cam); cam.lookAt(...o.look); cam.updateMatrixWorld(); R.troupe.update(cam.position, null, undefined, cam)
   o.who.forEach((w, i) => { const h = humanOf(R.figs[i]!); if (h?.model) { h.model.visible = true; h.model.traverse(x => { const m = x as T.Mesh; if (m.isMesh) m.castShadow = true; if (w.bare && /moustache|beard|whiskers/i.test(x.name)) x.visible = false }) } if (h?.classic) h.classic.visible = false })
   o.who.forEach((w, i) => { if (!w.card) return; const b = humanOf(R.figs[i]!)?.model?.getObjectByName('hand_r'); if (b) { const at = b.getWorldPosition(new T.Vector3()), c = box(R.scene, std('#f6f3ea'), 0.085, 0.12, 0.004, at.x, at.y + 0.17, at.z + 0.03); c.castShadow = false } })

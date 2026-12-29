@@ -16,8 +16,15 @@ export const PHOTOS = {
     {cast: 'father', height: 1.86, seed: 91, look: 'look-father', x: 0.6, z: -0.04, turn: -0.25, set: 'blouse-man', p: {idle: 'pockets', speed: 0, mood: 'neutral'}}]},
   // "A boy sits on somebody's shoulders, and a big hand holds his shoe": outside the same gate. The boy is Dad; the shoulders are his father's
   shoulders: {set: 'gate', cam: [0.42, 1.62, 3.0], look: [0, 1.62, 0], fov: 36, who: [
-    {cast: 'father', height: 1.82, seed: 12, look: 'look-father', x: 0, z: 0, turn: 0.14, set: 'suit-sixties', p: {gesture: 'carryKid', speed: 0, mood: 'laugh', joy: 0.6}},
-    {story: 'hero', age: 7, cast: 'boy', height: 1.2, child: true, x: -0.012, z: -0.085, y: 1.1, turn: 0.14, set: 'kid-check', p: {ride: true, speed: 0, mood: 'laugh', joy: 1}}]},
+    {cast: 'father', height: 1.82, seed: 12, look: 'look-father', x: 0, z: 0, turn: 0.14, set: 'suit-sixties', shoes: 1, p: {speed: 0, mood: 'laugh', joy: 0.6}},
+    {story: 'hero', age: 7, cast: 'boy', height: 1.2, child: true, x: -0.012, z: -0.085, y: 1.1, turn: 0.14, set: 'kid-check', legs: true, p: {ride: true, speed: 0, mood: 'laugh', joy: 1}}]},
+  // everybody who was there that day, outside the ground, and a hand of somebody who did not get into it whole: what the pictures of his own years show
+  together: {set: 'fence', cam: [0.12, 1.55, 3.3], look: [0.06, 1.5, 0], fov: 29, who: [
+    {cast: 'father', height: 1.8, seed: 44, look: 'look-fan-man-80s', x: -0.7, z: -0.16, turn: 0.3, set: 'blouse-man', p: {gesture: 'thumb', speed: 0, mood: 'laugh', joy: 1}},
+    {own: 'pl-winger', cast: 'father', height: 1.74, x: -0.24, z: 0.12, turn: 0.12, set: 'seventies-check', p: {idle: 'hip', speed: 0, mood: 'smile', joy: 1}},
+    {own: 'crowd-shani', cast: 'mother', height: 1.66, x: 0.2, z: -0.06, turn: -0.08, p: {idle: 'crossed', speed: 0, mood: 'smile', joy: 0.9, lookY: 0}},
+    {cast: 'father_heavy', height: 1.76, seed: 71, look: 'look-fan-older-80s', x: 0.66, z: -0.12, turn: -0.3, set: 'seventies-knit', p: {idle: 'pockets', speed: 0, mood: 'smile', joy: 0.8}},
+    {cast: 'father', height: 1.82, seed: 15, look: 'look-father', x: 1.42, z: 0.24, turn: -0.5, set: 'seventies-check', p: {gesture: 'wave', speed: 0, mood: 'laugh', joy: 0.8}}]},
   // the street's own paper: the lift works again, and the neighbour from the house committee shows it
   lift: {set: 'lift', cam: [0.2, 1.5, 2.3], look: [0.06, 1.46, -0.5], fov: 37, who: [
     {own: 'ilan', cast: 'father', height: 1.76, x: 0.62, z: -0.3, turn: -0.22, set: 'mens-cardigan', p: {gesture: 'thumb', speed: 0, mood: 'laugh', joy: 0.5}}]},
@@ -36,7 +43,7 @@ export async function print(png, seed) {
   return sharp(out, {raw: {width: info.width, height: info.height, channels: 3}}).png().toBuffer()
 }
 if (process.argv[1]?.endsWith('photos.mjs')) {
-  const HELD = ['fence', 'shoulders'], dirs = ['public/life/photos', 'scripts/life/paperwork/photos'], TABLE = 'lib/life/photographs.ts'; for (const d of raw ? [raw] : dirs) mkdirSync(d, {recursive: true}); const B = await openBench('photos.ts')
+  const HELD = ['fence', 'shoulders', 'together'], dirs = ['public/life/photos', 'scripts/life/paperwork/photos'], TABLE = 'lib/life/photographs.ts'; for (const d of raw ? [raw] : dirs) mkdirSync(d, {recursive: true}); const B = await openBench('photos.ts')
   /* Dad before his moustache: his own face with the lip bare (a retouched copy, for this picture only) */ await B.page.route('**/faces/kobi.webp*', r => r.fulfill({path: 'scripts/life/pose/kobi-young.webp', contentType: 'image/webp'}))
   try { let seed = 7; for (const [id, o] of Object.entries(PHOTOS)) { seed += 13; if (only && !only.includes(id)) continue
     await B.page.setViewportSize({width: W, height: H}); const names = await B.page.evaluate(o => window.__photo(o), {...o, w: W, h: H}); if (raw) console.log(names.join('\n'))

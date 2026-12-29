@@ -16,7 +16,7 @@ export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'poin
 /** where the one it is about stands, and how he came there */
 export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
-export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out'
+export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, over his shoulder (FilmWorld.lies) */ 'lies'
 export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'kid' | 'steward', n: number, does: Doing | 'pass' | 'leave' | 'come' | 'sing' | 'ahead' | 'main']
 export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
@@ -111,7 +111,7 @@ export function picture(row: Row, g: Geo, K: number, L: number): Pic {
   const hAt = of === 'h' ? heldAt(mine, g.H, heroF, T, K) : null, xAt = of === 'x' ? at3(spot(g, 0.72, 0.18), tid === 'ball' || tid === 'hoop' ? 0.11 : tid === 'box' ? 0.09 : 0.03) : null, at = oAt ?? hAt ?? xAt
   const eyes = row.at === 'beside' ? (now === 'say' || now === 'pull' || now === 'laugh' ? him : far) : him, w = {eyes, thing: of === 'o' ? tid : null, pull: at3(add(g.H, {x: M.p.x - g.H.x, z: M.p.z - g.H.z}, 0.22), 0.55 * T)}
   const p0 = doing(row.does, M.p, f, h, K, {...w, at: oAt}), pose = row.then ? into(p0, doing(row.then, M.p, f, h, K, {...w, at: oAt}), swap, M.p, f, h) : p0
-  const saw = K > 0.4 ? 1 : 0, look = row.at === 'beside' ? (saw && row.who ? at3(M.p, 0.9 * h) : far) : sees ? (tid && of !== 'h' && at && !saw ? at : at3(M.p, 0.92 * h)) : far
+  const saw = K > 0.4 ? 1 : 0, look = row.at === 'beside' ? (saw && row.who ? at3(M.p, 0.9 * h) : far) : sees ? (tid && of !== 'h' && at && !saw ? at : at3(M.p, 0.92 * h)) : row.lens === 'lies' && g.lies ? g.lies : far
   const heroPose = {mood: row.his?.[saw] ?? 'neutral', ...doing(mine, g.H, heroF, T, K, {eyes: look, thing: of === 'h' ? tid : null, at: hAt}), ...(saw && of === 'h' && sees ? {look: at3(M.p, 0.92 * h)} : {})}
   const cam = lensAt(row, g, K, M.p, h, at)
   return {hero: {...g.H, face: heroF, pose: heroPose}, other: row.who ? {...M.p, face: f, pose: {mood: row.mood?.[saw] ?? 'neutral', ...pose, speed: M.v, ...(K > 0.9 ? {speak: 0} : {})}} : {...g.K, face: 0, pose: {}}, more: people(row, g, K, K * L), cam, thing: tid && at ? shown(tid, at, of!) : null, at, holder: of}
@@ -148,6 +148,9 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
   if (row.at === 'beside') { const behind = sideOf(row), round = (u: number) => eyes.round(g, m, u)
     if ((row.lens === 'off' || row.lens === 'into') && t) return row.lens === 'off' ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), round(0), 0.3, 0.8) : go(round(0), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.25, 0.85)
     const u = mix(ease((K - 0.2) / 0.62), K, 0.12); return E(round(behind ? u : 1 - u)) }
+  // (what is told of is in the picture from its first word: it came in at the last third of it, 29.12.2026)
+  if (row.lens === 'on' && t) { const e = eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')); return go({...e, fov: e.fov + 7}, e, 0, 1) }
+  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = dirTo(l, g.H), e = {p: add(add(l, u, 0.5), {x: u.z, z: -u.x}, 0.1), y: l.y + 0.62, l: add(l, u, 0.02), ly: l.y, fov: 50}; return go({...e, fov: 57}, e, 0, 1) }
   if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
   switch (row.lens) {
     case 'over': return go(eyes.over(g, M, hh), eyes.close(g, M, hh))
@@ -156,7 +159,7 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
     case 'into': return t ? go(eyes.over(g, M, hh), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.35, 0.85) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'side': return go(eyes.two(g, M, hh), eyes.close(g, M, hh), 0.3, 0.9)
     case 'down': return go(eyes.whole(g), eyes.over(g, M, hh), 0.1, 0.75)
-    case 'out': return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
+    default: return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
   }
 }
 

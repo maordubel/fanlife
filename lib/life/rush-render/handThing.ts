@@ -259,7 +259,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       const fm = folded.front.material as THREE.MeshStandardMaterial; if (fm.map !== pic.kit) { fm.map = pic.kit; fm.needsUpdate = true }
       const ok = palm('r', a), two = palm('l', b); folded.front.visible = folded.under.visible = ok; if (!ok) return
       if (two) a.lerp(b, 0.5); c.subVectors(eye, a); basis(folded.under, c, -0.35); folded.under.position.copy(a).addScaledVector(y, 0.085).addScaledVector(z, 0.035); folded.front.quaternion.copy(folded.under.quaternion); folded.front.position.copy(folded.under.position); return }
-    const q = get(thing.id); if (thing.id === 'photo') o.snap?.(q.m.material as THREE.MeshStandardMaterial, pic.photo ?? 'fence')
+    const q = get(thing.id); if (thing.id === 'photo') o.snap?.(q.m.material as THREE.MeshStandardMaterial, pic.photo ?? 'together')
     // (it lies or rolls on the ground, in nobody's hand: it turns as far as it has gone)
     if (thing.at) { laid(q, thing, eye); return }
     const okR = palm('r', a)

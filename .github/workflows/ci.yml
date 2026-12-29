@@ -153,8 +153,14 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    # every case, in two halves side by side: together they took 74 of the 75 minutes (29.12.2026)
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['1/2', '2/2']
     env:
       NODE_OPTIONS: --max-old-space-size=9216
+      GATE_PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -168,7 +174,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: life-phone-gate
+          name: life-phone-gate-${{ strategy.job-index }}
           retention-days: 7
           if-no-files-found: ignore
           path: /tmp/fanlife-phone-gate/

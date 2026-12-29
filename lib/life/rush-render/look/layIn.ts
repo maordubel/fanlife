@@ -80,7 +80,7 @@ export function layIn(d: LayDeps): LayIn {
   return {
     owed() { lens(); const met = new Set<THREE.BufferGeometry>(); let n = 0; each(o => { if (fresh(o) && !met.has(o.geometry) && seen(o)) { met.add(o.geometry); n += weigh(o.geometry) + row(o) } }); return n },
     bodies(roots, most) { lens(); const met = new Set<THREE.BufferGeometry>(); let n = 0
-      for (const r of roots) if (r.visible) r.traverseVisible(o => { const m = o as Drawn; if (m.geometry && m.material && fresh(m) && !met.has(m.geometry) && seen(m)) { met.add(m.geometry); n += weigh(m.geometry) } })
+      for (const r of roots) if (r.visible) r.traverseVisible(o => { const m = o as Drawn; if (m.geometry && m.material && m.layers.test(d.cam.layers) && fresh(m) && !met.has(m.geometry) && seen(m)) { met.add(m.geometry); n += weigh(m.geometry) } })
       if (n <= most) met.forEach(mark)
       return n },
     async lay(near, stop, onK) {

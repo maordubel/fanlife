@@ -3,6 +3,7 @@
  * family-rows.ts says who and what, family-kit.ts films it, and here each mission gets its film and each of its answers its own.
  * Their ids are the missions' own; one name stands for all of them in the types, so every table of the films stays whole. Pure.
  */
+import {LIES} from './places/home'
 import type {Film, Shot} from './film'
 import {actOf, answersOf, LEAVES, roomOf, turnOf, type Row} from './family-kit'
 import {ECHO_ROWS} from './echo-rows'
@@ -60,6 +61,9 @@ export const momentReply = (effect: string | null | undefined): FamilyAnswerId |
 /** what he holds while a conversation about a thing is told */
 export const lookFilm = (conv: string): FamilyTurnId | null => (LOOK_AT[conv] ? idOf(`look-${LOOK_AT[conv]}`) : null)
 export const isLook = (id: string | null | undefined): boolean => !!id && isFamily(id) && isLookRow(id.slice(PRE.length))
+/** what this picture is of lies before him: Dad's paper, open on the table of the flat (look/home.ts → dads-paper; places/home.ts → LIES). From too far away it is only told */
+export const liesIn = (id: string, things: readonly {id: string; x0: number; z0: number; h: number}[], me: {x: number; z: number}, y: number): {x: number; y: number; z: number} | null | undefined => { if (rowOf(id)?.lens !== 'lies') return undefined
+  const t = things.find(q => q.id === 'table'); return t && Math.hypot(t.x0 + LIES.x - me.x, t.z0 + LIES.z - me.z) < LIES.far ? {x: t.x0 + LIES.x, y: y + t.h + 0.01, z: t.z0 + LIES.z} : null }
 /** is everything said in this picture said by the one it is about (his line, and what he says back) */
 export const isEcho = (id: string | null | undefined): boolean => !!id && isFamily(id) && isEchoRow(id.slice(PRE.length).split('/')[0]!)
 /** the picture a mission ends on (end-rows.ts); `endSays`: the last words of the one who asked are said in it as well */

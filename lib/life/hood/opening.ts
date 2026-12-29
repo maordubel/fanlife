@@ -63,3 +63,15 @@ export function openLook(at: {x: number; z: number}, yaw: number, ok: (x: number
   for (let k = 0; k < 24; k++) { const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12, n = Math.min(run(yaw + off), LOOK.far) - Math.abs(off) * 0.8; if (n > most) { most = n; best = yaw + off } }
   return best
 }
+/** `fly`: where the lens comes down from (film.ts → landing): metres behind him and to the side, the whole way through clear air */
+export type OpenSpot = {x: number; z: number; heading: number; fly: {back: number; side: number}}
+/**
+ * THE FIRST PICTURE HE PLAYS IN (owner, 29.12.2026: "beautiful, impressive and open, not on the door"). Chosen by eye on frames of
+ * the real street, one a club: a few steps from home, the street running away in front of him; his father comes out to him.
+ * A club with no place of its own yet, or a place something now stands on, starts in front of his father (`stepSpot`).
+ */
+export const OPEN_SPOTS: Readonly<Record<string, OpenSpot>> = {
+  'hapoel-tel-aviv': {x: 41.3, z: -14.7, heading: 2.84, fly: {back: 36, side: -5}}, // Shalom Aleichem, open to its far end, the palms, the evening low on the asphalt
+  panathinaikos: {x: 6.5, z: -28.3, heading: 0.52, fly: {back: 34, side: 2}}, // the edge of the square: the backgammon players, the periptero, the blocks over the trees
+}
+export const openSpot = (club: string, ok: (x: number, z: number) => boolean): OpenSpot | null => { const s = OPEN_SPOTS[club]; return s && ok(s.x, s.z) ? s : null }

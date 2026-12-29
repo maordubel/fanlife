@@ -18,6 +18,6 @@ describe('the photographs', () => {
     expect(worst).toBeLessThan(40)
   })
   it('each goes to the scene that tells of it', () => {
-    expect(photoOf(lookFilm('family-photo'))).toBe('fence'); expect(photoOf('turn-f01-drawer')).toBe('fence'); expect(photoOf('fam-old-photo')).toBe('shoulders'); expect(photoOf(null)).toBe('fence')
+    expect(photoOf(lookFilm('family-photo'))).toBe('fence'); expect(photoOf('turn-f01-drawer')).toBe('fence'); expect(photoOf('fam-old-photo')).toBe('shoulders'); expect(photoOf(null)).toBe('together'); for (const own of ['fam-the-photo', 'fam-press-cropped', 'fam-f20-picture']) expect(photoOf(own), 'his own years are not his father’s').toBe('together')
   })
 })

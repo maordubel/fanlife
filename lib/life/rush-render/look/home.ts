@@ -7,7 +7,7 @@
 import {READY} from '@/lib/life/hood/ready'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
-import {doorScarfAt, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
+import {doorScarfAt, LIES, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 import {interiorKit} from '@/lib/life/hood/places/interior'
 import {FURNITURE, surfaceMaterial} from './surfaces'
@@ -278,7 +278,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   // the radio on the sideboard, the paper on the table, the pennant over his bed (the one thing here in the club's colour)
   const sb = p.things.find(b => b.id === 'sideboard')!, tb = p.things.find(b => b.id === 'table')!, bd = p.things.find(b => b.id === 'bed')!
   // (Dad's paper, printed: it lay there as a blank white board, 29.12.2026)
-  { const px = tb.x0 + 0.575, pz = tb.z0 + 0.47
+  { const px = tb.x0 + LIES.x, pz = tb.z0 + LIES.z
     put(keep(std('#e2dac8', {roughness: 0.95})), {x0: px - 0.17, x1: px + 0.17, z0: pz - 0.228, z1: pz + 0.228}, y + tb.h, y + tb.h + 0.009)
     scene.add(pinUp([lay('d-front', 'z-', px, y + tb.h + 0.0105, pz, 0.46)], sheet, 'dads-paper', keep)) }
   const penn = c.banned(c.skin.p) ? '#f3efe6' : c.skin.p

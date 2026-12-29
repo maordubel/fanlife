@@ -14,6 +14,8 @@ import {cornerLens, followLens, type FollowLens, type Lens, type Offset, type Re
 export type {Rect} from './lens'
 export type RoomId = 'hall' | 'living' | 'kitchen' | 'room'
 export type Thing = Rect & {id: string; h: number}
+/** where Dad's paper lies on the table (metres from its corner), and from how near it is read */
+export const LIES = {x: 0.575, z: 0.47, far: 2.4} as const
 export type HomePlan = {
   /** the facade he walks through, and the door in it */ wallX: number; door: {x: number; z: number}
   rooms: Record<RoomId, Rect>
