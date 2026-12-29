@@ -29,7 +29,7 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
   'ball-back': ['pitch', 'gate'], 'one-taxi': ['pool'], 'terrace-echo': ['lead'], 'convoy-ride': ['market'], 'straight-face': ['awake', 'bus', 'bluff'],
   'run-for-it': ['yards', 'their-street', 'catch', 'market', 'bait', 'crowd', 'sound', 'retell'], 'dads-hand': ['old'], 'hold-tongue': ['board', 'dad', 'ofir', 'scarf'],
   'eye-level': ['third'], 'march-walk': ['dad', 'fire'], 'three-windows': ['four', 'night', 'week', 'row'], 'last-bus': ['leave', 'street'], 'shelter-shift': ['first', 'max'],
-  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'], 'no-radio-today': ['his'], 'half-the-yard': ['under'],
+  'stall-shift': ['cup', 'kiosk'], 'swap-wall': ['cafe'], 'through-crowd': ['rows', 'against', 'against-day'], 'turn-and-take': ['up', 'leak'], 'two-minutes': ['quiet', 'line'], 'no-radio-today': ['his'], 'half-the-yard': ['under'], 'one-ear': ['side'],
 }
 /** played by a boy: the reach is held to on his body too */
 /** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass; on the papers round he stands in the box of the cycle, and the street is on its steps and its balconies */
