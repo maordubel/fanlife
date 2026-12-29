@@ -26,7 +26,7 @@ Every ruling: verdict · what was heard [where]: the one change. The benches jud
   Masculine forms for the neighbour whenever the year is before 2000. The offer opens: 'Dad’s working. I’m not.' / 'אבא עובד. אני לא.' / 'Ο μπαμπάς δουλεύει. Εγώ όχι.' The carry way plays carry, not Sightlines.
 - MERGE · hta-how-many against chapter 8 [lib/life/hood/story/track-words.ts:343]
   The mission becomes the played 8A: its three answers are 8A's exits and its radio way is the dial set against another source.
-- MERGE · Chapter 1A repeats the opening film [docs/life/direction/universal/1-childhood-youth.md:17; lib/life/hood/firstTime.ts:71]
+- MERGE · Chapter 1A repeats the opening film [docs/life/direction/universal/1-childhood-youth.md:17; removed 29.12.2026: rule life-opening-film]
   The film is untouched (owner canon). 1A opens late, already on the shoulders, with no stairs and no second reveal. The film holds the goal he does not see; 1A holds the goal only he sees and Dad misses, ending on 'From where did you see that?' / 'מאיפה ראית את זה?' / 'Από πού το είδες;'
 - MERGE · The shirt bought four times: six-short, f03-window, m03-rafis-bank, the-window-shirt, chapter 4 [lib/life/hood/story/childhood.ts:32; script/cards.ts:67; script/words.ts:114; scenes.ts:49; 1-childhood-youth.md:134]
   One purchase, in chapter 4, with six-short as its week and one price: 'Six short' / 'חסרים שש' / 'Λείπουν έξι'. Cut m03. f03 becomes the outgrown shirt, using the words of the-window-shirt: 'Look at those sleeves.' / 'תראה את השרוולים שלך.' / 'Δες τα μανίκια σου.'

@@ -15,6 +15,9 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     for (const bad of [{reached: false}, {frames: []}, {held: 191}, {errors: ['x']}, {sorry: true}, {frames: [frame({draws: 1129})]}, {wasLost: true}, {frames: [frame({pictures: 23e6})]}]) expect(judge(run(bad)).length, JSON.stringify(bad)).toBeGreaterThan(0)
     expect(judge(run({wasLost: true, lost: 5000}))).toEqual([]); expect(judge(run({wasLost: true, lost: 5000, held: 150}))).toHaveLength(1)
   })
+  it('refuses an opening film that was not played, and one that fills the card beside the street', () => {
+    expect(judge(run({filmDue: true, film: 27, filmHeld: 150}))).toEqual([]); expect(judge(run({filmDue: true, film: 0, filmHeld: null}))).toHaveLength(1); expect(judge(run({filmDue: true, film: 27, filmHeld: 220}))).toHaveLength(1)
+  })
   it('the films he sees on the way are measured too: one that never opened, or was too much, refuses the update', () => {
     const five = ['won', 'packet', 'shirt', 'mood', 'day'].map(name => ({name, film: name, mb: 97, textures: 200}))
     expect(judge(run({films: five}))).toEqual([]); expect(judge(run({films: five.slice(1)}))).toHaveLength(1)
@@ -25,6 +28,8 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
   it('the limits only go down, and the gate stands before every merge', () => {
     expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(11e6); expect(LIMITS.pictures).toBeLessThanOrEqual(16e6); expect(LIMITS.draws).toBeLessThanOrEqual(900); expect(LIMITS.held).toBeLessThanOrEqual(190)
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
+    // (its halves are all of it: nothing is left to a part that never runs)
+    expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).toContain("part: ['1/2', '2/2']"); expect(readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')).toContain('i % parts === part - 1')
     expect(ci).toMatch(/run: npm run life:phone-gate/); expect(ci).toMatch(/needs: \[[^\]]*\bphone\b[^\]]*\]/)
     expect(ci.slice(ci.indexOf('\n  phone:'), ci.indexOf('\n  doctor:'))).not.toMatch(/continue-on-error|\n    if:/)
   })

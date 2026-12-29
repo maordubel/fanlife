@@ -3,8 +3,8 @@
  * game, the character, the story"). Pure: keys, numbers and lists; the host and two small cards draw it.
  *
  * A new life is entered in four beats, each one shown, not told:
- *   1. THE HOOK — the screenplay's A1 (`firstTime.ts → FIRST_TIME`, every club): his father takes him to the ground
- *      for the first time, live among its crowd, cut to the owner's music. Two touches are his; always skippable.
+ *   1. THE HOOK — the opening film (`birthFilm.ts`, rule life-opening-film): he is born, the scarf on the pram, the walk under
+ *      his club's ground, the stand; cut to the owner's music, always skippable.
  *   2. WHO YOU ARE — one card: his name as Dad says it, his age, the town (and the year, only when the Fitter knows the
  *      life's birth year), the club's crest, then one line that hands him to the morning (his parents are met, not listed:
  *      owner, 20.12.2026, "a smaller line of explanation").
@@ -40,7 +40,7 @@ export function whoCard(o: {name: string; age: number; town: string | null; year
 
 /** where the first minutes stand: what he has already done since control came back */
 export type FirstSteps = {moved: number; inFlat: boolean; /** metres to the person the glass points at */ toGiver: number | null; talked: boolean; touch: boolean; /** seconds of control */ t: number}
-export const FIRST = {/** metres walked before "walk" is learnt */ walk: 1.2, /** Dad's voice through the wall, after this many seconds of control */ call: 0.6, /** within this of the giver, the hint is the talk button */ near: 4.5, /** a hint shown for this long without the thing done is shown again, never a second one beside it */ max: 90} as const
+export const FIRST = {/** metres walked before "walk" is learnt */ walk: 1.2, /** Dad's voice through the wall, after this many seconds of control */ call: 0.6, /** the first picture after the opening is left clean this long before he calls */ clear: 2.8, /** within this of the giver, the hint is the talk button */ near: 4.5, /** a hint shown for this long without the thing done is shown again, never a second one beside it */ max: 90} as const
 export type FirstHint = 'walk' | 'out' | 'go' | 'talk'
 
 /** the one hint on the glass now, or null when the first goal is reached (he has talked to whoever has it) */
