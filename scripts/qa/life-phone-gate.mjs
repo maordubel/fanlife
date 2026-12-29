@@ -47,15 +47,16 @@ async function login(browser) {
 /** the films he sees on the way, one after the other in the street that stands: a small thing he won, a packet he found, a mood cut and a day
  *  going by. What a film hands over and what the card holds in it is measured like the opening (a film that ended closed the page, 28.12.2026) */
 async function films(p) {
-  const held = [], on = () => p.evaluate(() => window.__hoodFilmT?.() ?? null)
-  for (const [name, ask] of [['won', () => window.__hoodWon('half-a-loaf')], ['packet', () => window.__hoodFirst('packet')], ['mood', () => window.__hoodMood('later-mavro')], ['day', () => window.__hoodDay(22 * 60)]]) {
-    // somebody may be talking to him by now (the first one is his father): he says "not now", the last answer of a talk, and is in the street
-    await p.waitForFunction(() => { if (window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.()) return true
-      const b = [...document.querySelectorAll('[data-foot] button, [role=dialog] button')].filter(x => x.getClientRects().length); if (Date.now() - (window.__no ?? 0) > 1500) { window.__no = Date.now(); b.at(-1)?.click() } return false }, null, {timeout: 120000, polling: 300})
-    await p.evaluate(ask); const from = Date.now(); let seen = null, mb = 0, textures = 0
-    while (Date.now() - from < 240000) { const f = await on(); if (f) seen ??= f.split(' ')[0]; else if (seen || Date.now() - from > 60000) break
+  const held = [], on = () => p.evaluate(() => window.__hoodFilmT?.() ?? null), free = () => p.evaluate(() => window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.())
+  // somebody may be talking to him (the first one is his father): he says "not now", the last answer of a talk, and is in the street again
+  const notNow = () => p.evaluate(() => { if (Date.now() - (window.__no ?? 0) < 1500) return; const b = [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1); if (b) { window.__no = Date.now(); b.click() } })
+  for (const [name, ask] of [['won', () => window.__hoodWon('half-a-loaf')], ['packet', () => window.__hoodFirst('packet')], ['shirt', () => window.__hoodWon('six-short')], ['mood', () => window.__hoodMood('later-mavro')], ['day', null]]) {
+    for (let n = 0; !(await free()); n++) { if (n > 300) throw new Error('he never got away from who speaks to him'); await notNow(); await p.waitForTimeout(400) }
+    // (the day goes by over the street that already played the others: that is how it was when the page closed)
+    const from = Date.now(); let seen = null, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, () => { day = 'over' })
+    while (Date.now() - from < 300000) { const f = await on(); if (f) seen ??= f.split(' ')[0]; else if (ask ? seen || Date.now() - from > 60000 : day === 'over') break; else if (ask) await notNow()
       const c = await p.evaluate(() => { const g = window.__hoodGl?.(); return [g?.card?.mb ?? 0, g?.textures ?? 0] }); mb = Math.max(mb, c[0]); textures = Math.max(textures, c[1]); await p.waitForTimeout(250) }
-    held.push({name, film: seen, mb, textures}); await p.waitForTimeout(3000) }
+    held.push({name, film: seen, mb, textures}); console.log(`        (${name}: ${seen ?? 'never opened'}, ${Math.round((Date.now() - from) / 1000)} s)`); await p.waitForTimeout(3000) }
   return held
 }
 
@@ -79,7 +80,7 @@ async function run(browser, cookies, {name, club, lose, turns, plays}) {
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message.slice(0, 200)))
   let reached = true
   try {
-    await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=play${turns ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
+    await p.goto(`${base}/qa/life-world?club=${club}&quality=high&start=play${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
     await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: 420000, polling: 500})
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
