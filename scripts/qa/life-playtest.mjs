@@ -85,7 +85,9 @@ try {
     else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
 
     // 5 · a car stops for him instead of driving through him
-    const car = await ev(() => { const H = window.__hood, c = H.level.cars.find(c => c.path); if (!c) return null; return {i: H.level.cars.indexOf(c)} })
+    // (one that drives, with road left before its next corner: cars turn into other streets, `lib/life/rush/traffic.ts`)
+    const car = await ev(() => { const H = window.__hood, go = H.level.cars.filter(c => c.path && c.v > 0), ahead = c => { const all = c.path.cum[c.path.cum.length - 1]; return all - (((c.p0 + c.v * (H.sim.t - (c.held || 0))) % all + all) % all) }
+      const c = go.find(c => ahead(c) > 40) || go[0]; if (!c) return null; return {i: H.level.cars.indexOf(c)} })
     if (car) {
       const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t
         const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 1.5 - (c.held || 0))) % total + total) % total

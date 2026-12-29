@@ -255,6 +255,8 @@ export class LifeSound implements VoiceOut {
       // elsewhere, the ground after a goal: the owner's recording of the end still buzzing
       case 'after': return this.sample('crowd-real-after', 0.4)
       // a tin lid on the stones: the gate's clang up high, and again as it settles
+      // a pane goes: the blow, then the glass coming down on the stones, thinner each time
+      case 'glass': for (const [v, r, at] of [[0.42, 2.6, 0], [0.3, 3.3, 0.07], [0.22, 3.9, 0.3], [0.16, 3.5, 0.42], [0.1, 4, 0.62], [0.07, 3.7, 0.85]] as const) this.sample('clang', v, r * jit, at); return this.recorded.has('clang')
       case 'tin-lid': this.sample('clang', 0.5, 1.5 * jit); this.sample('clang', 0.24, 1.9 * jit, 0.42); this.sample('clang', 0.12, 2.15 * jit, 0.68); return this.recorded.has('clang')
       case 'paper-mat': return this.sample('stamp', 0.34, 1.5 * jit)
       case 'paper-flap': return this.sample('page', 0.6, 0.72 * jit)
@@ -355,6 +357,7 @@ export class LifeSound implements VoiceOut {
       case 'paper-toss': this.hiss(0.16, 0.07, 1400, 3600, 1.1); break
       case 'paper-mat': this.hiss(0.05, 0.14, 900, 380, 0.9); this.tone(150, 0.07, 0.1, 'triangle', -60); break
       case 'paper-flap': this.hiss(0.14, 0.12, 700, 2600, 0.8); break
+      case 'glass': for (const [d, k] of [[0, 1], [0.3, 0.6], [0.62, 0.35], [0.85, 0.2]] as const) { this.tone(2900, 0.2, 0.03 * k, 'triangle', 60, d); this.tone(4100, 0.16, 0.02 * k, 'triangle', -40, d); this.hiss(0.09, 0.14 * k, 5200, 3000, 1, d) } break
       case 'tin-lid': for (const [d, k] of [[0, 1], [0.42, 0.5], [0.68, 0.25]] as const) { this.tone(1180, 0.34, 0.05 * k, 'triangle', -30, d); this.tone(1730, 0.28, 0.035 * k, 'triangle', 20, d); this.hiss(0.05, 0.12 * k, 2600, 1400, 1.2, d) } break
       // a fingertip on wet glass: it catches, and slides
       case 'glass-squeak': case 'glass-squeak-low': { const f = (cue === 'glass-squeak' ? 1180 : 760) * (0.92 + Math.random() * 0.16); this.tone(f, 0.11, 0.022, 'sine', f * 0.35); this.hiss(0.2, 0.03, f * 1.6, f * 2.2, 5, 0.02); break }

@@ -529,12 +529,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const near = d.route ?? [], stones: KitPut[] = []
     if (near.length > 1) for (const s of d.streets) {
       if (s.road <= 0 || !s.p.some(q => segDist(near, q) < 90)) continue
+      let nth = 0
       for (const sd of [1, -1]) for (const q of every(s.p, 2, sd * (s.road / 2 + 0.07), 1)) {
         if (segDist(near, q) > 70) continue
         // each stone stops where the next road's asphalt begins (laid whole by its middle, one ended in a point in the junction)
         const tx = -q.nz, tz = q.nx, fit = kerbFit(t => !roadAt(d, q.x + tx * t + q.nx * sd * 0.2, q.z + tz * t + q.nz * sd * 0.2, 0), 1); if (!fit) continue
-        const red = x.town === 'tlv' && kitHash(s.id * 7 + (sd > 0 ? 1 : 0)) % 5 === 0 && Math.floor((q.x + q.z) / 4) % 2 === 0
-        stones.push({m: red ? 'k_kerbr' : 'k_kerb', x: q.x + tx * fit.at, y: 0, z: q.z + tz * fit.at, ry: q.ry + Math.PI / 2, sx: fit.half, sy: 1, wall: '#ffffff', paint: '#a8453a', wear: 0, u: 0, v: 0, lit: 0})
+        // where nobody may stop, Tel Aviv paints the kerb red and white, stone by stone (all red it is no kerb of that city)
+        const painted = x.town === 'tlv' && kitHash(s.id * 7 + (sd > 0 ? 1 : 0)) % 5 === 0, red = painted && nth++ % 2 === 0
+        stones.push({m: painted ? 'k_kerbr' : 'k_kerb', x: q.x + tx * fit.at, y: 0, z: q.z + tz * fit.at, ry: q.ry + Math.PI / 2, sx: fit.half, sy: 1, wall: '#ffffff', paint: red ? '#a8453a' : '#dedad0', wear: 0, u: 0, v: 0, lit: 0})
       }
       for (const q of bendKerb(s.p, s.road / 2 + 0.07, 1.4)) if (segDist(near, q) <= 70 && !roadAt(d, q.x + q.nx * 0.35, q.z + q.nz * 0.35, 0)) stones.push({m: 'k_kerb', x: q.x, y: 0, z: q.z, ry: Math.atan2(-q.nz, q.nx) + Math.PI / 2, sx: 0.72, sy: 1, wall: '#ffffff', paint: '#a8453a', wear: 0, u: 0, v: 0, lit: 0})
     }
