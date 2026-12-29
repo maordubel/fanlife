@@ -203,7 +203,7 @@ import {Paper} from './paper/Paper'
 import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turnYes, TURN, type Turn} from '@/lib/life/hood/dayTurn'
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
-import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
+import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, WON_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
 import {turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSays, filmSeen, filmWaiting, filmScoreAt, filmShotAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {buyShirt, cupboardOf, stubKept, type KeepSource, type Stub} from '@/lib/life/hood/cupboard'
 import {slipKey, slipOf} from '@/lib/life/hood/slip'
@@ -1489,6 +1489,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const playWon = useCallback((won: Won, giver: string, then: () => void) => {
     const run = runRef.current!, p = level.hood!.people.find(q => q.id === giver), here = {x: run.sim.x, z: run.sim.z}
     const room = p && filmCan() ? wonRoom(here, p, won.pals, (x, z) => openGround(level, x, z)) : null
+    // (what he won today is remembered for the whole of the day, seen or told: mood.ts → won)
+    { const c = playRef.current; setPlay({...c, state: {...c.state, flags: {...c.state.flags, [WON_DAY]: dayIndex(c.state.week, c.state.day)}}}) }
     if (!p || !room) { then(); return }
     const id = wonFilm(won), ps = playRef.current.state
     // (the first shirt is what he wears when the film puts it on him, whatever was over it)
@@ -1663,7 +1665,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     return {key: n.key, text: storyWord(n.key as never, n.vars)} }
   /** the mood cut these hours may be told over, when there is ground for it here; none over a night that hurts */
   const moodNow = (hours: {from: number; to: number}, ask?: MoodFilmId): {id: MoodFilmId; room: {at: {x: number; z: number}; toward: {x: number; z: number}}} | null => { const run = runRef.current, st = playRef.current.state; if (!run || !filmCan()) return null
-    const id = ask ?? moodDue({flags: st.flags, hours, day: dayIndex(st.week, st.day), quiet: [focusOf(playRef.current)?.id, lastDone.current?.id].some(m => !!m && WON_QUIET.has(m)), won: !!lastDone.current && lastDone.current.day === dayIndex(st.week, st.day) && !!WON[lastDone.current.id]}); if (!id) return null
+    const id = ask ?? moodDue({flags: st.flags, hours, day: dayIndex(st.week, st.day), quiet: [focusOf(playRef.current)?.id, lastDone.current?.id].some(m => !!m && WON_QUIET.has(m)), won: st.flags[WON_DAY] === dayIndex(st.week, st.day)}); if (!id) return null
     const here = run.sim, home = level.hood?.home, idle = level.standers.filter(q => !q.hidden && Math.hypot(q.x - here.x, q.z - here.z) < 6), folk = level.hood!.people
     if (home && roomAt(home, here.x, here.z)) return null
     const room = moodRoom({x: here.x, z: here.z}, here.heading, (x, z) => openGround(level, x, z) && !(home && roomAt(home, x, z)) && !folk.some(q => Math.hypot(q.x - x, q.z - z) < 0.7) && !idle.some(q => Math.hypot(q.x - x, q.z - z) < 0.6))

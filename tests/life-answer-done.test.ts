@@ -11,7 +11,7 @@ const turnOf = (id: string): TurnFilmId => TURN_FILM_IDS.find(t => id.startsWith
 /** he has left the picture, and that is the answer */
 const GOES = ['turn-lace/go', 'turn-window/tell-dad', 'turn-wire/save-it']
 /** the one beside him is not who it is about */
-const ALONE = ['turn-ball/his-left-foot', 'turn-ball/with-efi', 'turn-gold/alone', 'turn-gold/tell-mum', 'turn-coat/fever', 'turn-coat/one-button', 'turn-ends/cross-at-the-whistle', 'turn-loo/the-queue', 'turn-cough/sorry', 'turn-cough/shrug', 'turn-early/finish', 'turn-early/cut', 'turn-wave/crew', 'turn-wave/others']
+const ALONE = ['turn-ball/his-left-foot', 'turn-ball/with-efi', 'turn-gold/alone', 'turn-gold/tell-mum', 'turn-coat/fever', 'turn-coat/one-button', 'turn-ends/cross-at-the-whistle', 'turn-loo/the-queue', 'turn-cough/sorry', 'turn-cough/shrug', 'turn-early/finish', 'turn-early/cut', 'turn-wave/crew', 'turn-wave/others', /* it is Mum he asks */ 'turn-bank/ask']
 
 describe('LIFE · the answer is done (answers.ts)', () => {
   it('every answer to a turn that is seen has its act: a picture of its own, or a game that is itself the going', () => {

@@ -150,7 +150,7 @@ export const MOOD_FILMS: Readonly<Record<MoodFilmId, Film>> = {'later-mavro': fi
 /** kept with the life: this one has been seen */
 export const moodCutSeen = (id: MoodFilmId): string => `mood:${id}`
 /** between one and the next, days of the life */
-export const MOOD_REST = 5, MOOD_DAY = 'mood:day'
+export const MOOD_REST = 5, MOOD_DAY = 'mood:day', /** the day he last won something, whatever came after it */ WON_DAY = 'won:day'
 /** a grown man's cigarette and a grown man's beer */
 const ADULTS: ReadonlySet<MoodFilmId> = new Set(['later-mavro', 'later-sunny'])
 /** which one the hours that go by now may be told over: his next, by the hour they end at; null: the light alone, as it was */

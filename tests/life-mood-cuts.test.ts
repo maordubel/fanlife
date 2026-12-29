@@ -67,4 +67,8 @@ describe('LIFE · mood cuts: a small thing somebody does while the hours go by (
     for (const id of MOOD_IDS) { const last = filmFrame(id, filmLength(id) - 0.05, world(1.3, 0.46)); expect(last.street).toBe(true); expect(filmFrame(id, filmLength(id) - 1.5, world(1.3, 0.46)).street).toBeFalsy() }
     expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toContain('if (fr.street && isMood(fm.id)) { lineLate.current?.()')
   })
+  it('remembers what he won for the whole of that day, whatever he did after it', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host).toContain('won: st.flags[WON_DAY] === dayIndex(st.week, st.day)'); expect(host.slice(host.indexOf('const playWon = '), host.indexOf('const playWon = ') + 900)).toContain('[WON_DAY]: dayIndex(')
+  })
 })
