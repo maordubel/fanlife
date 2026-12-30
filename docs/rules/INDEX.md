@@ -493,3 +493,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-rain-is-seen](life-rain-is-seen.md): a scene whose words are the rain has it: closed sky, wet road, drops; only the owner’s recordings may sound it
 - [life-what-is-seen-is-fixed](life-what-is-seen-is-fixed.md): a screenshot is read whole; a fault that is seen is handled in the same round; nothing stands in a doorway
 - [supabase-egress](supabase-egress.md) · Supabase stays free: 5 GB of egress a month is the narrow limit; a big store file is asked for its etag first, a save returns no body, every writer changes the etag (30.12.2026)
+- [life-free-roam](life-free-roam.md) · LIFE: whoever walks off is roaming and is never cut or fetched; the clock runs, small things can be missed after ten real minutes, chapters wait; three quiet words, the lost are shown the way at once; through his eyes: his own look, his own hands (30.12.2026)

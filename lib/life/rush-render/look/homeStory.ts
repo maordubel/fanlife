@@ -81,11 +81,11 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
   /* the living room */
   const tv = thing('tv'), sofa = thing('sofa'), table = thing('table')
   if (tv && sofa) { // Dad's armchair, turned to the television, and its little table
-    const ax = L.x1 - 1.7, az = tv.z1 + 0.3
+    const ax = L.x0 + 2.75, az = L.z0 + 4.95 // (behind the table: by the hall it stood in the doorway to his room, owner 30.12.2026)
     if (free(ax, az)) {
       const chairHex = year < 1990 ? '#7b4a34' : year < 2005 ? '#5f5546' : '#4c5a62'
       const cloth = keep(surfaceMaterial(std, year < 1995 ? 'velour' : 'weave', chairHex, {lite, repeat: [2, 2], scale: 0.4}))
-      const g = new THREE.Group(); g.position.set(ax, y, az); g.rotation.y = -Math.PI * 0.62; c.scene.add(g)
+      const g = new THREE.Group(); g.position.set(ax, y, az); g.rotation.y = -Math.PI * 0.945; c.scene.add(g)
       const box = (w: number, h: number, d: number, x: number, yy: number, z: number, m: THREE.Material = cloth) => { const o = new THREE.Mesh(keep(new THREE.BoxGeometry(w, h, d)), m); o.position.set(x, yy, z); o.castShadow = !lite; g.add(o) }
       box(0.74, 0.22, 0.72, 0, 0.3, 0); box(0.62, 0.12, 0.6, 0, 0.46, 0.04); box(0.74, 0.78, 0.16, 0, 0.7, -0.3); for (const sx of [-1, 1]) { box(0.12, 0.4, 0.72, sx * 0.37, 0.43, 0); box(0.1, 0.36, 0.26, sx * 0.34, 0.92, -0.18) }  // the wings of a grandfather's chair
       // the fringed skirt round its foot (THE WORKER's living room)
@@ -93,9 +93,9 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       if (fringe) { fringe.repeat.set(6, 1); const fm = mat('#ffffff', {map: fringe, roughness: 1}); box(0.76, 0.16, 0.74, 0, 0.1, 0, fm) }
       for (const [lx, lz] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]] as const) box(0.05, 0.2, 0.05, lx, 0.1, lz, dark)
       // the real chair: a carved frame, its seat in the same cloth colour (the drawn one stands until it comes)
-      placeProp(c.scene, 'armchair', {x: ax, y, z: az, turn: -Math.PI * 0.62, w: 0.8, d: 0.76, h: 1.04, tint: chairHex, tintK: 0.85, shadow: !lite, replaces: [g]}, keep)
+      placeProp(c.scene, 'armchair', {x: ax, y, z: az, turn: -Math.PI * 0.945, w: 0.8, d: 0.76, h: 1.04, tint: chairHex, tintK: 0.85, shadow: !lite, replaces: [g]}, keep)
       // the side table: the paper folded at the sports page, and the ashtray until smoking left the living room
-      const tx = ax + 0.15, tz = az - 0.65
+      const tx = ax + 0.72, tz = az + 0.1
       add(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 16), mat('#5a3a24', {roughness: 0.45}), tx, y + 0.55, tz)
       add(new THREE.CylinderGeometry(0.025, 0.04, 0.54, 8), mat('#5a3a24', {roughness: 0.45}), tx, y + 0.27, tz)
       put(cream, {x0: tx - 0.14, x1: tx + 0.1, z0: tz - 0.08, z1: tz + 0.1}, y + 0.565, y + 0.575)
