@@ -1,4 +1,6 @@
 import {describe, expect, it} from 'vitest'
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
 import * as THREE from 'three'
 import {headToLens, inLens, LENS_CLEAR, lensHidden, lensHide, lensReach} from '@/lib/life/rush-render/lens'
 
@@ -32,5 +34,9 @@ describe('LIFE · nobody walks through the lens (QA 01.12.2026, a passer-by\'s h
     lensHide(fig, false)
     expect(a.layers.isEnabled(0) && late.layers.isEnabled(0)).toBe(true)
     expect(b.layers.isEnabled(0)).toBe(false); expect(lensHidden(fig)).toBe(false)
+  })
+  it('at the corner of a stall the lens never stands inside it (the kiosk\'s counter lay across the picture, 30.12.2026)', () => {
+    const src = readFileSync(join(process.cwd(), 'lib/life/rush-render/stage.ts'), 'utf8')
+    expect(src).toContain('if (pilotCity && hit && !wide && !openGround(level, cam.position.x, cam.position.z)) wide = true')
   })
 })

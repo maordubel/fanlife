@@ -36,7 +36,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
-import {patrolLook, stepTarget, streetT, type Sim} from '@/lib/life/rush/sim'
+import {openGround, patrolLook, stepTarget, streetT, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour, clubCloth} from './colour'
 import {dressCity} from './city'
@@ -3030,6 +3030,8 @@ export function createStage(o: {/** the whole street is too much for this comput
             let wide = false
             if (pilotCity && hit && (hit.object.name === 'district-buildings' || hit.object.name.startsWith('front:') || hit.object.name === 'envelope' /* the hall's own walls: met at a slant they are walls too */ || hit.object.userData.dayWall)) wide=true
             else if (hit) { const ox = -rayDir.z * 0.5, oz = rayDir.x * 0.5; wide = [-1, 1].every(sd => { rayFrom.set(chest.x + ox * sd, chest.y, chest.z + oz * sd); rayCaster.set(rayFrom, rayDir); return rayCaster.intersectObjects(occluders!, false).some(h => Math.abs(h.distance - hit.distance) < 1.2 && kept(h)) }) }
+            // (and at the corner of a stall one of the two sides is open air, and the lens stood inside the kiosk with its counter across the picture, 30.12.2026: a lens that would stand in the thing itself comes in)
+            if (pilotCity && hit && !wide && !openGround(level, cam.position.x, cam.position.z)) wide = true
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - (pilotCity ? .62 : .4)) / len : 1 /* (a window's bars and its shutters stand out of the wall) */
             if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
