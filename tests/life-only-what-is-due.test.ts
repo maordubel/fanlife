@@ -41,6 +41,14 @@ describe('a program is built when its thing is about to be seen', () => {
     s.at(PROGRAMS.rest + 60); await s.pass(70); expect(s.programs.size).toBe(PROGRAMS.most)
     s.me.z = 0; await s.pass(600); expect(all.every(s.vis)).toBe(true)
   })
+  it('over its ceiling a street that is only within reach gives back too, and what is on its way waits for room', async () => {
+    const s = street(), n = PROGRAMS.most + 30, back = Array.from({length: n}, () => s.put(0, 5)), front = s.put(0, -20); await s.gate.first(() => false, now); await s.pass(20)
+    // (he walks on inside the same street: they stand forty metres behind him, the one before him is still in the picture)
+    s.me.z = -36; s.cam.position.z = -10; s.at(3); await s.pass(10); s.at(PROGRAMS.rest + 10); await s.pass(20)
+    expect(s.programs.size).toBeLessThanOrEqual(PROGRAMS.most); expect(s.vis(front)).toBe(true)
+    await s.pass(300); expect(s.programs.size).toBeLessThanOrEqual(PROGRAMS.most) // (and nothing is built only to be given back)
+    s.me.z = 0; await s.pass(900); expect(back.every(s.vis)).toBe(true)
+  })
   it('in play the pictures of a thing go up a portion a frame before it is drawn', async () => {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), o = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()); scene.add(o); let left = 3, frames = 0, held = 0
     const gate = programGate({scene, cam, near: () => true, person: () => false, held: () => held, compile: async () => { held++ }, pictures: () => (left > 0 ? (left--, 4e6) : 0), frame: async () => { frames++; expect((o.material as THREE.Material).visible).toBe(false) }})

@@ -82,11 +82,14 @@ export function programGate(d: GateDeps): Gate {
     for (const m of list.slice(0, i)) { while (pictures && mine === run && (d.pictures?.(m) ?? 0) > 0) await d.frame?.(); if (mine === run) open(m, wait.get(m) ?? []) }
     return i
   }
-  const next = (least: number): THREE.Material[] => { lens(); const l: [THREE.Material, number][] = []; for (const [m, on] of wait) { const k = rank(on); if (k <= least) l.push([m, k]) } return l.sort((a, b) => a[1] - b[1]).map(x => x[0]) }
+  const next = (least: number, tight = false): THREE.Material[] => { lens(); const l: [THREE.Material, number][] = []; for (const [m, on] of wait) { const k = rank(on); if (k <= least && !(tight && (k === 1 || k === 2))) l.push([m, k]) } return l.sort((a, b) => a[1] - b[1]).map(x => x[0]) }
   /** over the ceiling: what nobody has been near for the longest goes first */
   const giveBack = () => {
-    const now = clock(); lens(); for (const h of has.values()) if (rank(h.on) < Infinity) h.at = now
-    if (d.held() <= PROGRAMS.most) return
+    const now = clock(); lens(); // (while there is room the whole reach counts as near; over the ceiling only what the lens shows, what stands round him and what
+    // is behind his door: a street is shorter than the reach, so nothing was ever given back and five films in a row left 176 with 68 of
+    // them idle, the gate of 30.12.2026)
+    const over = d.held() > PROGRAMS.most; for (const h of has.values()) { const k = rank(h.on); if (over ? k === 0 || k === 3 : k < Infinity) h.at = now }
+    if (!over) return
     for (const [m, h] of [...has].sort((a, b) => a[1].at - b[1].at)) { if (now - h.at < (d.held() > PROGRAMS.full ? PROGRAMS.soon : PROGRAMS.rest) || d.held() <= PROGRAMS.most) return; has.delete(m); if (!h.on.length) continue; m.visible = false; wait.set(m, h.on); m.dispose() }
   }
   return {
@@ -101,7 +104,8 @@ export function programGate(d: GateDeps): Gate {
       const now = clock(); if (now - weighed > 2) { weighed = now; if (now - looked > 4) look(); giveBack() }
       if (rest-- > 0) return
       if (++turn % 4 || !wait.size) return
-      const list = next(3); if (!list.length) { rest = 12; return }
+      // (what is only on its way is built while there is room for it, or it would come and go)
+      const list = next(3, d.held() >= PROGRAMS.most); if (!list.length) { rest = 12; return }
       busy = true; const mine = run; void lot(list, 2, true).catch(() => undefined).finally(() => { if (mine === run) { busy = false; rest = 3 } })
     },
     reset() { run++; busy = false; for (const [m, h] of has) { m.visible = false; wait.set(m, h.on) } has.clear() },
