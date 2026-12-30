@@ -161,7 +161,7 @@ const HAND: Readonly<Record<string, string>> = {
   'the-drift/ask-around': 'find-my-people ticket-desk', 'the-end/count-them-in': 'terrace-echo encore-beat', 'the-key/sweep-it-out': 'crate-shift shirt-rescue', 'the-new-gate/a-piece-of-the-old': 'keepsake-give pocket-check',
   'the-news/at-the-ground': 'dads-pace keepsake-give', 'the-same-step/bring-her': 'dads-pace concourse-walk', 'the-same-step/the-flask': 'pocket-check', 'the-shutters/the-last-paper': 'late-shift coin-count',
   'the-way-home/slowly': 'dads-pace find-my-people', 'the-way-home/the-old-route': 'four-journeys dads-pace', 'the-way-in-thing/flag': 'print-room tifo-mosaic', 'the-way-in/old-hand': 'terrace-echo dads-pace',
-  'the-way-in/short-cut': 'platform-run four-journeys', 'the-week/the-delivery': 'crate-shift four-journeys', 'the-window/own-up': 'tifo-mosaic', 'the-window/pay': 'drawer-pull coin-count',
+  'the-way-in/short-cut': 'platform-run four-journeys', 'the-week/the-delivery': 'crate-shift four-journeys', 'the-window/pay': 'drawer-pull coin-count',
   'the-window/work-it-off': 'shirt-rescue crate-shift', 'their-banner/the-decoy': 'terrace-echo platform-run', 'their-banner/the-long-way': 'alley-run',
   'their-first/the-short-cut': 'four-journeys dads-pace four-sightlines', 'too-dear/dads-overtime': 'drawer-pull keepsake-give', 'too-dear/sell-the-album': 'sticker-triangle packet-open',
   'too-dear/the-pot': 'coin-count three-yeses', 'train-third-run/two-bags': 'street-football penalty-wall',

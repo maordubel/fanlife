@@ -1,6 +1,6 @@
 # What the games remember and nobody asks about
 
-Written by `node --import tsx scripts/life/story/flags-unread.ts`. 119 of 169 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
+Written by `node --import tsx scripts/life/story/flags-unread.ts`. 119 of 170 keys are written by a game and read by no line of the story. Each is a chance for somebody to say "I saw what you did".
 
 | Game file | Keys |
 |---|---|

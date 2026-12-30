@@ -9,7 +9,7 @@
 import type {Beat, Prop} from './speech'
 
 /** what the picture can put in a hand (rush-render/handThing.ts builds each of them) */
-export const HAND_THINGS = ['newspaper', 'ticket', 'stub', 'scarf', 'radio', 'coin', 'ball', 'note', 'card', 'photo', 'envelope', 'key', 'pen', 'chalk', 'brush', 'megaphone', 'tool', 'coat', 'shirt', 'flag', 'book', 'cassette', 'poster', 'cup', 'boots', 'rope', 'microphone', 'tin', 'aerial', 'box'] as const
+export const HAND_THINGS = ['newspaper', 'ticket', 'stub', 'scarf', 'radio', 'coin', 'ball', 'note', 'card', 'photo', 'envelope', 'key', 'pen', 'chalk', 'brush', 'megaphone', 'tool', 'coat', 'shirt', 'flag', 'book', 'cassette', 'tape', 'poster', 'cup', 'boots', 'rope', 'microphone', 'tin', 'aerial', 'box'] as const
 export type HandThing = typeof HAND_THINGS[number]
 export type Handover = {thing: HandThing; /** who holds it out: the one he is talking to, or the hero */ from: 'them' | 'hero'}
 
@@ -21,6 +21,8 @@ export const HANDOVERS: Readonly<Record<string, Handover>> = {
   // he is asked, and the thing the game is played with is put in his hand
   'story.call.lead.yes': get('megaphone'), 'story.call.act.guarantee-sign.yes': get('pen'), 'story.call.act.chalk-goal.yes': get('chalk'), 'story.call.act.bus-list.yes': get('note'), 'story.call.act.before-the-street.yes': get('newspaper'),
   'story.call.act.first-voice.yes': get('aerial'), 'story.call.act.turn-and-take.yes': get('tool'), 'story.m.open-radio.a.aerial': get('aerial'),
+  // he fetched the tape, and leaves the work to somebody else
+  'story.call.act.till-the-glass.left': give('tape'),
   // the folded note, the borrowed scarf, the album that comes back
   'story.m.the-wall.c': get('note'), 'story.mem.album-back': get('book'), 'story.m.fen-unsent.done': get('card'), 'story.m.local-pao.z': get('note'), 'story.m.famend-door.c.trainee': get('boots'),
   // what he gives

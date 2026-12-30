@@ -1,15 +1,15 @@
 {
  "before": {
   "object": 13,
-  "act": 344,
+  "act": 346,
   "model": 252,
-  "nothing": 1929
+  "nothing": 1937
  },
  "now": {
-  "object": 2047,
+  "object": 2053,
   "act": 37,
   "model": 120,
-  "nothing": 334
+  "nothing": 338
  },
  "open": {
   "radio": 13,
@@ -19,7 +19,7 @@
   "coat": 20,
   "shirt": 8,
   "ball": 10,
-  "box": 11,
+  "box": 13,
   "card": 10,
   "list": 4,
   "bag": 4,
@@ -28,8 +28,8 @@
   "newspaper": 11,
   "pen": 7,
   "coin": 9,
-  "drum": 9,
   "cup": 7,
+  "drum": 9,
   "shoes": 2,
   "two-tickets": 6,
   "note": 6,
@@ -43,7 +43,7 @@
   "tin": 2,
   "paint": 6,
   "boots": 5,
-  "crate": 5,
+  "crate": 6,
   "programme": 3,
   "cassette": 3,
   "envelope": 5,
@@ -74,6 +74,7 @@
   "bucket": 4,
   "cups": 3,
   "rope": 3,
+  "sticky-tape": 1,
   "microphone": 1,
   "torch": 2,
   "their-banner": 1,

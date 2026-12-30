@@ -542,6 +542,7 @@
     "lib/life/rush-render/acts/flight.ts",
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/acts/hush.ts",
+    "lib/life/rush-render/acts/patch.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/look/home.ts",
@@ -1910,6 +1911,7 @@
    ],
    "source": "own work, built in Blender in this repository",
    "usedIn": [
+    "lib/life/rush-render/acts/patch.ts",
     "lib/life/rush-render/acts/set.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/figure.ts",
@@ -7412,6 +7414,7 @@
    ],
    "source": "https://polyhaven.com/a/plastic_crate_02",
    "usedIn": [
+    "lib/life/hood/acts3d/patch.ts",
     "lib/life/hood/era.ts",
     "lib/life/hood/keepArt.ts",
     "lib/life/hood/thingWords.ts",
@@ -7786,7 +7789,9 @@
     0.37
    ],
    "source": "https://polyhaven.com/a/dustpan",
-   "usedIn": []
+   "usedIn": [
+    "lib/life/rush-render/acts/patch.ts"
+   ]
   },
   {
    "id": "props/extinguisher",
@@ -8165,7 +8170,8 @@
    "usedIn": [
     "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/acts/face.ts",
-    "lib/life/rush-render/acts/panes.ts"
+    "lib/life/rush-render/acts/panes.ts",
+    "lib/life/rush-render/acts/patch.ts"
    ]
   },
   {
@@ -8253,6 +8259,7 @@
    "source": "https://polyhaven.com/a/vintage_electric_kettle",
    "usedIn": [
     "lib/life/rush-render/acts/panes.ts",
+    "lib/life/rush-render/acts/patch.ts",
     "lib/life/rush-render/look/home.ts"
    ]
   },
@@ -9036,7 +9043,8 @@
    ],
    "source": "https://polyhaven.com/a/planter_box_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
+    "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/acts/patch.ts"
    ]
   },
   {

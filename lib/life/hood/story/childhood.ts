@@ -67,7 +67,7 @@ export const CHILDHOOD: Mission[] = ([
   {
     ...child, id: 'the-window', age: 9, giver: 'neighbour', place: 'home', day: 'any', fork: 'age-9',
     approaches: [
-      a('own-up', [talk('neighbour', 'story.s.the-window.own-up'), get('kiosk', 'tape')], [{bond: 'neighbour', n: 2}, {rep: 1}]),
+      a('own-up', [talk('neighbour', 'story.s.the-window.own-up'), get('kiosk', 'tape'), go('home')], [{bond: 'neighbour', n: 2}, {rep: 1}]),
       a('work-it-off', [talk('neighbour', 'story.s.the-window.work'), get('home', 'cloth'), get('corner', 'bag')], [{bond: 'neighbour', n: 1}, {money: 2}]),
       a('pay', [talk('neighbour', 'story.s.the-window.pay')], [{money: -4}], {money: 4}),
     ],

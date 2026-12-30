@@ -2748,6 +2748,24 @@
       ]
     },
     {
+      "key": "life-own-products-board",
+      "kind": "prop",
+      "origin": "procedural",
+      "folder": "public/life/products",
+      "sourceUrl": null,
+      "sourceTitle": "scripts/life/products/board.mjs: the side of a Leah box as a sheet of cardboard, drawn in code by the hand of art.mjs (own work), 29.12.2026",
+      "treatment": [
+        "encode-webp",
+        "de-yellow"
+      ],
+      "confidence": 2,
+      "noteHe": "צד של ארגז לאה כלוח קרטון, לחלון של השכן במשחק till-the-glass. צויר כולו בסקריפט שבמאגר. לאה הוא מוצר בדוי שלנו, ואין בציור מותג אמיתי.",
+      "match": [
+        "leah-board.webp",
+        "leah-board-m.webp"
+      ]
+    },
+    {
       "key": "life-leoforos",
       "kind": "backdrop",
       "origin": "procedural",
@@ -4102,6 +4120,24 @@
       ],
       "confidence": 2,
       "noteHe": "הסטים של משחקי היציע, נבנו בבלנדר בריפו הזה: היציע, השער, החצר, התוף, הדגל, האבוקה והקהל בשלוש תקופות (הגופים של המשחק עצמו, בתנוחות עמידה וקפיצה)."
+    },
+    {
+      "key": "life-mini-game-next-door-kitchen",
+      "kind": "backdrop",
+      "origin": "maor-upload",
+      "folder": "public/life/games",
+      "match": [
+        "next-door-kitchen.webp"
+      ],
+      "sourceUrl": null,
+      "sourceTitle": "public/life/art/kitchen.webp (record art-backdrop-room), cropped 1232,170 to 2012,830 and scaled to 640 x 542, 29.12.2026",
+      "treatment": [
+        "crop",
+        "grade",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "המטבח שרואים דרך החלון השבור במשחק till-the-glass: חיתוך מציור המטבח שלנו, בהקטנה ובניגודיות מעט רכה יותר. שום דבר לא נוסף לציור."
     },
     {
       "key": "life-mini-game-hands",

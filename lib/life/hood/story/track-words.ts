@@ -28,7 +28,7 @@ export const TRACK_WORDS: Record<string, string> = {
   'story.miss.first-noise': 'The radio came on just after the street went up.', 'story.miss.first-noise.hint': '“Batteries are on the top shelf at the kiosk, left of the gum.”',
   'story.miss.six-short': 'The kiosk shutter came down with you still counting.', 'story.miss.six-short.hint': '“Crates are heavy. Two trips beat one drop.”',
   'story.miss.monday-colours': 'The bell beat you to the gate.', 'story.miss.monday-colours.hint': '“Through the side gate. The caretaker never looks that way.”',
-  'story.miss.the-window': 'Tea was on the table before you got back.', 'story.miss.the-window.hint': '“Say it first. It is shorter that way.”',
+  'story.miss.the-window': 'One bag split on the way.', 'story.miss.the-window.hint': '“Two bags, no running. The step can wait.”',
   'story.miss.missing-square': 'The light went before the last swap.', 'story.miss.missing-square.hint': '“The boy by the wall has doubles. Ask him first.”',
   'story.miss.the-banner': 'Dark came down before the paint was dry.', 'story.miss.the-banner.hint': '“Old sheets are in the cupboard by the stairs.”',
   'story.miss.the-box': 'Somebody waited longer than you said.', 'story.miss.the-box.hint': '“Go to the one who waits less patiently first.”',
