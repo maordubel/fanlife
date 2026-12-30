@@ -107,6 +107,7 @@ START = 1.0 # r5: the engine catches, then it goes
 def ride(t): u = max(0, t - START); return .5 * 1.9 * u * u if u < 1.6 else .5 * 1.9 * 1.6 ** 2 + 1.9 * 1.6 * (u - 1.6)
 def place(t):
     if A.shot != 'r5': return
+    root.animation_data_clear() # the last frame's road, or the next frame_set puts the car back on it
     z = ride(t); on = ease((t - .45) / .1); shake = on * .0022 * math.sin(t * 2 * math.pi * 11); sq = .010 * ease((t - START) / .35)
     root.location = b(0, shake, z); root.rotation_euler = (sq, shake * .8, 0)
     for objs, c in car.WHEELS:
@@ -121,5 +122,5 @@ for i in range(A.from_, A.to_ or N, A.step_):
     F = (Vector(foc) + Vector((0, 0, ride(t) if A.shot == 'r5' else 0)) - Vector(P)).length
     camera(P, L, lens, stop, F); S.render.filepath = os.path.abspath(f)
     if S.render.use_motion_blur: # the car's own road under the open shutter
-        S.frame_set(1); root.animation_data_clear(); root.keyframe_insert('location'); z = root.location.copy(); root.location = b(0, 0, ride(t + 1 / FPS)); root.keyframe_insert('location', frame=2); S.frame_set(1)
+        S.frame_set(1); root.keyframe_insert('location'); z = root.location.copy(); root.location = b(0, 0, ride(t + 1 / FPS)); root.keyframe_insert('location', frame=2); S.frame_set(1)
     bpy.ops.render.render(write_still=True); print(i, round(time.time() - T0, 1), flush=True)
