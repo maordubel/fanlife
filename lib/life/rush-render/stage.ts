@@ -4094,7 +4094,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       cam.updateProjectionMatrix(); cam.updateMatrixWorld()
       cold?.look(performance.now() / 1000)
       const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'), PW = big ? 888 : 444, PH = big ? 1200 : 600; c.width = PW; c.height = PH
-      const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { composer.render(); g.clearRect(0, 0, PW, PH); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, PW, PH) }
+      const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { if (picCap && warmOn) lastLook(); composer.render(); stepBack(); g.clearRect(0, 0, PW, PH); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, PW, PH) }
       if (alone) { // before a light wall and a dark one: what changes between them is wall, what stays is him
         scene.background = new THREE.Color('#ffffff'); shot(); const A = g.getImageData(0, 0, PW, PH).data; scene.background = new THREE.Color('#000000'); shot(); const pic = g.getImageData(0, 0, PW, PH), B = pic.data, wall = Math.max(24, A[1]! - B[1]!)
         for (let i = 0; i < B.length; i += 4) { const a = 1 - Math.min(1, Math.max(0, (A[i + 1]! - B[i + 1]!) / wall)); if (a > 0.02) { for (let q = 0; q < 3; q++) B[i + q] = Math.min(255, B[i + q]! / a) } B[i + 3] = a > 0.02 ? a * 255 : 0 }
