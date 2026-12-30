@@ -55,6 +55,8 @@ export function mouthAt(level: Level, d: District, p: V): V & {ry: number; sign?
   if (best) return best
   const q = nearestOpen(level, p.x, p.z, 90) ?? {x: 0, z: 0}; return {...q, ry: offRoad(d, q).ry, sign: true}
 }
+/** a bus stop is a sign on the pavement nearest the place, along its street */
+const poleAt = (level: Level, d: District, p: V): V & {ry: number; sign: true} => { const q = nearestOpen(level, p.x, p.z, 90) ?? p; return {...q, ry: offRoad(d, q).ry, sign: true} }
 /** the landmarks a walk in any quarter sees on its horizon, where they really stand (hood/city.ts) */
 const horizon = (d: District): NonNullable<District['skyline']> => (cityOf('panathinaikos')?.landmarks ?? []).flatMap(m => { const p = framed(d, onPlan(m.at)), b = d.bounds
   return m.glyph && m.height && /* (too far to be seen over the roofs: nothing) */ m.height / Math.hypot(p.x, p.z) > 0.045 && (p.x < b.x0 - 60 || p.x > b.x1 + 60 || p.z < b.z0 - 60 || p.z > b.z1 + 60) && HORIZON.has(m.id) ? [{id: m.id, glyph: m.glyph, height: m.height, at: p, from: null, to: null}] : [] })
@@ -69,7 +71,7 @@ export function quarterLevel(club: HoodClub, raw: QuarterDistrict, seed: number,
   const bare: Level = {...base, standers: [], steps: [], pickups: [], blocks: [], favours: [], noises: [], rings: [], patrols: [], targets: [], voice: [], escort: null,
     hood: {places: [], people: [], jobs: [], door: far, kiosk: far, school: far, pitch: {...far, w: 0, d: 0}, year: h.year}}
   const level = cityLevel(bare, d, seed), city = level.hood!.city!.district
-  const mouths: Mouth[] = quarterStops(raw.quarter).filter(s => !o.open || o.open.some(q => q.id === s.id)).map(stop => ({stop, ...mouthAt(level, city, framed(city, stop.at))}))
+  const mouths: Mouth[] = quarterStops(raw.quarter).filter(s => !o.open || o.open.some(q => q.id === s.id)).map(stop => ({stop, ...(stop.bus ? poleAt : mouthAt)(level, city, framed(city, stop.at))}))
   city.mouths = mouths.map(m => { const q = o.open?.find(s => s.id === m.stop.id); return {id: m.stop.id, name: q?.name ?? m.stop.id, lines: q?.lines ?? m.stop.on.map(l => l[0]), x: m.x, z: m.z, ry: m.ry, ...(m.sign ? {sign: true as const} : {})} })
   // nobody walks through the parapet: its three sides are solid, the open end is the stairs' foot
   for (const m of mouths) if (!m.sign) { const w = Math.abs(Math.sin(m.ry)) * LONG + Math.abs(Math.cos(m.ry)) * WIDE, l = Math.abs(Math.cos(m.ry)) * LONG + Math.abs(Math.sin(m.ry)) * WIDE; level.blocks.push({x0: m.x - w * 0.8, x1: m.x + w * 0.8, z0: m.z - l * 0.8, z1: m.z + l * 0.8, kind: 'metro', h: 1}) }

@@ -75,6 +75,7 @@ import {slotsOf} from '@/lib/life/hood/shopSlots'
 import {createShopScene, type ShopScene} from './look/shopScene'
 import {dressPets, type PetsDress} from './look/pets'
 import {dressStreetLife, type StreetLife} from './look/streetLife'
+import {dressStroll, type StrollDress} from './look/stroll'
 import {inVenue, type VenueId} from '@/lib/life/hood/places/venue'
 import {dressVenue, type VenueDress} from './look/venue'
 import {ROOM} from './look/placeWalls'
@@ -155,7 +156,7 @@ import {ballOf, ballsFor} from './look/balls'
 
 export type Quality = 'high' | 'lite'
 export type HoodInk = {marks: readonly InkMark[]; facts: InkFacts}
-export type View = {/** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; /** the film above is the last picture of a turn, held: the act he chose opens out of it, through the one he answered (never by way of the street behind it) */ onto?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the loading's own picture: nothing lies on the street yet to be picked up (what the story has for him is told later; all 318 of them stood in it, 1,362 draws) */ bare?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {/** the man and his dog on their round in a quarter of Athens (hood/quarter/stroll.ts) */ stroll?: import('../hood/quarter/stroll').Stroll; /** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; /** the film above is the last picture of a turn, held: the act he chose opens out of it, through the one he answered (never by way of the street behind it) */ onto?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the loading's own picture: nothing lies on the street yet to be picked up (what the story has for him is told later; all 318 of them stood in it, 1,362 draws) */ bare?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
@@ -1183,6 +1184,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
   const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z), lite, year: () => streetYear(), paper: () => housePaper({town: townOfClub(spec.skin, skin.town), lite, banned: h => bannedColour(h, skin), own: skin.p, keep})}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
+  let stroll: StrollDress | null = null; const strollHand = new THREE.Vector3()
   let pets: PetsDress | null = null, petAct: {what: 'stroke-dog' | 'stroke-cat' | 'kick'; t: number} | null = null
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null
   // the one indoor lens takes the ceiling off and cuts the walls nearest it down (look/home.ts, look/school.ts)
@@ -2578,6 +2580,8 @@ export function createStage(o: {/** the whole street is too much for this comput
           showHeld(hero, (hero.userData as FigureData).J?.wristR, heldShown(view.hood?.hold, hp), skin.p)
           if (hp === 'celebrate') pose(hero, {speed: 0, celebrate: true, scarfUp: scarfOn || !!heldShown(view.hood?.hold, hp), joy: 1}, t, dt)
           else if (hp === 'raise') pose(hero, {speed: 0, scarfUp: true, joy: 1}, t, dt)
+          // down on a knee to the dog he met on the street, a hand between his ears
+          else if (view.stroll && stroll && view.stroll.pet >= 0 && sp < 0.6) { const u = view.stroll.pet, h = stroll.hand(strollHand); h.y += 0.012 * Math.sin(u * 7); pose(hero, {speed: 0, kneel: Math.min(1, u * 2.6, (2.6 - u) * 2.6), reach: h, mood: 'laugh', lookDown: 0.3}, t, dt) }
           // down to the dog, a hand on the cat, the inside of the foot to the ball: his own steps take him out of it
           else if (petAct && (petAct.t += dt) < (petAct.what === 'kick' ? 0.7 : 2.4) && sp < 0.5) pose(hero, petAct.what === 'kick' ? {speed: 0, gesture: 'kick', mood: 'smile'} : {speed: 0, kneel: petAct.what === 'stroke-dog' ? Math.min(1, petAct.t * 3, (2.4 - petAct.t) * 3) : 0, reach: pets ? petAct.what === 'stroke-dog' ? {x: pets.now().dog.x, y: groundAt(sim.x, sim.z) + 0.6, z: pets.now().dog.z} : {x: pets.now().cat.x, y: groundAt(sim.x, sim.z) + 0.2 + pets.now().cat.up * 0.55, z: pets.now().cat.z} : null, lookDown: 0.3, mood: 'smile'}, t, dt)
           else pose(hero, {cycle: mountK > 0 ? onBike() : null, speed: sim.ride || mountK > 0 ? 0 : sim.stagger > 0 ? 1 : gaitSp, effort: sim.sprinting ? 0.7 : tired ? 0.7 : 0, panting: tired, stumble: sim.stagger > 0.5, lean: mountK > 0 ? 0 : sim.sprinting ? 0.1 : 0, lookY: gy, gaze: gy !== 0, lookDown: gy !== 0 && child && gd < 7 ? -0.18 : 0, mood: gy !== 0 ? 'smile' : 'warm', gesture: kicked ? 'kick' : null, ...(lit ? {idle: 'smoke' as const} : {})}, t, dt)
@@ -3261,6 +3265,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (bicycle) { bicycle.visible = parked && !view.film && !view.arena && Math.hypot(bicycle.position.x - cam.position.x, bicycle.position.z - cam.position.z) < 60; if (parked) bicycle.rotation.z += (-0.09 - bicycle.rotation.z) * Math.min(1, dt * 7) }
     hero.rotation.z = 0
     pets?.update({x: sim.x, z: sim.z, view: viewYaw(), matchday: !!view.hood?.matchday}, dt, sim.t, view.film ? {x: cam.position.x, z: cam.position.z, near: cam.near} : null)
+    if (view.stroll) (stroll ??= dressStroll({scene, keep, lite, eye: cam, pose, groundAt, man: () => { const c = CAST_BOOK.find(q => q.id === 'yosef')!, k = c.look, f = bookFig('yosef', {tone: 0, hair: 0, top: 0, pants: 0, kit: false, cap: false, scarf: false, beard: true, size: 1, grey: false, hex: {skin: k.skin}}, c.off, 'wait'); scene.add(f); named.set('yosef', f); return f }})).update(view.stroll, sim, t, dt)
     streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }

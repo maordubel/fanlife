@@ -1,7 +1,7 @@
 /**
  * LIFE · the family's dog and cat: from Blender's export to what the game downloads.
  *
- *   node scripts/life/pets/pack.mjs <folder with dog.glb and cat.glb from clips.py>
+ *   node scripts/life/pets/pack.mjs <folder with dog.glb, cat.glb or lab.glb from clips.py>
  *
  * Each animal in two files: the full one (1024 maps) and `-lod1`, a fifth of the triangles with 512 maps, for a distance.
  * Textures become WebP first (EXT_texture_webp), then gltfpack (MIT, a build tool only; `GLTFPACK`) compresses the mesh,
@@ -33,13 +33,15 @@ async function webp(file, px, out) {
 }
 const BASE = {
   dubel: {title: 'German Great Dane', author: 'sujirour', url: 'https://sketchfab.com/3d-models/db650c92277e4880ab445c8d25d1fe4b'},
+  shahor: {title: 'Labrador Dog', author: 'kenchoo', url: 'https://sketchfab.com/3d-models/1f56cfbab07e4fe49b5d9e521c82073a', after: '"Dog" by all of life (https://skfb.ly/oHLVz), CC BY 4.0'},
   tul: {title: '3d modelling my cat: Fripouille', author: 'guillaume bolis', url: 'https://sketchfab.com/3d-models/0ab14bf98e754f8d90fe1bf1c84ca66c'},
 }
 const old = fs.existsSync(path.join(OUT, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8')) : {animals: []}
 fs.mkdirSync(OUT, {recursive: true}); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pets-')), animals = []
-for (const [id, from] of [['dubel', 'dog'], ['tul', 'cat']]) {
-  const src = path.join(SRC, from + '.glb'), files = []
-  for (const [suffix, px, extra] of [['', 1024, []], ['-lod1', 512, ['-si', '0.2', '-sa']]]) {
+for (const [id, from] of [['dubel', 'dog'], ['tul', 'cat'], ['shahor', 'lab']]) {
+  const src = path.join(SRC, from + '.glb'), files = [], kept = old.animals.find(a => a.id === id)
+  if (!fs.existsSync(src)) { if (kept) animals.push(kept); continue } // only the animals handed in are packed again
+  for (const [suffix, px, extra] of [['', 1024, id === 'shahor' ? ['-si', '0.36'] : []], ['-lod1', 512, ['-si', id === 'shahor' ? '0.075' : '0.2', '-sa']]]) {
     const mid = path.join(tmp, id + suffix + '.glb'), out = path.join(OUT, id + suffix + '.glb'); await webp(src, px, mid)
     execFileSync(GLTFPACK, ['-i', mid, '-o', out, '-cc', '-kn', '-kv', '-km', '-af', '20', '-vpf', ...extra], {stdio: 'inherit'})
     const b = fs.readFileSync(out), {json} = read(b); let tris = 0
@@ -47,8 +49,8 @@ for (const [id, from] of [['dubel', 'dog'], ['tul', 'cat']]) {
     files.push({file: id + suffix + '.glb', bytes: b.length, triangles: tris, texture: px, clips: (json.animations ?? []).map(a => a.name), shapes: json.meshes[0].extras?.targetNames ?? [], sha256: sha(b)})
   }
   const base = process.env[`BASE_${from.toUpperCase()}`], was = old.animals.find(a => a.id === id)?.base?.originalSha256
-  animals.push({id, base: {...BASE[id], licence: 'CC-BY-4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', originalSha256: base ? sha(fs.readFileSync(base)) : was, changes: 'proportions, tail, ears, eyes, teeth, collar, skeleton, shape keys and clips rebuilt; coat painted new by code (scripts/life/pets)'}, files})
+  animals.push({id, base: {...BASE[id], licence: 'CC-BY-4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', originalSha256: base ? sha(fs.readFileSync(base)) : was, changes: id === 'shahor' ? 'proportions, closed mouth, size, skeleton, weights, clips and collar rebuilt; coat and eyes painted by code (scripts/life/pets)' : 'proportions, tail, ears, eyes, teeth, collar, skeleton, shape keys and clips rebuilt; coat painted new by code (scripts/life/pets)'}, files})
 }
 fs.rmSync(tmp, {recursive: true, force: true})
-fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({note: 'LIFE: the family’s dog and cat, built by scripts/life/pets', animals}, null, 1) + '\n')
+fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({note: 'LIFE: the family’s dog and cat, and a labrador of the neighbourhood, built by scripts/life/pets', animals}, null, 1) + '\n')
 for (const a of animals) for (const f of a.files) console.log(f.file, f.bytes, f.triangles, f.clips.join(','), f.shapes.join(','))

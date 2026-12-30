@@ -1,6 +1,6 @@
 """Every movement of the two animals, written as numbers: the paws are placed first and the legs are worked out from them, so
 nothing slides and nothing floats. The lowest point of each still pose stands on the floor (z = 0), measured on the skin.
-blender -b -P clips.py -- <dog|cat> <painted.blend> <out.glb> [out.blend]"""
+blender -b -P clips.py -- <dog|lab|cat> <painted.blend> <out.glb> [out.blend]"""
 import bpy, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Matrix, Vector
@@ -56,11 +56,16 @@ def mix(A, B, k, L):
 ease = lambda k: k * k * (3 - 2 * k)
 
 
+def curves(act):
+    """an action's curves, in Blender 4 and in Blender 5 (which keeps them in a layer's bags)"""
+    return act.fcurves if hasattr(act, 'fcurves') else [c for l in act.layers for s in l.strips for b in s.channelbags for c in b.fcurves]
+
+
 class Film:
     def __init__(s, o, arm): s.o, s.arm, s.L = o, arm, Legs(arm); s.keys = o.data.shape_keys.key_blocks if o.data.shape_keys else {}; arm.animation_data_create()
 
-    def low(s, folded=0):
-        for k in s.keys: k.value = folded if k.name == 'folded' else 0
+    def low(s, folded=0, seated=0):
+        for k in s.keys: k.value = {'folded': folded, 'seated': seated}.get(k.name, 0)
         bpy.context.view_layer.update(); e = s.o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m = e.to_mesh(); a = np.empty(len(m.vertices) * 3); m.vertices.foreach_get('co', a); return float(np.sort(a[2::3])[12])
 
     def clip(s, name, seconds, at, step=2, floor=None, only=None):
@@ -69,14 +74,14 @@ class Film:
         for f in range(0, n + 1, step):
             k = f / n; M = at(k); s.L.p.apply(M)
             if floor:
-                dz = s.low(floor(k)); M = {q: Matrix.Translation((0, 0, -dz)) @ m for q, m in M.items()}; s.L.p.apply(M)
+                dz = s.low(floor(k), name == 'sit'); M = {q: Matrix.Translation((0, 0, -dz)) @ m for q, m in M.items()}; s.L.p.apply(M)
             for q in s.L.p.order:
                 if only and not q.startswith(only): continue
                 pb = s.arm.pose.bones[q]
                 if q in last and last[q].dot(pb.rotation_quaternion) < 0: pb.rotation_quaternion.negate()
                 last[q] = pb.rotation_quaternion.copy(); pb.keyframe_insert('rotation_quaternion', frame=f)
                 if q == 'root': pb.keyframe_insert('location', frame=f)
-        for c in act.fcurves:
+        for c in curves(act):
             for p in c.keyframe_points: p.interpolation = 'LINEAR'
         act.use_fake_user = True; s.arm.animation_data.action = None; tr = s.arm.animation_data.nla_tracks.new(); tr.name = name; tr.strips.new(name, 0, act); tr.mute = True; print('clip', name, seconds)
         for pb in s.arm.pose.bones: pb.matrix_basis.identity()
@@ -93,8 +98,8 @@ def feet(L, y=0, only='FH'):
     return {f + s: (L.R[('toes.' if f == 'F' else 'foot.') + s][0] + [0, y, 0], L.dir[('wrist.' if f == 'F' else 'hock.') + s], L.dir[('toes.' if f == 'F' else 'foot.') + s]) for f in only for s in 'LR'}
 
 
-def dog(F):
-    L = F.L; S = stand(L); T = {n: v for n, v in S.items() if n[:4] == 'tail'}; s_ = lambda k, n=1, p=0: np.sin(TAU * (n * k + p))
+def dog(F, lies=True):
+    L = F.L; back = L.R['root'][0][1] - .30; S = stand(L); T = {n: v for n, v in S.items() if n[:4] == 'tail'}; s_ = lambda k, n=1, p=0: np.sin(TAU * (n * k + p))
     up = {'neck1': np.array([0, .04, .05]), 'neck2': np.array([0, -.02, .04])}
     calm = add(S, **up)
     def swing(t, a, n, lift=.0):  # the tail, root to tip, each part a little after the one before
@@ -110,12 +115,14 @@ def dog(F):
     F.clip('trot', .5, lambda k: gait(L, k, .90, .44, {'HL': 0, 'FR': .02, 'HR': .5, 'FL': .52}, .085, .022, .12, D2, lambda t: swing(t, .22, 1, .45)), step=1)
     # ── sitting: the rump down, the chest up, front paws where they stood
     def sitting(k=0, still=True):
-        a = 0 if still else 1; body = {'hips': (0, .80, -.95), 'spine1': (0, -.80, .62), 'spine2': (0, -.74, .74), 'chest': (0, -.90, .56 + a * .012 * s_(k)), 'neck1': (0, -.42, .92), 'neck2': (0, -.45, .88), 'head': (a * .10 * s_(k, 1, .1), -1, .10 + a * .03 * s_(k, 2)),
+        a = 0 if still else 1; body = {'hips': (0, .80, -.95), 'spine1': (0, -.77, .66), 'spine2': (0, -.71, .77), 'chest': (0, -.88, .60 + a * .012 * s_(k)), 'neck1': (0, -.42, .92), 'neck2': (0, -.45, .88), 'head': (a * .10 * s_(k, 1, .1), -1, .10 + a * .03 * s_(k, 2)),
                                        'tail1': (0, 1, -.45), 'tail2': (0, 1, -.32), 'tail3': (.02, 1, -.05), 'tail4': (.05, 1, .02), 'tail5': (.05, 1, .10)}
         paws = {**feet(L, .035, 'F')}
-        for s, g in (('L', 1), ('R', -1)): paws['F' + s] = (paws['F' + s][0] * [.62, 1, 1], paws['F' + s][1], paws['F' + s][2]); body['scapula.' + s] = (g * .10, -.55, -.83); paws['H' + s] = (np.array([g * .150, .075, .016]), (g * .12, -1, -.16), (g * .22, -1, -.05))
-        return L.pose(body, paws, at=(0, -.02, -.262))
+        for s, g in (('L', 1), ('R', -1)): paws['F' + s] = (paws['F' + s][0] * [.62, 1, 1], paws['F' + s][1], paws['F' + s][2]); body['scapula.' + s] = (g * .10, -.55, -.83); paws['H' + s] = (np.array([g * .140, .060 + back, .042]), (g * .12, -1, -.16), (g * .22, -1, -.05))
+        return L.pose(body, paws, at=(0, -.025, -.287))
     F.clip('sit', 4, lambda k: sitting(k, False), step=6, floor=lambda k: 0)
+    F.clip('wag', .5, lambda k: L.p.solve({**S, **swing(k, .55, 1)}), step=1, only=('tail',))
+    if not lies: return
     # ── lying: his own way of lying, the lying shape on
     lie = L.p.solve({**dog_poses.SPHINX, 'neck1': (0, -.78, .55), 'neck2': (0, -.62, .70), 'head': (0, -1, -.06)}); up_ = L.pose(calm, feet(L)); low = L.pose(add(calm, spine1=np.array([0, 0, -.18]), neck1=np.array([0, -.1, -.15])), {**feet(L, 0, 'H'), **feet(L, -.10, 'F')}, at=(0, .02, -.16))
     F.clip('lie-down', 1.4, lambda k: mix(up_, low, ease(k / .45), L) if k < .45 else mix(low, lie, ease((k - .45) / .55), L), step=2, floor=lambda k: float(smooth(.55, .95, k)))
@@ -123,7 +130,6 @@ def dog(F):
     F.clip('lying', 6, lying, step=6, floor=lambda k: 1)
     yp = {**dog_poses.SPHINX, **{n: v for n, v in dog_poses.YAWN.items() if n in ('neck1', 'neck2')}, 'head': (0, -1, .30), '@jaw': (0, -.52, -1)}; wide = L.p.solve(yp); first = lying(0)
     F.clip('yawn', 2.6, lambda k: mix(first, wide, ease(float(np.interp(k, [0, .30, .62, .85, 1], [0, 1, 1, 0, 0]))), L), step=2, floor=lambda k: 1)
-    F.clip('wag', .5, lambda k: L.p.solve({**S, **swing(k, .55, 1)}), step=1, only=('tail',))
 
 
 def cat(F):
@@ -151,7 +157,7 @@ def main(kind, src, out, keep=None):
     bpy.ops.wm.open_mainfile(filepath=src); o = next(o for o in bpy.data.objects if o.type == 'MESH'); arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
     for x in list(bpy.data.objects):
         if x not in (o, arm): bpy.data.objects.remove(x)
-    bpy.context.scene.render.fps = FPS; (dog if kind == 'dog' else cat)(Film(o, arm))
+    bpy.context.scene.render.fps = FPS; {'dog': dog, 'lab': lambda f: dog(f, False), 'cat': cat}[kind](Film(o, arm))
     for k in (o.data.shape_keys.key_blocks if o.data.shape_keys else []): k.value = 0
     o.name = o.data.name = kind; arm.name = kind + '-rig'
     if keep: bpy.ops.wm.save_as_mainfile(filepath=keep)

@@ -25,6 +25,9 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(judge(run({films: five.slice(3, 4), asked: 1}))).toEqual([]); expect(judge(run({films: [], asked: 1}))).toHaveLength(1)
     expect(readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')).toContain("{name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}")
   })
+  it('what is new in a quarter is tried on the phone as well: walked up to, stroked, and the card taken under his hand', () => {
+    const src = readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8'); expect(src).toMatch(/stop: 'kypseli', dog: true\}/); expect(src).toMatch(/stop: 'kypseli', dog: true, lose: 'stroke'\}/)
+  })
   it('the limits only go down, and the gate stands before every merge', () => {
     expect(LIMITS.programs).toBeLessThanOrEqual(14); expect(LIMITS.shapes).toBeLessThanOrEqual(11e6); expect(LIMITS.pictures).toBeLessThanOrEqual(16e6); expect(LIMITS.draws).toBeLessThanOrEqual(900); expect(LIMITS.held).toBeLessThanOrEqual(190)
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8')
