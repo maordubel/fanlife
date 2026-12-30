@@ -137,13 +137,13 @@ export function acceptJob(run: HoodRun, id?: string, as?: HoodJob): HoodEvent[] 
   run.job = 'active'; run.board[j.id] = 'active'; run.sim.step = j.from
   // (owner, 19.12.2026: "no second approach to the same person to start a mission") a way whose first step is a word with
   // the giver he is standing beside is said now, as part of saying yes: the job opens on its second step
-  const s0 = run.level.steps[j.from], g = h.people.find(p => p.id === j.giver)
+  const s0 = run.level.steps[j.from], g = h.people.find(p => p.id === j.giver && !(s0 && s0.key === 'story.o.talk.cast')) ?? h.cast?.find(c => s0 && Math.hypot(s0.x - (c.from ?? c).x, s0.z - (c.from ?? c).z) < 0.5)
   // (25.12.2026: he may have walked over to him, so his spot is where he set off from; and whoever has just said yes to a man
   // down the street is not sent the last steps to say it again)
   const spot = g ? g.from ?? g : null
   if (s0?.kind === 'talk' && g && spot && j.steps > 1 && Math.hypot(s0.x - spot.x, s0.z - spot.z) < 0.5 && Math.hypot(run.sim.x - g.x, run.sim.z - g.z) < NEAR_YES) {
     run.sim.step = j.from + 1
-    return [{k: 'job', state: 'start', id: j.id}, ...(s0.say ? [{k: 'say' as const, who: g.id, key: s0.say}] : []), {k: 'step', next: run.sim.step}]
+    return [{k: 'job', state: 'start', id: j.id}, ...(s0.say ? [{k: 'say' as const, who: (s0.who ?? j.giver) as PersonId, key: s0.say}] : []), {k: 'step', next: run.sim.step}]
   }
   return [{k: 'job', state: 'start', id: j.id}, {k: 'step', next: run.sim.step}]
 }

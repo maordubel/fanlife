@@ -4,7 +4,9 @@ import {narrate, speaksOver} from '@/lib/life/hood/story/narrator'
 import {NARRATOR_WORDS} from '@/lib/life/hood/story/narrator-words'
 import {ACT_IDS, ACT_MAX, ACT_SHOT_MAX, BRIDGE_IDS, BRIDGE_MAX, BRIDGE_SHOT_MAX, FILM_IDS, MOMENT_FILMS, bridgeForAge, bridgeForDay, bridgeHolds, bridgeTitle, bridgeYears, filmCues, filmEnds, filmFrame, filmLength, filmShots, filmWith, filmWords, isBridge, isDayTurn, PAPER_MAX, paperOfFilm, walkHomeOf, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {ANSWER_IDS} from '@/lib/life/hood/answers'
-import {isEcho, saidWhole} from '@/lib/life/hood/family-turns'
+import {isEcho, isLook, lookFilm, saidWhole} from '@/lib/life/hood/family-turns'
+import {LOOK_AT} from '@/lib/life/hood/look-rows'
+import WORKER from '@/lib/life/hood/i18n/worker.he.json'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {isMood} from '@/lib/life/hood/mood'
 import {PAPER_IDS} from '@/lib/life/hood/paper/films'
@@ -43,6 +45,8 @@ describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', (
       if (/^(won|got)-/.test(id)) continue // (its line is the mission's own last word: tests/life-the-win-is-seen.test.ts and life-first-times.test.ts hold those)
       if (isEcho(id)) { for (const k of filmWords(id)) expect(STORY_WORDS[k as keyof typeof STORY_WORDS], k).not.toMatch(/\d/); continue } // (what is said of a match in the days after it: match-words.ts)
       if (isAnswer(id)) { expect(filmWords(id), id).toEqual([]); continue } // (what he does once he has answered: his own answer was the word, tests/life-answer-done.test.ts)
+      // (a thing he holds while it is told: the talk's own lines are read over it, so it is silent, and a talk with words must ask for it)
+      if (isLook(id)) { expect(filmWords(id), id).toEqual([]); expect(Object.keys(LOOK_AT).some(c => lookFilm(c) === id && `wk.${c}|b0|l0` in WORKER), id).toBe(true); continue }
       if (saidWhole(id)) continue // (the mission's own line, breath by breath: tests/life-turn-seen.test.ts)
       if (isDayTurn(id)) { expect(filmWords(id), id).toEqual([]); continue } // (the scene it leads into says its own line: tests/life-day-is-a-day.test.ts)
       const keys = filmWords(id); expect(keys.length, id).toBeGreaterThan(0)

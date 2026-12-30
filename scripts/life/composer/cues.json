@@ -1,0 +1,9 @@
+{
+  "note": "Music that comes out of something in the picture (a radio, a cafe), never the score: the score is the owner's own nine tracks (rule life-score). No voice, no song's name, no artist's name in a caption.",
+  "cues": [
+    {"id": "kitchen-radio-1984", "seconds": 40, "seed": 11, "bpm": 96, "caption": "1980s Mediterranean light pop instrumental heard from a small kitchen transistor radio, clean electric guitar, soft analog organ, brushed drums, warm mono, morning mood, simple hummable melody"},
+    {"id": "kiosk-radio-athens-1984", "seconds": 40, "seed": 12, "bpm": 108, "caption": "Greek laiko instrumental, bouzouki lead with acoustic guitar and upright bass, light hand percussion, small street kiosk radio of the 1980s, sunny afternoon, mono"},
+    {"id": "cafe-tel-aviv-90s", "seconds": 40, "seed": 13, "bpm": 84, "caption": "slow Mediterranean cafe instrumental, oud and nylon guitar, darbuka played softly, accordion answers, evening street, warm tape recording"},
+    {"id": "coach-tape-night", "seconds": 40, "seed": 14, "bpm": 72, "caption": "quiet night road instrumental from a worn cassette, clean guitar with slow tremolo, soft bass, distant harmonica, tired and hopeful, coach full of sleeping people"}
+  ]
+}

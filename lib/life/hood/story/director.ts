@@ -14,7 +14,7 @@ import {HIS_MATCH} from './his-match'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {byOf, giverHere, STREET_GIVERS} from './givers'
-import {CORE, expired, heldBy, isCore, isLocal, isStation, tooSoon} from './order'
+import {CORE, expired, heldBy, isCore, isLocal, isOfAYear, isStation, OF_A_YEAR, tooSoon} from './order'
 import {keptFlag, metFlag} from './title-night'
 import {OWED} from './call'
 import {mayPass} from './lived'
@@ -67,9 +67,12 @@ const STATIONS: readonly Mission[] = MISSIONS.filter(isStation)
 /** the next night of his own club he has not come to yet, if nothing but the years stands before it */
 const nextStation = (state: StoryState): Mission | undefined => STATIONS.find(m => !state.done.includes(m.id) && holds(state, m.needs) && state.age <= (m.until ?? Infinity))
 
+/** a small thing of this very year he has not lived yet, in the order it is written (order.ts → OF_A_YEAR): the year does not turn before it */
+export const yearHolds = (state: StoryState): Mission | undefined => OF_A_YEAR.map(id => BY_ID.get(id)).find(m => !!m && m.age === state.age && !state.done.includes(m.id) && holds(state, m.needs) && !expired(state, m))
+
 /** the age the life moves on to: the youngest of the next main chapter, the next shared chapter and the next night of his club not yet lived (null: nothing ahead) */
 export function nextAge(state: StoryState): number | null {
-  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age, ahead(state).length ? nextStation(state)?.age : undefined].filter((a): a is number => typeof a === 'number')
+  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age, ahead(state).length ? nextStation(state)?.age : undefined, yearHolds(state)?.age].filter((a): a is number => typeof a === 'number')
   return ages.length ? Math.min(...ages) : null
 }
 
@@ -104,7 +107,7 @@ export function nextMissions(state: StoryState): Offer[] {
   const aheadIds = new Set(ahead(state).map(m => m.id))
   const inFront = (id: string) => SPINE.findIndex(s => s.includes(id)) >= chapter(state)
   const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!)) && !tooSoon(m.id, state, inFront)
-  const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) }, STATIONS)
+  const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) }, STATIONS) ?? (yearHolds(state) && ahead(state)[0]!.age > state.age ? yearHolds(state)!.id : null)
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
   const main: Offer[] = waits(state) === 0 && !held && !mustMove(state) ? ahead(state).filter(m => holds(state, m.needs)).map(m => offer(state, m, 'main')) : []
@@ -118,14 +121,14 @@ export function nextMissions(state: StoryState): Offer[] {
   const standing = main.length ? [] : rotate(standingFor(state.age), state).map(m => offer(state, m, 'standing'))
   // the Monday after a big night comes first: the one he gave up for it is waiting (heist.ts)
   // the screenplay's shared chapters, then the club's own track, come first among the small jobs: its station is the story of that club (tracks/), never under the fold of a menu
-  const track = (o: Offer) => o.mission.shared ? 0 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
+  const track = (o: Offer) => o.mission.shared ? 0 : isOfAYear(o.mission.id) && o.mission.age === state.age ? 0.5 + OF_A_YEAR.indexOf(o.mission.id) / 100 : (o.mission.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : 2
   // somebody he has never met goes before one he knows, among jobs of the same kind (rule life-they-come-themselves): two new faces never come one straight after the other
   const leaned = (m: Mission) => (m.needs?.has ?? []).some(f => f.startsWith('bio:lean:'))
   const met = new Set<string>(), askers = state.done.flatMap(id => { const m = BY_ID.get(id); return m ? [byOf(m)] : [] })
   let since = NEW_FACE; for (const who of askers) { if (met.has(who) || isStreetFour(who)) since++; else { met.add(who); since = 0 } }
   const stranger = (o: Offer) => { const who = byOf(o.mission); return since >= NEW_FACE && !isStreetFour(who) && !met.has(who) && giverHere(who, state.age) ? 0 : 1 }
   // the one prep a big night waits for stands where the night will stand, until it is done (heist.ts → LEAD)
-  const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i, t: track(o), n: o.mission.shared ? 0 : stranger(o) /* the shared chapters keep the screenplay's own order */, w: track(o) === 2 && leaned(o.mission) ? 0 : 1 /* what his own choices opened comes before any other small job: the road he leaned toward is seen, not left in the notebook */})).sort((a, b) => a.t - b.t || a.w - b.w || a.n - b.n || a.i - b.i).map(x => x.o)
+  const monday = sides.filter(o => isMonday(o.mission)), lead = sides.filter(o => isLead(o.mission)), rest = sides.filter(o => !isMonday(o.mission) && !isLead(o.mission)).map((o, i) => ({o, i, t: track(o), n: track(o) < 1 ? 0 : stranger(o) /* the shared chapters keep the screenplay's own order */, w: track(o) === 2 && leaned(o.mission) ? 0 : 1 /* what his own choices opened comes before any other small job: the road he leaned toward is seen, not left in the notebook */})).sort((a, b) => a.t - b.t || a.w - b.w || a.n - b.n || a.i - b.i).map(x => x.o)
   const all = [...monday, ...main, ...lead, ...rest.filter(o => !main.some(x => x.mission.id === o.mission.id)), ...standing].filter(o => o.approaches.length > 0)
   // he is in the middle of a matchday: the next moment of it comes before anything that can wait for tomorrow
   const last = state.day === MATCHDAY && state.flags[MATCHDAY_ON] === state.week ? BY_ID.get(state.done.at(-1) ?? '') : undefined
@@ -319,7 +322,7 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   if (m.kind === 'standing') s = {...s, times: {...s.times, [m.id]: (s.times[m.id] ?? 0) + 1}}
   else { s = {...s, done: [...s.done, m.id]}; s.flags[doneFlag(m.id)] = true }
   events.push({k: 'aftermath', mission: m.id, key: `story.m.${m.id}.aftermath`})
-  if (m.kind === 'main' || isCore(m.id) || isStation(m)) {
+  if (m.kind === 'main' || isCore(m.id) || isStation(m) || isOfAYear(m.id)) {
     if (m.kind === 'main' && m.template) events.push({k: 'watch', mission: m.id, template: m.template})
     // the life moves on to the age of what comes next: the next main chapter, or a shared chapter written for a younger age (order.ts)
     const next = ahead(s)[0], to = nextAge(s)

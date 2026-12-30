@@ -1,0 +1,13 @@
+# life-in-the-house · what happens in the house is seen in the house
+
+Owner, 27.12.2026: "The picture does not connect to the text." Found on 29.12.2026 by playing a new life from its first minute.
+
+1. Dad sits at his table on the pavement (rule life-near-home) and calls from there. What he calls him to is inside: the radio and its aerial, the newspaper, the drawer, the photograph on the shelf, his cupboard, the armchair. The first mission of a life was told on the pavement with no radio in the picture, and every film made for the flat was told instead of played.
+2. A scene of the house (`lib/life/hood/district/indoors.ts` → `houseScene`) goes in at a cut: when its game is over, or when its turn or its end has come. The boy stands by the radio and whoever asked is with him.
+3. What is brought home is brought in: his father's last word of a scene of the house, and of the batteries and the scarf (`ENDS_INSIDE`), is said by the radio, and what he has done is seen there.
+4. He is only taken in from his own pavement. A scene that has gone to the pitch or the kiosk stays there.
+5. Whoever was brought in walks out by the door when it is over, and back to his chair. Nobody goes through a wall and nobody disappears.
+6. After a night he comes out of his door and sees his father at the table, or his open street. He never stands with his face to a wall (`opening.ts` → `openLook`).
+7. A new mission whose words are about a thing of the flat is added to `OF_THE_FLAT`, or has a film in `TURN_HOME`.
+
+Test: `tests/life-in-the-house.test.ts`, both pilots.

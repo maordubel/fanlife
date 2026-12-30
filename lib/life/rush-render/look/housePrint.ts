@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {photoSrc, type PhotoId} from '../../photographs'
 import {PAPER_CELLS, PAPER_INK, PAPER_SHEET, paperSheet, paperTown, type PaperId} from '../../paperwork'
 import {inked} from './hallAdPrint'
 
@@ -49,4 +50,23 @@ export function housePaper(o: {town: string | null | undefined; lite: boolean; b
 /** everything pinned in one place: one mesh */
 export function pinUp(list: readonly Pinned[], paper: T.Material, name: string, keep: Keep): T.Mesh {
   const mesh = new T.Mesh(keep(paperQuads(list)), paper); mesh.name = name; mesh.receiveShadow = true; return mesh
+}
+const FOLD = 0.54
+/** the paper in somebody's hands: folded across its photograph: the band, the headline and the faces of the town's own front page (a board of grey lines until the sheet has come) */
+export function frontPage(m: T.MeshStandardMaterial, o: {town: string | null | undefined; lite: boolean; banned: (hex: string) => boolean; own: string; keep: Keep}): void {
+  if (typeof Image === 'undefined') return
+  let gone = false; o.keep({dispose: () => { gone = true }})
+  const img = new Image(), k = o.lite ? 0.5 : 1, [x, y, w, h] = PAPER_CELLS['d-front'].map(v => v * k) as [number, number, number, number]
+  img.onload = () => { if (gone) return
+    const c = document.createElement('canvas'); c.width = w; c.height = Math.round(h * FOLD); const g = c.getContext('2d'); if (!g) return
+    g.drawImage(inked(img, o.banned(PAPER_INK[paperTown(o.town)]) ? o.own : null), x, y, w, c.height, 0, 0, w, c.height)
+    const t = o.keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = o.lite ? 4 : 8; m.map = t; m.color.set('#ffffff'); m.needsUpdate = true }
+  img.src = paperSheet(paperTown(o.town), o.lite)
+}
+/** a photograph in somebody's hands (photographs.ts): the card is blank paper until the print has come. A scene that is about another one gets it */
+export function snapshots(keep: Keep): (m: T.MeshStandardMaterial, id: PhotoId) => void {
+  const made = new Map<PhotoId, T.Texture | null>(), wants = new Map<T.MeshStandardMaterial, PhotoId>(); let gone = false; keep({dispose: () => { gone = true }})
+  const lay = (id: PhotoId) => { const t = made.get(id); if (t) for (const [m, w] of wants) if (w === id && m.map !== t) { m.map = t; m.color.set('#ffffff'); m.needsUpdate = true } }
+  return (m, id) => { if (wants.get(m) === id) return; wants.set(m, id); if (made.has(id)) return lay(id); if (typeof Image === 'undefined') return
+    made.set(id, null); const img = new Image(); img.onload = () => { if (gone) return; const t = keep(new T.Texture(img)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; made.set(id, t); lay(id) }; img.src = photoSrc(id) }
 }

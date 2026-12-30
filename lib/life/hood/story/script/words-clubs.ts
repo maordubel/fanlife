@@ -94,9 +94,9 @@ export const CLUB_WORDS: Record<string, string> = {
   'story.s1.S1E4.bell': 'The bell beat the last swap. The square stays empty, and you know exactly which one.',
   'story.s1.S1E5.late': 'It started without you. You got in for the rest of it, a thread of fence on your sleeve.',
   'story.s1.S1E6.missed': 'The first bus left full of scarves. The later one got you there. Later.',
-  'story.s1.S1E1.tease': 'Next: a shirt in the kiosk window, and not enough coins.', 'story.s1.S1E2.tease': 'Next: Dad checks the tickets, again and again.',
-  'story.s1.S1E3.tease': 'Next: one empty square, and a swap before the bell.', 'story.s1.S1E4.tease': 'Next: no ticket, on the one night that matters.',
-  'story.s1.S1E5.tease': 'Next: away for the first time. Mum has conditions.',
+  'story.s1.S1E1.tease': 'Soon: a shirt in the kiosk window, and not enough coins.', 'story.s1.S1E2.tease': 'Soon: Dad checks the tickets, again and again.',
+  'story.s1.S1E3.tease': 'Soon: one empty square, and a swap before the bell.', 'story.s1.S1E4.tease': 'Soon: no ticket, on the one night that matters.',
+  'story.s1.S1E5.tease': 'Soon: away for the first time. Mum has conditions.',
   'story.miss.first-away': 'The away bus pulled out full of scarves. Without you.', 'story.miss.first-away.hint': '“The crew meets early for a reason. Be there before the driver is.”',
   'story.promise.next-home': 'Go again', 'story.promise.tell-dad': 'Tell Dad yourself', 'story.promise.bring-photo': 'Bring the photo on Sunday',
 }

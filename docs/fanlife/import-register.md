@@ -164,3 +164,20 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | Five hair repositories the owner named, read and not copied: `ch-bas/rocketbox-threejs` (MIT; its rule that hair cards are fully rough is followed), `azakhary/humanoit` (MIT; tapered ribbons per lock, the idea alone), `criel2019/hair-material` and `aryan246cs/avatar-app-mobile` (no licence that allows shipping its files, the second says educational use: nothing taken, only what they teach), `minifaceorg/miniface-facial-motion-capture` (MIT with attribution, by Pooya Moradi M. and Sercan Altundas; the idea of a light spring for hair with no physics engine, written anew in `human/hairSwing.ts`, credited there) | `lib/life/rush-render/human/groom.ts`, `scripts/life/faces/strands.py` → `public/life/assets/hair/strands.webp`, drawn here | ours | in use 26.12.2026 (rule life-hair-grows) |
 | side-b.danagreen.art (Dana Akerman Green's game of Tel Aviv, summer 1995), named by the owner | nothing: looked at, not copied | no licence published; holds real album covers, brands and magazines | rejected 29.12.2026; own versions drawn instead (rule life-town-paper) |
 | Handwriting: Gveret Levin (Hebrew) and Mansalva (Greek), from fontsource | `scripts/life/paperwork/fonts/`, with their licences; used only to print the sheets, never served to a page | SIL OFL 1.1 | in use 29.12.2026 (rule life-town-paper) |
+
+## The owner's fourteen tools (29.12.2026)
+Read at their source that day: licence, what it needs, and whether it can touch a game that runs in a browser (three.js).
+
+| Tool | For LIFE | Licence | Status |
+|---|---|---|---|
+| Claude-Code-Game-Studios (director) | the studio skills and agents under `.claude/` | MIT | in use since December (rule life-gamedev-studio-skills) |
+| Kokoro (voice acting) | the narrator and the film voices, `life-vo.yml` | Apache-2.0 | in use |
+| HyperFrames (trailer) | trailers and Shorts, skill `hyperframes` | Apache-2.0 | in use |
+| ACE-Step 1.5 (composer) | music out of a radio or a cafe in the picture, `life-toolbox.yml` → `scripts/life/composer`; the score stays the owner's nine tracks | MIT, code and weights | trial: runs on a processor in Actions |
+| Infinigen (world builder) | plants, trees and small things grown in Blender, `life-toolbox.yml` → `scripts/life/infinigen` | BSD-3-Clause | trial: runs in Actions; every mesh is thinned before a phone sees it |
+| TRELLIS.2 (image to 3D) | our own drawn things as solid models | MIT | next: needs a graphics card of 24 GB, so through its public page on Hugging Face; a visitor without a (free) account gets no runs there |
+| UniRig (rigging) | bones for a body that has none | MIT | candidate: needs an NVIDIA card; every body in LIFE already has its bones |
+| MCP for Blender (3D artist) | the same Blender, by hand in its window | GPL-3.0 | not connected: it needs Blender open on a screen; our jobs drive Blender itself (`bpy`) and have no such need |
+| HY-Motion 1.0 (animator) | none | Tencent community licence: does not apply in the EU, the UK and South Korea, its results included | rejected: the game is served in Greece |
+| HunyuanVideo-Foley (sound effects) | none | the same licence, the same exclusion | rejected |
+| MCP for Unity, LLMUnity, Mirror, Aura Autopilot | none: plugins of Unity (Autopilot: also Unreal, Godot, Roblox) | MIT, Apache-2.0, MIT, Apache-2.0 | rejected for LIFE, which has no such engine. The playtester's work is done by `life-playtest.yml` and the phone gate |

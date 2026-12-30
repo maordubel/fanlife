@@ -11,13 +11,13 @@ import {rushView} from '@/lib/clubs/life/rush'
 import {LIFE_TIMELINE} from '@/lib/clubs/life/packs'
 import {hoodLevel, type HoodClub} from '@/lib/life/hood/level'
 import {personNear, startHood, stepHood, type HoodRun} from '@/lib/life/hood/run'
-import {botInput, IDLE, type Input} from '@/lib/life/rush/sim'
+import {STEP, botInput, IDLE, type Input} from '@/lib/life/rush/sim'
 import {rng} from '@/lib/life/rush/level'
 import {advance, choose, nodeOf, type TalkScript} from '@/lib/life/hood/talk'
 import {parseSave, restore, snapshot} from '@/lib/life/hood/save'
 import {STORY_WORDS, storyNights, nextMissions, missionById, CHILDHOOD} from '@/lib/life/hood/story'
 import {
-  applyEffect, beatsAfter, complicationTalk, finishStory, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyOver, storyTalk, syncOffers, walkToTalk, wantsComplication,
+  applyEffect, beatsAfter, castComes, complicationTalk, finishStory, keepOff, newPlay, openingBeat, planKey, stepDone, storyLevel, storyOver, storyTalk, syncOffers, walkToTalk, wantsComplication,
   type Beat, type StoryLevel, type StoryPlay,
   startAt,
 } from '@/lib/life/hood/story/play'
@@ -60,6 +60,7 @@ async function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed:
   const beats: Beat[] = [openingBeat(play.state)], missions: string[] = []
   syncOffers(run, sl, play)
   let yieldAt = 0
+  let came = 0
   while (!storyOver(play)) {
     // (hand the event loop back now and then: a whole life is minutes of play, and vitest's worker must still be able to report)
     if (++yieldAt % 3000 === 0) await new Promise<void>(res => setImmediate(res))
@@ -75,6 +76,7 @@ async function liveInTheHood(clubId: string, sl: StoryLevel, run: HoodRun, seed:
     if (frames % 120 === 0) { const moved = Math.hypot(run.sim.x - last.x, run.sim.z - last.z); last = {x: run.sim.x, z: run.sim.z}; if (moved < 0.3) unstick = 120 }
     // (out of it either way: a doorway beside the one he is after is a corner too, and its way out is back the way he came)
     if (unstick > 0) { unstick--; input = {...IDLE, x: Math.sin(seed + frames / 400), z: Math.floor(frames / 240) % 2 ? 0.6 : -0.6} }
+    came = castComes(run, came, STEP)
     const ev = stepHood(run, input)
     for (const e of ev) {
       if (e.k === 'say' && !play.plan && e.who === target && run.sim.t - saidAt > 0.5) {
@@ -237,8 +239,9 @@ describe('history and the watch card', {timeout: 300_000}, () => {
     const t = watchForNight('hapoel-tel-aviv', {factId: 'ca4aa4d00c5c', on: '1986-05-24'})!
     expect(t.highlights).toMatchObject({id: '1986-championship', youtubeId: 'dFykPEa8NAE'})
     expect(t.highlights).toEqual(watchFor('hapoel-tel-aviv', {matchDate: '1986-05-24'})!.highlights)
-    // a night with nothing recorded falls back to our own club film, labelled as such, or to nothing
-    expect(watchForNight('hapoel-tel-aviv', {factId: 'none', on: '1986-12-06'})).toMatchObject({highlights: null, ourFilmFit: 'club'})
+    // a night with nothing recorded falls back to our own club film, labelled as such, once what it tells has happened; before that, to nothing
+    expect(watchForNight('hapoel-tel-aviv', {factId: 'none', on: '2008-12-06'})).toMatchObject({highlights: null, ourFilmFit: 'club'})
+    expect(watchForNight('hapoel-tel-aviv', {factId: 'none', on: '1986-12-06'})).toBeNull()
     // a night the hunt checked is served by its row id (Hapoel v Maccabi, 9.3.1991, the no-ticket night)
     expect(watchForNight('hapoel-tel-aviv', {factId: 'ac435574bd8c', on: '1991-03-09'})!.highlights!.youtubeId).toBe('celQonvaW8g')
   })
