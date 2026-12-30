@@ -67,7 +67,12 @@
   {
    "id": "pets/shahor",
    "kind": "animal",
-   "tags": [],
+   "tags": [
+    "dog",
+    "animal",
+    "companion",
+    "labrador"
+   ],
    "from": null,
    "to": null,
    "town": null,

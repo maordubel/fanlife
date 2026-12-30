@@ -458,7 +458,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 |---|---|---|---|---|---|---|---|
 | `fauna/kiosk-dog` | dog, animal, kiosk | any | every club | 1950 | 289 |  | flight, matchday, papers +1 |
 | `pets/dubel` | dog, animal, companion | any | every club | 20000 | 618 |  | HoodHost, pets, outdoorAds +3 |
-| `pets/shahor` |  | any | every club | 15365 | 487 |  | stroll, petBody, stroll |
+| `pets/shahor` | dog, animal, companion, labrador | any | every club | 15365 | 487 |  | stroll, petBody, stroll |
 | `pets/tul` | dog, animal, companion | any | every club | 13904 | 495 |  | HoodHost, pets, petBody +1 |
 | `studio/small/cat-black` | cat, animal, alley | any | every club | 4687 | 475 | 0.51 · 0.56 · 0.74 | things |
 | `studio/small/cat-tabby` | cat, animal, alley | any | every club | 2724 | 584 | 0.14 · 0.3 · 0.59 | things |
