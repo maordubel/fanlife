@@ -170,7 +170,7 @@ export function dressLife(x: LifeCtx): LifeDress {
   { const d = hood.door
     // (the city's home has its own door and glass: this pane hung beside it there as a dark board on the wall)
     if (!hood.city) { const pane = mesh(keep(new THREE.PlaneGeometry(0.62, 1.15)), glow('#c8703a', x.night ? 0.85 : 0.55), d.x + 0.1, 1.5, d.z); pane.rotation.y = Math.PI / 2 }
-    const halo = mesh(keep(new THREE.PlaneGeometry(3.4, 3.8)), keep(new THREE.MeshBasicMaterial({map: x.glowTex, color: '#ffb070', transparent: true, opacity: x.night ? 0.16 : 0.06, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})), d.x + 0.14, 1.5, d.z); halo.rotation.y = Math.PI / 2
+    const halo = mesh(keep(new THREE.PlaneGeometry(3.4, 3.8)), keep(new THREE.MeshBasicMaterial({map: x.glowTex, color: '#ffa488' /* (rose, not amber, and thin: through it his club's red scarf in the hall was orange, 30.12.2026) */, transparent: true, opacity: x.night ? 0.09 : 0.05, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false})), d.x + 0.14, 1.5, d.z); halo.rotation.y = Math.PI / 2
     pool(d.x + 2.2, d.z, 5.2, 4.2, '#ffb070', x.night ? 0.55 : 0.14) }
 
   let lastAmb: AmbState = own

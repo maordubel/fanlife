@@ -41,6 +41,8 @@ import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
 import {registerAskSource} from './drama/ask'
 import {byOf, giverHere, giverKeys, STREET_GIVERS} from './givers'
+import {saysIt} from './whose-line'
+import {witnessFlag} from './miss'
 
 /** the way-finder of a level, built once (`way.ts`) */
 const WAYS = new WeakMap<object, Way>()
@@ -365,7 +367,9 @@ export function closeTalk(m: Mission): TalkScript | null {
   if (!m.close) return null
   const k = `story.m.${m.id}.z`
   const by = ASKED_BY_HIM.has(m.id) && m.converge?.do === 'talk' ? m.converge.who : m.giver
-  return {who: by, start: 'z', narration: true, ...(ASKED_BY_HIM.has(m.id) ? {beside: true} : {}), nodes: {z: {id: 'z', who: by, line: k, choices: m.close.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:close:${c.id}` as const}))}}}
+  // (whoever brought the chapter ends it: it is they who stand there, and the lens is on them: whose-line.ts)
+  const cast = ASKED_BY_HIM.has(m.id) ? saysIt(m, 'z', by) : null
+  return {who: by, start: 'z', narration: true, ...(cast ? {cast} : {}), ...(ASKED_BY_HIM.has(m.id) ? {beside: true} : {}), nodes: {z: {id: 'z', who: by, line: k, choices: m.close.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:close:${c.id}` as const}))}}}
 }
 
 /** the last words that are told of the one he ends beside: he is in the picture as they are read. (Dad asked how it went, and the glass had the
@@ -464,7 +468,8 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
   }
   if (what === 'drop' && play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
-    const next: StoryPlay = {state: walkAway(play.state), plan: null, choice: null, asked: false}
+    const gone = walkAway(play.state), {[witnessFlag(m.id)]: _late, ...flags} = gone.flags // (a chapter he left is not one he was late for)
+    const next: StoryPlay = {state: {...gone, flags}, plan: null, choice: null, asked: false}
     run.job = 'idle'; run.board[m.id] = 'idle'; run.sim.step = run.level.steps.length
     syncOffers(run, sl, next)
     return {play: next, act: {k: 'dropped', mission: m}}

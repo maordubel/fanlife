@@ -44,10 +44,8 @@ export const cameraScene = {
       g.save()
       g.beginPath(); g.ellipse(px, base, wt * 0.59, u * 9, 0, 0, TAU)
       g.fillStyle = alpha(LOOK.shadow, 0.56); g.fill()
-      g.filter = 'grayscale(1) sepia(0.28) contrast(1.05)'
-      // the game's own people, the same in every club (in the grey of the film no shirt has a side)
+      // the game's own people, the same in every club (the sheet itself is in the grey of the film: no shirt has a side, on any phone)
       const printed = cell(g, MATES_SHEET, k % 5, 5, px - wt / 2, base - ht * 0.985, wt, ht)
-      g.filter = 'none'
       if (printed) {
         if (shut && k === 1) {
           const eye = base - ht * EYES

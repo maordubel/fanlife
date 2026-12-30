@@ -52,13 +52,20 @@ export async function print(png, seed) {
     out[i * 3] = Math.round(255 * Math.min(1, k * 1.0)); out[i * 3 + 1] = Math.round(255 * k * 0.972); out[i * 3 + 2] = Math.round(255 * k * 0.93) }
   return sharp(out, {raw: {width: info.width, height: info.height, channels: 3}}).png().toBuffer()
 }
+/** the friends in the grey of the film, in the sheet itself: a canvas filter does nothing in an iPhone's browser, and their shirts came out in one club's colour */
+export async function silver(webp) {
+  const {data, info} = await sharp(webp).ensureAlpha().raw().toBuffer({resolveWithObject: true})
+  for (let i = 0; i < data.length; i += 4) { const v = ((0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255 - 0.5) * 1.05 + 0.5, k = Math.max(0, Math.min(1, v))
+    data[i] = Math.round(255 * Math.min(1, k * 1.098)); data[i + 1] = Math.round(255 * Math.min(1, k * 1.057)); data[i + 2] = Math.round(255 * k * 0.982) }
+  return sharp(data, {raw: {width: info.width, height: info.height, channels: 4}}).webp({quality: 84}).toBuffer()
+}
 if (process.argv[1]?.endsWith('photos.mjs')) {
   const HELD = ['fence', 'shoulders', 'together', 'view', 'shirt'], dirs = ['public/life/photos', 'scripts/life/paperwork/photos'], TABLE = 'lib/life/photographs.ts'; for (const d of raw ? [raw] : dirs) mkdirSync(d, {recursive: true}); const B = await openBench('photos.ts')
   /* Dad before his moustache: his own face with the lip bare (a retouched copy, for this picture only) */ await B.page.route('**/faces/kobi.webp*', r => r.fulfill({path: 'scripts/life/pose/kobi-young.webp', contentType: 'image/webp'}))
   try { let seed = 7; if (only ? only.includes('mates') : !raw) { const w = 240, h = 540, cells = []; await B.page.setViewportSize({width: w * 2, height: h * 2})
       for (const o of MATES) { /* (twice: the first time his face is still on its way) */ for (const _ of [0, 1]) { await B.page.evaluate(o => window.__photo(o), {...o, w: w * 2, h: h * 2}); await B.page.waitForTimeout(700) } cells.push({input: await sharp(await B.page.locator('canvas').screenshot({type: 'png', omitBackground: true})).resize(w, h).toBuffer(), left: cells.length * w, top: 0}) }
       const all = sharp({create: {width: w * 5, height: h, channels: 4, background: {r: 0, g: 0, b: 0, alpha: 0}}}).composite(cells)
-      if (raw) await sharp(await all.png().toBuffer()).flatten({background: '#8a8a84'}).jpeg().toFile(path.join(raw, 'mates.jpg')); else { const b = await all.webp({quality: 84}).toBuffer(), T = 'lib/life/hood/acts/scenes/plates.ts'; writeFileSync('public/life/art/mates.webp', b); writeFileSync(T, readFileSync(T, 'utf8').replace(/(MATES_SHEET = '[^?]*\?v=)[0-9a-f]*/, `$1${createHash('sha256').update(b).digest('hex').slice(0, 8)}`)); console.log('mates', b.length) } }
+      if (raw) await sharp(await all.png().toBuffer()).flatten({background: '#8a8a84'}).jpeg().toFile(path.join(raw, 'mates.jpg')); else { const b = await silver(await all.png().toBuffer()), T = 'lib/life/hood/acts/scenes/plates.ts'; writeFileSync('public/life/art/mates.webp', b); writeFileSync(T, readFileSync(T, 'utf8').replace(/(MATES_SHEET = '[^?]*\?v=)[0-9a-f]*/, `$1${createHash('sha256').update(b).digest('hex').slice(0, 8)}`)); console.log('mates', b.length) } }
     for (const [id, o] of Object.entries(PHOTOS)) { seed += 13; if (only && !only.includes(id)) continue
     await B.page.setViewportSize({width: W, height: H}); const names = await B.page.evaluate(o => window.__photo(o), {...o, w: W, h: H}); if (raw) console.log(names.join('\n'))
     const p = await print(await B.page.locator('canvas').screenshot({type: 'png'}), seed), held = HELD.includes(id), e = 26

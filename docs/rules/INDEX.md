@@ -490,3 +490,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-close-ups-are-ours](life-close-ups-are-ours.md) · LIFE: a hand game is played on the game's own things, with his own place behind it, photographed in our engine; never a picture from outside (30.12.2026)
 - [life-met-there](life-met-there.md) · LIFE: whoever he is sent to meet is there; the day before a street scene goes by over the street; nobody stands between the lens and a face (30.12.2026)
 - [life-rain-is-seen](life-rain-is-seen.md): a scene whose words are the rain has it: closed sky, wet road, drops; only the owner’s recordings may sound it
+- [life-what-is-seen-is-fixed](life-what-is-seen-is-fixed.md): a screenshot is read whole; a fault that is seen is handled in the same round; nothing stands in a doorway

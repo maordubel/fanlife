@@ -24,7 +24,7 @@ export const saysIt = (m: Pick<Mission, 'id' | 'giver'>, way: string, who: strin
  * come along with him (company.ts). What is told at home stays at home: the way back to that door is the end of the chapter.
  */
 export const TOLD_AT_HOME: ReadonlySet<string> = new Set([
-  'f01-drawer/play', 'f02-colour/wear', 'm07-chalk/yard', 'no-ticket/fence', 'the-end/carry', 'the-only-bus/another-way', 'the-empty-seat/leave-it-empty', 'return-empty-corner/the-corner',
+  'f01-drawer/play', 'f02-colour/wear', 'm07-chalk/yard', 'no-ticket/fence', 'the-end/carry', 'the-only-bus/another-way', 'the-empty-seat/leave-it-empty', 'the-empty-seat/the-little-one', 'the-empty-seat/his-scarf', 'return-empty-corner/the-corner',
 ])
 /** nearer than this he walks over himself */
 export const THERE = 40

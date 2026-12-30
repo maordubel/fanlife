@@ -107,7 +107,8 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     if (fresh) { await p.waitForFunction(() => window.__hoodShell?.screen === 'title', null, {timeout: 420000, polling: 500}); await p.evaluate(() => window.__hoodShell.go({t: 'new'})); await p.waitForSelector('form', {timeout: 60000}); await p.evaluate(() => document.querySelector('form').requestSubmit()) }
     // however slow the machine, a film that moves is waited for: what is refused is one that stands still, or a street that does not come after it
     // (a slow runner was two seconds before the end of a film that moved when seven minutes were over: 30.12.2026)
-    for (let at = -1, moved = Date.now(); ;) {
+    for (let at = -1, moved = Date.now(), from = moved; ;) {
+      if (Date.now() - from > 25 * 60000) throw new Error(`the opening film still ran after twenty-five minutes, at ${at}`)
       const [open, f] = await p.evaluate(() => [['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), window.__film ?? 0]); if (open) break
       if (f !== at) { at = f; moved = Date.now() } else if (Date.now() - moved > (at > 0 ? 240000 : 420000)) throw new Error(at > 0 ? `the opening film stood still at ${at}` : 'the street did not come')
       await p.waitForTimeout(500)

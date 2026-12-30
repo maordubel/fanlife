@@ -1425,6 +1425,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let mountK = 0, fastK = 0, riding = false, parked = false
   const bikeOff = {x: 0, z: 0}
   let heldScarf = false
+  /** the scarf in his hands is his scarf: he held one out with another round his neck (30.12.2026) */
+  const scarfInHand = (thing: import('../hood/film').FilmFrame['thing'] | undefined): boolean => { let q = thing ?? null; while (q && q.id !== 'scarf') q = q.also ?? null; return heldScarf = !!q && (heldScarf || !q.at || Math.hypot(q.at.x - hero.position.x, q.at.z - hero.position.z) < 0.62) }
   const besideHim = () => besideAt(mountK) * bikeSize()
   const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: Math.max(pedals.push, 0.45 * fastK), on: mountK, stand: fastK})
   const mountTick = (sim: {ride?: 'bike' | 'scooter'; speed: number; sprinting: boolean}, dt: number, h: number, snap: boolean) => {
@@ -2475,7 +2477,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       showHeld(hero, (hero.userData as FigureData).J?.wristR, null, skin.p)
       // the scarf goes on IN the film of it: not there, and then there
       // (a film that does not say is played as the life has it: no scarf on him before the chapter that gives it, reveal.ts)
-      { const on = film.scarf !== undefined ? !!film.scarf : !!view.hood?.scarf; (hero.userData as FigureData).scarf?.forEach(o => { o.visible = on }) }
+      { const held = scarfInHand(film.thing), on = film.scarf !== undefined ? !!film.scarf : !!view.hood?.scarf && !held; (hero.userData as FigureData).scarf?.forEach(o => { o.visible = on }) }
       // the child a film brings: one small body, made the first time a film asks for it
       if (!filmKid && troupe && film.cast.some(c => c.who === 'kid')) { const b = heroBody(7); filmKid = sceneFig('kid', b.cast, {top: skin.p, height: b.height, child: true, scarf: scarfOf, pack: false, rank: 1}, () => figOf({...heroOpts, scale: 0.7}), 'boy'); filmKid.visible = false; scene.add(filmKid); named.set('kid', filmKid) }
       // his own friends come round him (triumph.ts): bodies of his age in the club's colours, one small and one grown each for the whole life
@@ -2564,8 +2566,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       else if (view.intro > 0 || view.brief) pose(hero, {speed: 0, joy: 0.4, ticket: level.verb === 'run' && level.place !== 'flat'}, t, dt)
       else if (level.hood) {
         const hs = (hero.userData as FigureData).scarf
-        // (the scarf in his hands is his scarf: he held one out with another round his neck, 30.12.2026)
-        { let q = view.film?.thing ?? null; while (q && q.id !== 'scarf') q = q.also ?? null; heldScarf = !!q && (heldScarf || !q.at || Math.hypot(q.at.x - hero.position.x, q.at.z - hero.position.z) < 0.62) }
+        scarfInHand(view.film?.thing)
         const scarfOn = !!view.hood?.scarf && !heldScarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
         hs?.forEach(o => { o.visible = scarfOn })
         if (shopAt) pose(hero, {speed: 0, mood: 'smile', lookDown: shopAt.lookDown, gaze: true, reach: shopAt.reach, reachL: shopAt.reachL}, t, dt)

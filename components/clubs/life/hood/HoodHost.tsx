@@ -254,7 +254,7 @@ import {EYE_RIGHT, eyeFlag, shirtEye} from '@/lib/life/hood/shirtEye'
 import {seasonLabel} from '@/lib/life/hood/album'
 import {CaptionCard} from './CaptionCard'
 import {captionFlag, captionFor} from '@/lib/life/hood/caption'
-import {carryOn, missCardFor, missNow, witnessOf, type Fail} from '@/lib/life/hood/story/miss'
+import {carryOn, missCardFor, missNow, witnessFlag, witnessOf, type Fail} from '@/lib/life/hood/story/miss'
 import {matchdayCard, matchdayLines, mdText} from '@/lib/life/hood/story/matchday-card'
 import {KNOWING, knowledgeOf, otherHeard, WHISTLE} from '@/lib/life/hood/story/knowing'
 import {MissedCard} from './MissedCard'
@@ -1895,7 +1895,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const fail = flareOut ? FLARE_FAIL : m0 ? missCardFor(m0, {slip: ff0.slip, snapFor: missRef.current?.mission ?? null}) : null
       // the way slipped on a mission that can be missed: the card first; the ending waits for his answer (Carry on), or never comes (Try again)
       // (he was told as it slipped, and went on: it is a late one, and nobody cheers it)
-      const land = (now: boolean) => { const witness = now || (!fail && !!ff0.play.plan && wentLate.current === ff0.play.plan); wentLate.current = null
+      const land = (now: boolean) => { const witness = now || (!fail && !!ff0.play.plan && (wentLate.current === ff0.play.plan || /* (told of it before the page was opened again) */ (!!m0 && ff0.play.state.flags[witnessFlag(m0.id)] !== undefined))); wentLate.current = null
       const ff = witness && m0 ? {...ff0, play: {...ff0.play, state: {...ff0.play.state, flags: {...ff0.play.state.flags, ...Object.fromEntries(carryOn(flareOut ? {id: m0.id, fail: FLARE_FAIL} : m0, ff0.play.plan?.split('/')[1] ?? null).flatMap(e => 'flag' in e ? [[e.flag, e.v ?? true]] : []))}}}} : ff0
       missRef.current = null
       showNotes(ff.notes)
@@ -2285,7 +2285,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       openAt.current = performance.now(); performance.mark('life:accept'); setOpening(true)
     } else if (a?.k === 'day') { showBanner(a.events.some(e => e.k === 'week') ? 'major' : 'minor', w(`story.day.${out.play.state.day}`), a.events.some(e => e.k === 'week') ? w('story.banner.week') : undefined); setJobState(run.job); dirty = true; turnIdle.current = TURN.still }
     else if (a?.k === 'skipped') { pendingDone.current = true; setJobState(run.job); dirty = true }
-    else if (a?.k === 'dropped') { missRef.current = null; if (callRef.current?.mission) callRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true
+    else if (a?.k === 'dropped') { missRef.current = null; wentLate.current = null; if (callRef.current?.mission) callRef.current = null; setJobState(run.job); setObjIx(-1); dirty = true
       // a dropped mission takes its held night with it: no full time lands later on no plan (play.ts → holdAfter)
       if (holdRef.current && !holdAfter(a, holdRef.current)) { holdRef.current = null; matchEnd.current = null; pendingDone.current = false; outSince.current = null; setMatchMin(null) } }
     // the table sat at for the first time: it opens at once
