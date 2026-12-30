@@ -4092,7 +4092,10 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (at === 'neck') for (const s of (hero.userData as FigureData).scarf ?? []) if (s.visible) { s.visible = false; gone.push(s) }
       { const m = at ? humanOf(hero)?.model : null, q = m && at ? inked.view(m, at) : null; if (q) { const k = at === 'neck' ? 4.2 : at === 'calfL' || at === 'calfR' ? 1.75 : 2.7; cam.position.copy(q.p).addScaledVector(q.out, q.long * k); cam.position.y += q.long * 0.35; cam.lookAt(q.p); cam.near = 0.05 } }
       cam.updateProjectionMatrix(); cam.updateMatrixWorld()
-      cold?.look(performance.now() / 1000)
+      // (a phone sends him only. A round of the whole street here, with everything but him put out of sight, brought all that stands behind
+      //  the doors round him in one frame: 34 MB, the gate on a slow machine, 30.12.2026)
+      if (picCap) hero.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return; cold?.want(m); const own: THREE.Texture[] = []; for (const x of Array.isArray(m.material) ? m.material : [m.material]) texOf(x, own); for (const t of own) if (!onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) sendSeen(t) })
+      else cold?.look(performance.now() / 1000)
       const {width: W, height: H} = o.canvas, h = Math.min(H, W / .74), k = h * .74, c = document.createElement('canvas'), PW = big ? 888 : 444, PH = big ? 1200 : 600; c.width = PW; c.height = PH
       const g = c.getContext('2d', {willReadFrequently: alone})!, shot = () => { if (picCap && warmOn) lastLook(); composer.render(); stepBack(); g.clearRect(0, 0, PW, PH); g.drawImage(o.canvas, (W - k) / 2, (H - h) / 2, k, h, 0, 0, PW, PH) }
       if (alone) { // before a light wall and a dark one: what changes between them is wall, what stays is him
