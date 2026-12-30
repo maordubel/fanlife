@@ -72,8 +72,9 @@ export type VenuePlan = {
   /** the furniture of a flat furnished as a home, and its balcony's walls and rail: solid, drawn by ownFlat.ts */ fitted: (Rect & {h: number})[]
 }
 
-/** `at` is the wall between the room and the balcony, `open` the doorway in it, `rail` where the balcony ends */
-export type Balcony = {at: number; rail: number; open: {z0: number; z1: number}; walls: Rect[]}
+/** `x0` is the wall between the room and the balcony, `open` the doorway in it, `x1` where the balcony ends (named as every rect's are, so a
+ *  place that is moved onto its real street takes them along: under other names the wall was left behind, and stood before the lens) */
+export type Balcony = {x0: number; x1: number; open: {z0: number; z1: number}; walls: Rect[]}
 /** the two rented flats that are furnished as homes (owner, 30.12.2026): how deep the balcony is and where its door stands open,
  *  every piece of furniture by its footprint, and for each of the story's things its footprint and where he stands to use it.
  *  Metres of the room: across from its left wall, then from the street side. The same flat in every town. */
@@ -144,7 +145,7 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
     const home = FITTED[id]?.room === room.room ? FITTED[id]!.fit : null, at0 = u0, v0 = v
     const Q = (a: number, b: number, c: number, d: number) => R(at0 + a, at0 + b, v0 + c, v0 + d)
     if (home) { const w = room.w - home.deep, [a, b] = home.open, o = Q(w, w, a, b)
-      balcony = {at: rr.x0 + w, rail: rr.x1 - home.rail, open: {z0: o.z0, z1: o.z1}, walls: [Q(w - 0.07, w + 0.07, 0, a), Q(w - 0.07, w + 0.07, b, room.d), Q(room.w - home.rail, room.w, 0, room.d)]} }
+      balcony = {x0: rr.x0 + w, x1: rr.x1 - home.rail, open: {z0: o.z0, z1: o.z1}, walls: [Q(w - 0.07, w + 0.07, 0, a), Q(w - 0.07, w + 0.07, b, room.d), Q(room.w - home.rail, room.w, 0, room.d)]} }
     // the props round the room: along the back wall, then the two side walls, the front wall's corners; a door at the front
     const m = VENUE.margin, slots: {u: number; v: number; face: number}[] = []
     const n = room.props.length, back = Math.ceil(n / 3), side = Math.ceil((n - back) / 2)
@@ -192,7 +193,7 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
   for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; ways.push({x0: cx - 0.8, x1: cx + 0.8, z0: edge - 1.1, z1: edge + 1.1}) }
   const stood = things.filter(t => t.shape !== 'door' && t.shape !== 'wall' && t.shape !== 'window' && t.shape !== 'clock')
   const fit = FITTED[id]?.fit, r0 = rooms[0], fitted: (Rect & {h: number})[] = fit && r0 ? [...fit.solid.map(([a, b, c, d, h]) => ({x0: r0.x0 + a, x1: r0.x0 + b, z0: Math.min(frontZ + dir * c, frontZ + dir * d), z1: Math.max(frontZ + dir * c, frontZ + dir * d), h})), ...(balcony as Balcony | null)!.walls.map((q, i) => ({...q, h: i < 2 ? 2.4 : 1.05}))] : []
-  if (balcony) { const b = balcony as Balcony; ways.push({x0: b.at - 0.7, x1: b.at + 0.7, z0: b.open.z0, z1: b.open.z1}) }
+  if (balcony) { const b = balcony as Balcony; ways.push({x0: b.x0 - 0.7, x1: b.x0 + 0.7, z0: b.open.z0, z1: b.open.z1}) }
   const dress = rooms.flatMap(r => dressRoom(`${id}/${r.name}`, r, dir, [...stood, ...fitted], spots, ways))
   // each stands by something of the room, off the ways, off every spot he uses and off each other: three in a heap in the
   // middle hid the whole room from the lens (frames of 23.12.2026)

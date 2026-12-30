@@ -1,6 +1,7 @@
 import {existsSync} from 'node:fs'
 import {expect, it} from 'vitest'
 import {ALL_ROOMS, VENUES, solidThings, venuePlan} from '@/lib/life/hood/places/venue'
+import {shifted} from '@/lib/life/hood/district/level'
 import {VENUE_DRESS} from '@/lib/life/hood/places/venueDress'
 import {PROPS} from '@/lib/life/rush-render/look/props'
 const indoor = ALL_ROOMS.filter(r => (VENUES as readonly string[]).includes(r.place) && r.place !== 'park' && r.room !== 'Training pitch')
@@ -44,7 +45,15 @@ it('LIFE · the room\'s people stand by its walls and things: none in the way in
 it('LIFE · the two furnished flats have a balcony he can step out on and cannot fall from, on either side of a street', () => {
   for (const id of ['flat_luxury', 'flat_average'] as const) for (const dir of [1, -1] as const) {
     const p = venuePlan(id, 0, 0, dir), b = p.balcony!, r = p.rooms[0]!, solid = solidThings(p), z = (b.open.z0 + b.open.z1) / 2, in_ = (x: number, zz: number, R = 0.22) => solid.some(q => x > q.x0 - R && x < q.x1 + R && zz > q.z0 - R && zz < q.z1 + R)
-    for (let x = b.at - 0.6; x <= b.at + 0.4; x += 0.05) expect(in_(x, z), `${id} ${dir}: the way out at ${x.toFixed(2)}`).toBe(false)
-    for (let q = r.z0; q <= r.z1; q += 0.1) expect(solid.some(w => b.rail + 0.05 > w.x0 - 0.22 && b.rail + 0.05 < w.x1 + 0.22 && q >= w.z0 - 0.22 && q <= w.z1 + 0.22), `${id} ${dir}: the rail at ${q.toFixed(1)}`).toBe(true)
+    for (let x = b.x0 - 0.6; x <= b.x0 + 0.4; x += 0.05) expect(in_(x, z), `${id} ${dir}: the way out at ${x.toFixed(2)}`).toBe(false)
+    for (let q = r.z0; q <= r.z1; q += 0.1) expect(solid.some(w => b.x1 + 0.05 > w.x0 - 0.22 && b.x1 + 0.05 < w.x1 + 0.22 && q >= w.z0 - 0.22 && q <= w.z1 + 0.22), `${id} ${dir}: the rail at ${q.toFixed(1)}`).toBe(true)
+  }
+})
+
+it('LIFE · a flat moved onto its real street takes its balcony along (30.12.2026: the glass wall stayed behind, and stood before the lens)', () => {
+  for (const id of ['flat_luxury', 'flat_average'] as const) {
+    const p = venuePlan(id, 40, 12, 1), q = shifted(p, -170, 85), r = q.rooms[0]!, b = q.balcony!
+    expect(b.x0 - r.x0).toBeCloseTo(p.balcony!.x0 - p.rooms[0]!.x0, 6); expect(r.x1 - b.x1).toBeCloseTo(p.rooms[0]!.x1 - p.balcony!.x1, 6)
+    expect(b.x0 > r.x0 && b.x1 < r.x1 && b.open.z0 > r.z0 && b.open.z1 < r.z1).toBe(true)
   }
 })

@@ -184,7 +184,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   // a home has a number over its bell from the first day, on an enamel plate; its name comes with the story
   if (home && plan) { const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.22, 0.147)), keep(new THREE.MeshStandardMaterial({map: keep(plateTexture(4 + [...p.id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 37)), roughness: 0.35})))
     plate.position.set(plan.x(plan.door[0] - 0.13), y + 1.72, fz - d * (T + 0.05)); plate.rotation.y = d > 0 ? Math.PI : 0; scene.add(plate); skinWalls.push({g: plate, axis: 'z', at: fz}) }
-  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, ...(i === 0 && p.balcony ? {x1: p.balcony.at, glass: true} : {}), on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
+  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, ...(i === 0 && p.balcony ? {x1: p.balcony.x0, glass: true} : {}), on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
   if (inWalls) { skins.push(inWalls.pic); for (const q of inWalls.walls) { scene.add(q.mesh); skinWalls.push({g: q.mesh, axis: q.axis, at: q.at}) } }
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */

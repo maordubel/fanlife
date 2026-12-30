@@ -17,12 +17,12 @@ import {roll} from './placeFront'
 import {nearPicture, type Picture} from './placeSkin'
 
 type Keep = <T extends {dispose(): void}>(x: T) => T
-type On = 'stand' | 'left' | 'back' | 'glass' | 'balcony' | 'over'
+type On = 'stand' | 'left' | 'back' | 'front' | 'glass' | 'balcony' | 'over'
 export type OwnFlat = {walls: {g: THREE.Object3D; axis: 'x' | 'z'; at: number}[]; /** over his head: gone while the lens is above it */ over: THREE.Object3D[]; pic: Picture; view: BalconyView}
 
 /** the hands that build: metres of the room, `u` from its left wall, `v` from the street, `y` from the floor */
 function hands(p: VenuePlan, gr: boolean) {
-  const r0 = p.rooms[0]!, near = p.dir > 0 ? r0.z0 : r0.z1, X = (u: number) => r0.x0 + u, Z = (v: number) => near + p.dir * v, lists: Record<On, THREE.BufferGeometry[]> = {stand: [], left: [], back: [], glass: [], balcony: [], over: []}
+  const r0 = p.rooms[0]!, near = p.dir > 0 ? r0.z0 : r0.z1, X = (u: number) => r0.x0 + u, Z = (v: number) => near + p.dir * v, lists: Record<On, THREE.BufferGeometry[]> = {stand: [], left: [], back: [], front: [], glass: [], balcony: [], over: []}
   const col = new THREE.Color(), plainU = (CELL.white[0] + 8) / SHEET, plainV = 1 - (CELL.white[1] + 8) / SHEET
   let on: On = 'stand'
   const add = (g0: THREE.BufferGeometry, c: string, pic?: Pic) => { const g = g0.index ? g0.toNonIndexed() : g0; if (g !== g0) g0.dispose(); const n = g.getAttribute('position').count, a = new Float32Array(n * 3), uv = g.getAttribute('uv') as THREE.BufferAttribute; col.set(dye(c, gr))
@@ -121,7 +121,7 @@ function acrossTown(t: Hands, p: VenuePlan) {
   t.box(mid, 4.56, 5.1, 4.8, 5.12, 0.3, 0.34); legs(t, deep, 4.6, 5.06, 4.84, 5.08, 0.3); t.box('#1b1c1e', 4.58, 5.08, 4.96, 5.0, 0.4, 0.72); t.pic('tv', '-v', 4.83, 4.955, 0.56, 0.5, 0.31); t.box('#1b1c1e', 4.75, 4.91, 4.9, 5.04, 0.34, 0.4)
   // ---- the balcony ----
   t.to('balcony'); const R0 = 6.6; t.box('#d8d0c0', U + 0.07, 7, 0, D, 0.004, 0.02); for (let k = 0; k < 260; k++) { const u = U + 0.12 + r() * (R0 - U - 0.1), v = r() * D, s = 0.008 + r() * 0.014; t.box(['#a99f8d', '#8f8778', '#e9e4d8', '#b98f78'][k % 4]!, u, u + s, v, v + s * 1.4, 0.02, 0.0205) } t.box('#e6e0d2', R0 - 0.02, 6.98, 0, D, 0.0, 0.12)
-  for (const v of [0.03, D - 0.03]) t.box('#e9e4d8', U + 0.07, 6.98, v - 0.03, v + 0.03, 0, H)
+  for (const [on, v] of [['front', 0.03], ['back', D - 0.03]] as const) { t.to(on); t.box('#e9e4d8', U + 0.07, 6.98, v - 0.03, v + 0.03, 0, H) } t.to('balcony') // (its two ends: each leaves when the lens is past it)
   t.box('#e9e2d2', R0 + 0.02, R0 + 0.12, 0.03, D - 0.03, 0.98, 1.04); t.rod('#dcd8ce', [R0 + 0.07, 0.03, 0.18], [R0 + 0.07, D - 0.03, 0.18], 0.012, 0.012, 5); for (let v = 0.16; v < D - 0.1; v += 0.22) { for (const s of [-1, 1]) t.rod('#f0ede6', [R0 + 0.07, v + s * 0.02, 0.18], [R0 + 0.07, v + s * 0.075, 0.98], 0.008, 0.008, 4) }
   // terracotta on iron legs: the red-leaved rubber plant in its painted pot, dry grasses, green ones between
   { const at = 6.4; pot(t, at, 0.36, 0.2, 0.36); t.leaves(DRY, at, 0.36, 0.95, 0.26, 0.75, 90, 0.16, r, 0.2); pot(t, at, 0.84, 0.18, 0.34, '#a95b40'); t.leaves(LEAF, at, 0.84, 0.72, 0.2, 0.34, 50, 0.13, r); pot(t, at, 1.28, 0.2, 0.32); t.leaves(['#8fa08c', '#6f8a78', '#a9b8a2'], at, 1.28, 0.62, 0.19, 0.2, 46, 0.1, r)
@@ -147,8 +147,9 @@ function byTheSquare(t: Hands, p: VenuePlan) {
   for (let k = 0; k < 3; k++) t.pic('disc', '-u', U - 0.078, a + 0.18 + k * 0.42, 2.72, 0.3, 0.3)
   // the air conditioner over the screen
   t.soft('#e7e2d3', U - 0.17, 3.62, 2.62, 0.2, 0.86, 0.28, 0.05); t.box('#a9a595', U - 0.275, U - 0.268, 3.24, 4.0, 2.5, 2.53); t.pic('disc', '-u', U - 0.078, 2.9, 2.24, 0.3, 0.3)
-  // white shelves of punched iron: sleeves turned out, the tape machine on top, the deck below
-  t.to('stand'); const S0 = 2.0, S1 = 3.0, sm = (S0 + S1) / 2; for (const v of [S0, S1]) for (const u of [U - 0.36, U - 0.1]) t.box('#eceae4', u - 0.014, u + 0.014, v - 0.014, v + 0.014, 0, 1.78); for (const y of [0.12, 0.5, 0.9, 1.3, 1.74]) t.box('#f1efe9', U - 0.38, U - 0.08, S0 - 0.02, S1 + 0.02, y, y + 0.028)
+  // white shelves of punched iron: sleeves turned out, the tape machine on top, the deck below (against the glass wall, and as tall as he
+  // is: with the screen beside them they leave with that wall, or he stands behind them out on the balcony)
+  t.to('glass'); const S0 = 2.0, S1 = 3.0, sm = (S0 + S1) / 2; for (const v of [S0, S1]) for (const u of [U - 0.36, U - 0.1]) t.box('#eceae4', u - 0.014, u + 0.014, v - 0.014, v + 0.014, 0, 1.78); for (const y of [0.12, 0.5, 0.9, 1.3, 1.74]) t.box('#f1efe9', U - 0.38, U - 0.08, S0 - 0.02, S1 + 0.02, y, y + 0.028)
   for (const [y, ks] of [[0.15, ['cork', 'sleeve5']], [0.93, ['sleeve3', 'sleeve0', 'sleeve4']], [1.33, ['sleeve1', 'sleeve2', 'sleeve5']]] as const) ks.forEach((k, i) => t.pic(k as Pic, '-u', U - 0.33, S0 + (i + 0.5) / ks.length * (S1 - S0), y + 0.16, 0.31, 0.31, 0.1)); t.pic('deck', 'up', U - 0.23, S0 + 0.3, 0.61, 0.28, 0.42); t.box('#cfd0cc', U - 0.37, U - 0.09, S0 + 0.08, S0 + 0.52, 0.53, 0.605); t.box('#1f2022', U - 0.33, U - 0.12, S0 + 0.62, S0 + 0.82, 0.53, 0.82); t.pic('cone', '-u', U - 0.335, S0 + 0.72, 0.68, 0.16, 0.16)
   t.box('#8f9290', U - 0.32, U - 0.1, sm - 0.2, sm + 0.2, 1.77, 2.17); t.pic('reels', '-u', U - 0.325, sm, 1.97, 0.4, 0.4); for (const v of [S0 + 0.12, S1 - 0.12]) { t.box('#232425', U - 0.3, U - 0.1, v - 0.11, v + 0.11, 1.77, 2.17); t.pic('cone', '-u', U - 0.305, v, 1.9, 0.18, 0.18); t.pic('cone', '-u', U - 0.305, v, 2.08, 0.1, 0.1) }
   // the screen on its stand, the receivers under it, the tall loudspeaker with a cloth on it
@@ -173,7 +174,7 @@ function byTheSquare(t: Hands, p: VenuePlan) {
   t.to('over'); t.rod('#4a4640', [2.0, 2.3, H], [2.0, 2.3, 2.55], 0.006); t.cyl('#d9d5ca', 2.0, 2.3, 2.5, 2.57, 0.022, 0.026, 8); t.ball('#fff1df', 2.0, 2.3, 2.45, 0.05)
   // ---- the balcony ----
   t.to('balcony'); const R0 = 5.04; t.box('#b9aa93', U + 0.07, 5.4, 0, D, 0.004, 0.02); for (let u = U + 0.27; u < R0; u += 0.2) t.box('#8d7f6b', u, u + 0.006, 0, D, 0.02, 0.0204); for (let v = 0.2; v < D; v += 0.2) t.box('#8d7f6b', U + 0.07, R0, v, v + 0.006, 0.02, 0.0204)
-  for (const v of [0.03, D - 0.03]) t.box('#e6e0d2', U + 0.07, 5.38, v - 0.03, v + 0.03, 0, H)
+  for (const [on, v] of [['front', 0.03], ['back', D - 0.03]] as const) { t.to(on); t.box('#e6e0d2', U + 0.07, 5.38, v - 0.03, v + 0.03, 0, H) } t.to('balcony') // (its two ends: each leaves when the lens is past it)
   // a low plastered wall, and over it the iron rail, painted rust-red more than once
   t.box('#dfd8c8', R0 + 0.02, R0 + 0.16, 0.03, D - 0.03, 0, 0.62); t.box('#cfc7b5', R0, R0 + 0.18, 0.03, D - 0.03, 0.62, 0.66); for (let v = 0.3; v < D; v += 0.62) t.rod('#9a4f3d', [R0 + 0.09, v, 0.66], [R0 + 0.09, v, 1.0], 0.016, 0.016, 6); t.rod('#a85945', [R0 + 0.09, 0.05, 1.01], [R0 + 0.09, D - 0.05, 1.01], 0.034, 0.034, 10); t.rod('#9a4f3d', [R0 + 0.09, 0.05, 0.83], [R0 + 0.09, D - 0.05, 0.83], 0.012, 0.012, 5)
   t.cyl('#bfd0cf', 4.66, 3.9, 0.68, 0.692, 0.27, 0.27, 22); t.cyl('#33373a', 4.66, 3.9, 0.66, 0.68, 0.275, 0.275, 22, true); for (let k = 0; k < 3; k++) { const q = k * 2.09; t.rod('#33373a', [4.66 + Math.cos(q) * 0.22, 3.9 + Math.sin(q) * 0.22, 0], [4.66 + Math.cos(q) * 0.2, 3.9 + Math.sin(q) * 0.2, 0.67], 0.01, 0.01, 5) } t.cyl('#8b5a3a', 4.6, 3.84, 0.692, 0.72, 0.05, 0.055, 12)
@@ -185,7 +186,7 @@ export function dressOwnFlat(o: {scene: THREE.Object3D; plan: VenuePlan; gr: boo
   const t = hands(p, o.gr); if (p.id === 'flat_luxury') acrossTown(t, p); else byTheSquare(t, p)
   const mat = o.keep(o.std('#ffffff', {roughness: 0.72, vertexColors: true, side: THREE.DoubleSide})), r0 = p.rooms[0]!, far = p.dir > 0 ? r0.z1 : r0.z0, walls: OwnFlat['walls'] = [], over: THREE.Object3D[] = []
   for (const k of Object.keys(t.lists) as On[]) { const list = t.lists[k]; if (!list.length) continue; const m = new THREE.Mesh(o.keep(mergeGeometries(list)!), mat); for (const g of list) g.dispose(); m.name = `flat:${k}`; m.receiveShadow = true; m.castShadow = !o.lite && k === 'stand'; o.scene.add(m)
-    if (k === 'left') walls.push({g: m, axis: 'x', at: r0.x0}); else if (k === 'back') walls.push({g: m, axis: 'z', at: far}); else if (k === 'glass') walls.push({g: m, axis: 'x', at: b.at}); else if (k === 'over') over.push(m) }
+    if (k === 'left') walls.push({g: m, axis: 'x', at: r0.x0}); else if (k === 'back') walls.push({g: m, axis: 'z', at: far}); else if (k === 'front') walls.push({g: m, axis: 'z', at: p.dir > 0 ? r0.z0 : r0.z1}); else if (k === 'glass') walls.push({g: m, axis: 'x', at: b.x0}); else if (k === 'over') over.push(m) }
   const px = o.lite ? 640 : 1024, pic = nearPicture({tone: '#ffffff', mat, px: [px, px], m: [1, 1], range: [14, 30], keep: o.keep, paint: g => { g.setTransform(px / SHEET, 0, 0, px / SHEET, 0, 0); paintSheet(g, o.club, o.second, o.gr) }})
   const view = hangView({scene: o.scene, gr: o.gr, lite: o.lite, dark: o.night, at: r0.x1 - 0.015, z0: r0.z0, z1: r0.z1, y0: p.y, y1: p.y + p.ceiling + 1.4, floor: p.y, keep: o.keep})
   return {walls, over, pic, view}
