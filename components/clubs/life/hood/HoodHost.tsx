@@ -3492,8 +3492,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         const wp = tg ? wayTo(way, sim, via ?? tg) : null; wayRef.current = wp
         const metres = path ? Math.round(path.reduce((sum, p, i) => i ? sum + Math.hypot(p.x - path[i - 1]!.x, p.z - path[i - 1]!.z) : sum, 0)) : tg ? metresTo(run, tg) : 0
         if (hud.arrow.current) { hud.arrow.current.style.opacity = wp ? '1' : '0'; if (wp) hud.arrow.current.style.transform = `rotate(${-(Math.atan2(wp.x - sim.x, wp.z - sim.z) - stage.viewYaw())}rad)` }
-        if (hud.dist.current) hud.dist.current.textContent = tg ? /* (how far comes first: a long name of a place is what is cut) */ hoodWord('guide.edge.step', {m: String(metres)}) + (race.current ? ` · 0:${String(Math.max(0, Math.ceil(race.current.left))).padStart(2, '0')}` : '') + (tg.kind === 'waypoint' && wayLabelRef.current ? ` · ${wayLabelRef.current}` : '') : ''
-        if (fm && hud.dist.current && tg?.kind === 'giver') hud.dist.current.textContent = hoodWord('guide.edge', {who: whoIs(fm.giver), m: String(metres)})
+        if (hud.dist.current) hud.dist.current.textContent = tg ? /* (how far comes first: a long name of a place is what is cut) */ hoodWord('guide.edge.step', {m: String(metres)}) + (race.current ? ` · 0:${String(Math.max(0, Math.ceil(race.current.left))).padStart(2, '0')}` : '') : ''
+        // (the place is said beside it, when there is room for it; who waits is said by the line itself)
+        const at = tg?.kind === 'waypoint' && wayLabelRef.current ? ` · ${wayLabelRef.current}` : ''; if (hud.dist.current && hud.dist.current.dataset.place !== at) hud.dist.current.dataset.place = at
         // GUIDANCE: what he is after (the open step, else the person with the next thing), the clock of no progress, the edge glow
         { const gp = fm ? run.level.hood!.people.find(q => q.id === fm.giver) ?? null : null, st0 = run.job === 'active' && !pgStood.current && !watching() ? stepTarget(run.level, sim) : null, gt = st0 ?? (gp ? {x: gp.x, z: gp.z} : null)
           const gd = gt ? Math.hypot(gt.x - sim.x, gt.z - sim.z) : null, pl = playRef.current
@@ -3506,7 +3507,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             const up = 96, low = 104, at0 = pr && box ? edgeAt({x: pr.x, y: pr.y - up, behind: !pr.visible}, box.width, box.height - up - low, 48) : null, at1 = at0 && to && box ? sideOf(to.x - sim.x, to.z - sim.z, stage.viewYaw(), box.width, box.height) : null, at = at1 && !(to !== gt && Math.cos(at1.angle) > 0.62) ? at1 : null // (the way is in front of him: the arrow on the ground says it, one mark at a time)
             // (it stands at the side he has to turn to, and points there)
             ed.dataset.on = at ? 'true' : 'false'
-            if (at) { ed.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
+            // (the name under it is wider than the arrow: it stands in by half of that, or its end was off the glass)
+            const half = ((ed.lastElementChild as HTMLElement | null)?.offsetWidth ?? 0) / 2 + 8
+            if (at) { ed.style.transform = `translate(${Math.round(Math.max(half, Math.min(box!.width - half, at.x)))}px, ${Math.round(at.y)}px)`; (ed.firstElementChild as HTMLElement | null)?.style.setProperty('transform', `rotate(${at.angle}rad)`)
               // (one distance on the screen: the walk the card above counts, when both speak of the same one)
               const m = String(gt && tg && Math.hypot(tg.x - gt.x, tg.z - gt.z) < 3 ? metres : Math.round(gd!)), lb = ed.lastElementChild as HTMLElement | null; if (lb) lb.textContent = st0 || !fm ? hoodWord('guide.edge.step', {m}) : hoodWord('guide.edge', {who: namesRef.current[fm.giver] ?? speakerRef.current(fm.giver), m}) } } }
         const np = personNear(run)?.id ?? null

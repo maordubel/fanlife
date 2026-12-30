@@ -17,6 +17,8 @@ export type Tailor = {
 const TOP = /^tint_(top|trim|inner)$/, LEGS = /_clothes(_0)?$/
 /** the mesh of what he wears over his clothes, and whether his short sleeves must be a garment of their own (his body came in long ones) */
 export type Dressed = {worn: THREE.SkinnedMesh | null; shirt: boolean}
+/** the kit's smooth white pair, by the name of its picture, and the rubber under the pair drawn on it */
+export const PLAIN_PAIR = 'shoes05_diffuse', SOLE = '#a98d6c'
 const SHORTS = new Set(['shorts', 'cargo-shorts', 'jean-shorts']), SKIRTS = new Set(['skirt', 'jean-skirt'])
 
 export function createTailor(t: Tailor) {
@@ -47,6 +49,17 @@ export function createTailor(t: Tailor) {
     */
   return {
     topMat, plain,
+    /**
+     * The kit's plain white pair (PLAIN_PAIR) is one smooth shape with no sole, no laces and no seam: in the street the boy
+     * read as barefoot (seen in Athens, 30.12.2026). Whoever has no pair of his own chosen gets the tennis pair drawn on it.
+     */
+    shod(model: THREE.Object3D, who: string, height: number, a: string, b: string) {
+      const inv = model.matrixWorld.clone().invert()
+      model.traverse(n => { const m = n as THREE.SkinnedMesh; if (!m.isSkinnedMesh || m.geometry.getAttribute('aShoe')) return
+        const src = m.material as THREE.MeshStandardMaterial; if (!src.name?.endsWith('_shoes') || src.map?.name !== PLAIN_PAIR) return
+        m.renderOrder = AFTER; m.geometry = once(`${who}|shod|${m.geometry.uuid}`, () => shoeOf(m, height / 1.75, space.copy(inv).multiply(m.matrixWorld), 'court'))!
+        m.material = t.mat(`shoe|${src.uuid}|court|${a}|${b}|${SOLE}`, src, c => { detail(c, t.lite, 'leather'); shoe(c, 'court', tone(a), tone(b), tone(SOLE)) }) })
+    },
     frame: (who: string) => bodies.get(who)?.frame ?? null,
     under: (who: string, o: Outfit) => { const B = bodies.get(who); return B ? under(B, o) : undefined },
     dress(model: THREE.Object3D, who: string, height: number, o: Outfit, head: THREE.Object3D | undefined, jersey: boolean): Dressed {

@@ -128,15 +128,15 @@ export function dressThresholds(c: {
         const d = L.d, dist = Math.hypot(x - d.x, z - d.z), mine = inside === d.id
         // open as he comes within a stride and a half, stay open while he is in the doorway's reach, close behind him
         // (the hall is walked through under its own roof: its doors stay open behind him until the lens is through as well)
-        // (and the flat's stays open until the lens has come in after him: it is not shut in its face)
-        const beyond = eye ? (eye.x - d.x) * d.out.x + (eye.z - d.z) * d.out.z : -9
-        const want = !locked?.has(d.id.replace('venue-', '')) && (dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) || (mine && d.id === 'home' && beyond > -0.35 && beyond < 4)) ? 1 : 0
+        // (and a door stays open until the lens has come through after him, in or out: it is not shut in its face)
+        const beyond = eye ? (eye.x - d.x) * d.out.x + (eye.z - d.z) * d.out.z : -9, across = eye ? Math.abs((eye.x - d.x) * d.out.z - (eye.z - d.z) * d.out.x) : 9
+        const want = !locked?.has(d.id.replace('venue-', '')) && (dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) || (dist < 7 && across < d.w / 2 + 1 && (mine ? d.id === 'home' && beyond > -0.35 && beyond < 4 : beyond < 0.35 && beyond > -4))) ? 1 : 0
         L.open += (want - L.open) * k; if (Math.abs(want - L.open) < 0.002) L.open = want
         const a = ease(L.open) * 1.75  // about a hundred degrees, into the room
         for (const lf of L.leaves) lf.pivot.rotation.y = lf.sign * a
         // the door is cut when its wall is (roomCut.ts: the lens is in it or beyond it), and only where walls are cut at all
         const cut = mine && d.id !== 'home' && beyond > -0.3
-        L.sink += ((cut ? 1 : 0) - L.sink) * k; L.way += ((mine ? 1 : 0) - L.way) * k
+        L.sink = cut ? 1 : L.sink * (1 - k); /* (at once, as its wall goes: eased only on the way back) */ L.way += ((mine ? 1 : 0) - L.way) * k
         // (the hall keeps its walls and its ceiling, so its doors keep their height)
         const sy = d.kind === 'steel' ? 1 : 1 - 0.55 * ease(L.sink)
         for (const lf of L.leaves) lf.pivot.scale.y = sy

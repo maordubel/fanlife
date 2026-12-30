@@ -81,6 +81,7 @@
 .job .way { margin-block: -2px; }
 .way:has(bdi:empty) { display: none; }
 .way bdi { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.way bdi::after { content: attr(data-place); }
 .way i { flex: none; inline-size: 14px; block-size: 14px; display: inline-block; opacity: 0; transition: opacity var(--m-state); }
 .way i svg { inline-size: 100%; block-size: 100%; display: block; fill: var(--club-lit); stroke: var(--lg-cream); stroke-width: 2; stroke-linejoin: round; paint-order: stroke; overflow: visible; }
 
@@ -269,9 +270,9 @@ button.thing:active, .iconBtn:active, .pause:active, .mapBtn:active { transform:
   .mast[data-line='free'] { display: flex; align-items: center; gap: var(--s-2); }
   .mast[data-line='free'] .titles { display: none; }
   .mast[data-line='free'] .job { flex: 1; min-inline-size: 0; margin: 0; border: 0; min-block-size: 40px; }
-  .mast[data-line='free'] .job b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--t-md); flex: 1 1 auto; }
+  .mast[data-line='free'] .job b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--t-md); flex: 1 1 auto; padding-inline-end: 3px; /* (the last letter leans out of its own width) */ }
   /* what to do is read whole; the place beside it is on the map too, and gives way (a Greek name was cut in half by it, 30.12.2026) */
-  .mast[data-line='free'] .job .way { flex: 0 3 auto; min-inline-size: 4.25rem; }
+  .mast[data-line='free'] .job b[data-long='true'] ~ .way bdi::after { content: none; }
   .hud { --map: 76px; }
   /* the way he goes: a button of the pill's own family, with its name under it like the rest */
   .ride { inline-size: 52px; block-size: 52px; padding: 0; gap: 2px; grid-auto-flow: row; place-content: center; }

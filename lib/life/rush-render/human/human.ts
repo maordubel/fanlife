@@ -718,6 +718,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
     if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; h.sewn = wk; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    try { tailorOf.shod(model, `${portraitId}|${aid}|${own ?? ''}|${era}`, a.height, o.outfit?.shoes ?? '#efe9dc', o.trim ?? o.scarf?.p ?? '#3d4a5e') } catch (e) { warnOnce('shoes', e) }
     if (own === 'cast:yosef') inkYosef(model, keep)
     layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)

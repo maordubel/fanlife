@@ -585,6 +585,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/human/dressOutfit.ts",
     "lib/life/rush-render/look/hartov.ts"
    ]
   },
@@ -11100,6 +11101,7 @@
     "lib/life/hood/streetPeople.ts",
     "lib/life/rush-render/acts/arena.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/human/dressOutfit.ts",
     "lib/life/rush-render/look/hartov.ts",
     "lib/life/wardrobe/types.ts"
    ]
