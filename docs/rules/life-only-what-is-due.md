@@ -14,7 +14,7 @@
 6. **The shapes of a face live once in the page, in half floats, and are never sent as points** (`look/morphCard.ts` `packShapes`).
 7. **Nothing of this lowers the picture.** What he sees is the High picture; the saving is all in what he does not see.
 8. **Over the ceiling, near means seen**: only what the lens shows, what stands round him and what is behind his door keep their programs; what is merely in the same street gives back. The hidden sets of the acts are no room behind a door: they are built when an act is asked of him.
-9. **Nothing is drawn on first use** (`stage.ts` `lastLook`): right before every picture of a phone, what the card does not hold goes up a portion, and the rest steps out of that one picture. Whoever adds a new thing owes nothing; there is no way round it.
+9. **Nothing is drawn on first use** (`stage.ts` `lastLook`): right before every picture of a phone, what the card does not hold goes up a portion, and the rest steps out of that one picture. Whoever adds a new thing owes nothing; there is no way round it. Somebody who is in the picture already never steps out of it in parts: what he puts on goes up first, and the walls wait.
 10. The gate counts the programs the card holds (`life-phone-limits.mjs` `built`). The limit only goes down.
 
 Held by `tests/life-only-what-is-due.test.ts` and `npm run life:phone-gate`. Goes with `life-opens-everywhere` and `life-card-in-portions`.

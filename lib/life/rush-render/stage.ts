@@ -1891,7 +1891,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     const v = p.side ? toFace(p.from, p.to, p.side, p.t / WAY_IN.push, plainP(hero.position)) : push(p.from, p.to, p.t / WAY_IN.push, p.at)
     camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
   }
-  const seam = newSeam(); /** whoever is out of this one picture (only of the drawing: hidden, his body stopped and the next look at him was cut at the chin, 30.12.2026) */ let aloneFig: THREE.Object3D | null = null
+  const seam = newSeam(); /** whoever is out of this one picture (only of the drawing: hidden, his body stopped and the next look at him was cut at the chin, 30.12.2026) */ let aloneFig: THREE.Object3D | null = null, /** the lens of the talk is on the boy's own face */ onBoy = false
   let gaitX = 0, gaitZ = 0, gait = 0, ontoDone: View['film'] = null
   function render(sim: Sim, view: View, dtReal: number) {
     if (view.film && view.film === ontoDone) view = {...view, film: null}
@@ -3130,8 +3130,6 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
         const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT || (child && vt?.beat && (talkDir!.gesture === 'shoulder' || talkDir!.gesture === 'ruffle')) /* (a man's sleeve on its way to a small boy's shoulder goes over his mouth: that look is on the man, 30.12.2026) */ ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '') + (view.hood?.chair?.there ? ':sat' : '')
-        // (the boy's own face while the other speaks: a dark sleeve came into its corner as Dad opened his hands, 30.12.2026)
-        if (shot === 'close' && !both && talkK > 0.9) aloneFig = talkFace.fig ?? null
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
@@ -3233,6 +3231,9 @@ export function createStage(o: {/** the whole street is too much for this comput
         // (two people never stand quite still: the picture of the pair rides on where they stand, softly)
         if (both && pairOn) { const q = Math.min(1, dtReal * 5); talkLook.x += (mx - talkLook.x) * q; talkLook.z += (mz - talkLook.z) * q; talkPos.x = talkLook.x + pairAt.x; talkPos.z = talkLook.z + pairAt.z }
         if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + (cam.aspect >= 0.8 ? -0.2 : 0.06), h0 ? hz : talkFace.z), q) }
+        // (the boy's own face while the other speaks: a dark sleeve came into its corner as Dad opened his hands, 30.12.2026. Only when the lens is truly on the boy: where there was no room for that look it was on the man, and he was gone from his own picture)
+        onBoy = shot === 'close' && !both && Math.hypot(talkLook.x - hx, talkLook.z - hz) < 0.45
+        if (onBoy && talkK > 0.9) aloneFig = talkFace.fig ?? null
         talkLight.position.set(mx + (talkPos.x - mx) * 0.45, troupe ? talkFace.y + 0.35 : 2.3, mz + (talkPos.z - mz) * 0.45)
       }
       if (talkK > 0.002) {
@@ -3245,7 +3246,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       const darkNow = day ? day.dark : night
       talkLight.intensity = talkK * (darkNow ? (troupe ? /* at 11 a club's red burned to orange on a night street (25.12.2026) */ 6.5 : 7) : 2)
       // somebody who has walked over stands an arm from it: as strong on a near face as on one a step and a half away, never burnt to white
-      if (talkFace && troupe) nearLit = Math.min(1, (talkLight.position.distanceTo(tmp.set(talkFace.x, talkFace.y, talkFace.z)) / 1.6) ** 1.8)
+      // (whoever the lens is on: on the boy's look up at his father it was measured to his father, and his own forehead was white, 30.12.2026)
+      if (talkFace && troupe) nearLit = Math.min(1, (talkLight.position.distanceTo(onBoy ? tmp.set(sim.x, talkLook.y, sim.z) : tmp.set(talkFace.x, talkFace.y, talkFace.z)) / 1.6) ** 1.8)
       // (at home his own lamps are on over him: both together burned his forehead white as he looked up, 30.12.2026)
       talkLight.intensity *= nearLit * (indoors && darkNow ? 0.4 : 1)
       // the yard after dark: the lamp over the goal lights whoever keeps it (he stood there as a shape, 25.12.2026)
@@ -3729,7 +3731,10 @@ export function createStage(o: {/** the whole street is too much for this comput
   const lookF = new THREE.Frustum(), lookM = new THREE.Matrix4(), lookOwn: THREE.Texture[] = [], lookMap = new WeakMap<THREE.Material, THREE.Texture | null | undefined>()
   /** nothing of it is still on its way */
   const whole1 = (x: THREE.Material): boolean => { const own: THREE.Texture[] = []; texOf(x, own); return own.every(t => onCard(t) || (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) }
-  const lastLook = (): boolean => { let sent = 0, left = false; cam.updateMatrixWorld(); lookF.setFromProjectionMatrix(lookM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
+  /** the one of the people a mesh belongs to, when he has been drawn already */
+  const bodyOf = (m: THREE.Object3D): boolean => { for (let p: THREE.Object3D | null = m; p && p !== scene; p = p.parent) if (admitted.has(p)) return true; return false }
+  const owing: {m: THREE.Mesh; w: number; ts: THREE.Texture[]}[] = []
+  const lastLook = (): boolean => { let sent = 0, left = false; owing.length = 0; cam.updateMatrixWorld(); lookF.setFromProjectionMatrix(lookM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
     scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers)) return
       // (a cloth that is all up is looked at once, until something of it is put down or another picture is put on it)
       const all = Array.isArray(m.material) ? m.material : [m.material]; lookOwn.length = 0; let known = true
@@ -3739,9 +3744,11 @@ export function createStage(o: {/** the whole street is too much for this comput
       lookOwn.length = n; if (!n) { for (const x of all) if (x.visible && whole1(x)) { upWhole.add(x); lookMap.set(x, (x as THREE.MeshStandardMaterial).map) } return }
       if (m.frustumCulled && !lookF.intersectsObject(m)) return
       cold?.want(m); let w = 0; for (const t of lookOwn) w += stream.due(t)
-      if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); return }
-      sent += w; for (const t of [...lookOwn]) sendSeen(t) })
-    return left }
+      // (somebody who is in the picture already is never taken out of it in parts: his coat came in its near cut and for one picture his hair and his eyes stood in the air, 30.12.2026. His goes up first, and the walls wait)
+      if (bodyOf(m)) { sent += w; for (const t of [...lookOwn]) sendSeen(t); return }
+      owing.push({m, w, ts: [...lookOwn]}) })
+    for (const {m, w, ts} of owing) { if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue } sent += w; for (const t of ts) if (!onCard(t)) sendSeen(t) }
+    owing.length = 0; return left }
   /** the pictures of a computer's cut, so much a frame, and each as large as this lens sees it: sent whole, and made smaller seconds
    *  later, they stood on the card beside everything else (393 MB where the street asks for 330, 29.12.2026) */
   const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => stream.due(t)
