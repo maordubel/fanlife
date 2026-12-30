@@ -2704,11 +2704,13 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const shown = () => { if (!document.hidden) shownAt.current = performance.now(); seen() }
     const box = (s: string, n?: Record<string, unknown>) => boxRef.current?.step(s, n)
     box('picture', {rung, ...(handheld() ? {} : {gpu: cardName()}), city: !!level.hood?.city, build: build || undefined})
-    const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: filmRef.current?.id ?? null, textures: s?.textures, mb: s?.card?.mb, less: s?.card?.less, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
+    const held = () => { const s = stageRef.current?.stats(); return {screen: shellRef.current.screen, film: filmRef.current?.id ?? null, phase: s?.phase, stood: s?.stood, programs: s?.programs, textures: s?.textures, mb: s?.card?.mb, less: s?.card?.less, geometries: s?.geometries, calls: s?.calls, tris: s?.triangles, canvas: [...document.querySelectorAll('canvas')].map(c => `${c.width}x${c.height}`).slice(0, 6), video: document.querySelectorAll('video').length, img: document.images.length} }
     let ran = 0
     const howItRan = () => {
-      if (!owner || rehearsal || !build || shellRef.current.screen !== 'playing' || ++ran !== RAN_BEATS) return
-      try { if (storeRef.current?.getItem(ranKey) === build) return; storeRef.current?.setItem(ranKey, build) } catch { return }
+      if (!owner || rehearsal || !build || shellRef.current.screen !== 'playing' || (++ran !== RAN_BEATS && ran !== RAN_BEATS * 5)) return
+      // (once after a minute and once after a longer play: what stands still shows only by then)
+      const mark = ran > RAN_BEATS ? ranKey + '.long' : ranKey
+      try { if (storeRef.current?.getItem(mark) === build) return; storeRef.current?.setItem(mark, build) } catch { return }
       if (owner && !rehearsal) sendBox(ranReport(club.id, build, {...stageRef.current?.stats(), ...(handheld() ? {} : {gpu: cardName()})}, {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]}))
     }
     // a street that is still not open after a minute says so by itself: a computer that never opened left no trace, because a page

@@ -37,7 +37,7 @@ export type ColdDeps = {
   /** sends one picture up again, cut for this device */ send: (t: THREE.Texture) => void
   /** the renderer's own book of what it holds is told */ forget: (t: THREE.Texture, wornBy: readonly THREE.Material[]) => void
 }
-export type Cold = {/** once a frame, before it is drawn */ frame(now: number): void; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** how large this thing is seen from this very lens: its pictures are asked for at that size, before anybody sends them */ want(o: THREE.Mesh): void; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number, /** and nothing goes up in it: the cut sends what it needs in portions */ quiet?: boolean): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
+export type Cold = {/** once a frame, before it is drawn. `most`: no more than this goes up in it; what the lens shows and still waits comes back, to be left out of this one picture */ frame(now: number, most?: {bytes: number; of(t: THREE.Texture): number}): THREE.Mesh[]; /** looks round now: what is in reach, and what may wait */ look(now: number): void; isCold(t: THREE.Texture): boolean; /** the pictures this very lens shows and the card does not hold: what the next frame would send in one breath */ due(): THREE.Texture[]; /** how large this thing is seen from this very lens: its pictures are asked for at that size, before anybody sends them */ want(o: THREE.Mesh): void; /** what nobody has seen for this long (s) is put down now, all of it: the lens is in the dark sky, and another place comes */ tidy(now: number, rest: number, /** and nothing goes up in it: the cut sends what it needs in portions */ quiet?: boolean): void; /** the card fell: less is held round him from now on, and let go sooner */ tighten(): void; /** this near him, whichever way he looks (look/layIn.ts) */ near(o: THREE.Mesh, within: number): boolean; /** the card came back empty: nothing is held, nothing is cold */ reset(): void; count(): {held: number; cold: number; /** the longest look round (ms) */ ms: number}}
 
 export function coldKeeper(d: ColdDeps): Cold {
   const reach: {-readonly [K in keyof typeof COLD]: number} = {...COLD, ...(d.wide ? WIDE : d.tight ? TIGHT : {})}
@@ -112,6 +112,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     for (const t of ts) d.ask(t, w ?? (s ? man ? MAN : s.radius * 2 : Infinity), w !== null && n !== null ? n - w / 2 : far, spanOf(o.geometry))
   }
   const wake = (o: THREE.Mesh) => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()); for (const t of tex) if (cold.delete(t)) d.send(t); waiting.delete(o) }
+  const want = (o: THREE.Mesh): void => { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()) }
   function lent(t: THREE.Texture): boolean { return !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture }
   /** the pictures of a material, read again now and then (a picture may be swapped under it) */
   const book = new WeakMap<THREE.Material, {at: number; ts: THREE.Texture[]}>()
@@ -157,15 +158,19 @@ export function coldKeeper(d: ColdDeps): Cold {
     if (cold.size) for (const o of r.away) if (mats(o).some(m => of(m, r.turn).some(t => cold.has(t)))) waiting.set(o, where(o)?.clone() ?? new THREE.Sphere(new THREE.Vector3(), 1e6))
   }
   return {
-    frame(now) {
-      if (now < next && !round && !waiting.size) return
+    frame(now, most) {
+      const left: THREE.Mesh[] = []; let sent = 0
+      if (now < next && !round && !waiting.size) return left
       const a = performance.now(); lens()
       // a round is spread over many frames; what is waiting is asked for in every one
       if (round) { if (visit(round, COLD.step)) { finish(round); round = null; next = now + COLD.every } } else if (now >= next) round = begin(now)
       slow = Math.max(slow, performance.now() - a)
       // what this very frame shows goes up now; what is only near him goes up two at a time
       const me = d.me(); let soon = COLD.soon
-      for (const [o, s] of waiting) { if (!wanted(o, s, true, me)) continue; const now = !(s.radius < 1e5) || d.cam.layers.test(o.layers) && frustum.intersectsSphere(s); if ((now || soon > 0) && shown(o)) { if (!now) soon--; wake(o) } }
+      for (const [o, s] of waiting) { if (!wanted(o, s, true, me)) continue; const now = !(s.radius < 1e5) || d.cam.layers.test(o.layers) && frustum.intersectsSphere(s); if ((now || soon > 0) && shown(o)) {
+        if (most) { want(o); tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); const w = new Set(tex.filter(t => cold.has(t))); let n = 0; for (const t of w) n += most.of(t); if (sent && sent + n > most.bytes) { if (now) left.push(o); continue } sent += n }
+        if (!now) soon--; wake(o) } }
+      return left
     },
     due() {
       lens(); const me = d.me(), out = new Set<THREE.Texture>()
@@ -181,7 +186,7 @@ export function coldKeeper(d: ColdDeps): Cold {
     },
     tighten() { if (!d.wide) Object.assign(reach, TIGHT) },
     look(now) { lens(); round = null; const r = begin(now); visit(r, Infinity); finish(r); next = now + COLD.every },
-    want(o) { tex.length = 0; for (const m of mats(o)) d.pictures(m, tex); ask(o, where(o), tex.filter(t => !lent(t)), d.me()) },
+    want,
     isCold: t => cold.has(t),
     near(o, within) { const s = where(o), me = d.me(); return !s || Math.hypot(s.center.x - me.x, s.center.z - me.z) - s.radius < within },
     reset() { round = null; seen.clear(); cold.clear(); waiting.clear(); bones.clear() },

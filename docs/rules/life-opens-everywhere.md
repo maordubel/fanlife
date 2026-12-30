@@ -14,6 +14,8 @@
 5. **Nothing reads the picture back and waits for it while he plays.** What has to be read is asked for now and picked up later (`hood/glassProbe.ts`).
 6. **A card taken in the last portions of the loading is waited for behind the loading card** (reports of 29.12.2026), and the gate takes it there too (`hapoel-card-taken-late`).
 6b. **The gate opens a computer as well** (`hapoel-computer-opens`): it has to come out of the opening film by itself. Its limits (`DESK`) only go down, like the phone's.
+6c. **A phone builds what is in reach first, on an empty card, and only then sends pictures.** The rest of the town is built while he plays, never beside a film. The card is waited for only when something new was built: 591 of the 705 things of the street needed nothing, and it was waited for after every six (report 20261230051938: taken 50 s into the loading, then 25 s of black before the film). The opening film's own set counts the same way.
+6d. **In his own street the picture never stands still for something new** (owner, 30.12.2026: "it gets stuck all the time, without a crash"). A person or a wall that is not on the card yet is left out of the picture and steps in when it is ready. Only a cut, a film and a close-up wait. How often it stood, and every picture more than a third of a second late, is in the report after one minute and after five.
 7. **A loading that passes a minute says so by itself**, from the owner's own session (`still opening after a minute`), with its steps and its card.
 
 Held by `tests/life-light-loop.test.ts` and `npm run life:phone-gate`. Goes with `life-card-in-portions` and `life-desk-card`.
