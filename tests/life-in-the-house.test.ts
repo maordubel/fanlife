@@ -10,7 +10,7 @@ import {atHome, isFamily} from '@/lib/life/hood/family-turns'
 import {filmSees, nobodyElse, saysHour, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {openLook} from '@/lib/life/hood/opening'
-import {radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
+import {homePlan, radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
 import {startHood} from '@/lib/life/hood/run'
 import {MISSIONS} from '@/lib/life/hood/story/director'
 import {TURN_FILMS, TURN_HOME, turnRoom, type StreetTurnId} from '@/lib/life/hood/turns'
@@ -105,5 +105,10 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     const o = {x: 0.05, y: 0.94, z: 0.45}, s = {x: 0.17, y: 1.48, z: 0}, was = Math.hypot(o.x - s.x, o.y - s.y, o.z - s.z); nearHand(o, s, 0.58)
     expect(was).toBeGreaterThan(0.65); expect(Math.hypot(o.x - s.x, o.y - s.y, o.z - s.z)).toBeLessThan(0.581); expect(o.y).toBeGreaterThan(0.94)
     const near = {x: 0.1, y: 1.2, z: 0.3}; nearHand(near, s, 0.58); expect(near).toEqual({x: 0.1, y: 1.2, z: 0.3})
+  })
+  it('nothing stands in the doorway of his room, and Dad\'s armchair is a thing he goes round (owner, 30.12.2026)', () => {
+    const p = homePlan({x: -20, z: 40}, 18), xh = p.rooms.living.x1, chair = p.things.find(t => t.id === 'armchair')!
+    for (const b of p.things.filter(t => !t.id.startsWith('wall'))) expect(b.x0 < xh - 1.1 && b.x1 > xh - 2.3 && b.z1 > p.door.z - 5.2 && b.z0 < p.door.z - 0.9, b.id).toBe(false)
+    expect(roomToStand(p, (chair.x0 + chair.x1) / 2, (chair.z0 + chair.z1) / 2)).toBe(false); expect(roomToStand(p, xh - 1.7, p.door.z - 2.2)).toBe(true); expect(roomToStand(p, xh - 0.3, p.door.z)).toBe(true)
   })
 })
