@@ -15,6 +15,8 @@ import * as THREE from 'three'
 export const PORTION = {bytes: 1_500_000, things: 20} as const
 /** a frame that needs more than this for the first time is laid in portions before it is shown (a new place, a cut) */
 export const BREATH = 2_500_000
+/** one body is nearly five million (his face has seventy moves): two that come into the picture together go up one after the other */
+export const BODIES = 6_000_000
 /** what stands this near him (m) goes up behind the loading card whichever way he looks; farther off, as he turns to it: the card holds no more than it did */
 export const ROUND = 14
 /** the card is asked this long whether it has finished; a browser that never says so does not hold the game */
@@ -29,7 +31,9 @@ let silent = 0
 export function weigh(g: THREE.BufferGeometry): number {
   let n = (g.index?.array as ArrayBufferView | undefined)?.byteLength ?? 0
   const met = new Set<unknown>()
-  for (const a of Object.values(g.attributes)) { const arr = ((a as unknown as THREE.InterleavedBufferAttribute).data ?? a).array as ArrayBufferView | undefined; if (arr && !met.has(arr)) { met.add(arr); n += arr.byteLength } }
+  // (the moves of a face are sent beside its shape, all seventy of them: a head is four million bytes and was counted as sixty thousand, so
+  // whole people were "nothing" to every portion, 29.12.2026)
+  for (const a of [...Object.values(g.attributes), ...Object.values(g.morphAttributes).flat()]) { const arr = ((a as unknown as THREE.InterleavedBufferAttribute).data ?? a).array as ArrayBufferView | undefined; if (arr && !met.has(arr)) { met.add(arr); n += arr.byteLength } }
   return n
 }
 /** cuts a list into portions, in its own order; one heavy thing is a portion by itself. Pure */
@@ -57,6 +61,8 @@ export type LayIn = {
   lay(near: ((o: THREE.Mesh) => boolean) | null, stop: () => boolean, onK?: (k: number) => void): Promise<void>
   /** bytes of shapes this lens would send for the first time */
   owed(): number
+  /** bytes of shapes these bodies would send in the next picture. What is little enough to go up with it is counted as sent */
+  bodies(roots: readonly THREE.Object3D[], most: number): number
   /** the card came back empty */ reset(): void
 }
 export function layIn(d: LayDeps): LayIn {
@@ -73,6 +79,10 @@ export function layIn(d: LayDeps): LayIn {
   const fresh = (o: Drawn) => !sent.has(o.geometry)
   return {
     owed() { lens(); const met = new Set<THREE.BufferGeometry>(); let n = 0; each(o => { if (fresh(o) && !met.has(o.geometry) && seen(o)) { met.add(o.geometry); n += weigh(o.geometry) + row(o) } }); return n },
+    bodies(roots, most) { lens(); const met = new Set<THREE.BufferGeometry>(); let n = 0
+      for (const r of roots) if (r.visible) r.traverseVisible(o => { const m = o as Drawn; if (m.geometry && m.material && m.layers.test(d.cam.layers) && fresh(m) && !met.has(m.geometry) && seen(m)) { met.add(m.geometry); n += weigh(m.geometry) } })
+      if (n <= most) met.forEach(mark)
+      return n },
     async lay(near, stop, onK) {
       lens(); const list: Drawn[] = [], counted = new Set<THREE.BufferGeometry>()
       each(o => { if ((fresh(o) || !drawn.has(o)) && (seen(o) || near?.(o))) list.push(o) })

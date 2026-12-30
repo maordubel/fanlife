@@ -16,8 +16,8 @@ import type {Mission, StoryStep} from './types'
 import {HELD_STATIONS} from './title-night'
 import {heistOf, NIGHT_PLACE, type HeistVersion} from './heist'
 import {SLICES, type Slice} from './slice'
-import {HIS_MATCH, ON_THE_GRASS, saysIt} from './his-match'
-import {byOf} from './givers'
+import {HIS_MATCH, ON_THE_GRASS} from './his-match'
+import {saysIt} from './whose-line'
 
 /** `HoodJob` with its approach: the job id is the mission id, the approach says which steps it plays */
 export type StoryJob = HoodJob & {approach: string}
@@ -91,6 +91,10 @@ export const sliceLine = (m: Mission | null | undefined, approach: string): {who
 /** where he stands at the barrier: in the way down from the tunnel, a body's width short of the rail */
 export const barrierSpot = (level: Level): {x: number; z: number; r: number} | null => { const st = level.hood?.stand; return st ? {x: 0, z: st.walkway.z0 + 1.0, r: 1.5} : null }
 
+/** the step that is a word with somebody of the cast book: the words name them (`{who}`) */
+export const CAST_SAYS = 'story.o.talk.cast'
+/** whose voice a step's line is; in the stand it is whoever is beside him there (sliceLine) */
+export const voiceOf = (m: Mission, approach: string, who: string): string | null => (sliceOf(m, approach) ? null : saysIt(m, approach, who))
 export const objectiveKey = (s: StoryStep): string => s.do === 'talk' ? `story.o.talk.${s.who}` : s.do === 'reach' ? `story.o.reach.${s.at}` : `story.o.collect.${s.item}`
 
 /** the steps of a way as the night's version leaves him (heist.ts → NIGHT_PLACE): behind the kiosk's counter or at its
@@ -112,8 +116,11 @@ export function toHoodJob(level: Level, m: Mission, approachId: string, version?
     if (later && s.do === 'talk' && s.say === later) return // (said at the rail: `sliceLine`)
     if (s.do === 'talk') {
       // (in the morning he plays himself everybody who speaks to him is on the grass: his-match.ts)
-      const by = saysIt(m.id, s.who, m.giver, byOf(m)), mid = HIS_MATCH.includes(m.id) ? hood.places.find(q => q.id === 'pitch') : null, off = ON_THE_GRASS[by ?? s.who]
+      const by = voiceOf(m, approachId, s.who), mid = HIS_MATCH.includes(m.id) ? hood.places.find(q => q.id === 'pitch') : null, off = ON_THE_GRASS[by ?? s.who]
       if (mid && off) { const q = walkableNear(level, mid.x + off.x, mid.z + off.z); steps.push({...BASE, kind: 'talk', x: q.x, z: q.z, r: 2.6, key: by ? `story.o.talk.${by}` : objectiveKey(s), say: s.say, who: s.who} as Step); return }
+      // (whoever gave it says it, from where they stand; HoodHost sends them over to him: whose-line.ts)
+      const own = by ? hood.cast?.find(c => c.id === by) : null
+      if (own) { steps.push({...BASE, kind: 'talk', x: own.x, z: own.z, r: 2.6, key: CAST_SAYS, say: s.say, who: s.who} as Step); return }
       const p = hood.people.find(x => x.id === s.who)
       if (!p) throw new Error(`STORY_PERSON: ${s.who}`)
       steps.push({...BASE, kind: 'talk', x: p.x, z: p.z, r: p.r, key: objectiveKey(s), say: s.say, who: s.who} as Step)

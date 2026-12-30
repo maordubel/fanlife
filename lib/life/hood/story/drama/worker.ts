@@ -9,7 +9,7 @@
  * not played again, but a later one (a callback) is. A branch's own effects land when it opens; a choice's when it is
  * taken. Built as a drama (types.ts), so the same talk, acts, films and memory carry it. Pure except the loader.
  */
-import type {Cond, Effect, StoryState} from '../types'
+import {MATCHDAY, type Cond, type Effect, type StoryState} from '../types'
 import type {ActId} from '../script/types'
 import {tellerSays} from '../../speech/teller'
 import {placeKey, saidHere, spotOf} from '../../speech/where'
@@ -115,12 +115,17 @@ export function branchNow(t: WTalk, conv: string, s: S): number | null {
   return i < 0 || played(s, conv).includes(i) ? null : i
 }
 const today = (s: S) => `${s.week ?? 0}:${s.day ?? ''}`
+/** what speaks of a match that is on today. In THE WORKER every one of its days was the day of a match; here the week has seven, and the radio of a Monday
+ *  said "It is happening now. Without you." (played 29.12.2026) */
+export const OF_THE_DAY: ReadonlySet<string> = new Set(['radio', 'radio-a6', 'radio-a6-dead', 'ofir-matchday', 'neighbour', 'kiosk-man', 'route-shelter', 'route-stream-1990', 'kobi-out-late', 'terrace-fan', 'gate-family', 'a5-kickoff', 'a6-half', 'kobi-a5-gate',
+  'kobi-table-1990', 'ofir-1990', 'kiosk-man-1990', 'kobi-gate-1990', 'ticket-window-1990', 'ofir-ground-1990', 'vendor-1990', 'uc-radio-1990', 'uc-lanes-1990'])
+const onItsDay = (conv: string, s: S): boolean => !OF_THE_DAY.has(conv) || s.day === undefined || s.day === MATCHDAY
 /** THE WORKER's conversation this person (or this place: `at:<place>`) has for him now; one a day each */
 export function workerFor(o: {who: string; club: string; state: S; any?: boolean}): {conv: string; branch: number} | null {
   if (!DATA) return null
   if (!o.any && o.state.flags[workerDayFlag(placeKey(o.who))] === today(o.state)) return null
   for (const [conv, t] of Object.entries(DATA.talks)) {
-    if (!saidHere(spotOf(conv, t.giver), o.who) || o.state.age < t.from || o.state.age > t.to || !playsOn(conv, t, o.club)) continue
+    if (!saidHere(spotOf(conv, t.giver), o.who) || o.state.age < t.from || o.state.age > t.to || !playsOn(conv, t, o.club) || !onItsDay(conv, o.state)) continue
     const b = branchNow(t, conv, o.state)
     if (b !== null) return {conv, branch: b}
   }

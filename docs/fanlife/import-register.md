@@ -165,19 +165,19 @@ three-mesh-bvh (MIT, only if raycasts measure costly) · recast-navigation-js (M
 | side-b.danagreen.art (Dana Akerman Green's game of Tel Aviv, summer 1995), named by the owner | nothing: looked at, not copied | no licence published; holds real album covers, brands and magazines | rejected 29.12.2026; own versions drawn instead (rule life-town-paper) |
 | Handwriting: Gveret Levin (Hebrew) and Mansalva (Greek), from fontsource | `scripts/life/paperwork/fonts/`, with their licences; used only to print the sheets, never served to a page | SIL OFL 1.1 | in use 29.12.2026 (rule life-town-paper) |
 
-## The game studio list (owner, 29.12.2026): fourteen tools, looked at one by one
+## The owner's fourteen tools (29.12.2026)
+Read at their source that day: licence, what it needs, and whether it can touch a game that runs in a browser (three.js).
 
-| Tool | Licence | State |
-|---|---|---|
-| Claude-Code-Game-Studios | MIT | in use: installed as the `dubel-game-studio` plugin (its roles and reviews) |
-| mcp-for-blender | GPL-3 (tool only) | not added: Blender is driven directly here (`bpy`, headless), the same power without a server. Used that way for Har-Tov (`scripts/life/blender/hartov`) |
-| infinigen | BSD-3 | candidate, offline: Blender's own procedural world; its scenes are millions of triangles and would be baked down |
-| TRELLIS.2 | MIT | candidate: needs an NVIDIA card with 24 GB; we have none and rent none (free tiers only) |
-| UniRig | MIT | candidate, the same card; our people are already rigged on one skeleton |
-| HY-Motion-1.0 | Tencent community licence | **rejected**: the licence leaves out the EU, the UK and South Korea |
-| HunyuanVideo-Foley | Tencent community licence | **rejected**: the same line; and only the owner's own recordings play in LIFE |
-| kokoro | Apache-2.0 | in use (`life-voice.yml`) |
-| ACE-Step-1.5 | MIT | candidate for outgoing films; needs a graphics card |
-| hyperframes | Apache-2.0 | in use for films and trailers |
-| unity-mcp, LLMUnity, Mirror | MIT, Apache-2.0, MIT | rejected: Unity only (engine migration ruled out, above) |
-| ramenvr/autopilot | Apache-2.0 | rejected: drives Unity, Unreal, Godot and Roblox; the web game has `life:playtest`, `life:phone-gate` and "LIFE frames" |
+| Tool | For LIFE | Licence | Status |
+|---|---|---|---|
+| Claude-Code-Game-Studios (director) | the studio skills and agents under `.claude/` | MIT | in use since December (rule life-gamedev-studio-skills) |
+| Kokoro (voice acting) | the narrator and the film voices, `life-vo.yml` | Apache-2.0 | in use |
+| HyperFrames (trailer) | trailers and Shorts, skill `hyperframes` | Apache-2.0 | in use |
+| ACE-Step 1.5 (composer) | music out of a radio or a cafe in the picture, `life-toolbox.yml` → `scripts/life/composer`; the score stays the owner's nine tracks | MIT, code and weights | trial: runs on a processor in Actions |
+| Infinigen (world builder) | plants, trees and small things grown in Blender, `life-toolbox.yml` → `scripts/life/infinigen` | BSD-3-Clause | trial: runs in Actions; every mesh is thinned before a phone sees it |
+| TRELLIS.2 (image to 3D) | our own drawn things as solid models | MIT | next: needs a graphics card of 24 GB, so through its public page on Hugging Face; a visitor without a (free) account gets no runs there |
+| UniRig (rigging) | bones for a body that has none | MIT | candidate: needs an NVIDIA card; every body in LIFE already has its bones |
+| MCP for Blender (3D artist) | the same Blender, by hand in its window | GPL-3.0 | not connected: it needs Blender open on a screen; our jobs drive Blender itself (`bpy`) and have no such need; Har-Tov's court was built that way (`scripts/life/blender/hartov`) |
+| HY-Motion 1.0 (animator) | none | Tencent community licence: does not apply in the EU, the UK and South Korea, its results included | rejected: the game is served in Greece |
+| HunyuanVideo-Foley (sound effects) | none | the same licence, the same exclusion | rejected |
+| MCP for Unity, LLMUnity, Mirror, Aura Autopilot | none: plugins of Unity (Autopilot: also Unreal, Godot, Roblox) | MIT, Apache-2.0, MIT, Apache-2.0 | rejected for LIFE, which has no such engine. The playtester's work is done by `life-playtest.yml` and the phone gate |

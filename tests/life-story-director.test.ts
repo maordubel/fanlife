@@ -5,7 +5,7 @@
  * every branch converges and every life reaches the Box, the week walks to matchday, every word a mission prints
  * exists, the words carry no date, score or club, and a mission becomes the hood's own job shape.
  */
-import {isCore} from '@/lib/life/hood/story/order'
+import {isCore, isOfAYear} from '@/lib/life/hood/story/order'
 import {leadOf, prepId} from '@/lib/life/hood/story/heist'
 import {describe, expect, it} from 'vitest'
 import {CORE_CLUB_IDS} from '@/lib/clubs/resolver'
@@ -47,7 +47,7 @@ function live(seed: number, cap = 600): {state: StoryState; turns: number; event
 
 /** the shared chapters in front of him, lived with their first way and first answer (order.ts: they come before the next main chapter) */
 function liveCore(s: StoryState): StoryState {
-  for (let g = 0; g < 40; g++) { const o = nextMissions(s).find(x => isCore(x.mission.id)); if (!o) return s; s = resolve(accept(s, o.mission.id, o.approaches[0]!.id)).state }
+  for (let g = 0; g < 40; g++) { const o = nextMissions(s).find(x => isCore(x.mission.id) || isOfAYear(x.mission.id) && x.mission.age === s.age && (ahead(s)[0]?.age ?? 0) > s.age); if (!o) return s; s = resolve(accept(s, o.mission.id, o.approaches[0]!.id)).state }
   return s
 }
 /** a new life past its first morning (the radio and the wall), on the matchday of the first match */
@@ -114,7 +114,11 @@ describe('a life', () => {
     s = opened()
     expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['first-noise'])
     s = resolve(accept(s, 'first-noise', 'kiosk-first'), 'run').state
-    expect(s.age).toBe(7); expect(s.keeps).toContain('scarf')
+    // (order.ts, rule 5: the year does not turn before its own small things are lived, in the order they are written)
+    expect(s.age).toBe(6); expect(s.keeps).toContain('scarf'); expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
+    const six = ['half-a-loaf', 'm01-frequency', 'm02-left-foot']
+    for (const id of six) { expect(s.age, id).toBe(6); expect(nextMissions(s)[0]!.mission.id).toBe(id); s = resolve(accept(s, id, nextMissions(s)[0]!.approaches[0]!.id)).state }
+    expect(s.age).toBe(7)
     s = resolve(accept(s, 'six-short', 'crates'), 'dad').state
     // the drawer and the colour (seven) are lived before the way in (eight): the life waits at seven for them
     expect(s.age).toBe(7)
@@ -169,7 +173,7 @@ describe('a life', () => {
     // an answer nobody wrote takes the first choice: the mission still ends
     const out = resolve(open, 'not-a-choice')
     expect(out.state.open).toBeNull(); expect(out.state.flags['story:met:first-noise']).toBe('run')
-    expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch', 'bridge']))
+    expect(out.events.some(e => e.k === 'bridge')).toBe(false); expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch']))
   })
 
   it.each(CORE_CLUB_IDS.map(id => [id]))('%s: twenty seeded random lives always have a mission in front of them and always reach the Box', id => {

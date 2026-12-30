@@ -1,0 +1,58 @@
+name: LIFE · Toolbox
+# Two of the tools the owner named on 29.12.2026, on the free runners of this public repository, no key and no account:
+# the composer (ACE-Step 1.5, MIT) for music that comes out of a radio in the picture, and Infinigen (BSD-3-Clause) for things
+# grown by rule in Blender. Both hand back an artifact to look at or listen to. Nothing is committed by this job.
+on:
+  workflow_dispatch:
+    inputs:
+      cues: {description: 'composer: ids from cues.json, comma separated (empty: all)', required: false, default: ''}
+      factories: {description: 'infinigen: factory names, space separated', required: false, default: 'LargePlantContainerFactory BookStackFactory'}
+  push:
+    branches: ['claude/**']
+    paths: ['scripts/life/composer/**', 'scripts/life/infinigen/**', '.github/workflows/life-toolbox.yml']
+permissions:
+  contents: read
+concurrency:
+  group: life-toolbox-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {ACE_COMMIT: 2e59c9d00d62c86ddb3d3b779203a20663f001f7}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: ACE-Step at a fixed commit
+        run: |
+          curl -sSfL "https://github.com/ACE-Music/ACE-Step-1.5/archive/$ACE_COMMIT.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/ACE-Step-1.5-$ACE_COMMIT" "$RUNNER_TEMP/ace"
+          pip install --quiet torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet 'transformers>=4.51.0,<4.58.0' 'diffusers>=0.37.0' 'scipy' 'soundfile' 'loguru' 'einops' 'accelerate>=1.12.0' 'diskcache' 'numba>=0.63.1' 'vector-quantize-pytorch>=1.27.15' 'torchcodec>=0.9.1' 'torchao>=0.16.0,<0.17.0' toml 'peft>=0.18.0' lightning lycoris-lora matplotlib requests psutil 'gradio==6.2.0'
+      - run: python scripts/life/composer/compose.py "$RUNNER_TEMP/ace" "$RUNNER_TEMP/out" "$CUES"
+        env: {CUES: "${{ inputs.cues }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: life-composer, path: '${{ runner.temp }}/out/*.*', retention-days: 14, if-no-files-found: warn}
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {INFINIGEN_COMMIT: 3a33ea7191a9cece395eb572ee6136643b3c2a80}
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 > /dev/null
+      - name: Infinigen at a fixed commit, without its landscapes
+        run: |
+          curl -sSfL "https://github.com/princeton-vl/infinigen/archive/$INFINIGEN_COMMIT.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/infinigen-$INFINIGEN_COMMIT" && INFINIGEN_MINIMAL_INSTALL=True pip install --quiet -e '.[infinigen1]' --extra-index-url https://download.blender.org/pypi/
+      - name: Grow
+        env: {FACTORIES: "${{ inputs.factories || 'LargePlantContainerFactory BookStackFactory' }}"}
+        run: |
+          cd "$RUNNER_TEMP/infinigen-$INFINIGEN_COMMIT"
+          python -m infinigen_examples.generate_individual_assets --output_folder "$RUNNER_TEMP/grown" -f $FACTORIES -n 2 -p 32 --resolution 640x640 --export obj --export_texture_res 512
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: life-infinigen, path: '${{ runner.temp }}/grown', retention-days: 14, if-no-files-found: warn}

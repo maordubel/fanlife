@@ -8290,6 +8290,7 @@
    ],
    "source": "https://polyhaven.com/a/painted_wooden_table",
    "usedIn": [
+    "lib/life/hood/look-rows.ts",
     "lib/life/hood/places/fixtures.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/speech/where.ts",
@@ -10934,6 +10935,7 @@
     "lib/life/hood/district/build.ts",
     "lib/life/hood/district/comes.ts",
     "lib/life/hood/district/direction.ts",
+    "lib/life/hood/district/indoors.ts",
     "lib/life/hood/district/level.ts",
     "lib/life/hood/entry.ts",
     "lib/life/hood/family-turns.ts",
@@ -11136,6 +11138,7 @@
     "lib/life/hood/family-kit.ts",
     "lib/life/hood/firsts.ts",
     "lib/life/hood/kitWear.ts",
+    "lib/life/hood/moment-rows.ts",
     "lib/life/hood/story/drama/arcs-grown.ts",
     "lib/life/hood/story/drama/twins.ts",
     "lib/life/hood/story/ending.ts",

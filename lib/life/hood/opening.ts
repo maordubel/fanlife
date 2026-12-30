@@ -54,6 +54,15 @@ export function stepSpot(o: {door: {x: number; z: number}; giver: {x: number; z:
   return {x: at.x, z: at.z, heading: Math.atan2(o.giver.x - at.x, o.giver.z - at.z)}
 }
 
+/** which way he looks when he comes out of his door: the way he is given while it is open before him, else the most open one nearest to it (a boy stood a whole minute with his nose to a meter box, 29.12.2026) */
+export const LOOK = {far: 14, step: 0.7} as const
+export function openLook(at: {x: number; z: number}, yaw: number, ok: (x: number, z: number) => boolean): number {
+  const run = (a: number): number => { let d = 0; while (d < LOOK.far && ok(at.x + Math.sin(a) * (d + LOOK.step), at.z + Math.cos(a) * (d + LOOK.step))) d += LOOK.step; return d }
+  if (run(yaw) >= LOOK.far * 0.7) return yaw
+  let best = yaw, most = -Infinity
+  for (let k = 0; k < 24; k++) { const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 12, n = Math.min(run(yaw + off), LOOK.far) - Math.abs(off) * 0.8; if (n > most) { most = n; best = yaw + off } }
+  return best
+}
 /** `fly`: where the lens comes down from (film.ts → landing): metres behind him and to the side, the whole way through clear air */
 export type OpenSpot = {x: number; z: number; heading: number; fly: {back: number; side: number}}
 /**

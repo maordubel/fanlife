@@ -99,6 +99,8 @@ export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false, through =
     const chunk = THREE.ShaderChunk.lights_physical_pars_fragment
       .replace(/float dotNL = saturate\( dot\( geometryNormal, directLight\.direction \) \);\s*vec3 irradiance = dotNL \* directLight\.color;/, WRAP_GLSL + (thin ? THROUGH_GLSL : ''))
       .replace(/reflectedLight\.directDiffuse \+= irradiance \* BRDF_Lambert\( material\.diffuseColor \);/, 'reflectedLight.directDiffuse += skinIrr * BRDF_Lambert( material.diffuseColor );')
+      // the light behind his head glances off the last pixel of a jaw, a lid and a lip: from the front that was a line of white dots round the face (29.12.2026)
+      .replace('reflectedLight.directSpecular += irradiance * BRDF_GGX(', 'reflectedLight.directSpecular += smoothstep( .05, .42, saturate( dot( geometryNormal, geometryViewDir ) ) ) * irradiance * BRDF_GGX(')
     sh.fragmentShader = 'uniform vec3 uSkinScatter;\n' + (thin ? 'float gSkinThin = 0.0;\n' : '') + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk)
     if (thin) sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n\tgSkinThin = 1.0 - texture2D( metalnessMap, vMetalnessMapUv ).b;\n\tmetalnessFactor = 0.0;')
     if (edge) sh.fragmentShader = contour(sh.fragmentShader, false)
@@ -106,7 +108,7 @@ export function shadeSkin(m: THREE.MeshStandardMaterial, edge = false, through =
     // on the wall, and a face gives a part of it back, so it reads as skin beside a white shirt
     sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float skinL = dot(outgoingLight, vec3(.2126, .7152, .0722)); outgoingLight = mix(vec3(skinL), outgoingLight, ${SKIN_CALM.toFixed(2)}); }\n#include <opaque_fragment>`)
   }
-  m.customProgramCacheKey = () => (edge ? 'life-skin-edge2' : 'life-skin-wrap2') + (thin ? '-through' : '')
+  m.customProgramCacheKey = () => (edge ? 'life-skin-edge3' : 'life-skin-wrap3') + (thin ? '-through' : '')
   m.needsUpdate = true
   return m
 }

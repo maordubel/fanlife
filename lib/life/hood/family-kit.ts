@@ -7,7 +7,7 @@
 import {castEntry} from './castBook'
 import type {Film, FilmActor, FilmCam, FilmMood, FilmPose, Geo, Shot, V} from './film'
 import {hand, spot, turned} from './team-turns'
-import {add, at3, ease, faceTo, mix, tallOf, type FilmThing} from './triumph'
+import {add, at3, ease, faceTo, mix, PAGE, tallOf, type FilmThing} from './triumph'
 
 type P3 = {x: number; y: number; z: number}
 type More = FilmActor & {who: string}
@@ -16,9 +16,9 @@ export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'poin
 /** where the one it is about stands, and how he came there */
 export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
-export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out'
+export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, from the side it is read (FilmWorld.lies) */ 'lies'
 export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'kid' | 'steward', n: number, does: Doing | 'pass' | 'leave' | 'come' | 'sing' | 'ahead' | 'main']
-export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | 'show' | 'point'
+export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
 export type Reply = Act | readonly [Act, FilmMood?, FilmThing['id']?]
 export type Row = {/** the one it is about (null: he is alone with it) */ who: string | null; at: Place; does: Doing; /** … and then */ then?: Doing; lens: Lens; /** his face, before and after */ his?: readonly [FilmMood, FilmMood]; /** theirs */ mood?: readonly [FilmMood, FilmMood]; hero?: Doing; /** a thing, and who has it (`x`: it lies between them) */ thing?: readonly [FilmThing['id'], 'h' | 'o' | 'x']; crowd?: Crowd; cue?: string; roar?: number; flood?: boolean; replies: Readonly<Record<string, Reply>>}
@@ -54,7 +54,9 @@ function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; th
     case 'ear': return {lookDown: 0.3, bend: 0.06, handR: T ?? hand(p, f, 0.06, 0.1, 0.9 * h)}
     case 'up': return {look: o.eyes, joy: 1, speak: 0.8, ...(T ? has : {handR: hand(p, f, 0.08, 0.2, (1.14 + 0.03 * wave(k, 3)) * h), handL: hand(p, f, 0.08, -0.2, (1.14 - 0.03 * wave(k, 3)) * h)})}
     case 'wave': return {look: o.eyes, joy: 0.4, handR: hand(p, f, 0.12, 0.22 + 0.08 * wave(k, 4), 1.06 * h), ...(T ? {handL: hand(p, f, 0.2, -0.1, 0.6 * h)} : {})}
-    case 'work': return {look: T ?? hand(p, f, 0.36, 0, 0.45 * h), bend: 0.26, handR: T ?? hand(p, f, 0.34, 0.1 + 0.05 * wave(k, 3), 0.47 * h), handL: hand(p, f, 0.34, -0.12 + 0.04 * wave(k, 2), 0.47 * h), grip: 0.6}
+    // (a page or a photograph is in one hand, and the other goes over it: the one that held it was the one that wiped, 29.12.2026)
+    case 'work': if (T && o.thing && PAGE.has(o.thing)) return {look: T, bend: 0.18, handL: at3(add(T, r, -0.03), T.y), handR: at3(add(T, r, 0.02 + 0.045 * wave(k, 3)), T.y + 0.05 + 0.02 * wave(k, 4)), grip: 0.6}
+      return {look: T ?? hand(p, f, 0.36, 0, 0.45 * h), bend: 0.26, handR: T ?? hand(p, f, 0.34, 0.1 + 0.05 * wave(k, 3), 0.47 * h), handL: hand(p, f, 0.34, -0.12 + 0.04 * wave(k, 2), 0.47 * h), grip: 0.6}
     case 'write': { const q = hand(p, f, 0.29, -0.04, 0.63 * h); return {look: q, bend: 0.1, handL: at3(add(q, r, -0.09), q.y - 0.02), handR: at3(add(q, r, 0.03 + 0.03 * wave(k, 3)), q.y + 0.03), grip: 0.7} }
     case 'crouch': return {kneel: 1, look: T ?? o.eyes, bend: 0.16, handR: T ?? hand(p, f, 0.28, 0.1, 0.32 * h), handL: hand(p, f, 0.28, -0.1, 0.32 * h)}
     case 'pull': return {look: o.eyes, handR: o.pull ?? hand(p, f, 0.34, 0.05, 0.8 * h), grip: 0.8}
@@ -97,7 +99,7 @@ const AWAY: ReadonlySet<Doing> = new Set(['back', 'away'])
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing: FilmThing | null; /** where the thing is, for whoever takes it from there */ at: P3 | null; holder: 'h' | 'o' | 'x' | null}
 const DIM = (id: string) => (CLOTH.has(id) ? {} : {})
 /** the thing in the picture: a cloth hangs from the hands of whoever has it; everything else is where his hand is */
-const shown = (id: FilmThing['id'], at: P3, of: 'h' | 'o' | 'x'): FilmThing => ({id, up: 0, ...DIM(id), ...(CLOTH.has(id) && of !== 'x' ? {of: of === 'o' ? 'other' as const : 'hero' as const} : {at})})
+const shown = (id: FilmThing['id'], at: P3, of: 'h' | 'o' | 'x'): FilmThing => ({id, up: 0, ...DIM(id), ...(CLOTH.has(id) && of !== 'x' ? {of: of === 'o' ? 'other' as const : 'hero' as const} : of === 'x' ? {at} : {at, held: true as const})})
 
 /** the whole picture of a turn, `K` 0 … 1 of all of it */
 export function picture(row: Row, g: Geo, K: number, L: number): Pic {
@@ -109,7 +111,7 @@ export function picture(row: Row, g: Geo, K: number, L: number): Pic {
   const hAt = of === 'h' ? heldAt(mine, g.H, heroF, T, K) : null, xAt = of === 'x' ? at3(spot(g, 0.72, 0.18), tid === 'ball' || tid === 'hoop' ? 0.11 : tid === 'box' ? 0.09 : 0.03) : null, at = oAt ?? hAt ?? xAt
   const eyes = row.at === 'beside' ? (now === 'say' || now === 'pull' || now === 'laugh' ? him : far) : him, w = {eyes, thing: of === 'o' ? tid : null, pull: at3(add(g.H, {x: M.p.x - g.H.x, z: M.p.z - g.H.z}, 0.22), 0.55 * T)}
   const p0 = doing(row.does, M.p, f, h, K, {...w, at: oAt}), pose = row.then ? into(p0, doing(row.then, M.p, f, h, K, {...w, at: oAt}), swap, M.p, f, h) : p0
-  const saw = K > 0.4 ? 1 : 0, look = row.at === 'beside' ? (saw && row.who ? at3(M.p, 0.9 * h) : far) : sees ? (tid && of !== 'h' && at && !saw ? at : at3(M.p, 0.92 * h)) : far
+  const saw = K > 0.4 ? 1 : 0, look = row.at === 'beside' ? (saw && row.who ? at3(M.p, 0.9 * h) : far) : sees ? (tid && of !== 'h' && at && !saw ? at : at3(M.p, 0.92 * h)) : row.lens === 'lies' && g.lies ? g.lies : far
   const heroPose = {mood: row.his?.[saw] ?? 'neutral', ...doing(mine, g.H, heroF, T, K, {eyes: look, thing: of === 'h' ? tid : null, at: hAt}), ...(saw && of === 'h' && sees ? {look: at3(M.p, 0.92 * h)} : {})}
   const cam = lensAt(row, g, K, M.p, h, at)
   return {hero: {...g.H, face: heroF, pose: heroPose}, other: row.who ? {...M.p, face: f, pose: {mood: row.mood?.[saw] ?? 'neutral', ...pose, speed: M.v, ...(K > 0.9 ? {speak: 0} : {})}} : {...g.K, face: 0, pose: {}}, more: people(row, g, K, K * L), cam, thing: tid && at ? shown(tid, at, of!) : null, at, holder: of}
@@ -138,6 +140,8 @@ const WIDE: ReadonlySet<string> = new Set(['newspaper', 'papers', 'radio', 'box'
 const sideOf = (row: Row): boolean => row.lens === 'over' || row.lens === 'out'
 const lens = (g: Geo, e: Eye): FilmCam => ({x: e.p.x, y: e.y, z: e.p.z, lx: e.l.x, ly: e.ly, lz: e.l.z, fov: g.tall ? e.fov : e.fov - 14})
 const between = (a: FilmCam, b: FilmCam, k: number): FilmCam => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k), lx: mix(a.lx, b.lx, k), ly: mix(a.ly, b.ly, k), lz: mix(a.lz, b.lz, k), fov: mix(a.fov, b.fov, k)})
+/** the side a sheet on the table is read from (housePrint.ts → lay, 'z-'): his father's chair, whichever side he came from */
+const READ: V = {x: 0, z: -1}
 function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): FilmCam {
   const who = row.who && row.at !== 'none', M = who ? m : spot(g, 2.2, 0), hh = who ? h : tallOf(g), E = (e: Eye) => lens(g, e)
   // (never quite still, however long he reads)
@@ -146,6 +150,9 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
   if (row.at === 'beside') { const behind = sideOf(row), round = (u: number) => eyes.round(g, m, u)
     if ((row.lens === 'off' || row.lens === 'into') && t) return row.lens === 'off' ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), round(0), 0.3, 0.8) : go(round(0), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.25, 0.85)
     const u = mix(ease((K - 0.2) / 0.62), K, 0.12); return E(round(behind ? u : 1 - u)) }
+  // (what is told of is in the picture from its first word: it came in at the last third of it, 29.12.2026)
+  if (row.lens === 'on' && t) { const e = eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')); return go({...e, fov: e.fov + 7}, e, 0, 1) }
+  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = g.lies ? READ : dirTo(l, g.H), e = {p: add(add(l, u, 0.4), {x: u.z, z: -u.x}, 0.07), y: l.y + 0.74, l: add(l, u, 0.03), ly: l.y, fov: 50}; return go({...e, fov: 55}, e, 0, 1) }
   if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
   switch (row.lens) {
     case 'over': return go(eyes.over(g, M, hh), eyes.close(g, M, hh))
@@ -154,12 +161,12 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
     case 'into': return t ? go(eyes.over(g, M, hh), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.35, 0.85) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'side': return go(eyes.two(g, M, hh), eyes.close(g, M, hh), 0.3, 0.9)
     case 'down': return go(eyes.whole(g), eyes.over(g, M, hh), 0.1, 0.75)
-    case 'out': return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
+    default: return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
   }
 }
 
 /* ── the acts he answers with ── */
-const LONG: Partial<Record<Act, number>> = {with: 2.7, give: 2.5, take: 2.5, go: 2.4, run: 2.2, call: 2.4, write: 2.4, work: 2.4, kneel: 2.4, shake: 2.3, shoulder: 2.4, quiet: 2.2}
+const LONG: Partial<Record<Act, number>> = {'ear-to': 2.8, with: 2.7, give: 2.5, take: 2.5, go: 2.4, run: 2.2, call: 2.4, write: 2.4, work: 2.4, kneel: 2.4, shake: 2.3, shoulder: 2.4, quiet: 2.2}
 const CUES: Partial<Record<Act, string>> = {go: 'step', run: 'step', with: 'step', give: 'click', take: 'click', shake: 'click', up: 'swell', keep: 'click', write: 'page', drop: 'click'}
 /** he leaves the picture, or the one beside him is not who it is about */
 export const LEAVES: ReadonlySet<Act> = new Set(['go', 'run', 'away', 'quiet', 'hide'])
@@ -188,6 +195,9 @@ function answer(row: Row, r: Reply, L: number): Shot {
       case 'shrug': base('look'); hp = {...hp, ...(had === 'h' ? {} : {handR: null, handL: null, gesture: 'shrug'})}; break
       case 'wave': base('wave', 'wave'); mood = 'smile'; theirs = feel ?? 'smile'; break
       case 'ear': base('ear'); mood = 'warm'; if (own) { of = 'h'; at = atMine('ear'); hp = hold('ear', at) } break
+      // (up to him, and the thing itself to the side of his head: he is down on a knee for it, or bends)
+      case 'ear-to': { if (who) nearer(0.66); const low = row.does === 'crouch' || row.then === 'crouch', ear = hand(M, mf, 0.05, -0.15, (low ? 0.57 : 0.88) * h); of = 'h'; at = tid ? near3(had ? p.at : rest(H, hf, T, 1), ear, ease((k - 0.12) / 0.36), ear) : null
+        hp = {...hold('look', null), look: at3(M, (low ? 0.56 : 0.9) * h), handR: at, grip: 0.7}; mp = {...themHold(low ? 'crouch' : 'look', null), look: k < 0.5 ? at : at3(H, 0.92 * T)}; mood = 'smile'; theirs = feel ?? 'smile'; break }
       case 'point': base('point'); mood = 'warm'; break
       case 'look': { base('look'); const far = spot(g, 6, side ? 0.4 : -2.4), y = 1.7; hf = turned(p.hero.face, faceTo(H0, far), e * 0.75); mf = who ? turned(p.other.face, faceTo(m0, far), late * 0.8) : 0; hp = {...hp, look: at3(far, y)}; mp = {...mp, look: late > 0.4 ? at3(far, y) : at3(H0, 0.92 * T)}; mood = 'warm'; break }
       case 'phone': base('look'); of = 'h'; at = near3(had === 'h' && tid === 'phone' ? p.at : rest(H, hf, T, 1), heldAt('phone', H, hf, T, k), e, H as P3); hp = doing('phone', H, hf, T, k, {eyes: at3(M, h), thing: 'phone', at}); if (!who) cam = eyes.face(g); mood = 'warm'; break
@@ -240,7 +250,7 @@ export const lengthFor = (beats: number): number => Math.max(5, Math.min(7.8, be
 /** one lens over all of it, and each beat over its own part of the picture (`lines`: its captions, or the one line said through the whole of it) */
 export function turnOf(row: Row, lines: readonly string[], whole: boolean, /** as long as this, seconds: more is said in it than one line */ long?: number): Film {
   const said = lines.length > 1 ? lines : [lines[0]!, lines[0]!], L = long ?? lengthFor(said.length), n = Math.max(said.length, Math.ceil(L / 2.8)), dur = L / n
-  const shots: Shot[] = Array.from({length: n}, (_, i) => ({dur, glide: true, open: true, ...(whole || i < lines.length ? {caption: said[Math.min(said.length - 1, i)]!} : {}), ...(!i && row.cue ? {cue: row.cue} : {}), ...(row.roar !== undefined ? {roar: row.roar} : {}), ...(row.flood ? {flood: () => 0.8} : {}), at: (k: number, g: Geo) => { const {hero, other, more, cam, thing} = picture(row, g, (i + k) / n, L); return {hero, other, more, cam, thing} }}))
+  const shots: Shot[] = Array.from({length: n}, (_, i) => ({dur, glide: true, open: true, ...((whole || i < lines.length) && said[0] ? {caption: said[Math.min(said.length - 1, i)]!} : {}), ...(!i && row.cue ? {cue: row.cue} : {}), ...(row.roar !== undefined ? {roar: row.roar} : {}), ...(row.flood ? {flood: () => 0.8} : {}), at: (k: number, g: Geo) => { const {hero, other, more, cam, thing} = picture(row, g, (i + k) / n, L); return {hero, other, more, cam, thing} }}))
   return {with: row.at === 'none' ? null : row.who, after: null, shots}
 }
 export const answersOf = (row: Row, lines: number): Record<string, Shot> => Object.fromEntries(Object.entries(row.replies).map(([id, r]) => [id, answer(row, r, lengthFor(Math.max(2, lines)))]))

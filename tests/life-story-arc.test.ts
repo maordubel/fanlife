@@ -9,7 +9,7 @@
  */
 import {HIS_MATCH} from '@/lib/life/hood/story/his-match'
 import {isLead, isMonday, isPrep} from '@/lib/life/hood/story/heist'
-import {expired, heldBy, isCore, isLocal} from '@/lib/life/hood/story/order'
+import {expired, heldBy, isCore, isLocal, isOfAYear, OF_A_YEAR} from '@/lib/life/hood/story/order'
 import {MOVE_OUT, mustMove} from '@/lib/life/hood/story/grownup'
 import {byOf, giverHere} from '@/lib/life/hood/story/givers'
 import {describe, expect, it} from 'vitest'
@@ -160,7 +160,10 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   // the order of a life (order.ts): a shared chapter of a younger age holds the next main one; a stage's electives close with it; one chapter at a time
   // a big night's prep only in its own week, while its night is ahead (heist.ts)
   const can = (m: Mission) => m.kind === 'side' && !s.done.includes(m.id) && m.age <= s.age && holds(s, m.needs) && !expired(s, m) && (!isPrep(m) || ahead.some(a => a.id === m.prep))
-  const held = heldBy(s, ahead[0] ?? null, id => can(BY_ID.get(id)!))
+  // (and a small thing of this very year holds the year open, order.ts → OF_A_YEAR)
+  const ofYear = OF_A_YEAR.map(id => BY_ID.get(id)!).find(m => m.age === s.age && can(m))
+  const held = heldBy(s, ahead[0] ?? null, id => can(BY_ID.get(id)!)) ?? (ofYear && ahead[0] && ahead[0].age > s.age ? ofYear.id : null)
+  const yearly = (m: Mission) => isOfAYear(m.id) && m.age === s.age
   // growing up (grownup.ts): at 25 a life still at home moves out before the next chapter; the move is the chapter
   const main = waits === 0 && !held && !mustMove(s) ? ahead.filter(m => holds(s, m.needs)).map(m => ({m, ways: openOf(s, m), why: 'main'})) : []
   if (mustMove(s)) main.push({m: BY_ID.get(MOVE_OUT)!, ways: openOf(s, BY_ID.get(MOVE_OUT)!), why: 'main'})
@@ -172,7 +175,7 @@ function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] 
   const sides = open.filter(m => !(core && isLocal(m.id))).map(m => ({m, ways: openOf(s, m), why: 'side'}))
     // the screenplay's shared chapters first among the small jobs, then a club's track (director.nextMissions)
     // then what his own choices opened (the road he leaned toward), then every other small job (rule life-they-come-themselves, 5)
-    .map((x, i) => ({x, i, n: x.m.shared || fresh(x.m) ? 0 : 1, k: x.m.shared ? 0 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : (x.m.needs?.has ?? []).some(f => f.startsWith('bio:lean:')) ? 2 : 3})).sort((p, q) => p.k - q.k || p.n - q.n || p.i - q.i).map(y => y.x)
+    .map((x, i) => ({x, i, n: x.m.shared || yearly(x.m) || fresh(x.m) ? 0 : 1, k: x.m.shared ? 0 : yearly(x.m) ? 0.5 + OF_A_YEAR.indexOf(x.m.id) / 100 : (x.m.needs?.has ?? []).some(f => f.startsWith('track:')) ? 1 : (x.m.needs?.has ?? []).some(f => f.startsWith('bio:lean:')) ? 2 : 3})).sort((p, q) => p.k - q.k || p.n - q.n || p.i - q.i).map(y => y.x)
   // the week's work, the one done least often first (feel pass, 24.11.2026)
   const standing = main.length ? [] : rotate(standingFor(s.age), s).map(m => ({m, ways: openOf(s, m), why: 'standing'}))
   // the one prep a big night waits for stands where the night will stand (heist.ts → LEAD)

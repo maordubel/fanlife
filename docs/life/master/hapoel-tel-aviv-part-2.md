@@ -1,37 +1,5 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
-### Age 32–48 · Alex — The shift that costs `cb-alex`
-
-*First meeting · The colleague abroad · The shop floor · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
-
-**Direction**
-
-- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
-- **Who wants what:** Alex: To finish work while there is still light outside.
-- **What changes:** Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
-- **Playable action:** He chooses: Keep your word, miss the night / Ask to move it again / Find him a replacement
-- **Establishing shot:** Wide on The shop floor (Dalal on Kol Israel Haverim), midday, 14:00, 2010. Slate: Dalal on Kol Israel Haverim · midday · 14:00 · 2010.
-- **Blocking:** Alex at The shop floor: Fixes mistakes quietly — and finds people began to count on it too much; he comes in from the street side; nobody walks him there.
-- **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Alex and him, a two-shot at the hook. Close: on the turning point (“The swap you owe him falls on a big night for your team. “You said Tu…”). Hold on Alex after each choice: the reply is the payoff, the face before the words.
-- **Important prop:** none in his hands: the faces carry it
-- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
-- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
-- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
-- **Outcome reaction:** Keep your word, miss the night → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · Ask to move it again → “He does. He writes the new date in red.” · Find him a replacement → “He takes it. Not the same, but honest.”
-- **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
-- **Contract (§4):** hook “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · need: Alex wants: To finish work while there is still light outside. · collision “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · approaches: 3 answers · play: the conversation · complication: Keep your word, miss the night / Ask to move it again / Find him a replacement · payoff “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · aftermath: Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
-
-- **What he wants today:** To finish work while there is still light outside.
-- **His hands:** Fixes mistakes quietly — and finds people began to count on it too much.
-- **Warms to:** A clear return date. · **Cools at:** “Sometime.”
-- **Seen before a word:** Alex, eyes on the clock
-
-> The swap you owe him falls on a big night for your team. “You said Tuesday.”
-
-- **Keep your word, miss the night** `keep` → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · fondness +2, trust +2 · later: “He writes your next date in his diary first.”
-- **Ask to move it again** `beg` → “He does. He writes the new date in red.” · fondness +0, trust -1 · later: “He asks for the date in writing.”
-- **Find him a replacement** `pay` → “He takes it. Not the same, but honest.” · fondness +1, trust +1 · later: “He hands you the keys without asking for a date.”
-
 ### Age 32–48 · Neta — What they kept singing `cb-neta-katamin`
 
 *First meeting · The bass player · The press desk · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
@@ -9666,8 +9634,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 5 July 1986 · europe · Grazer AK 2-3 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · a European night · age 8 · night
 
@@ -9727,8 +9694,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 31 October 1987 · derby · Maccabi Tel Aviv 1-2 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · the derby · age 9 · night
 
@@ -9803,8 +9769,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 12 April 1988 · rout · Hapoel Tel Aviv 6-1 Hapoel Beit She'an
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### An ordinary night · age 10 · night
 
@@ -9879,8 +9844,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 29 December 1990 · derby · Maccabi Tel Aviv 0-1 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · the derby · age 12 · night
 
@@ -9955,8 +9919,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 15 October 1994 · derby · Maccabi Tel Aviv 2-4 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · the derby · age 16 · night
 
@@ -10032,8 +9995,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 12 November 1996 · derby · Maccabi Tel Aviv 1-3 Hapoel Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · the derby · age 18 · night
 
@@ -10109,8 +10071,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 1 November 1997 · derby · Hapoel Tel Aviv 1-0 Maccabi Tel Aviv
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · the derby · age 19 · night
 
@@ -10186,8 +10147,7 @@ One a year at most, the most important, from age six. Only dated, sourced rows t
 ### 11 August 1998 · europe · Hapoel Tel Aviv 1-0 Strømsgodset
 
 - **Source:** Vikipoel (in Hebrew) (Vikipoel (in Hebrew), https://wiki.red-fans.com/index.php?title=Special:CargoTables/Games)
-- **YouTube (the match):** no recorded link of this match.
-- **Our film about the club (not about this night):** https://www.youtube.com/watch?v=ckPwO6Xr8sI — “Five Days in May: Hapoel Tel Aviv’s Double” (recorded in `scripts/football-stories/channel/shorts-2026-11-02.json`)
+- **YouTube:** no recorded link.
 
 #### The build-up · a European night · age 20 · night
 
@@ -12063,6 +12023,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.paper`
 
 - `feel.paper.caption`: “In the crowd: Pogi, age [age]”
+- `feel.paper.heard`: “You did not see it. You heard it. Now it is in print.”
 - `feel.paper.kicker`: “The paper, the morning after”
 - `feel.paper.line`: “Dad cuts it out. It goes in the Box.”
 
@@ -16014,6 +15975,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.o.reach.school`: “To the school gate”
 - `story.o.reach.station`: “To the travel hub”
 - `story.o.talk.barry`: “Over to the man with the kit bag”
+- `story.o.talk.cast`: “A word with [who]”
 - `story.o.talk.coach`: “Over to the coach”
 - `story.o.talk.dad`: “Talk to Dad”
 - `story.o.talk.kiosk`: “Ask at Rafi’s kiosk”
@@ -16135,15 +16097,15 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s1`
 
 - `story.s1.S1E1.late`: “The street went up through the wall before your radio did. Dad turned it up anyway.”
-- `story.s1.S1E1.tease`: “Next: a shirt in the kiosk window, and not enough coins.”
+- `story.s1.S1E1.tease`: “Soon: a shirt in the kiosk window, and not enough coins.”
 - `story.s1.S1E2.gone`: “Somebody’s uncle got the one in the window. The one you wear came out of a cupboard.”
-- `story.s1.S1E2.tease`: “Next: Dad checks the tickets, again and again.”
+- `story.s1.S1E2.tease`: “Soon: Dad checks the tickets, again and again.”
 - `story.s1.S1E3.late`: “You were in a queue when the ground went up. Inside, it was still the greenest thing you had seen.”
-- `story.s1.S1E3.tease`: “Next: one empty square, and a swap before the bell.”
+- `story.s1.S1E3.tease`: “Soon: one empty square, and a swap before the bell.”
 - `story.s1.S1E4.bell`: “The bell beat the last swap. The square stays empty, and you know exactly which one.”
-- `story.s1.S1E4.tease`: “Next: no ticket, on the one night that matters.”
+- `story.s1.S1E4.tease`: “Soon: no ticket, on the one night that matters.”
 - `story.s1.S1E5.late`: “It started without you. You got in for the rest of it, a thread of fence on your sleeve.”
-- `story.s1.S1E5.tease`: “Next: away for the first time. Mum has conditions.”
+- `story.s1.S1E5.tease`: “Soon: away for the first time. Mum has conditions.”
 - `story.s1.S1E6.missed`: “The first bus left full of scarves. The later one got you there. Later.”
 
 ### `story.script`

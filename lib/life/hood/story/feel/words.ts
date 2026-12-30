@@ -117,7 +117,7 @@ export const FEEL_WORDS: Record<string, string> = {
 
   /* juice */
   'feel.kept': 'Into the Box: {what}', 'feel.reveal': 'New on your map: {place}', 'feel.arrive': 'The ground. You can feel it in your chest before you hear it.',
-  'feel.paper.kicker': 'The paper, the morning after', 'feel.paper.caption': 'In the crowd: {name}, age {age}', 'feel.paper.line': 'Dad cuts it out. It goes in the Box.',
+  'feel.paper.kicker': 'The paper, the morning after', 'feel.paper.caption': 'In the crowd: {name}, age {age}', 'feel.paper.heard': 'You did not see it. You heard it. Now it is in print.', 'feel.paper.line': 'Dad cuts it out. It goes in the Box.',
   'feel.call': '{who} calls you over.', 'feel.home.after': 'Full time. The walk home is a blur of songs. The front door, late.',
   'story.midweek': 'Midweek', 'story.banner.midweek': 'The week flies. Matchday is close.',
 

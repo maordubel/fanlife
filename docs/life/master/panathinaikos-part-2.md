@@ -19668,6 +19668,7 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `feel.paper`
 
 - `feel.paper.caption`: “In the crowd: Marios, age [age]”
+- `feel.paper.heard`: “You did not see it. You heard it. Now it is in print.”
 - `feel.paper.kicker`: “The paper, the morning after”
 - `feel.paper.line`: “Dad cuts it out. It goes in the Box.”
 
@@ -23582,6 +23583,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.o.reach.school`: “To the school gate”
 - `story.o.reach.station`: “To the travel hub”
 - `story.o.talk.barry`: “Over to the man with the kit bag”
+- `story.o.talk.cast`: “A word with [who]”
 - `story.o.talk.coach`: “Over to the coach”
 - `story.o.talk.dad`: “Talk to Dad”
 - `story.o.talk.kiosk`: “Ask at Vangelis’s kiosk”
@@ -23703,15 +23705,15 @@ Every remaining English line the story prints on this club, by family, with its 
 ### `story.s1`
 
 - `story.s1.S1E1.late`: “The street went up through the wall before your radio did. Dad turned it up anyway.”
-- `story.s1.S1E1.tease`: “Next: a shirt in the kiosk window, and not enough coins.”
+- `story.s1.S1E1.tease`: “Soon: a shirt in the kiosk window, and not enough coins.”
 - `story.s1.S1E2.gone`: “Somebody’s uncle got the one in the window. The one you wear came out of a cupboard.”
-- `story.s1.S1E2.tease`: “Next: Dad checks the tickets, again and again.”
+- `story.s1.S1E2.tease`: “Soon: Dad checks the tickets, again and again.”
 - `story.s1.S1E3.late`: “You were in a queue when the ground went up. Inside, it was still the greenest thing you had seen.”
-- `story.s1.S1E3.tease`: “Next: one empty square, and a swap before the bell.”
+- `story.s1.S1E3.tease`: “Soon: one empty square, and a swap before the bell.”
 - `story.s1.S1E4.bell`: “The bell beat the last swap. The square stays empty, and you know exactly which one.”
-- `story.s1.S1E4.tease`: “Next: no ticket, on the one night that matters.”
+- `story.s1.S1E4.tease`: “Soon: no ticket, on the one night that matters.”
 - `story.s1.S1E5.late`: “It started without you. You got in for the rest of it, a thread of fence on your sleeve.”
-- `story.s1.S1E5.tease`: “Next: away for the first time. Mum has conditions.”
+- `story.s1.S1E5.tease`: “Soon: away for the first time. Mum has conditions.”
 - `story.s1.S1E6.missed`: “The first bus left full of scarves. The later one got you there. Later.”
 
 ### `story.script`

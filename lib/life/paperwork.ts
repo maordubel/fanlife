@@ -25,9 +25,9 @@ export const PAPER_CELLS = Object.fromEntries<Cell>([
 ]) as Record<PaperId, Cell>
 /** which sheets these are, for their address: written by sheet.mjs, held by test */
 export const PAPER_BUILD: Readonly<Record<PaperTown, string>> = {
-  tlv: '9f2e1ee2',
-  ath: '57a2e272',
-  other: '57740bb1',
+  tlv: 'e951228a',
+  ath: '535ee16b',
+  other: 'd5d77349',
 }
 export const paperTown = (town: string | null | undefined): PaperTown => town === 'ath' || town === 'pir' ? 'ath' : town === 'tlv' || town === 'hfa' || town === 'ptk' ? 'tlv' : 'other'
 /** the loudest ink of each town's sheet: a club that bans it has the whole sheet in its own */

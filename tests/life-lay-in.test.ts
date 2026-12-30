@@ -34,6 +34,13 @@ describe('LIFE · the street is handed to a phone’s card in portions (28.12.20
     all[0]!.geometry.dispose(); expect(lay.owed()).toBe(weigh(all[0]!.geometry))
     lay.reset(); expect(lay.owed()).toBe(8 * weigh(all[0]!.geometry))
   })
+  it('a face is weighed with its moves, and people who come into the picture together are owed; one alone goes up with it (29.12.2026: 15 MB in one frame)', () => {
+    const {all, lay} = street(3), one = weigh(all[0]!.geometry), g = all[0]!.geometry; g.morphAttributes.position = Array.from({length: 70}, () => new THREE.BufferAttribute(new Float32Array(9000 * 3), 3))
+    expect(weigh(g)).toBe(one * 71)
+    expect(lay.bodies(all, one * 60)).toBe(one * 73); expect(lay.bodies(all, one * 60)).toBe(one * 73)
+    expect(lay.bodies([all[1]!], one * 60)).toBe(one); expect(lay.bodies([all[1]!], one * 60)).toBe(0); expect(lay.owed()).toBe(one * 72)
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8'); expect(s).toMatch(/lay\.bodies\(troupe\.roots\(\), BODIES\)/); expect(s).toMatch(/i < 4 && \(!i \|\| lay\.owed\(\) > BREATH\)/)
+  })
   it('the next portion waits for the card, and a lost card or a silent one holds nobody', async () => {
     let f = 0; await breathe(gl({after: 4}), async () => { f++ }); expect(f).toBe(5)
     f = 0; await breathe(gl({lost: true, after: 99}), async () => { f++ }); expect(f).toBe(1)
