@@ -17,6 +17,12 @@ async function api(path, body, method = 'POST') {
   return j
 }
 try {
+  // FILM=check:<id>,<id> only asks the Page whether those films are out; nothing is written
+  if (/^check:[0-9,]+$/.test(process.env.FILM || '')) {
+    const own = await api(PAGE, {fields: 'access_token'}, 'GET').catch(() => null); if (own?.access_token) token = own.access_token
+    for (const id of process.env.FILM.slice(6).split(',').filter(Boolean)) { const s = await api(id, {fields: 'published,status,privacy,created_time,scheduled_publish_time,permalink_url'}, 'GET').catch(e => ({error: hide(e.message)})); console.log(`${id} · ${s.error || `published ${s.published} · ${s.privacy?.value || ''} · ${s.status?.video_status} · ${s.created_time} · scheduled ${s.scheduled_publish_time || '-'} · https://www.facebook.com${s.permalink_url}`}`) }
+    process.exit(0)
+  }
   const f = JSON.parse(readFileSync(process.env.FILM, 'utf8'))
   if (!f.title || !f.text || !/^https:\/\//.test(f.video)) throw new Error('title, text and an https video are needed')
   if (f.text.includes('{film}')) { if (!/^https:\/\/\S+$/.test(process.env.LINK || '')) throw new Error('this text needs LINK, the address of the film'); f.text = f.text.replaceAll('{film}', process.env.LINK) }
