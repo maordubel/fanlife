@@ -1,6 +1,6 @@
 """LIFE · the film kit: what the two in the car do and say, second by second → ride.json (read by scenes.mjs). The mouths follow the
 words of the recorded lines: every word's own letters, spread over the time the voice gives it."""
-import json, os, re
+import math, json, os, re
 FPS = 24
 LINES = { # the take: its words and when each is said (heard back from the recording)
     'd1': [('two', 0, .20), ('entrances', .20, .84), ('we', 1.28, 1.46), ('go', 1.46, 1.68), ('in', 1.70, 1.82), ('separately', 1.82, 2.30)],
@@ -97,4 +97,14 @@ def walker(i, name, base, x, z, yaw, phase): return person(name, (look([(0, yaw,
 out['t4'] = {'club': 'panathinaikos', 'frames': 112, 'fps': 60, 'year': 2026, 'people': [
     walker(0, 'driver', D0, 2.95, .25, -.10, .05), walker(1, 'pass', P0, 2.10, .15, .12, .37),
     walker(2, 'old', {'cast': 'grandfather', 'look': 'look-fan-older-20s', 'height': 1.72, 'top': '#23272e', 'scarf': True}, 3.82, -.25, -.2, .62), walker(3, 'tall', {'cast': 'father', 'look': 'look-fan-man-20s', 'height': 1.84, 'top': '#1d3a2a'}, 1.22, -.30, .2, .81), walker(4, 'far', {'cast': 'father', 'look': 'look-fan-man-80s', 'height': 1.75, 'top': '#3a2a22'}, 4.62, -.8, -.25, .2)]}
+# the terrace: from behind, a hand goes to the back of the trousers and comes away with what was hidden there; then from the front
+def pull(x, s): return [{'t': -9, 'p': {**STAND, 'reach': {'x': x + s * .20, 'y': .86, 'z': .02}}}, {'t': .45, 'p': {**STAND, 'grip': .9, 'reach': {'x': x + s * .05, 'y': .87, 'z': .185}}}, {'t': 1.5, 'p': {**STAND, 'grip': .9, 'reach': {'x': x + s * .17, 'y': 1.02, 'z': .34}}}, {'t': 2.3, 'p': {**STAND, 'grip': .9, 'reach': {'x': x + s * .30, 'y': 1.62, 'z': -.06}}}]
+out['e1'] = {'club': 'panathinaikos', 'frames': 84, 'fps': FPS, 'year': 2026, 'people': [
+    person('driver', (look([(0, .55, .02, 0), (.4, .2, .02, 0), (1.3, .0, .02, 0), (1.9, -.45, .05, 0), (3.5, -.4, .02, 0)]), {}, [[0, {}]], (1.0,)), [], **D0, at=[-.38, 0, 0], turn=math.pi, pose=pull(-.38, 1)),
+    person('pass', (look([(0, -.5, .02, 0), (.5, -.2, .02, 0), (1.4, .0, .02, 0), (2.0, .45, .05, 0), (3.5, .4, .02, 0)]), {}, [[0, {}]], (1.4,)), [], **P0, at=[.38, 0, 0], turn=math.pi, phase=.37, pose=pull(.38, 1))]}
+def lift(x, s, t0): return [{'t': -9, 'p': {**STAND, 'grip': .9, 'reach': {'x': x - s * .17, 'y': 1.24, 'z': .34}, 'reachL': {'x': x - s * .08, 'y': 1.27, 'z': .36}}}, {'t': t0, 'p': {**STAND, 'mood': 'smile', 'grip': .9, 'reach': {'x': x - s * .27, 'y': 2.08, 'z': .12}}}]
+GRIN = (1.6, {'mouthSmile': .85, 'cheekSquint': .3, 'eyeSquint': .1})
+out['e2'] = {'club': 'panathinaikos', 'frames': 108, 'fps': FPS, 'year': 2026, 'people': [
+    person('driver', (look([(0, .0, .30, 0), (.7, .02, .28, 0), (1.0, .45, .02, 0), (1.7, .40, .0, 0), (2.4, .0, -.12, 0), (4.5, 0, -.10, 0)]), eyes([(0, 0, .05), (.9, .15, 0), (1.8, 0, 0), (4.5, 0, 0)]), face((0, {'browDown': .25}), (1.2, {'browDown': .1, 'browOuterUp': .2}), GRIN, (4.4, GRIN[1])), (.8, 3.9)), [], **D0, at=[.36, 0, 0], turn=-.10, pose=lift(.36, 1, 1.25)),
+    person('pass', (look([(0, .0, .30, 0), (.8, -.02, .28, 0), (1.1, -.45, .02, 0), (1.7, -.40, .0, 0), (2.5, .0, -.12, 0), (4.5, 0, -.10, 0)]), eyes([(0, 0, .05), (1.0, -.15, 0), (1.8, 0, 0), (4.5, 0, 0)]), face((0, {'browInnerUp': .3}), (1.2, {'browInnerUp': .2, 'browOuterUp': .2}), GRIN, (4.4, GRIN[1])), (.6, 3.7)), [], **P0, at=[-.36, 0, -.02], turn=.10, phase=.37, pose=lift(-.36, 1, 1.35))]}
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ride.json'), 'w'), separators=(',', ':'))
