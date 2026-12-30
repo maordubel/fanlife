@@ -137,6 +137,7 @@ async function flats(p) {
   const drew = async n => { const k = await p.evaluate(() => window.__frames.length); await p.waitForFunction(q => window.__frames.length >= q, k + n, {timeout: 120000, polling: 200}) }
   // (they are shut to him until he looks for a home: the case opens on the day he does, and a talk that is open is left)
   await p.keyboard.press('Escape'); for (const [id, room, off] of [['flat_luxury', [3.2, 1.6, 0.4], [5.95, 2.9, 1.57]], ['flat_average', [2.5, 2.4, 0.2], [4.6, 1.15, 1.57]]]) for (const at of [room, off]) {
+    await p.keyboard.press('Escape')
     if (!await p.evaluate(([i, a]) => window.__hoodVenue(i, ...a), [id, at])) throw new Error(`${id} is not in his street`)
     await p.waitForTimeout(6000) /* (the lens comes after him from the street) */; await drew(8); if (process.env.GATE_SHOTS) await p.screenshot({path: path.join(out, `${id}-${at === off ? 'balcony' : 'room'}.png`), timeout: 90000}).catch(() => undefined)
   }
