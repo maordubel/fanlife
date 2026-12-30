@@ -13,7 +13,7 @@
  */
 import * as THREE from 'three'
 
-export const PROGRAMS = {/** what a phone's card may hold before it starts giving back */ most: 110, /** a thing this near is ready whatever way he looks (m) */ round: 14, /** and this far it is next */ reach: 80, /** behind a shut door */ door: 12, /** seconds nobody was near it before its program may go */ rest: 45} as const
+export const PROGRAMS = {/** what a phone's card may hold before it starts giving back */ most: 110, /** a thing this near is ready whatever way he looks (m) */ round: 14, /** and this far it is next */ reach: 80, /** behind a shut door */ door: 12, /** seconds nobody was near it before its program may go */ rest: 45, /** past this many the wait is short: a film brings its own people and things one after the other */ full: 130, /** and this long (s) */ soon: 8} as const
 
 export type GateDeps = {
   scene: THREE.Scene; cam: THREE.PerspectiveCamera
@@ -47,7 +47,7 @@ export function programGate(d: GateDeps): Gate {
   const wait = new Map<THREE.Material, THREE.Object3D[]>(), has = new Map<THREE.Material, {at: number; on: THREE.Object3D[]}>()
   const f = new THREE.Frustum(), pv = new THREE.Matrix4(), clock = d.now ?? (() => performance.now() / 1000)
   const free = new WeakSet<THREE.Material>()
-  let busy = false, turn = 0, looked = -1e9, run = 0, rest = 0
+  let busy = false, turn = 0, looked = -1e9, weighed = -1e9, run = 0, rest = 0
   const lens = () => { d.cam.updateMatrixWorld(); f.setFromProjectionMatrix(pv.multiplyMatrices(d.cam.projectionMatrix, d.cam.matrixWorldInverse)) }
   const inLens = (o: THREE.Object3D): boolean => { const m = o as THREE.Mesh; return o.layers.test(d.cam.layers) && (!m.geometry || !o.frustumCulled || f.intersectsObject(o)) }
   /** how soon it is due: 0 in the picture or round him, 1 and 2 as he comes nearer, 3 behind a door; Infinity: not yet */
@@ -87,7 +87,7 @@ export function programGate(d: GateDeps): Gate {
   const giveBack = () => {
     const now = clock(); lens(); for (const h of has.values()) if (rank(h.on) < Infinity) h.at = now
     if (d.held() <= PROGRAMS.most) return
-    for (const [m, h] of [...has].sort((a, b) => a[1].at - b[1].at)) { if (now - h.at < PROGRAMS.rest || d.held() <= PROGRAMS.most) return; has.delete(m); if (!h.on.length) continue; m.visible = false; wait.set(m, h.on); m.dispose() }
+    for (const [m, h] of [...has].sort((a, b) => a[1].at - b[1].at)) { if (now - h.at < (d.held() > PROGRAMS.full ? PROGRAMS.soon : PROGRAMS.rest) || d.held() <= PROGRAMS.most) return; has.delete(m); if (!h.on.length) continue; m.visible = false; wait.set(m, h.on); m.dispose() }
   }
   return {
     look,
@@ -96,9 +96,11 @@ export function programGate(d: GateDeps): Gate {
       try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), 4, false)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
     },
     frame() {
-      if (busy || rest-- > 0) return
-      if (++turn % 60 === 0) { if (clock() - looked > 4) look(); giveBack() }
-      if (turn % 4 || !wait.size) return
+      if (busy) return
+      // (by the clock, not by the picture: a phone that is slow is the one that needs the room)
+      const now = clock(); if (now - weighed > 2) { weighed = now; if (now - looked > 4) look(); giveBack() }
+      if (rest-- > 0) return
+      if (++turn % 4 || !wait.size) return
       const list = next(3); if (!list.length) { rest = 12; return }
       busy = true; const mine = run; void lot(list, 2, true).catch(() => undefined).finally(() => { if (mine === run) { busy = false; rest = 3 } })
     },
