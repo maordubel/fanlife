@@ -14,6 +14,7 @@
  * Lambert + fog, no shadows. Colours: Tel Aviv's whites and plaster greys, Athens' warmer render; never a yellow (each also
  * passes the club's own policy, `banned`).
  */
+import {athensCity} from '@/lib/life/hood/district/pilot'
 import * as THREE from 'three'
 import {scanCovers} from './scans'
 import {runSliced, drain, type IdleSchedule} from '../slices'
@@ -172,7 +173,7 @@ export function standWide(x: Ctx, c: WideCity) { return drain(standWideSteps(x, 
 export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: THREE.Mesh[]; buildings: number; triangles: number; ground: number}, void> {
   const B = x.district.bounds, R = WIDE_REACH
   const off = (px: number, pz: number) => Math.max(B.x0 - px, px - B.x1, B.z0 - pz, pz - B.z1, 0)
-  const tones = (x.district.club === 'panathinaikos' ? WIDE_TONES.ath : WIDE_TONES.tlv).filter(h => !x.banned(h))
+  const tones = (athensCity(x.district.club) ? WIDE_TONES.ath : WIDE_TONES.tlv).filter(h => !x.banned(h))
   const palette = (tones.length ? tones : ['#d8d0c2']).map(h => new THREE.Color(h))
 
   // the nearest and the tallest first: a tower a little further out matters more than a shed by the kerb
@@ -258,7 +259,7 @@ export function* standWideSteps(x: Ctx, c: WideCity): Generator<void, {meshes: T
   const inD = (px: number, pz: number) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (M.has(cell(px + i * 10, pz + j * 10))) return true; return false }
   const gp: number[] = [], gc: number[] = []
   // the earth itself out to the reach, under the district's own yard (which stops 200 m past its bounds)
-  { const e = new THREE.Color(x.district.club === 'panathinaikos' ? '#aaa395' : '#b3aca0'), X0 = B.x0 - R - 100, X1 = B.x1 + R + 100, Z0 = B.z0 - R - 100, Z1 = B.z1 + R + 100, y = -0.3
+  { const e = new THREE.Color(athensCity(x.district.club) ? '#aaa395' : '#b3aca0'), X0 = B.x0 - R - 100, X1 = B.x1 + R + 100, Z0 = B.z0 - R - 100, Z1 = B.z1 + R + 100, y = -0.3
     gp.push(X0, y, Z0, X0, y, Z1, X1, y, Z0, X1, y, Z0, X0, y, Z1, X1, y, Z1); for (let k = 0; k < 6; k++) gc.push(e.r, e.g, e.b) }
   function* flat(list: readonly Float32Array[], hex: string, y: number, sinks = false) {
     const k = new THREE.Color(x.banned(hex) ? '#8a8a84' : hex)

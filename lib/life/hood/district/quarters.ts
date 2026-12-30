@@ -28,7 +28,7 @@ export const QUARTERS: readonly Quarter[] = [
     {id: 'propylaia', at: [37.9802, 23.7331]}, {id: 'omonia', at: [37.9840, 23.7287]}]},
   {id: 'kypseli', storeys: [5, 7], station: {id: 'victoria', line: 1, at: [37.9931, 23.7303]}, walk: [
     {id: 'victoria', at: [37.9931, 23.7303]}, {id: 'agios-georgios', at: [37.9977, 23.7356]}, {id: 'fokionos-negri', at: [38.0006, 23.7348]},
-    {id: 'kypseli-market', at: [38.0012, 23.7377]}, {id: 'kypseli-square', at: [38.0027, 23.7415]}]},
+    {id: 'kypseli-market', at: [38.0012, 23.7377]}, {id: 'kypseli-square', at: [38.0027, 23.7415]}, {id: 'upper-kypseli', at: [38.00466, 23.74358]}]},
   {id: 'nea-filadelfeia', storeys: [3, 5], station: {id: 'perissos', line: 1, at: [38.0328, 23.7447]}, ground: {club: 'aek-athens', at: [38.0372, 23.7416], gone: [2004, 2021]}, walk: [
     {id: 'perissos', at: [38.0328, 23.7447]}, {id: 'aek-ground', at: [38.0363, 23.7401]}, {id: 'grove', at: [38.0412, 23.7440]}]},
   {id: 'piraeus', storeys: [4, 7], station: {id: 'piraeus-station', line: 1, at: [37.9481, 23.6432]}, ground: {club: 'olympiacos', at: [37.94611, 23.66444]}, walk: [

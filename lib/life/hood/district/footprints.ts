@@ -1,3 +1,4 @@
+import {atSea} from './sea'
 import {BUS,busAt,cumOf,shelterOf,wayAt} from './bus'
 import {inPoly, standsIn, type DBuilding, type District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
@@ -284,6 +285,11 @@ export function prepareOpen(d: District, lots: readonly Rect[]) {
   o.land = Math.sign((d.rooms ?? []).reduce((s, r) => s + coastSide(o, r.door.x, r.door.z), 0))
   opens.set(d, o)
 }
+/** the harbour's water here; a metre of the land is kept off it, and a square metre asked once keeps its answer */
+function wet(o: Open, d: District, x: number, z: number): boolean {
+  const i = Math.floor(x), j = Math.floor(z), k = i * 1_000_003 + j, had = o.side.get(k); if (had !== undefined) return had > 0
+  const at = {x: i + 0.5, z: j + 0.5}, w = [[0, 0], [1.1, 0], [-1.1, 0], [0, 1.1], [0, -1.1]].some(([a, b]) => atSea(d.sea, {x: at.x + a!, z: at.z + b!})); o.side.set(k, w ? 1 : 0); return w
+}
 /** open, unbuilt land here (not a street: the sim asks those first) */
 export function openLand(d: District, x: number, z: number): boolean {
   const o = opens.get(d); if (!o) return false
@@ -292,7 +298,9 @@ export function openLand(d: District, x: number, z: number): boolean {
   for (const {a, b, r} of o.near.get(cell(x) * 65536 + cell(z)) ?? []) { const dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); if ((a.x + dx * t - x) ** 2 + (a.z + dz * t - z) ** 2 < r * r) { city = true; break } }
   if (!city) return false
   for (const l of o.lots.get(cell(x) * 65536 + cell(z)) ?? []) if (x > l.x0 - 0.3 && x < l.x1 + 0.3 && z > l.z0 - 0.3 && z < l.z1 + 0.3) return false
-  if (o.land) { const s = coastSide(o, x, z); if (s && s !== o.land) return false }
+  // (a harbour knows its own water: sea.ts)
+  if (d.sea) { if (wet(o, d, x, z)) return false }
+  else if (o.land) { const s = coastSide(o, x, z); if (s && s !== o.land) return false }
   return true
 }
 

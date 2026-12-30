@@ -10,6 +10,8 @@
  * - No trunk stands inside a room's lot or a building, nor within LOT_MARGIN metres of either; none on the walk to the
  *   ground's gate, none before the stands' street gates.
  */
+import {athensCity, isQuarter, pilotTown} from './pilot'
+import {atSea} from './sea'
 import {approach, carriageway} from './carriageway'
 import {kerbside, onRoad} from './footprints'
 import {beforeWorks, worksWall} from './hatehiya'
@@ -41,7 +43,7 @@ export const BODY_R = 0.26
 const DOOR_CLEAR = 3.2
 export const TRUNK_R = {tree: 0.26, orange: 0.16, palm: 0.26} as const
 
-export const townOfDistrict = (club: string | undefined): StreetTown => club === 'hapoel-tel-aviv' ? 'tlv' : club === 'panathinaikos' ? 'ath' : 'other'
+export const townOfDistrict = (club: string | undefined): StreetTown => club === 'hapoel-tel-aviv' ? 'tlv' : athensCity(club) ? 'ath' : 'other'
 
 /** a stable number in 0..1 from a point and a salt (the same tree always decides the same way) */
 const hash = (x: number, z: number, salt: number) => { const s = Math.sin(x * 12.9898 + z * 78.233 + salt * 37.719) * 43758.5453; return s - Math.floor(s) }
@@ -64,7 +66,7 @@ const wcell = (v: number) => Math.floor(v / 10)
 function wallIndex(d: District) {
   let m = walls.get(d.buildings); if (m) return m
   m = new Map()
-  for (const {p} of d.buildings ?? []) {
+  for (const {p} of isQuarter(d.club) && d.groundShape?.length ? [...d.buildings ?? [], {p: d.groundShape}] : d.buildings ?? []) {
     if (p.length < 3) continue
     const xs = p.map(q => q.x), zs = p.map(q => q.z)
     for (let i = wcell(Math.min(...xs) - LOT_MARGIN); i <= wcell(Math.max(...xs) + LOT_MARGIN); i++) for (let j = wcell(Math.min(...zs) - LOT_MARGIN); j <= wcell(Math.max(...zs) + LOT_MARGIN); j++) {
@@ -91,6 +93,33 @@ export function nearBuilding(d: District, x: number, z: number, margin = LOT_MAR
 /** inside a room's lot, or within `margin` metres of it */
 export const nearLot = (lots: readonly Rect[], x: number, z: number, margin = LOT_MARGIN) => lots.some(l => x > l.x0 - margin && x < l.x1 + margin && z > l.z0 - margin && z < l.z1 + margin)
 
+const inside = (p: readonly V[], x: number, z: number) => { let o = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j]!, b = p[i]!; if ((a.z > z) !== (b.z > z) && x < a.x + (z - a.z) * (b.x - a.x) / (b.z - a.z)) o = !o } return o }
+/** along the inner side of a square's edge, `off` metres in: where Athens plants its trees and puts its benches (the middle stays open) */
+export function squareRim(d: District, step: number, off: number, start: number): (V & {ry: number})[] {
+  return (d.squares ?? []).flatMap(q => { const p = q.p; if (!p || p.length < 4) return []
+    return every(p[0]!.x === p[p.length - 1]!.x && p[0]!.z === p[p.length - 1]!.z ? p : [...p, p[0]!], step, off, start).flatMap(e => { const o = {x: e.x - e.nx * 2 * off, z: e.z - e.nz * 2 * off}
+      return inside(p, e.x, e.z) ? [{x: e.x, z: e.z, ry: Math.atan2(e.nx, e.nz)}] : inside(p, o.x, o.z) ? [{...o, ry: Math.atan2(-e.nx, -e.nz)}] : [] }) })
+}
+/** Athens' quarters: the parks, the groves and the squares hold their trees (the map's own outlines; where each trunk stands inside
+ *  one is ours). Close where somebody walks past, thin deep inside a hill or a wood, and no more than a phone draws */
+export const GREEN_MOST = 760
+function greenTrees(d: District, free: (x: number, z: number) => boolean): StreetTree[] {
+  const out: StreetTree[] = [], bare = d.green.filter(g => g.kind !== 'park' && g.kind !== 'trees').map(g => g.p).concat(d.groundShape?.length ? [d.groundShape] : [])
+  for (const q of squareRim(d, 9, 3.2, 4)) if (free(q.x, q.z)) out.push({x: q.x, z: q.z, kind: 'orange', k: 1, r: 0, u: hash(q.x, q.z, 4)})
+  // the streets by squares of 40 m: a point asks whether anybody walks near it
+  const near = new Set<string>(); for (const s of d.streets) for (const q of every(s.p, 20, 0, 0)) for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) near.add((Math.floor(q.x / 40) + i) + ':' + (Math.floor(q.z / 40) + j))
+  const found: (StreetTree & {o: number})[] = []
+  for (const g of d.green) { if (g.kind !== 'park' && g.kind !== 'trees') continue
+    const xs = g.p.map(q => q.x), zs = g.p.map(q => q.z), step = g.kind === 'trees' ? 9 : 12
+    for (let x = Math.min(...xs) + step / 2; x < Math.max(...xs); x += step) for (let z = Math.min(...zs) + step / 2; z < Math.max(...zs); z += step) {
+      const u = hash(x, z, 5), v = hash(x, z, 6), q = {x: x + (u - 0.5) * step * 0.8, z: z + (v - 0.5) * step * 0.8}, by = near.has(Math.floor(q.x / 40) + ':' + Math.floor(q.z / 40))
+      if ((by ? u < 0.18 : hash(x, z, 7) > 0.16) || !inside(g.p, q.x, q.z) || bare.some(b => inside(b, q.x, q.z)) || (d.sea && atSea(d.sea, q)) || !free(q.x, q.z)) continue
+      found.push({...q, kind: 'tree', k: 0.8 + v * 0.45, r: 0, u, o: (by ? 0 : 1) + hash(x, z, 8)})
+    } }
+  found.sort((a, b) => a.o - b.o)
+  return [...out, ...found.slice(0, GREEN_MOST).map(({o: _o, ...t}) => t)]
+}
+
 const made = new WeakMap<District, Map<string, StreetTree[]>>()
 /** the street's trees (cached per district, lots and town: the picture reads the list the walk was given) */
 export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown = townOfDistrict(d.club)): StreetTree[] {
@@ -99,7 +128,7 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
   const out: StreetTree[] = []
   const drive = carriageway(d.streets)
   const gate = d.rooms.find(r => r.id === 'ground')?.door
-  const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  const pilot = pilotTown(d.club)
   const endGates = pilot ? (g => g ? [g.ultras, ...(GROUND_SIDES[d.club!]?.family ? [g.family] : [])] : [])(districtGates(d)) : []
   // a door stays free (footprints.addSolids keeps 2.5 m round it unsolid): no tree is drawn there either
   const doors = d.rooms.map(r => r.door).filter(Boolean)
@@ -135,6 +164,7 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
     if (t0.r < 2.4 && u < 0.3) { out.push({x: at.x, z: at.z, kind: 'palm', k: 8 + u * 10, r: t0.r, u}); continue }
     out.push({x: at.x, z: at.z, kind: 'tree', k: Math.max(0.7, Math.min(1.7, t0.r / 3.2)), r: t0.r, u})
   }
+  if (isQuarter(d.club)) out.push(...greenTrees(d, (x, z) => clear(x, z) && !onRoad(d, x, z)))
   if (!byKey) { byKey = new Map(); made.set(d, byKey) }
   byKey.set(key, out)
   return out

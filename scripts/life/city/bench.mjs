@@ -67,13 +67,13 @@ const browser = await chromium.launch({executablePath: process.env.BENCH_CHROME 
 const report = {commit: process.env.GITHUB_SHA || null, size: `${w}x${h}`, night, lite, frame, year, gl: 'swiftshader', clubs: {}}
 try {
   for (const club of clubs) {
-    const id = JSON.parse(readFileSync(path.join(root, 'club-packs', club, 'identity.json'), 'utf8'))
+    const quarter = club.startsWith('athens/'), id = JSON.parse(readFileSync(path.join(root, 'club-packs', quarter ? 'panathinaikos' : club, 'identity.json'), 'utf8')) // (a quarter of Athens: BENCH_CLUBS=athens/piraeus)
     const policy = id.colorPolicy?.legacyRules ?? [], rivals = id.colorPolicy?.rivalForbiddenColors ?? id.rivalForbiddenColors ?? []
     const page = await browser.newPage({viewport: {width: w, height: h}})
     const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300))); page.on('console', m => { if (m.type() === 'error' && /shader|program|THREE/i.test(m.text())) errors.push(m.text().slice(0, 900)) })
     await page.goto(base, {waitUntil: 'load'})
     if (!await page.evaluate(() => !!window.__bench)) throw new Error('bench did not load: ' + errors.join(' | '))
-    const info = await page.evaluate(o => window.__bench.run(o), {club, town: TOWN[club] || 'other', year, at, night, lite, frame, w, h, policy, rivals})
+    const info = await page.evaluate(o => window.__bench.run(o), {club, town: quarter ? 'ath' : TOWN[club] || 'other', year, at, night, lite, frame, w, h, policy, rivals})
     for (const t of info.split ?? []) errors.push('parts of one thing leave the lens apart: ' + t)
     const dir = path.join(out, club); mkdirSync(dir, {recursive: true})
     const views = []

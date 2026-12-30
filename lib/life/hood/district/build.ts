@@ -58,6 +58,8 @@ export type DRoom = {id: RoomId; basis: 'osm' | 'design' | 'profile'; osm: numbe
   /** where its door meets the street: on the pavement edge of the nearest street */ door: V
   /** the way the door faces (unit, toward the street) */ face: V
   street: string | null; dist: number}
+/** a quarter's rival ground among its buildings: solid to walk against, drawn by look/rivalOutside.ts and never as a house */
+export const GROUND_BLOCK = -1914
 export type District = {
   club: string; name: string; licence: string; fetched: string
   /** how the OSM frame was turned: degrees from east-x to the game's x (the walk home→ground runs toward −z) */ turn: number
@@ -70,6 +72,12 @@ export type District = {
   route: V[]
   /** the mapped coastlines (the sea lies to the right of each) */
   coast?: V[][]
+  /** a harbour's water in its own outlines (sea.ts): drawn in place of the strips pushed out from `coast` */
+  sea?: {water: V[][]; islands: V[][]}
+  /** the stations' mouths on the pavement (hood/quarter/level.ts): the stairs he comes up and goes down by; `ry` is the way out of them */
+  /** a quarter's paved squares, by their outlines (scripts/life/city/athens.ts) */
+  squares?: {id: number; name: string | null; p: V[]}[]
+  mouths?: {id: string; name: string; lines: number[]; x: number; z: number; ry: number; /** no room for stairs on this pavement: the sign alone */ sign?: true}[]
   /** the real tree crowns near the walk, where the city surveys them (Tel Aviv-Yafo's canopy 2024) */
   trees?: DTree[]
   /** a garden's paths, metres (one point: a round place, `w` across) */ paths?: {w: number; p: V[]}[]
@@ -122,7 +130,7 @@ export function nearestOn(p: V[], q: V): {at: V; d: number; dir: V} {
 }
 
 /** Ramer–Douglas–Peucker on a closed or open polyline */
-function simplify(p: V[], eps: number): V[] {
+export function simplify(p: V[], eps: number): V[] {
   if (p.length < 4) return p
   const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1
   const st: [number, number][] = [[0, p.length - 1]]

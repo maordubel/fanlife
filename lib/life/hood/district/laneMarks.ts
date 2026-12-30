@@ -3,6 +3,7 @@
  * the zebras at the crossings with lights. A dash is never laid across another street's carriageway (a junction) nor
  * within CROSSING_CLEAR metres of a zebra, where it used to run into the stripes and the road across.
  */
+import {pilotTown} from './pilot'
 import {carriageway} from './carriageway'
 import type {District} from './build'
 
@@ -58,7 +59,7 @@ export function laneMarks(d: District): {dash: Mark[]; zebra: Mark[]; crossings:
     }
   }
   const crossings: Crossing[] = []
-  const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  const pilot = pilotTown(d.club)
   for (const sg of d.signals ?? []) {
     if (!near(sg)) continue
     let best: {s: District['streets'][number]; d: number; i: number} | null = null

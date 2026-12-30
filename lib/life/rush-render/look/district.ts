@@ -9,6 +9,11 @@ import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
 import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {createHartov, type Hartov} from './hartov'
+import {athensCity, isQuarter, pilotTown} from '@/lib/life/hood/district/pilot'
+import type {QuarterId} from '@/lib/life/hood/district/quarters'
+import {mouthParts, paintSign, paintStairs} from './metroMouth'
+import {groundFrame, rivalOutside} from './rivalOutside'
+import {quay, seaMesh} from './harbour'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -18,7 +23,7 @@ import {SimplifyModifier} from 'three/examples/jsm/modifiers/SimplifyModifier.js
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {placeShell} from './placeShell'
 import type {VenuePlan} from '@/lib/life/hood/places/venue'
-import {standsIn, type District, type DBuilding} from '@/lib/life/hood/district/build'
+import {GROUND_BLOCK, standsIn, type District, type DBuilding} from '@/lib/life/hood/district/build'
 import {shedRoofs} from './shedRoofs'
 import type {Rect} from '@/lib/life/rush/level'
 import {carriageway, approach} from '../../hood/district/carriageway'
@@ -50,7 +55,7 @@ import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
 import {addSolids, type Solid, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
-import {kerbDraws, streetTrees, hatehiyaRow, HATEHIYA_ROW, trunkSolids} from '@/lib/life/hood/district/streetTrees'
+import {kerbDraws, streetTrees, hatehiyaRow, HATEHIYA_ROW, nearBuilding, squareRim, trunkSolids} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
@@ -99,10 +104,10 @@ export type DistrictCtx = {
  * colour runs from the sandy turquoise of the shallows to the deep blue, and a line of white foam breaks and draws back
  * on the waterline. No texture, no extra draw.
  */
-export function seaMaterial(town: string): THREE.MeshStandardMaterial {
+export function seaMaterial(town: string, /** a port: deep and dark up to the quay, no beach */ harbour = false): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({color: town === 'tlv' ? '#3f7f9a' : '#2f5f7a', roughness: 0.14, metalness: 0.2, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3})
   const time = {value: 0}; m.userData.time = time
-  const shallow = new THREE.Color(town === 'tlv' ? '#5fb3b8' : '#4f9aa8'), deep = new THREE.Color(town === 'tlv' ? '#1f5577' : '#1b4466')
+  const shallow = new THREE.Color(harbour ? '#2b5866' : town === 'tlv' ? '#5fb3b8' : '#4f9aa8'), deep = new THREE.Color(town === 'tlv' ? '#1f5577' : '#1b4466')
   m.onBeforeCompile = sh => {
     sh.uniforms.uTime = time; sh.uniforms.uShallow = {value: shallow}; sh.uniforms.uDeep = {value: deep}
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float shore;\nvarying float vShore;\nvarying vec2 vSea;')
@@ -215,8 +220,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => standsIn(b, x.year!))}}
   // the blocks a real scan stands in place of (look/scans.ts): out of the drawn district only, the sim keeps their walls
   { const gone = scanHidden(x.district.club); if (gone.size) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !gone.has(b.id))}} }
+  if (isQuarter(x.district.club)) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => b.id !== GROUND_BLOCK)}}
   const {district: d, keep} = x
-  const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = d.club==='hapoel-tel-aviv'||d.club==='panathinaikos'; x.scene.add(G)
+  const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = pilotTown(d.club); x.scene.add(G)
   // the real cars and the real street things (fleet.ts, things.ts): the dressers below hand them their places
   const gone = () => !!G.userData.gone, scarf = clothOf(d.club), fleet = createFleet({parent: G, lite: x.lite, year: x.year, town: x.town, plates: x.town !== 'other' || /^(maccabi-haifa|hapoel-)/.test(d.club), banned: x.banned, gone}, keep)
   const things = createThings({parent: G, lite: x.lite, year: x.year, town: x.town, banned: x.banned, gone, scarf: scarf ? {a: scarf.main, b: scarf.second} : undefined}, keep)
@@ -227,6 +233,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5})
     // a tree was there before the bench: nothing is set down on a trunk (seen in Athens: a trunk up through a café table)
     if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18})
+    if (LAID) for (const m of d.mouths ?? []) LAID.add({x: m.x, z: m.z, ry: m.ry, hw: m.sign ? 0.4 : 2.1, hl: m.sign ? 0.4 : 4.6})
     if (LAID) for (const t of hatehiyaRow(d)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
@@ -290,7 +297,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   /* the sea past the shore: the mapped coastline pushed out to the horizon, seaward (its right) */
   const seas: THREE.Mesh[] = []
-  for (const c of d.coast ?? []) {
+  if (d.sea?.water.length) {
+    const m = seaMesh(d.sea, p => THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])), g = keep(geo(m.pos, m.uv, m.idx))
+    g.setAttribute('shore', new THREE.Float32BufferAttribute(m.shore, 1))
+    const sea = new THREE.Mesh(g, keep(seaMaterial(x.town, !!d.sea))); sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea); seas.push(sea)
+    const q = quay(d)
+    batch(G, keep, new THREE.BoxGeometry(1, 1, 1), keep(new THREE.MeshStandardMaterial({color: '#b9b2a4', roughness: 0.9})), q.stone, false, 'district-quay')
+    batch(G, keep, new THREE.CylinderGeometry(0.2, 0.15, 0.5, 8), keep(new THREE.MeshStandardMaterial({color: '#23262a', roughness: 0.55, metalness: 0.5})), q.bollards.map(p => ({x: p.x, y: 0.27, z: p.z, sx: 1, sy: 1, sz: 1})), false, 'district-bollards')
+  } else for (const c of d.coast ?? []) {
     if (c.length < 2) continue
     let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
     const L = Math.hypot(nx, nz) || 1, ox = nx / L * 3000, oz = nz / L * 3000
@@ -306,7 +320,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const g = keep(geo(pos, uv, idx))
     // how far out each vertex lies (0 on the waterline, 1 at the horizon): the shallows, the foam and the deep read from it
     g.setAttribute('shore', new THREE.Float32BufferAttribute(shore, 1))
-    const sea = new THREE.Mesh(g, keep(seaMaterial(x.town)))
+    const sea = new THREE.Mesh(g, keep(seaMaterial(x.town, !!d.sea)))
     sea.name = 'district-sea'; sea.receiveShadow = true; G.add(sea); seas.push(sea)
   }
 
@@ -348,7 +362,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
 
   /* the buildings: each footprint raised to its storeys, its plaster, a darker plinth, its windows on the street side */
   const erosion=new ImprovedNoise()
-  const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
+  const localCity=pilotTown(d.club)
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
   /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
@@ -515,7 +529,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     }
     // Bake reveals, glazing, curtains and sill into the existing instanced pane.
     const pane=localCity ? canvas(96,128,g=>{
-      const ath=d.club==='panathinaikos'
+      const ath=athensCity(d.club)
       g.fillStyle='#35383b';g.fillRect(0,0,96,128)
       g.fillStyle=ath?'#c5c6bf':'#dfd4bc';g.fillRect(3,4,90,120)
       const sky=g.createLinearGradient(0,6,0,116)
@@ -565,7 +579,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const lamps: V[] = [], labels: Label[] = []
   const lampRoad=carriageway(d.streets)
   const entrance=d.rooms.find(r=>r.id==='ground')?.door
-  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  const pilot = pilotTown(d.club)
   for (const s of d.streets) {
     if (s.road <= 0) continue
     let carry = 0
@@ -971,8 +985,12 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       }
     }
   }
+  // Athens' squares have their benches under the trees of the rim, looking in (a square's furniture is ours: the map names the square)
+  if (isQuarter(d.club)) { const trees = streetTrees(d, x.lots, x.town); for (const q of squareRim(d, 9, 4.6, 8.5)) {
+    if (roadAt(d, q.x, q.z) || nearBuilding(d, q.x, q.z, 1.2) || d.rooms.some(r => Math.hypot(r.door.x - q.x, r.door.z - q.z) < 4) || (d.mouths ?? []).some(m => Math.hypot(m.x - q.x, m.z - q.z) < 5) || benches.some(b => Math.hypot(b.x - q.x, b.z - q.z) < 6) || trees.some(t => Math.hypot(t.x - q.x, t.z - q.z) < 1.1)) continue
+    benches.push({x: q.x, y: 0.45, z: q.z, ry: q.ry + Math.PI / 2}); sits.push({x: q.x, z: q.z, ry: q.ry}) } }
   // Existing promenade seats had no supports. Reuse the same box and material.
-  if (d.club==='hapoel-tel-aviv' || d.club==='panathinaikos') {
+  if (pilotTown(d.club)) {
     const seats=benches.length
     for(let i=0;i<seats;i++) {
       const p=benches[i]!, ry=p.ry??0
@@ -1050,8 +1068,24 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
 
   /* the ground from outside, by its era (Bloomfield: the old undercroft and red barriers; the white face from 2019) */
   const gs = d.groundShape
-  if (gs && gs.length > 3) {
-    const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  if (d.mouths?.length) {
+    // the stations of the quarter he walks (metroMouth.ts)
+    const p = mouthParts(d.mouths), n = d.mouths.length, sheet = canvas(512, 168 * n, g => d.mouths!.forEach((m, i) => paintSign(g, i * 168, m.name, m.lines, headFont)), keep)
+    batch(G, keep, box.clone(), std('#cfcbc1', {roughness: 0.8}), p.stone, !lite, 'district-metro-stone'); batch(G, keep, box.clone(), std('#23303a', {metalness: 0.5, roughness: 0.45}), p.iron, false, 'district-metro-iron')
+    const tread = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); batch(G, keep, tread, keep(new THREE.MeshBasicMaterial({map: canvas(64, 256, g => paintStairs(g, 64, 256), keep), polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4})), p.stairs, false, 'district-metro-stairs')
+    // one sheet for every name, read from both sides
+    const pos: number[] = [], uv: number[] = [], idx: number[] = []
+    for (const q of p.signs) for (const f of [1, -1]) { const c = Math.cos(q.ry) * f, sn = Math.sin(q.ry) * f, k = pos.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { pos.push(q.x + u * q.sx / 2 * c + sn * q.sz / 2, q.y + v * q.sy / 2, q.z - u * q.sx / 2 * sn + c * q.sz / 2); uv.push((u + 1) / 2, 1 - (q.i + (1 - v) / 2) / n) } idx.push(k, k + 1, k + 2, k, k + 2, k + 3) }
+    const names = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({map: sheet, emissiveMap: sheet, emissive: '#ffffff', emissiveIntensity: x.night ? 0.55 : 0.12, roughness: 0.6}))); names.name = 'district-metro-signs'; G.add(names)
+  }
+  if (isQuarter(d.club) && gs && gs.length > 3) {
+    // AEK's and Olympiacos' grounds from the street, by the year (rivalOutside.ts)
+    const m = rivalOutside(d.club.slice(7) as QuarterId, x.year ?? 1995, gs, d.turn, h => x.banned(h) ? '#8a8f99' : h), g = geo(m.pos, m.uv, m.idx); g.setAttribute('color', new THREE.Float32BufferAttribute(m.col, 3))
+    const shell = new THREE.Mesh(keep(g), keep(new THREE.MeshStandardMaterial({vertexColors: true, map: x.facadeTex ?? null, roughness: 0.92, side: THREE.DoubleSide}))); shell.name = 'district-rival-ground'; shell.castShadow = !lite; shell.receiveShadow = true; G.add(shell)
+    if (m.masts.length) { batch(G, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), m.masts.map(q => ({x: q.x, y: q.h / 2, z: q.z, sx: 0.8, sy: q.h, sz: 0.8})), !lite, 'district-ground-masts')
+      const c = groundFrame(gs).c; batch(G, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), m.masts.map(q => ({x: q.x, y: q.h + 0.5, z: q.z, ry: Math.atan2(c.x - q.x, c.z - q.z), sx: 4, sy: 2.4, sz: 0.5})), false, 'district-ground-floodlights') }
+  } else if (gs && gs.length > 3) {
+    const pilot = pilotTown(d.club)
     const door = pilot ? d.rooms.find(r=>r.id==='ground')?.door : undefined
     // the stands' own gates where they really are on the street (rules life-stand-gates, life-gate-numbers): the ultras' end
     // on every pilot ground; the family stand's too where its side is sourced (Bloomfield: Gate 7 on the east, Gate 5 at the
@@ -1797,7 +1831,7 @@ function dressFronts(x: DistrictCtx, G: THREE.Group, walls: Wall[], roofs: {c: V
   const planters: Put[] = [], stools: Put[] = []
   const awn: Put[][] = (AWNINGS[x.town] ?? AWNINGS.other!).map(() => [])
   const cap = lite ? 4000 : 9000
-  const localFront = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  const localFront = pilotTown(d.club)
   // Share the existing frames batch. Limit fine joinery to the first facades on the walk.
   let trimBudget = lite ? 0 : 1150
   // the detail goes where he walks first: the walls nearest the way home to the ground
@@ -2203,7 +2237,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   const bags: Put[] = [], cabinets: Put[] = [], manholes: Put[] = []
   const cap = lite ? 350 : 800
   const onRoad=carriageway(d.streets)
-  const clearPath = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  const clearPath = pilotTown(d.club)
   // Stamp protected points into an 8 m grid once, rather than scanning every signal per parked car.
   const buffer=new Map<string,{p:V;radius:number}[]>()
   function protect(p:V,radius:number){
@@ -2294,7 +2328,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }
   const box = new THREE.BoxGeometry(1, 1, 1)
-  const pilot = d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos'
+  const pilot = pilotTown(d.club)
   // every paint in one batch: the body's colour is the instance's (`c`), its trim is one shared batch beside it
   const paintOf = (i: number) => x.banned(paints[i]!) ? '#8a8f99' : paints[i]!
   const coloured: Put[] = bodies.flatMap((list, i) => list.map(p => ({...p, c: paintOf(i)})))

@@ -8,6 +8,7 @@
  * no trees where green is the rival's, a police light that is never the banned family, kit and
  * pennants from the club's own skin. The skin is the same object the voxel town is painted from.
  */
+import {isQuarter, pilotTown} from '@/lib/life/hood/district/pilot'
 import {headFont} from '../type'
 import {roomFloors} from '@/lib/life/hood/places/roomFloor'
 import {createHandPass, createShown} from './handThing'
@@ -131,6 +132,7 @@ import {charNow, drawnBody, SKIRTED, type CastId} from './human/kit'
 import {dressBoards, type Boards} from './look/boards'
 import {dressEdge} from './look/edge'
 import {dressHorizon, type Horizon} from './look/horizon'
+import {atSea} from '@/lib/life/hood/district/sea'
 import {dressWideCity, type WideDress} from './look/wideCity'
 import {createArrivals, HERO_CAP_MS, type SettleReport} from './arrivals'
 import {cityOf} from '@/lib/life/hood/city'
@@ -342,7 +344,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const {canvas, level, spec, skin, quality, reduced} = o
   const realCity = level.place === 'street' && !!level.hood?.city?.district
   const cityClub = level.hood?.city?.district.club
-  const pilotCity = realCity && (cityClub==='hapoel-tel-aviv' || cityClub==='panathinaikos')
+  const pilotCity = realCity && pilotTown(cityClub)
   /** what is still on its way when the street is built: the boot card waits for it a little (settle, arrivals.ts). Only
    *  his own look is waited for: the others go on at the first moment nobody sees (human/swap.ts) */
   /** he is out by his own front: the lens keeps outside the wall of the house over the flat (look/district.ts homeHouse) */
@@ -601,6 +603,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
+    // a quarter of Athens he only walks (hood/quarter): its ground, if it has one, stands where it stands (look/district.ts)
+    if (isQuarter(cityClub)) return
     // the inside of the ground is real beyond the gate (look/stand.ts): the bowl stands round it, a little further back
     const inside = level.hood?.stand ?? null
     const stad = new THREE.Group(); stad.position.set(0, 0, inside ? z - 22 : z)
@@ -740,7 +744,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // the whole real city past the district (look/wideCity.ts, rule life-full-city): fetched now, decoded and stood up in idle
     // time, its programs built while hidden, then faded in. Not waited for by the boot card: it fades in whenever it is
     // ready, and on a phone waiting for it would add over a second to every entry (entry probe, 21.12.2026)
-    if (pilotCity) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
+    if (pilotCity && !isQuarter(cityClub)) wideCity = dressWideCity({group: districtDress.group, district: level.hood.city.district, lite, banned: h => bannedColour(h, skin), prepare: o => compileSafe(o, cam, scene)})
     // the town's facade pictures (look/district.ts dressPictures) are laid on the walls when their files arrive
     if (pilotCity) arrivals.track('facades', districtDress.fronts ?? Promise.resolve(), 6000)
     // the Blender cars, buses, lamps, kiosks and shelters (look/kitDress.ts) go on behind the card, never in front of him
@@ -956,7 +960,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // the street's year moves with the boy's age (the same sum as `decadeNow` below); read late, so the hoisted age is ready;
   // while the stage is still being built it is the saved age, never the mission's own: a saved man's neighbour is Batya from the first picture
   function heroAgeNow(): number { try { return heroAge } catch { return o.heroAge ?? spec.age } }
-  function streetYear(): number | null { return level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
+  function streetYear(): number | null { return isQuarter(cityClub) ? level.hood?.year ?? null /* a quarter is built for the year he comes to it in */ : level.hood && typeof level.hood.year === 'number' ? level.hood.year + (heroAgeNow() - 11) : null }
   const scarfOf = {p: skin.p, s: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}
   const nobody = () => new THREE.Group()
   // the crowd: one posed template, each part instanced
@@ -3525,7 +3529,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     const y = streetYear() ?? 2026, d = Math.floor(y / 5)
     if (horizon && d === horizonDecade) return
     horizon?.dispose(); horizonDecade = d
-    try { horizon = dressHorizon({scene, level, clubId: spec.skin, year: y, keep, banned: h => bannedColour(h, skin)}); horizon?.focus(horizonFocus); horizon?.update(clock) } catch { horizon = null }
+    try { horizon = dressHorizon({scene, level, clubId: spec.skin, year: y, keep, banned: h => bannedColour(h, skin), ring: isQuarter(cityClub) ? {open: (px, pz) => atSea(level.hood?.city?.district.sea, {x: px, z: pz})} : undefined}); horizon?.focus(horizonFocus); horizon?.update(clock) } catch { horizon = null }
   }
   /** a cast person's body at his age now: a child's under thirteen, a youth's under seventeen, else his own sheet */
   function youngBody<T extends {body: CastId; height: number}>(cw: T, age: number): T {
