@@ -23,6 +23,7 @@ The owner: "I still can't play and the game crashes on my iPhone!" and then: "Ma
 13. **After a fall the card gets time, and less than it fell under** (`rush-render/look/calm.ts`). After a second fall within half a minute nothing is sent until it is over: Safari's engine closes the page at the third (WebKit r269703). The gate takes the card twice (`hapoel-card-twice`).
 14. **A canvas painted once is put down when its picture is on the card** (`look/painted.ts`, `still`). On a phone a canvas lives in the same graphics process.
 15. **The loading asks for less than the street**: its pictures rise to their full sharpness when the street has stood for a while (`LOADING`, `RISE_MS`).
+16. **The page keeps how to lay a far wall, not its pieces** (`look/cityKit.ts`, `Stood.lay`). A list made for every wall of a quarter and kept for the whole life cost the page 55 MB (measured 30.12.2026 with a heap snapshot, 447 to 391 MB). A new per-house or per-wall list is let go when he has walked away, and a list a mesh was made of is emptied when the mesh stands.
 
 **30.12.2026 (reports 20261230120352 and 20261230120725).** The live version lost the card at the end of the loading and again a quarter of a second after the street showed, on the light rungs too, and then the page was closed. What the engine does at the third fall was not known to us, so the street was sent again at once, whole. What was not known either is where in the loading it fell: a fall now writes down its step, its programs and its megabytes.
 
