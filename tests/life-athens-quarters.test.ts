@@ -81,5 +81,5 @@ describe('the door', () => {
     expect(isLifePath('/clubs/panathinaikos/life/athens')).toBe(true); expect(ownerRoute('/clubs/panathinaikos/life/athens', null, false)).toBe(true)
     for (const c of ['aek-athens', 'olympiacos', 'hapoel-tel-aviv']) expect(ownerRoute(`/clubs/${c}/life/athens`, null, false)).toBe(false)
   })
-  it('leads to every quarter but his own', () => { for (const q of QUARTERS) if (q.id !== 'ampelokipoi') expect(STOPS.some(s => s.quarter === q.id), q.id).toBe(true); expect(stopById('nowhere')).toBeFalsy() })
+  it('leads to every quarter but his own', () => { for (const q of QUARTERS) expect(STOPS.some(s => s.quarter === q.id), q.id).toBe(true); expect(stopById('nowhere')).toBeFalsy() })
 })

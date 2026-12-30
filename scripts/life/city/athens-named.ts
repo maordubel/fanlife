@@ -14,7 +14,7 @@ const all = (JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as {features: F[
 const flat = (c: unknown): [number, number][] => typeof (c as number[])[0] === 'number' ? [c as [number, number]] : (c as unknown[]).flatMap(flat)
 const cats: Record<string, number> = {}, out: Record<string, [string, string, number, number][]> = {}
 for (const f of all) cats[f.properties.cat ?? '?'] = (cats[f.properties.cat ?? '?'] ?? 0) + 1
-for (const q of QUARTERS) { if (q.id === 'ampelokipoi') continue
+for (const q of QUARTERS) {
   const d = JSON.parse(readFileSync(`public/life/city/athens/${q.id}.json`, 'utf8')), seen = new Set<string>()
   out[q.id] = all.filter(f => KEEP.test(f.properties.cat ?? '') && f.properties.name && f.properties.name_en).flatMap(f => { const pts = flat(f.geometry.coordinates), lon = pts.reduce((a, p) => a + p[0], 0) / pts.length, lat = pts.reduce((a, p) => a + p[1], 0) / pts.length, p = framed(d, onPlan([lat, lon])), b = d.bounds
     if (p.x < b.x0 || p.x > b.x1 || p.z < b.z0 || p.z > b.z1 || seen.has(f.properties.name!)) return []
