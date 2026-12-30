@@ -1,4 +1,5 @@
 'use client'
+import {failWhy, fetched} from '@/lib/life/hood/fetched'
 import {facesReady} from '@/lib/life/type'
 import {streetIndex} from '@/lib/life/hood/district/streetIndex'
 import {StreetSignal} from './StreetSignal'
@@ -2688,7 +2689,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (on.died && owner && !rehearsal) sendBox(boxReport(club.id, `page killed on ${on.died}`, readBox(storeRef.current), dev))
       boxRef.current = openBox(storeRef.current)
       boxRef.current.step('open', {build, rung: on.spare ? 'spare' : p.settings.quality}) // which version fell, not only where
-      failRef.current = e => { const why = String((e as Error)?.stack ?? e).slice(0, 1200); boxRef.current?.step('fail', {why}); if (owner && !rehearsal) sendBox(boxReport(club.id, 'the picture failed', readBox(storeRef.current), dev)) }
+      failRef.current = e => { const why = failWhy(e); boxRef.current?.step('fail', {why}); if (owner && !rehearsal) sendBox(boxReport(club.id, 'the picture failed', readBox(storeRef.current), dev)) }
       if (on.spare) noteGpuHurt()
       // the page was killed while he played, or he pressed the way back on the page before this one
       if (!rehearsal && start !== 'play' && launchChoice?.go !== 'new' && readSave(storeRef.current, club.id)) { const why = backWhy(sessionOf()), back = takeBack(sessionOf(), club.id), pressed = back && why !== 'same'; if (back && !pressed) straight.current = true; if (pressed || (on.died && (!launchChoice || launchChoice.crashed))) { goingRef.current = pressed; setGoingBack(pressed); setSorry('died') } }
@@ -2790,8 +2791,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // the age he will open at: a save about to be continued is read now, before any body is asked for (it is restored after ready)
     const sv = readSave(storeRef.current, club.id), openAge = bootAge({saved: sv?.story?.state.age, fresh: !sv || launchChoice?.go === 'new', now: ageNow.current })
     setLeftAge(sv && launchChoice?.go !== 'new' ? sv.story?.state.age ?? null : null)
-    const humans = people === 'classic' ? Promise.resolve(false) : import('@/lib/life/rush-render/human/kit').then(k => k.preloadHumans(lightStreet(qualityEff), heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
-    Promise.all([import('@/lib/life/rush-render/stage').then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans, facesReady()]).then(async ([{createStage}, ok]) => {
+    const again = {told: (n: number, e: unknown) => box('asked again', {n, why: failWhy(e).slice(0, 160)}), still: () => alive}
+    const humans = people === 'classic' ? Promise.resolve(false) : fetched(() => import('@/lib/life/rush-render/human/kit'), again).then(k => k.preloadHumans(lightStreet(qualityEff), heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
+    Promise.all([fetched(() => import('@/lib/life/rush-render/stage'), again).then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans, facesReady()]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       box('people', {ok}); setBootK(0.4)
       // Let the browser paint the loading status before synchronous scene assembly.
