@@ -109,7 +109,6 @@ export type StreamDeps = {
   /** sent as it stands on the texture now */ init(t: THREE.Texture): void
   /** a file's own picture is sent drawn no larger than this */ initAt(t: THREE.Texture, most: number): void
   /** a file's picture is never sent larger (0: as it is) */ cap(t: THREE.Texture): number
-  /** pictures the reader decoded itself are drawn smaller too (a computer: it keeps them at their size) */ bitmaps?: boolean
   ceiling: number
 }
 type Row = {t: Set<THREE.Texture>; want: number; /** how far the nearest thing that reads it stands */ far: number; turn: number; now: number; over: number}
@@ -139,7 +138,7 @@ export function pictureStream(d: StreamDeps): Stream {
   const sidesOf = (t: THREE.Texture): number[] | null => {
     const p = packOf(t); if (p) return p.sides
     const s = sizeOf(t), img = t.userData.size ? null : t.image as object | null
-    if (!s || !(t.userData.size || img && ONCE.has(img) || typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement || d.bitmaps && typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)) return null
+    if (!s || !(t.userData.size || img && ONCE.has(img) || typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement || /* (a picture the reader decoded itself is sized and counted like any other, on a phone too: when the helper of the packed form does not arrive, every model comes with these, and 554 MB stood on a phone's card over a ceiling of 190, 30.12.2026) */ typeof ImageBitmap !== 'undefined' && img instanceof ImageBitmap)) return null
     const top = Math.min(Math.max(...s), d.cap(t) || Infinity), out = [top]; while (out[out.length - 1]! / 2 >= TAIL) out.push(out[out.length - 1]! / 2)
     return out
   }

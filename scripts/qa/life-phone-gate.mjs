@@ -117,12 +117,14 @@ async function strokes(p, drawn, lose) {
   }
 }
 
-async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop, dog}) {
+async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop, dog, plain}) {
   // (one drawn pixel per point: what is handed over is the same, and software draws it in a third of the time)
   const c = await browser.newContext(desk ? {viewport: {width: 1024, height: 560}} : {...devices['iPhone 14'], deviceScaleFactor: 1}), errors = []; let shown = []
   await c.addCookies(cookies); await c.addInitScript(watch, lose)
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message.slice(0, 200)))
   let reached = true
+  // the reader of the packed pictures does not arrive (a lift, a slow line, a busy phone): the desk's own files come instead, under the same ceiling
+  if (plain) await p.route('**/life/lib/basis/**', r => r.abort())
   // a quarter on foot is a light street: from its stairs a phone draws about a hundred things and never the 150 the story's street is known by
   // (a runner waited four minutes for a passer-by to make them up, 30.12.2026). The largest portion of it while it is laid is 34. This only
   // says when it is drawn; no limit is moved by it, and he turns all the way round in it, so its heaviest view is the one measured
@@ -170,7 +172,7 @@ try {
   const cookies = await login(browser), only = process.env.GATE_ONLY
   // (in halves, side by side, when CI asks: GATE_PART 1/2 and 2/2 together are every case)
   const [part, parts] = (process.env.GATE_PART ?? '1/1').split('/').map(Number)
-  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}]
+  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}, {name: 'hapoel-plain-pictures', club: 'hapoel-tel-aviv', plain: true}]
   if (!(parts >= 1 && part >= 1 && part <= parts)) throw new Error(`GATE_PART ${process.env.GATE_PART}: no such part`)
   for (const [i, x] of cases.entries()) if ((only ? x.name.includes(only) : i % parts === part - 1)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }

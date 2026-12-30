@@ -11,7 +11,7 @@ function street(n: number, points = 9000) {
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial()); m.position.set(0, 0, i % 5 === 4 ? 40 : -10); m.updateMatrixWorld(true); scene.add(m); return m })
   const card = gl(), renderer = {getContext: () => card, getRenderTarget: () => null, setRenderTarget() {}, render: () => { const d: THREE.Object3D[] = []; scene.traverseVisible(o => { if ((o as THREE.Mesh).geometry && o.layers.test(cam.layers)) d.push(o) }); draws.push(d) }} as unknown as THREE.WebGLRenderer
   const lay = layIn({renderer, scene, cam, target: () => new THREE.WebGLRenderTarget(4, 4), frame: () => Promise.resolve()})
-  return {all, draws, lay}
+  return {all, draws, lay, renderer, scene, cam}
 }
 
 describe('LIFE · the street is handed to a phone’s card in portions (28.12.2026)', () => {
@@ -33,6 +33,15 @@ describe('LIFE · the street is handed to a phone’s card in portions (28.12.20
     await lay.lay(() => true, () => false); expect(new Set(draws.flat()).size).toBe(10); expect(lay.owed()).toBe(0)
     all[0]!.geometry.dispose(); expect(lay.owed()).toBe(weigh(all[0]!.geometry))
     lay.reset(); expect(lay.owed()).toBe(8 * weigh(all[0]!.geometry))
+  })
+  it('the pictures of a portion are up before it is drawn, a breath at a time, and a second cloth over the same picture too (30.12.2026: 25 MB in one frame)', async () => {
+    const {all, draws, renderer, scene, cam} = street(20), up = new Set<THREE.Texture>(), W = 700_000; let frames = 0, inFrame = 0, most = 0, late = 0
+    const shared = new THREE.Texture(), pics = all.map((m, i) => { const t = i % 4 ? new THREE.Texture() : shared.clone(); (m.material as THREE.MeshBasicMaterial).map = t; return t })
+    const due = (t: THREE.Texture) => (up.has(t) || t.source === shared.source && [...up].some(x => x.source === t.source) ? 0 : W)
+    const was = renderer.render.bind(renderer); renderer.render = ((a: THREE.Scene, b: THREE.Camera) => { was(a, b); for (const o of draws.at(-1)!) if (!up.has(((o as THREE.Mesh).material as THREE.MeshBasicMaterial).map!)) late++ }) as never
+    const lay = layIn({renderer, scene, cam, target: () => new THREE.WebGLRenderTarget(4, 4), frame: async () => { frames++; inFrame = 0 }, pictures: {of: m => [(m as THREE.MeshBasicMaterial).map!], due, put: t => { if (up.has(t)) return false; inFrame += due(t); most = Math.max(most, inFrame); up.add(t); return true }}})
+    await lay.lay(() => true, () => false)
+    expect(late).toBe(0); expect(up.size).toBe(pics.length); expect(most).toBeLessThanOrEqual(PORTION.bytes); expect(frames).toBeGreaterThan(5)
   })
   it('a face is weighed with its moves, and people who come into the picture together are owed; one alone goes up with it (29.12.2026: 15 MB in one frame)', () => {
     const {all, lay} = street(3), one = weigh(all[0]!.geometry), g = all[0]!.geometry; g.morphAttributes.position = Array.from({length: 70}, () => new THREE.BufferAttribute(new Float32Array(9000 * 3), 3))

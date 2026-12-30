@@ -56,6 +56,10 @@ describe('LIFE · an update that would crash a phone is refused (28.12.2026)', (
     expect(judge(run({...two, frames: [frame(), frame({t: 9000})]}))).toHaveLength(1); expect(judge(run({...two, frames: [frame(), frame({t: 36000})]}))).toEqual([])
     expect(readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')).toContain("{name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}")
   })
+  it('plays once without the reader of the packed pictures, on the desk\'s own files, under the same limits (30.12.2026)', () => {
+    const src = readFileSync('scripts/qa/life-phone-gate.mjs', 'utf8')
+    expect(src).toContain("{name: 'hapoel-plain-pictures', club: 'hapoel-tel-aviv', plain: true}"); expect(src).toContain("if (plain) await p.route('**/life/lib/basis/**', r => r.abort())")
+  })
   it('refuses a loading card that goes while the graphics card is away', () => {
     expect(judge(run({wasLost: true, lost: 1, held: 90, early: true}))).toHaveLength(1)
     expect(judge(run({wasLost: true, lost: 1, held: 90, early: false, loading: true}))).toHaveLength(0)

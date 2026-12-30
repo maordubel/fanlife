@@ -55,7 +55,7 @@ export async function breathe(gl: WebGL2RenderingContext, frame: () => Promise<v
 }
 
 type Drawn = THREE.Mesh
-export type LayDeps = {renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** the target the street is drawn into: portions go into a small one of its kind, for the same programs */ target: () => THREE.WebGLRenderTarget; frame: () => Promise<void>}
+export type LayDeps = {renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** the target the street is drawn into: portions go into a small one of its kind, for the same programs */ target: () => THREE.WebGLRenderTarget; frame: () => Promise<void>; /** the pictures a thing reads, what sending one would weigh now, and the sending, at the size it is seen: a portion's pictures go up before it is drawn. Drawn first, it took them all with it, whole: 25 MB in one frame (30.12.2026) */ pictures?: {of(m: THREE.Material): THREE.Texture[]; due(t: THREE.Texture): number; put(t: THREE.Texture): boolean}}
 export type LayIn = {
   /** draws once, in portions, what this lens sees and the card does not hold yet; `near`: and what stands round him, whichever way he looks */
   lay(near: ((o: THREE.Mesh) => boolean) | null, stop: () => boolean, onK?: (k: number) => void): Promise<void>
@@ -93,6 +93,10 @@ export function layIn(d: LayDeps): LayIn {
       const pane = d.target().clone(); pane.setSize(64, 64)
       try { for (let i = 0; i < parts.length; i++) {
         if (stop()) return
+        if (d.pictures) { const q = d.pictures, all = new Set<THREE.Texture>(); let sum = 0
+          for (const o of parts[i]!) for (const m of Array.isArray(o.material) ? o.material : [o.material]) for (const t of q.of(m)) all.add(t)
+          for (const t of all) { const w = q.due(t) /* (nothing, for a second cloth over a picture that is up: it is still sent, or the draw sends it whole) */; if (sum && sum + w > PORTION.bytes) { await breathe(gl, d.frame); sum = 0; if (stop()) return } if (q.put(t)) sum += w }
+          if (sum) { await breathe(gl, d.frame); if (stop()) return } }
         const now = new Set<THREE.Object3D>(parts[i]!), off: [THREE.Object3D, number][] = [], free: Drawn[] = []
         // everything else steps out for this one draw and is back before anybody else runs
         each(o => { if (!now.has(o)) { off.push([o, o.layers.mask]); o.layers.mask = 0 } else if (o.frustumCulled) { o.frustumCulled = false; free.push(o) } })

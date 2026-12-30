@@ -37,7 +37,7 @@ export type BirthLive = {
 export function birthLive(d: BirthLiveDeps): BirthLive {
   const r = d.renderer, film = createBirth({facts: d.facts, lite: d.phone, shadows: r.shadowMap.enabled, banned: d.banned})
   const target = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: d.phone ? 2 : 4}), out = new OutputPass(); out.renderToScreen = true
-  const stream = pictureStream({onCard: d.onCard, init: t => r.initTexture(t), initAt: d.initAt, cap: d.cap, bitmaps: !d.phone, ceiling: d.ceiling})
+  const stream = pictureStream({onCard: d.onCard, init: t => r.initTexture(t), initAt: d.initAt, cap: d.cap, ceiling: d.ceiling})
   const seen = new Set<THREE.Texture>(), lent = (t: THREE.Texture) => !!(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture
   const perM = () => d.size().h / (2 * Math.tan(film.cam.fov * Math.PI / 360))
   const cold = coldKeeper({wide: true, scene: film.scene, cam: film.cam, me: () => film.cam.position, pictures: d.pictures, onCard: d.onCard, send: () => undefined, forget: () => undefined,
