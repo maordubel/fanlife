@@ -85,7 +85,7 @@ else:
             while x < 8: crowd.put(x, r * .38, -1.05 - r * .78, R.uniform(-.2, .2)); x += .52 * R.uniform(.9, 1.15)
         for x, i in ((-1.05, 4), (1.07, 1), (-1.66, 8), (1.7, 10)): crowd.put(x, 0, -.15, -x * .06, i)
     area((2.1, 3.3, 3.2), (0, 1.4, 0), 1.1, 62, (1, .88, .74)); area((-3.4, 2.4, 1.6), (0, 1.3, 0), 1.6, 26, (.25, 1, .48)); area((0, 4.6, -2.3), (0, 1.5, 0), 1.6, 120, (.74, .92, 1)); up_ = area((0, 7.5, -4), (0, 1, -6), 6, 900, (.8, .92, 1))
-    GO = {'driver': 1.0, 'pass': 1.12}
+    GO = {'driver': 1.36, 'pass': 1.46}
     tips = {w: (lambda t, w=w: b(*lerp(*[hold(w, t)[0]] * 2, 0)) + Vector((0, 0, .1))) for w in H}; plumes = [Plume(tips[w], GO[w], seed=3 + k) for k, w in enumerate(H)]
     class Flood(Plume): # and at the last it comes over the lens
         def frame(s, t):
@@ -97,7 +97,7 @@ else:
     plumes.append(Flood(None, 3.05, rate=16, seed=11))
     glow = {}
     for w in H: l = bpy.data.lights.new('g', 'POINT'); l.color = (.18, 1, .42); l.shadow_soft_size = .3; o = bpy.data.objects.new('g', l); S.collection.objects.link(o); glow[w] = (l, o)
-    def cam(t): u = ease(t / 4.3); camera(lerp((.10, 1.42, 2.30), (0, 1.36, 2.85), u), lerp((0, 1.42, 0), (0, 1.80, 0), u), 41, 2.4, 2.28 + .55 * u)
+    def cam(t): u = ease(t / 4.3); camera(lerp((.08, 1.44, 1.80), (0, 1.36, 2.80), u), lerp((0, 1.43, 0), (0, 1.80, 0), u), 41, 2.4, 1.78 + 1.0 * u)
 for i in range(A.from_, A.to_ or N, A.step_):
     f = os.path.join(A.out, f'{A.shot}-{i:04d}.png')
     if os.path.exists(f): continue

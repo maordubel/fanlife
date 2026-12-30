@@ -1,3 +1,4 @@
-{"take": 9, "club": "panathinaikos", "shots": [
-  {"shot": "r6", "wide": 1, "from": 0, "to": 102, "parts": 8, "scale": 100, "samples": 40}
+{"take": 10, "club": "panathinaikos", "shots": [
+  {"shot": "e1", "wide": 1, "from": 0, "to": 84, "parts": 8, "scale": 100, "samples": 32},
+  {"shot": "e2", "wide": 1, "from": 0, "to": 108, "parts": 12, "scale": 100, "samples": 32}
 ]}
