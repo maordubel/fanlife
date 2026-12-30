@@ -49,7 +49,7 @@ type Packed = THREE.BufferAttribute & {packed?: Uint16Array; isGLBufferAttribute
 export function packShapes(g: THREE.BufferGeometry): number {
   let saved = 0; const T = (TABLE ??= Float32Array.from({length: 65536}, (_, i) => whole(i)))
   for (const list of Object.values(g.morphAttributes)) for (const a of (list ?? []) as Packed[]) {
-    if (a.packed || a.isInterleavedBufferAttribute as unknown || !(a.array instanceof Float32Array)) continue
+    if (a.packed || !(a instanceof THREE.BufferAttribute) || !(a.array instanceof Float32Array)) continue
     const h = halves(a.array), n = a.itemSize; saved += a.array.byteLength; a.packed = h
     a.getComponent = (i, c) => T[h[i * n + c]!]!; a.getX = i => T[h[i * n]!]!; a.getY = i => T[h[i * n + 1]!]!; a.getZ = i => T[h[i * n + 2]!]!
     a.getW = i => T[h[i * n + 3] ?? 0]! // (three asks for a fourth of every point; left to itself that was a fresh copy of the array for each)
