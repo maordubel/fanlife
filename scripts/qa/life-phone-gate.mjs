@@ -136,10 +136,13 @@ async function rooms(p) {
 async function flats(p) {
   const drew = async n => { const k = await p.evaluate(() => window.__frames.length); await p.waitForFunction(q => window.__frames.length >= q, k + n, {timeout: 120000, polling: 200}) }
   // (they are shut to him until he looks for a home: the case opens on the day he does, and a talk that is open is left)
-  await p.keyboard.press('Escape'); for (const [id, room, off] of [['flat_luxury', [3.2, 1.6, 0.4], [5.95, 2.9, 1.57]], ['flat_average', [2.5, 2.4, 0.2], [4.6, 1.15, 1.57]]]) for (const at of [room, off]) {
-    await p.keyboard.press('Escape')
+  // a talk that opens is left, and nothing else is pressed: Escape in the street itself is the pause card, and a room behind that card was
+  // passed without being drawn once (30.12.2026). So the room is only passed when he stood in it, playing, before its pictures and after them
+  const screen = () => p.evaluate(() => window.__hoodShell?.screen), free = async () => { for (let i = 0; i < 40; i++) { const at = await screen(); if (at === 'playing') return; if (at === 'dialogue' || at === 'story') await p.keyboard.press('Escape'); await p.waitForTimeout(500) } throw new Error(`the flats were not reached: the game stood on ${await screen()}`) }
+  for (const [id, room, off] of [['flat_luxury', [3.2, 1.6, 0.4], [5.95, 2.9, 1.57]], ['flat_average', [2.5, 2.4, 0.2], [4.6, 1.15, 1.57]]]) for (const at of [room, off]) {
+    await free()
     if (!await p.evaluate(([i, a]) => window.__hoodVenue(i, ...a), [id, at])) throw new Error(`${id} is not in his street`)
-    await p.waitForTimeout(6000) /* (the lens comes after him from the street) */; await drew(8); if (process.env.GATE_SHOTS) await p.screenshot({path: path.join(out, `${id}-${at === off ? 'balcony' : 'room'}.png`), timeout: 90000}).catch(() => undefined)
+    await p.waitForTimeout(6000) /* (the lens comes after him from the street) */; await free(); await drew(8); if (await screen() !== 'playing') { await free(); await drew(8) } if (process.env.GATE_SHOTS) await p.screenshot({path: path.join(out, `${id}-${at === off ? 'balcony' : 'room'}.png`), timeout: 90000}).catch(() => undefined)
   }
 }
 
