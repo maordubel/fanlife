@@ -21,6 +21,9 @@ const ramp = (a: number, b: number, x: number) => { const k = Math.min(1, Math.m
 const a3 = new THREE.Vector3(), x3 = new THREE.Vector3(), c3 = new THREE.Color()
 /** a room's own paints: oil paint to the shoulder, lime above it, worn boards; nobody's colours */
 const ROOM = {low: '#6d7f7a', high: '#b9ab98', floor: '#a89d91', top: '#9b9184', counter: '#7a5b3f', enamel: '#c9cdca', cloth: '#8f8579'} as const
+/** the kitchen of his own flat as look/home.ts has it: lime all the way up, pale green cupboards, tiles in two tones. The set was a grey
+ *  yard with paving stones, and he went from his lit room into it and back (played 29.12.2026) */
+const FLAT = {low: '#cfc3ae', high: '#d6c8b0', top: '#cdc4b6', counter: '#93ad97', tile: ['#c4baab', '#aea496']} as const
 /** the yard's paints and light, as the yard's own three games have them */
 const YARD = {track: '#85807d', worn: '#78736f', pane: '#5b6d82', leaf: '#3f5a3c', bark: '#5b4a3a', cloth: '#6b7f8c', paper: '#c9bfae'}
 const YARD_LIGHT = {track: 2, worn: 1.7, pave: 1.7, plaster: 1.3, paper: 1.2, brick: 1.4, concrete: 1.3, line: 1.3, club: 1.35, steel: 1.25, leaf: 1.35, wood: 1.3, awning: 1.3, pane: 1.9, glow: 2.2}
@@ -53,10 +56,12 @@ export function drawHush(o: PictureKit): ActPicture {
   /* ─── the kitchen, both evenings ─── */
   const steamMap = film.guide({map: o.soft, color: '#e9e6df', opacity: 0.16})
   function shell(g: THREE.Group, hour: 'room' | 'night') {
-    const walls = mk(built(box(4.2, 0.1, 5.6, 0, -0.05, 1.3, ROOM.floor, 'pave', hour), box(4.2, 1.2, 0.1, 0, 0.6, -1.45, ROOM.low, 'plaster', hour), box(4.2, 1.5, 0.1, 0, 1.95, -1.45, ROOM.high, 'plaster', hour), box(0.1, 1.2, 5.6, -1.95, 0.6, 1.3, ROOM.low, 'plaster', hour), box(0.1, 1.5, 5.6, -1.95, 1.95, 1.3, ROOM.high, 'plaster', hour), box(0.1, 1.2, 5.6, 1.95, 0.6, 1.3, ROOM.low, 'plaster', hour), box(0.1, 1.5, 5.6, 1.95, 1.95, 1.3, ROOM.high, 'plaster', hour), box(4.2, 0.1, 5.6, 0, 2.72, 1.3, ROOM.top, 'plaster', hour)), film.stone, 'kitchen', g)
+    const day = hour === 'room', P = day ? {...ROOM, ...FLAT} : ROOM, wall = (w: number, h: number, d: number, x: number, y: number, z: number, c: string) => box(w, h, d, x, y, z, c, 'plaster', hour)
+    const tiles = day ? Array.from({length: 13 * 17}, (_, i) => box(0.317, 0.1, 0.323, (i % 13 - 6) * 0.323, -0.05, -1.34 + ((i / 13) | 0) * 0.33, FLAT.tile[(i % 13 + ((i / 13) | 0)) % 2]!, 'plain', hour)) : [box(4.2, 0.1, 5.6, 0, -0.05, 1.3, P.floor, 'pave', hour)]
+    const walls = mk(built(...tiles, wall(4.2, 1.2, 0.1, 0, 0.6, -1.45, P.low), wall(4.2, 1.5, 0.1, 0, 1.95, -1.45, P.high), ...[-1.95, 1.95].flatMap(x => [wall(0.1, 1.2, 5.6, x, 0.6, 1.3, P.low), wall(0.1, 1.5, 5.6, x, 1.95, 1.3, P.high)]), wall(4.2, 0.1, 5.6, 0, 2.72, 1.3, P.top)), film.stone, 'kitchen', g)
     // the counter along the back wall, the stove in it, a shelf of jars, the line of paint, the window's frame, the tap
     const jar = (x: number, h: number, c: string) => [rod(0.045, h, x, 1.62 + h / 2, -1.31, c, 'glass', hour, 0.045, 12), rod(0.047, 0.02, x, 1.63 + h, -1.31, TOWN.red, 'steel', hour, 0.047, 12)]
-    const fixed = mk(built(box(2.1, 0.86, 0.55, -0.9, 0.43, -1.12, ROOM.counter, 'door', hour), box(2.16, 0.04, 0.6, -0.9, 0.88, -1.11, TOWN.pave, 'concrete', hour), box(0.62, 0.9, 0.56, 0.5, 0.45, -1.11, ROOM.enamel, 'steel', hour), box(0.5, 0.36, 0.02, 0.5, 0.4, -0.82, TOWN.dark, 'pane', hour), rod(0.012, 0.44, 0.5, 0.66, -0.8, TOWN.steel, 'steel', hour), box(4.1, 0.025, 0.02, 0, 1.2, -1.39, TOWN.wood, 'wood', hour),
+    const fixed = mk(built(box(2.1, 0.86, 0.55, -0.9, 0.43, -1.12, P.counter, 'door', hour), box(2.16, 0.04, 0.6, -0.9, 0.88, -1.11, TOWN.pave, 'concrete', hour), box(0.62, 0.9, 0.56, 0.5, 0.45, -1.11, ROOM.enamel, 'steel', hour), box(0.5, 0.36, 0.02, 0.5, 0.4, -0.82, TOWN.dark, 'pane', hour), rod(0.012, 0.44, 0.5, 0.66, -0.8, TOWN.steel, 'steel', hour), box(4.1, 0.025, 0.02, 0, 1.2, -1.39, TOWN.wood, 'wood', hour),
       box(0.9, 0.03, 0.2, -1.2, 1.605, -1.3, TOWN.wood, 'wood', hour), ...jar(-1.52, 0.13, '#8c6a4c'), ...jar(-1.38, 0.1, '#c9b79a'), ...jar(-1.24, 0.15, '#6d4a35'), ...jar(-1.08, 0.11, '#a7b0a0'),
       box(0.76, 0.05, 0.08, 1.2, 1.24, -1.38, TOWN.paper, 'door', hour), box(0.76, 0.05, 0.08, 1.2, 2.06, -1.38, TOWN.paper, 'door', hour), box(0.05, 0.82, 0.08, 0.84, 1.65, -1.38, TOWN.paper, 'door', hour), box(0.05, 0.82, 0.08, 1.56, 1.65, -1.38, TOWN.paper, 'door', hour), box(0.03, 0.82, 0.06, 1.2, 1.65, -1.38, TOWN.paper, 'door', hour),
       rod(0.014, 0.22, -0.7, 1.0, -1.32, TOWN.steel, 'steel', hour), box(0.022, 0.022, 0.16, -0.7, 1.11, -1.25, TOWN.steel, 'steel', hour)), film.paint, 'counter', g)
@@ -72,7 +77,7 @@ export function drawHush(o: PictureKit): ActPicture {
   function kitchen(): Set3 {
     const g = new THREE.Group(); root.add(g); const {bulb} = shell(g, 'room')
     // ten to six: the face, and three hands of which one is heard
-    const at = new THREE.Vector3(-0.32, 1.8, -1.38), face = mk(built(shape(new THREE.CylinderGeometry(0.17, 0.17, 0.035, 32).rotateX(Math.PI / 2), 0, 0, 0, TOWN.dark, 'dark'), shape(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 32).rotateX(Math.PI / 2), 0, 0, 0.003, TOWN.paper, 'paper'), ...Array.from({length: 12}, (_, i) => { const a = (i / 12) * Math.PI * 2; return shape(new THREE.BoxGeometry(0.008, i % 3 ? 0.018 : 0.032, 0.004).rotateZ(-a), Math.sin(a) * 0.125, Math.cos(a) * 0.125, 0.025, TOWN.dark, 'dark') }),
+    const at = new THREE.Vector3(-0.32, 1.62, -1.38), face = mk(built(shape(new THREE.CylinderGeometry(0.17, 0.17, 0.035, 32).rotateX(Math.PI / 2), 0, 0, 0, TOWN.dark, 'dark'), shape(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 32).rotateX(Math.PI / 2), 0, 0, 0.003, TOWN.paper, 'paper'), ...Array.from({length: 12}, (_, i) => { const a = (i / 12) * Math.PI * 2; return shape(new THREE.BoxGeometry(0.008, i % 3 ? 0.018 : 0.032, 0.004).rotateZ(-a), Math.sin(a) * 0.125, Math.cos(a) * 0.125, 0.025, TOWN.dark, 'dark') }),
       shape(new THREE.BoxGeometry(0.013, 0.075, 0.004).translate(0, 0.032, 0).rotateZ(-2.92), 0, 0, 0.028, TOWN.dark, 'dark'), shape(new THREE.BoxGeometry(0.009, 0.112, 0.004).translate(0, 0.05, 0).rotateZ(-5.24), 0, 0, 0.031, TOWN.dark, 'dark')), film.paint, 'clock', g), second = mk(built(shape(new THREE.BoxGeometry(0.004, 0.14, 0.003).translate(0, 0.045, 0), 0, 0, 0, TOWN.red, 'red')), film.paint, 'second-hand', g)
     face.position.copy(at); second.position.copy(at).add(a3.set(0, 0, 0.036))
     // the pot she stands over, and its lid; the bread that is half a loaf; her tin of thread; a string bag

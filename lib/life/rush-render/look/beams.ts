@@ -18,7 +18,7 @@ export function beamAt(u: number, s: number): number {
 }
 export const BEAM = {long: 13, wide: 7.5} as const
 
-export function createBeams(scene: THREE.Object3D, keep: Keep, cars: number, reach: number): Beams {
+export function createBeams(scene: THREE.Object3D, keep: Keep, cars: number, reach: number, /** the wash behind it: never a colour the club bans */ stop = '#ff2a18'): Beams {
   // one small picture: the light alone, black where there is none
   const W = 32, H = 64, px = new Uint8Array(W * H * 4)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -40,7 +40,7 @@ export function createBeams(scene: THREE.Object3D, keep: Keep, cars: number, rea
     lay(x, z, yaw, nose, brake, far) {
       const k = 1 - THREE.MathUtils.smoothstep(far, reach * 0.6, reach); if (k <= 0.01 || n >= cars * 2) return
       put(x, z, yaw, nose, 1, 1); im.setColorAt(n++, c.set('#ffe6d6').multiplyScalar(8 * k))
-      if (brake > 0.15 && n < cars * 2) { put(x, z, yaw + Math.PI, nose, 0.42, 0.7); im.setColorAt(n++, c.set('#ff2a18').multiplyScalar(4.5 * k * brake)) }
+      if (brake > 0.15 && n < cars * 2) { put(x, z, yaw + Math.PI, nose, 0.42, 0.7); im.setColorAt(n++, c.set(stop).multiplyScalar(4.5 * k * brake)) }
     },
     end() { im.count = n; im.visible = n > 0; if (n) { im.instanceMatrix.needsUpdate = true; im.instanceColor!.needsUpdate = true } },
   }

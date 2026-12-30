@@ -4,6 +4,7 @@
  * catches the light, a vignette. Deterministic (a seed, no dice), so a scene draws the same every frame. Sizes take
  * `u`, the scene's unit (its width / 640), so a scene drawn on a bigger canvas is the same picture.
  */
+import {CLOSE_UPS} from './plates'
 import {LOOK} from './look'
 
 export type G = CanvasRenderingContext2D
@@ -47,6 +48,13 @@ export function texture(g: G, path: string, x: number, y: number, w: number, h: 
   g.restore()
   return true
 }
+/** one of `n` pictures that stand side by side in a sheet, whole */
+export function cell(g: G, src: string, k: number, n: number, x: number, y: number, w: number, h: number): boolean {
+  if (typeof Image === 'undefined') return false
+  let im = plates.get(src); if (!im) { im = new Image(); im.decoding = 'async'; im.src = src; plates.set(src, im) }
+  if (!im.complete || !im.naturalWidth) return false
+  const cw = im.naturalWidth / n; g.drawImage(im, cw * k, 0, cw, im.naturalHeight, x, y, w, h); return true
+}
 /** a photograph with its top and its foot faded out, and the same one as a blur to lay behind it: made once each */
 const photos = new Map<number, {sharp: HTMLCanvasElement; soft: HTMLCanvasElement}>()
 function photo(src: HTMLImageElement, slot: number, w: number, h: number): {sharp: HTMLCanvasElement; soft: HTMLCanvasElement} | null {
@@ -61,7 +69,7 @@ function photo(src: HTMLImageElement, slot: number, w: number, h: number): {shar
 }
 /** Use a single local sheet, with two pixels of bleed inside each frame. */
 export function surface(g: G, slot: number, W: number, H: number): boolean {
-  const path = '/life/art/matchday.webp'
+  const path = CLOSE_UPS
   if (typeof Image === 'undefined') return false
   let src = plates.get(path)
   if (!src) {
@@ -151,12 +159,8 @@ export function wood(g: G, x: number, y: number, w: number, h: number, o: {base?
   g.restore()
 }
 /** a table top seen from above, the lamp's pool on it, darker at the edges */
-export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean; /** the scarf that lies on the photographed cloth takes this club's colour (it is red, and red is a rival's at half the clubs) */ scarf?: string} = {}): void {
+export function tabletop(g: G, W: number, H: number, o: {base?: string; lit?: string; lamp?: {x: number; y: number}; seed?: number; cloth?: boolean} = {}): void {
   if (surface(g, o.cloth ? 3 : 2, W, H)) {
-    if (o.cloth && o.scarf) for (const p of [[0, -0.6, 0.56, -0.6, 0.56, 0, 0, 0.27], [0, 0.5, 0.44, 0.96, 0.44, 1.6, 0, 1.6]] as const) {
-      g.save(); g.beginPath(); g.moveTo(-W * 0.3 + p[0], H * p[1]); g.lineTo(W * p[2], H * p[3]); g.lineTo(W * p[4], H * p[5]); g.lineTo(-W * 0.3, H * p[7]); g.closePath()
-      g.globalCompositeOperation = 'hue'; g.fillStyle = o.scarf; g.fill(); g.restore()
-    }
     return
   }
   if (o.cloth) {

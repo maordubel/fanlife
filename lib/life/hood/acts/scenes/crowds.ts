@@ -70,25 +70,41 @@ export const stepsScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) 
   if (s.t - s.lateAt < 1.4 && !fx.reduced) { g.globalAlpha = 1 - (s.t - s.lateAt) / 1.4; g.strokeStyle = ink.accent; g.lineWidth = 8; g.strokeRect(12, H * (STEPS.y0 - 0.12), W - 24, H * 0.2); g.globalAlpha = 1 }
 }}
 
-/** WHO WAS THERE: four people on the wall, then only their shapes; four photographs to put back */
+/** WHO WAS THERE: a photograph of the four of them, then one with four holes in it; four faces to put back */
 const CLUE: readonly SpriteId[] = ['f-old', 'f-mum', 'f-big', 'f-girl']
 /** the same four on their feet in the picture: nobody floats over the ground from the hip up */
 const STOOD: readonly SpriteId[] = ['s-old', 's-mum', 's-big', 's-girl']
+/**
+ * A print on the table, taken in the street of his town. Whoever is not remembered is cut out of it: the table is seen through the
+ * hole, with the white of the paper round it. (They were black men with a question mark on them, on a road that ran through his
+ * living room: owner, 29.12.2026, "designs that speak the language of our game more", rule life-close-ups-are-ours.)
+ */
 export const witnessScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Witness, club = clubOf(ink), peek = WITNESS.peekS - s.lv
-  // the room behind them, and a floor they really stand on (they stood on the front of the teacher's desk)
-  place(g, W, H, fx, 0.36, LOOK.concreteDark); pavement(g, W, H, 0.3)
-  g.fillStyle = lin(g, 0, H * 0.3, 0, H * 0.74, [[0, alpha(LOOK.night, 0.5)], [0.25, alpha(LOOK.night, 0.1)], [1, alpha(LOOK.night, 0.45)]]); g.fillRect(-20, H * 0.3, W + 40, H * 0.44)
+  const x0 = W * 0.055, y0 = H * 0.13, pw = W * 0.89, ph = H * 0.605, edge = W * 0.028, line = H * 0.3
+  wood(g, -20, -20, W + 40, H + 40, {seed: 41, base: LOOK.wood, dark: LOOK.woodDark, light: LOOK.woodLight})
+  g.fillStyle = rad(g, W * 0.5, H * 0.42, W * 0.2, W * 1.05, [[0, alpha(LOOK.night, 0)], [1, alpha(LOOK.night, 0.62)]]); g.fillRect(-20, -20, W + 40, H + 40)
+  g.save(); g.translate(W / 2, y0 + ph / 2); g.rotate(-0.008); g.translate(-W / 2, -(y0 + ph / 2))
+  shade(g, 26, 10, 0.6); paper(g, W / 2, y0 + ph / 2, pw + edge * 2, ph + edge * 2, {r: 5}); noShadow(g)
+  g.save(); g.beginPath(); g.rect(x0, y0, pw, ph); g.clip()
+  g.fillStyle = lin(g, 0, y0, 0, line, [[0, LOOK.sky], [1, LOOK.concreteHi]]); g.fillRect(x0, y0, pw, ph)
+  if (fx.stage?.print) texture(g, fx.stage.print, x0, line - pw * 0.5, pw, pw)
+  pavement(g, W, H, 0.3)
+  // twenty years in a tin: the colour has gone out of it, but not all of it
+  g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = alpha(mix(LOOK.paperDark, LOOK.woodDark, 0.45), 0.72); g.fillRect(x0, y0, pw, ph); g.restore()
+  g.fillStyle = alpha(LOOK.paper, 0.1); g.fillRect(x0, y0, pw, ph)
   for (const pl of [...s.places].sort((a, b) => a.p.y - b.p.y)) {
     const back = s.cards.some(c => c.placed && c.clue === pl.clue), slip = s.t - pl.shown < WITNESS.slipShowS
-    const seen = back || slip ? 1 : Math.max(0, Math.min(1, peek + 0.6 - s.t)), x = W * pl.p.x, y = H * (pl.p.y + 0.11), h = H * 0.235
-    foot(g, x, y - 6, W * 0.13, 0.7)
-    if (seen < 1) { sprite(g, STOOD[pl.clue]!, x, y, {h, dark: LOOK.night}); sprite(g, STOOD[pl.clue]!, x, y, {h, dark: LOOK.concreteHi, alpha: 0.18}) }
-    if (seen > 0) sprite(g, STOOD[pl.clue]!, x, y, {h, tint: back ? club : COATS[pl.clue]!, alpha: seen})
-    if (seen < 0.5) lettering(g, '?', x, H * pl.p.y - H * 0.02, W * 0.09, alpha(LOOK.paper, 0.85), W * 0.1)
+    const seen = back || slip ? 1 : Math.max(0, Math.min(1, peek + 0.6 - s.t)), x = W * pl.p.x, y = H * (pl.p.y + 0.11), h = H * 0.235, who = STOOD[pl.clue]!
+    foot(g, x, y - 6, W * 0.13, 0.55 * (0.4 + 0.6 * seen))
+    if (seen < 1) { for (const [dx, dy] of [[-5, 0], [5, 0], [0, -5], [0, 5], [-4, -4], [4, -4]] as const) sprite(g, who, x + dx, y + dy, {h, dark: LOOK.paper}); sprite(g, who, x, y, {h, dark: LOOK.woodDark}); sprite(g, who, x + 3, y + 5, {h: h * 0.985, dark: LOOK.wood, alpha: 0.75}) }
+    if (seen > 0) sprite(g, who, x, y, {h, tint: back ? club : COATS[pl.clue]!, alpha: seen})
     if (s.held !== null && !back) beacon(g, x, H * pl.p.y, W * 0.09, now, alpha(LOOK.paper, 1), fx.reduced)
   }
-  shade(g, 26, -12, 0.55); wood(g, 0, H * 0.735, W, H * 0.265, {seed: 41}); noShadow(g)
+  // the fold it was kept with, and the light on the paper
+  g.fillStyle = lin(g, x0 + pw * 0.5 - 5, 0, x0 + pw * 0.5 + 5, 0, [[0, alpha(LOOK.shadow, 0)], [0.5, alpha(LOOK.shadow, 0.22)], [0.55, alpha(LOOK.white, 0.3)], [1, alpha(LOOK.white, 0)]]); g.fillRect(x0 + pw * 0.5 - 5, y0, 10, ph)
+  g.fillStyle = lin(g, x0, y0, x0 + pw, y0 + ph, [[0, alpha(LOOK.white, 0.13)], [0.4, alpha(LOOK.white, 0)], [1, alpha(LOOK.shadow, 0.16)]]); g.fillRect(x0, y0, pw, ph)
+  g.restore(); g.restore()
   s.cards.forEach((c, i) => { if (c.placed) return; const held = s.held === i && s.at, p = held ? s.at! : {x: 0.14 + i * 0.24, y: WITNESS.cardY}; photo(g, CLUE[c.clue]!, W * p.x, H * p.y, W * (held ? 0.23 : 0.2), {rot: held ? 0 : (hash(i + 4) - 0.5) * 0.16, tint: COATS[c.clue]!, lift: held ? 1 : 0}) })
 }}
 
@@ -131,7 +147,7 @@ const WALKERS = ['w-man', 'w-mum', 'w-old', 'w-teen', 'w-big', 'w-girl'] as cons
 const walk = (who: string, t: number, k = 0) => `${who}${Math.floor((t + k) * 5.2) % 4}` as SpriteId
 export const ledgerScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Ledger, club = clubOf(ink)
-  place(g, W, H, fx, 0.35); pavement(g, W, H, 0.5)
+  place(g, W, H, fx, 0.35); pavement(g, W, H, 0.5, 0, fx.stage?.set)
   s.passers.forEach((x, k) => {
     if (x <= -0.1 || x >= 1.12) return
     const near = s.phase === 'hand' && x > 0 && x < 1, m = W * 0.27, y = H * 0.79
@@ -232,7 +248,7 @@ export const paceScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
   const s = st as unknown as Pace, club = clubOf(ink)
   if (s.phase === 'walk') {
     // the slabs come toward them with each step
-    place(g, W, H, fx, 0.4); pavement(g, W, H, 0.42, fx.reduced ? 0 : (s.pt / s.period) % 1)
+    place(g, W, H, fx, 0.4); pavement(g, W, H, 0.42, fx.reduced ? 0 : (s.pt / s.period) % 1, fx.stage?.set)
     const near = Math.round(s.pt / s.period) * s.period, e = s.pt - near, hot = Math.abs(e) <= PACE.win, ahead = near - s.pt > 0 ? near - s.pt : near + s.period - s.pt
     const beat = Math.floor((s.pt / s.period) * 2 + 0.5) % 4, dx = W * 0.41, y = H * 0.85, m = W * 0.36
     closing(g, dx + (beat < 2 ? -1 : 1) * W * 0.035, y - 8, W * 0.055, hot ? 0 : Math.min(1, ahead / s.period), hot, ink)

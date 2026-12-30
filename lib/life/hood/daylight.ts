@@ -142,6 +142,17 @@ export function lightAt(minutes: number): DayLight {
   return mix(a, b, raw * raw * (3 - 2 * raw))
 }
 
+/** the same minute with the rain on it (rain.ts): the sky closes to one grey, the sun is a pale patch behind it, windows and lamps come
+ *  on early, the road is a mirror. The hour stays the hour: at night it is only darker overhead. No yellow comes in */
+export function rainLight(l: DayLight, k: number): DayLight {
+  if (k <= 0) return l
+  const n = Math.min(1, l.night), g = (day: string, dark: string) => mixHex(day, dark, n)
+  return mix(l, {...l,
+    sky: [g('#aab3bd', '#232b3f'), g('#9ba5b1', '#1c2436'), g('#8994a2', '#171e2f'), g('#7a8695', '#121828'), g('#6e7a8a', '#0e1322'), g('#64707f', '#0b0f1c')],
+    fog: g('#9aa5b1', '#1d2538'), fogDensity: l.fogDensity * 1.45, hemiSky: g('#b4c2d2', '#5e78bc'), hemiK: l.hemiK * 1.05, sunK: l.sunK * 0.3, sunGlow: 0, stars: 0,
+    exposure: l.exposure * 0.97, glow: Math.max(l.glow, 0.45), lit: Math.max(l.lit, 0.55), wet: 1.05, env: l.env * 0.85, plate: l.plate * 0.8}, Math.min(1, k))
+}
+
 export type DayPart = 'night' | 'dawn' | 'morning' | 'midday' | 'afternoon' | 'sunset' | 'dusk' | 'evening'
 /** the name of the hour, for the HUD and the words */
 export function dayPart(minutes: number): DayPart {

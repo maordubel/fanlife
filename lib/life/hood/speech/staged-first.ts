@@ -57,7 +57,7 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.s.f02-colour.leave': [b('mate', 'chair.leave.1', {mood: 'surprised', gesture: 'open'}), b('hero', 'chair.leave.2', {}), b('mate', 'chair.leave.3', {mood: 'laugh', gesture: 'shrug'})],
 
   /* the loaf (chapter 2): straight there, straight back, and they are on the fence again */
-  'story.m.half-a-loaf.offer': [b('dad', 'loaf.1', {mood: 'warm', gesture: 'give', prop: 'coin'}), b('hero', 'loaf.2', {cut: true}), b('dad', 'loaf.3', {over: true, mood: 'neutral', gesture: 'point'}), b('dad', 'loaf.4', {as: 'whisper', mood: 'worried', gesture: 'nod'})],
+  'story.m.half-a-loaf.offer': [b('them', 'loaf.1', {mood: 'warm', gesture: 'give', prop: 'coin'}), b('hero', 'loaf.2', {cut: true}), b('them', 'loaf.3', {over: true, mood: 'neutral', gesture: 'point'}), b('them', 'loaf.4', {as: 'whisper', mood: 'worried', gesture: 'nod'})],
   'story.s.half-a-loaf.yards': [b('mate', 'loaf.yards.1', {as: 'whisper', mood: 'worried', gesture: 'point', prop: 'ball'}), b('hero', 'loaf.yards.2', {shot: 'close'}), b('mate', 'loaf.yards.3', {as: 'shout', mood: 'laugh', shot: 'two'})],
   'story.s.half-a-loaf.road': [b('mate', 'loaf.road.1', {mood: 'smile', gesture: 'point'}), b('hero', 'loaf.road.2', {shot: 'close'}), b('mate', 'loaf.road.3', {mood: 'laugh', gesture: 'shrug', shot: 'two'})],
   /* the voice on the dial (M01): the football is at the very end of the news, and then the set is Mum's */
@@ -103,7 +103,7 @@ export const FIRST_ANSWERS: Readonly<Record<string, Answer>> = {
   'story.m.m02-left-foot.a.shoot': {key: 'sp.left.a.shoot', reply: [b('mate', 'left.a.shoot.r', {mood: 'surprised', gesture: 'shrug'})]},
   'story.m.m02-left-foot.a.wall': {key: 'sp.left.a.wall', reply: [b('mate', 'left.a.wall.r', {mood: 'worried', gesture: 'nod'})]},
   'story.m.half-a-loaf.a.the-yards': {key: 'sp.loaf.a.yards'},
-  'story.m.half-a-loaf.a.the-road': {key: 'sp.loaf.a.road', reply: [b('dad', 'loaf.a.road.r', {mood: 'worried', gesture: 'shrug'})]},
+  'story.m.half-a-loaf.a.the-road': {key: 'sp.loaf.a.road', reply: [b('them', 'loaf.a.road.r', {mood: 'worried', gesture: 'shrug'})]},
 }
 
 /** what each meeting leaves open, and the chapter that answers it: the last word said → the first word of the next */

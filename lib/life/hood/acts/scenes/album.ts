@@ -17,7 +17,8 @@ import type {Fx, Ink} from '../registry'
 import {clubOf} from './ground'
 import {LOOK} from './look'
 import {boardWord} from '../board-words'
-import {texture, alpha, disc, grain, hash, lin, mix, noShadow, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
+import {drawPacket, PACKET_FACE} from '../../../packetFace'
+import {alpha, disc, grain, hash, lin, mix, noShadow, rr, shade, tabletop, TAU, verdictMark, vignette, type G} from './paint'
 
 /** one album sticker, centred at (x, y), `w` wide (5:7). `back`: its printed back (real or fake). */
 export function sticker(g: G, x: number, y: number, w: number, o: {club: string; seed: number; back?: 'real' | 'fake' | 'plain'; dim?: boolean; rot?: number; flip?: number; lift?: number}): void {
@@ -89,50 +90,15 @@ export const packetScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Packet, u = W / 640, club = clubOf(ink)
-    tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined, lamp: {x: 0.5, y: 0.35}})
+    tabletop(g, W, H, {cloth: true, lamp: {x: 0.5, y: 0.35}})
     if (!s.open) {
       // the packet: foil with the club's band, the seam dotted across its top; the flap curls back as the seam gives
-      const x0 = W * 0.2, x1 = W * 0.8, top = H * 0.25, bot = H * 0.7, seamY = H * 0.32
-      shade(g, 30 * u, 18 * u, 0.6); g.fillStyle = LOOK.foilDark; rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.fill(); noShadow(g)
-      g.fillStyle = lin(g, x0, top, x1, bot, [[0, LOOK.foil], [0.35, LOOK.foilHi], [0.5, LOOK.foil], [0.75, LOOK.foilHi], [1, LOOK.foilDark]]); rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.fill()
-      // the foil's crinkle and a sheen that moves
-      for (let k = 0; k < 18; k++) { const yy = top + hash(k) * (bot - top); g.strokeStyle = alpha(LOOK.white, 0.18); g.lineWidth = 1.5 * u; g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy + (hash(k * 3) - 0.5) * 40 * u); g.stroke() }
-      const sx = x0 + ((now * 0.25) % 1) * (x1 - x0); g.fillStyle = lin(g, sx - 60 * u, 0, sx + 60 * u, 0, [[0, alpha(LOOK.white, 0)], [0.5, alpha(LOOK.white, 0.35)], [1, alpha(LOOK.white, 0)]]); g.fillRect(Math.max(x0, sx - 60 * u), top, 120 * u, bot - top)
-      g.fillStyle = club; g.fillRect(x0, H * 0.44, x1 - x0, H * 0.12)
-      disc(g, W / 2, H * 0.5, 54 * u, LOOK.paper); disc(g, W / 2, H * 0.5, 42 * u, club); disc(g, W / 2, H * 0.5, 22 * u, LOOK.paper)
-      for (let k = 0; k < 4; k++) sticker(g, W * (0.3 + k * 0.13), H * 0.64, 70 * u, {club, seed: k, rot: (k - 1.5) * 0.08})
-      // Printed foil, knurled edges and a football roundel.
-      g.save()
-      rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.clip()
-      for (let i = 0; i < 90; i++) {
-        const x = x0 + i * (x1 - x0) / 90
-        g.fillStyle = alpha(i % 2 ? LOOK.white : LOOK.shadow, 0.28)
-        g.fillRect(x, top, 2 * u, 14 * u); g.fillRect(x, bot - 14 * u, 2 * u, 14 * u)
-      }
-      g.translate(W / 2, H * 0.5)
-      disc(g, 0, 0, 39 * u, LOOK.paper)
-      g.fillStyle = LOOK.inkDark
-      for (let j = -1; j < 5; j++) {
-        g.save()
-        if (j >= 0) { g.rotate(j * TAU / 5); g.translate(0, -30 * u) }
-        g.beginPath()
-        for (let k = 0; k < 5; k++) g.lineTo(Math.sin(k * TAU / 5) * 12 * u, -Math.cos(k * TAU / 5) * 12 * u)
-        g.fill(); g.fillRect(-u, -24 * u, u, 14 * u); g.restore()
-      }
-      g.restore()
-      g.save()
-      rr(g, x0, top, x1 - x0, bot - top, 10 * u); g.clip()
-      g.globalCompositeOperation = 'multiply'
-      // Bloomfield is Tel Aviv's: on every other club the packet's photo is the stadium he is in (stage.ts), or none
-      const shot = fx.stage && !fx.stage.hapoel ? (fx.stage.set === 'ground' ? fx.stage.plate : null) : '/life/art/bloom80Goal.webp'
-      if (shot) texture(g, shot, x0, H * 0.33, x1 - x0, H * 0.11, 0.64)
-      g.globalCompositeOperation = 'source-over'
-      g.textAlign = 'center'; g.textBaseline = 'middle'
-      g.font = headFont(Math.round(41 * u))
-      g.fillStyle = LOOK.inkDark; g.fillText('FAN LIFE', W / 2, H * 0.387, W * 0.4)
-      g.fillStyle = LOOK.white; g.fillText('FAN LIFE', W / 2 - 2 * u, H * 0.387 - 3 * u, W * 0.4)
-      g.font = headFont(Math.round(18 * u)); g.fillStyle = LOOK.paper
-      g.fillText(boardWord('hood.board.packet.football'), W * 0.304, H * 0.501, W * 0.3); g.fillText(boardWord('hood.board.packet.stickers'), W * 0.696, H * 0.501, W * 0.3)
+      const x0 = W * 0.2, x1 = W * 0.8, top = H * 0.262, bot = top + (x1 - x0) * PACKET_FACE.h / PACKET_FACE.w, seamY = H * 0.32
+      shade(g, 30 * u, 18 * u, 0.6); g.fillStyle = club; rr(g, x0, top, x1 - x0, bot - top, 6 * u); g.fill(); noShadow(g)
+      // (the very packet that was in his hand in the street)
+      g.save(); rr(g, x0, top, x1 - x0, bot - top, 6 * u); g.clip()
+      g.save(); g.translate(x0, top); g.scale((x1 - x0) / PACKET_FACE.w, (bot - top) / PACKET_FACE.h); drawPacket(g, club, boardWord('hood.board.packet.name')); g.restore()
+      for (let k = 0; k < 18; k++) { const yy = top + hash(k) * (bot - top); g.strokeStyle = alpha(LOOK.white, 0.12); g.lineWidth = 1.5 * u; g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy + (hash(k * 3) - 0.5) * 40 * u); g.stroke() }
       const shine = fx.reduced ? x0 : x0 + (s.seam || ((now * 0.32) % 1)) * (x1 - x0)
       g.fillStyle = lin(g, shine - 60 * u, top, shine + 60 * u, top + 44 * u, [[0, alpha(LOOK.paper, 0)], [0.48, alpha(LOOK.paper, 0.36)], [1, alpha(LOOK.paper, 0)]])
       g.fillRect(x0, top, x1 - x0, bot - top)

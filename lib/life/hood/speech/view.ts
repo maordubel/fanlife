@@ -29,8 +29,8 @@ export function talkView(script: string, n: TalkNode, feel: Feel, said: Said | n
 }
 
 /** a turn is told by nobody, but when the one who has a line in it stands beside him, they are in the picture as they say it */
-export const besideHim = (n: Pick<TalkNode, 'who' | 'line'>, me: {x: number; z: number}, people: readonly {id: string; x: number; z: number; gone?: boolean}[] | undefined): boolean => {
-  const p = people?.find(q => q.id === n.who); return !!p && !p.gone && Math.hypot(p.x - me.x, p.z - me.z) < 3.2 && (!!stagedBeats(n.line)?.some(b => (ALIAS[b.who] ?? b.who) === n.who || b.who === 'them') || !!HANDOVERS[n.line])
+export const besideHim = (n: Pick<TalkNode, 'who' | 'line'>, me: {x: number; z: number}, people: readonly {id: string; x: number; z: number; gone?: boolean}[] | undefined, /** the line is told of him (play.ts → ASKED_BY_HIM) */ his = false): boolean => {
+  const p = people?.find(q => q.id === n.who); return !!p && !p.gone && Math.hypot(p.x - me.x, p.z - me.z) < 3.2 && (his || !!stagedBeats(n.line)?.some(b => (ALIAS[b.who] ?? b.who) === n.who || b.who === 'them') || !!HANDOVERS[n.line])
 }
 
 /** the cutting rule: the lens goes to the face a beat asks for, and then holds it for two beats at least, so an exchange of short lines

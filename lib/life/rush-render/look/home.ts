@@ -5,6 +5,7 @@
  * No words of ours on anything; the one thing in the club's colour is the pennant over his bed.
  */
 import {READY} from '@/lib/life/hood/ready'
+import {hungCoat, hungScarf, shoe} from './hallHooks'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {doorScarfAt, LIES, type HomePlan, type Rect} from '@/lib/life/hood/places/home'
@@ -287,13 +288,14 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   /* the small things that make it somebody's home (owner, 29.11.2026: the details are what make a story whole) */
   const club = c.banned(c.skin.p) ? '#8a8f99' : c.skin.p, second = c.banned(c.skin.s) ? '#f3efe6' : c.skin.s, cream = keep(std('#efe8d8', {roughness: 0.9})), darkM = keep(std('#2a2622', {roughness: 0.7}))
   const H = R.hall, L = R.living, K = R.kitchen, B = R.room
-  // A pair of framed, dog-eared ticket stubs in the entrance.
-  const ticketInk=keep(std(club,{roughness:.89}))
-  for(const z of [H.z0+.45,H.z0+.85]){
-    const x=H.x1-.025
-    hang(put(darkM,{x0:x-.04,x1:x,z0:z-.16,z1:z+.16},y+1.39,y+1.66))
-    hang(put(cream,{x0:x-.05,x1:x-.04,z0:z-.13,z1:z+.13},y+1.42,y+1.63))
-    hang(put(ticketInk,{x0:x-.055,x1:x-.05,z0:z-.12,z1:z+.12},y+1.55,y+1.61))
+  // a pair of framed, dog-eared ticket stubs in the entrance, one over the other on the strip of wall beside the front door
+  // (one of them hung in the open doorway itself, a brown block in the air: owner, 30.12.2026)
+  const ticketInk=keep(std(club,{roughness:.89})), stubs = {x: H.x1 - .025, z: (p.door.z + 0.68 + H.z1) / 2}
+  for(const h of [1.32,1.68]){
+    const {x, z} = stubs
+    hang(put(darkM,{x0:x-.04,x1:x,z0:z-.16,z1:z+.16},y+h,y+h+.27))
+    hang(put(cream,{x0:x-.05,x1:x-.04,z0:z-.13,z1:z+.13},y+h+.03,y+h+.24))
+    hang(put(ticketInk,{x0:x-.055,x1:x-.05,z0:z-.12,z1:z+.12},y+h+.16,y+h+.22))
   }
   // Soft furnishings and everyday objects stay inside the existing furniture bounds.
   const fabric = keep(std('#917564', {roughness:.98}))
@@ -333,11 +335,15 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   }
   // the hall: a row of hooks with his scarf and Dad's coat, two pairs of shoes on a mat, the meter box by the door
   put(wood('#5e3f29'), {x0: H.x0 + 0.5, x1: H.x0 + 1.9, z0: H.z0, z1: H.z0 + 0.04}, y + 1.55, y + 1.62)
-  put(keep(std(club, {roughness: 0.9})), {x0: H.x0 + 0.62, x1: H.x0 + 0.8, z0: H.z0 + 0.03, z1: H.z0 + 0.09}, y + 0.75, y + 1.6)
-  put(keep(std(second, {roughness: 0.9})), {x0: H.x0 + 0.62, x1: H.x0 + 0.8, z0: H.z0 + 0.03, z1: H.z0 + 0.095}, y + 1.1, y + 1.25)
-  put(keep(std('#3b4250', {roughness: 0.95})), {x0: H.x0 + 1.2, x1: H.x0 + 1.75, z0: H.z0 + 0.03, z1: H.z0 + 0.14}, y + 0.55, y + 1.6)
+  // (cloth, on brass pegs: they were two flat boxes, and the door they are seen through stands open: owner, 30.12.2026)
+  const knit = keep(std('#ffffff', {roughness: 0.95, vertexColors: true, side: THREE.DoubleSide}))
+  { const peg = keep(std('#8c7a5c', {roughness: 0.35, metalness: 0.7}))
+    for (const [geo, x] of [[hungScarf(club, second), H.x0 + 0.72], [hungCoat('#4b5768'), H.x0 + 1.45]] as const) {
+      const m = new THREE.Mesh(keep(geo), knit); m.position.set(x, y + 1.6, H.z0 + 0.04); m.castShadow = !c.lite; m.receiveShadow = true; scene.add(m)
+      put(peg, {x0: x - 0.012, x1: x + 0.012, z0: H.z0 + 0.03, z1: H.z0 + 0.1}, y + 1.585, y + 1.61) } }
   put(keep(std('#6b5a48', {roughness: 0.98})), {x0: H.x1 - 1.1, x1: H.x1 - 0.2, z0: H.z1 - 0.55, z1: H.z1 - 0.05}, y, y + 0.015)
-  for (const [i, sx] of [0, 0.3, 0.52].entries()) put(i === 2 ? darkM : wood('#4a3a2c'), {x0: H.x1 - 1.0 + sx, x1: H.x1 - 0.78 + sx - (i === 2 ? 0.06 : 0), z0: H.z1 - 0.42, z1: H.z1 - 0.14}, y + 0.015, y + (i === 2 ? 0.09 : 0.11))
+  // (his shoes and Dad's, a pair each, one never quite beside the other: they were three bricks)
+  for (const [hex, len, sx] of [['#3a2c22', 0.29, 0], ['#d8d2c6', 0.2, 0.42]] as const) for (const k of [0, 1]) { const m = new THREE.Mesh(keep(shoe(hex, len)), knit); m.position.set(H.x1 - 0.98 + sx + k * 0.115, y + 0.015, H.z1 - 0.44 + k * 0.03); m.rotation.y = -Math.PI / 2 + (k ? -0.12 : 0.07); m.castShadow = !c.lite; scene.add(m) }
   hang(put(keep(std('#d8d4cb', {roughness: 0.6})), {x0: H.x1 - 0.5, x1: H.x1 - 0.14, z0: H.z1 - 0.06, z1: H.z1}, y + 1.5, y + 1.9))
   // the living room: a rug under the table, the clock, the framed team picture in the club's colours (no faces), a glass by the radio, curtains
   const rugMap=typeof document==='undefined' ? null : (()=>{
@@ -454,7 +460,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
 
   const lights: THREE.PointLight[] = [...story.lights]
   for (const id of ['living', 'kitchen', 'room'] as const) { const q = R[id], l = new THREE.PointLight('#ffc3a0', id === 'living' ? 34 : 22, 15, 1.7) /* well over his head: at the lamp's own height it burnt his hair pale */; l.position.set((q.x0 + q.x1) / 2, top + 0.6, (q.z0 + q.z1) / 2); scene.add(l); lights.push(l) }
-  const hl = new THREE.PointLight('#ffc3a0', 8, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
+  const hl = new THREE.PointLight('#ffc3a0', 6, 6, 1.7); hl.position.set((R.hall.x0 + R.hall.x1) / 2, top - 0.5, p.door.z); scene.add(hl); lights.push(hl)
   // the scarf's end caught in the door of his room (places/home.ts → doorScarfAt): a length of the club's wool hanging
   // from the jamb at a child's eye, its fringe on the boards. The first thing in the first picture.
   const doorScarf = new THREE.Group(); { const at = doorScarfAt(p), wool = keep(std(club, {roughness: 1})), band = keep(std(second, {roughness: 1}))

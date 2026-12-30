@@ -208,6 +208,6 @@ Seen and left for the scenes' own round: several close-up scenes draw English in
 ## Not done here
 
 - The three story mini-games of #853 (street football, shirt memory, bus fare) came in with the merge of main: they have their guide, coach lines and words in en/he/el here, their sets in `stage.ts`, and `STORY_MINIS` opens them at the first step where they are true.
-- The close-up sheet `public/life/art/matchday.webp` has a red-and-white scarf and a blue-shirted player on the album slot for every club; a club-neutral repaint is art work.
+- (30.12.2026) The close-up sheet with the red-and-white scarf is gone: the four pictures are taken in our own engine and carry no club (`close-ups.webp`, rule life-close-ups-are-ours).
 - Real-phone frame rate and sound by ear were not checked. The production build (`next build`) did not fit the shared machine; the browser proof ran on the dev server.
 - English drawn inside the close-up canvases (above).

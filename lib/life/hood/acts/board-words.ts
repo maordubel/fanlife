@@ -18,7 +18,7 @@ export const BOARD_WORDS: Record<string, string> = {
   // radio-dial
   'hood.board.radio.on': 'ON AIR', 'hood.board.radio.hold': 'HOLD STEADY', 'hood.board.radio.lift': 'LIFT AERIAL', 'hood.board.radio.tune': 'FINE TUNE',
   // the sticker packet (album)
-  'hood.board.packet.football': 'FOOTBALL', 'hood.board.packet.stickers': 'STICKERS',
+  'hood.board.packet.name': 'SUPER GOAL',
 }
 
 /** a board word in the player's language (English when the table has none) */

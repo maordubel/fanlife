@@ -25,6 +25,7 @@ import {placeProp} from './props'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {fridgeNotes} from '@/lib/life/paperwork'
 import {lay, pin, pinUp, type Pinned} from './housePrint'
+import {shoe} from './hallHooks'
 
 export type StoryCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean; age: number
@@ -63,12 +64,17 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
     for (const dx of [0, 1.02]) { add(new THREE.TorusGeometry(0.31, 0.018, 6, 28), dark, bx + dx, y + 0.33, bz); add(new THREE.TorusGeometry(0.29, 0.004, 4, 20), chrome, bx + dx, y + 0.33, bz) }
     const bar = (x0: number, y0: number, x1: number, y1: number) => { const len = Math.hypot(x1 - x0, y1 - y0), m = add(new THREE.CylinderGeometry(0.014, 0.014, len, 6), frame, (x0 + x1) / 2, (y0 + y1) / 2, bz); m.rotation.z = Math.atan2(x0 - x1, y1 - y0) }
     bar(bx, y + 0.33, bx + 0.42, y + 0.33); bar(bx + 0.42, y + 0.33, bx + 0.36, y + 0.82); bar(bx + 0.36, y + 0.8, bx + 0.92, y + 0.78); bar(bx + 0.42, y + 0.33, bx + 0.92, y + 0.78); bar(bx + 0.92, y + 0.78, bx + 1.02, y + 0.33); bar(bx, y + 0.33, bx + 0.36, y + 0.8)
-    put(dark, {x0: bx + 0.28, x1: bx + 0.46, z0: bz - 0.04, z1: bz + 0.04}, y + 0.84, y + 0.88)
-    put(dark, {x0: bx + 0.9, x1: bx + 0.94, z0: bz - 0.22, z1: bz + 0.22}, y + 0.9, y + 0.93)
+    // the saddle on its post, the bars on their stem with a grip at each end, the cranks and the pedals (they were two planks over the frame)
+    bar(bx + 0.36, y + 0.8, bx + 0.355, y + 0.87); bar(bx + 0.92, y + 0.78, bx + 0.9, y + 0.93)
+    { const s0 = add(new THREE.SphereGeometry(1, 16, 10), dark, bx + 0.37, y + 0.885, bz); s0.scale.set(0.13, 0.024, 0.062)
+      const across = (x: number, yy: number, len: number, r: number, z: number, m: THREE.Material) => { const o = add(new THREE.CylinderGeometry(r, r, len, 8), m, x, yy, z); o.rotation.x = Math.PI / 2 }
+      across(bx + 0.9, y + 0.935, 0.44, 0.011, bz, chrome); for (const sd of [-1, 1]) across(bx + 0.9, y + 0.935, 0.11, 0.017, bz + sd * 0.2, dark)
+      across(bx + 0.42, y + 0.33, 0.16, 0.012, bz, chrome); add(new THREE.TorusGeometry(0.085, 0.006, 5, 24), chrome, bx + 0.42, y + 0.33, bz + 0.035)
+      for (const sd of [-1, 1]) { put(chrome, {x0: bx + 0.41, x1: bx + 0.43, z0: bz + sd * 0.08 - 0.006, z1: bz + sd * 0.08 + 0.006}, y + 0.33 - (sd > 0 ? 0.16 : 0), y + 0.33 + (sd > 0 ? 0 : 0.16)); put(dark, {x0: bx + 0.37, x1: bx + 0.47, z0: bz + sd * 0.115 - 0.035, z1: bz + sd * 0.115 + 0.035}, y + 0.33 - sd * 0.16 - 0.01, y + 0.33 - sd * 0.16 + 0.012) } }
     // the umbrella in its stand and the slippers on the mat
     add(new THREE.CylinderGeometry(0.09, 0.08, 0.42, 12, 1, true), mat('#6b5848', {side: THREE.DoubleSide}), H.x1 - 0.22, y + 0.21, H.z0 + 0.2)
     add(new THREE.CylinderGeometry(0.012, 0.03, 0.8, 6), mat('#30323a'), H.x1 - 0.22, y + 0.5, H.z0 + 0.2)
-    for (const dz of [0, 0.13]) put(mat('#7a2e2a', {roughness: 0.95}), {x0: H.x1 - 1.35, x1: H.x1 - 1.08, z0: H.z1 - 0.5 + dz, z1: H.z1 - 0.4 + dz}, y + 0.015, y + 0.05)
+    { const felt = mat('#ffffff', {roughness: 0.95, vertexColors: true, side: THREE.DoubleSide}); for (const k of [0, 1]) { const o = add(shoe('#6a5a4c', 0.27, {slipper: true}), felt, H.x1 - 1.4 + k * 0.03, y + 0.012, H.z1 - 0.46 + k * 0.125); o.rotation.y = k ? 0.1 : -0.06 } }
     pieces.push('bicycle', 'umbrella', 'slippers') }
 
   /* the living room */

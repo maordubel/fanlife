@@ -12,7 +12,7 @@
  * Late arrivals (the Flow pictures, the kiln props) are picked up by a slow re-scan. Nothing here allocates per frame.
  */
 import * as THREE from 'three'
-import {lightAt, type DayLight} from '@/lib/life/hood/daylight'
+import {lightAt, rainLight, type DayLight} from '@/lib/life/hood/daylight'
 
 type Tracked = {kind: 'glow' | 'lit' | 'emis'; base: THREE.Color; k: number; day: THREE.Color; /** a wall painted at dusk: its own colour, lifted by day */ wall?: THREE.Color; /** the road and the pavement: wet at dusk, dry in the sun */ ground?: {rough: number; metal: number; col: THREE.Color}}
 type LitMaterial = THREE.Material & {color?: THREE.Color; emissive?: THREE.Color; emissiveIntensity?: number; map?: THREE.Texture | null; toneMapped: boolean}
@@ -38,7 +38,7 @@ export type DaylightCtx = {
 }
 export type Daylight = {
   /** put this minute of the day on the street (cheap; call every frame or on a change) */
-  set(minutes: number): void
+  set(minutes: number, /** how much of the rain is on it, 0 to 1 (rain.ts) */ rain?: number): void
   /** look for lit things that arrived since the last look */
   scan(): void
   /** where the sun stands from the player, for the stage to hang the key light on */
@@ -66,7 +66,7 @@ export function createDaylight(x: DaylightCtx): Daylight {
   const lampBase = x.lamps.map(l => l.intensity), gateBase = x.gate?.intensity ?? 0, fixedBase = (x.fixed ?? []).map(l => l.intensity)
   const wetBase = x.wet.map(m => ({base: Number(m.uniforms.uBase?.value ?? 0), pud: Number(m.uniforms.uPud?.value ?? 0)}))
   const sun = new THREE.Vector3(), tmp = new THREE.Color(), fogC = new THREE.Color()
-  let light = lightAt(18 * 60 + 40), last = -1, bakedAt = -1e9, bloomBase = light.bloom
+  let light = lightAt(18 * 60 + 40), last = -1, bakedAt = -1e9, wetAt = 0, bloomBase = light.bloom
 
   const track = (m: LitMaterial) => {
     if (seen.has(m) || m.userData.dayFixed || (m as unknown as THREE.ShaderMaterial).isShaderMaterial) return
@@ -118,11 +118,12 @@ export function createDaylight(x: DaylightCtx): Daylight {
   }
 
   const shade = new THREE.Color('#729dc2')
-  function set(minutes: number) {
+  function set(minutes: number, rain = 0) {
     // a quarter of a game minute is finer than the eye: skip the frames in between
-    const q = Math.round(minutes * 4) / 4
-    if (q === last) return
-    last = q; light = lightAt(q)
+    const q = Math.round(minutes * 4) / 4, wk = Math.round(rain * 20) / 20
+    if (q === last && wk === wetAt) return
+    if (Math.abs(wk - wetAt) > 0 && (wk === 1 || wk === 0)) bakedAt = -1e9
+    last = q; wetAt = wk; light = rainLight(lightAt(q), wk)
     const u = x.sky.uniforms
     ;(u.uC!.value as THREE.Color[]).forEach((c, i) => c.set(light.sky[i]!))
     ;(u.uBelow!.value as THREE.Color).set(light.fog)

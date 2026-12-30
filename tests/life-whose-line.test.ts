@@ -6,6 +6,8 @@ import {canCome} from '@/lib/life/hood/district/comes'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {acceptJob, startHood} from '@/lib/life/hood/run'
 import {MISSIONS, stepsOf} from '@/lib/life/hood/story/director'
+import {STAGED} from '@/lib/life/hood/speech/staged'
+import {FIRST_ANSWERS} from '@/lib/life/hood/speech/staged-first'
 import {byOf} from '@/lib/life/hood/story/givers'
 import {CAST_SAYS, sliceOf, toHoodJob, voiceOf} from '@/lib/life/hood/story/job'
 import {HIS_OWN_WORDS, saysIt} from '@/lib/life/hood/story/whose-line'
@@ -17,6 +19,12 @@ describe('LIFE · a line is said by whoever gave the chapter', () => {
     const m = MISSIONS.find(x => x.id === 'f08-table')!
     expect(byOf(m)).toBe('keren'); expect(saysIt(m, 'sit', m.giver)).toBe('keren')
     expect(saysIt(m, 'sit', 'dad')).toBeNull()
+  })
+  it('what a chapter opens with is said by whoever stands before him with it, never by the one it was written for (Mum sent him for bread in his father’s words and with his father’s face, 29.12.2026)', () => {
+    const wrong: string[] = []
+    for (const m of MISSIONS) if (byOf(m) !== m.giver) { for (const k of ['offer', 'again']) if (STAGED[`story.m.${m.id}.${k}`]?.some(b => b.who === m.giver)) wrong.push(`${m.id}.${k}`)
+      for (const a of m.approaches) if (FIRST_ANSWERS[`story.m.${m.id}.a.${a.id}`]?.reply?.some(b => b.who === m.giver)) wrong.push(`${m.id}/${a.id}`) }
+    expect(wrong).toEqual([])
   })
   it('the lines kept for the other man name ways that exist and are his', () => {
     for (const k of HIS_OWN_WORDS) { const [id, way] = k.split('/') as [string, string], m = MISSIONS.find(x => x.id === id); expect(m, k).toBeTruthy()

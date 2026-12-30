@@ -14,7 +14,7 @@ export const END_ROWS: Readonly<Record<string, EndRow>> = {
   /* childhood */
   'open-radio': {who: 'dad', at: 'near', does: 'say', then: 'ear', lens: 'face', his: ['smile', 'proud'], mood: ['smile', 'warm'], hero: 'up', thing: ['aerial', 'h']},
   'open-wall': {who: 'mate', at: 'near', does: 'say', then: 'point', lens: 'out', his: ['smile', 'laugh'], mood: ['smile', 'laugh'], thing: ['ball', 'h'], crowd: ['boy', 3, 'main'], cue: 'swell'},
-  'half-a-loaf': {told: true, who: 'dad', at: 'near', does: 'hold', then: 'lamp', lens: 'over', his: ['neutral', 'laugh'], mood: ['neutral', 'smile'], thing: ['loaf', 'o']},
+  'half-a-loaf': {told: true, who: 'dad', at: 'near', does: 'hold', then: 'lamp', lens: 'over', his: ['neutral', 'laugh'], mood: ['neutral', 'smile'], thing: ['slice', 'o']},
   'm01-frequency': {told: true, who: 'mum', at: 'near', does: 'hold', then: 'ear', lens: 'off', his: ['surprised', 'smile'], mood: ['neutral', 'smile'], thing: ['radio', 'o']},
   'm02-left-foot': {who: 'mate', at: 'near', does: 'say', then: 'point', lens: 'out', his: ['smile', 'proud'], mood: ['laugh', 'smile'], thing: ['ball', 'h'], crowd: ['pal', 3, 'come'], cue: 'swell'},
   'old-photo': {who: 'dad', at: 'near', does: 'say', then: 'offer', lens: 'into', his: ['smile', 'warm'], mood: ['warm', 'smile'], thing: ['photo', 'o']},
