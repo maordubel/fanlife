@@ -105,8 +105,10 @@ export function dressThresholds(c: {
     { const l = new THREE.Mesh(box, m.frame); l.scale.set(0.12, 0.08, d.w + 0.14); l.position.set(0, H + 0.04, 0); g.add(l); if (d.own) posts.push(l) }
     { const mt = new THREE.Mesh(box, mat); mt.scale.set(0.45, 0.018, Math.min(1.4, d.w * 0.62)); mt.position.set(0.5, 0.009, 0); g.add(mt) }
     const lampG = lampGlass.clone() as THREE.MeshBasicMaterial; keep(lampG)
-    { const lb = new THREE.Mesh(box, lampBody); lb.scale.set(0.07, 0.05, 0.2); lb.position.set(0.1, H + 0.2, 0); g.add(lb)
-      const lg = new THREE.Mesh(box, lampG); lg.scale.set(0.08, 0.055, 0.15); lg.position.set(0.12, H + 0.15, 0); g.add(lg) }
+    // (on the face of the lintel, under its own cap: it hung in the air in front of the wall as a dark block. The house has a
+    //  lamp in its canopy and wants no second one: owner, 30.12.2026)
+    if (d.id !== 'home') { const lb = new THREE.Mesh(box, lampBody); lb.scale.set(0.055, 0.016, 0.22); lb.position.set(0.086, H + 0.072, 0); g.add(lb)
+      const lg = new THREE.Mesh(box, lampG); lg.scale.set(0.034, 0.044, 0.18); lg.position.set(0.076, H + 0.042, 0); g.add(lg) }
     // the way-out patch LIGHTS the floor it lies on (floor × (1 + light)): added on top it washed the boards out to a white haze
     const poolM = glowMat('#ffc6a0'), spillM = glowMat('#dfe9f2')
     spillM.blending = THREE.CustomBlending; spillM.blendSrc = THREE.DstColorFactor; spillM.blendDst = THREE.OneFactor; spillM.premultipliedAlpha = true

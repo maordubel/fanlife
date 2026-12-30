@@ -150,7 +150,6 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
 
 /** the ball of the other game: orange, its seams dark */
 const HOOP: Form = {geo: () => paintedParts([[new THREE.IcosahedronGeometry(0.118, 3), '#b9582c'], ...[0, 1, 2].map(i => { const t = new THREE.TorusGeometry(0.1175, 0.0028, 6, 36); return [i === 1 ? t.rotateX(Math.PI / 2) : i === 2 ? t.rotateY(Math.PI / 2) : t, '#2b1f1a'] as const })]), half: 0.1}
-/** half a loaf, its cut end white */
 /** a note folded in two, and what is in it is not seen */
 const SLIP: Form = {geo: () => paintedParts([[box(0.1, 0.062, 0.003).translate(0, 0.031, 0).rotateX(0.16).translate(0, -0.031, 0), '#f4efe2'], [box(0.1, 0.06, 0.003).translate(0, 0.03, 0).rotateX(-0.16).translate(0, -0.031, 0), '#e6dfcd']]), half: 0.045}
 /** a sticker of the album, the size the packet's own is */
@@ -169,11 +168,29 @@ const PHONE: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.072, 0.14
 const CAMERA: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.142, 0.07, 0.042), '#25272a'], [new THREE.BoxGeometry(0.142, 0.017, 0.043).translate(0, 0.043, 0), '#a9adb0'], [new THREE.BoxGeometry(0.046, 0.026, 0.036).translate(0, 0.062, 0), '#a9adb0'], [new THREE.BoxGeometry(0.026, 0.013, 0.002).translate(0, 0.063, 0.019), '#3f4a52'], [new THREE.CylinderGeometry(0.034, 0.037, 0.05, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.044), '#1b1d20'], [new THREE.CylinderGeometry(0.031, 0.031, 0.004, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.069), '#8d9296'], [new THREE.CylinderGeometry(0.024, 0.024, 0.003, 24).rotateX(Math.PI / 2).translate(0, -0.002, 0.0715), '#33454f'], [new THREE.CylinderGeometry(0.0085, 0.0085, 0.012, 14).translate(0.049, 0.056, 0), '#7b7f82'], [new THREE.TorusGeometry(0.076, 0.0036, 6, 22, Math.PI).rotateZ(Math.PI).translate(0, 0.026, -0.012), '#4a3527']]), half: 0.066, rough: 0.55}
 /** a few sheets, one not quite on the other, with grey lines that are read as writing and are not words */
 const PAPERS: Form = {geo: () => paintedParts([[new THREE.BoxGeometry(0.21, 0.297, 0.0014).rotateZ(-0.05).translate(0.006, -0.004, -0.003), '#d9d2c2'], [new THREE.BoxGeometry(0.21, 0.297, 0.0014).rotateZ(0.03).translate(-0.003, 0.002, -0.0012), '#e6e0d2'], [new THREE.BoxGeometry(0.21, 0.297, 0.0014), '#f3eee2'], [new THREE.BoxGeometry(0.1, 0.012, 0.0012).translate(-0.035, 0.115, 0.001), '#5d5a55'], ...[0.082, 0.064, 0.046, 0.028, 0.0, -0.018, -0.036, -0.054, -0.082].map((y, i) => [new THREE.BoxGeometry(i % 4 === 3 ? 0.1 : 0.164, 0.0052, 0.0012).translate(i % 4 === 3 ? -0.032 : 0, y, 0.001), '#a39d92'] as const), [new THREE.BoxGeometry(0.052, 0.004, 0.0012).rotateZ(0.12).translate(0.05, -0.118, 0.001), '#4b5563']]), half: 0.1, rough: 1}
-/** half of one: the round end with its cuts, and where the knife went through it, white right up to the crust (it was a whole small loaf with a coin on its end, 30.12.2026) */
-const LOAF: Form = {geo: () => { const lie = (g: THREE.BufferGeometry, x: number) => g.rotateZ(Math.PI / 2).scale(1, 0.84, 1).translate(x, 0, 0)
-  return paintedParts([[lie(new THREE.CylinderGeometry(0.056, 0.053, 0.1, 22), -0.018), '#a8703c'], [lie(new THREE.SphereGeometry(0.053, 20, 12), 0.031), '#a8703c'], [lie(new THREE.CylinderGeometry(0.0545, 0.0545, 0.003, 22), -0.0685), '#8a5629'], [lie(new THREE.CylinderGeometry(0.0485, 0.0485, 0.003, 22), -0.0702), '#f3ead6'],
-    ...[[-0.022, 0.012, 0.013], [0.018, -0.02, 0.009], [-0.004, -0.008, 0.007], [0.03, 0.018, 0.007]].map(([z, y, r]) => [new THREE.CylinderGeometry(r!, r!, 0.0006, 10).rotateZ(Math.PI / 2).translate(-0.0719, y!, z!), '#dccdb0'] as const),
-    ...[-0.034, 0.002, 0.036].map(x => [new THREE.BoxGeometry(0.007, 0.009, 0.056).rotateY(0.5).translate(x, 0.043, 0), '#d8b27c'] as const)]) }, half: 0.1}
+/** half of one: baked on its tray, so flat below and domed above, dark on top and pale at its foot; three cuts of the baker's
+ *  knife that opened in the oven, flour in them; and where it was halved, the crumb with its holes right up to the crust (a
+ *  smooth tube of one brown before: a block in his arms, 30.12.2026) */
+const loafGeo = (): G => {
+  const X0 = -0.07, X1 = 0.092, nx = 44, na = 40, dark = new THREE.Color('#74431f'), side = new THREE.Color('#a8764a'), foot = new THREE.Color('#c9a980'), open = new THREE.Color('#e3cda6'), flour = new THREE.Color('#efe6d4'), crumb = new THREE.Color('#f2e8d3'), hole = new THREE.Color('#cdb792'), rim = new THREE.Color('#8a5a33')
+  const pos: number[] = [], col: number[] = [], idx: number[] = [], c = new THREE.Color(), step = (k: number) => { const q = Math.min(1, Math.max(0, k)); return q * q * (3 - 2 * q) }
+  const lump = (x: number, a: number) => 0.5 * Math.sin(x * 90 + a * 3) + 0.3 * Math.sin(a * 7 - x * 60) + 0.2 * Math.sin(x * 210 + a * 11)
+  const at = (t: number, a: number, r = 1): [number, number, number, number] => { const x = X0 + (X1 - X0) * t, k = (t - 0.5) / 0.5, end = k > 0 ? Math.pow(Math.max(0, 1 - Math.pow(k, 2.6)), 0.46) : 1, up = Math.sin(a), z = Math.cos(a)
+    // the baker's cuts, slantwise over the top
+    let cut = 0; for (const m of [-0.034, 0.006, 0.046]) cut = Math.max(cut, 1 - Math.min(1, Math.abs(x - m - z * 0.016) / 0.0088)); cut = step(cut) * step((up - 0.42) / 0.3) * step(end * 1.6 - 0.5)
+    const y = (up > 0 ? up * 0.056 : Math.max(-0.027, up * 0.044)) * end, w = z * 0.06 * end * (up < 0 ? 1 : 1 - 0.08 * up), grow = 1 + 0.012 * lump(x, a) - 0.085 * cut + 0.045 * step(cut * 2.2) * (1 - cut)
+    return [x, y * grow * r, w * grow * r, cut] }
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= na; j++) { const a = j / na * Math.PI * 2, [x, y, z, cut] = at(i / nx, a); pos.push(x, y, z)
+    c.copy(side).lerp(dark, step((Math.sin(a) - 0.05) / 0.75)).lerp(foot, step((-Math.sin(a) - 0.1) / 0.45)).lerp(flour, 0.16 * step(lump(x * 1.7, a * 1.3) * 1.6)).lerp(open, cut * 0.92).multiplyScalar(1 + 0.07 * lump(x, a)); col.push(c.r, c.g, c.b) }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < na; j++) { const a = i * (na + 1) + j, b = a + na + 1; idx.push(a, b, a + 1, b, b + 1, a + 1) }
+  // where the knife went through: rings of crumb, the crust a thin line round it
+  const b0 = pos.length / 3, nr = 12
+  for (let k = 0; k <= nr; k++) for (let j = 0; j <= na; j++) { const r = k / nr, a = j / na * Math.PI * 2, [x, y, z] = at(0, a, r), h = Math.sin(z * 310 + y * 140) * Math.sin(y * 290 - z * 90) * Math.sin(z * 120 + y * 210 + 1)
+    pos.push(x - 0.0006 + (h > 0.34 && r < 0.9 ? 0.003 : 0), y, z); c.copy(crumb).lerp(hole, h > 0.34 ? 0.75 : Math.max(0, h) * 0.5).lerp(rim, step((r - 0.88) / 0.08)); col.push(c.r, c.g, c.b) }
+  for (let k = 0; k < nr; k++) for (let j = 0; j < na; j++) { const a = b0 + k * (na + 1) + j, b = a + na + 1; idx.push(a, b, a + 1, b, b + 1, a + 1) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g
+}
+export const LOAF: Form = {geo: loafGeo, half: 0.1, rough: 0.92}
 /** a sheet two arms wide, hung from two hands: theirs (nobody's colours, what it said crossed out), ours, a flag, a scarf held open */
 type Sheet = 'loot' | 'banner' | 'shout' | 'shout-odd'
 const isPrinted = (k: string): k is Sheet => k === 'loot' || k === 'banner' || k === 'shout' || k === 'shout-odd'

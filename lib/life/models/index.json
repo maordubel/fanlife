@@ -11019,6 +11019,7 @@
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/scenes.ts",
     "lib/life/rush-render/look/things.ts",
+    "lib/life/rush-render/look/thresholds.ts",
     "lib/life/rush-render/stage.ts",
     "lib/life/rush/archive.ts",
     "lib/life/rush/spec.ts",

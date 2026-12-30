@@ -878,7 +878,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       cab: new THREE.InstancedMesh(cabG, keep(std(cityCar ? '#354b61' : '#151821', {roughness: 0.1, metalness: cityCar ? 0.6 : 0.7})), nCars),
       wheel: new THREE.InstancedMesh(wheelG, keep(std('#111216')), nCars * 4),
       head: new THREE.InstancedMesh(keep(new THREE.SphereGeometry(0.12, 8, 6)), keep(new THREE.MeshBasicMaterial({color: C('#fff3e4').multiplyScalar(night ? 5 : 1.4), toneMapped: false})), nCars * 2),
-      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: C(bannedColour('#ff3a2a', skin) ? '#ff9a3a' : '#ff1a10').multiplyScalar(night ? 1.8 : 1.1), toneMapped: false})), nCars * 2),
+      tail: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: (bannedColour('#ff3a2a', skin) ? C('#ff9f8a') /* (rose and never brighter than itself: amber lit up was plain yellow) */ : C('#ff1a10').multiplyScalar(night ? 1.8 : 1.1)), toneMapped: false})), nCars * 2),
       bar: new THREE.InstancedMesh(box, keep(new THREE.MeshBasicMaterial({color: '#ffffff', toneMapped: false})), nCars * 2),
     }
     level.cars.forEach((c, i) => { carColour[i] = C(c.police ? '#e9ecf2' : carPaint[c.colour % carPaint.length]!) })
@@ -888,7 +888,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     for (const m of Object.values(cars)) { m.castShadow = !lite; m.frustumCulled = false; scene.add(m) }
   }
   /** what its headlamps and its brake lamps lay on the road after dark */
-  const beams = nCars && cityCar ? createBeams(scene, keep, Math.min(nCars, lite ? 24 : 48), lite ? 80 : 120) : null
+  const beams = nCars && cityCar ? createBeams(scene, keep, Math.min(nCars, lite ? 24 : 48), lite ? 80 : 120, bannedColour('#ff3a2a', skin) ? '#ff9f8a' : undefined) : null
   const carObj = new THREE.Object3D(), partObj = new THREE.Object3D()
   /* Only the cars that can be seen are drawn, packed into the first slots (life-street-weight rule 1: an instance scaled to
      nothing still costs every triangle). The traffic is a few hundred cars over the whole district; past the haze or behind
