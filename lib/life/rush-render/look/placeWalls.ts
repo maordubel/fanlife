@@ -13,7 +13,7 @@ export const STRIP = {w: 3, h: 3.2} as const
 export type Room = {wall: string; low: string; trim: string; light: string}
 export const ROOM: Readonly<Record<Exclude<VenueId, 'park'>, Room>> = {
   cafe: {wall: '#e6d6bd', low: '#6a4431', trim: '#432b20', light: '#ffd9b4'},
-  workshop: {wall: '#a85f4b', low: '#7c4334', trim: '#3c3431', light: '#fff3ea'},
+  workshop: {wall: '#a85f4b', low: '#7c4334', trim: '#3c3431', light: '#fff0e2'},
   ticket: {wall: '#ece4d4', low: '#4d7f7a', trim: '#2f4a49', light: '#e6f2f2'},
   office: {wall: '#7a5238', low: '#5b3b29', trim: '#3a251a', light: '#ffdcb8'},
   media: {wall: '#3c4a60', low: '#262f3e', trim: '#171c26', light: '#ffe6cc'},
@@ -78,7 +78,7 @@ export function paintFloor(g: G, id: string, ink: Ink): void {
   // the cement tile of the old houses: a star in every four, terracotta and the sea
   else if (id === 'adult_home') { const q = m / 4, A = '#a4573f', B = ink.gr ? '#4e7280' : '#5d7f78', C = '#e9dfce'; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { g.save(); g.translate((a + 0.5) * q, (b + 0.5) * q); g.scale(a % 2 ? -q / 2 : q / 2, b % 2 ? -q / 2 : q / 2); fill(g, C, -1, -1, 2, 2); poly(g, B, [[1, 1], [0.1, 1], [0.45, 0.45], [1, 0.1]]); poly(g, A, [[-1, -1], [0, -1], [-0.35, -0.35], [-1, 0]]); g.strokeStyle = B; g.lineWidth = 0.09; g.beginPath(); g.arc(-1, -1, 1.45, 0, Math.PI / 2); g.stroke(); disc(g, A, 0.62, -0.62, 0.17); disc(g, A, -0.62, 0.62, 0.17); g.restore(); g.strokeStyle = '#8c8377'; g.lineWidth = 0.003; g.strokeRect(a * q, b * q, q, q) } }
   // tiles the colour of honey bread, a different oven every row: ground stone in them, dark joints
-  else if (id === 'flat_average') { const q = m / 8; fill(g, '#7a5836', 0, 0, m, m); for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) { const c = mix(['#b57f4c', '#a97344', '#bd8853', '#a26c3f'][Math.floor(r() * 4)]!, r() < 0.5 ? '#000000' : '#ffffff', r() * 0.08), u = a * q + 0.003, v = b * q + 0.003, s = q - 0.006; fill(g, c, u, v, s, s); for (let k = 0; k < 46; k++) fill(g, ['#8a5a34', '#d3a878', '#6f4a2f', '#c4966a'][k % 4]!, u + r() * (s - 0.012), v + r() * (s - 0.012), 0.004 + r() * 0.009, 0.004 + r() * 0.007) } }
+  else if (id === 'flat_average') { const q = m / 8; fill(g, '#7a5836', 0, 0, m, m); for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) { const c = mix(['#b57f4c', '#a97344', '#b98257', '#a26c3f'][Math.floor(r() * 4)]!, r() < 0.5 ? '#000000' : '#ffffff', r() * 0.07), u = a * q + 0.003, v = b * q + 0.003, s = q - 0.006; fill(g, c, u, v, s, s); for (let k = 0; k < 46; k++) fill(g, ['#8a5a34', '#d3a878', '#6f4a2f', '#c49a78'][k % 4]!, u + r() * (s - 0.012), v + r() * (s - 0.012), 0.004 + r() * 0.009, 0.004 + r() * 0.007) } }
   // herringbone, stained the red-brown of old waxed oak: blocks of 45 by 9, laid at half a right angle, and the tile closes on itself
   else if (id === 'flat_luxury') { const B = 0.09, n = 5, tone = ['#5f3423', '#6a3b28', '#552e20', '#733f2b', '#633625']; fill(g, '#361a12', 0, 0, m, m); g.save(); g.beginPath(); g.rect(0, 0, m, m); g.clip(); g.rotate(-Math.PI / 4)
     const block = (x: number, y: number, w: number, h: number, k: number) => { const t = 0.0022; fill(g, tone[k % 5]!, x * B + t, y * B + t, w * B - 2 * t, h * B - 2 * t); g.globalAlpha = 0.2; for (let e = 1; e < 6; e++) { const c = (e * 3 + k) % 4 ? '#2c130c' : '#a8684a'; if (w > h) fill(g, c, x * B + t, (y + e / 6) * B, w * B - 2 * t, 0.003); else fill(g, c, (x + e / 6) * B, y * B + t, 0.003, h * B - 2 * t) } g.globalAlpha = 1 }
