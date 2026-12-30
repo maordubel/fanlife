@@ -25,6 +25,17 @@ describe('LIFE · the city kit\'s pictures', () => {
     let asked = 0; setCityPack(async () => { asked++; if (asked === 1) throw new Error('line'); return pack() as never })
     await kit().k.finish(); await kit().k.finish(); await kit().k.finish(); expect(asked).toBe(2)
   })
+  it('a wall he has left lets go of its pieces, and stands the same when he comes back', async () => {
+    const geo = new THREE.BoxGeometry(1, 1, 1)
+    setCityPack(async () => ({...pack(), level: () => ({kit: geo})}) as never)
+    const {k, parent} = kit(); await k.finish()
+    const seen = () => { const c = k.counts(), rows: string[] = []; parent.traverse(o => { const m = o as THREE.InstancedMesh; if (m.isInstancedMesh && m.name !== 'city-shade') for (let i = 0; i < m.count; i++) rows.push(m.name + [...m.instanceMatrix.array.slice(i * 16, i * 16 + 16)].join()) }); return {c, rows: rows.sort()} }
+    k.update({x: 6, z: 5}); const first = seen(); expect(first.rows.length).toBeGreaterThan(3); expect(first.c.pieces).toBeGreaterThan(3)
+    k.update({x: 6, z: 400}); const away = seen(); expect(away.rows).toEqual([]); expect(away.c.pieces).toBe(first.c.pieces)
+    k.update({x: 6, z: 5}); expect(seen()).toEqual(first)
+    // what is kept for a wall far away is how to lay it, not the pieces themselves
+    expect(readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8')).toMatch(/s\.puts = null; s\.box = \[\]/)
+  })
   it('nothing waits for the ground\'s picture to say how it repeats: on a phone it comes later', () => {
     const g = globalThis as unknown as Record<string, unknown>, was = g.matchMedia
     try { g.matchMedia = () => ({matches: true}); const m = new THREE.MeshStandardMaterial(); cityGround(m, 'pave', {lite: true, unit: 1, times: [10, 12], keep: v => v}); expect(m.map).toBeNull(); expect(m.customProgramCacheKey()).toContain('pave') } finally { g.matchMedia = was }
