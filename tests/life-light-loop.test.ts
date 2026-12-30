@@ -65,14 +65,20 @@ describe('a computer opens like a phone does', () => {
   })
   it('in his own street the picture never stands still for somebody or something new: it steps in when it is ready (30.12.2026)', () => {
     expect(s).toMatch(/if \(quiet\) newcomers\(\); else/)
-    const f = s.slice(s.indexOf('const newcomers ='), s.indexOf('const settled = new WeakSet')); expect(f).toContain('PORTION.bytes'); expect(f).toContain('compileSafe(r, cam, scene)'); expect(f).not.toContain('layNow')
+    const f = s.slice(s.indexOf('const newcomers ='), s.indexOf('const settled = new WeakSet')); expect(f).toContain('PORTION.bytes'); expect(f).toContain('wornPrograms(r) : compileSafe(r, cam, scene)'); expect(f).not.toContain('layNow')
     // whoever stepped out of a picture is back right after it
-    expect(s).toMatch(/for \(const \[o, m\] of stepped\) o\.layers\.mask = m\n/)
+    // (the last one out is the first one back: stepped out twice, he gets his own layers again and not none)
+    expect(s).toMatch(/composer\.render\(\); const b[^\n]+\n\s+stepBack\(\)\n/); expect(s).toMatch(/stepBack = \(\) => \{ for \(let i = stepped\.length; i--;\)/)
+  })
+  it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
+    expect(s).toMatch(/if \(picCap && warmOn && !warming && !resting\) lastLook\(\)\n\s+\{ const a = performance\.now\(\); composer\.render\(\)/)
+    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); return }')
+    // (and the picture that ends a laying is one as well)
+    expect(s).toMatch(/i < 8 && lastLook\(\); i\+\+\) \{ stepBack\(\); await pause\(\)/)
   })
   it('a phone builds what is in reach first, on an empty card, and waits for the card only when something new was built (30.12.2026)', () => {
-    const w = s.slice(s.indexOf('const warmUp = async')); expect(w.indexOf('spreadCompile(null, k => onProgress?.(0.5 * k), 5, 0, Infinity, true)')).toBeGreaterThan(0)
-    expect(w.indexOf('spreadCompile(null, k =>')).toBeLessThan(w.indexOf('upload(uniq[i]!)'))
-    expect(s).toMatch(/if \(built\(\) === had\) \{[^\n]+await nextFrame\(\); continue \}/)
+    const w = s.slice(s.indexOf('const warmUp = async')); expect(w.indexOf('await firstPrograms(k => onProgress?.(0.5 * k)')).toBeGreaterThan(0)
+    expect(w.indexOf('await firstPrograms(')).toBeLessThan(w.indexOf('upload(uniq[i]!)'))
     expect(readFileSync('lib/life/rush-render/birthLive.ts', 'utf8')).toMatch(/if \(built\(\) === had\) \{ await d\.frame\(\); continue \}/)
   })
 })

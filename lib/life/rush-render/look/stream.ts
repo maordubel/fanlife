@@ -88,7 +88,7 @@ export function oneSource(t: THREE.Texture): void {
 /** texels for each pixel of the glass: at one the card already reads its smaller copy; three leaves room for a thing whose picture runs round it */
 export const SURE = 3
 /** the ceiling of the pictures on the card */
-export const CARD = {phone: 190 * 1048576, /** a phone that fell, or one with little memory */ tight: 120 * 1048576, /** a computer; one that does not say what it has, or has little */ desk: 900 * 1048576, deskSmall: 450 * 1048576} as const
+export const CARD = {/** under the gate's 190 by a frame's worth: what arrives in the middle of a film goes up before anything else has made room for it (192, 30.12.2026) */ phone: 172 * 1048576, /** a phone that fell, or one with little memory */ tight: 120 * 1048576, /** a computer; one that does not say what it has, or has little */ desk: 900 * 1048576, deskSmall: 450 * 1048576} as const
 /** the ceiling for this device. `memory`: what the browser says it has, in gigabytes (Chrome and Samsung say, at most 8; Safari never does) */
 export const ceilingFor = (phone: boolean, hurt: boolean, memory?: number): number => phone ? (hurt || (memory !== undefined && memory <= 3) ? CARD.tight : CARD.phone) : hurt || (memory !== undefined && memory <= 4) ? CARD.deskSmall : CARD.desk
 /** when a place asks for more than the ceiling, what is farther than this (m) is asked at the sharpness it would have were it as

@@ -190,6 +190,22 @@ function bringLook(row: LookRow, hi: boolean): Promise<CharAsset> {
 }
 
 const HI_BODIES = new Map<string, Promise<CharAsset>>()
+/**
+ * A look nobody wears any more leaves the phone's memory (owner, 30.12.2026: "many characters come only in the 2010s, a pity
+ * they should take memory in 1994"; rule life-only-what-is-due). Its file is still in the browser's own store: worn again, it
+ * is read again. `worn`: the looks somebody still has on. The plain bodies everybody shares stay.
+ */
+export function dropLooks(worn: ReadonlySet<string>): string[] {
+  const out: string[] = []
+  for (const [cache, tail] of [[CHARS, ''], [HI_BODIES, '-hi'], [LODS, '-lod1']] as const) for (const [id, p] of cache as Map<string, Promise<CharAsset>>) {
+    if (!id.startsWith('look-') || worn.has(id)) continue
+    cache.delete(id as never); out.push(id + tail)
+    p.then(a => a.scene.traverse(o => { (o as THREE.Mesh).geometry?.dispose() }), () => undefined)
+  }
+  for (const k of LOOKS_IN.keys()) if (!worn.has(k.slice(0, k.indexOf('|')))) LOOKS_IN.delete(k)
+  for (const id of READY.keys()) if (id.startsWith('look-') && !worn.has(id)) READY.delete(id)
+  return out
+}
 function loadBody(id: CastId | LookAsset, lod: boolean, look?: LookRow, hi = false): Promise<CharAsset> {
   const cache = lod ? LODS : hi ? HI_BODIES : CHARS
   let p = cache.get(id)
@@ -259,7 +275,7 @@ function refetch(id: CastId): void {
 }
 export function preloadHumans(lite: boolean, hero: CastId = 'boy', win: {first?: number; second?: number} = {}): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false)
-  const need: CastId[] = hero === 'father' ? ['father'] : [hero, 'father'], rest = (lite ? CAST_LITE : CAST).filter(c => !need.includes(c))
+  const need: CastId[] = hero === 'father' ? ['father'] : [hero, 'father'], rest = (lite ? [] : CAST).filter(c => !need.includes(c)) // (a phone reads a body when somebody who wears it is about to come: human.ts DUE)
   let round = false
   const load = (id: string, fresh: boolean) => { if (fresh && !round) { round = true; refetchShared() } if (fresh) refetch(id as CastId); return loadChar(id as CastId) }
   return bootBodies(need, {load, ready: id => READY.has(id), wait: ms => new Promise(r => window.setTimeout(r, ms)), ...win}).then(ok => {

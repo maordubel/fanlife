@@ -33,7 +33,7 @@ export function weigh(g: THREE.BufferGeometry): number {
   const met = new Set<unknown>()
   // (the moves of a face are sent beside its shape, all seventy of them: a head is four million bytes and was counted as sixty thousand, so
   // whole people were "nothing" to every portion, 29.12.2026)
-  for (const a of [...Object.values(g.attributes), ...Object.values(g.morphAttributes).flat()]) { const arr = ((a as unknown as THREE.InterleavedBufferAttribute).data ?? a).array as ArrayBufferView | undefined; if (arr && !met.has(arr)) { met.add(arr); n += arr.byteLength } }
+  for (const a of [...Object.values(g.attributes), ...Object.values(g.morphAttributes).flat()]) { const arr = ((a as unknown as {packed?: Uint16Array}).packed ?? ((a as unknown as THREE.InterleavedBufferAttribute).data ?? a).array) as ArrayBufferView | undefined; if (arr && !met.has(arr)) { met.add(arr); n += arr.byteLength } }
   return n
 }
 /** cuts a list into portions, in its own order; one heavy thing is a portion by itself. Pure */
@@ -72,7 +72,7 @@ export function layIn(d: LayDeps): LayIn {
   const gone = (e: {target: THREE.BufferGeometry}) => { sent.delete(e.target) }
   const mark = (g: THREE.BufferGeometry) => { sent.add(g); if (!heard.has(g)) { heard.add(g); g.addEventListener('dispose', gone as never) } }
   const lens = () => { d.cam.updateMatrixWorld(); frustum.setFromProjectionMatrix(pv.multiplyMatrices(d.cam.projectionMatrix, d.cam.matrixWorldInverse)) }
-  const each = (f: (o: Drawn) => void) => d.scene.traverseVisible(o => { const m = o as Drawn; if (m.geometry && m.material && m.layers.test(d.cam.layers)) f(m) })
+  const each = (f: (o: Drawn) => void) => d.scene.traverseVisible(o => { const m = o as Drawn; if (m.geometry && m.material && (m.material as THREE.Material).visible !== false && m.layers.test(d.cam.layers)) f(m) })
   /** a row of things brings, besides its shape, where each of them stands */
   const row = (o: Drawn) => { const im = o as unknown as THREE.InstancedMesh; return im.isInstancedMesh ? im.instanceMatrix.array.byteLength + (im.instanceColor?.array.byteLength ?? 0) : 0 }
   const seen = (o: Drawn) => !o.frustumCulled || frustum.intersectsObject(o)

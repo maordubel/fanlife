@@ -16,7 +16,7 @@ import {layIn, PORTION} from './look/layIn'
 import {asked, pictureStream} from './look/stream'
 
 /** the most the film's pictures may hold on the card, in bytes */
-export const FILM_CARD = {phone: 96 * 1048576, /** a phone that fell before */ tight: 64 * 1048576, desk: 150 * 1048576} as const
+export const FILM_CARD = {phone: 86 * 1048576, /** a phone that fell before */ tight: 64 * 1048576, desk: 150 * 1048576} as const
 /** programs made in one breath */
 const PROGRAMS = 5
 
@@ -26,6 +26,7 @@ export type BirthLiveDeps = {
   /** the glass, in drawn pixels */ size: () => {w: number; h: number}
   /** the card has finished what it was sent */ pause: () => Promise<void>; frame: () => Promise<void>
   /** what the street wears as well: never taken off the card from here */ shared: () => ReadonlySet<THREE.Texture>
+  /** the materials the street wears: they keep their programs */ worn: () => ReadonlySet<THREE.Material>
 }
 export type BirthLive = {
   /** everything of it is on the card; false: it was stopped */ lay(stop: () => boolean): Promise<boolean>
@@ -49,9 +50,11 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
   const texturesOf = (root: THREE.Object3D, to = new Set<THREE.Texture>()) => { const ts: THREE.Texture[] = []; root.traverse(o => { for (const m of matsOf(o)) d.pictures(m, ts) }); for (const t of ts) if (!lent(t)) to.add(t); return to }
   let gone = false
   /** a few materials at a time, each for the way its thing is drawn, and the next only when the card has made these */
+  /** what any shot really shows: a body carries a hat and glasses it never puts on, and each was a program beside the street's */
+  const shownOnce = new Set<THREE.Object3D>()
   const programs = async (stop: () => boolean) => {
     const list: THREE.Object3D[] = [], met = new Set<string>()
-    film.scene.traverse(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return
+    film.scene.traverse(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !shownOnce.has(o)) return
       const how = [(o as THREE.SkinnedMesh).isSkinnedMesh, (o as THREE.InstancedMesh).isInstancedMesh, !!(o as THREE.InstancedMesh).instanceColor, o.receiveShadow, Object.keys(m.geometry.attributes).join(), !!m.morphTargetInfluences?.length].join('|')
       let fresh = false; for (const x of matsOf(o)) { const k = x.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } } if (fresh) list.push(o) })
     // (counted in programs, not in things: most of the set needs nothing new, and the card was waited for all the same)
@@ -71,12 +74,17 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
   const mine = (f: () => void) => { const clear = r.autoClear, exp = r.toneMappingExposure, was = r.getRenderTarget(); r.autoClear = true; r.shadowMap.needsUpdate = true
     try { f() } finally { r.setRenderTarget(was); r.autoClear = clear; r.toneMappingExposure = exp } }
   const drop = (ts: Iterable<THREE.Texture>) => { const keep = d.shared(); for (const t of ts) if (!keep.has(t)) { t.dispose(); stream.off(t) } }
+  /** what these wear gives its programs back, unless the street or a set that stays wears it too (rule life-only-what-is-due) */
+  const undress = (gs: readonly THREE.Object3D[]) => {
+    const going = new Set(gs), worn = new Set<THREE.Material>(), off = new Set<THREE.Material>(), street = d.worn()
+    const walk = (o: THREE.Object3D, out: boolean) => { const g = out || going.has(o); for (const m of matsOf(o)) (g ? off : worn).add(m); for (const c of o.children) walk(c, g) }
+    walk(film.scene, false); for (const m of off) if (!worn.has(m) && !street.has(m)) m.dispose() }
   return {
     async lay(halt) {
       const stop = () => gone || halt(), aspect = fit()
       await film.whole; if (stop()) return false
       // the whole film is looked through once, so every picture is asked for at the largest it is ever seen
-      for (const s of TOLD) for (const k of [0.02, 0.5, 0.97]) { if (stop()) return false; film.frame(birthStart(s.id) + s.dur * k, 0.05, aspect); film.scene.updateMatrixWorld(true); cold.look(performance.now() / 1000); await d.frame() }
+      for (const s of TOLD) for (const k of [0.02, 0.25, 0.5, 0.75, 0.97]) { if (stop()) return false; film.frame(birthStart(s.id) + s.dur * k, 0.05, aspect); film.scene.updateMatrixWorld(true); film.scene.traverseVisible(o => { shownOnce.add(o) }); cold.look(performance.now() / 1000); await d.frame() }
       stream.plan(performance.now() / 1000)
       let sent = 0
       for (const t of seen) { if (stop()) return false; const w = stream.due(t); if (!w) continue; if (sent && sent + w > PORTION.bytes) { await d.pause(); sent = 0 } try { stream.put(t) } catch { /* at first use */ } sent += w }
@@ -91,8 +99,9 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
       const stay = new Set(shots.flatMap(s => film.setsOf(s))), out2: THREE.Object3D[] = film.sets().filter(g => !stay.has(g)), kept = new Set<THREE.Texture>(), shapes = new Set<THREE.BufferGeometry>()
       for (const g of stay) { texturesOf(g, kept); g.traverse(o => { const x = (o as THREE.Mesh).geometry; if (x) shapes.add(x) }) }
       for (const g of out2) { drop([...texturesOf(g)].filter(t => !kept.has(t))); g.traverse(o => { const x = (o as THREE.Mesh).geometry; if (x && !shapes.has(x)) x.dispose() }) }
+      undress(out2)
     },
     mb: () => Math.round(stream.bytes() / 1048576),
-    dispose() { if (gone) return; gone = true; drop(texturesOf(film.scene)); film.scene.traverse(o => { (o as THREE.Mesh).geometry?.dispose() }); film.dispose(); target.dispose(); out.dispose() },
+    dispose() { if (gone) return; gone = true; undress([film.scene]); drop(texturesOf(film.scene)); film.scene.traverse(o => { (o as THREE.Mesh).geometry?.dispose() }); film.dispose(); target.dispose(); out.dispose() },
   }
 }

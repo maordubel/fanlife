@@ -1,3 +1,4 @@
+import type {DueFiles} from './due'
 import {seatsRound} from './seatsRound'
 import * as THREE from 'three'
 import {createField, loadModel, modelOf, studioMaterial, type Field, type Item} from './field'
@@ -51,15 +52,18 @@ export type StreetThings = {
 }
 const hash = (x: number, z: number, k = 0) => Math.abs(Math.sin(x * 12.9898 + z * 78.233 + k * 37.719) * 43758.5453) % 1
 
-export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: number | null; town: FleetTown; banned: (hex: string) => boolean; /** the club's scarf: its two colours */ scarf?: {a: string; b: string}; budget?: number; gone?: () => boolean}, keep: <T extends {dispose(): void}>(x: T) => T): StreetThings {
-  const field = createField({name: 'things', lite: o.lite, budget: o.budget ?? (o.lite ? 42_000 : 170_000), reach: o.lite ? [7, 24, 66] : [16, 48, 150], shade: !o.lite, contact: true}, keep)
+/** metres a phone sees a thing from, by how tall it is (field.ts `far`): a pole down the street, a cat by the wall */
+const farOf = (id: string): number => id === 'pole' ? 3 : id === 'set-market' ? 1.8 : id === 'bus-stop-old' ? 2.5 : /^dumpster/.test(id) ? 1.5 : 1
+const REACH = {lite: [7, 24, 66], desk: [16, 48, 150]} as const
+export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: number | null; town: FleetTown; banned: (hex: string) => boolean; /** the club's scarf: its two colours */ scarf?: {a: string; b: string}; budget?: number; gone?: () => boolean; /** when each kind is read (look/due.ts); without it, at once */ due?: DueFiles}, keep: <T extends {dispose(): void}>(x: T) => T): StreetThings {
+  const field = createField({name: 'things', lite: o.lite, budget: o.budget ?? (o.lite ? 42_000 : 170_000), reach: o.lite ? REACH.lite : REACH.desk, shade: !o.lite, contact: true}, keep)
   o.parent.add(field.group)
   const asked = new Map<string, Promise<boolean>>()
   const bring = (id: string) => { let p = asked.get(id); if (!p) { p = loadModel(STUDIO[id]?.path ?? 'street/' + id).then(raw => { if (!raw || o.gone?.()) return false
     seatsRound(id, raw.lods)
     const mat = keep(studioMaterial(raw.source, {second: id === 'scarves' ? o.scarf?.b : undefined})); if (STUDIO[id]?.two) mat.side = THREE.DoubleSide
     // what is tall is seen from farther down the street than a cat
-    field.add({...modelOf(id, raw, mat), far: id === 'pole' ? 3 : id === 'set-market' ? 1.8 : id === 'bus-stop-old' ? 2.5 : /^dumpster/.test(id) ? 1.5 : 1}); return true }); asked.set(id, p) } return p }
+    field.add({...modelOf(id, raw, mat), far: farOf(id)}); return true }); asked.set(id, p) } return p }
   const paint = (id: string, sp: Spot) => { if (id === 'scarves' && o.scarf) return new THREE.Color(o.scarf.a)
     const l = STUDIO[id]?.paints; if (!l?.length) return undefined
     const hex = l[Math.floor(hash(sp.x, sp.z, 5) * l.length)]!; return new THREE.Color(o.banned(hex) ? '#8a8f99' : hex) }
@@ -70,12 +74,13 @@ export function createThings(o: {parent: THREE.Object3D; lite: boolean; year: nu
       // no plain box stands in for a thing while its model is on the way: the place is kept (it is solid), the picture waits.
       // Only where a model never came does the drawn one show, so nobody walks into something he cannot see
       const kept = replaces.map(r => r.layers.mask); for (const r of replaces) r.layers.mask = 0
+      if (o.due) await new Promise<void>(go => o.due!.when(spots, REACH.lite[2] * Math.max(...kinds.map(farOf)), go))
       if (!(await Promise.all(kinds.map(bring))).every(Boolean) || o.gone?.()) { replaces.forEach((r, i) => { r.layers.mask = kept[i]! }); return false }
       field.put(spots.map((sp): Item => { const kind = kinds[Math.floor(hash(sp.x, sp.z) * kinds.length)]!; return {kind, x: sp.x, y: sp.y, z: sp.z, ry: sp.ry, s: sp.s, when: sp.when, colour: paint(kind, sp)} }))
       for (const r of replaces) r.removeFromParent()
       return true
     },
     settled: () => Promise.allSettled([...asked.values()]),
-    update(cam) { field.update(cam) },
+    update(cam) { o.due?.look({x: cam.matrixWorld.elements[12]!, z: cam.matrixWorld.elements[14]!}); field.update(cam) },
   }
 }

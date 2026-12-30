@@ -23,7 +23,7 @@ type Info = {cells: number; pieces: Record<string, {w: number; h: number; cell: 
 type Level = {kit?: THREE.BufferGeometry; leaf?: THREE.BufferGeometry}
 type V = {x: number; z: number}
 /** a wall as the packer sees it: its pieces, and where its four corners lie in the far mesh */
-type Stood = {w: FrontWall; puts: Put[]; vert: number; state: -2 | -1 | 0 | 1; box: Float32Array[]; hollow?: Hollow}
+type Stood = {w: FrontWall; puts: Put[]; /** works its pieces out again, the same ones */ again: () => Put[]; n: number; vert: number; state: -2 | -1 | 0 | 1; box: Float32Array[]; hollow?: Hollow}
 /** a house he can walk into: while he is in it its own front is not drawn (the indoor lens stands where the wall is) */
 export type Hollow = {x0: number; x1: number; z0: number; z1: number}
 export type CityKit = {
@@ -278,16 +278,17 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
   // these live in the shader's own uniforms: whoever cuts, frees or restores the street's pictures asks for them here
   const pictures = () => [...new Set(Object.values(u).map(v => v.value).filter((v): v is THREE.Texture => !!(v as THREE.Texture | null)?.isTexture))]; kitMat.userData.pictures = farMat.userData.pictures = pictures
   // the far wall: position, normal, colours, the bays' grid
-  const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}, columns: number[][] = []
+  const far = {pos: [] as number[], nor: [] as number[], wall: [] as number[], paint: [] as number[], grid: [] as number[], uv: [] as number[], idx: [] as number[]}; let columns = 0
   const plan: {start: number; puts: Put[]; fl: number}[] = []
   const coats: {x: number; z: number; wall: string}[] = []
   let farMesh: THREE.Mesh | null = null, hide: THREE.BufferAttribute | null = null, pack: Pack | null = null, leafMat: THREE.MeshStandardMaterial | null = null, railMat: THREE.MeshStandardMaterial | null = null, at: V | null = null, gone = false
+  let farTris = 0; const NONE: never[] = []
   const runs = new Map<string, Run>(), tally = {near: 0, mid: 0}
   let boxes: THREE.InstancedMesh | null = null, within: Hollow | null = null
   const wallQuad = (w: FrontWall, puts: Put[]) => {
-    const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns.length
+    const n = baysOf(w.L), fl = storeysOf(w.h), one = puts[0]!, sheet = sheetOf(puts.find(p => p.cell) ?? one), [r, g, b] = rgb(one.wall), [pr, pg, pb] = rgb(one.paint), top = 0.8 * w.h / (fl * STOREY), v = far.pos.length / 3, start = columns
     const ry = Math.atan2(w.nx, w.nz), tx = Math.cos(ry), tz = -Math.sin(ry), fwd = (w.e.x - w.a.x) * tx + (w.e.z - w.a.z) * tz >= 0, A = fwd ? w.a : w.e, E = fwd ? w.e : w.a
-    for (let i = 0; i < n; i++) columns.push([])
+    columns += n
     for (const [q, gx] of [[A, 0], [E, n], [E, n], [A, 0]] as const) { const hi = far.pos.length / 3 - v > 1; far.pos.push(q.x, (w.y0 ?? 0) + (hi ? w.h + top : 0), q.z); far.nor.push(w.nx, 0, w.nz); far.wall.push(r, g, b, one.wear); far.paint.push(pr, pg, pb, one.lit); far.grid.push(gx, hi ? fl + 0.8 / STOREY : 0, start, fl); far.uv.push(sheet.u + gx * BAY, sheet.v + (hi ? fl * STOREY + 0.8 : 0)) }
     far.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); plan.push({start, puts, fl}); return v
   }
@@ -301,8 +302,8 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       if (c && coat.wall) coats.push({...c, wall: coat.wall})
       for (const w of walls) {
         if (!fitsKit(w)) continue
-        const puts = clearOf(frontPieces(w, {town: x.town, year: x.year, ...coat, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}), x.folk); if (!puts.length) continue
-        first ??= puts[0]; took.push(w); stood.push({w, puts, vert: wallQuad(w, puts), state: -1, box: [], hollow})
+        const how = {town: x.town, year: x.year, ...coat, ...o, ...(first ? {wall: first.wall, paint: first.paint, wear: first.wear} : {})}, again = () => clearOf(frontPieces(w, how), x.folk), puts = again(); if (!puts.length) continue
+        first ??= puts[0]; took.push(w); stood.push({w, puts, again, n: puts.length, vert: wallQuad(w, puts), state: -1, box: [], hollow})
       }
       if (roof) for (const p of roofPieces(roof, x.town, x.year)) loose.push({p, m: matrixOf(p)})
     },
@@ -312,7 +313,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         const g = x.keep(new THREE.BufferGeometry()), f = (k: string, a: number[], s: number) => g.setAttribute(k, new THREE.Float32BufferAttribute(a, s))
         f('position', far.pos, 3); f('normal', far.nor, 3); f('aWall', far.wall, 4); f('aPaint', far.paint, 4); f('aGrid', far.grid, 4); f('aUv', far.uv, 2)
         hide = new THREE.BufferAttribute(new Uint8Array(far.pos.length / 3), 1); hide.setUsage(THREE.DynamicDrawUsage); g.setAttribute('aHide', hide); g.setIndex(far.idx); g.computeBoundingSphere()
-        farMesh = new THREE.Mesh(g, farMat); farMesh.name = 'district-buildings'; farMesh.receiveShadow = true; farMesh.userData.cityFar = true; G.add(farMesh)
+        farMesh = new THREE.Mesh(g, farMat); farMesh.name = 'district-buildings'; farMesh.receiveShadow = true; farMesh.userData.cityFar = true; G.add(farMesh); farTris = far.idx.length / 3; for (const l of Object.values(far)) l.length = 0
       }
       let got = await loadPack(x.lite)
       // a street without its windows is asked for again, twice: a phone's line drops a file now and then
@@ -320,11 +321,14 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
       if (!got || gone) return
       if (x.send) { await x.send([...Object.values(got.tex), got.leaf]); if (gone) return }
       pack = got
-      const rows = Math.ceil(columns.length / 1024) * 16, data = new Uint8Array(1024 * Math.max(16, rows)).fill(255 - 128)
+      const rows = Math.ceil(columns / 1024) * 16, data = new Uint8Array(1024 * Math.max(16, rows)).fill(255 - 128)
       for (const {start, puts, fl} of plan) for (const p of puts) if (p.cell) {
         const [b, f] = p.cell, c = pack.info.pieces[p.m], row = planRow(f, fl); if (!c || c.cell < 0 || (f < fl && f > 14)) continue
         const wide = c.w > 5; for (let h = 0; h < (wide ? 2 : 1); h++) { const col = start + b + h, at = (Math.floor(col / 1024) * 16 + row) * 1024 + col % 1024, id = farCell(p.m, c.cell + (p.flip && wide ? 1 - h : h), data[at]!, pack.info.pieces); data[at] = id + (p.flip ? 128 : 0) }
       }
+      // two hundred thousand pieces were held for the whole town, for the few walls whose windows he can make out (30.12.2026): the far
+      // picture has them now, and a wall works out its own again when he comes near it
+      plan.length = 0; for (const s of stood) if (s.state < 0) { s.puts = NONE; s.box = NONE }
       const pt = x.keep(new THREE.DataTexture(data, 1024, data.length / 1024, THREE.RedFormat)); pt.minFilter = pt.magFilter = THREE.NearestFilter; pt.unpackAlignment = 1; pt.needsUpdate = true
       for (const [k, t] of Object.entries(pack.tex)) if (u[k]) u[k]!.value = t
       u.kPlan!.value = pt; u.kReady!.value = 1
@@ -355,8 +359,8 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         const {a, e, nx, nz, L} = s.w, t = Math.max(0, Math.min(1, ((eye.x - a.x) * (e.x - a.x) + (eye.z - a.z) * (e.z - a.z)) / (L * L))), d = Math.hypot(a.x + (e.x - a.x) * t - eye.x, a.z + (e.z - a.z) * t - eye.z)
         const front = (eye.x - a.x) * nx + (eye.z - a.z) * nz > -4, state = s.hollow && s.hollow === within ? -2 : !front || d > R.mid ? -1 : d < R.near ? 0 : 1
         if (state !== s.state && hide) { s.state = state; const v = state === -1 ? 0 : 1; for (let i = 0; i < 4; i++) hide.setX(s.vert + i, v); flip = true }
-        if (state < 0) continue
-        if (!s.box.length) s.box = s.puts.map(matrixOf)
+        if (state < 0) { if (s.box.length) { s.puts = NONE; s.box = NONE } continue }
+        if (!s.box.length) { if (!s.puts.length) s.puts = s.again(); s.box = s.puts.map(matrixOf) }
         s.puts.forEach((p, i) => {
           // the storeys over the second are light even beside him: they are ten metres from his eye
           const l = state === 0 && Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, p.y - 1.6)) < R.near ? 0 : 1; if (l === 1 && (p.m === 'd_cable' || d > R.mid * 0.6 && p.m.startsWith('d_'))) return // (a wire thinner than a pixel is a row of flickering dashes: only beside him)
@@ -372,7 +376,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
         boxes.count = n; boxes.instanceMatrix.needsUpdate = true
       }
     },
-    counts() { let draws = farMesh ? 1 : 0, triangles = far.idx.length / 3; for (const r of runs.values()) if (r.n) { draws++; triangles += r.n * (r.mesh.geometry.index!.count / 3) } return {walls: stood.length, pieces: stood.reduce((n, s) => n + s.puts.length, loose.length), near: tally.near, mid: tally.mid, draws, triangles} },
+    counts() { let draws = farMesh ? 1 : 0, triangles = farTris; for (const r of runs.values()) if (r.n) { draws++; triangles += r.n * (r.mesh.geometry.index!.count / 3) } return {walls: stood.length, pieces: stood.reduce((n, s) => n + s.n, loose.length), near: tally.near, mid: tally.mid, draws, triangles} },
   }
   x.keep({dispose() { gone = true; for (const r of runs.values()) r.mesh.dispose(); boxes?.dispose() }})
   return api
