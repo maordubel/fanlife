@@ -44,8 +44,8 @@ const HAND: Readonly<Record<string, string>> = {
   'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-new-gate-monday/own-it': 'three-yeses', 'the-end-monday/own-it': 'three-yeses keepsake-give', 'the-promise/both-halves': 'keepsake-give',
   // the cloth and the paper
   'stp-low-window/far-holder': 'banner-crew', 'stp-low-window/grips': 'banner-crew', 'r-abroad-s4/the-banner': 'tifo-mosaic cuff-roll',
-  // (what is played with the thing that was sent for: the cloth goes up, the ink goes through)
-  'r-ter-s1/the-cloth': 'banner-crew', 'r-ter-s2/the-cans': 'print-room', 'r-ter-s3/roll-it': 'banner-crew',
+  // (what is played with the thing that was sent for: the cloth goes up)
+  'r-ter-s1/the-cloth': 'banner-crew', 'r-ter-s3/roll-it': 'banner-crew',
   'r-ter-s2/ask-the-team': 'tifo-mosaic banner-crew', 'stp-ink-runs/skip-letter': 'tifo-mosaic chalk-goal', 'stp-black-card/fold': 'tifo-mosaic chalk-goal',
   'stp-black-card/cut': 'tifo-mosaic print-room', 'stp-next-hands/let-him': 'banner-crew ticket-desk', 
   'kit-dry-top/the-hamper': 'shirt-rescue drawer-pull', 'fanzine-letter/the-page': 'fanzine-deadline print-room', 'the-room/the-letter': 'fanzine-deadline print-room',
