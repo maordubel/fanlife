@@ -1,3 +1,4 @@
+import {still} from './painted'
 import * as T from 'three'
 import type {StandPlan} from '@/lib/life/hood/places/stand'
 import {cutWay} from './cutWay'
@@ -127,7 +128,7 @@ function rowPicture(seated: boolean, ours: readonly string[], theirs: string): T
     g.fillStyle = paint(face, 0.92); g.beginPath(); g.ellipse(cx, hy, head * 0.86, head * 1.12, 0, 0, 7); g.fill()
     g.fillStyle = pick(hair); g.beginPath(); g.ellipse(cx, hy - head * 0.42, head * 0.96, head * 0.82, 0, Math.PI, 0); g.fill(); if (r() < 0.12) { g.fillStyle = paint(ours[0]!, 0.9); g.beginPath(); g.ellipse(cx, hy - head * 0.5, head, head * 0.72, 0, Math.PI, 0); g.fill() }
   }
-  const t = new T.CanvasTexture(el); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 4; return t
+  const t = still(new T.CanvasTexture(el)); t.colorSpace = T.SRGBColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = 4; return t
 }
 
 /** what the drawn street ground leaves standing when the model arrives: the painted kerb, the site's hoarding of 2016–2018 */

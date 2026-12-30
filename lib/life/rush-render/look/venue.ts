@@ -5,6 +5,7 @@
  * inside (the one lens looks in). The squares out of doors (the quiet square, the training pitch) have a low fence and
  * a gap for a gate, grass or stone underfoot, the pitch its white lines. Plain boxes are ONE instanced mesh.
  */
+import {still} from './painted'
 import {headFont} from '../../type'
 import * as THREE from 'three'
 import {onSlate} from '@/lib/life/hood/slate'
@@ -81,12 +82,12 @@ function roomGlow(): THREE.CanvasTexture {
   const g = c.getContext('2d')!, v = g.createLinearGradient(0, 0, 0, 64); v.addColorStop(0, '#ffffff'); v.addColorStop(0.35, '#b9b9b9'); v.addColorStop(1, '#4c4c4c'); g.fillStyle = v; g.fillRect(0, 0, 128, 64)
   for (const [x, a] of [[34, 0.75], [96, 0.6]] as const) { const r = g.createRadialGradient(x, 10, 1, x, 10, 30); r.addColorStop(0, `rgba(255,255,255,${a})`); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 64) }
   g.fillStyle = 'rgba(0,0,0,.28)'; for (const [x, w, h] of [[8, 14, 26], [52, 22, 16], [104, 12, 30]] as const) g.fillRect(x, 64 - h, w, h)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t
+  const t = still(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t
 }
 function plateTexture(n: number): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = 96; c.height = 64; const g = c.getContext('2d')!
   g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, 96, 64); g.fillStyle = '#23406b'; g.fillRect(4, 4, 88, 56); g.fillStyle = '#f2f0ea'; g.font = headFont(44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 48, 34)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+  const t = still(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 
 export function dressVenue(c: VenueCtx): VenueDress {

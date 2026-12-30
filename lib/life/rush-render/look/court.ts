@@ -6,6 +6,7 @@
  * boards on it, benches, a tap, a bin; and the three invented blocks stand only where no real town does. Boxes are ONE
  * instanced mesh; the fence with the nets is one cut-out sheet.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
@@ -40,7 +41,7 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x
 
   /* the ground: one painted picture, the asphalt with its wear, patches and cracks, the old hoop lines gone pale and the game's lines over them */
   const W = L.x1 - L.x0, D = L.z1 - L.z0 + 0.1, y = 0.062
-  { const map = keep(new THREE.CanvasTexture(groundPicture(p, c.lite ? 48 : 80, club, rnd))); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = c.lite ? 4 : 8
+  { const map = still(keep(new THREE.CanvasTexture(groundPicture(p, c.lite ? 48 : 80, club, rnd)))); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = c.lite ? 4 : 8
     const side = keep(std('#4b4e55', {roughness: 0.96})), top = keep(std('#ffffff', {map, roughness: 0.95}))
     const slab = new THREE.Mesh(box, side); slab.scale.set(W, 0.12, D); slab.position.set((L.x0 + L.x1) / 2, 0, (L.z0 + L.z1) / 2 - 0.05); scene.add(slab)
     const face = new THREE.Mesh(keep(new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2)), top); face.position.set((L.x0 + L.x1) / 2, y, (L.z0 + L.z1) / 2 - 0.05); face.receiveShadow = true; scene.add(face) }
@@ -139,7 +140,7 @@ function clothPicture(): THREE.CanvasTexture {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d')!; g.lineCap = 'round'
   g.strokeStyle = '#a7adb2'; g.lineWidth = 2; g.beginPath(); for (let i = -8; i <= 16; i++) { g.moveTo(i * 16, 0); g.lineTo(i * 16 + 128, 128); g.moveTo(i * 16, 0); g.lineTo(i * 16 - 128, 128) } g.save(); g.clip(new Path2D('M0 0H128V128H0Z')); g.stroke(); g.restore()
   g.strokeStyle = '#eeebe2'; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 8; i++) { g.moveTo(128 + i * 16, 0); g.lineTo(128 + i * 16, 128); g.moveTo(128, i * 16); g.lineTo(256, i * 16) } g.stroke()
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t
+  const t = still(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t
 }
 /** the court's floor from above, `k` pixels to a metre */
 function groundPicture(p: CourtPlan, k: number, club: string, rnd: () => number): HTMLCanvasElement {

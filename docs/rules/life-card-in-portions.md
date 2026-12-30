@@ -20,6 +20,12 @@ The owner: "I still can't play and the game crashes on my iPhone!" and then: "Ma
 11. **A phone that fell once holds less from that second on**, not only at its next opening (`stream.hold`, `cold.tighten`): what is far gives first, what he stands beside keeps all of its own.
 12. **A place he leaves is given back in the dark of the night turn** (`stage.tidy`), before the next place comes.
 
+13. **After a fall the card gets time, and less than it fell under** (`rush-render/look/calm.ts`). After a second fall within half a minute nothing is sent until it is over: Safari's engine closes the page at the third (WebKit r269703). The gate takes the card twice (`hapoel-card-twice`).
+14. **A canvas painted once is put down when its picture is on the card** (`look/painted.ts`, `still`). On a phone a canvas lives in the same graphics process.
+15. **The loading asks for less than the street**: its pictures rise to their full sharpness when the street has stood for a while (`LOADING`, `RISE_MS`).
+
+**30.12.2026 (reports 20261230120352 and 20261230120725).** The live version lost the card at the end of the loading and again a quarter of a second after the street showed, on the light rungs too, and then the page was closed. What the engine does at the third fall was not known to us, so the street was sent again at once, whole. What was not known either is where in the loading it fell: a fall now writes down its step, its programs and its megabytes.
+
 **28.12.2026, the same afternoon (report 20261228140648).** The first repair held the opening, and the page closed six minutes later, as a night went by. Three gaps: the portions counted shapes and not pictures, only a lens that jumped was asked, and a card that had fallen went on being filled to the full ceiling. Rules 3 and 10 to 12 close them; the gate plays a night turn, and its limits went down.
 
 What the gate cannot know: the memory of a real iPhone and its heat. It proves the amounts, not the phone; the live version's own reports (rule 8) are the second half.

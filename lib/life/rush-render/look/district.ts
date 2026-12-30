@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {still} from './painted'
 import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
@@ -243,7 +244,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
   // the plates carry the film's warm grade; on the ground under daylight it reads as wood, so it is drawn back towards stone
-  const plate = (url: string) => { const t = new THREE.Texture(); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d')!; g.filter = 'saturate(28%) brightness(1.08) contrast(1.05)'; g.drawImage(im, 0, 0); t.image = c; t.needsUpdate = true }; im.src = url; return t }
+  const plate = (url: string) => { const t = still(new THREE.Texture()); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d')!; g.filter = 'saturate(28%) brightness(1.08) contrast(1.05)'; g.drawImage(im, 0, 0); t.image = c; t.needsUpdate = true }; im.src = url; return t }
   const tex = (name: string, metres: number, unit: number) => { const t = keep(name.startsWith('worker:') ? plate(`/life/art/${name.slice(7)}.webp`) : loader.load(`/life/city/tex/${name}.webp`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(unit / metres, unit / metres); return t }
   if (G.userData.pilotSurfaces) {
     x.roadMat.metalness = 0
@@ -1423,7 +1424,7 @@ function streetPlates(x: DistrictCtx, G: THREE.Group, d: District, labels: Label
       idx.push(base,base+1,base+2,base,base+2,base+3)
     }
   })
-  const map=x.keep(new THREE.CanvasTexture(canvas))
+  const map=still(x.keep(new THREE.CanvasTexture(canvas)))
   map.colorSpace=THREE.SRGBColorSpace
   map.anisotropy=2
   const mesh=new THREE.Mesh(x.keep(geo(pos,uv,idx)),x.keep(new THREE.MeshBasicMaterial({map,toneMapped:false})))
@@ -1447,7 +1448,7 @@ function dressMarkings(x: DistrictCtx, G: THREE.Group, d: District) {
    word anywhere (town.ts' rule): posters and covers are colour and shape. ───────────── */
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, keep: DistrictCtx['keep']) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
-  const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+  const t = still(keep(new THREE.CanvasTexture(c))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 function dressSmiles(x: DistrictCtx, G: THREE.Group, d: District): (t: number, player: V | undefined, step: number) => void {
   const {keep, lite} = x, route = d.route ?? []

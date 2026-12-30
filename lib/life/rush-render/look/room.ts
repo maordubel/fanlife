@@ -7,6 +7,7 @@
  * over the bed's head, the scarf over the bed's foot, the shirt on the cupboard, the stubs on the wall by the bed. The
  * club's two colours come through the colour policy; the only letters are his own name. No face, no fact.
  */
+import {still} from './painted'
 import {headFont} from '../../type'
 import * as THREE from 'three'
 import type {HomePlan} from '@/lib/life/hood/places/home'
@@ -20,7 +21,7 @@ export type RoomCtx = {parent: THREE.Object3D; plan: HomePlan; club: string; sec
 const canvas = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture | null => {
   if (typeof document === 'undefined') return null
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); if (!g) return null
-  draw(g); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+  draw(g); const t = still(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 
 /** his name, in a child's capitals: cream on the club's colour, a stripe of the second colour under it */

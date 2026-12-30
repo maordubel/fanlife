@@ -5,6 +5,7 @@
  * Everything stands on the walls or over his head, so the way he walks is as wide as it was. One batch for the iron, one
  * for the concrete, one small sheet for the plate and the leaves' numbers.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import {headFont} from '../../type'
 
@@ -50,7 +51,7 @@ export function dressGate(o: {scene: THREE.Scene; wallZ: number; halfW: number; 
   g.fillStyle = o.paint; g.fillRect(0, 0, 256, 256)
   for (let i = 0; i < 70; i++) { const x = r() * 256, h = 40 + r() * 200, w = 1 + r() * 5, a = g.createLinearGradient(0, 0, 0, h); a.addColorStop(0, `rgba(30,10,8,${0.1 + r() * 0.16})`); a.addColorStop(1, 'rgba(30,10,8,0)'); g.fillStyle = a; g.fillRect(x, 0, w, h) }
   for (let i = 0; i < 60; i++) { const y = 256 - r() * r() * 120; g.fillStyle = r() < 0.5 ? 'rgba(96,52,34,.8)' : 'rgba(150,140,130,.45)'; g.beginPath(); g.ellipse(r() * 256, y, 1 + r() * 6, 1 + r() * 4, r() * 3, 0, 7); g.fill() }
-  const skin = o.keep(new THREE.CanvasTexture(cv)); skin.colorSpace = THREE.SRGBColorSpace; skin.anisotropy = 4
+  const skin = still(o.keep(new THREE.CanvasTexture(cv))); skin.colorSpace = THREE.SRGBColorSpace; skin.anisotropy = 4
   for (const b of frame) out.push(o.concrete(b)); lay(leaves, o.keep(o.std('#ffffff', {map: skin, roughness: 0.6, metalness: 0.15})), 'gate-leaves')
   lay(iron, o.keep(o.std('#2b2a2c', {roughness: 0.55, metalness: 0.45})), 'gate-iron')
   // the enamel plate on the lintel
@@ -58,7 +59,7 @@ export function dressGate(o: {scene: THREE.Scene; wallZ: number; halfW: number; 
   p.fillStyle = '#efece4'; p.fillRect(0, 0, 512, 128); p.strokeStyle = o.paint; p.lineWidth = 9; p.strokeRect(9, 9, 494, 110)
   p.fillStyle = o.paint; p.font = headFont(88); p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText(o.plate, 256, 69, 460)
   for (const [x, y] of [[24, 24], [488, 24], [24, 104], [488, 104]] as const) { p.fillStyle = '#7d5a48'; p.beginPath(); p.arc(x, y, 4, 0, 7); p.fill() }
-  const map = o.keep(new THREE.CanvasTexture(pc)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
+  const map = still(o.keep(new THREE.CanvasTexture(pc))); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8
   const m = new THREE.Mesh(o.keep(new THREE.PlaneGeometry(1.9, 0.475)), o.keep(o.std('#ffffff', {map, roughness: 0.45}))); m.position.set(0, 3.62, o.wallZ + 0.14 + 0.235); m.name = 'gate-plate'; o.scene.add(m); out.push(m)
   return out
 }

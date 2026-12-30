@@ -11,9 +11,11 @@ import {loadForDevice} from './packed'
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type {Coat} from '@/lib/life/hood/pets'
 
-export const PET_FILES = ['dubel', 'dubel-lod1', 'tul', 'tul-lod1'] as const
+export const PET_FILES = ['dubel', 'dubel-lod1', 'tul', 'tul-lod1', 'shahor', 'shahor-lod1'] as const
 export type PetFile = (typeof PET_FILES)[number]
 export const DOG_CLIPS = ['idle', 'look', 'walk', 'trot', 'sit', 'lie-down', 'lying', 'yawn', 'wag'] as const
+/** the labrador on his round (look/stroll.ts): he never lies down there */
+export const LAB_CLIPS = ['idle', 'look', 'walk', 'trot', 'sit', 'wag'] as const
 export const CAT_CLIPS = ['idle', 'walk', 'sit', 'asleep'] as const
 /** metres the ground runs under one turn of each gait (scripts/life/pets/clips.py): his paws stay where they land */
 export const STRIDE = {dog: {walk: 0.66, trot: 0.9}, cat: {walk: 0.34, trot: 0.34}} as const
@@ -99,5 +101,7 @@ export function playPet(b: PetBody, p: PetPlay, kind: 'dog' | 'cat', want: strin
   const w = (n: string) => b.act[n]?.getEffectiveWeight() ?? 0, all = Math.max(0.001, sum), y = p.yawn < 0 ? 0 : ease(0, 0.78, p.yawn) * (1 - ease(1.61, 2.21, p.yawn))
   p.blink -= dt; if (p.blink < -0.14) p.blink = 2.6 + (p.phase * 31 + p.next * 7) % 3
   shape(b, 'folded', Math.min(1, (w('lying') + w('yawn') + w('lie-down') * ease(0.55, 0.95, p.down)) / all))
+  // sitting, the hind leg folds: his thigh is given back what the running body does without
+  shape(b, 'seated', Math.min(1, w('sit') / all))
   shape(b, 'yawn', y * w('yawn') / all); shape(b, 'shut', Math.max(p.blink < 0 ? 1 : 0, y))
 }

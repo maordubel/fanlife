@@ -55,7 +55,7 @@ export const FOUND_WORDS: Record<string, string> = {
     s: {kit: '“Sixteen. Check them. A copy gets one thing wrong.”', key: '“Your key. You kept it. Open up.”', end: '“Nobody can take that signature away. Now, the mop.”'}}),
   'story.mem.found.chair': 'You kept the key and the mop. The chair is a job, every week.',
   'story.mem.found.signature': 'The key went to somebody who opens every week. Your name stays on the page.',
-  'story.keep.hall-key': 'The hall key', 'story.keep.three-yeses-in-ink': 'Three yeses, in ink', 'story.keep.the-first-whistle': 'The first whistle', 'story.promise.open-tuesday': 'Open the hall on Tuesday',
+  'story.keep.hall-key': 'The hall key', 'story.keep.shahor-ball': 'Shahor’s old ball', 'story.keep.three-yeses-in-ink': 'Three yeses, in ink', 'story.keep.the-first-whistle': 'The first whistle', 'story.promise.open-tuesday': 'Open the hall on Tuesday',
 
   /* the two acts */
   'story.act.pocket-check.title': 'The door', 'story.act.pocket-check.goal': 'Keys, two tickets, the card', 'story.act.pocket-check.goal.fourth': 'One place left in the pocket',

@@ -11,7 +11,7 @@ import type {AthensId} from '../district/quarters'
 type V = {x: number; z: number}
 export type LineNo = 1 | 2 | 3
 /** `at` is the stop on the plan (metres from Omonia, east and south); `on` the lines that stop there, by their place on the line */
-export type Stop = {id: string; /** the name on its own sign, as the city writes it */ sign: string; quarter: AthensId; at: V; on: readonly (readonly [LineNo, number])[]}
+export type Stop = {id: string; /** the name on its own sign, as the city writes it */ sign: string; quarter: AthensId; at: V; on: readonly (readonly [LineNo, number])[]; /** the city's bus stops here, no train: a sign on the pavement, and Omonia at the other end */ bus?: true}
 export const STOPS: readonly Stop[] = [
   {id: 'omonia', sign: 'ΟΜΟΝΟΙΑ', quarter: 'exarchia', at: {x: 7, z: -44}, on: [[1, 8], [2, 7]]},
   {id: 'thissio', sign: 'ΘΗΣΕΙΟ', quarter: 'kentro', at: {x: -664, z: 820}, on: [[1, 6]]},
@@ -19,6 +19,7 @@ export const STOPS: readonly Stop[] = [
   {id: 'panepistimio', sign: 'ΠΑΝΕΠΙΣΤΗΜΙΟ', quarter: 'kentro', at: {x: 433, z: 413}, on: [[2, 8]]},
   {id: 'syntagma', sign: 'ΣΥΝΤΑΓΜΑ', quarter: 'kentro', at: {x: 666, z: 951}, on: [[2, 9], [3, 11]]},
   {id: 'victoria', sign: 'ΒΙΚΤΩΡΙΑ', quarter: 'kypseli', at: {x: 201, z: -1038}, on: [[1, 9]]},
+  {id: 'kypseli', sign: 'ΠΛ. ΚΥΨΕΛΗΣ', quarter: 'kypseli', at: {x: 1164, z: -2103}, on: [], bus: true},
   {id: 'perissos', sign: 'ΠΕΡΙΣΣΟΣ', quarter: 'nea-filadelfeia', at: {x: 1489, z: -5428}, on: [[1, 15]]},
   {id: 'piraeus', sign: 'ΠΕΙΡΑΙΑΣ', quarter: 'piraeus', at: {x: -7445, z: 3988}, on: [[1, 0], [3, 1]]},
   {id: 'faliro', sign: 'ΦΑΛΗΡΟ', quarter: 'piraeus', at: {x: -5511, z: 4319}, on: [[1, 1]]},
@@ -30,7 +31,7 @@ export const stopById = (id: string | null | undefined): Stop | undefined => STO
 export const openedIn = (m: AthensRaw, s: Stop): number => Math.min(...s.on.map(([l, i]) => m.metro.find(q => q.line === l)!.stops[i]![2]))
 export const linesAt = (m: AthensRaw, s: Stop, year: number): LineNo[] => s.on.filter(([l, i]) => m.metro.find(q => q.line === l)!.stops[i]![2] <= year).map(([l]) => l)
 /** what he may choose that year: every stop open by then, and his own street, which had its stop on the pavement long before its station */
-export const stopsIn = (m: AthensRaw, year: number): Stop[] => STOPS.filter(s => s.id === 'ampelokipoi' || openedIn(m, s) <= year)
+export const stopsIn = (m: AthensRaw, year: number): Stop[] => STOPS.filter(s => s.id === 'ampelokipoi' || s.bus || openedIn(m, s) <= year)
 
 /** two stops of two lines this near are one station */
 const CHANGE = 130

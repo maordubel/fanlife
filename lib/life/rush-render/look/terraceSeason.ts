@@ -1,4 +1,5 @@
 import {boardAds} from '@/lib/life/outdoorAds'
+import {still} from './painted'
 import {outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {headFont} from '../../type'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
@@ -119,7 +120,7 @@ export function terraceSeason(c: StandCtx) {
   fg.fillStyle=red;fg.fillRect(0,0,512,320);fg.fillStyle=ivory
   fg.fillRect(0,47,512,23);fg.fillRect(0,250,512,23)
   fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
-  const cloth=keep(new T.CanvasTexture(texture));cloth.colorSpace=T.SRGBColorSpace
+  const cloth=still(keep(new T.CanvasTexture(texture)));cloth.colorSpace=T.SRGBColorSpace
   const flagMat=keep(new T.MeshStandardMaterial({map:cloth,side:T.DoubleSide,roughness:.9,emissive:red,emissiveIntensity:.07}))
   const textiles=[flagMat]
   for(let i=0;i<3;i++){
@@ -128,7 +129,7 @@ export function terraceSeason(c: StandCtx) {
     if(i===0){ctx.fillRect(0,107,512,106);ctx.fillRect(0,87,512,7);ctx.fillRect(0,226,512,7)}
     if(i===1)for(let j=0;j<8;j++)for(let k=0;k<5;k++)if((j+k)%2===0)ctx.fillRect(64*j,64*k,64,64)
     if(i===2){ctx.fillRect(0,0,256,160);ctx.fillRect(256,160,256,160)}
-    const fabric=keep(new T.CanvasTexture(el));fabric.colorSpace=T.SRGBColorSpace
+    const fabric=still(keep(new T.CanvasTexture(el)));fabric.colorSpace=T.SRGBColorSpace
     textiles.push(keep(new T.MeshStandardMaterial({map:fabric,side:T.DoubleSide,roughness:.93})))
   }
   function flag(x:number,row:number,w:number,h:number,dir:number){

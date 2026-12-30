@@ -28,6 +28,8 @@ export function mouthParts(mouths: NonNullable<District['mouths']>): MouthParts 
 export function paintSign(g: CanvasRenderingContext2D, y: number, name: string, lines: readonly number[], font: (px: number) => string): void {
   g.fillStyle = '#f4f1ea'; g.fillRect(0, y, 512, 168); g.fillStyle = '#1d3a5f'; g.fillRect(0, y, 512, 112)
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f7f4ec'; let px = 78; do { g.font = font(px); px -= 4 } while (px > 30 && g.measureText(name).width > 476); g.fillText(name, 256, y + 60)
+  // (no line: the city's bus stops here)
+  if (!lines.length) { g.fillStyle = '#1d3a5f'; g.font = font(40); g.fillText('ΣΤΑΣΗ', 256, y + 142) }
   lines.forEach((l, k) => { const x = 256 + (k - (lines.length - 1) / 2) * 62; g.fillStyle = LINE_INK[l] ?? '#333'; g.beginPath(); g.arc(x, y + 140, 23, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = font(32); g.fillText(String(l), x, y + 142) })
 }
 /** the stairs seen from the street: each tread darker than the one above it, to black */
