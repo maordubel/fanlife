@@ -14,5 +14,8 @@ said "Dad, young, no moustache, Yaakov beside him, and somebody you do not know"
 4. **The paper is THE WORKER's**: the band of the town's ink, one large photograph, the headline in the terrace's letters
    (`scripts/life/paperwork/sheet.mjs`). In somebody's hands it is folded across the photograph, under the faces (`frontPage`).
 5. Dad without his moustache is his own face with the lip bare (`scripts/life/pose/kobi-young.webp`), for these pictures only.
+6. **A chapter about one picture says which one.** Films that are everybody's do not carry the chapter's name, so its row says
+   it (`Won.photo` in `triumph.ts`). `view` is the old ground from where they always stood; `shirt` is him, and the shirt.
+7. A pale face right under the sun has no features left: turn the photograph's `sun` down, never retouch the face.
 
 Tests: `tests/life-photographs.test.ts`, `tests/life-paperwork.test.ts`.

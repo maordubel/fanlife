@@ -12,12 +12,15 @@ import type {Fx, Ink} from '../registry'
 import {clubOf, tread} from './ground'
 import {LOOK} from './look'
 import {sprite, type SpriteId} from './sprites'
-import {texture, alpha, disc, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
+import {MATES_SHEET} from './plates'
+import {cell, texture, alpha, disc, grain, lin, mix, noShadow, rad, rr, shade, TAU, vignette, type G} from './paint'
 
 const MATES: readonly SpriteId[] = ['f-man', 'f-mum', 'friend', 'f-lad', 'f-big']
 const COAT = [LOOK.denim, LOOK.leather, LOOK.wool] as const
 /** how high over the barrier a grown face has its eyes, in metres */
 const LIDS = 0.63
+/** and in her picture: how much of its height is under them */
+const EYES = 0.78
 
 export const cameraScene = {
   aspect: 0.8,
@@ -36,33 +39,30 @@ export const cameraScene = {
     s.people.forEach((x, k) => {
       const px = x * W, py = H * 0.4, tall = 1 + 0.08 * Math.sin(k * 2.3)
       // Printed cast photographs hold the same x-centres the lens checks.
-      const photo = ['/life/art/ofir.webp', '/life/art/keren.webp', '/life/art/amit.webp', '/life/art/efi.webp', '/life/art/pogi.webp'][k % 5]!
-      const ht = 282 * u * tall, wt = ht * [0.342, 0.323, 0.399, 0.333, 0.356][k % 5]!
+      const ht = 300 * u * tall, wt = ht * 240 / 540
       const base = H * 0.71
       g.save()
       g.beginPath(); g.ellipse(px, base, wt * 0.59, u * 9, 0, 0, TAU)
       g.fillStyle = alpha(LOOK.shadow, 0.56); g.fill()
-      g.filter = 'grayscale(1) sepia(0.28) contrast(1.05)'
-      // THE WORKER's cast photographs are Hapoel's alone (rule life-worker-art); every other club's group is drawn
-      const printed = (fx.stage?.hapoel ?? true) && texture(g, photo, px - wt / 2, base - ht, wt, ht)
-      g.filter = 'none'
+      // the game's own people, the same in every club (the sheet itself is in the grey of the film: no shirt has a side, on any phone)
+      const printed = cell(g, MATES_SHEET, k % 5, 5, px - wt / 2, base - ht * 0.985, wt, ht)
       if (printed) {
         if (shut && k === 1) {
-          const eye = base - ht * 0.09
+          const eye = base - ht * EYES
           g.strokeStyle = LOOK.inkDark; g.lineWidth = 3 * u
-          g.beginPath(); g.moveTo(px - 12 * u, eye); g.lineTo(px + 12 * u, eye); g.stroke()
+          const ex = px + wt * 0.07; g.beginPath(); g.moveTo(ex - 10 * u, eye); g.lineTo(ex + 10 * u, eye); g.stroke()
           g.strokeStyle = ink.accent
-          g.beginPath(); g.arc(px, eye, 31 * u, 0, TAU); g.stroke()
+          g.beginPath(); g.arc(ex, eye, 31 * u, 0, TAU); g.stroke()
         }
         g.restore(); return
       }
       g.restore()
-      // everywhere else they are the terrace's own people behind their barrier, one in the club's scarf (drawn faces with two dots for eyes stood here until 26.12.2026)
+      // (until they have come: the terrace's own people behind their barrier)
       const id = MATES[k % 5]!, m = W * 0.43 * tall
       sprite(g, id, px, base, {m, tint: k % 2 ? COAT[k % 3]! : clubOf(ink)})
       if (shut && k === 1) { const eye = base - m * LIDS; g.strokeStyle = LOOK.skinShade; g.lineWidth = 6 * u; g.beginPath(); g.moveTo(px - m * 0.045, eye); g.lineTo(px + m * 0.045, eye); g.stroke(); g.strokeStyle = ink.accent; g.lineWidth = 3 * u; g.beginPath(); g.arc(px, eye + m * 0.03, m * 0.17, 0, TAU); g.stroke() }
     })
-    if (!(fx.stage?.hapoel ?? true)) tread(g, W, H * 0.71 - 2, H * 0.035, 0.7)
+    if (!fx.stage?.hapoel) tread(g, W, H * 0.71 - 2, H * 0.035, 0.7)
     // outside the frame lines: dimmed; the frame lines bright, green-free (cream, the accent when everyone is in)
     const fx0 = (s.cx - s.w / 2) * W, fx1 = (s.cx + s.w / 2) * W, fy0 = H * 0.1, fy1 = H * 0.76, all = framed(s) === s.people.length
     g.fillStyle = alpha(LOOK.shadow, s.shot ? 0.85 : 0.5); g.fillRect(0, 0, fx0, vy); g.fillRect(fx1, 0, W - fx1, vy); g.fillRect(fx0, 0, fx1 - fx0, fy0); g.fillRect(fx0, fy1, fx1 - fx0, vy - fy1)

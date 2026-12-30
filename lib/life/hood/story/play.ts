@@ -41,6 +41,8 @@ import {trackOfMission, withTrack} from './tracks'
 import {cardOf} from './script/cards'
 import {registerAskSource} from './drama/ask'
 import {byOf, giverHere, giverKeys, STREET_GIVERS} from './givers'
+import {saysIt} from './whose-line'
+import {witnessFlag} from './miss'
 
 /** the way-finder of a level, built once (`way.ts`) */
 const WAYS = new WeakMap<object, Way>()
@@ -364,9 +366,19 @@ export const closeFlag = (mission: string) => `story:close:${mission}`
 export function closeTalk(m: Mission): TalkScript | null {
   if (!m.close) return null
   const k = `story.m.${m.id}.z`
-  return {who: m.giver, start: 'z', narration: true, nodes: {z: {id: 'z', who: m.giver, line: k, choices: m.close.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:close:${c.id}` as const}))}}}
+  const by = ASKED_BY_HIM.has(m.id) && m.converge?.do === 'talk' ? m.converge.who : m.giver
+  // (whoever brought the chapter ends it: it is they who stand there, and the lens is on them: whose-line.ts)
+  const cast = ASKED_BY_HIM.has(m.id) ? saysIt(m, 'z', by) : null
+  return {who: by, start: 'z', narration: true, ...(cast ? {cast} : {}), ...(ASKED_BY_HIM.has(m.id) ? {beside: true} : {}), nodes: {z: {id: 'z', who: by, line: k, choices: m.close.choices.map(c => ({key: `${k}.${c.id}`, to: null, effect: `story:close:${c.id}` as const}))}}}
 }
 
+/** the last words that are told of the one he ends beside: he is in the picture as they are read. (Dad asked how it went, and the glass had the
+ *  boy's back and an empty street, 30.12.2026.) The others are of a table, a drawer, or somebody who is not standing there */
+export const ASKED_BY_HIM: ReadonlySet<string> = new Set(['f01-drawer', 'f02-colour', 'f05-after', 'f08-table', 'f10-way', 'f12-face', 'f15-trusted', 'f17-almost', 'f18-diary', 'f27-favour', 'f32-road', 'm03-rafis-bank', 'm20-barrys-step', 'local-oly', 'local-stp'])
+/** the last words that belong to the place he is still in, or to the way back: they are put to him before he sets off. Every other
+ *  one is asked where it ends, by whoever is there (rule life-met-there) */
+export const ASKED_ON_THE_WAY: ReadonlySet<string> = new Set(['f03-window', 'f05-after', 'f14-evening', 'f15-trusted', 'f16-bigger', 'f17-almost', 'f21-place', 'f24-elsewhere',
+  'f25-ordinary', 'f26-one-evening', 'f28-their-first', 'm24-two-tickets', 'local-pao', 'local-zri', 'local-par', 'local-uni', 'found-yeses', 'md01-turnstile', 'md02-green'])
 /** the open mission wants its last word now: he is on its last step, the complication is behind him, the word not yet said */
 export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
   if (!play.plan || play.closing || run.job !== 'active') return null
@@ -376,8 +388,10 @@ export function wantsClose(run: HoodRun, play: StoryPlay): Mission | null {
   if (m.complication && !play.choice) return null
   if (run.sim.step !== j.from + j.steps - 1) return null
   // (what is asked at home is asked at home: not in the stand he has yet to walk out of)
-  const L = m.lived?.end === 'home' ? run.level.steps?.[run.sim.step] : null
-  return !L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < 9 ? m : null
+  // (and so is what is asked by whoever he is walking to: "at home, he asks how it went" was put to him alone, by the school)
+  const L = m.lived?.end === 'home' || !ASKED_ON_THE_WAY.has(m.id) ? run.level.steps?.[run.sim.step] : null
+  // (whoever asks it stands within an arm or two of him; a room is a room from its door)
+  return !L || Math.hypot(L.x - run.sim.x, L.z - run.sim.z) < (L.who && ASKED_BY_HIM.has(m.id) ? Math.max(3, L.r) : 9) ? m : null
 }
 
 /**
@@ -454,7 +468,8 @@ export function applyEffect(run: HoodRun, sl: StoryLevel, play: StoryPlay, effec
   }
   if (what === 'drop' && play.plan) {
     const m = missionById(play.plan.split('/')[0]!)!
-    const next: StoryPlay = {state: walkAway(play.state), plan: null, choice: null, asked: false}
+    const gone = walkAway(play.state), {[witnessFlag(m.id)]: _late, ...flags} = gone.flags // (a chapter he left is not one he was late for)
+    const next: StoryPlay = {state: {...gone, flags}, plan: null, choice: null, asked: false}
     run.job = 'idle'; run.board[m.id] = 'idle'; run.sim.step = run.level.steps.length
     syncOffers(run, sl, next)
     return {play: next, act: {k: 'dropped', mission: m}}

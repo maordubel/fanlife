@@ -10,7 +10,7 @@ import type {HoodRun} from './run'
 import {walkTo} from './story/play'
 import {pathTo, TAP} from './touch'
 
-export const SET_OFF = {/** a breath, while the card of the chapter goes and the arrow finds the way */ breath: 0.5, /** to this far he goes all the way, m */ near: 45, /** the first stretch of a longer road, s */ stretch: 7, /** never longer than this, s */ most: 40, /** standing against something this long ends it, s */ stuck: 5} as const
+export const SET_OFF = {/** a breath, while the card of the chapter goes and the arrow finds the way */ breath: 0.5, /** to this far he goes all the way, m */ near: 45, /** after an answer, whoever it is owed to within this is walked up to, m */ hand: 12, /** the first stretch of a longer road, s */ stretch: 7, /** never longer than this, s */ most: 40, /** standing against something this long ends it, s */ stuck: 5} as const
 export type SetOff = {at: number; step: number; far: boolean | null; x: number; z: number; moved: number; /** the next corner round what stands in his way, and when it is looked for again */ way: {x: number; z: number} | null; look: number}
 export const setOff = (t: number, sim: {x: number; z: number; step: number}): SetOff => ({at: t, step: sim.step, far: null, x: sim.x, z: sim.z, moved: t, way: null, look: -1})
 

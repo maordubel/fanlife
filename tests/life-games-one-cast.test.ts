@@ -46,7 +46,8 @@ describe('the people of the games', () => {
   })
   it('stand on a table of their own club, and none of them is a drawing with two dots for eyes', () => {
     const scenes = files('lib/life/hood/acts/scenes').map(f => [path.basename(f), fs.readFileSync(f, 'utf8')] as const)
-    for (const [f, t] of scenes) for (const m of t.match(/tabletop\(g, W, H, \{cloth: true[^\n]*/g) ?? []) expect(m, `${f}: the red scarf of the photograph takes the club's colour`).toContain('scarf: fx.stage?.hapoel === false ? club')
+    // the cloth and the wood are the game's own, rendered with nothing lying on them: no other club's scarf can be on the table (rule life-close-ups-are-ours)
+    for (const [f, t] of scenes) expect(t, `${f}: a table with somebody's things on it`).not.toMatch(/matchday\.webp/)
     const camera = scenes.find(([f]) => f === 'camera.ts')![1]
     expect(camera).toMatch(/sprite\(g, id, px, base/); expect(camera).not.toContain('LOOK.skinHi, LOOK.skinShade][k')
     // a cap that sits over the eyes is nobody's face

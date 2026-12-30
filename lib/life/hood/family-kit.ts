@@ -16,7 +16,7 @@ export type Doing = 'look' | 'say' | 'shout' | 'laugh' | 'down' | 'back' | 'poin
 /** where the one it is about stands, and how he came there */
 export type Place = 'near' | 'comes' | 'goes' | 'far' | 'beside' | 'none'
 /** the lens: over his shoulder and in · round to his own face · off the thing · into the thing · from the side · down out of the whole · out to the whole */
-export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, from the side it is read (FilmWorld.lies) */ 'lies'
+export type Lens = 'over' | 'face' | 'off' | 'into' | 'side' | 'down' | 'out' | /** on what he holds, from the first picture to the last */ 'on' | /** on what lies before him, from the side it is read (FilmWorld.lies) */ 'lies' | /** on his shoes, and up to the one who is looking at them */ 'feet'
 export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'kid' | 'steward', n: number, does: Doing | 'pass' | 'leave' | 'come' | 'sing' | 'ahead' | 'main']
 export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
@@ -32,7 +32,7 @@ const rest = (p: V, f: number, h: number, r: number): P3 => hand(p, f, 0.06, 0.1
 const near3 = (a: P3 | null | undefined, b: P3 | null | undefined, k: number, z: P3): P3 | null => (!a && !b ? null : ((p, q) => ({x: mix(p.x, q.x, k), y: mix(p.y, q.y, k), z: mix(p.z, q.z, k)}))(a ?? z, b ?? z))
 /** where a thing is in the hands of somebody doing this */
 const heldAt = (d: Doing, p: V, f: number, h: number, k: number): P3 =>
-  d === 'lamp' ? hand(p, f, 0.3, 0.02, 1.03 * h) : d === 'offer' || d === 'ask' ? hand(p, f, 0.4, 0.06, 0.7 * h) : d === 'phone' || d === 'ear' ? hand(p, f, 0.07, 0.11, 0.92 * h) : d === 'up' ? hand(p, f, 0.1, 0, 1.12 * h) : d === 'shout' ? hand(p, f, 0.2, 0.02, 0.89 * h) : d === 'work' || d === 'crouch' ? hand(p, f, 0.36, 0.05 * wave(k, 2), (d === 'crouch' ? 0.26 : 0.5) * h) : d === 'point' ? hand(p, f, 0.42, 0.16, 0.82 * h) : hand(p, f, 0.27, 0.03, 0.66 * h)
+  /* (to the side of his head: straight over it the arm was all there was of his face, 30.12.2026) */ d === 'lamp' ? hand(p, f, 0.26, 0.25, 1.0 * h) : d === 'offer' || d === 'ask' ? hand(p, f, 0.4, 0.06, 0.7 * h) : d === 'phone' ? hand(p, f, 0.07, 0.11, 0.92 * h) : /* (a set is a hand taller than a receiver, and the fist is over the wrist: it was on top of her head, 30.12.2026) */ d === 'ear' ? hand(p, f, 0.05, 0.16, 0.85 * h) : d === 'up' ? hand(p, f, 0.1, 0, 1.12 * h) : d === 'shout' ? hand(p, f, 0.2, 0.02, 0.89 * h) : d === 'work' || d === 'crouch' ? hand(p, f, 0.36, 0.05 * wave(k, 2), (d === 'crouch' ? 0.26 : 0.5) * h) : d === 'point' ? hand(p, f, 0.42, 0.16, 0.82 * h) : hand(p, f, 0.27, 0.03, 0.66 * h)
 /** a body doing something: its hands, its back, its eyes */
 function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; thing: FilmThing['id'] | null; at: P3 | null; pull?: P3}): FilmPose {
   const cloth = !!o.thing && CLOTH.has(o.thing), T = o.at, r = {x: -Math.cos(f), z: Math.sin(f)}
@@ -51,7 +51,7 @@ function doing(d: Doing, p: V, f: number, h: number, k: number, o: {eyes: P3; th
     case 'hold': return {look: T ?? o.eyes, bend: 0.06, ...has, ...(cloth || !T ? {} : {handL: at3(add(T, r, -0.07), T.y - 0.03)})}
     case 'offer': case 'ask': return {look: o.eyes, ...(T ? has : {handR: hand(p, f, 0.36, 0.06, 0.62 * h), palm: true})}
     case 'phone': return {lookDown: 0.12, speak: 0.4, handR: T ?? hand(p, f, 0.07, 0.11, 0.92 * h), grip: 0.7}
-    case 'ear': return {lookDown: 0.3, bend: 0.06, handR: T ?? hand(p, f, 0.06, 0.1, 0.9 * h)}
+    case 'ear': return {lookDown: 0.3, bend: 0.06, handR: T ?? hand(p, f, 0.06, 0.12, 0.86 * h)}
     case 'up': return {look: o.eyes, joy: 1, speak: 0.8, ...(T ? has : {handR: hand(p, f, 0.08, 0.2, (1.14 + 0.03 * wave(k, 3)) * h), handL: hand(p, f, 0.08, -0.2, (1.14 - 0.03 * wave(k, 3)) * h)})}
     case 'wave': return {look: o.eyes, joy: 0.4, handR: hand(p, f, 0.12, 0.22 + 0.08 * wave(k, 4), 1.06 * h), ...(T ? {handL: hand(p, f, 0.2, -0.1, 0.6 * h)} : {})}
     // (a page or a photograph is in one hand, and the other goes over it: the one that held it was the one that wiped, 29.12.2026)
@@ -137,9 +137,11 @@ const eyes: {[k in 'over' | 'close' | 'two']: (g: Geo, m: V, h: number) => Eye} 
 }
 const WIDE: ReadonlySet<string> = new Set(['newspaper', 'papers', 'radio', 'box', 'book', 'poster', 'shirt', 'kit', 'scarf', 'flag', 'banner', 'loot', 'boots', 'coat', 'megaphone'])
 /** which side of the two the lens ends on */
-const sideOf = (row: Row): boolean => row.lens === 'over' || row.lens === 'out'
+const sideOf = (row: Row): boolean => row.lens === 'over' || row.lens === 'out' || row.lens === 'feet'
 const lens = (g: Geo, e: Eye): FilmCam => ({x: e.p.x, y: e.y, z: e.p.z, lx: e.l.x, ly: e.ly, lz: e.l.z, fov: g.tall ? e.fov : e.fov - 14})
 const between = (a: FilmCam, b: FilmCam, k: number): FilmCam => ({x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k), lx: mix(a.lx, b.lx, k), ly: mix(a.ly, b.ly, k), lz: mix(a.lz, b.lz, k), fov: mix(a.fov, b.fov, k)})
+/** from one place beside him to another by the open side: the lens swings out, and is on him before it is half-way */
+const round = (a: FilmCam, b: FilmCam, k: number, g: Geo): FilmCam => { const o = add({x: 0, z: 0}, g.a, 0.75 * Math.sin(Math.PI * k)), c = between(a, b, k), q = Math.min(1, k * 1.8), l = between(a, b, q); return {...c, x: c.x + o.x, z: c.z + o.z, lx: l.lx, ly: l.ly, lz: l.lz} }
 /** the side a sheet on the table is read from (housePrint.ts → lay, 'z-'): his father's chair, whichever side he came from */
 const READ: V = {x: 0, z: -1}
 function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): FilmCam {
@@ -152,15 +154,17 @@ function lensAt(row: Row, g: Geo, K: number, m: V, h: number, t: P3 | null): Fil
     const u = mix(ease((K - 0.2) / 0.62), K, 0.12); return E(round(behind ? u : 1 - u)) }
   // (what is told of is in the picture from its first word: it came in at the last third of it, 29.12.2026)
   if (row.lens === 'on' && t) { const e = eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')); return go({...e, fov: e.fov + 7}, e, 0, 1) }
-  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = g.lies ? READ : dirTo(l, g.H), e = {p: add(add(l, u, 0.4), {x: u.z, z: -u.x}, 0.07), y: l.y + 0.74, l: add(l, u, 0.03), ly: l.y, fov: 50}; return go({...e, fov: 55}, e, 0, 1) }
+  if (row.lens === 'lies') { const l = g.lies ?? at3(spot(g, 0.7, 0), 0.76), u = g.lies ? READ : dirTo(l, g.H), e = {p: add(add(l, u, 0.4), {x: u.z, z: -u.x}, 0.07), y: l.y + 0.92, l: add(l, u, 0.03), ly: l.y, fov: 50}; return go({...e, fov: 55}, e, 0, 1) }
   if (!who) return row.lens === 'out' ? go(eyes.face(g), eyes.whole(g), 0.2, 0.95) : row.lens === 'off' && t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.face(g), 0.35, 0.85) : row.lens === 'into' && t ? go(eyes.whole(g), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.15, 0.8) : row.lens === 'down' ? go(eyes.whole(g), eyes.over(g, M, hh)) : go(eyes.whole(g), eyes.face(g), 0.3, 0.85)
   switch (row.lens) {
     case 'over': return go(eyes.over(g, M, hh), eyes.close(g, M, hh))
-    case 'face': return go(eyes.over(g, M, hh), eyes.face(g), 0.45, 0.92)
+    // (round him, not through between them: half-way there was only the wall behind them and an elbow at each edge, 30.12.2026)
+    case 'face': return round(E(eyes.over(g, M, hh)), E(eyes.face(g)), mix(ease((K - 0.4) / 0.54), K, 0.12), g)
     case 'off': return t ? go(eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), eyes.over(g, M, hh), 0.35, 0.8) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'into': return t ? go(eyes.over(g, M, hh), eyes.thing(g, t, WIDE.has(row.thing?.[0] ?? '')), 0.35, 0.85) : go(eyes.over(g, M, hh), eyes.close(g, M, hh))
     case 'side': return go(eyes.two(g, M, hh), eyes.close(g, M, hh), 0.3, 0.9)
     case 'down': return go(eyes.whole(g), eyes.over(g, M, hh), 0.1, 0.75)
+    case 'feet': return go({p: spot(g, -1.08, 0.62), y: 0.62, l: spot(g, 0.16, 0.03), ly: 0.12, fov: 50}, eyes.over(g, M, hh), 0.42, 0.86)
     default: return go(eyes.close(g, M, hh), eyes.whole(g), 0.3, 0.95)
   }
 }

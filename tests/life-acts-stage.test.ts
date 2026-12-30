@@ -54,7 +54,7 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
     for (const p of ['home', 'kiosk', 'corner', 'school', 'pitch', 'ground', 'hall', 'club-store', 'fanlife-store', 'cafe', 'workshop', 'ticket', 'office', 'media', 'station', 'adult_home', 'business', 'training', 'park', 'flat_cheap', 'flat_average', 'flat_luxury']) expect(placeSet(p), p).not.toBeNull()
     for (const club of CLUBS) for (const year of ERAS) for (const set of SETS) for (const room of ROOMS) {
       const pl = plateOf(set as SetId, room, actStage({act: 'coin-count', year, club}).era, club)
-      if (pl) expect(existsSync(join(process.cwd(), 'public', pl.path)), `${club} ${year} ${set}: ${pl.path}`).toBe(true)
+      if (pl) expect(existsSync(join(process.cwd(), 'public', pl.path.split('?')[0]!)), `${club} ${year} ${set}: ${pl.path}`).toBe(true)
     }
   })
 
@@ -63,6 +63,8 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
     for (const club of CLUBS) for (const year of ERAS) for (const act of ACTS) for (const set of SETS) {
       const st = actStage({act, place: set === 'bus' ? 'station' : set === 'flat' ? 'adult_home' : set === 'shop' ? 'club-store' : set, year, club})
       if (!st.plate) continue
+      // (a place of his own city, photographed in the running game: never another club's: rule life-close-ups-are-ours)
+      if (st.plate.startsWith('/life/backs/')) { expect(st.plate).toContain(`/${club}-`); expect(existsSync(`public${st.plate.split('?')[0]}`), st.plate).toBe(true); continue }
       const e = cls.get(st.plate.replace('/life/worker/universal/', '/life/art/').replace('/life/worker/tlv/', '/life/art/'))
       if (st.cls === 'flow') { expect(st.plate, st.plate).toMatch(/^\/life\/flow\//); if (/stadium/.test(st.plate)) expect(st.plate).toContain(club); continue }
       expect(e, st.plate).toBeDefined()
@@ -73,10 +75,10 @@ describe('LIFE · the act is played where he is (acts/stage.ts, owner 19.12.2026
   })
 
   it('a radio at the kiosk is on the kiosk counter, a terrace act on the terrace, and the in-street acts are the street itself', () => {
-    expect(actStage({act: 'radio-dial', place: 'kiosk', year: 1986, club: 'panathinaikos'})).toMatchObject({set: 'kiosk', room: 'counter', plate: '/life/worker/universal/kiosk.webp'})
+    expect(actStage({act: 'radio-dial', place: 'kiosk', year: 1986, club: 'panathinaikos'})).toMatchObject({set: 'kiosk', room: 'counter', plate: expect.stringContaining('/life/backs/panathinaikos-kiosk.webp')})
     expect(actStage({act: 'radio-dial', place: 'home', year: 1986, club: 'panathinaikos'})).toMatchObject({set: 'home', room: 'kitchen'})
-    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'panathinaikos'}).plate).toBe('/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp')
-    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'hapoel-tel-aviv'}).plate).toBe('/life/art/bloomOldTerrace.webp')
+    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'panathinaikos'}).plate).toContain('/life/backs/panathinaikos-ground.webp')
+    expect(actStage({act: 'four-sightlines', place: 'ground', year: 1991, club: 'hapoel-tel-aviv'}).plate).toContain('/life/backs/hapoel-tel-aviv-ground.webp')
     // a club with no stadium plate of its own gets no stranger's ground in the eighties: the shell draws it in its colours
     expect(actStage({act: 'four-sightlines', place: 'ground', year: 1983, club: 'celtic'}).plate).toBeNull()
     // the print room is not at the kiosk: it is played in its own room

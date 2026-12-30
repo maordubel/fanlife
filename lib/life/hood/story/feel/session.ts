@@ -99,7 +99,7 @@ export function feelVars(fs: FeelState, play: StoryPlay): Record<string, string>
 /** he is in his place and the match is on: whatever clock brought him here has done its work (“kick-off in 1:15” ran on under the match itself) */
 export const feelInside = (fs: FeelState): void => { if (fs.ch) fs.ch.limit = null }
 
-export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null; /** a PLAY way opens now: the host puts its glass up and answers with `playDone` */ ask?: PlayAsk | null} {
+export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; accepted?: string; /** a hand game is up: the shop does not shut on him while he plays for it */ held?: boolean}): {play: StoryPlay; notes: FeelNote[]; talk: TalkScript | null; /** a PLAY way opens now: the host puts its glass up and answers with `playDone` */ ask?: PlayAsk | null} {
   const {run, play} = o, notes: FeelNote[] = []
   let talk: TalkScript | null = null, ask: PlayAsk | null = null
   if (!play.plan) { fs.ch = null; fs.chFor = null; fs.prevStep = run.sim.step; return {play, notes, talk} }
@@ -117,7 +117,7 @@ export function feelStep(fs: FeelState, o: Ctx & {ev?: readonly {k: string}[]; a
     if (m.giver === 'mate' && play.state.flags['story:done:first-noise']) notes.push(note('voice', `feel.mate.nick.${1 + play.state.done.length % 3}`, {vars: {nick: nickOf(play.state)}, show: 'caption'}))
     return {play, notes, talk}
   }
-  if (fs.ch) {
+  if (fs.ch && !o.held) {
     // (the errand is done and its last game is on: nobody is made late by it)
     if (closingOwed(play.plan, play.state)) { fs.prevStep = run.sim.step; return {play, notes, talk} }
     const t = tickChallenge(fs.ch, run, (o.ev ?? []) as {k: string}[], fs.prevStep)

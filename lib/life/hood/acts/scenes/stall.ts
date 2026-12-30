@@ -69,7 +69,7 @@ export const spotScene = {
   aspect: 0.8,
   draw(g: G, W: number, H: number, st: ActState, ink: Ink, now: number, fx: Fx) {
     const s = st as Spot, u = W / 640, club = clubOf(ink), sec = second(ink)
-    tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
+    tabletop(g, W, H, {cloth: true, base: LOOK.cloth, lamp: {x: 0.5, y: 0.5}})
     // the stall's awning edge along the top
     for (let k = 0; k < 10; k++) { g.fillStyle = k % 2 ? LOOK.paper : club; g.beginPath(); /* its cloth goes on up out of the picture: a strip of it lay across the middle of the table (26.12.2026) */ g.moveTo(k * W / 10, -H); g.lineTo((k + 1) * W / 10, -H); g.lineTo((k + 1) * W / 10, 30 * u); g.quadraticCurveTo((k + 0.5) * W / 10, 50 * u, k * W / 10, 30 * u); g.fill() }
     g.fillStyle = lin(g, 0, -H * 0.4, 0, 40 * u, [[0, alpha(LOOK.night, 0.92)], [0.75, alpha(LOOK.night, 0.45)], [1, alpha(LOOK.night, 0)]]); g.fillRect(0, -H, W, H + 40 * u)
@@ -82,7 +82,7 @@ export const spotScene = {
       shirt(g, x, H * SPOT.y - lift, W * 0.26, {club, second: sec, sh, sharp: sharpAll || s.done ? 1 : 0.12, stitched: i === s.real, lift: lift ? 0.6 : 0})
     })
     layer(false)
-    if (s.loupe && !s.done) { const lx = W * s.loupe.x, ly = H * s.loupe.y; loupe(g, lx, ly, W * SPOT.loupeR, 1.9, () => { tabletop(g, W, H, {cloth: true, scarf: fx.stage?.hapoel === false ? club : undefined}); layer(true) }) }
+    if (s.loupe && !s.done) { const lx = W * s.loupe.x, ly = H * s.loupe.y; loupe(g, lx, ly, W * SPOT.loupeR, 1.9, () => { tabletop(g, W, H, {cloth: true}); layer(true) }) }
     else if (!s.done && s.t < 4) beacon(g, W * SPOT.x[1], H * SPOT.y, 70 * u, now, alpha(LOOK.paper, 0.6), fx.reduced)
     if (s.done) { const x = W * shirtX(s, s.real); verdictMark(g, x, H * (SPOT.y + 0.2), 40 * u, s.found, s.found ? ink.accent : LOOK.stampRed) }
     vignette(g, W, H, 0.45); grain(g, W, H, 0.04)

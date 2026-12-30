@@ -487,4 +487,8 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-whose-line](life-whose-line.md) · LIFE: whoever gave the chapter says its lines, from where they stand, and walks over with them; what belongs to the other man stays his (29.12.2026)
 - [life-a-year-is-lived](life-a-year-is-lived.md) · LIFE: a year turns only after its own small chapters; the year card, the paper, the film to watch and the radio never run ahead of him or tell another life (29.12.2026)
 - [life-opening-film](life-opening-film.md) · LIFE: the opening film is the birth, the scarf on the pram and the walk under the club's own ground; one film for every club, played live by our engine (no video file), words live in three languages in the lettering of our YouTube films (29.12.2026)
+- [life-close-ups-are-ours](life-close-ups-are-ours.md) · LIFE: a hand game is played on the game's own things, with his own place behind it, photographed in our engine; never a picture from outside (30.12.2026)
+- [life-met-there](life-met-there.md) · LIFE: whoever he is sent to meet is there; the day before a street scene goes by over the street; nobody stands between the lens and a face (30.12.2026)
+- [life-rain-is-seen](life-rain-is-seen.md): a scene whose words are the rain has it: closed sky, wet road, drops; only the owner’s recordings may sound it
+- [life-what-is-seen-is-fixed](life-what-is-seen-is-fixed.md): a screenshot is read whole; a fault that is seen is handled in the same round; nothing stands in a doorway
 - [supabase-egress](supabase-egress.md) · Supabase stays free: 5 GB of egress a month is the narrow limit; a big store file is asked for its etag first, a save returns no body, every writer changes the etag (30.12.2026)

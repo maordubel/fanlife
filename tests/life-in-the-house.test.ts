@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
-import {bringTo, comesStep, type Comes} from '@/lib/life/hood/district/comes'
-import {byTheRadio, calledBack, goesIn, HOUSE, houseScene, OF_THE_FLAT, yesInside} from '@/lib/life/hood/district/indoors'
+import {bringTo, comesStep, COMES, letGo, setOff, type Comes} from '@/lib/life/hood/district/comes'
+import {byTheRadio, calledBack, goesIn, HOUSE, houseScene, OF_THE_FLAT, ownDoor, yesInside} from '@/lib/life/hood/district/indoors'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {atHome, isFamily} from '@/lib/life/hood/family-turns'
-import {filmSees, nobodyElse, type FilmWorld} from '@/lib/life/hood/film'
+import {filmSees, nobodyElse, saysHour, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {openLook} from '@/lib/life/hood/opening'
 import {radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
@@ -56,6 +56,20 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     expect(t).toBeLessThan(40); expect(step).toBeLessThan(0.1); expect(by).toBeLessThan(0.9)
     expect(Math.hypot(dad.x - seat.x, dad.z - seat.z)).toBeLessThan(0.2)
   }, 60000)
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: he is by the radio when the day has gone by, and his father comes in to him by the door`, () => {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), home = L.hood!.home!, run = startHood(L), spot = byTheRadio(home, (x, z) => openGround(L, x, z))!, dad = L.hood!.people.find(q => q.id === 'dad')!
+    run.sim.x = spot.hero.x; run.sim.z = spot.hero.z
+    let c = setOff(run, 'dad'), here = false, t = 0, by = Infinity; expect(c).not.toBeNull()
+    for (; c && !here && t < COMES.give; t += 1 / 30) { const n = comesStep(c, run, 1 / 30, true); c = n.c; here = n.here; by = Math.min(by, Math.hypot(dad.x - home.door.x, dad.z - home.door.z)) }
+    expect(here).toBe(true); expect(by).toBeLessThan(0.9); expect(roomAt(home, dad.x, dad.z)).toBe('living'); letGo(c)
+  })
+  it('it is his own people who come in, about a thing of the house; the street calls from outside', () => {
+    for (const id of ['open-radio', 'm01-frequency', 'f01-drawer']) expect(ownDoor(scenes.find(m => m.id === id)), id).toBe(true)
+    expect(ownDoor(MISSIONS.find(m => m.id === 'open-wall'))).toBe(false); expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toContain('!pl.plan && ownDoor(fm)')
+  })
+  it('a film that lands on an evening does not say morning', () => {
+    expect(saysHour('hood.bridge.morning', 19 * 60 + 53)).toBeNull(); expect(saysHour('hood.bridge.morning', 8 * 60)).toBe('hood.bridge.morning'); expect(saysHour('hood.bridge.morning', undefined)).toBe('hood.bridge.morning')
+  })
   it('the photograph, the box and his cupboard are in there too, and all of them are his father’s to show', () => {
     for (const id of OF_THE_FLAT) expect(scenes.find(m => m.id === id), id).toBeTruthy()
     for (const m of scenes) expect(m.giver, m.id).toBe('dad')

@@ -7,7 +7,10 @@ import {streetObject} from './direction'
 // No inferred friendship, new choice or mission completion.
 const together=new Set(['open-wall/pass','open-wall/shoot','f05-after/exact','f05-after/topic','f08-table/sit','f08-table/game',
   // his friend walks to school beside him, and is not a walk back for the last word (29.12.2026)
-  'monday-colours/open','monday-colours/under','monday-colours/badges','missing-square/swap','missing-square/play-for-it'])
+  'monday-colours/open','monday-colours/under','monday-colours/badges','missing-square/swap','missing-square/play-for-it',
+  // he is asked to the yard, and the two of them run there together (30.12.2026: his friend had stayed on the corner)
+  'm02-left-foot/thread','m02-left-foot/shoot','m02-left-foot/wall','kickabout/play','kickabout/bring-all','the-wall/kick-first','five-a-side/play','five-a-side/bring-the-yard',
+  'm08-dust-pitch/shoot','m08-dust-pitch/fence','m08-dust-pitch/invited','bio-yard/trials','bio-yard/left-foot','train-two-names/the-trial','train-two-names/dads-fence','midweek-game/play','midweek-game/ref-it'])
 type Binding={step:Step;x:number;z:number}
 export type Company={run:HoodRun;plan:string;actor:Carrier;trail:Companion;bindings:Binding[]}
 export function leaveCompany(c:Company|null){

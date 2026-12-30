@@ -5,7 +5,7 @@ import {humanOf} from '@/lib/life/rush-render/human/human'
 import {row, type Who} from './entry'
 
 type One = Who & {x: number; z: number; turn: number; y?: number; p: Pose; /** nothing on his lip yet */ bare?: boolean; /** a card in his right hand */ card?: boolean; /** he sits on somebody's shoulders: his legs come down over the chest, not behind the back */ legs?: boolean; /** whose shoes his hands hold (which one of the picture) */ shoes?: number}
-type Photo = {who: One[]; cam: [number, number, number]; look: [number, number, number]; fov: number; set: 'fence' | 'gate' | 'lift' | 'pitch'; w: number; h: number}
+type Photo = {/** how hard the sun is: a pale face right under it is a face with no features */ sun?: number; who: One[]; cam: [number, number, number]; look: [number, number, number]; fov: number; set: 'fence' | 'gate' | 'lift' | 'pitch' | /** nobody but them: what is round them is seen through */ 'none'; w: number; h: number}
 const std = (color: string, o: T.MeshStandardMaterialParameters = {}) => new T.MeshStandardMaterial({color, roughness: 0.95, ...o})
 const box = (s: T.Scene, m: T.Material, w: number, h: number, d: number, x: number, y: number, z: number, r = 0) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.y = r; b.castShadow = b.receiveShadow = true; s.add(b); return b }
 function wire(cell: number, w: number, h: number) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!; g.strokeStyle = '#fff'; g.lineWidth = 9; g.beginPath(); g.moveTo(0, 64); g.lineTo(64, 0); g.lineTo(128, 64); g.lineTo(64, 128); g.closePath(); g.stroke()
@@ -26,7 +26,8 @@ function build(s: T.Scene, kind: Photo['set']) {
     for (const x of [-1.11, -0.4]) box(s, std('#2c2f31', {roughness: 0.2}), 0.16, 0.6, 0.02, x, 1.5, -0.84)
     box(s, light, 0.17, 0.32, 0.05, 0.3, 1.2, -0.95); for (const y of [1.13, 1.27]) { const b = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.03, 16).rotateX(Math.PI / 2), dark); b.position.set(0.3, y, -0.91); s.add(b) }
     box(s, light, 0.7, 0.2, 0.06, -0.75, 2.46, -0.93)
-  } else {
+  } else if (kind === 'none') { s.background = null; for (const x of s.children) if ((x as T.Mesh).isMesh && (x as T.Mesh).geometry.type === 'PlaneGeometry') x.visible = false }
+  else {
     s.background = new T.Color('#b6bab9'); const g = new T.Mesh(new T.PlaneGeometry(80, 50).rotateX(-Math.PI / 2), std('#7d8a72')); g.position.y = 0.004; g.receiveShadow = true; s.add(g)
     box(s, light, 0.12, 0.012, 40, -2.2, 0.006, 0, 0.5); for (let r = 0; r < 9; r++) box(s, r % 2 ? conc : wall, 60, 0.8, 1.1, 0, 0.9 + r * 0.7, -17 - r * 1.05)
     const N = 1500, m = new T.Matrix4(), c = new T.Color(), tone = (i: number, l: string[]) => c.set(l[(i * 7 + (i >> 3)) % l.length]!)
@@ -42,10 +43,10 @@ const aim = (m: T.Object3D, bone: string, child: string, x: number, y: number, z
   const from = c.getWorldPosition(new T.Vector3()).sub(b.getWorldPosition(new T.Vector3())).normalize(), q = new T.Quaternion().setFromUnitVectors(from, new T.Vector3(x, y, z).normalize()), w = b.getWorldQuaternion(new T.Quaternion()).premultiply(q), up = b.parent!.getWorldQuaternion(new T.Quaternion()).invert(); b.quaternion.copy(up.multiply(w)) }
 const legs = (m: T.Object3D) => { for (const [s, k] of [['l', 1], ['r', -1]] as const) { aim(m, `thigh_${s}`, `calf_${s}`, k * 0.42, -0.2, 1); aim(m, `calf_${s}`, `foot_${s}`, k * -0.06, -1, 0.1); aim(m, `foot_${s}`, `ball_${s}`, k * 0.12, -0.45, 1) } m.updateWorldMatrix(true, true) }
 async function photo(o: Photo) {
-  if (!gl) { gl = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); gl.toneMapping = T.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; document.body.append(gl.domElement) }
+  if (!gl) { gl = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); gl.toneMapping = T.ACESFilmicToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; document.body.append(gl.domElement) }
   gl.setSize(o.w, o.h); const R = await row({who: o.who}); build(R.scene, o.set)
   for (const x of [...R.scene.children]) if ((x as T.Light).isLight) R.scene.remove(x)
-  R.scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', 1.25)); const sun = new T.DirectionalLight('#ffffff', 2.9); sun.position.set(-3.4, 5.2, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -7, right: 7, top: 7, bottom: -4}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; R.scene.add(sun)
+  R.scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', 1.25)); const sun = new T.DirectionalLight('#ffffff', o.sun ?? 2.9); sun.position.set(-3.4, 5.2, 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -7, right: 7, top: 7, bottom: -4}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; R.scene.add(sun)
   o.who.forEach((w, i) => { const f = R.figs[i]!; f.position.set(w.x, w.y ?? 0, w.z); f.rotation.y = w.turn })
   const shoe = (i: number, s: string) => { const v = humanOf(R.figs[i]!)?.model?.getObjectByName(`foot_${s}`)?.getWorldPosition(new T.Vector3()); return v ? {x: v.x + (s === 'l' ? 0.05 : -0.05), y: v.y - 0.03, z: v.z + 0.03} : null }
   const mine = o.who.map((w, i) => ({w, i})).sort((a, b) => (a.w.shoes === undefined ? 0 : 1) - (b.w.shoes === undefined ? 0 : 1)) // (who holds is posed after whom he holds)

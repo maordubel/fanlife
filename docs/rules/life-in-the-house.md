@@ -9,5 +9,7 @@ Owner, 27.12.2026: "The picture does not connect to the text." Found on 29.12.20
 5. Whoever was brought in walks out by the door when it is over, and back to his chair. Nobody goes through a wall and nobody disappears.
 6. After a night he comes out of his door and sees his father at the table, or his open street. He never stands with his face to a wall (`opening.ts` → `openLook`).
 7. A new mission whose words are about a thing of the flat is added to `OF_THE_FLAT`, or has a film in `TURN_HOME`.
+8. In the evening he is in the flat himself. When it is Dad or Mum who has something for him about a thing of the house, they
+   come in to him (`ownDoor`). He is not sent out to be told about the radio he stands next to (30.12.2026).
 
 Test: `tests/life-in-the-house.test.ts`, both pilots.

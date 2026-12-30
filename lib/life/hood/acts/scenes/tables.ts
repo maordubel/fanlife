@@ -95,10 +95,13 @@ export const mosaicScene: Scene = {aspect: TALL, draw(g, W, H, st, ink, now, fx)
 }}
 
 /** LOST SCARF: his own hands' work: the loop round the knot, then the pull; then the boy on the stairs */
+// (bars from edge to edge, like the one he has round his neck in the street: it had white patches down the middle, 30.12.2026)
 export function knit(g: G, path: () => void, w: number, club: string): void {
   g.lineCap = 'butt'; g.lineJoin = 'round'; shade(g, 18, 10, 0.55); path(); g.lineWidth = w; g.strokeStyle = club; g.stroke(); noShadow(g)
-  path(); g.lineWidth = w * 0.42; g.strokeStyle = LOOK.paper; g.setLineDash([w * 0.5, w * 0.95]); g.stroke(); g.setLineDash([])
+  path(); g.lineWidth = w; g.strokeStyle = LOOK.paper; g.setLineDash([w * 0.5, w * 0.5]); g.stroke(); g.setLineDash([])
+  // it is round and soft: its edges go into the shade, its middle takes the light, the stitch runs across
   path(); g.lineWidth = w; g.strokeStyle = alpha(LOOK.shadow, 0.2); g.setLineDash([3, 5]); g.stroke(); g.setLineDash([])
+  path(); g.lineWidth = w; g.strokeStyle = alpha(LOOK.shadow, 0.16); g.stroke(); path(); g.lineWidth = w * 0.76; g.strokeStyle = alpha(LOOK.white, 0.1); g.stroke(); path(); g.lineWidth = w * 0.4; g.strokeStyle = alpha(LOOK.white, 0.1); g.stroke()
 }
 /** the near edge of a table across the foot of the picture: its top catches the light, its front goes dark */
 function board(g: G, W: number, H: number, y: number): void {
@@ -141,7 +144,7 @@ export const cratesScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
     // the van's open doors and its light
     rr(g, W * 0.25, H * 0.09, W * 0.5, H * 0.47, 12); g.fillStyle = lin(g, 0, H * 0.09, 0, H * 0.56, [[0, LOOK.night], [1, LOOK.steelDark]]); g.fill(); g.strokeStyle = LOOK.steelHi; g.lineWidth = 9; g.stroke()
     for (const m of [0, 1]) { g.fillStyle = lin(g, W * (m ? 0.75 : 0.08), 0, W * (m ? 0.92 : 0.25), 0, m ? [[0, LOOK.steelHi], [1, LOOK.steel]] : [[0, LOOK.steel], [1, LOOK.steelHi]]); g.beginPath(); const x0 = m ? 0.755 : 0.245, x1 = m ? 0.93 : 0.07; g.moveTo(W * x0, H * 0.09); g.lineTo(W * x1, H * 0.13); g.lineTo(W * x1, H * 0.61); g.lineTo(W * x0, H * 0.56); g.fill() }
-    g.fillStyle = LOOK.street; g.fillRect(-20, H * 0.61, W + 40, H * 0.4); texture(g, '/life/rush/tex/asphalt-albedo.webp', 0, H * 0.61, W, H * 0.39, 0.7, 'overlay')
+    g.fillStyle = LOOK.streetHi; g.fillRect(-20, H * 0.61, W + 40, H * 0.4); texture(g, '/life/rush/tex/asphalt-albedo.webp', 0, H * 0.61, W, H * 0.39, 0.7, 'overlay')
     for (const x of [0.29, 0.71]) { rr(g, W * (x - 0.05), H * 0.585, W * 0.1, H * 0.085, 10); g.fillStyle = LOOK.night; g.fill() }
     rr(g, W * 0.2, H * 0.568, W * 0.6, H * 0.034, 8); g.fillStyle = lin(g, 0, H * 0.568, 0, H * 0.602, [[0, LOOK.steelHi], [1, LOOK.steelDark]]); g.fill()
     for (const x of [0.235, 0.765]) { rr(g, W * (x - 0.02), H * 0.574, W * 0.04, H * 0.02, 4); g.fillStyle = club; g.fill() }

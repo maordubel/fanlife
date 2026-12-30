@@ -20,6 +20,7 @@ import type {ActId} from '../story/script/types'
 import type {Mission} from '../story/types'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {eraOf, mayUse, type Era, type WorkerClass} from '../places/worker'
+import {backOf} from './backs'
 import {IN_WORLD} from '../acts3d'
 import {plugAct} from '../acts3d/plugs'
 
@@ -103,6 +104,8 @@ export type ActStage = {
   era: Era
   /** the picture behind the playfield (a public path), or null: the shell draws the set in the club's colours */
   plate: string | null
+  /** the street of his town, which an old photograph was taken in (null: not photographed yet) */
+  print: string | null
   /** the picture's catalogue class (`universal`, `tlv`, `hapoel-only`) or `flow` (the club's or town's own Flow plate) */
   cls: WorkerClass | 'flow' | null
   /** the words key of where he is (`story.act.set.<set>`) */
@@ -140,6 +143,9 @@ const ok = (path: string, cls: WorkerClass, stem: string, club: string): Plate |
 export function plateOf(set: SetId, room: RoomId, era: Era, club: string): Plate | null {
   const town = CLUB_TOWN[club] ?? null, hapoel = club === HAPOEL, old = era === '80s' || era === '90s'
   const facade = town ? FLOW_FACADE[town] : undefined
+  // (in a city we built, it is the place he stands in, photographed in the game)
+  const back = backOf(set, room, era, club)
+  if (back) return {path: back, cls: 'universal'}
   switch (set) {
     case 'home': return room === 'living' ? {path: U('living'), cls: 'universal'} : {path: U('kitchen'), cls: 'universal'}
     case 'flat': return room === 'kitchen' ? {path: U('kitchen'), cls: 'universal'} : old ? {path: U('flatAway'), cls: 'universal'} : {path: A('homeAdult'), cls: 'universal'}
@@ -177,7 +183,7 @@ export function actStage(o: {act: string; place?: PlaceId | string | null; year?
   const set: SetId = placed ? from! : ACT_HOME[o.act as ActId] ?? plugAct(o.act)?.home ?? 'home'
   const room = ROOM_OF[set]?.(o.act) ?? null, era = eraOf(o.year ?? null)
   const out = OUT_OF_DOORS[o.act as ActId], plate = live ? null : out ? plateOf(out, null, era, o.club) : plateOf(set, room, era, o.club)
-  return {act: o.act, set, room, era, plate: plate?.path ?? null, cls: plate?.cls ?? null, label: `story.act.set.${set}`, live, placed: placed || !from, hapoel: o.club === HAPOEL}
+  return {act: o.act, set, room, era, plate: plate?.path ?? null, print: backOf('street', null, era, o.club), cls: plate?.cls ?? null, label: `story.act.set.${set}`, live, placed: placed || !from, hapoel: o.club === HAPOEL}
 }
 
 /** where an act opens in a mission's way: the step it belongs to (a place he reached or fetched at; a word is where the mission is), else the mission's place */

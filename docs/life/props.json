@@ -3,13 +3,13 @@
   "object": 13,
   "act": 346,
   "model": 252,
-  "nothing": 1938
+  "nothing": 1937
  },
  "now": {
   "object": 2054,
   "act": 37,
   "model": 120,
-  "nothing": 338
+  "nothing": 337
  },
  "open": {
   "radio": 13,
@@ -53,8 +53,8 @@
   "chalk": 1,
   "badge": 3,
   "book": 1,
-  "cap": 7,
   "money": 4,
+  "cap": 6,
   "sheet": 2,
   "plate": 2,
   "letter": 3,

@@ -19,7 +19,7 @@ import type {Level} from '../../rush/level'
 import {cityOf} from '@/lib/life/hood/city'
 import {horizonOf} from '@/lib/life/hood/city/frame'
 import {drawing, type Tone} from '@/lib/life/hood/city/glyphs'
-import {lightAt} from '@/lib/life/hood/daylight'
+import {lightAt, rainLight} from '@/lib/life/hood/daylight'
 
 /** the silhouettes' own colours, before the haze (none of them yellow) */
 export const HORIZON_TONE: Readonly<Record<Tone, string>> = {
@@ -29,7 +29,7 @@ export const HORIZON_TONE: Readonly<Record<Tone, string>> = {
 const RING = '#8c8f99', RING_DARK = '#6c707c', SEA_TOP = '#9cb8cc', SEA_LOW = '#355e7d'
 
 export type Horizon = {
-  /** the hour (minutes): the haze and the dark */ update(clock: number): void
+  /** the hour (minutes): the haze and the dark */ update(clock: number, /** the rain on it, 0 to 1 */ rain?: number): void
   /** the eye's ground position: the ring travels with it, as a sky does, so no street ever reaches it (owner report 19.12.2026: a wall in the middle of the city) */ follow(x: number, z: number): void
   /** the story points at a landmark (lit warm, as if floodlit), or at none */ focus(id: string | null): void
   /** QA: what stands where (street-relative bearing in degrees) */ probe(): {club: string; year: number; items: {id: string; rel: number; R: number; h: number}[]; sea: number | null; triangles: number}
@@ -154,10 +154,10 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   const mesh = new THREE.Mesh(geo, mat); mesh.name = 'city-horizon'; mesh.frustumCulled = false; mesh.renderOrder = -1
   mesh.userData.dayFixed = true
   const group = new THREE.Group(); group.name = 'city-horizon'; group.add(mesh); if (glowMesh) group.add(glowMesh); o.scene.add(group)
-  let focused = -1, lastClock = -1e9
+  let focused = -1, lastClock = -1e9, wet = 0
   const fogC = new THREE.Color(), tmp = new THREE.Color(), warm = new THREE.Color('#f6d2b0'), night = new THREE.Color('#1a2133')
   const paint = (clock: number) => {
-    const L = lightAt(clock), dark = Math.min(1, Math.max(0, L.lit)), dim = 1 - 0.72 * dark
+    const L = rainLight(lightAt(clock), wet), dark = Math.min(1, Math.max(0, L.lit)), dim = 1 - 0.72 * dark
     fogC.set(L.fog)
     for (let v = 0; v < base.length / 3; v++) {
       tmp.setRGB(base[v * 3]!, base[v * 3 + 1]!, base[v * 3 + 2]!).lerp(fogC, haze[v]!).multiplyScalar(dim).lerp(night, dark * 0.25)
@@ -169,7 +169,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
     if (glowMesh) { const m = glowMesh.material as THREE.MeshBasicMaterial; m.color.set(L.sky[1]).multiplyScalar(0.5 + 0.4 * (1 - dark)); m.opacity = 0.55 + 0.3 * (1 - dark) }
   }
   return {
-    update(clock: number) { if (Math.abs(clock - lastClock) < 4) return; lastClock = clock; paint(clock) },
+    update(clock: number, rain = 0) { const r = Math.round(rain * 5) / 5; if (Math.abs(clock - lastClock) < 4 && r === wet) return; lastClock = clock; wet = r; paint(clock) },
     follow(x: number, z: number) { group.position.set(x - centre.x, 0, z - centre.z) },
     focus(id: string | null) { const k = id ? ids.indexOf(id) : -1; if (k === focused) return; focused = k; if (lastClock > -1e9) paint(lastClock) },
     probe: () => ({club: p.club, year, items, sea: seaRel, triangles: pos.length / 9}),

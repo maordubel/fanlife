@@ -127,9 +127,14 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     await p.goto(stop ? `${base}/clubs/${club}/life/athens?to=${stop}&from=ampelokipoi&year=${dog ? 2010 : 1995}&quality=high` : `${base}/qa/life-world?club=${club}&quality=high&start=${fresh ? 'title&filmwait=1&filmrate=1.01' : 'play'}${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
     // a new life the way a player starts one: the title, his name, the opening film on its own set, and the street under its last light
     if (fresh) { await p.waitForFunction(() => window.__hoodShell?.screen === 'title', null, {timeout: 420000, polling: 500}); await p.evaluate(() => window.__hoodShell.go({t: 'new'})); await p.waitForSelector('form', {timeout: 60000}); await p.evaluate(() => document.querySelector('form').requestSubmit()) }
-    // (a computer's picture takes six seconds in software and the opening film runs for 33 of its own: 29.12.2026, main came out of it
-    //  just inside seven minutes and the next branch, drawing the same, was cut off at 32.4. The wait is the machine's, no limit is moved by it)
-    await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: desk && fresh ? 720000 : 420000, polling: 500})
+    // however slow the machine, a film that moves is waited for: what is refused is one that stands still, or a street that does not come after it
+    // (a slow runner was two seconds before the end of a film that moved when seven minutes were over: 30.12.2026)
+    for (let at = -1, moved = Date.now(), from = moved; ;) {
+      if (Date.now() - from > 25 * 60000) throw new Error(`the opening film still ran after twenty-five minutes, at ${at}`)
+      const [open, f] = await p.evaluate(() => [['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), window.__film ?? 0]); if (open) break
+      if (f !== at) { at = f; moved = Date.now() } else if (Date.now() - moved > (at > 0 ? 240000 : 420000)) throw new Error(at > 0 ? `the opening film stood still at ${at}` : 'the street did not come')
+      await p.waitForTimeout(500)
+    }
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), drawn, {timeout: 240000, polling: 500})
     // what the card holds afterwards is read when the street has drawn itself a dozen times, a third of a second on a phone: it gives
