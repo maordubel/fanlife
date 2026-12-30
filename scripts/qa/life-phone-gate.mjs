@@ -119,7 +119,19 @@ async function strokes(p, drawn, lose) {
   }
 }
 
-async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop, dog}) {
+/** his own rooms over the street that stands: the wardrobe draws him once more, from the front, for its glass (a phone was closed on that
+ *  very step after three minutes of play, 30.12.2026). Opened and closed twice, with the bag, the album and the map between */
+async function rooms(p) {
+  const at = s => p.waitForFunction(q => window.__hoodShell?.screen === q, s, {timeout: 60000, polling: 200})
+  for (const to of ['cupboard', 'bag', 'album', 'map', 'cupboard']) {
+    for (let n = 0; (await p.evaluate(() => window.__hoodShell?.screen)) !== 'playing'; n++) { if (n > 200) throw new Error(`he never came back to the street before the ${to}`)
+      await p.evaluate(() => { const h = window.__hoodShell; if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(h.screen)) h.go({t: 'back'}); else [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1)?.click() }); await p.waitForTimeout(400) }
+    await p.evaluate(t => window.__hoodShell.go({t: 'open', to: t}), to); await at(to); await p.waitForTimeout(5000)
+    if (to === 'cupboard') console.log(`        (the wardrobe: ${await p.evaluate(() => window.__hoodGl?.()?.card?.mb ?? 0)} MB held)`)
+  }
+}
+
+async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop, dog, wears}) {
   // (one drawn pixel per point: what is handed over is the same, and software draws it in a third of the time)
   const c = await browser.newContext(desk ? {viewport: {width: 1024, height: 560}} : {...devices['iPhone 14'], deviceScaleFactor: 1}), errors = []; let shown = []
   await c.addCookies(cookies); await c.addInitScript(watch, lose)
@@ -153,6 +165,7 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     if (lose === 'twice') { await p.waitForFunction(() => window.__again, null, {timeout: 240000, polling: 200}); await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__again && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500}) }
     if (dog) await strokes(p, drawn, lose)
     if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
+    if (wears) await rooms(p)
     if (plays) shown = await films(p, plays === true ? null : plays)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
   const seen = await p.evaluate(() => ({frames: window.__frames, film: window.__film ?? 0, filmHeld: window.__filmHeld ?? null, lost: window.__lost ?? null, again: window.__again ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, built: window.__built ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
@@ -172,7 +185,7 @@ try {
   const cookies = await login(browser), only = process.env.GATE_ONLY
   // (in halves, side by side, when CI asks: GATE_PART 1/2 and 2/2 together are every case)
   const [part, parts] = (process.env.GATE_PART ?? '1/1').split('/').map(Number)
-  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 60 /* the middle of the loading: it builds about 110 since 30.12.2026, and 183 before */}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}]
+  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 60 /* the middle of the loading: it builds about 110 since 30.12.2026, and 183 before */}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}, {name: 'panathinaikos-rooms', club: 'panathinaikos', wears: true}]
   if (!(parts >= 1 && part >= 1 && part <= parts)) throw new Error(`GATE_PART ${process.env.GATE_PART}: no such part`)
   for (const [i, x] of cases.entries()) if ((only ? x.name.includes(only) : i % parts === part - 1)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }

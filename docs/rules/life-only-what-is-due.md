@@ -16,5 +16,7 @@
 8. **Over the ceiling, near means seen**: only what the lens shows, what stands round him and what is behind his door keep their programs; what is merely in the same street gives back. The hidden sets of the acts are no room behind a door: they are built when an act is asked of him.
 9. **Nothing is drawn on first use** (`stage.ts` `lastLook`): right before every picture of a phone, what the card does not hold goes up a portion, and the rest steps out of that one picture. Whoever adds a new thing owes nothing; there is no way round it.
 10. The gate counts the programs the card holds (`life-phone-limits.mjs` `built`). The limit only goes down.
+11. **His picture in a glass is a picture too**: whatever draws the street outside its own frame (`heroPhoto`) passes `lastLook` first. His rooms are a case of the gate (`panathinaikos-rooms`: the phone was closed on opening the wardrobe, 30.12.2026).
+12. **A part of the game that did not arrive is asked for again** (`hood/fetched.ts`), three times over six seconds, before he is shown an error; and a failure is reported by its name (`failWhy`).
 
-Held by `tests/life-only-what-is-due.test.ts` and `npm run life:phone-gate`. Goes with `life-opens-everywhere` and `life-card-in-portions`.
+Held by `tests/life-fetched.test.ts`, `tests/life-only-what-is-due.test.ts` and `npm run life:phone-gate`. Goes with `life-opens-everywhere` and `life-card-in-portions`.
