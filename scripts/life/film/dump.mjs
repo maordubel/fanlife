@@ -5,7 +5,8 @@ import {existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync, 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {bundle} from './bundle.mjs'
-import {SCENES} from './scenes.mjs'
+import {SCENES as HANDS} from './scenes.mjs'
+const SCENES = {...HANDS, ...JSON.parse(readFileSync(new URL('./ride.json', import.meta.url), 'utf8'))}
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../../..'), pub = path.join(root, 'public')
 const [out, ...want] = process.argv.slice(2); if (!out) { console.error('usage: dump.mjs <out> [scene ...]'); process.exit(2) }
