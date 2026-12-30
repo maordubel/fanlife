@@ -9,7 +9,7 @@
  *   - FOLD: he folds it away and his mate explains on the way home (his mate).
  * The sum is arithmetic on two recorded rows. Who went through is NOT said: the rule that decided it is not in the row.
  */
-import {scoreShown} from '@/lib/life/hood/i18n/archive'
+import {clubShown, scoreShown} from '@/lib/life/hood/i18n/archive'
 import type {ArchiveRef} from '@/lib/life/universal/types'
 
 export const noteFlag = (mission: string) => `note:${mission}`
@@ -28,6 +28,6 @@ export function noteOf(night: ArchiveRef | null | undefined, leg: ArchiveRef | n
   const line = (m: NonNullable<ArchiveRef['match']>) => scoreShown(m.home, m.homeGoals, m.awayGoals, m.away)
   // side a is tonight's home side: its goals tonight at home, and in the first night away
   return {front: {date: night.on ?? null, line: line(m2)}, back: {date: leg.on ?? null, line: line(m1)},
-    sum: {a: m2.home, an: m2.homeGoals + m1.awayGoals, b: m2.away, bn: m2.awayGoals + m1.homeGoals}, away: {a: m1.awayGoals, b: m2.awayGoals}}
+    sum: {a: clubShown(m2.home), an: m2.homeGoals + m1.awayGoals, b: clubShown(m2.away), bn: m2.awayGoals + m1.homeGoals}, away: {a: m1.awayGoals, b: m2.awayGoals}}
 }
 export const noteHow = (flags: Readonly<Record<string, unknown>>, mission: string): NoteHow | null => { const v = flags[noteFlag(mission)]; return v === 'written' || v === 'folded' ? v : null }

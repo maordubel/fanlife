@@ -23,6 +23,15 @@ beforeAll(async () => setScreenLang('el', await loadLang('el')))
 afterAll(() => setScreenLang('en', {}))
 
 describe('LIFE · Greek names in their case', () => {
+  it('whoever is next door, or behind the kiosk, keeps the article that is theirs: a man in one year, a woman in another', () => {
+    const say = (line: string, who: string) => fillLine(line, h => (h === 'neighbour' || h === 'kiosk' ? who : null))
+    expect(say('Ζήτα από τον {neighbour} να σε περάσει απέναντι', 'Σωτήρης')).toBe('Ζήτα από τον Σωτήρη να σε περάσει απέναντι')
+    expect(say('Ζήτα από τον {neighbour} να σε περάσει απέναντι', 'Μαρία')).toBe('Ζήτα από την Μαρία να σε περάσει απέναντι')
+    expect(say('Χτύπα την πόρτα του {neighbour}', 'Σωτήρης')).toBe('Χτύπα την πόρτα του Σωτήρη'); expect(say('Χτύπα την πόρτα του {neighbour}', 'Μαρία')).toBe('Χτύπα την πόρτα της Μαρίας')
+    expect(say('Ο {neighbour} ακούει τώρα κάθε λέξη', 'Μαρία')).toBe('Η Μαρία ακούει τώρα κάθε λέξη'); expect(say('Πες το στον {kiosk}', 'Βαγγέλης')).toBe('Πες το στον Βαγγέλη')
+    // nobody is a label with a colon in the middle of a sentence
+    for (const [k, v] of Object.entries(el as Record<string, string>)) expect(/(: |– )\{(neighbour|kiosk)\}/.test(v), k).toBe(false)
+  })
   it.each([
     // [as he is called, τον …, του …]
     ['Κώστας Αντωνίου', 'Κώστα Αντωνίου', 'Κώστα Αντωνίου'],
@@ -56,13 +65,13 @@ describe('LIFE · Greek names in their case', () => {
     expect(storyWord('story.m.f13-wage.a.swap', {mate: 'Στέλιος'})).toContain('από τον Στέλιο ')
     expect(storyWord('story.m.md14-three-rows.a.hand', {mate: 'Μανώλης'})).toContain('στον Μανώλη')
     expect(storyWord('story.lead.train-two-names', {mate: 'Στέλιος'})).toContain('δίπλα στου Στέλιου.')
-    expect(storyWord('story.m.six-short.a.car', {neighbour: 'Αλέξανδρος'})).toContain('του γείτονα (Αλέξανδρου)')
+    expect(storyWord('story.m.six-short.a.car', {neighbour: 'Αλέξανδρος'})).toBe('Πλύνε το αμάξι του Αλέξανδρου')
     expect(storyWord('story.m.own-seat.a.with-the-crew', {mate: 'Κώστας'})).toBe('Με Κώστα και την παρέα')
     expect(made('{first}! Did you see {first}? I’ll be saying that name till I die.', {first: 'Δημήτρης Σαραβάκος'})).toMatch(/^Δημήτρης Σαραβάκος! Τον είδες τον Δημήτρη Σαραβάκο;/)
   })
   it('keeps the nominative where the man is the subject, called or listed', () => {
     expect(hoodWord('hood.street.mate.be', {player: 'Κώστας Αντωνίου'})).toContain('είμαι ο Κώστας Αντωνίου.')
-    expect(storyWord('story.o.talk.mate', {mate: 'Κώστας'})).toBe('Βρες: Κώστας')
+    expect(storyWord('story.o.talk.mate', {mate: 'Κώστας'})).toBe('Βρες τον Κώστα')
     expect(fill('Γκολ, {scorer}![ {tally}.]', {scorer: 'Μίμης Δομάζος', tally: null})).toBe('Γκολ, Μίμης Δομάζος!')
   })
   it.each([
@@ -75,7 +84,7 @@ describe('LIFE · Greek names in their case', () => {
     expect(hoodWord('hud.hello.evening', {name: 'Πέτρος'})).toBe('Καλησπέρα, Πέτρο')
     expect(hoodWord('hud.hello.night', {name: 'Μάριος'})).toBe('Ακόμα έξω, Μάριε;')
     expect(hoodWord('hood.amb.kids.pass', {name: 'Ηλίας'})).toBe('Εδώ, Ηλία — στο πόδι!')
-    expect(storyWord('story.entry.call', {name: 'Πέτρος'})).toBe('«Πέτρο! Έλα λίγο εδώ.»')
+    expect(storyWord('story.entry.call', {name: 'Πέτρος'})).toBe('«Πέτρο! Έλα εδώ. Σου κράτησα θέση.»')
     expect(storyWord('story.mem.idle.dad.radio', {name: 'Πέτρος'})).toMatch(/^«Πέτρο, ο κεραίας μου/)
     expect(storyWord('story.mem.idle.kiosk.shirt', {name: 'Πέτρος'})).toMatch(/^«Πέτρο\. /)
     expect(storyWord('feel.mate.nick.1', {mate: 'Κώστας', nick: 'Μικρός'})).toBe('Κώστας: «Ε, Μικρέ! Εδώ!»')

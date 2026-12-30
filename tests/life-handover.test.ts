@@ -15,6 +15,7 @@ const ELSEWHERE: Readonly<Record<string, string>> = {
   'story.m.the-same-step.aftermath': 'a card after the chapter', 'story.m.dads-hero.aftermath': 'a card after the chapter', 'story.m.drive-the-retest.aftermath': 'a card after the chapter',
   'story.m.famend-door.c.child': 'his question, not the album, is the answer', 'story.turn.raj-after-a-loss.let-dad': 'the act itself follows (the card is signed in it)',
   'story.m.oly-fold.offer': 'the act itself follows (he folds it)', 'story.m.zri-the-coat.offer': 'he asks for it: the answers hand it over', 'story.s.aek-empty-side.mate': 'a thing asked for later',
+  'story.m.the-street-empties.c': 'seen in its film: the hand goes past him to the neighbour (young-turns.ts → turn-away)',
   'story.giver.crowd-erez.voice': 'a manner of speaking', 'story.m.local-zri.offer': 'a manner of speaking', 'story.m.r-ter-s4.a.the-sign': 'held up, not given',
 }
 const talk = (k: string) => /^story\.(?:m|s|turn|call|heist|mem|giver)\./.test(k) && !/\.(?:title|hint|ctl|detail)\b/.test(k)

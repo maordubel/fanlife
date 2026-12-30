@@ -1,0 +1,130 @@
+/** LIFE · the first day is one story, and its hours pull (rule life-the-day-leads-to-the-game; owner, 30.12.2026) */
+import {describe, expect, it} from 'vitest'
+import {readFileSync} from 'node:fs'
+import {DAY_CUT_SAYS, DAY_CUTS, cutInto, dayCutPlace, dayCutRoom, isDayCut} from '@/lib/life/hood/day-cuts'
+import {acrossFrom, stepToChair, TABLE} from '@/lib/life/hood/district/dadTable'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {hoodLevel} from '@/lib/life/hood/level'
+import {openGround} from '@/lib/life/rush/sim'
+import {filmFrame, filmLength, filmSees, filmShots, filmWords, isDayTurn, isLater, type FilmWorld} from '@/lib/life/hood/film'
+import {FIRST_CLOCK, missionStart} from '@/lib/life/hood/daylight'
+import {AT_THE_TABLE, dayGoesOn, FIRST_DAY, FOLK_GO, FOLK_GONE, folkNow, folkOut, nextOfFirstDay} from '@/lib/life/hood/story/first-day'
+import {accept, missionById, MISSIONS, nextMissions, resolve} from '@/lib/life/hood/story/director'
+import {wayActBase} from '@/lib/life/hood/story/way-acts'
+import {TABLE_ROOM} from '@/lib/life/hood/table-turns'
+import {newPlay, startAt, storyTalk} from '@/lib/life/hood/story/play'
+import {OFFERS} from '@/lib/life/hood/speech/staged-offers'
+import {STAGED} from '@/lib/life/hood/speech/staged'
+
+const H = (h: number) => h * 60
+const world = (aspect: number, turn = 0, tall = 1.16): FilmWorld => ({hours: {from: 10 * 60, to: 15 * 60 + 20}, hero: {x: 3, z: -5}, who: {x: 3 + 3 * Math.sin(turn), z: -5 + 3 * Math.cos(turn)}, toward: {x: 3 + 10 * Math.cos(turn), z: -5 - 10 * Math.sin(turn)}, small: true, tall: aspect < 0.8, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall, v: 0}})
+const far = (a: {x: number; y?: number; z: number}, b: {x: number; y?: number; z: number}) => Math.hypot(a.x - b.x, (a.y ?? 0) - (b.y ?? 0), a.z - b.z)
+
+describe('LIFE · the first day leads to the game', () => {
+  it('is one date in four scenes: his father’s table and the promise, the errand, the ticket given away, and only then the arm', () => {
+    for (const club of ['hapoel-tel-aviv', 'panathinaikos', 'celtic']) { let s = startAt(club); const day = `${s.week}/${s.day}`
+      for (const id of FIRST_DAY) { const now = nextMissions(s); expect(now.map(o => o.mission.id), `${club} ${id}`).toEqual([id]); expect(nextOfFirstDay(s)).toBe(id); expect(`${s.week}/${s.day}`, id).toBe(day)
+        const r = resolve(accept(s, id, now[0]!.approaches[0]!.id)); expect(r.events.some(e => (e as {k?: string}).k === 'tomorrow'), id).toBe(false); s = r.state }
+      expect(nextOfFirstDay(s)).toBeNull(); expect(nextMissions(s)[0]!.mission.id).toBe('open-wall') }
+  })
+  it('its hours run morning, midday, afternoon, evening, and he wakes into the first of them', () => {
+    const at = FIRST_DAY.map(id => missionStart(missionById(id)!)); expect([...at].sort((a, b) => a - b)).toEqual(at)
+    expect(at[0]!).toBeGreaterThanOrEqual(FIRST_CLOCK); expect(at[0]!).toBeLessThan(H(11)); expect(at[1]!).toBeGreaterThan(H(13)); expect(at[2]!).toBeGreaterThan(at[1]! + 30); expect(at[3]!).toBeGreaterThan(H(17))
+  })
+  it('nobody asks him to play at the table or when the ticket goes: those two are a father and his boy', () => {
+    for (const id of [AT_THE_TABLE, 'the-street-empties']) { const m = missionById(id)!; for (const a of m.approaches) expect(wayActBase(m, a.id), `${id}/${a.id}`).toBeNull() }
+    // his father first, then the street, and only then football
+    expect(FIRST_DAY.map(id => missionById(id)!.giver)).toEqual(['dad', 'dad', 'neighbour', 'dad'])
+    for (const id of FIRST_DAY) expect(STAGED[`story.m.${id}.offer`]?.length, id).toBeGreaterThan(1)
+  })
+  it('a life from before the morning was written, with the radio behind it, is not sent back to it', () => {
+    const s = startAt('hapoel-tel-aviv'), old = {...s, done: ['open-radio'], flags: {...s.flags, 'story:done:open-radio': true as const}}
+    expect(nextOfFirstDay(old)).toBeNull(); expect(nextMissions(old).some(o => dayGoesOn(o.mission.id))).toBe(false); expect(nextMissions(old)[0]!.mission.id).toBe('open-wall')
+  })
+  it('the street goes to the match one way, and then there is nobody in it', () => {
+    const s = startAt('panathinaikos'), at = (done: string[], clock: number) => folkNow({age: 6, done}, clock), goal = {x: 0, z: 100}
+    expect(at([], FIRST_CLOCK)).toBeNull(); expect(at(['one-ticket'], FOLK_GO - 5)).toBeNull(); expect(at(['one-ticket'], FOLK_GO)).toBe('going')
+    const eve = FIRST_DAY.slice(0, -1); expect(at(eve, FOLK_GONE - 5)).toBe('going'); expect(at(eve, FOLK_GONE)).toBe('gone'); expect(at([...FIRST_DAY], H(20))).toBeNull(); expect(folkNow({age: 9, done: s.done}, H(20))).toBeNull()
+    const p = (o: object) => ({x: 0, z: 0, face: 0, mode: 'walk', look: {scarf: true}, ...o})
+    expect(folkOut('going', p({}), goal)).toBe(false); expect(folkOut('going', p({face: Math.PI}), goal)).toBe(true); expect(folkOut('going', p({look: {}}), goal)).toBe(true); expect(folkOut('going', p({mode: 'stand', look: {}}), goal)).toBe(false)
+    expect(folkOut('gone', p({mode: 'stand'}), goal)).toBe(true); expect(folkOut('gone', p({cast: {id: 'rafi'}}), goal)).toBe(false); expect(folkOut(null, p({}), goal)).toBe(false)
+  })
+})
+
+describe('LIFE · the cuts between them', () => {
+  it('each leads into its own scene, once, tells it in pictures, and is a passing of the hours', () => {
+    expect(FIRST_DAY.map(cutInto)).toEqual([null, 'later-pocket', null, 'later-gone'])
+    for (const id of DAY_CUTS) { expect(isDayCut(id) && isDayTurn(id) && isLater(id), id).toBe(true); expect(filmLength(id)).toBeLessThanOrEqual(8); expect(filmWords(id), id).toEqual([]); for (const s of filmShots(id)) expect(s.dur).toBeLessThanOrEqual(2.9)
+      expect(filmShots(id).length).toBeGreaterThan(DAY_CUT_SAYS) }
+  })
+  it('nothing jumps inside a look, the hour never runs back, and nobody is in the lens', () => {
+    for (const id of DAY_CUTS) for (const aspect of [0.46, 1.8]) for (const turn of [0, 1.1, -2.4]) { const w = world(aspect, turn); let was: ReturnType<typeof filmFrame> | null = null, clock = 0
+      for (let t = 0; t < filmLength(id); t += 1 / 60) { const f = filmFrame(id, t, w, was?.shot ?? -1), n = `${id} ${t.toFixed(2)}`
+        if (f.clock !== undefined) { expect(f.clock, n).toBeGreaterThanOrEqual(clock - 1e-6); clock = f.clock }
+        if (f.street) { was = f; continue }
+        expect(far({x: f.cam.x, z: f.cam.z}, f.hero), n).toBeGreaterThan(0.95); for (const c of f.cast) expect(far({x: f.cam.x, z: f.cam.z}, c), `${n} ${c.who}`).toBeGreaterThan(0.7)
+        if (was && was.shot === f.shot) { expect(far(f.cam, was.cam), n).toBeLessThan(0.09); for (const c of f.cast) { const b = was.cast.find(q => q.who === c.who); if (!b) continue; expect(far(c, b), `${n} ${c.who}`).toBeLessThan(0.05)
+          for (const h of ['handL', 'handR'] as const) { const p = c.pose[h], q = b.pose[h]; if (p && q) expect(far(p, q), `${n} ${c.who} ${h}`).toBeLessThan(0.07) } } }
+        was = f } expect(clock).toBeCloseTo(w.hours!.to, 0) }
+  })
+  it('the ticket goes into the pocket and is not seen again, and his hand has not left it when the scarves go by', () => {
+    const fs = Array.from({length: 65}, (_, i) => filmFrame('later-pocket', i / 10, world(0.46))), hand = (f: typeof fs[number]) => f.cast.find(c => c.who === 'dad')!.pose.handR!
+    const gone = fs.findIndex(f => !f.thing); expect(fs.slice(0, gone).every(f => f.thing?.id === 'ticket')).toBe(true); expect(fs.slice(gone).every(f => !f.thing)).toBe(true)
+    const pass = fs.filter(f => f.shot === 2); expect(pass.length).toBeGreaterThan(15); for (const f of pass) expect(far(hand(f), hand(pass[0]!))).toBeLessThan(0.01)
+    // all of them one way
+    const walk = pass[0]!.cast.filter(c => c.who !== 'dad'); expect(walk.length).toBeGreaterThanOrEqual(4); expect(new Set(walk.map(c => c.face.toFixed(3))).size).toBe(1)
+  })
+  it('the same picture twice: people in it, and nobody', () => {
+    const w = world(0.46), last = filmFrame('later-gone', 2.38, w), next = filmFrame('later-gone', 2.42, w)
+    expect(last.shot).toBe(0); expect(next.shot).toBe(1); expect(far(last.cam, next.cam)).toBeLessThan(0.05); expect(last.cast.length).toBeGreaterThanOrEqual(5); expect(next.cast.map(c => c.who)).toEqual(['dad'])
+    // and up, to the windows
+    const up = filmFrame('later-gone', 7.1, w); expect(up.cam.ly).toBeGreaterThan(5)
+  })
+  it('is played only where there is ground for it', () => {
+    for (const id of DAY_CUTS) { expect(dayCutRoom(id, {x: 0, z: 0}, 0, () => true), id).toBeTruthy(); expect(dayCutRoom(id, {x: 0, z: 0}, 0, () => false), id).toBeNull(); expect(dayCutRoom(id, {x: 0, z: 0}, 0, x => Math.abs(x) < 0.3), id).toBeNull() }
+  })
+  it('finds him by his father’s table wherever he has run to, and never with the table before the lens', () => {
+    const table = {x: 0, z: 0}
+    for (const id of DAY_CUTS) for (const me of [{x: 0, z: 0.6}, {x: 1, z: 1}, {x: 40, z: -30}]) { const p = dayCutPlace(id, me, 0.4, table, () => true)!; expect(p, id).toBeTruthy()
+      expect(far(p.hero, table), id).toBeLessThan(9); expect(far(p.hero, table), id).toBeGreaterThan(1.4) }
+    const own = {x: 5, z: 0}; expect(dayCutPlace('later-gone', own, 0, table, () => true)!.hero).toEqual(own); expect(dayCutPlace('later-pocket', own, 0, null, () => false)).toBeNull()
+  })
+  it('the game plays them, he goes to the chair that was kept for him, and the evening opens by the radio', () => {
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host).toContain('playBridgeRef.current({id: cut.id, hours, room: cut.room})'); expect(host).toContain('intoHouseRef.current(fm, false, true)'); expect(host).toContain('stepToChair(')
+  })
+})
+
+describe('LIFE · the chair his father kept for him', () => {
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: he can walk to it from his door, round the table and never over it, and what is shown over the board is seen from it`, () => {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), open = (x: number, z: number) => openGround(L, x, z)
+    const dad = L.hood!.people.find(q => q.id === 'dad')!, seat = dad.seat!; expect(seat).toBeTruthy()
+    const chair = acrossFrom(seat), mid = {x: (seat.x + chair.x) / 2, z: (seat.z + chair.z) / 2}; expect(far(seat, chair)).toBeCloseTo(2 * TABLE.half, 5)
+    // the two of them look at each other
+    expect(Math.cos(chair.face - seat.face)).toBeCloseTo(-1, 5)
+    for (let k = 0; k < 12; k++) { let at = {x: mid.x + 3 * Math.cos(k * Math.PI / 6), z: mid.z + 3 * Math.sin(k * Math.PI / 6), there: false}, n = 0
+      for (; !at.there && n < 900; n++) { const was = at; at = stepToChair(at, chair, 0.03); expect(far(was, at), `${k}`).toBeLessThan(0.06) }
+      expect(at.there, `${k}`).toBe(true); expect(far(at, chair), `${k}`).toBeLessThan(0.05) }
+    const side = (s: 1 | -1): FilmWorld => ({hero: {x: chair.x, z: chair.z}, who: {x: seat.x, z: seat.z}, toward: {x: mid.x + s * 9 * Math.cos(seat.face), z: mid.z - s * 9 * Math.sin(seat.face)}, small: true, tall: true, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: 1.16, v: 0}})
+    expect(TABLE_ROOM['turn-ticket']).toBeGreaterThan(1)
+    expect([1, -1].some(s => filmSees('turn-ticket', side(s as 1 | -1), open, () => true))).toBe(true)
+  })
+  it('what he promised there is kept the first time they go, two years later', () => {
+    const st = startAt('hapoel-tel-aviv'), made = missionById(AT_THE_TABLE)!.aftermath, kept = missionById('the-way-in')!
+    expect(JSON.stringify(made)).toContain('promise:take-me-there'); expect(JSON.stringify(kept.aftermath)).toContain('promise:take-me-there'); expect(kept.age).toBeGreaterThan(st.age)
+  })
+  it('every main chapter opens as a meeting: both of them speak, and the last word is his who asks', () => {
+    for (const m of MISSIONS.filter(q => q.kind === 'main')) { const bs = STAGED[`story.m.${m.id}.offer`]; expect(bs, m.id).toBeTruthy()
+      if (!OFFERS[`story.m.${m.id}.offer`]) continue
+      expect(bs!.length, m.id).toBeGreaterThan(2); expect(bs!.some(b => b.who === 'hero'), m.id).toBe(true); expect(bs!.at(-1)!.who, m.id).not.toBe('hero') }
+  })
+  it('between two pieces of the day nobody has another story for him', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), f = src.slice(src.indexOf('const storyFor = useCallback'), src.indexOf('const dr = dramaFor('))
+    expect(f).toContain('if (nextOfFirstDay(playRef.current.state) !== null) return null')
+  })
+  it('whoever has walked up to him about one thing says that thing first', () => {
+    const s0 = startAt('hapoel-tel-aviv', 'half-a-loaf'), play = newPlay(s0), his = nextMissions(s0).filter(o => o.mission.giver === 'dad' && !o.mission.prep)
+    expect(his.length).toBeGreaterThan(1)
+    for (const o of his.slice(0, 4)) { const t = storyTalk(play, 'dad', () => false, o.mission.id), main = his.find(q => q.why === 'main'); expect(t.start).toBe(`m:${(main ?? o).mission.id}`) }
+  })
+})

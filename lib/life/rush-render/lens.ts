@@ -55,3 +55,31 @@ export function inPerson(o: THREE.Object3D): boolean {
   for (let p: THREE.Object3D | null = o; p; p = p.parent) { const u = p.userData as {human?: unknown; standIn?: unknown}; if (u.human || u.standIn) return true }
   return false
 }
+
+/** a film's picture of him and of nobody else (the print of a year, a look up at a window): not the opening's street, not a stand */
+export const alonePicture = (f: {cast: readonly unknown[]; open?: unknown; roar?: number}): boolean => !f.cast.length && !f.open && f.roar === undefined
+/** he is between the lens and the one the picture is of, or so near its edge that only a part of him would be in it */
+export function inTheLens(cam: {x: number; z: number}, him: {x: number; z: number}, p: {x: number; z: number}): boolean {
+  const dx = him.x - cam.x, dz = him.z - cam.z, d = Math.hypot(dx, dz)
+  if (d < 0.2 || d > 6) return false
+  if (Math.hypot(p.x - him.x, p.z - him.z) < 1.5) return true // (at his elbow: a man and his jacket were half of the picture of his first packet)
+  const fx = dx / d, fz = dz / d, deep = (p.x - cam.x) * fx + (p.z - cam.z) * fz, side = Math.abs((p.x - cam.x) * -fz + (p.z - cam.z) * fx)
+  return deep > -0.3 && deep < d - 0.2 && side < 0.6 + Math.max(0, deep) * 0.55
+}
+/** a talk opens on a face the lens would have to turn to by more than this (radians): then it is a cut, as in a film, and never a sweep through the street */
+export const CUT_FROM = 1.15
+/** or that stands farther off than this (metres): from the street into the flat the lens passed through the wall of the house */
+export const CUT_OVER = 7
+type At = {x: number; z: number}
+export function opensBehind(pos: At, look: At, toPos: At, toLook: At): boolean {
+  const a = Math.atan2(look.x - pos.x, look.z - pos.z), b = Math.atan2(toLook.x - toPos.x, toLook.z - toPos.z), d = Math.atan2(Math.sin(b - a), Math.cos(b - a))
+  return Math.abs(d) > CUT_FROM || Math.hypot(toPos.x - pos.x, toPos.z - pos.z) > CUT_OVER
+}
+/** where a passer walks while two people talk on his pavement: his own pace along his own way (`face`), and a step aside that opens before them and closes after. `k` is how far into the talk we are */
+export const TALK_ROOM = {near: 2.7, far: 5} as const
+export function roundTalk(p: At & {face: number}, mid: At, k: number): At {
+  const ux = Math.sin(p.face), uz = Math.cos(p.face), dx = p.x - mid.x, dz = p.z - mid.z, t = dx * ux + dz * uz, l = dx * uz - dz * ux
+  if (Math.abs(t) >= TALK_ROOM.far || Math.abs(l) >= TALK_ROOM.near) return {x: p.x, z: p.z}
+  const want = TALK_ROOM.near * (1 + Math.cos(Math.PI * t / TALK_ROOM.far)) / 2, off = (Math.max(Math.abs(l), want) * (l < 0 ? -1 : 1) - l) * Math.min(1, Math.max(0, k))
+  return {x: p.x + uz * off, z: p.z - ux * off}
+}

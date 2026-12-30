@@ -12,6 +12,8 @@
 /* a remark in the street: the same bubble, smaller, over whoever let it fall; the game goes on */
 .remark { position: absolute; inset: 0 auto auto 0; --say: calc(var(--fs-4) * var(--hud-scale, 1)); transition: opacity var(--m-state); }
 .remark .bubble { position: relative; }
+/* (a card at the top is read alone: what a passer-by lets fall waits under it, never through it, 30.12.2026) */
+:global(:root:has([data-life='hood-lane'] > li)) .remark .bubble { visibility: hidden; }
 .remark .words { padding: 7px 13px 8px; max-inline-size: min(13.5rem, 58vw); }
 
 /* what is said inside a live scene: the bubble of a conversation, standing low in the picture under the people it is about */

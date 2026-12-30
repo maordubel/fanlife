@@ -18,6 +18,7 @@ import type {OpenSky, TwoFaces} from './kept-shots'
 import {FIRST_FILMS, FIRST_FILM_IDS, type FirstFilmId} from './firsts'
 import {castEntry} from './castBook'
 import {TURN_SHOTS, TURN_FILM_IDS, type TurnFilmId} from './turns'
+import {DAY_CUT_FILMS, isDayCut, type DayCutId} from './day-cuts'
 import {isMood, MOOD_FILMS, type FilmLips, type MoodFilmId, type MoodNow} from './mood'
 import {ANSWER_FILMS, ANSWER_IDS, answersTo, type AnswerFilmId} from './answers'
 import {isFamily} from './family-turns'
@@ -27,7 +28,7 @@ import {paperCues, paperLength, paperTurn, DIVE} from './paper/engine'
 import {PAPER_IDS, paperFor, paperOf, paperWords, type PaperId} from './paper/films'
 
 /** a BRIDGE: a transition between two states of the life (an age, a morning, a gate, the way home), after THE WORKER's own cuts: short, no fact, skippable */
-export type BridgeId = 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'day-turn' | 'later-turn' | MoodFilmId | 'act-child' | `paper-${PaperId}`
+export type BridgeId = 'matchday-morning' | 'dial-to-floodlight' | 'street-to-stand' | 'walk-home-won' | 'walk-home-lost' | 'walk-home-drew' | 'morning-after' | 'shirt-in-street' | 'new-day' | 'day-turn' | 'later-turn' | MoodFilmId | DayCutId | 'act-child' | `paper-${PaperId}`
 /** the films of a night he lives in the stand (story/match-stays.ts): the last minutes, another goal of ours, the whistle by how it ended */
 export type MatchFilmId = 'closing-minutes' | 'goal-again' | 'whistle-won' | 'whistle-lost' | 'whistle-drew' | 'match-rest'
 export type FilmId = 'last-shot' | 'with-dad' | 'same-step' | 'their-first' | 'kick-off' | 'the-goal' | MatchFilmId | 'cold-open' | 'first-arrival' | 'opening' | WonFilmId | FirstFilmId | TurnFilmId | AnswerFilmId | BridgeId
@@ -36,7 +37,7 @@ export type FilmLens = 'crane' | 'dolly' | 'close' | 'long' | 'plate' | 'match'
 export type FilmMood = 'neutral' | 'warm' | 'smile' | 'laugh' | 'proud' | 'surprised' | 'worried'
 /** a point in the picture: metres, `y` up from the ground */
 export type FilmPoint = {x: number; y: number; z: number}
-export type FilmPose = {/** the lips: a shout, a song (0 … 1) */ speak?: number; /** sitting on somebody's shoulders (`FilmActor.up` is the seat) */ ride?: boolean; speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | 'hold' | 'held' | 'cheer' | 'carryKid' | null; /** down on one knee to a child (0 … 1) */ kneel?: number; /** where his right and his left hand are, in the world (a lace, a cheek, the other one's hand) */ handR?: FilmPoint | null; handL?: FilmPoint | null; /** what his eyes and head are on, in the world: instead of `lookDown` */ look?: FilmPoint | null; /** the lips, breath: he is out of breath */ panting?: boolean; /** how far his fingers are closed (0 … 1): round a hand */ grip?: number; /** the thumb and the first finger of his right hand meet on something thin (0 … 1) */ pinch?: number; /** what `handL`/`handR` name goes into the palm, not to the wrist */ palm?: boolean; /** the elbow hangs under the raised hand (0 … 1) */ hang?: number; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
+export type FilmPose = {/** the lips: a shout, a song (0 … 1) */ speak?: number; /** sitting on somebody's shoulders (`FilmActor.up` is the seat) */ ride?: boolean; /** on a chair */ sit?: boolean; speed?: number; mood?: FilmMood; joy?: number; lookDown?: number; celebrate?: boolean; gesture?: 'give' | 'thumb' | 'shoulder' | 'shrug' | 'wave' | 'scarfOn' | 'ruffle' | 'hold' | 'held' | 'cheer' | 'carryKid' | null; /** down on one knee to a child (0 … 1) */ kneel?: number; /** where his right and his left hand are, in the world (a lace, a cheek, the other one's hand) */ handR?: FilmPoint | null; handL?: FilmPoint | null; /** what his eyes and head are on, in the world: instead of `lookDown` */ look?: FilmPoint | null; /** the lips, breath: he is out of breath */ panting?: boolean; /** how far his fingers are closed (0 … 1): round a hand */ grip?: number; /** the thumb and the first finger of his right hand meet on something thin (0 … 1) */ pinch?: number; /** what `handL`/`handR` name goes into the palm, not to the wrist */ palm?: boolean; /** the elbow hangs under the raised hand (0 … 1) */ hang?: number; /** his hand goes to the boy: chest (handing over) or shoulder */ reach?: 'chest' | 'shoulder' | null; bend?: number}
 export type FilmActor = {x: number; z: number; /** the way he faces, radians (atan2(dx, dz)) */ face: number; pose: FilmPose; /** lifted off the ground this far (metres): a boy on his father's shoulders */ up?: number; /** one of the crowd behind: shown when his body is there, and the picture never waits for him */ crowd?: true}
 export type FilmCam = {x: number; y: number; z: number; lx: number; ly: number; lz: number; fov: number; /** nothing nearer the lens than this is in the picture (a bollard, a post beside a lens that stands in the street) */ near?: number}
 export type FilmInsert = 'shirt' | 'night' | /** a bridge's glass: the radio dial, the title (year, age, place: never a result) */ 'dial' | 'title' | null
@@ -596,8 +597,8 @@ export const paperOfFilm = (id: string): PaperId | null => { const p = id.starts
 /** a film of time going by over his street */
 export const isDayTurn = (id: string): boolean => id === 'day-turn' || isLater(id)
 /** the same day, later: over the street, or over the small thing a man beside him does meanwhile (mood.ts) */
-export const isLater = (id: string): boolean => id === 'later-turn' || isMood(id)
-const BRIDGES: Readonly<Record<BridgeId, Film>> = {'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY, 'day-turn': DAY_TURN, 'later-turn': LATER_TURN, ...MOOD_FILMS, 'act-child': ACT_CHILD, ...PAPER_FILMS}
+export const isLater = (id: string): boolean => id === 'later-turn' || isMood(id) || isDayCut(id)
+const BRIDGES: Readonly<Record<BridgeId, Film>> = {'matchday-morning': MATCHDAY_MORNING, 'dial-to-floodlight': DIAL_TO_FLOODLIGHT, 'street-to-stand': STREET_TO_STAND, 'walk-home-won': WALK_HOME_WON, 'walk-home-lost': WALK_HOME_LOST, 'walk-home-drew': WALK_HOME_DREW, 'morning-after': MORNING_AFTER, 'shirt-in-street': SHIRT_IN_STREET, 'new-day': NEW_DAY, 'day-turn': DAY_TURN, 'later-turn': LATER_TURN, ...MOOD_FILMS, ...DAY_CUT_FILMS, 'act-child': ACT_CHILD, ...PAPER_FILMS}
 /**
  * The HOOK on every transition (owner, 17.12.2026: the studio's hook laws on the films between scenes): the last shot of
  * a bridge that carries no line of its own ends on an open loop toward the scene it leads into (`film.hook.<bridge>`).

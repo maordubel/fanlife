@@ -15,6 +15,7 @@
  */
 import {STAGES, type Mission, type StageId, type StoryState} from './types'
 import {CHAPTERS, CHAPTERS_LATE} from './script'
+import {behind} from './first-day'
 
 /** the shared chapters every life lives, in the screenplay's order */
 export const CORE: readonly string[] = [...CHAPTERS, ...CHAPTERS_LATE].map(c => c.id)
@@ -29,7 +30,7 @@ export const isCore = (id: string): boolean => CORE_SET.has(id)
 export const OF_A_YEAR: readonly string[] = ['half-a-loaf', 'm01-frequency', 'm02-left-foot']
 export const isOfAYear = (id: string): boolean => OF_A_YEAR.includes(id)
 /** the shared chapters lived before the main chapter of their own age (the first morning comes before the first match) */
-export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['open-radio', 'open-wall'])
+export const BEFORE_SAME_AGE: ReadonlySet<string> = new Set(['one-ticket', 'the-street-empties', 'open-radio', 'open-wall'])
 /** a club's own station whose recorded night came before the night the main chapter of the same age stands on: that
  *  chapter waits for it, so no life walks back to an earlier night (held by tests/life-plate-year.test.ts) */
 export const NIGHT_BEFORE: Readonly<Record<string, readonly string[]>> = {'know-in-time': ['hta-another-home'], 'away-abroad': ['hta-sixteen-years', 'pao-other-side'], 'first-away': ['pao-the-chair']}
@@ -78,7 +79,7 @@ export function heldBy(state: Pick<StoryState, 'age' | 'done'>, next: Pick<Missi
   const night = stations.find(s => s.age < next.age && !state.done.includes(s.id) && available(s.id))
   if (night) return night.id
   for (const id of CORE) {
-    if (state.done.includes(id) || !available(id)) continue
+    if (behind(state, id) || !available(id)) continue
     const c = [...CHAPTERS, ...CHAPTERS_LATE].find(x => x.id === id)!
     if (c.age < next.age || (c.age === next.age && BEFORE_SAME_AGE.has(id))) return id
   }

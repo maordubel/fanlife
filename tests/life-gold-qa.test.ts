@@ -6,6 +6,7 @@
  *   16_GOLD    — the non-negotiable chronology: radio OR yard on day 2, the alias cards never replay the opening, a yard-first
  *                life needs no radio, a night heard at home is no stub and no trip, every life ends at LAST.
  */
+import {FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {readFileSync, readdirSync, statSync} from 'node:fs'
 import path from 'node:path'
 import {describe, expect, it} from 'vitest'
@@ -52,9 +53,9 @@ describe('20_SCREENS · the exact primary labels', () => {
 })
 
 describe('16_GOLD · the non-negotiable chronology', () => {
-  it('day 2 is the radio OR the yard: both are offered to a new life, and the yard needs no radio', () => {
-    const first = nextMissions(newLife()).map(o => o.mission.id)
-    expect(first).toContain('open-radio'); expect(first).toContain('open-wall')
+  it('the first day is one story that ends at the radio (owner, 30.12.2026), the yard is the day after it, and the yard needs no radio of its own', () => {
+    expect(nextMissions(newLife()).map(o => o.mission.id)).toEqual(['one-ticket'])
+    expect(nextMissions({...newLife(), done: [...FIRST_DAY], flags: Object.fromEntries(FIRST_DAY.map(id => [`story:done:${id}`, true]))}).map(o => o.mission.id)).toContain('open-wall')
     expect(missionById('open-wall')!.needs?.has ?? []).not.toContain('story:done:open-radio')
   })
   it('the alias cards (M01, M02) are never the opening: they wait until the opening they replay is lived', () => {

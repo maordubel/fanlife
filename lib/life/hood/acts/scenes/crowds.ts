@@ -280,7 +280,7 @@ export const drumScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx) {
         const who = (up ? FACES[i % 5]!.replace('f-', 'u-') : FACES[i % 5]!) as SpriteId, px = cx + (c - 1) * W * 0.088
         sprite(g, who, px, y - hop, {m, tint: hash(i) < 0.3 + 0.7 * with3 ? club : COATS[i % 6]!})
         // a block he does not face is in the shade, never a block of glass (the seats showed through them, 26.12.2026)
-        if (!on) sprite(g, who, px, y - hop, {m, dark: LOOK.night, alpha: 0.4})
+        if (!on) sprite(g, who, px, y - hop, {m, dark: LOOK.night, alpha: 0.2})
       }
     })
     tread(g, W, y - 2, H * 0.03, 0.3 + r * 0.16)

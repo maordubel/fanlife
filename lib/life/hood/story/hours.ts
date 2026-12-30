@@ -29,6 +29,8 @@ export const SCENE_HOURS: Readonly<Record<string, number>> = {
   'arms-up': at(17, 10), 'the-armchair': at(19, 20), 'their-saturday': at(8, 0), 'dads-cupboard': at(11, 0), 'the-bucket': at(10, 40),
   'no-reserved-place': at(16, 0), 'handed-on': at(17, 30), 'the-key': at(18, 30), 'the-way-home': at(17, 40),
   /* ── the shared chapters ── */
+  // (his first day, first-day.ts: a morning, an afternoon and an evening of one match)
+  'one-ticket': at(9, 10), 'first-noise': at(14, 30), 'the-street-empties': at(15, 20), 'open-radio': at(17, 40),
   'f01-drawer': at(8, 0), 'f02-colour': at(16, 10), 'f03-window': at(14, 30), 'f05-after': at(7, 45), 'f06-envelope': at(14, 45),
   'f07-holder': at(10, 0), 'f08-table': at(12, 30), 'f10-way': at(9, 10), 'f11-last': at(23, 30), 'f12-face': at(18, 0),
   'f13-wage': at(16, 0), 'f14-evening': at(19, 40), 'f15-trusted': at(11, 10), 'f16-bigger': at(18, 40), 'f18-diary': at(12, 40),

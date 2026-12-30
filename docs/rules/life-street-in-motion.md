@@ -17,3 +17,8 @@ round may not undo:
    have none; with reduced motion there is none; standing still it costs nothing.
 5. **The HUD steps back while he walks** and is whole again the moment he stops, touches it, or somebody is near. On an
    upright phone the street rides up a little so his feet stand clear of the buttons. Every button has its name under it.
+
+**The street has its own clock** (`rush/sim.ts → streetT`, 30.12.2026). While he talks and while a film plays his own time stands
+still, and the street's does not: a man froze in the middle of a step behind the two who spoke. Nobody passes at his elbow
+in a picture that is of him alone (`rush-render/lens.ts → inTheLens`), and a hand on its way to a small boy's shoulder is
+looked at from his side, so that a sleeve never covers his face.

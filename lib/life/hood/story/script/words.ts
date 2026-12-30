@@ -32,7 +32,17 @@ export const SCRIPT_WORDS: Record<string, string> = {
   ...HANDS_WORDS,
   ...VARIANT_WORDS,
   'story.script.kicker': 'From the screenplay',
-  ...ch('open-radio', {title: 'The voice in the rain', offer: '“The whole street’s got the match. We’ve got static. You’ve got the only free arm in the house.”', again: '“The chair’s at the window. He’s drowning in there!”', done: '“Keep that arm. We’ll be needing it.”',
+  ...ch('one-ticket', {title: 'One ticket', offer: '“Come here. I’ve saved you a seat. Do you know what today is?”', again: '“That chair’s yours. Sit.”', done: '“One day. You and me.”',
+    a: {birthday: 'Guess: a birthday', going: 'Ask if you’re going somewhere'},
+    c: 'Out of his pocket comes a ticket. One. You look behind it. There isn’t another.', cc: {whose: '“Whose is it?”', knees: '“I can sit on your knees.”'},
+    after: 'He put it back in his pocket, and his hand stayed on it all morning.',
+    s: {birthday: '“Bigger than a birthday. …Come here. Closer.”', going: '“Who’s been talking? …Come here. Closer.”', end: '“One day I’ll take you there. You and me.”'}}),
+  ...ch('the-street-empties', {title: 'The street goes quiet', offer: '“Well? We’re off! And he’s got a ticket!”', again: '“Well? They’re leaving without us!”', done: '“I’ll shout it so you hear.”',
+    a: {go: 'Tell Dad to go', stay: 'Ask him not to'},
+    c: 'Dad gets up. He holds out the ticket. Not to you. To {neighbour}.', cc: {why: '“Why aren’t you going?”', 'a-goal': '“Bring us a goal!”'},
+    after: 'The whole street went to the match. The two of you stayed.',
+    s: {go: '“From the window? It’s burning a hole in my pocket.”', stay: '“That was a very loud nothing.”', end: '“There was one ticket. And there’s two of us. Come. We’ve got a radio.”'}}),
+  ...ch('open-radio', {title: 'The man in the radio', offer: '“The whole street’s got the match. We’ve got static. You’ve got the only free arm in the house.”', again: '“The chair’s at the window. He’s drowning in there!”', done: '“Keep that arm. We’ll be needing it.”',
     a: {aerial: 'Hold the aerial for him', sill: 'Reach for the window'},
     c: 'Your arm is shaking, and the match isn’t over.', cc: {higher: 'Hold it to the end', 'mum-holds': 'Hand it to Mum and sit by Dad', 'save-it': 'Go down to the others. He’ll save you the rest'},
     after: 'You were six. The first match of your life was a voice, and you held it up.',
@@ -165,9 +175,9 @@ export const SCRIPT_WORDS: Record<string, string> = {
   'story.keep.road-thing': 'Something small from the road', 'story.keep.night-ticket': 'The night the last one had gone', 'story.keep.the-poster': 'The poster, folded',
 
   /* promises (the indicator says "Promise recorded / kept / broken"; these name what) */
-  'story.radio.sides': 'What a match',
+  'story.radio.sides': 'What a match', 'story.radio.them': 'The big match',
   'story.radio.day': 'One afternoon',
-  'story.promise.second-half': 'Dad saves you the rest of the match', 'story.promise.show-again': 'See it again tomorrow', 'story.promise.kiosk-favour': 'A favour owed to the kiosk',
+  'story.promise.take-me-there': 'One day, the two of you, there', 'story.promise.second-half': 'Dad saves you the rest of the match', 'story.promise.show-again': 'See it again tomorrow', 'story.promise.kiosk-favour': 'A favour owed to the kiosk',
   'story.promise.mend-tyre': 'Mend his bike tyre', 'story.promise.meet-again': 'Meet again', 'story.promise.an-evening': 'Another evening with Dad', 'story.promise.pay-back': 'Pay the loan back',
 
   /* the eight early biographies */

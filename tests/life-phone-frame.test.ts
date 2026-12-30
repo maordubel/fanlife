@@ -8,7 +8,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
-import {bodyOrder, DOLL_TO, humanOf, isDrawn, NAMED_AFTER, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
+import {bodyOrder, DOLL_TO, DOLL_WAIT, humanOf, isDrawn, NAMED_AFTER, NAMED_FURTHER} from '@/lib/life/rush-render/human/human'
 import {footed} from '@/lib/life/rush-render/look/kitDress'
 import {FAR_BODY, FAR_BODY_H, farBodies, farBodyGeometry} from '@/lib/life/rush-render/human/farBody'
 import {SKIN_TIER} from '@/lib/life/rush-render/human/skinTier'
@@ -122,7 +122,8 @@ describe('a far person is the far body: one packed draw', () => {
     const eye = new THREE.Vector3(0, 1.6, 0)
     troupe.update(eye)
     // (their skinned bodies are not here yet: past DOLL_TO metres nobody is a jointed doll)
-    const far = figs.filter(f => f.position.distanceTo(eye) > DOLL_TO).length; expect(DOLL_TO).toBeLessThanOrEqual(3)
+    // (and whoever stands close waits a few seconds for his own body before a doll is shown there, DOLL_WAIT)
+    const far = figs.filter(f => f.position.distanceTo(eye) > Math.max(DOLL_TO, DOLL_WAIT.near)).length; expect(far).toBeGreaterThan(8); expect(DOLL_TO).toBeLessThanOrEqual(3)
     expect(troupe.far.count).toBe(far)
     expect(troupe.count().far).toBe(far)
     // whoever has a body of his own is not drawn a second time by the instanced crowd (a doll stood round every man at the gate)

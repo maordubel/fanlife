@@ -35,7 +35,7 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import {carAt, walkerAt, type Level, type Look, type PickupKind} from '@/lib/life/rush/level'
-import {patrolLook, stepTarget, type Sim} from '@/lib/life/rush/sim'
+import {patrolLook, stepTarget, streetT, type Sim} from '@/lib/life/rush/sim'
 import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour, clubCloth} from './colour'
 import {dressCity} from './city'
@@ -101,6 +101,8 @@ import {keepFace, onShoulder, shoulderOf, turned as lensTurned, type Head3} from
 import {faceSide, landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal, toWorld} from '@/lib/life/hood/acts3d'
 import {dressLife, type LifeDress} from './life'
+import {CHILD_SEAT} from '../hood/table-turns'
+import {folkOut} from '@/lib/life/hood/story/first-day'
 import type {AmbState} from '@/lib/life/hood/ambient'
 import {dressFlat} from './flat'
 import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfaces'
@@ -143,7 +145,8 @@ import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {createCloths} from '../../kit/worn/cloth'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
-import {inLens, inPerson, lensHidden, lensHide, lensReach} from './lens'
+import {nearHand} from '@/lib/life/hood/castPlace'
+import {alonePicture, inLens, LENS_CLEAR, inPerson, inTheLens, lensHidden, lensHide, lensReach, opensBehind, roundTalk} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
@@ -168,12 +171,13 @@ export type View = {/** the rain of the scene he is in (hood/rain.ts); `storm`: 
   /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
     /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
+    /** what he has picked up is his to bring (a carrying challenge): it hangs from his hands until it is handed over */ carry?: boolean
     /** he smokes, and he is outdoors: left standing a while, he lights one (story/habits.ts) */ smokes?: boolean
     /** the end goes up in song with him as he holds his thing up (story/matchday-scenes.ts → surgeNow) */ surge?: boolean
   /** the scarf's end is still caught in the door of his room (tune.ts → doorScarfThere) */ doorScarf?: boolean
   /** the ball at his threshold (threshold.ts → thresholdBall) */ courtBall?: {x: number; y: number; z: number} | null
   /** how together the end is singing with him (terrace.ts → unity, 0..1): the crowd in the picture moves with it */ chant?: number
-  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean; /** there are people in the ground now (hood/groundDay.ts); false = bare steps and an empty pitch */ groundFull?: boolean
+  /** the day is a matchday: the street dresses for it (the club's cloth over the road) */ matchday?: boolean; /** who is out in the street on his first day (story/first-day.ts): those on their way to the match, or nobody; absent: as on any day */ folk?: 'going' | 'gone' | null; /** the other chair at Dad's table is kept for him: nobody else is at it (story/first-day.ts) */ kept?: boolean; /** he is on his way to that chair, or on it (`there`): the way his body faces */ chair?: {face: number; there: boolean} | null; /** there are people in the ground now (hood/groundDay.ts); false = bare steps and an empty pitch */ groundFull?: boolean
   /** the night's match at the ground (liveMatch.ts): its timeline and the second of it now; the pitch plays it (pitchPlay.ts) */ match?: {tl: import('../hood/liveMatch').Timeline; sec: number} | null
   /** the street's small lives, stepped by the host (it knows the player's presses) */ amb?: AmbState | null; /** who he is to the street right now (streetBrain.ts): the passers-by ask it as he comes near */ street?: StreetCtx | null}}
 export type Stage = {
@@ -602,6 +606,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
   /** the lines of the picture's sight this frame (nobody stands across them) */ const sights: [number, number, number, number][] = []
+  const loadAt = new THREE.Vector3(), loadAxis = new THREE.Vector3(), loadOff = new THREE.Vector3()
+  /** whoever is out of a picture that is of him alone (lens.ts → alonePicture) */ const coy = new Set<THREE.Object3D>()
   let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
@@ -986,6 +992,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let clerkIs: {p: Person; at: 'till' | 'door'; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
   const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
   const firstWalker = people.length
+  const standOf: (typeof level.standers)[number][] = []
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
   // some of the walkers walk a dog, some carry their shopping (look/streetLife.ts): the hood's streets only
   let streetLife: StreetLife | null = null
@@ -997,7 +1004,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const crewOf: (Crew | undefined)[] = [], crewSet = new Set(level.hood?.crews ?? [])
   // the cast book's people of every age are here from the first day: each is drawn in his own years (the loop below), or whoever comes into his life later talks and is not seen
   const bodies = level.hood?.bodies
-  ;[...level.standers.filter(s => !crewSet.has(s) && !(bodies && s.cast)), ...(bodies ?? []), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.idle ? {idle: s.idle} : {}), ...(s.cast ? {cast: s.cast, meet: 0, src: s, home: {x: s.x, z: s.z, face: s.face, lx: s.x, lz: s.z, step: 0}} : {})}) })
+  ;[...level.standers.filter(s => !crewSet.has(s) && !(bodies && s.cast)), ...(bodies ?? []), ...crewSet].forEach((s, i) => { if (s.hidden) return; crewOf[people.length] = s.crew; standOf[people.length] = s; people.push({x: s.x, z: s.z, face: s.face, look: s.look, mode: s.role === 'rival' ? 'rival' : 'stand', idx: i, react: 0, turn: s.face, bubbleAt: -9, ...(s.work ? {work: s.work} : {}), ...(s.sit ? {sit: true} : {}), ...(s.idle ? {idle: s.idle} : {}), ...(s.cast ? {cast: s.cast, meet: 0, src: s, home: {x: s.x, z: s.z, face: s.face, lx: s.x, lz: s.z, step: 0}} : {})}) })
   const tgt = level.targets[0]
   if (tgt?.kind === 'person' && tgt.look) people.push({x: tgt.x, z: tgt.z, face: Math.PI, look: tgt.look, mode: 'target', idx: 0, react: 0, turn: Math.PI, bubbleAt: -9})
   const N = Math.max(1, people.length)
@@ -1200,7 +1207,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const failed: {room: string; error: string}[] = []
   const builtFail = (room: string, e: unknown) => { const error = String((e as Error)?.message ?? e).slice(0, 200); failed.push({room, error}); console.warn('[LIFE] room not built:', room, error) }
   let roomDressing: ReturnType<typeof dressRoom> | null = null
-  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), year: level.hood.year, age: spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; arrivals.track('home-rooms', hd.real); homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
+  if (level.hood?.home) { try { const hd = dressHome({look: placesLook(spec.skin, level.hood.year), /* (his own age and the year it is: every flat was furnished for a boy of eleven, his cassette radio in it at six and his toy box at thirty, 30.12.2026) */ year: streetYear() ?? level.hood.year, age: o.heroAge ?? spec.age, scene, plan: level.hood.home, skin, lite, keep, std, floor: (k, m) => ground(k, m), banned: h => bannedColour(h, skin)}); doorScarf = hd.doorScarf; homeCut = hd.cut; homeShow = hd.show; homeObj = hd.group; arrivals.track('home-rooms', hd.real); homeLamps = hd.lights.map(l => ({l, base: l.intensity}))
     // the window light (ONE look): the hour's daylight through the back wall's windows, gone after dark
     const R = level.hood.home.rooms, w = new THREE.SpotLight('#e4ecff', 0, 14, 0.9, 0.8, 1.4); w.position.set(R.living.x0 + 0.3, level.hood.home.y + 2.4, (R.room.z0 + R.kitchen.z1) / 2); w.target.position.set(R.living.x1, level.hood.home.y, (R.room.z0 + R.kitchen.z1) / 2); scene.add(w, w.target); homeWindow = w
     const hp = scene.getObjectByName('home'); if (hp) roomDressing = dressRoom({parent: hp, plan: level.hood.home, club: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, second: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s, paper: hd.paper}); if (roomDressing) keep(roomDressing)
@@ -1335,7 +1342,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     const glow = new THREE.Sprite(keep(new THREE.SpriteMaterial({map: glowTex, color: (p.step === null ? C('#ffffff') : tint.clone()).multiplyScalar(p.step === null ? 0.6 : 1.1), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); glow.scale.set(1.3, 1.3, 1); glow.position.y = 0.55; g.add(glow)
     if (p.inside !== undefined) glow.visible = false
     if (p.step !== null && p.inside === undefined) { const b2 = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.12, 0.12, 9, 8, 1, true)), keep(new THREE.MeshBasicMaterial({map: beamTex, color: tint.clone(), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))); b2.position.y = 4.5; g.add(b2); shaft = b2 }
-    return {g, item, glow, shaft: shaft as THREE.Mesh | null}
+    return {g, item, glow, shaft: shaft as THREE.Mesh | null, /** it hangs from his hand now (`View.hood.carry`) */ taken: false, box: null as THREE.Box3 | null}
   })
   // the street's stickers wear THE ALBUM's faces (look/stickerFace.ts): the nearest one he has not picked up is the man
   // he will find next, the next nearest the one after, re-dealt as he walks — so the one he steps on is the one he gets
@@ -1769,7 +1776,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   wayTex.colorSpace = THREE.SRGBColorSpace
   const wayArrow = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.8, 1).rotateX(-Math.PI / 2).rotateY(Math.PI)), keep(new THREE.MeshBasicMaterial({map: wayTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false})))
   wayArrow.renderOrder = 3; wayArrow.visible = false; dayFix(wayArrow); scene.add(wayArrow); let wayTurn = 0, /** how far the thing he is after was at the last frame */ aimOff = Infinity
-  let pairK = 0, talkKey = '', talkT = 0, talkK = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
+  let pairK = 0, talkKey = '', talkT = 0, talkK = 0, leapT = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
   const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, front = (m: THREE.MeshStandardMaterial) => frontPage(m, {town: townOfClub(spec.skin, skin.town), lite, banned: h => bannedColour(h, skin), own: skin.p, keep}), snap = snapshots(keep), handPass = createHandPass({scene, keep, club: clubThing, front, snap}), shown = createShown({tongue: screenLang, ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing, front, snap}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
   // the light of a first time (hood/firsts.ts → glow): soft behind him, never yellow, and specks that rise through it
@@ -1790,7 +1797,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     im.src = src } return gotTex }
   /** the face of the cast book's person he is talking to (they are drawn with the street's people, not by hood.ts) */
   let castFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null
-  let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null, ambNow: AmbState | null = null
+  let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D; goes?: {x: number; z: number}} | null = null, ambNow: AmbState | null = null
   const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
   function visibleBlocker(node: THREE.Object3D) {
     for (let p: THREE.Object3D | null = node; p; p = p.parent) {
@@ -1940,7 +1947,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (it starts when they stand at arm's length, and not from down the street)
       handPass.step(vt?.pass ?? null, !!vt, dt, them?.visible ? {x: them.position.x, z: them.position.z, chest: them.position.y + chest(them, 1.1)} : null, {x: hero.position.x, z: hero.position.z, chest: hero.position.y + chest(hero, child ? 0.82 : 1.1)}, !!reduced, !vt || !hoodDress || hoodDress.stands(vt.who)) }
     pairK += ((handPass.two ? 1 : 0) - pairK) * Math.min(1, dt * 5) // (both faces are sharp while something passes between them)
-    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0, hand: handPass.hands('them'), giving: handPass.busy} : null
+    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0, hand: handPass.hands('them'), giving: handPass.busy, seated: vt.who === 'dad' && !!view.hood?.chair} : null
     t += dt
     const heading = sim.heading
     // people
@@ -2011,12 +2018,17 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (p.cast && isMother(p.cast.id) && (view.film?.cast.some(c => c.who === 'mum') || named.get('mum')?.visible)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       // from the terrace the street behind the far stand is out of sight: nobody passing there is drawn on the grass
       if (p.mode === 'walk' && onStand) { const gone = extras[i]; if (gone) gone.visible = false; continue }
-      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, sim.t); p.x = w.x; p.z = w.z; p.face = w.face }
+      if (p.mode === 'walk') { const w = walkerAt(level.walkers[p.idx]!, streetT(sim)); p.x = w.x; p.z = w.z; p.face = w.face
+        // two people are talking on his pavement: he walks round them, he does not come through the back of the picture at arm's length (30.12.2026)
+        if (level.hood && talkK > 0.01 && !inRoom) { const r = roundTalk({x: w.x, z: w.z, face: w.face}, sim, talkK); if (!level.blocks.some(b => r.x > b.x0 - 0.2 && r.x < b.x1 + 0.2 && r.z > b.z0 - 0.2 && r.z < b.z1 + 0.2)) { p.x = r.x; p.z = r.z } } }
+      // the street goes to the match, and then there is nobody in it (story/first-day.ts)
+      { const own = p.mode === 'walk' ? level.walkers[p.idx] : standOf[i], out = folkOut(view.hood?.folk, p, level.goal) || (!!view.hood?.kept && !!standOf[i]?.atHis); if (own && (own.off ?? false) !== out) own.off = out; if (out) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       const dx = p.x - sim.x, dz = p.z - sim.z, d2 = dx * dx + dz * dz
       // in a room the lens is a step or two behind him: whoever stands on that line hides all of him (the mother in the
       // kitchen filled the picture, 23.12.2026), so he is not in it until the lens has moved
       if (!speaks && !lensTo && inRoom) { const hx = sim.x - lx0, hz = sim.z - lz0, h2 = hx * hx + hz * hz || 1, u = ((p.x - lx0) * hx + (p.z - lz0) * hz) / h2, ox = p.x - (lx0 + hx * u), oz = p.z - (lz0 + hz * u)
         if (u > -0.1 && u < 1 - 0.35 / Math.sqrt(h2) && ox * ox + oz * oz < 0.17) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
+      if (view.film && alonePicture(view.film) && inTheLens(view.film.cam, view.film.hero, p)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (!speaks && p.mode !== 'target' && inSight(p.x, p.z)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (!speaks && lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') {
@@ -2040,7 +2052,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       { const d = yaw - p.turn; p.turn += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(dt * (speaks || p.away ? 7 : 4), 1) }
       const standing = p.mode !== 'walk', v = standing ? p.v ?? 0 : level.walkers[p.idx]!.v, psc = p.look.size * kidK
       // a stride covers the ground he covers: the phase is the distance walked over the stride's length (no sliding feet)
-      J.phase = i * 1.7 + (standing ? 0 : (v * sim.t) / (psc * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * v / psc))) * Math.PI * 2)
+      J.phase = i * 1.7 + (standing ? 0 : (v * streetT(sim)) / (psc * Math.max(0.9, Math.min(3.3, 0.85 + 0.42 * v / psc))) * Math.PI * 2)
       seedFigure(tmpl, i * 2.39)
       // he notices the boy going by: the head and the eyes follow him, and the face is glad
       const rel = Math.atan2(sim.x - p.x, sim.z - p.z) - p.turn, relY = Math.atan2(Math.sin(rel), Math.cos(rel))
@@ -2090,6 +2102,8 @@ export function createStage(o: {/** the whole street is too much for this comput
               else if (k === 'peel') { put(foldL, -0.02, 0); put(foldR, 0.05 * Math.cos(ph * 1.6), 0.05 * Math.sin(ph * 1.6)); bend = 0.1; lookDown = 0.5 }
               else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
+              // (what he works at comes up to him: a kitchen table is lower and further than an arm, and she lay over it with her head on the board, 30.12.2026)
+              if (two) for (const [o, side] of [[foldR, 1], [foldL, -1]] as const) nearHand(o, {x: p.x + rx * 0.17 * side, y: xf.position.y + 1.32, z: p.z + rz * 0.17 * side}, k === 'write' ? 0.66 : 0.58)
               pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
             } else pose(xf, {speed: v, sit: p.sit && !p.away, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: p.sit ? (up ? 1 : 0) : chat2 || up ? 1 : 0, gesture: p.sit ? null : up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isDrawn(xf)) continue
@@ -2136,7 +2150,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       carEx = cam.position.x; carEz = cam.position.z; carN = 0; barN = 0; lampN = 0; tailN = 0; beams?.begin(); carDirty = false; fleet()?.begin()
       if (laneFleet?.ready && duskDress?.cars) { duskDress.cars.hide(); duskDress.cars.at().forEach((c, i) => laneFleet.drive(nCars + i, c.x, c.z, c.ry)) }
       { const f = Math.min(lite ? 170 : 280, 1.4 / Math.max(0.003, scene.userData.air ?? (scene.fog as THREE.FogExp2 | null)?.density ?? 0.003)); carFar2 = f * f }
-      level.cars.forEach((c, i) => { const p = carAt(c, sim.t); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t, c.brake, c.lean) })
+      level.cars.forEach((c, i) => { const p = carAt(c, streetT(sim)); placeCar(i, p.x, p.z, c.path && p.head !== undefined ? Math.PI / 2 + p.head : c.axis === 'x' ? (c.dir === 1 ? 0 : Math.PI) : Math.PI / 2, c.police, t, c.brake, c.lean) })
       if (heroCar) placeCar(level.cars.length, sim.x, sim.z, Math.PI / 2 + (sim.heading - Math.PI) * -1, false, t)
       if (level.hood) {
         // a car with no place yet is not drawn at all
@@ -2223,6 +2237,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (a mission's thing and its light shaft are game marks: not in a film's picture)
       p.g.visible = !sim.got[i] && !hidden && !view.bare && !view.arena && pairK < 0.1 && !(view.film && (level.pickups[i]!.step !== null || !view.film.street)) // (an act has its own things: the street's sticker turned in the air in the middle of a run, 25.12.2026)
       if (!p.g.visible) return
+      if (p.taken) { p.taken = false; p.g.position.set(level.pickups[i]!.x, 0, level.pickups[i]!.z); p.item.scale.setScalar(1); p.glow.visible = level.pickups[i]!.inside === undefined }
       // the shaft is for finding it from down the street: near him the thing itself is seen, and five shafts at the kiosk never blind him
       if (p.shaft) { const far = beaconNear(Math.hypot(sim.x - p.g.position.x, sim.z - p.g.position.z)); p.shaft.visible = far > 0.02; (p.shaft.material as THREE.MeshBasicMaterial).opacity = 0.32 * far; p.glow.material.opacity = 0.3 + 0.5 * far }
       p.item.position.y = 0.55 + Math.sin(t * 2.2 + i) * 0.09; p.item.rotation.y = t * 1.6 + i
@@ -2356,8 +2371,14 @@ export function createStage(o: {/** the whole street is too much for this comput
     seatWait = atSeat ? seatWait + dt : 0
     const shot = film || af ? undefined : room?.shot ?? (seatWait > .85 ? 'bank' : undefined)
     placesDress?.update(sim.x, sim.z, room && shot !== room.shot ? {...room, shot} : room, reduced ? 0 : t)
+    for (const f of coy) f.visible = true
+    coy.clear()
     talkFace = hoodDress ? hoodDress.update(sim, view, t, dt, talkDir, ambNow, child, hero, film ? new Set(film.cast.map(c => c.who)) : af ? new Set(af.cast.map(c => c.who)) : null) : null
     if (!talkFace && talkDir) talkFace = castFace
+    // a picture of him alone is of him alone: whoever sits or stands between the lens and him, or fills its edge, is not in it (30.12.2026: half of Dad's face in the print of two years)
+    if (film && alonePicture(film) && level.hood) for (const p of level.hood.people) { const f = hoodDress?.figure(p.id); if (f?.visible && inTheLens(film.cam, film.hero, f.position)) { f.visible = false; coy.add(f) } }
+    // (and in play nobody he knows fills the lens: when the scarf's game closed, a jacket was the whole picture until the talk opened, 30.12.2026)
+    else if (!film && !af && !talkDir && level.hood) for (const p of level.hood.people) { const f = hoodDress?.figure(p.id); if (f?.visible && inLens(cam.position, f.position.x, f.position.y, f.position.z, 1.75, LENS_CLEAR)) { f.visible = false; coy.add(f) } }
     // the morning after a loss he lived the kiosk's shutter is half down (streetBrain.ts, from the host's `street:mood`)
     if (hoodDress) { const sc = view.hood?.street; hoodDress.shutter(!!sc && shutterHalf(sc)) }
     duskDress?.update(sim, t, dt, cam.position)
@@ -2560,6 +2581,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       hero.position.set(sim.x + bikeOff.x + Math.cos(hero.rotation.y) * aside, hero.position.y, sim.z + bikeOff.z - Math.sin(hero.rotation.y) * aside)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
       if (!level.hood || view.ending || view.brief) hero.rotation.y = heading
+      else if (view.hood?.chair) turnTo(hero, view.hood.chair.face, dt, 9, 7)
       else if (talkDir && talkFace) turnTo(hero, Math.atan2(talkFace.x - sim.x, talkFace.z - sim.z), dt, 7, 6)
       else if (shopping?.shot() && (shopAt = shopping.hero(hero, child, dt))) { hero.position.x = shopAt.x; hero.position.z = shopAt.z; turnTo(hero, shopAt.face, dt, 14, 12) }
       // (out of a film he turns from the lens to his street as the lens comes round him: a body's turn, unless he is already off)
@@ -2578,8 +2600,9 @@ export function createStage(o: {/** the whole street is too much for this comput
           const tt = talkT, you: Mood = beat ? (tt < 1.7 ? 'surprised' : tt < 4.3 ? 'smile' : tt < 7 ? 'laugh' : 'proud') : talkDir.you ?? 'warm'
           const up = talkFace ? Math.atan2(talkFace.y - (child ? 1.12 : 1.55), Math.max(0.4, Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z))) : 0
           const hp = handPass.hands('hero')
-          pose(hero, {speed: 0, mood: you, gaze: !hp || hp.look < 0.5, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0) + (hp ? 0.6 * hp.look : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : hp ? null : vt?.hands ?? null, ...(hp ? {reach: hp.reach, reachL: hp.reachL, palm: true, pass: true, grip: hp.grip} : {})}, t, dt)
-        } else {
+          pose(hero, {speed: view.hood?.chair && !view.hood.chair.there ? 1.3 : 0, ...(view.hood?.chair?.there ? {sit: true} : {}), mood: you, gaze: !hp || hp.look < 0.5, speak: vt?.mine ?? 0, lean: vt?.mine ? 0 : -0.07 * start1, lookDown: -0.08 * (vt?.mine ? 0 : start1) - Math.min(0.5, up) + (beat && tt > 1.2 && tt < 2.6 ? 0.25 : 0) + (hp ? 0.6 * hp.look : 0), joy: 0.6, gesture: beat && tt > 7.4 ? 'thumb' : hp ? null : vt?.hands ?? null, ...(hp ? {reach: hp.reach, reachL: hp.reachL, palm: true, pass: true, grip: hp.grip} : {})}, t, dt)
+        } else if (view.hood?.chair) pose(hero, view.hood.chair.there ? {speed: 0, sit: true, mood: 'warm', gaze: true} : {speed: 1.3, mood: 'warm'}, t, dt)
+        else {
           // he looks at whoever calls to him and at the people he knows as he passes them
           let gx = 0, gz = 0, gd = 99
           for (const q of level.hood.people) { if (q.gone) continue; const d = Math.hypot(q.x - sim.x, q.z - sim.z); if (d < 7 && d < gd) { gd = d; gx = q.x; gz = q.z } }
@@ -2675,7 +2698,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // camera
     // a jump of the hero (a save loaded, a cut, the QA stand's teleport): the lens comes with him at once, a step behind
     // and over him, instead of easing across the street through whatever walls lie between
-    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z)
+    if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); leapT = 1.2; const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z)
       // (and the stand's own lens is let go with it: eased out, it kept the picture at the ground for a second after he was home, 28.12.2026)
       standK = watchK = watchX = 0 }
     heroWas = {x: sim.x, z: sim.z}
@@ -2689,7 +2712,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // everybody who is in the picture stands on what is under him (see `standOn`)
     if (level.hood) { standers.add(hero); if (escFig) standers.add(escFig); for (const f of standers) if (f.visible) { const y = af ? f.userData.seatY as number | undefined : undefined; if (y !== undefined) { f.position.y = y; stood.delete(f) } else standOn(f, dt) } }
     // a film may lift him off the ground (film.ts → `up`: the boy on his father's shoulders): set over the ground, never eased
-    { const up = level.hood ? view.film?.hero.up ?? 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
+    { const up = level.hood ? view.film ? view.film.hero.up ?? 0 : view.hood?.chair?.there ? CHILD_SEAT : 0 : 0, c = up ? stood.get(hero) : undefined; if (c) hero.position.y = c.y + up }
     // (and the child on HIS shoulders: only the one who is played was ever lifted, and his own child stood hidden inside him, 28.12.2026)
     if (level.hood) for (const m of view.film?.cast ?? []) if (m.up) { const f = named.get(m.who), c = f && stood.get(f); if (f && c) f.position.y = c.y + m.up }
     if (!busRide) busSeen = false
@@ -2718,7 +2741,7 @@ export function createStage(o: {/** the whole street is too much for this comput
         const close = film.lens === 'close', ly = on && !on.who ? H.y + c.ly : H.y + (child && !on ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, ...(placed ? {lx: c.lx, ly: H.y + c.ly, lz: c.lz} : {lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04})} }
       // (a film that grows out of the game: its lens sets off from the picture he was playing in)
-      if (film.cut && film.glide && lensFam === 'street' && !hmF) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
+      if (film.cut && film.glide && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
       else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
@@ -3089,10 +3112,12 @@ export function createStage(o: {/** the whole street is too much for this comput
       // never the kiosk), eases in and out, and with reduced motion it cuts.
       const on = talkDir && talkFace && view.cam === 'chase' ? 1 : 0
       // (up in the stand it is a cut: on the way round the whole end comes into the picture at once, and the street is laid in the middle of the move)
-      talkK = reduced || (on === 1 && (stood.get(hero)?.y ?? hero.position.y) > 0.5) || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
+      // (a scene that has jumped, from the street into the flat, opens on the face that speaks: on the way there the lens passed through the wall, blue sky and plaster, 30.12.2026)
+      leapT = Math.max(0, leapT - dtReal)
+      talkK = reduced || (on === 1 && leapT > 0) || (on === 1 && (stood.get(hero)?.y ?? hero.position.y) > 0.5) || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
-        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '')
+        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT || (child && vt?.beat && (talkDir!.gesture === 'shoulder' || talkDir!.gesture === 'ruffle')) /* (a man's sleeve on its way to a small boy's shoulder goes over his mouth: that look is on the man, 30.12.2026) */ ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '') + (view.hood?.chair?.there ? ':sat' : '')
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
@@ -3145,7 +3170,8 @@ export function createStage(o: {/** the whole street is too much for this comput
           // The angle follows the distance the street leaves, so one face is always the same size
           if (medium && !hit) {
             // (he may still be on his way over: the lens is set for where he will stand, an arm's length off, and `talkLook` rides on his face)
-            const near1 = Math.min(dR, child ? 1 : 0.92), fx = hx + ax * near1, fz = hz + az * near1
+            const near1 = Math.min(dR, child ? 1 : 0.92), goes = farTalk ? undefined : talkFace.goes /* (up from his chair he stands beside it, not on the line he sat on: his sleeve was the picture of the boy in the scarf, 30.12.2026) */, fx = goes?.x ?? hx + ax * near1, fz = goes?.z ?? hz + az * near1, gR = Math.hypot(fx - hx, fz - hz)
+            const ux = gR > 0.3 ? (fx - hx) / gR : ax, uz = gR > 0.3 ? (fz - hz) / gR : az
             const his = shot === 'close', sx = his ? hx : fx, sy = his ? hh : talkFace.y, sz = his ? hz : fz, ex = his ? fx : hx, ez = his ? fz : hz, sgn = his ? 1 : -1
             const wide = cam.aspect >= 0.8, tall = (his && child ? MEDIUM.child : MEDIUM.adult) * (wide ? MEDIUM.wide : 1), man = his || !child ? 'adult' as const : 'child' as const, side = MEDIUM.side[man], back = MEDIUM.back[man], y = his ? sy + (child ? 0.2 : 0.04) : child ? hh + 0.1 : sy - 0.02
             // hard: inside something, through a wall of the flat, or something across his face. Soft: a post or a corner near the glass
@@ -3157,9 +3183,9 @@ export function createStage(o: {/** the whole street is too much for this comput
               const c = cost + (near0(x, z, 0.45) ? 0.6 : 0)
               if (c < best) { best = c; talkWant.set(x, y, z); hit = true }
             }
-            for (const [i, k] of [1, 0.8, 0.6].entries()) for (const sg of [pref, -pref]) look(ex + sgn * ax * back * k + px * sg * side, ez + sgn * az * back * k + pz * sg * side, i * 0.3 + (sg === pref ? 0 : 0.1))
+            for (const [i, k] of [1, 0.8, 0.6].entries()) for (const sg of [pref, -pref]) look(ex + sgn * ux * back * k + uz * sg * side, ez + sgn * uz * back * k + -ux * sg * side, i * 0.3 + (sg === pref ? 0 : 0.1))
             // no room behind him: from the side of the face, half in front of it, nearer and nearer
-            for (const [i, r] of [1.9, 1.4, 1].entries()) for (const sg of [pref, -pref]) look(sx + sgn * ax * r * 0.7 + px * sg * r * 0.72, sz + sgn * az * r * 0.7 + pz * sg * r * 0.72, 1 + i * 0.3)
+            for (const [i, r] of [1.9, 1.4, 1].entries()) for (const sg of [pref, -pref]) look(sx + sgn * ux * r * 0.7 + uz * sg * r * 0.72, sz + sgn * uz * r * 0.7 + -ux * sg * r * 0.72, 1 + i * 0.3)
             if (hit) {
               const d = talkWant.distanceTo(tmp.set(sx, sy, sz))
               talkFov = Math.max(20, Math.min(70, THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / d)))); talkAim.set(sx, sy + (wide ? -0.2 : 0.06), sz)
@@ -3188,6 +3214,8 @@ export function createStage(o: {/** the whole street is too much for this comput
           }
           }
         }
+        // the first look of a talk that lies behind the lens is cut to: turned to, it swept the street and its passers while the first words were said to nobody (30.12.2026)
+        if (on === 1 && talkK < 0.3 && opensBehind(camPos, camLook, talkPos, talkLook)) talkK = 1
         // (two people never stand quite still: the picture of the pair rides on where they stand, softly)
         if (both && pairOn) { const q = Math.min(1, dtReal * 5); talkLook.x += (mx - talkLook.x) * q; talkLook.z += (mz - talkLook.z) * q; talkPos.x = talkLook.x + pairAt.x; talkPos.z = talkLook.z + pairAt.z }
         if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + (cam.aspect >= 0.8 ? -0.2 : 0.06), h0 ? hz : talkFace.z), q) }
@@ -3204,7 +3232,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       talkLight.intensity = talkK * (darkNow ? (troupe ? /* at 11 a club's red burned to orange on a night street (25.12.2026) */ 6.5 : 7) : 2)
       // somebody who has walked over stands an arm from it: as strong on a near face as on one a step and a half away, never burnt to white
       if (talkFace && troupe) nearLit = Math.min(1, (talkLight.position.distanceTo(tmp.set(talkFace.x, talkFace.y, talkFace.z)) / 1.6) ** 1.8)
-      talkLight.intensity *= nearLit
+      // (at home his own lamps are on over him: both together burned his forehead white as he looked up, 30.12.2026)
+      talkLight.intensity *= nearLit * (indoors && darkNow ? 0.4 : 1)
       // the yard after dark: the lamp over the goal lights whoever keeps it (he stood there as a shape, 25.12.2026)
       talkLight.distance = 6
       if (af?.scene.k === 'kick' && darkNow) { const g = af.scene.posts?.[0]?.v ?? af.scene.wall?.v ?? 6, p = toWorld(af.anchor, {u: 0.7, v: g - 2.2}); talkLight.position.set(p.x, 3, p.z); talkLight.distance = 8; talkLight.intensity = 16 }
@@ -3280,6 +3309,15 @@ export function createStage(o: {/** the whole street is too much for this comput
       const under = th?.at ? stood.get(hero)?.y ?? hero.position.y : 0, over = under > 0.5 ? under : under * Math.min(1, Math.max(0, ((th?.at?.y ?? 0) - 0.2) / 0.4))
       shown.place(over && th?.at ? {...th, at: {...th.at, y: th.at.y + over}} : th, (d, at) => humanGrip(by, d, at, hpN), cam.position, {photo: film?.photo, kit: (shirtProp.material as THREE.MeshBasicMaterial).map, name: view.hood?.got?.name, card: th?.id === 'packet' ? gotFace(view.hood?.got?.card) : null}, heroBody(heroAgeNow()).height); moodThing.place(film?.mood ?? null, (d, at, ax) => humanGrip(named.get(film!.cast[0]?.who ?? ''), d, at, ax), cam.position, (d, at, ax) => humanGrip(hero, d, at, ax)); auraAt(film?.glow ?? 0, hero.position.x, hero.position.y, hero.position.z, heroBody(heroAgeNow()).height, dt, !!film); if (film) gotFace(view.hood?.got?.card) }
     { const who = vt ? hoodDress?.figure(vt.who) : null; handPass.place((w, s, at) => humanGrip(w === 'hero' ? hero : who, s, at, hpN), (w, at) => !!humanPoint(w === 'hero' ? hero : who, 'eyes', at), cam.position) }
+    // what he is to bring he brings: the last two things he picked up hang from his hands, one in each (30.12.2026: "you are carrying", and his hands were empty)
+    if (view.hood?.carry && !view.film && !view.bare && !view.arena && hero.visible && !sim.ride) {
+      const mine = level.pickups.flatMap((q, i) => sim.got[i] && q.step !== null && q.inside === undefined ? [i] : []).slice(-2)
+      mine.forEach((i, n) => { const p = pickups[i]!; if (!humanGrip(hero, n ? 'l' : 'r', loadAt, loadAxis)) return
+        if (!p.taken) { p.taken = true; p.item.position.set(0, 0, 0); p.item.rotation.set(0, 0, 0); p.item.scale.setScalar(1); p.box = new THREE.Box3().setFromObject(p.item).translate(loadOff.copy(p.item.getWorldPosition(loadOff)).negate()); const h = p.box.max.y - p.box.min.y; p.item.scale.setScalar(Math.min(1, 0.3 / Math.max(0.01, h), 0.34 / Math.max(0.01, p.box.max.x - p.box.min.x))) }
+        const side = n ? 1 : -1, r = hero.rotation.y
+        p.g.visible = true; p.glow.visible = false; if (p.shaft) p.shaft.visible = false
+        p.g.position.set(loadAt.x + Math.cos(r) * 0.05 * side, loadAt.y - p.box!.max.y * p.item.scale.y + 0.02, loadAt.z - Math.sin(r) * 0.05 * side); p.item.rotation.y = r + Math.PI / 2 })
+    }
     troupe?.update(cam.position, talkDir ? talkFace?.fig ?? null : /* whoever the lens goes into stays in the picture */ pushIn?.who ?? null, portraitQA || /* (in the car the lens sits between the two of them) */ view.arena?.scene.k === 'fogged' ? undefined : {reach: lensReach(cam.near), minRank: view.film ? 2 : 1, keep: view.film ? who => view.film!.cast.some(c => named.get(c.who) === who) : undefined}, cam)
     // whoever a cut has just brought into the picture has his body only now: put in the shot's pose before he is drawn
     if (cutPoses.length) { for (const f of cutPoses) f(); cutPoses.length = 0 }
@@ -3287,7 +3325,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (bicycle) { bicycle.visible = parked && !view.film && !view.arena && Math.hypot(bicycle.position.x - cam.position.x, bicycle.position.z - cam.position.z) < 60; if (parked) bicycle.rotation.z += (-0.09 - bicycle.rotation.z) * Math.min(1, dt * 7) }
     hero.rotation.z = 0
     pets?.update({x: sim.x, z: sim.z, view: viewYaw(), matchday: !!view.hood?.matchday}, dt, sim.t, view.film ? {x: cam.position.x, z: cam.position.z, near: cam.near} : null)
-    streetLife?.update(sim.t, {x: cam.position.x, z: cam.position.z})
+    streetLife?.update(streetT(sim), {x: cam.position.x, z: cam.position.z})
     { let dh = sim.heading - lastHeading; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); lastHeading = sim.heading
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
     if (scooter) scooter.visible=false
@@ -3339,6 +3377,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if ((++farTick & 7) === 0 || farAt.distanceToSquared(cam.position) > 64) { looseFar.update(cam.position); farAt.copy(cam.position) }
     }
     detail?.update(cam.position) // (after the camera is set: a hard cut drew one frame with the last place's small things)
+    if (districtDress?.things) districtDress.things.field.him = view.film || view.ending ? null : {x: sim.x, z: sim.z}
     districtDress?.view(cam); laneFleet?.update(cam)
     if (aiming) { laidAt.copy(cam.position); laidTurn.copy(cam.quaternion); laidOnce = true; return }
     // more for the first time than one frame may send (his first street, a new place, a cut across the town, a crane that lifts

@@ -16,13 +16,15 @@ export const MEET = {call: 12, near: 3.2, stop: 5, drawn: 55} as const
 export const CALLS: Readonly<Record<string, readonly string[]>> = {
   'open-wall': ['mate'], 'first-noise': ['mate', 'kiosk', 'neighbour'], 'six-short': ['kiosk', 'neighbour'], 'f02-colour': ['mate'], 'half-a-loaf': ['mate', 'kiosk'],
 }
+/** what is called in these is about the thing he has been sent for */
+const AFTER_YES: ReadonlySet<string> = new Set(['first-noise', 'half-a-loaf'])
 export const callKey = (mission: string, who: string): string => `hood.meet.${mission}.${who}`
 export const meetFlag = (mission: string, who: string): string => `meet:${mission}:${who}`
 export const callKeys = (): string[] => Object.entries(CALLS).flatMap(([m, ws]) => ws.map(w => callKey(m, w)))
 
 /** who calls him now, or null: the nearest of this chapter's people he is coming to and has not been called by */
-export function callsNow(o: {mission: string | null | undefined; me: {x: number; z: number}; people: readonly {id: string; x: number; z: number; gone?: boolean; beside?: boolean; from?: unknown}[]; flags: Readonly<Record<string, unknown>>; /** somebody is already speaking in the street */ busy: boolean}): {who: string; key: string; flag: string} | null {
-  if (!o.mission || o.busy) return null
+export function callsNow(o: {mission: string | null | undefined; /** he has said yes to it: what they call may be about it (“For the radio? Quick!” before Dad had said a word of a radio, 30.12.2026) */ taken?: boolean; me: {x: number; z: number}; people: readonly {id: string; x: number; z: number; gone?: boolean; beside?: boolean; from?: unknown}[]; flags: Readonly<Record<string, unknown>>; /** somebody is already speaking in the street */ busy: boolean}): {who: string; key: string; flag: string} | null {
+  if (!o.mission || o.busy || (o.taken === false && AFTER_YES.has(o.mission))) return null
   let best: string | null = null, near = MEET.call as number
   for (const who of CALLS[o.mission] ?? []) { const p = o.people.find(q => q.id === who); if (!p || p.gone || p.beside || p.from || o.flags[meetFlag(o.mission, who)]) continue
     const d = Math.hypot(p.x - o.me.x, p.z - o.me.z); if (d < near && d > MEET.near) { near = d; best = who } }

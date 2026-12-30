@@ -51,8 +51,16 @@ function caseAt(before: string, hole: string): Case | null {
 const isCalled = (before: string, after: string, hole: string): boolean => CALLED.has(hole)
   && ((/(^|«)$/.test(before) && /^!/.test(after)) || (/«$/.test(before) && /^[.,;]/.test(after)) || (/\p{Script=Greek}, $/u.test(before) && /^([.!;»]|$| —)/.test(after)))
 
+/** whoever is next door is a man in one year and a woman in another (the kiosk's owner in one club and the next): the line is written with his article, and it is hers when it is she */
+const HERS: Readonly<Record<string, string>> = {ο: 'η', Ο: 'Η', τον: 'την', Τον: 'Την', στον: 'στην', Στον: 'Στην', του: 'της', Του: 'Της'}
+const HER_LINE = /(^|[^\p{L}])(ο|Ο|τον|Τον|στον|Στον|του|Του) \{(neighbour|kiosk)\}/gu
+/** women whose names do not say so at the end */
+const HER_NAMES: ReadonlySet<string> = new Set(['Αϊλίν', 'Ζεϊνέπ', 'Ταμάρ'])
+const isHers = (name: string): boolean => /[αάηήωώ]$/u.test(name.normalize('NFC')) && !FOREIGN.has(name) && name !== 'Τσβίκα' || HER_NAMES.has(name)
+
 /** `{hole}` by `{hole}`; one that nobody fills is left as it is, or as `none` says */
-export function fillLine(line: string, of: (hole: string) => string | null | undefined, none: (hole: string) => string = h => `{${h}}`): string {
+export function fillLine(raw: string, of: (hole: string) => string | null | undefined, none: (hole: string) => string = h => `{${h}}`): string {
+  const line = raw.replace(HER_LINE, (all, before: string, article: string, hole: string) => { const v = of(hole); return v && isHers(v) ? `${before}${HERS[article]} {${hole}}` : all })
   return line.replace(/\{(\w+)\}/g, (_, hole: string, at: number) => {
     const v = of(hole)
     if (v === null || v === undefined) return none(hole)

@@ -6,10 +6,11 @@
  */
 import type {Film, FilmActor, FilmCam, FilmPose, Geo, Shot, V} from './film'
 import {FAMILY_ANSWERS, type FamilyAnswerId} from './family-turns'
+import {TABLE_ANSWERS} from './table-turns'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 import {along, BIG, clapping, points, runAt, viewer, OLD_A, SONG_ROW, scarfUp, placed, behind, beside, besideTall, chestOf, facing, handBy, hatAt, hatOn, headOf, holds, hop, hush, MAN, sip, strayAt, tugging} from './stand-turns'
 import {ASKER, AT_FOOT, COACH_BENCH, COACH_LINE, FAR_BOY, HIS_BALL, KITMAN, PASSER, ballAt, eye, folder, hand, shirtHeld, spot, turned, writes} from './team-turns'
-import {AT_HIS, CRATE, DAD_GOES, GOAL, KEEPS_ORDER, SELLER, coinAt, crateAt, inPalm, rushes, showsIt, LAUGHER, MUM_BY, PAL, RAFI, boxAt, boxHeld, caller, coats, crowdOf, emptyHands, hatWay, hatful, keeper, laugher, lookers, outside, pal, palmful, paper, paperUp} from './young-turns'
+import {AT_HIS, CRATE, DAD_GOES, GOAL, KEEPS_ORDER, SELLER, coinAt, crateAt, inPalm, rushes, showsIt, LAUGHER, MUM_BY, GIVES, TAKES, PAL, RAFI, boxAt, boxHeld, caller, coats, crowdOf, emptyHands, hatWay, hatful, keeper, laugher, lookers, outside, pal, palmful, paper, paperUp} from './young-turns'
 import {goldIn, heldOut, holder, sheetBy, sheetIn, friendBy, lastCard, nearHand, over, wireUp, TURN_FILMS, TURN_SHOTS, type TurnFilmId} from './turns'
 
 type More = FilmActor & {who: string}
@@ -566,6 +567,12 @@ const SHOTS = {
 
   /* the box, and two empty hands */
   // held close, and a hand on a shoulder: all of it will be shown
+  // a goal is asked for, and shouted back over the shoulder
+  'turn-away/a-goal': done('turn-away', 2.6, (p, k, g) => { const T = tallOf(g), N = TAKES(g), n = who(p, 'neighbour'), up = ease((k - 0.05) / 0.2) * (1 - ease((k - 0.6) / 0.25)), wave = ease((k - 0.42) / 0.18)
+    return {hero: {...p.hero, face: faceTo(g.H, N), pose: {mood: 'laugh', joy: 0.7 * up, speak: k > 0.1 && k < 0.42 ? 0.9 : 0, look: at3(N, 1.5)}}, other: {...p.other, pose: {...p.other.pose, mood: k > 0.3 ? 'smile' : 'warm', look: at3(g.H, 0.95 * T)}}, more: [{...n, face: faceTo(N, g.H), pose: {mood: 'laugh', joy: 0.6, look: at3(g.H, 0.95 * T), handR: n.pose.handR, grip: 0.7, handL: at3({x: N.x + g.a.x * 0.3, z: N.z + g.a.z * 0.3}, mix(0.9, 1.72 + 0.05 * Math.sin(k * 20), wave)), speak: k > 0.5 && k < 0.85 ? 0.8 : 0}}]} }),
+  // why: he looks from the ticket to his father, and his father has no answer to give standing up
+  'turn-away/why': done('turn-away', 2.7, (p, k, g) => { const T = tallOf(g), D = GIVES(g), low = ease((k - 0.35) / 0.4)
+    return {hero: {...p.hero, face: faceTo(g.H, D), pose: {mood: 'worried', speak: k > 0.05 && k < 0.35 ? 0.7 : 0, look: at3(D, mix(1.6, 1.15, low))}}, other: {...p.other, face: faceTo(D, g.H), pose: {mood: 'warm', kneel: low, look: at3(g.H, 0.93 * T)}}, more: p.more} }),
   'turn-box/keep-all': done('turn-box', 2.6, (p, k, g) => { const T = tallOf(g), P = PAL(g), near = ease((k - 0.05) / 0.3), reach = ease((k - 0.38) / 0.28), b = boxAt(g, mix(0.6, 0.62, near), mix(0.27, 0.2, near)), h = boxHeld(g, mix(0.6, 0.62, near), mix(0.27, 0.2, near)), R = nearHand(g), to = {x: P.x + g.a.x * 0.17 - g.d.x * 0.05, y: 0.78 * T, z: P.z + g.a.z * 0.17 - g.d.z * 0.05}, own = R ? h.handR! : h.handL!, m = {x: mix(own.x, to.x, reach), y: mix(own.y, to.y, reach) + 0.05 * Math.sin(Math.PI * reach), z: mix(own.z, to.z, reach)}
     return {cam: overBox(p, g, k), thing: {id: 'box', up: 0, at: b}, hero: does(p.hero, {mood: 'warm', speak: k > 0.3 && k < 0.7 ? 0.5 : 0, look: at3(P, 0.92 * T), ...h, ...(R ? {handR: m} : {handL: m})}), other: does(p.other, {mood: reach > 0.6 ? 'smile' : 'warm', lookDown: 0, bend: 0, look: at3(g.H, 0.92 * T), handR: k < 0.4 ? p.other.pose.handR ?? null : null, handL: k < 0.4 ? p.other.pose.handL ?? null : null})} }),
   // something of his comes out of it, and it is not his any more
@@ -606,10 +613,10 @@ const SHOTS = {
     return {cam: swing(p.cam, {x: q.x, y: 1.3 * T, z: q.z, lx: l.x, ly: 1.2, lz: l.z, fov: g.tall ? 60 : 45}, k / 0.55), thing: {id: 'megaphone', up: 0, at: h, turn: 0}, hero: does(p.hero, {mood: 'worried', speed: go > 0.02 && go < 0.98 ? 2.4 : 0, speak: k > 0.36 && k < 0.52 ? 0.8 : 0, look: at3(M, 1.6), handR: k > 0.36 && k < 0.75 ? hand(M, faceTo(M, at), 0.2, 0.12, 1.02) : null, grip: 0.7}, {...at, face: round(p.hero.face, f, ease(k / 0.2))}), other: {...DAD_GOES(g, 7 + 2.8 * k), face: up > 0.8 ? faceTo(DAD_GOES(g, 9), g.H) : p.other.face, pose: {...p.other.pose, speed: 0}},
       more: rushes(g, 7 + 2.8 * k).map(m => (m.who === 'steward' ? {...m, face: round(faceTo(M, at), faceTo(M, spot(g, 6, -1)), up), pose: {...m.pose, look: up > 0.5 ? at3(spot(g, 6, -1), 1.6) : at3(at, 0.9 * T), bend: 0.18 * go * (1 - up), speak: up > 0.8 ? 0.9 : 0, handR: h, grip: 0.8}} : m))} }, {open: true, marks: [{at: 1.95, cue: 'static'}]}),
 } satisfies Readonly<Record<string, Shot>>
-export type AnswerFilmId = keyof typeof SHOTS | FamilyAnswerId
+export type AnswerFilmId = keyof typeof SHOTS | keyof typeof TABLE_ANSWERS | FamilyAnswerId
 function mix2(a: V, b: V, k: number): V { return {x: mix(a.x, b.x, k), z: mix(a.z, b.z, k)} }
 
-const ALL_SHOTS: Readonly<Record<AnswerFilmId, Shot>> = {...SHOTS, ...FAMILY_ANSWERS}
+const ALL_SHOTS: Readonly<Record<AnswerFilmId, Shot>> = {...SHOTS, ...TABLE_ANSWERS, ...FAMILY_ANSWERS}
 export const ANSWER_IDS = Object.keys(ALL_SHOTS) as AnswerFilmId[]
 /** the turn an answer belongs to */
 export const turnOfAnswer = (id: string): TurnFilmId => id.slice(0, id.indexOf('/')) as TurnFilmId

@@ -13,8 +13,26 @@ const FIRST_VOICE = AERIAL_ID as unknown as ActId
 const s = (id: string, k: string) => `story.s.${id}.${k}`
 
 export const CHAPTERS: readonly Chapter[] = [
-  /* OPEN.02 + OPEN.03 — the morning after the shoulders: the radio in the kitchen */
-  {id: 'open-radio', scenes: ['OPEN.02', 'OPEN.03'], age: 6, giver: ['dad', 'dad'], place: 'home', day: 'any', after: null, mood: 'slow', verbs: ['radio-dial'], fail: 'none',
+  /* OPEN.01 — the morning of a match: who is playing, and one ticket (story/first-day.ts) */
+  {id: 'one-ticket', scenes: ['OPEN.01'], age: 6, giver: ['dad', 'dad'], place: 'home', day: 'any', after: null, mood: 'slow', verbs: [], fail: 'none',
+    ways: [
+      {id: 'birthday', steps: [talk('dad', s('one-ticket', 'birthday'))], fx: [sf('OPEN', 'asked', 'birthday')]},
+      {id: 'going', steps: [talk('dad', s('one-ticket', 'going'))], fx: [sf('OPEN', 'asked', 'going'), {bond: 'dad', n: 1}]},
+    ],
+    turn: [{id: 'whose', fx: [sf('OPEN', 'ticket', 'whose')]}, {id: 'knees', fx: [sf('OPEN', 'ticket', 'knees'), {bond: 'dad', n: 1}]}],
+    close: null, converge: talk('dad', s('one-ticket', 'end')),
+    aftermath: [sf('OPEN', 'one-ticket'), promise('take-me-there', 'made')]},
+  /* OPEN.01 — the afternoon: the street goes to the match, and the ticket with it (between the two: `first-noise`, childhood.ts) */
+  {id: 'the-street-empties', scenes: ['OPEN.01'], age: 6, giver: ['neighbour', 'neighbour'], place: 'home', day: 'any', after: 'one-ticket', mood: 'slow', verbs: [], fail: 'none',
+    ways: [
+      {id: 'go', steps: [talk('dad', s('the-street-empties', 'go'))], fx: [sf('OPEN', 'street', 'go')]},
+      {id: 'stay', steps: [talk('dad', s('the-street-empties', 'stay'))], fx: [sf('OPEN', 'street', 'stay'), {bond: 'dad', n: 1}]},
+    ],
+    turn: [{id: 'why', fx: [sf('OPEN', 'stayed', 'why'), {bond: 'dad', n: 1}]}, {id: 'a-goal', fx: [sf('OPEN', 'stayed', 'a-goal'), {bond: 'neighbour', n: 1}]}],
+    close: null, converge: talk('dad', s('the-street-empties', 'end')),
+    aftermath: [sf('OPEN', 'stayed-home'), {bond: 'dad', n: 1}]},
+  /* OPEN.02 + OPEN.03 — the evening of it: the radio at home */
+  {id: 'open-radio', scenes: ['OPEN.02', 'OPEN.03'], age: 6, giver: ['dad', 'dad'], place: 'home', day: 'any', after: 'the-street-empties', mood: 'slow', verbs: ['radio-dial'], fail: 'none',
     ways: [
       {id: 'aerial', steps: [talk('dad', s('open-radio', 'aerial'))], fx: [sf('OPEN', 'radio', 'aerial'), lean('family')]},
       {id: 'sill', steps: [talk('dad', s('open-radio', 'sill'))], fx: [sf('OPEN', 'radio', 'sill')]},

@@ -18,10 +18,10 @@ const child = {stage: 'child', kind: 'main', template: null, episode: null} as c
 export const CHILDHOOD: Mission[] = ([
   /* 1 · S1E1 — the radio, the scarf, the first noise */
   {
-    ...child, id: 'first-noise', age: 6, giver: 'dad', place: 'home', day: 'matchday', episode: 'S1E1', template: 'kickoff-run',
+    ...child, id: 'first-noise', age: 6, giver: 'dad', place: 'home', day: 'matchday', episode: 'S1E1', template: null, // (the match of his first day is the one on the radio in the evening: first-day.ts)
     approaches: [
-      a('kiosk-first', [get('kiosk', 'battery', 2), talk('mate', 'story.s.first-noise.mate')], [{bond: 'kiosk', n: 1}]),
-      a('scarf-first', [talk('mate', 'story.s.first-noise.mate'), get('kiosk', 'battery', 2)], [{bond: 'mate', n: 1}]),
+      a('kiosk-first', [get('kiosk', 'battery', 2), talk('kiosk', 'story.s.first-noise.kiosk'), talk('mate', 'story.s.first-noise.mate')], [{bond: 'kiosk', n: 1}]),
+      a('scarf-first', [talk('mate', 'story.s.first-noise.mate'), get('kiosk', 'battery', 2), talk('kiosk', 'story.s.first-noise.kiosk')], [{bond: 'mate', n: 1}]),
       a('next-door', [talk('neighbour', 'story.s.first-noise.neighbour'), talk('mate', 'story.s.first-noise.mate')], [{bond: 'neighbour', n: 2}, {flag: 'story:radio', v: 'next-door'}]),
     ],
     complication: {choices: [{id: 'run', effects: [{rep: 1}]}, {id: 'ask', effects: [{bond: 'neighbour', n: 1}]}]},
@@ -50,7 +50,7 @@ export const CHILDHOOD: Mission[] = ([
     ],
     complication: {choices: [{id: 'wait', effects: [{bond: 'dad', n: 1}]}, {id: 'squeeze', effects: [{rep: 1}, {flag: 'story:lost-half-ticket'}]}]},
     converge: go('ground'),
-    aftermath: [{keep: 'ticket'}, {bond: 'dad', n: 1}, {flag: 'story:been-inside'}],
+    aftermath: [{keep: 'ticket'}, {bond: 'dad', n: 1}, {flag: 'story:been-inside'}, /* what he was told across the table two years before (story/first-day.ts) */ {flag: 'promise:take-me-there', v: 'kept', when: ['promise:take-me-there', 'made']}],
   },
   /* 4a / 4b — the street learns who he is: one of two */
   {

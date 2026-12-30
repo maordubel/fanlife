@@ -11,6 +11,7 @@ const WALL: Row = {who: 'mate', at: 'near', does: 'work', then: 'look', lens: 'd
 const ROOF: Row = {who: 'dad', at: 'near', does: 'down', then: 'folded', lens: 'feet', his: ['worried', 'surprised'], mood: ['neutral', 'smile'], hero: 'down', cue: 'click', replies: {tell: ['point', 'laugh'], rain: ['shrug', 'smile']}}
 
 export const FAMILY = {
+  /* ── his first day (story/first-day.ts): the one ticket, and whose hand it goes to ── */
   /* ── the spine ── */
   'old-photo': {who: 'dad', at: 'near', does: 'look', then: 'look', lens: 'off', his: ['surprised', 'smile'], mood: ['warm', 'smile'], hero: 'hold', thing: ['photo', 'h'], replies: {wipe: ['work', 'smile'], whose: ['show', 'warm']}},
   'lost-ball': {who: 'mate', at: 'near', does: 'crouch', then: 'say', lens: 'down', his: ['worried', 'surprised'], mood: ['worried', 'smile'], thing: ['ball', 'x'], cue: 'thud', replies: {arm: ['kneel', 'worried'], older: ['shrug', 'laugh']}},

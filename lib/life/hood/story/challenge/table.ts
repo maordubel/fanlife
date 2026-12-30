@@ -49,9 +49,7 @@ import {SCRIPT_CHALLENGES} from '../script'
 
 const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   // childhood
-  'first-noise/kiosk-first': {kind: 'timed', clock: {reason: 'kickoff', seconds: 95}},
-  'first-noise/scarf-first': {kind: 'promise', who: ['mate', 'dad'], seconds: [45, 95]},
-  'first-noise/next-door': {kind: 'timed', clock: {reason: 'kickoff', seconds: 80}},
+  // (first-noise has none: the street that leaves for the match is what hurries him, not a clock on the glass: first-day.ts)
   'six-short/crates': {kind: 'carry', knocks: 2, clock: {reason: 'kiosk-shuts', seconds: 70}},
   'six-short/car': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 100}},
   'six-short/bottles': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 110}},

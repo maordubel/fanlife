@@ -19,12 +19,10 @@ type Scene = {id: string; place: string; giver: string}
 export const OF_THE_FLAT: readonly string[] = ['old-photo', 'm07-chalk', 'dads-cupboard', 'the-armchair', 'the-news', 'last-knock']
 /** is this one of the scenes of the house: it is asked at home, and what turns in it was filmed among his own things */
 export const houseScene = (m: Scene | null | undefined): boolean => !!m && m.place === 'home' && (TURN_HOME.includes(TURN_FILMS[m.id]!) || OF_THE_FLAT.includes(m.id))
-/** and what is brought home is brought in: the batteries, and the scarf, to the radio that went quiet */
-export const ENDS_INSIDE: readonly string[] = ['first-noise']
 
-/** does it go in now: he is out on the pavement, and it is his own door. `end`: it is his father's last word of it */
-export function goesIn(m: Scene | null | undefined, home: HomePlan | null | undefined, him: V, end = false): boolean {
-  return (houseScene(m) || end && !!m && ENDS_INSIDE.includes(m.id)) && !!home && roomAt(home, him.x, him.z) === null && Math.hypot(home.door.x - him.x, home.door.z - him.z) <= HOUSE.near
+/** does it go in now: he is out on the pavement, and it is his own door. */
+export function goesIn(m: Scene | null | undefined, home: HomePlan | null | undefined, him: V): boolean {
+  return houseScene(m) && !!home && roomAt(home, him.x, him.z) === null && Math.hypot(home.door.x - him.x, home.door.z - him.z) <= HOUSE.near
 }
 /** a yes that is carried out there and then, with him: "On the chair. No shoes." is said on the pavement, and the next word is said by the radio. A way whose errand is his own home goes in with it: "on the shelf by the door, look" was looked at from the pavement. A way that sends him anywhere else leaves him in the street */
 export const yesInside = (m: Scene | null | undefined, way: string): boolean => {

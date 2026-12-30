@@ -243,7 +243,7 @@ export const GIVEN_BY: Readonly<Record<string, string>> = {
   'r-story-s4': 'yevgeny',
   'r-ter-s1': 'crowd-inbal',
   'r-ter-s2': 'asaf',
-  'r-ter-s3': 'asaf',
+  'r-ter-s3': 'yevgeny',
   'r-ter-s4': 'crowd-erez',
   'r-ter-s5': 'uli',
   'r-way-s1': 'metuki',

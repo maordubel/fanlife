@@ -11,6 +11,7 @@
  */
 import {isLead, isMonday, isPrep, leaves, nightEffects} from './heist'
 import {HIS_MATCH} from './his-match'
+import {behind, dayGoesOn, nextOfFirstDay} from './first-day'
 import {MOVE_OUT, mustMove, weekLedger} from './grownup'
 import {LIFE_MISSIONS, LIFE_SPINE, routeOf, standingFor} from './stages'
 import {byOf, giverHere, STREET_GIVERS} from './givers'
@@ -72,13 +73,13 @@ export const yearHolds = (state: StoryState): Mission | undefined => OF_A_YEAR.m
 
 /** the age the life moves on to: the youngest of the next main chapter, the next shared chapter and the next night of his club not yet lived (null: nothing ahead) */
 export function nextAge(state: StoryState): number | null {
-  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))?.age, ahead(state).length ? nextStation(state)?.age : undefined, yearHolds(state)?.age].filter((a): a is number => typeof a === 'number')
+  const ages = [ahead(state)[0]?.age, CORE.map(id => BY_ID.get(id)).find(m => m && !behind(state, m.id))?.age, ahead(state).length ? nextStation(state)?.age : undefined, yearHolds(state)?.age].filter((a): a is number => typeof a === 'number')
   return ages.length ? Math.min(...ages) : null
 }
 
 /** the chapter the life is walking toward now: a shared chapter of this age that is in front of him, else the next main one */
 export function nextChapter(state: StoryState): Mission | null {
-  const core = CORE.map(id => BY_ID.get(id)).find(m => m && !state.done.includes(m.id))
+  const core = CORE.map(id => BY_ID.get(id)).find(m => m && !behind(state, m.id))
   const main = ahead(state)[0] ?? null
   return core && core.age <= state.age && core.age <= (main?.age ?? Infinity) && holds(state, core.needs) ? core : main
 }
@@ -102,11 +103,13 @@ const isStreetFour = (who: string): boolean => (STREET_GIVERS as readonly string
  */
 export function nextMissions(state: StoryState): Offer[] {
   if (state.open) { const m = BY_ID.get(state.open.id); if (m) return [offer(state, m, 'open')] }
+  // his first day is one story, and nothing else is offered inside it (first-day.ts)
+  { const m = BY_ID.get(nextOfFirstDay(state) ?? ''); if (m && holds(state, m.needs)) return [offer(state, m, 'side')] }
   // (order.ts) the next main chapter waits while a shared chapter of a younger age is in front of him; a small chapter of a stage behind him has closed
   // (heist.ts) a big night's prep is lived in its own week: offered only while its night is the chapter ahead, never after it
   const aheadIds = new Set(ahead(state).map(m => m.id))
   const inFront = (id: string) => SPINE.findIndex(s => s.includes(id)) >= chapter(state)
-  const open = (m: Mission) => m.kind === 'side' && !state.done.includes(m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!)) && !tooSoon(m.id, state, inFront)
+  const open = (m: Mission) => m.kind === 'side' && !behind(state, m.id) && m.age <= state.age && state.age <= (m.until ?? Infinity) && holds(state, m.needs) && !expired(state, m) && (!isPrep(m) || aheadIds.has(m.prep!)) && !tooSoon(m.id, state, inFront)
   const held = heldBy(state, ahead(state)[0] ?? null, id => { const m = BY_ID.get(id); return !!m && open(m) }, STATIONS) ?? (yearHolds(state) && ahead(state)[0]!.age > state.age ? yearHolds(state)!.id : null)
   // (a main chapter that needs something waits for it: the way home is walked only after the trip abroad with Dad)
   // (at 25 a life still in his parents' flat leaves before the next chapter: grownup.ts)
@@ -333,7 +336,7 @@ export function resolve(state: StoryState, choice?: string | null): {state: Stor
   // (a visit is lived on the way to the chapter it came before: the week keeps its days, and nothing written for them is lost)
   const visit = m.kind === 'side' && state.flags[VISIT] === state.done.length && state.flags[VISIT_OF] === m.id
   // (nor does one moment of a matchday: the turnstile, the green, the whistle are one day at the ground; a year never turns inside one)
-  if (m.prep) return {state: s, events}
+  if (m.prep || (dayGoesOn(m.id, state.done) && s.age === state.age)) return {state: s, events}
   if (HIS_MATCH.includes(m.id) && s.age === state.age) { const goes = {...s, flags: {...s.flags, [MORNING_ON]: s.week * 7 + s.day}}
     if (nextOfMorning(goes) && nextMissions(goes)[0]?.mission.id === nextOfMorning(goes)) return {state: goes, events} }
   const on = {...s, flags: {...s.flags, [MATCHDAY_ON]: s.week}}

@@ -37,13 +37,13 @@ describe('LIFE · the moment (lib/life/hood/story/moments.ts)', () => {
     }
   })
   it('plays as the line, then the two gestures, then what is said back; and can be left with neither done', () => {
-    const s = talkScript('dad', 'story.s.first-noise.dad', ctx)
-    expect(s.nodes[s.start]!.line).toBe('story.s.first-noise.dad')
+    const s = talkScript('dad', 'story.s.open-radio.end', ctx)
+    expect(s.nodes[s.start]!.line).toBe('story.s.open-radio.end')
     const ask = advance(s, s.start).node!
-    expect(ask.choices?.map(c => c.key)).toEqual(['story.moment.first-noise.radio', 'story.moment.first-noise.window'])
+    expect(ask.choices?.map(c => c.key)).toEqual(['story.moment.open-radio.radio', 'story.moment.open-radio.window'])
     const out = choose(s, ask.id, 1)
-    expect(out.effect).toBe(momentEffect('first-noise', 'window'))
-    expect(out.node?.line).toBe('story.moment.first-noise.window.say')
+    expect(out.effect).toBe(momentEffect('open-radio', 'window'))
+    expect(out.node?.line).toBe('story.moment.open-radio.window.say')
     expect(advance(s, out.node!.id).node).toBeNull()
     // a line that is no chapter's moment is still one plain line
     expect(Object.keys(talkScript('mate', 'story.s.first-noise.mate', ctx).nodes)).toEqual(['a'])
@@ -52,22 +52,22 @@ describe('LIFE · the moment (lib/life/hood/story/moments.ts)', () => {
     const club = await loadClub('olympiacos'), pack = clubLife(club!.data)
     const sl = storyLevel(hoodLevel({id: 'olympiacos', skin: pack.skin, cast: pack.cast}, 1)), run = startHood(sl.level)
     const p0 = newPlay()
-    const p1 = applyEffect(run, sl, p0, momentEffect('first-noise', 'radio')).play
-    expect(momentOf(p1.state, 'first-noise')).toBe('radio')
+    const p1 = applyEffect(run, sl, p0, momentEffect('open-radio', 'radio')).play
+    expect(momentOf(p1.state, 'open-radio')).toBe('radio')
     // nothing else moved: no money, no reputation, no bond, nothing kept
     expect({...p1.state, flags: {}}).toEqual({...p0.state, flags: {}})
-    expect(Object.keys(p1.state.flags)).toEqual([momentFlag('first-noise')])
+    expect(Object.keys(p1.state.flags)).toEqual([momentFlag('open-radio')])
     // the second gesture does not rewrite the first
-    expect(applyEffect(run, sl, p1, momentEffect('first-noise', 'window')).play).toBe(p1)
-    expect(applyEffect(run, sl, p0, 'story:moment:first-noise:fly').play).toBe(p0)
+    expect(applyEffect(run, sl, p1, momentEffect('open-radio', 'window')).play).toBe(p1)
+    expect(applyEffect(run, sl, p0, 'story:moment:open-radio:fly').play).toBe(p0)
     expect(applyEffect(run, sl, p0, 'story:moment:no-such-chapter:radio').play).toBe(p0)
   }, 120_000)
   it('comes back a chapter later, on that chapter\'s card and no other', () => {
-    const st = {...newLife(), flags: {[momentFlag('first-noise')]: 'window'}}
-    expect(echoFor(st, 'six-short')).toEqual({mission: 'first-noise', id: 'window'})
+    const st = {...newLife(), flags: {[momentFlag('open-radio')]: 'window'}}
+    expect(echoFor(st, 'six-short')).toEqual({mission: 'open-radio', id: 'window'})
     expect(echoFor(st, 'the-way-in')).toBeNull()
     expect(echoFor(newLife(), 'six-short')).toBeNull()
     expect(echoFor(st, null)).toBeNull()
-    expect(momentOf({flags: {[momentFlag('first-noise')]: 'garbled'}}, 'first-noise')).toBeNull()
+    expect(momentOf({flags: {[momentFlag('open-radio')]: 'garbled'}}, 'open-radio')).toBeNull()
   })
 })

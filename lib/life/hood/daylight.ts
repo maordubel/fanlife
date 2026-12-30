@@ -193,8 +193,8 @@ export function missionStart(m: MissionHour): number {
   if (m.place === 'home') return H(18, 10)
   return H(14)
 }
-/** a new life begins at sunset, on the evening of his first match: near enough to the first mission's own hour that saying yes never jumps the clock or the light */
-export const FIRST_CLOCK = H(17, 40)
+/** a new life begins in the morning of the day of a match, the sun still low (story/first-day.ts): near enough to the first mission's own hour that saying yes never jumps the clock or the light */
+export const FIRST_CLOCK = H(9, 0)
 /**
  * Where the clock goes when a mission is taken: forward to the mission's hour, never backward within the same day part
  * (taking a morning job at 08:10 does not rewind to 07:35), and a job taken in the dark waits for its own hour tomorrow.

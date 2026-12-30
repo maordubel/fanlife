@@ -22,7 +22,7 @@ const VARS = {age: '16', year: '1986', town: 'Tel Aviv', day: 'Saturday', decade
 
 describe('LIFE · bridges: the transitions of a life (lib/life/hood/film.ts)', () => {
   it('makes the new transitions, the walk home in three pictures', () => {
-    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'later-mavro', 'later-leah', 'later-sunny', 'later-seeds', 'later-wave', 'act-child'])
+    expect(BRIDGE_IDS.filter(id => !paperOfFilm(id))).toEqual(['matchday-morning', 'dial-to-floodlight', 'street-to-stand', 'walk-home-won', 'walk-home-lost', 'walk-home-drew', 'morning-after', 'shirt-in-street', 'new-day', 'day-turn', 'later-turn', 'later-mavro', 'later-leah', 'later-sunny', 'later-seeds', 'later-wave', 'later-pocket', 'later-gone', 'act-child'])
     // and the 27 of the approved script, on paper (tests/life-paper-films.test.ts)
     expect(BRIDGE_IDS.filter(id => paperOfFilm(id))).toEqual(PAPER_IDS.map(id => `paper-${id}`)); expect(PAPER_IDS).toHaveLength(27)
     for (const id of BRIDGE_IDS) { expect(isBridge(id)).toBe(true); expect(MOMENT_FILMS as string[]).not.toContain(id) }

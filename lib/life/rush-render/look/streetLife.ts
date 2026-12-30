@@ -65,14 +65,14 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
       // the pool goes to the nearest dog walkers (re-handed twice a second, so a dog never pops beside the hero)
       if (POOL && Math.floor(t * 2) !== handed) {
         handed = Math.floor(t * 2)
-        const near = dogOf.map(i => { const a = walkerAt(ws[i]!, t); return {i, d: Math.hypot(a.x - cam.x, a.z - cam.z)} }).filter(o => o.d < 60).sort((a, b) => a.d - b.d).slice(0, POOL).map(o => o.i)
+        const near = dogOf.map(i => { const a = walkerAt(ws[i]!, t); return {i, d: Math.hypot(a.x - cam.x, a.z - cam.z)} }).filter(o => o.d < 60 && !ws[o.i]!.off).sort((a, b) => a.d - b.d).slice(0, POOL).map(o => o.i)
         const keepers = new Set(near)
         for (const p of pool) if (p.owner >= 0 && !keepers.has(p.owner)) p.owner = -1
         for (const i of near) if (!pool.some(p => p.owner === i)) { const free = pool.find(p => p.owner < 0); if (free) free.owner = i }
       }
       shown = 0
       for (const p of pool) {
-        const on = p.owner >= 0; p.at.visible = on; p.lead.visible = on
+        const on = p.owner >= 0 && !ws[p.owner]!.off; p.at.visible = on; p.lead.visible = on
         if (!on) continue
         shown++
         const w = along(p.owner, t), rx = w.fz, rz = -w.fx
@@ -98,7 +98,7 @@ export function dressStreetLife(c: {scene: THREE.Scene; level: Level; keep: Keep
       let n = 0
       bagOf.forEach(i => {
         const a = walkerAt(ws[i]!, t)
-        if (Math.hypot(a.x - cam.x, a.z - cam.z) > 55 || c.full?.(ws[i]!)) return
+        if (Math.hypot(a.x - cam.x, a.z - cam.z) > 55 || ws[i]!.off || c.full?.(ws[i]!)) return
         const w = along(i, t), rx = w.fz, rz = -w.fx, swing = Math.sin(t * 4.2 + i) * 0.12, fig = c.body?.(i), near = fig?.visible && Math.hypot(a.x - cam.x, a.z - cam.z) < 24 ? fig : null
         for (const s of [1, -1]) {
           if (!(near && humanGrip(near, s > 0 ? 'l' : 'r', pos, axis))) pos.set(w.x + rx * 0.27 * s, 0.8, w.z + rz * 0.27 * s); e.set(swing * s, Math.atan2(w.fx, w.fz), 0); q.setFromEuler(e)

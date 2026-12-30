@@ -93,13 +93,19 @@ function clothOf(m: THREE.MeshBasicMaterial, hex: string): void {
   { vec3 q = diffuseColor.rgb; float lo = max(q.g, q.b), red = max(0., q.r - lo) * smoothstep(-.012, .004, q.b - q.g); if (red > .002) diffuseColor.rgb = vec3(q.r - red, q.g, q.b) + cloth * red * 1.15; }`) }
   m.customProgramCacheKey = () => 'shop-cloth-1'
 }
-export async function loadHomeSet(lite: boolean, lit = 0.74): Promise<ShopSet | null> {
+/** the three radios the flat's bake holds (home_set.py: on the divider, on the shelf by the window, over his bed): while he
+ *  is small they are taken off, there is one radio in his house and it is his father's; where that one stands instead */
+export const BAKED_RADIOS: readonly (readonly [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number])[] = [
+  [-8.25, -7.62, 0.955, 1.5, 3.02, 3.58], [-9.5, -9.1, 1.655, 2.15, 0.4, 1.0], [-8.2, -7.3, 1.752, 2.3, -6.62, -6.28],
+]
+export const HOME_RADIO = {x: -7.9, y: 0.962, z: 3.3} as const
+export async function loadHomeSet(lite: boolean, lit = 0.74, oneRadio = false): Promise<ShopSet | null> {
   // the flat's terrazzo (ambientCG Terrazzo005, the rooms kit's CC0 set: 1.6 m a tile) over the baked floor
   const [color, plaster, normal] = await Promise.all([tex(`${SHOP_SET_ROOT}terrazzo-il-color-1024.webp`, true), tex('/life/town/tex/scn/plaster/basecolor-512.webp', true), lite ? Promise.resolve(null) : tex(`${SHOP_SET_ROOT}terrazzo-il-normal-1024.webp`, false)])
   for (const t of [color, normal]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.channel = 1 }
   const floor = color ? {color, normal: normal ?? undefined, metres: 1.6} : null
   if (plaster) plaster.wrapS = plaster.wrapT = THREE.RepeatWrapping
-  const k = await loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit, floor, plaster ? {plaster, tiles: cementTiles()} : null)
+  const k = await loadBakedSet('home-flat', HOME_SET_GROUPS, lite, lit, floor, plaster ? {plaster, tiles: cementTiles()} : null, null, oneRadio)
   if (!k) { color?.dispose(); normal?.dispose(); plaster?.dispose() }
   return k
 }
@@ -114,7 +120,7 @@ function print(url: string, w: number, h: number): THREE.CanvasTexture {
   return t
 }
 /** what the flat's bake got wrong, put right over it (scripts/life/blender/rooms/home_set.py has the same places) */
-function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
+function finishHome(group: THREE.Group, owned: {dispose(): void}[], oneRadio: boolean): number {
   const hang = (name: string, map: THREE.Texture, w: number, h: number, at: [number, number, number], ry: number, rz = 0) => {
     const g = new THREE.PlaneGeometry(w, h), m = new THREE.MeshBasicMaterial({map, color: '#d8d2c8'}), pic = new THREE.Mesh(g, m)
     pic.name = `home-flat.${name}`; pic.position.set(...at); pic.rotation.set(0, ry, rz); group.add(pic); owned.push(map, g, m) }
@@ -129,8 +135,8 @@ function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
     mesh.updateMatrix()
     const ix = mesh.geometry.index, pos = mesh.geometry.attributes.position!, keep: number[] = []
     for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; a.fromBufferAttribute(pos, tri[0]!).applyMatrix4(mesh.matrix); b.fromBufferAttribute(pos, tri[1]!).applyMatrix4(mesh.matrix); v.fromBufferAttribute(pos, tri[2]!).applyMatrix4(mesh.matrix)
-      const mid = c3.set((a.x + b.x + v.x) / 3, (a.y + b.y + v.y) / 3, (a.z + b.z + v.z) / 3), glass = mesh.name === 'home-flat.furniture' && inside(a) && inside(b) && inside(v)
-      if (!glass && !toWall(mid, n.crossVectors(b.sub(a), v.sub(a)).normalize())) keep.push(...tri) }
+      const mid = c3.set((a.x + b.x + v.x) / 3, (a.y + b.y + v.y) / 3, (a.z + b.z + v.z) / 3), glass = mesh.name === 'home-flat.furniture' && inside(a) && inside(b) && inside(v), radio = oneRadio && BAKED_RADIOS.some(q => [a, b, v].every(p => p.x > q[0] && p.x < q[1] && p.y > q[2] && p.y < q[3] && p.z > q[4] && p.z < q[5]))
+      if (!glass && !radio && !toWall(mid, n.crossVectors(b.sub(a), v.sub(a)).normalize())) keep.push(...tri) }
     if (keep.length < ix.count) mesh.geometry.setIndex(keep) }
   return 4
 }
@@ -138,7 +144,7 @@ function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
 /** a baked Blender set by its file tag and its baked groups (anything else in the file is glass or a mirror) */
 /** a tiled floor laid over a set's `floor` group (its colour and relief at full sharpness, `metres` a tile) */
 export type FloorTiles = {color: THREE.Texture; normal?: THREE.Texture; metres: number}
-export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null, detail?: ShellDetail | null, red?: string | null): Promise<ShopSet | null> {
+export async function loadBakedSet(tag: string, groups: readonly string[], lite: boolean, lit = 1, floorTiles?: FloorTiles | null, detail?: ShellDetail | null, red?: string | null, oneRadio = false): Promise<ShopSet | null> {
   if (typeof window === 'undefined') return null
   const maps = groups.flatMap(g => DRAWN_MAPS.map(m => [g, m] as const))
   const extra = floorTiles ? OPTIONAL_GROUPS : []
@@ -188,6 +194,6 @@ export async function loadBakedSet(tag: string, groups: readonly string[], lite:
     mesh.renderOrder = name === 'glass' ? 2 : 0
     group.add(mesh)
   }
-  if (tag === 'home-flat') { const done = finishHome(group, owned); tris += done }
+  if (tag === 'home-flat') { const done = finishHome(group, owned, oneRadio); tris += done }
   return {group, tris, floorY, dispose: () => { group.removeFromParent(); for (const c of [...group.children]) c.removeFromParent(); for (const o of owned) o.dispose() }}
 }

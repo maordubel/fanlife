@@ -107,7 +107,7 @@ registerVariant<Room>({
     const body = (f: Friend, i: number) => { const far = clamp((f.p.y - 0.42) / 0.5), h = Y(0.27 + 0.1 * far) * (f.in || i === s.held ? 1 : 0.72), acc = s.phase === 'look' && s.looked && !s.out; foot(g, X(f.p.x), Y(f.p.y), X(0.07 + 0.03 * far), 0.55); /* he stands and looks at you; he walks only while you carry him */ sprite(g, (i === s.held ? f.who : f.who.replace(/^[wb]-([a-z]+)\d$/, 's-$1')) as SpriteId, X(f.p.x), Y(f.p.y), {h, tint: COATS[f.coat]!, flip: f.p.x > 0.56, alpha: acc ? 0.85 : 1}) }
     const order = s.friends.map((f, i) => ({f, i})).filter(q => q.f.in || q.i === s.held).sort((a, b) => a.f.p.y - b.f.p.y)
     for (const q of order) if (q.i !== s.held && q.f.p.y < 0.6) body(q.f, q.i)
-    if (s.phase === 'look') { foot(g, X(ROOM.gap.x), Y(ROOM.gap.y), X(0.1), 0.6); g.save(); g.globalAlpha = 0.5 + (fx.reduced ? 0 : 0.2 * Math.sin(now * 3)); sprite(g, 'w-teen1', X(ROOM.gap.x), Y(ROOM.gap.y), {h: Y(0.29), dark: LOOK.night, flip: true}); g.restore() }
+    if (s.phase === 'look') { foot(g, X(ROOM.gap.x), Y(ROOM.gap.y), X(0.1), 0.6); g.save(); g.globalAlpha = 0.5 + (fx.reduced ? 0 : 0.2 * Math.sin(now * 3)); sprite(g, 'w-teen1', X(ROOM.gap.x), Y(ROOM.gap.y), {h: Y(0.29), tint: COATS[2]!, flip: true}); g.restore() }
     table(g, W, H, dark)
     for (const q of order) if (q.i !== s.held && q.f.p.y >= 0.6) body(q.f, q.i)
     // where he can be put, while one is in the hand

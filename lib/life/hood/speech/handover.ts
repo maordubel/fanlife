@@ -9,15 +9,19 @@
 import type {Beat, Prop} from './speech'
 
 /** what the picture can put in a hand (rush-render/handThing.ts builds each of them) */
-export const HAND_THINGS = ['newspaper', 'ticket', 'stub', 'scarf', 'radio', 'coin', 'ball', 'note', 'card', 'photo', 'envelope', 'key', 'pen', 'chalk', 'brush', 'megaphone', 'tool', 'coat', 'shirt', 'flag', 'book', 'cassette', 'tape', 'poster', 'cup', 'boots', 'rope', 'microphone', 'tin', 'aerial', 'box'] as const
+export const HAND_THINGS = ['newspaper', 'ticket', 'stub', 'scarf', 'radio', 'coin', 'ball', 'note', 'card', 'photo', 'envelope', 'key', 'pen', 'chalk', 'brush', 'megaphone', 'tool', 'coat', 'shirt', 'flag', 'book', 'cassette', 'tape', 'poster', 'cup', 'boots', 'rope', 'microphone', 'tin', 'aerial', 'box', 'sweet'] as const
 export type HandThing = typeof HAND_THINGS[number]
-export type Handover = {thing: HandThing; /** who holds it out: the one he is talking to, or the hero */ from: 'them' | 'hero'}
+export type Handover = {thing: HandThing; /** who holds it out: the one he is talking to, or the hero */ from: 'them' | 'hero'; /** it is not given: he has it in his hands for as long as they talk */ keeps?: true}
 
 const get = (thing: HandThing): Handover => ({thing, from: 'them'}), give = (thing: HandThing): Handover => ({thing, from: 'hero'})
 /** a line, a beat of a line, or an answer (its own key) → what passes on it */
 export const HANDOVERS: Readonly<Record<string, Handover>> = {
   // Dad and the paper, before a big night
   'sp.table.1': get('newspaper'),
+  // the first day: what the kiosk man says is for him, and not for his father
+  'sp.noise.kiosk.2': get('sweet'),
+  // the dead radio is in his hands while he speaks of it
+  'sp.noise.1': {thing: 'radio', from: 'them', keeps: true},
   // he is asked, and the thing the game is played with is put in his hand
   'story.call.lead.yes': get('megaphone'), 'story.call.act.guarantee-sign.yes': get('pen'), 'story.call.act.chalk-goal.yes': get('chalk'), 'story.call.act.bus-list.yes': get('note'), 'story.call.act.before-the-street.yes': get('newspaper'),
   'story.call.act.first-voice.yes': get('aerial'), 'story.call.act.turn-and-take.yes': get('tool'), 'story.m.open-radio.a.aerial': get('aerial'),

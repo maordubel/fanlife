@@ -162,7 +162,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
           <p className={css.cnChapter} style={style(main.ms)} data-life="cinema-chapter"><small>{w('cinema.chapter', {n: String(m.n)})}</small><i>{w('cinema.chapter.story')}</i><b>{w(`story.m.${m.mission}.title`)}</b></p>
         </div>
       )}
-      {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
+      {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} data-dir={m.dir} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
       {m?.k === 'take' && main && <p className={css.cnTake} style={style(main.ms)} data-life="cinema-take"><small>{m.kicker ?? w('cinema.take')}</small><b>{w(`story.m.${m.mission}.title`)}</b></p>}
       {m?.k === 'gate' && main && (() => { const gw = gateWords(m.phase, m.half, m.gate), gv = m.gate ? {gate: m.gate} : undefined, done = pressed === m.id
         return (

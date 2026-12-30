@@ -384,7 +384,7 @@ const EN = {
   'hood.bag.bag': 'Canvas bag', 'hood.bag.bag.d': 'Holds what you pick up on the street.',
   'hood.bag.batteries': 'Batteries', 'hood.bag.batteries.d': 'For Dad’s radio. Take them back to him.',
   'hood.bag.dads': 'Dad’s scarf', 'hood.bag.dads.d': 'Kept warm by your mate. Take it back to Dad.',
-  'hood.hud.objective': 'Step {n} of {m}', 'hood.hud.waypoint': 'Waypoint', 'hood.hud.cash': 'Cash', 'hood.hud.time': 'Time', 'hood.hud.mission': 'Main mission', 'hood.hud.you': 'You are at', 'hood.hud.bag': 'Kit bag', 'hood.hud.talk.to': 'Talk to {name}', 'hood.hud.arrived': 'Arrived: {place}', 'hood.hud.hold': 'Hold to sprint',
+  'hood.hud.objective': 'Step {n} of {m}', 'hood.hud.waypoint': 'Waypoint', 'hood.hud.cash': 'Cash', 'hood.hud.time': 'Time', 'hood.hud.mission': 'Main mission', 'hood.hud.you': 'You are here', 'hood.hud.bag': 'Kit bag', 'hood.hud.talk.to': 'Talk to {name}', 'hood.hud.arrived': 'Arrived: {place}', 'hood.hud.hold': 'Hold to sprint',
   'hood.banner.job': 'Job accepted', 'hood.banner.step': 'Step done', 'hood.banner.done': 'Job done', 'hood.banner.battery': 'Battery picked up',
   'hood.card.kicker': 'Job done', 'hood.card.line': 'Dad has his radio and his scarf. The street is yours until it is time.', 'hood.card.steps': 'Steps', 'hood.card.cash': 'Cash earned', 'hood.card.go': 'Back to the street', 'hood.card.map': 'District map',
   // talk
@@ -399,7 +399,7 @@ const EN = {
   // (meet.ts) somebody of this chapter sees him coming: said over his head, once in a life
   'hood.meet.open-wall.mate': 'Twelve… thirteen… oh, come on!',
   'hood.meet.first-noise.mate': 'Seventeen… eighteen… don’t talk to me!',
-  'hood.meet.first-noise.kiosk': 'For the radio? Quick, they’re coming out!',
+  'hood.meet.first-noise.kiosk': 'For the radio? Quick, they’re all leaving!',
   'hood.meet.first-noise.neighbour': 'Mind the step. I’ve only just swept it.',
   'hood.meet.six-short.kiosk': 'Again? The shirt hasn’t moved, you know.',
   'hood.meet.six-short.neighbour': 'Look at that face. Somebody needs money.',

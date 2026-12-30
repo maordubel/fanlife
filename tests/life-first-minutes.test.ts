@@ -15,10 +15,10 @@ describe('LIFE · the first minutes are directed (rule life-first-minutes)', () 
   it('every line of the first chapters is played in beats, face to face', () => {
     for (const club of ['hapoel-tel-aviv', 'panathinaikos']) {
       let s = startAt(club); const seen: string[] = []
-      for (let i = 0; i < 9; i++) { const m = nextMissions(s)[0]!.mission; seen.push(m.id)
+      for (let i = 0; i < 11; i++) { const m = nextMissions(s)[0]!.mission; seen.push(m.id)
         expect(STAGED[`story.m.${m.id}.offer`], m.id).toBeTruthy()
         s = {...s, done: [...s.done, m.id], open: null, age: Math.max(s.age, m.age), flags: {...s.flags, [`story:done:${m.id}`]: true}} }
-      expect(seen).toEqual(['open-radio', 'open-wall', 'first-noise', 'half-a-loaf', 'm01-frequency', 'm02-left-foot', 'six-short', 'f01-drawer', 'f02-colour'])
+      expect(seen).toEqual(['one-ticket', 'first-noise', 'the-street-empties', 'open-radio', 'open-wall', 'half-a-loaf', 'm01-frequency', 'm02-left-foot', 'six-short', 'f01-drawer', 'f02-colour'])
     }
   })
   it('each meeting leaves a question, on its very last beat, for a chapter that is there', () => {
@@ -29,6 +29,8 @@ describe('LIFE · the first minutes are directed (rule life-first-minutes)', () 
     const o = {mission: 'first-noise', me: {x: 0, z: 0}, people, flags: {}, busy: false}
     expect(callsNow(o)).toEqual({who: 'mate', key: 'hood.meet.first-noise.mate', flag: 'meet:first-noise:mate'})
     expect(callsNow({...o, flags: {[meetFlag('first-noise', 'mate')]: true}})).toBeNull()
+    // “For the radio? Quick!” is about an errand he has been sent on, not one nobody has told him of (30.12.2026)
+    expect(callsNow({...o, taken: false})).toBeNull(); expect(callsNow({...o, taken: true})).not.toBeNull(); expect(callsNow({...o, mission: 'open-wall', taken: false})).not.toBeNull()
     expect(callsNow({...o, busy: true})).toBeNull(); expect(callsNow({...o, mission: 'derby'})).toBeNull()
     expect(callsNow({...o, me: {x: 0, z: 10 - MEET.near + 0.1}})).toBeNull()   // beside him the talk is already there
     expect(callsNow({...o, people: [{id: 'mate', x: 0, z: 10, from: {}}]})).toBeNull()   // he is walking over himself

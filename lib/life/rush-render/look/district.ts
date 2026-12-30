@@ -2004,7 +2004,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   // on the free side of the board. A child's day has them in the picture and never in his hands
   for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
     THINGS.tops.push(placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep))
-    on('sunny-bottle', -0.32, -0.12, 0.4); on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
+    on('sunny-bottle', -0.3, 0.28, 0.4); /* (never on the line between the two who sit: it stood before the boy’s face as he was promised the ground, 30.12.2026) */ on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow
   const CANVAS = ['#c8553d', '#3d6fb4', '#efe6d4']
@@ -2294,6 +2294,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       if (cabinets.length < (lite ? 20 : 50) && r2() < 0.14) cabinets.push({x: q.x + Math.sin(q.ry) * 3.2, y: 0.6, z: q.z + Math.cos(q.ry) * 3.2, ry: q.ry + Math.PI / 2 * (sd > 0 ? 1 : -1), sx: 0.7, sy: 1.2, sz: 0.35})
     }
   }
+  // the street before his own door is the one he is seen in most: a small bin may stand there, never the big green one (30.12.2026: it filled the picture of every talk with his father)
+  const atHome = (p: V) => !!x.home && Math.hypot(p.x - x.home.wallX, p.z - x.home.doorZ) < 20
   // each on a place of its own, at the size of what is really drawn there
   if (LAID) for (const [l, hw, hl, turn] of [[bins.filter(p => byPlace(p) < 0.3), 0.76, 0.8, Math.PI / 2], [bins.filter(p => byPlace(p) >= 0.3), 0.42, 0.36, 0], [scoot, 0.39, 0.89, 0], [cabinets, 0.36, 0.18, 0], [bags, 0.25, 0.25, 0]] as [Put[], number, number, number][]) {
     const from = l === scoot || l === cabinets || l === bags ? l : bins, put = LAID.settle(l, hw, hl, {turn}), kinds = new Map(l.map((p, i) => [p, i]))
@@ -2401,7 +2403,7 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   if ((globalThis as {__lifePin?: boolean}).__lifePin) (globalThis as {__lifeParked?: unknown}).__lifeParked = coloured
   void FLEET.park(coloured.map(p => ({x: p.x, z: p.z, ry: p.ry ?? 0, y: mended.has(p) ? 0.2 : undefined})), [...drawnCars, ...G.children.filter(o => o.name === 'district-car-contact')])
   { // a bin by the wall, and every few the big green one on its wheels, its lid to the pavement
-    const big = bins.filter(p => byPlace(p) < 0.3), small = bins.filter(p => byPlace(p) >= 0.3), can = new THREE.CylinderGeometry(0.5, 0.45, 1, 10), foot = (p: Put) => ({x: p.x, z: p.z, ry: p.ry})
+    const big = bins.filter(p => byPlace(p) < 0.3 && !atHome(p)), small = bins.filter(p => byPlace(p) >= 0.3), can = new THREE.CylinderGeometry(0.5, 0.45, 1, 10), foot = (p: Put) => ({x: p.x, z: p.z, ry: p.ry})
     void THINGS.stand('bin', small.map(foot), batch(G, keep, can, std(x.town === 'ath' ? '#5f7a5a' : '#6b6f75'), small, false, 'district-bin'))
     const wide = big.map(p => ({...p, sx: 1.05, sz: 1.35}))
     void THINGS.stand('dumpster', big.map(p => ({x: p.x, z: p.z, ry: (p.ry ?? 0) + Math.PI / 2})), batch(G, keep, box.clone(), std('#3f5f4c'), wide, false, 'district-dumpster')) }

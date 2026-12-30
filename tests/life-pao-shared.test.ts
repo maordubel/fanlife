@@ -61,7 +61,7 @@ describe('Panathinaikos: the club is open to LIFE', () => {
 describe('Panathinaikos: the shared chapters’ nights are its own archive', () => {
   it('the Fitter gives the shared chapters real Panathinaikos nights', () => {
     expect(Object.keys(nights).length).toBeGreaterThanOrEqual(10)
-    for (const id of ['first-noise', 'the-way-in', 'the-banner', 'away-abroad', 'dads-last-away']) expect(nights[id], id).toBeTruthy()
+    for (const id of ['the-way-in', 'the-banner', 'away-abroad', 'dads-last-away']) expect(nights[id], id).toBeTruthy()
   })
 
   it('the nights run in the order the chapters are lived (the owner, 20.12.2026: exact chronology)', () => {

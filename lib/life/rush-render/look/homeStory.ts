@@ -233,7 +233,7 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
         for (let k = 0; k < 3; k++) put(mat('#4a2f1f', {roughness: 0.6}), {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.46, z1: dz1 - 0.45}, y + 0.12 + k * 0.28, y + 0.36 + k * 0.28)
         put(wd, {x0: dx0 + 0.04, x1: dx0 + 0.76, z0: dz1 - 0.72, z1: dz1 - 0.45}, y + 0.12, y + 0.34)  // the bottom drawer pulled out
         put(mat(club, {roughness: 1}), {x0: dx0 + 0.08, x1: dx0 + 0.5, z0: dz1 - 0.7, z1: dz1 - 0.5}, y + 0.34, y + 0.37)  // a shirt in it
-        { const r0 = mark(); put(mat('#2c2d30', {roughness: 0.4}), {x0: dx0 + 0.1, x1: dx0 + 0.42, z0: dz1 - 0.36, z1: dz1 - 0.12}, y + 0.95, y + 1.1)  // the radio on it
+        /* (his own only from nine: before that the one radio of the house is his father's) */ if (age >= 9) { const r0 = mark(); put(mat('#2c2d30', {roughness: 0.4}), {x0: dx0 + 0.1, x1: dx0 + 0.42, z0: dz1 - 0.36, z1: dz1 - 0.12}, y + 0.95, y + 1.1)  // the radio on it
           // (the cassette player of the 80s and 90s, the boombox of a teenager of the late 80s and 90s)
           if (year >= 1978 && year < 2001) placeProp(c.scene, age >= 13 && year >= 1985 ? 'boombox' : 'cassette-player', {x: dx0 + 0.3, y: y + 0.95, z: dz1 - 0.24, face: 'z-', turn: 0.2, w: age >= 13 && year >= 1985 ? 0.5 : 0.3, shadow: !lite, replaces: since(r0)}, keep) }
         pieces.push('chest-of-drawers') } }

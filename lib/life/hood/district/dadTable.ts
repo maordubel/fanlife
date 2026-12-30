@@ -28,6 +28,16 @@ export function dadTable(o: {dad: V; door: V; ok: (x: number, z: number) => bool
   return null
 }
 
+/** the chair across the table from the one he sits on */
+export const acrossFrom = (seat: V & {face: number}): V & {face: number} => ({x: seat.x + 2 * TABLE.half * Math.sin(seat.face), z: seat.z + 2 * TABLE.half * Math.cos(seat.face), face: Math.atan2(-Math.sin(seat.face), -Math.cos(seat.face))})
+/** one step of his way to that chair (`n` metres): round the table, never over it, then in beside the chair and on to it */
+export function stepToChair(at: V, chair: V & {face: number}, n: number): V & {there: boolean} {
+  const c = tableOf(chair), by = besideSeat(chair, at), d0 = Math.hypot(chair.x - at.x, chair.z - at.z), to = d0 < 0.95 ? chair : by, d = Math.hypot(to.x - at.x, to.z - at.z)
+  if (d0 <= n) return {x: chair.x, z: chair.z, there: true}
+  let x = at.x + (to.x - at.x) / (d || 1) * Math.min(n, d), z = at.z + (to.z - at.z) / (d || 1) * Math.min(n, d)
+  if (to === by) { const r = Math.hypot(x - c.x, z - c.z), min = 0.98; if (r < min) { const ox = (x - c.x) / (r || 1), oz = (z - c.z) / (r || 1), s = (by.x - c.x) * oz - (by.z - c.z) * ox > 0 ? 1 : -1; x = c.x + ox * min + oz * s * n; z = c.z + oz * min - ox * s * n } }
+  return {x, z, there: false}
+}
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
 export function upFrom(seat: V & {face: number}, boy: V, reach: number, clear?: (x: number, z: number) => boolean): V {
   const at = besideSeat(seat, boy), d = Math.hypot(boy.x - at.x, boy.z - at.z)

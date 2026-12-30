@@ -5,6 +5,7 @@
  * every branch converges and every life reaches the Box, the week walks to matchday, every word a mission prints
  * exists, the words carry no date, score or club, and a mission becomes the hood's own job shape.
  */
+import {dayGoesOn, FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {isCore, isOfAYear} from '@/lib/life/hood/story/order'
 import {leadOf, prepId} from '@/lib/life/hood/story/heist'
 import {describe, expect, it} from 'vitest'
@@ -106,11 +107,13 @@ describe('the story graph', () => {
 })
 
 describe('a life', () => {
-  it('opens on the first morning (the radio, the wall), then the first match on the radio; a chapter that waits for matchday leaves the week\'s work in front of him', () => {
+  it('opens on the day of a match (one ticket, the street that empties, the radio), then the wall, then the first match on the radio; a chapter that waits for matchday leaves the week\'s work in front of him', () => {
     let s = newLife()
     // order.ts: OPEN.02 comes before anything else; no main chapter until the morning is lived
     expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
-    expect(nextMissions(s).slice(0, 2).map(o => o.mission.id)).toEqual(['open-radio', 'open-wall'])
+    // his first day is one story (first-day.ts): nothing else is in front of him until its evening is lived, and it is one date
+    for (const id of FIRST_DAY) { expect(nextMissions(s).map(o => o.mission.id), id).toEqual([id]); const day = [s.week, s.day]; s = resolve(accept(s, id, nextMissions(s)[0]!.approaches[0]!.id)).state; if (dayGoesOn(id)) expect([s.week, s.day], id).toEqual(day) }
+    expect(nextMissions(s)[0]!.mission.id).toBe('open-wall')
     s = opened()
     expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['first-noise'])
     s = resolve(accept(s, 'first-noise', 'kiosk-first'), 'run').state

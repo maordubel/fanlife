@@ -57,6 +57,7 @@ export type EscortState = {x: number; z: number; heading: number; speed: number;
 
 export type Sim = {
   ride?: Input['ride']
+  /** seconds the street has gone on by itself while he stood in a talk or a film (`streetOn`) */ stroll?: number
   t: number
   /** game seconds left on the clock the player sees */
   clock: number
@@ -432,18 +433,18 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   }
 
   // traffic: across a crossing, or in your lane
-  if (level.hood?.city) driveTraffic(level.cars, s.t, dt, s)
+  if (level.hood?.city) driveTraffic(level.cars, streetT(s), dt, s)
   for (const c of level.cars) {
     // a city car stands for him (and for whoever is in front of it), it never drives through a body (owner, 18.12.2026)
     if (c.path && level.hood?.city) {
-      const now = carAt(c, s.t), fx = -Math.sin(now.head ?? 0), fz = -Math.cos(now.head ?? 0), fl = 1, rx = s.x - now.x, rz = s.z - now.z
+      const now = carAt(c, streetT(s)), fx = -Math.sin(now.head ?? 0), fz = -Math.cos(now.head ?? 0), fl = 1, rx = s.x - now.x, rz = s.z - now.z
       const along = (rx * fx + rz * fz) / fl, side = Math.abs(rx * fz - rz * fx) / fl
       const holding = along > -0.5 && along < c.len / 2 + 5 && side < c.wid / 2 + 0.9
       if (holding && c.v > 0) { c.held = (c.held ?? 0) + dt * (c.now ?? c.v) / c.v; c.now = 0; c.brake = 1 }
       // its body is a solid box along its lane, the same at rest and on the move: walking into it from any side (its tail,
       // a door) he is set back out across the nearest face, never knocked and never through it (review 20.12.2026). Only
       // its front half knocks, and only while it drives on: a car standing for him knocks nobody, its corners included
-      const p = carAt(c, s.t)
+      const p = carAt(c, streetT(s))
       if (typeof p.head === 'number') {
         const hx = -Math.sin(p.head), hz = -Math.cos(p.head), qx = s.x - p.x, qz = s.z - p.z
         const u = qx * hx + qz * hz, v = qx * hz - qz * hx, R = 0.35, eu = c.len / 2 + R - Math.abs(u), ev = c.wid / 2 + R - Math.abs(v)
@@ -462,7 +463,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
         continue
       }
     }
-    const p = carAt(c, s.t)
+    const p = carAt(c, streetT(s))
     const hx = level.place === 'road' ? 1.0 : 0.45, hz = level.place === 'road' ? 2.3 : 0.45
     const reachX = c.path ? c.len / 2 + hx : (c.axis === 'x' ? c.len : c.wid) / 2 + hx, reachZ = c.path ? c.len / 2 + hz : (c.axis === 'x' ? c.wid : c.len) / 2 + hz
     const touch = Math.abs(p.x - s.x) < reachX && Math.abs(p.z - s.z) < reachZ
@@ -486,7 +487,8 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
 
   // people walking the same way: you brush past, it slows you
   for (const w of level.walkers) {
-    const p = walkerAt(w, s.t), dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
+    if (w.off) continue
+    const p = walkerAt(w, streetT(s)), dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
     if (d2 < 0.5) { const d = Math.sqrt(d2) || 0.01; if (inArea(level, s.x + dx / d * 0.05, s.z + dz / d * 0.05)) { s.x += dx / d * 0.05; s.z += dz / d * 0.05 } s.vx *= 0.9; s.vz *= 0.9 }
   }
 
@@ -498,7 +500,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   })
   // standing people are solid; the other lot shove
   for (const p of level.standers) {
-    if (p.gone) continue
+    if (p.gone || p.off) continue
     const dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
     if (d2 < 0.36) {
       const d = Math.sqrt(d2) || 0.01
@@ -802,7 +804,7 @@ export function botInput(level: Level, s: Sim): Input {
       let busy = false
       for (let dt = 0; dt <= tCross + 0.3 && !busy; dt += 0.25) {
         const z = s.z - v * Math.max(0, dt - 0.15)
-        busy = level.cars.some(c => c.axis === 'x' && Math.abs(c.lane - z) < c.wid / 2 + 0.9 && Math.abs(carAt(c, s.t + dt).x - s.x) < c.len / 2 + 1.6)
+        busy = level.cars.some(c => c.axis === 'x' && Math.abs(c.lane - z) < c.wid / 2 + 0.9 && Math.abs(carAt(c, streetT(s) + dt).x - s.x) < c.len / 2 + 1.6)
       }
       if (busy) return IDLE
     }
@@ -886,11 +888,11 @@ function driveBot(level: Level, s: Sim): Input {
   const capped = (z: number) => check && s.speed > check.max - 1.6 ? 0.5 : check ? Math.max(z, -0.45) : z
   const gap = (lane: number) => {
     let best = 999
-    for (const c of level.cars) { if (c.lane !== lane) continue; const p = carAt(c, s.t); const d = s.z - p.z; if (d > -7 && d < best) best = d < 5 ? -100 : d }
+    for (const c of level.cars) { if (c.lane !== lane) continue; const p = carAt(c, streetT(s)); const d = s.z - p.z; if (d > -7 && d < best) best = d < 5 ? -100 : d }
     return best
   }
   /** nothing coming up behind in this lane for a while */
-  const clearBehind = (lane: number) => level.cars.every(c => { if (c.lane !== lane) return true; const p = carAt(c, s.t); return p.z < s.z - 7 || p.z > s.z + 30 })
+  const clearBehind = (lane: number) => level.cars.every(c => { if (c.lane !== lane) return true; const p = carAt(c, streetT(s)); return p.z < s.z - 7 || p.z > s.z + 30 })
   const SLOW = 8
   const st = level.steps[s.step]
   // a mate waits in the lay-by: get into the slow lane at its pace, turn in, stop, wait for him to get in
@@ -923,3 +925,11 @@ function driveBot(level: Level, s: Sim): Input {
 export const cluesNow = (level: Level, s: Sim) => cluesShown(level, s.t, s.asked)
 
 export type {MissionSpec}
+
+/** the street's own clock: passers and cars. It runs on while he talks and while a film plays; his own stands still then */
+export const streetT = (s: Sim): number => s.t + (s.stroll ?? 0)
+/** a frame of a talk or a film: everybody froze in the middle of a step behind the two who spoke (30.12.2026) */
+export function streetOn(level: Level, s: Sim, dt: number): void {
+  s.stroll = (s.stroll ?? 0) + dt
+  if (level.hood?.city) driveTraffic(level.cars, streetT(s), dt, s)
+}

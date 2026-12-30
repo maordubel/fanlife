@@ -157,7 +157,7 @@ function line(s: AerialS): {key: string; who: string} | null {
 }
 
 const WORDS: PlugWords = {
-  'story.act.first-voice.title': 'The voice in the rain',
+  'story.act.first-voice.title': 'The man in the radio',
   'story.act.first-voice.cut.1': 'The whole match is in there',
   'story.act.first-voice.cut.1.one': '{rDay}. The whole match is in there',
   'story.act.first-voice.cut.1.two': '{rDay}. The whole match is in there',

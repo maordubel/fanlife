@@ -1,5 +1,37 @@
 # LIFE — THE MASTER SCRIPT · Hapoel Tel Aviv · part 2
 
+### Age 32–48 · Alex — The shift that costs `cb-alex`
+
+*First meeting · The colleague abroad · The shop floor · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A first meeting.
+- **Who wants what:** Alex: To finish work while there is still light outside.
+- **What changes:** Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
+- **Playable action:** He chooses: Keep your word, miss the night / Ask to move it again / Find him a replacement
+- **Establishing shot:** Wide on The shop floor (Dalal on Kol Israel Haverim), midday, 14:00, 2010. Slate: Dalal on Kol Israel Haverim · midday · 14:00 · 2010.
+- **Blocking:** Alex at The shop floor: Fixes mistakes quietly — and finds people began to count on it too much; he comes in from the street side; nobody walks him there.
+- **Camera plan:** Wide: The shop floor (Dalal on Kol Israel Haverim) at 14:00. Medium: Alex and him, a two-shot at the hook. Close: on the turning point (“The swap you owe him falls on a big night for your team. “You said Tu…”). Hold on Alex after each choice: the reply is the payoff, the face before the words.
+- **Important prop:** none in his hands: the faces carry it
+- **Lighting:** midday (14:00): the sun 54° up in the north-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-park, 12%); the city’s sea under it; now and then: gulls. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** 3 choices after 1 line, on the last one; leaving is always open.
+- **Outcome reaction:** Keep your word, miss the night → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · Ask to move it again → “He does. He writes the new date in red.” · Find him a replacement → “He takes it. Not the same, but honest.”
+- **Handoff back to gameplay:** Control returns in the street at The shop floor; the next person with something for him is marked.
+- **Contract (§4):** hook “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · need: Alex wants: To finish work while there is still light outside. · collision “The swap you owe him falls on a big night for your team. “You said Tuesday.”” · approaches: 3 answers · play: the conversation · complication: Keep your word, miss the night / Ask to move it again / Find him a replacement · payoff “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · aftermath: Keep your word, miss the night: fondness 2, trust 2 · Ask to move it again: fondness 0, trust -1 · Find him a replacement: fondness 1, trust 1
+
+- **What he wants today:** To finish work while there is still light outside.
+- **His hands:** Fixes mistakes quietly — and finds people began to count on it too much.
+- **Warms to:** A clear return date. · **Cools at:** “Sometime.”
+- **Seen before a word:** Alex, eyes on the clock
+
+> The swap you owe him falls on a big night for your team. “You said Tuesday.”
+
+- **Keep your word, miss the night** `keep` → “It hurts. He knows it hurts. He swaps you a better one, later, unasked.” · fondness +2, trust +2 · later: “He writes your next date in his diary first.”
+- **Ask to move it again** `beg` → “He does. He writes the new date in red.” · fondness +0, trust -1 · later: “He asks for the date in writing.”
+- **Find him a replacement** `pay` → “He takes it. Not the same, but honest.” · fondness +1, trust +1 · later: “He hands you the keys without asking for a date.”
+
 ### Age 32–48 · Neta — What they kept singing `cb-neta-katamin`
 
 *First meeting · The bass player · The press desk · there from age 32 to 48 · fiction · pressed Use beside him: the meeting once, then a gesture that remembers it*
@@ -11942,7 +11974,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
-- `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
+- `feel.cb.radio-next-door`: “Last time it ran on next door’s batteries. Today I hear it for real.”
+- `feel.cb.saved-seat`: “Come here. I’ve saved you a seat.” Dad’s voice. Only this time it’s mine.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
 - `feel.cb.seen`: “Last time somebody saw me running. Not today.”
 - `feel.cb.song`: “I know the song now. Every word, even the rude ones.”
@@ -14753,16 +14786,16 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.entry`
 
-- `story.entry.call`: “Pogi! Come here a second.”
-- `story.entry.call.sub`: “Dad, from the front step”
+- `story.entry.call`: “Pogi! Come here. I’ve saved you a seat.”
+- `story.entry.call.sub`: “Dad, at his table”
 - `story.entry.changed`: “What changed”
 - `story.entry.hint.done`: “That’s it. The street is yours.”
-- `story.entry.hint.go`: “Straight on. Dad is right there.”
-- `story.entry.hint.out`: “Dad is out on the front step. Through the door.”
+- `story.entry.hint.go`: “Straight on. Ofir is right there.”
+- `story.entry.hint.out`: “Ofir is outside. Through the door.”
 - `story.entry.hint.talk.keys`: “Press E to talk”
 - `story.entry.hint.talk.touch`: “Tap Talk”
-- `story.entry.hint.walk.keys`: “WASD to walk. Dad is waiting.”
-- `story.entry.hint.walk.touch`: “Move the circle to walk. Dad is waiting.”
+- `story.entry.hint.walk.keys`: “WASD to walk. Ofir has news.”
+- `story.entry.hint.walk.touch`: “Move the circle to walk. Ofir has news.”
 - `story.entry.how.dad`: “Dad”
 - `story.entry.how.home`: “At home”
 - `story.entry.how.mate`: “Your mate”
@@ -14790,7 +14823,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.stamp.town`: “Age [age] · Tel Aviv”
 - `story.entry.stamp.year`: “Age [age] · [year]”
 - `story.entry.who.age`: “Age [age]”
-- `story.entry.who.go`: “Go to him”
+- `story.entry.who.go`: “Go out”
 - `story.entry.who.kicker`: “Chapter one · Two weeks later”
 - `story.entry.who.line`: “You still sleep with the ticket from that night. Today there is a match again.”
 - `story.entry.who.when`: “Age [age] · [year] · Tel Aviv”
@@ -15800,7 +15833,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.idle.mate.assist`: “Pogi! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Pogi! You looked right and went left. Do it again tomorrow.”
 - `story.mem.idle.mate.wall`: “Pogi. Jackets are posts. Tomorrow, same time.”
-- `story.mem.idle.neighbour.radio`: “Pogi! The boy who borrowed my radio. The kettle’s on.”
+- `story.mem.idle.neighbour.radio`: “Pogi! Those batteries were mine. The kettle’s on.”
 - `story.mem.idle.neighbour.scarf`: “Pogi, you and that scarf. It’s longer than you are.”
 - `story.mem.last.cake`: “Somebody brings a cake for the road. Everybody looks at you, then at the cooler.”
 - `story.mem.last.drove-on`: “There was a station he asked for. You were in a hurry. You still pass it.”
@@ -16060,6 +16093,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.promise.second-half`: “Dad saves you the rest of the match”
 - `story.promise.show-again`: “See it again tomorrow”
 - `story.promise.show-the-picture`: “Show them the picture”
+- `story.promise.take-me-there`: “One day, the two of you, there”
 - `story.promise.talk-tomorrow`: “We talk tomorrow”
 - `story.promise.tell-dad`: “Tell Dad yourself”
 - `story.promise.the-evening`: “The evening you wrote down”
@@ -16080,6 +16114,7 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.radio.day`: “One afternoon”
 - `story.radio.sides`: “What a match”
+- `story.radio.them`: “The big match”
 
 ### `story.route`
 

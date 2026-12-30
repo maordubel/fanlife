@@ -1,5 +1,74 @@
 # LIFE — THE MASTER SCRIPT · Panathinaikos · part 2
 
+## Age 41 · 2019
+
+*Time card: the chapter’s card alone, no film.*
+
+### Age 41 (2019) · The Cupboard `dads-cupboard`
+
+*Chapter · Adult · given by Dad at Home · any day · 11:00 (midday)*
+
+**Direction**
+
+- **Intended emotion:** tenderness and letting go: somebody smaller walks beside him (love handed on). A chapter of the spine.
+- **Who wants what:** Dad gives it: “My cupboard is too full and the top shelf is too high for me now. Come and take what is…”
+- **What changes:** keeps “His rail, under his name” in the Box
+- **Playable action:** He plays “The rail”: Remember the rail. Before it: fetch cloth at Home.
+- **Establishing shot:** Wide on Home (on Θεοφάνους), midday, 11:00, 2019. Slate: on Θεοφάνους · midday · 11:00 · 2019.
+- **Blocking:** Dad at Home; he comes in from the street side and moves by his own steps; nobody walks him there.
+- **Camera plan:** Wide: Home (on Θεοφάνους) at 11:00. Medium: Dad and him, a two-shot at the hook; medium on each step he walks. Close: on the turning point (“He holds up one shirt. “I wore this to the shop every Saturday. Next…”). During “The rail” the camera does not move: precision input.
+- **Important prop:** His rail, under his name · cloth · ticket · scarf
+- **Lighting:** midday (11:00): the sun 58° up in the south-east; nothing lit yet: daylight only; exposure 1.13.
+- **Sound:** the street’s air (amb-park, 12%); now and then: bells. The words over the ambience, no music under them; music only at the release.
+- **Choice timing:** The offer at Dad (the ways to do it are picked there); the turn after his first step, told as narration (2 answers); then the one last step.
+- **Outcome reaction:** Keep all of it → no line: the aftermath card says it · That one goes next door → no line: the aftermath card says it
+- **Handoff back to gameplay:** Control returns in the street at Home; the next person with something for him is marked.
+- **Contract (§4):** hook “My cupboard is too full and the top shelf is too high for me now. Come and take what is…” · need: Dad asks it · collision “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it…” · approaches: 1 step in the first way · play: The rail: Remember the rail · complication: Keep all of it / That one goes next door · payoff the aftermath card · aftermath: keeps “His rail, under his name” in the Box
+
+**The offer**
+
+> **Dad:** “My cupboard is too full and the top shelf is too high for me now. Come and take what is yours to take.”
+
+- If he comes back while it is open — Dad: “The cupboard. Whenever you’re ready.”
+- When it is done — Dad: “There. Yours now. I’ll come round and check you hang them properly.”
+
+**How he does it (3 ways; the ones with no condition are always open)**
+
+1. **His shirts first** `his-shirts`
+   1. Fetch cloth at Home — objective: “Fetch the cloth”
+      - **Mini-game opens here:** “The rail” (`shirt-memory`) — Remember the rail. How: Look at the rail, then turn two at a time. Every shirt has one twin: same cut, same colour. A pair stays up, a wrong pair folds back. Tap to turn a shirt. Scene: Dad’s cupboard, his shirts on the rail, each one twice..
+   - **What this way changes:** Dad +1 (bond)
+
+2. **The stubs in the drawer** `his-stubs`
+   1. Fetch 2 × ticket at Home — objective: “Take the tickets”
+      - **Mini-game opens here:** “The drawer” (`drawer-pull`) — Pull on two. How: Swipe down as the handle lights up. Watch the pulse. Pull down on it several times in rhythm. A rushed pull jams the drawer. Scene: A stuck kitchen drawer.
+   - **What this way changes:** Dad +1 (bond)
+
+3. **The thing from his night** `his-night`
+   1. Talk to Dad (Home): Dad: “Top shelf, at the back. You’ll know what it is.”
+   2. Fetch scarf at Home — objective: “Fetch your scarf”
+      - **Mini-game opens here:** “The knot” (`lost-scarf`) — Round once, then pull down. How: Circle the knot, then pull down. Trace a full circle around the middle without lifting your finger. Pull down to tighten, then help the kid with the next knot. Scene: A scarf in a hallway mirror.
+   - **What this way changes:** Dad +1 (bond)
+
+**The turn (told as it happens, after his first step)**
+
+> “He holds up one shirt. “I wore this to the shop every Saturday. Next door always liked it.””
+
+- **Keep all of it** `keep-all` → the life remembers `story:dads-rail` = all
+- **That one goes next door** `one-for-her` → the life remembers `story:dads-rail` = gave-one · Foteini +2 (bond)
+
+**The one last step every way ends on:** Talk to Dad (Home): Dad: “Same cupboard, two rails. I like that.”
+
+**Aftermath**
+
+> His rail hangs beside yours now, under his name. He comes round to look at it.
+
+- **What is true afterwards, whatever he chose:** keeps “His rail, under his name” in the Box
+
+**Every other line of this scene (variants the life chooses by what it remembers)**
+
+- `story.entry.bridge.dads-cupboard`: “Dad on a chair, reaching for the top shelf. You get there just in time.”
+
 ### Age 41 (2019) · Not this Saturday `r-dist-s1`
 
 *Road scene · Adult · given by Kostas at The corner · any day · 14:00 (midday)*
@@ -19587,7 +19656,8 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
-- `feel.cb.radio-next-door`: “Last time I heard it through her wall. Today I hear it for real.”
+- `feel.cb.radio-next-door`: “Last time it ran on next door’s batteries. Today I hear it for real.”
+- `feel.cb.saved-seat`: “Come here. I’ve saved you a seat.” Dad’s voice. Only this time it’s mine.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
 - `feel.cb.seen`: “Last time somebody saw me running. Not today.”
 - `feel.cb.song`: “I know the song now. Every word, even the rude ones.”
@@ -22398,16 +22468,16 @@ Every remaining English line the story prints on this club, by family, with its 
 
 ### `story.entry`
 
-- `story.entry.call`: “Marios! Come here a second.”
-- `story.entry.call.sub`: “Dad, from the front step”
+- `story.entry.call`: “Marios! Come here. I’ve saved you a seat.”
+- `story.entry.call.sub`: “Dad, at his table”
 - `story.entry.changed`: “What changed”
 - `story.entry.hint.done`: “That’s it. The street is yours.”
-- `story.entry.hint.go`: “Straight on. Dad is right there.”
-- `story.entry.hint.out`: “Dad is out on the front step. Through the door.”
+- `story.entry.hint.go`: “Straight on. Kostas is right there.”
+- `story.entry.hint.out`: “Kostas is outside. Through the door.”
 - `story.entry.hint.talk.keys`: “Press E to talk”
 - `story.entry.hint.talk.touch`: “Tap Talk”
-- `story.entry.hint.walk.keys`: “WASD to walk. Dad is waiting.”
-- `story.entry.hint.walk.touch`: “Move the circle to walk. Dad is waiting.”
+- `story.entry.hint.walk.keys`: “WASD to walk. Kostas has news.”
+- `story.entry.hint.walk.touch`: “Move the circle to walk. Kostas has news.”
 - `story.entry.how.dad`: “Dad”
 - `story.entry.how.home`: “At home”
 - `story.entry.how.mate`: “Your mate”
@@ -22435,7 +22505,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.entry.stamp.town`: “Age [age] · Athens”
 - `story.entry.stamp.year`: “Age [age] · [year]”
 - `story.entry.who.age`: “Age [age]”
-- `story.entry.who.go`: “Go to him”
+- `story.entry.who.go`: “Go out”
 - `story.entry.who.kicker`: “Chapter one · Two weeks later”
 - `story.entry.who.line`: “You still sleep with the ticket from that night. Today there is a match again.”
 - `story.entry.who.when`: “Age [age] · [year] · Athens”
@@ -23408,7 +23478,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.idle.mate.assist`: “Marios! Same pass tomorrow. I’ll say I meant it.”
 - `story.mem.idle.mate.score`: “Marios! You looked right and went left. Do it again tomorrow.”
 - `story.mem.idle.mate.wall`: “Marios. Jackets are posts. Tomorrow, same time.”
-- `story.mem.idle.neighbour.radio`: “Marios! The boy who borrowed my radio. The kettle’s on.”
+- `story.mem.idle.neighbour.radio`: “Marios! Those batteries were mine. The kettle’s on.”
 - `story.mem.idle.neighbour.scarf`: “Marios, you and that scarf. It’s longer than you are.”
 - `story.mem.last.cake`: “Somebody brings a cake for the road. Everybody looks at you, then at the cooler.”
 - `story.mem.last.drove-on`: “There was a station he asked for. You were in a hurry. You still pass it.”
@@ -23668,6 +23738,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.promise.second-half`: “Dad saves you the rest of the match”
 - `story.promise.show-again`: “See it again tomorrow”
 - `story.promise.show-the-picture`: “Show them the picture”
+- `story.promise.take-me-there`: “One day, the two of you, there”
 - `story.promise.talk-tomorrow`: “We talk tomorrow”
 - `story.promise.tell-dad`: “Tell Dad yourself”
 - `story.promise.the-evening`: “The evening you wrote down”
@@ -23688,6 +23759,7 @@ Every remaining English line the story prints on this club, by family, with its 
 
 - `story.radio.day`: “One afternoon”
 - `story.radio.sides`: “What a match”
+- `story.radio.them`: “The big match”
 
 ### `story.route`
 
