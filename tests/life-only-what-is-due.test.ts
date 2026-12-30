@@ -13,7 +13,7 @@ const street = () => {
   cam.position.set(0, 1, 0); cam.lookAt(0, 1, -10)
   const put = (x: number, z: number, m: THREE.Material = new THREE.MeshBasicMaterial()) => { const o = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), m); o.position.set(x, 1, z); scene.add(o); o.updateMatrixWorld(); return o }
   const programs = new Set<THREE.Material>(), compiled: THREE.Object3D[][] = []; let t = 0
-  const gate = programGate({scene, cam, near: (o, n) => Math.hypot(o.position.x - me.x, o.position.z - me.z) < n, person: o => !!o.userData.person, held: () => programs.size, now: () => t,
+  const gate = programGate({scene, cam, near: (o, n) => Math.hypot(o.position.x - me.x, o.position.z - me.z) < n, person: o => !!o.userData.person, told: o => o.parent?.name === 'acts3d', held: () => programs.size, now: () => t,
     compile: async l => { compiled.push(l); for (const o of l) { const m = (o as THREE.Mesh).material as THREE.Material; if (!programs.has(m)) { programs.add(m); m.addEventListener('dispose', () => programs.delete(m)) } } }})
   const pass = async (n: number) => { for (let i = 0; i < n; i++) { gate.frame(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve() } }
   const vis = (o: THREE.Mesh) => (o.material as THREE.Material).visible
@@ -48,6 +48,11 @@ describe('a program is built when its thing is about to be seen', () => {
     expect(s.programs.size).toBeLessThanOrEqual(PROGRAMS.most); expect(s.vis(front)).toBe(true)
     await s.pass(300); expect(s.programs.size).toBeLessThanOrEqual(PROGRAMS.most) // (and nothing is built only to be given back)
     s.me.z = 0; await s.pass(900); expect(back.every(s.vis)).toBe(true)
+  })
+  it('the hidden set of an act is no room behind a door: it is built when it opens', async () => {
+    const s = street(), act = s.put(0, -3), root = new THREE.Group(); root.name = 'acts3d'; root.visible = false; s.scene.add(root); root.add(act)
+    await s.gate.first(() => false, now); await s.pass(100); expect(s.vis(act)).toBe(false); expect(s.programs.size).toBe(0)
+    root.visible = true; await s.pass(60); expect(s.vis(act)).toBe(true)
   })
   it('in play the pictures of a thing go up a portion a frame before it is drawn', async () => {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), o = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()); scene.add(o); let left = 3, frames = 0, held = 0

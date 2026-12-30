@@ -19,6 +19,7 @@ export type GateDeps = {
   scene: THREE.Scene; cam: THREE.PerspectiveCamera
   /** the thing stands within this many metres of him */ near(o: THREE.Object3D, within: number): boolean
   /** part of a person: never held */ person(o: THREE.Object3D): boolean
+  /** hidden, and no door leads to it: it is told when it is due (the games of the acts, built while he answers) */ told?(o: THREE.Object3D): boolean
   /** builds what these things need; resolves when it is ready */ compile(list: THREE.Object3D[]): Promise<void>
   /** how many the card holds */ held(): number
   /** sends a portion of its pictures, and says how many bytes went; 0: they are all up */ pictures?(m: THREE.Material): number
@@ -52,7 +53,8 @@ export function programGate(d: GateDeps): Gate {
   const inLens = (o: THREE.Object3D): boolean => { const m = o as THREE.Mesh; return o.layers.test(d.cam.layers) && (!m.geometry || !o.frustumCulled || f.intersectsObject(o)) }
   /** how soon it is due: 0 in the picture or round him, 1 and 2 as he comes nearer, 3 behind a door; Infinity: not yet */
   const due = (o: THREE.Object3D): number => {
-    if (!shown(o)) return d.near(o, PROGRAMS.door) ? 3 : Infinity
+    // (the acts stand hidden at one place near him all day: some thirty programs that no picture ever used, the gate of 30.12.2026)
+    if (!shown(o)) return !d.told?.(o) && d.near(o, PROGRAMS.door) ? 3 : Infinity
     return d.near(o, PROGRAMS.round) || inLens(o) ? 0 : d.near(o, PROGRAMS.reach / 2) ? 1 : d.near(o, PROGRAMS.reach) ? 2 : Infinity
   }
   const rank = (list: readonly THREE.Object3D[]): number => { let k = Infinity; for (const o of list) { k = Math.min(k, due(o)); if (!k) break } return k }
