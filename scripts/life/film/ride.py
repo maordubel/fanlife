@@ -108,7 +108,7 @@ def ride(t): u = max(0, t - START); return .5 * 1.9 * u * u if u < 1.6 else .5 *
 def place(t):
     if A.shot != 'r5': return
     root.animation_data_clear() # the last frame's road, or the next frame_set puts the car back on it
-    z = ride(t); on = ease((t - .45) / .1); shake = on * .0022 * math.sin(t * 2 * math.pi * 11); sq = .010 * ease((t - START) / .35)
+    z = ride(t); on = ease((t - .45) / .1) * (1 - ease((t - START) / .4)); shake = on * .0022 * math.sin(t * 2 * math.pi * 11); sq = .010 * ease((t - START) / .35)
     root.location = b(0, shake, z); root.rotation_euler = (sq, shake * .8, 0)
     for objs, c in car.WHEELS:
         for o in objs: M = Matrix.Translation(b(*c)) @ Matrix.Rotation(z / car.WR, 4, 'X') @ Matrix.Translation(-b(*c)); o.matrix_local = M @ o['m0'] if 'm0' in o else M
