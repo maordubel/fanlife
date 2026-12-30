@@ -1,6 +1,7 @@
-{"take": 6, "club": "panathinaikos", "shots": [
-  {"shot": "t1", "wide": 1, "from": 0, "to": 118, "parts": 3, "scale": 75, "samples": 28},
-  {"shot": "t2", "wide": 1, "from": 0, "to": 104, "parts": 3, "scale": 75, "samples": 28},
-  {"shot": "t3", "wide": 1, "from": 0, "to": 74, "parts": 2, "scale": 75, "samples": 28},
-  {"shot": "t4", "wide": 1, "from": 0, "to": 112, "parts": 3, "scale": 75, "samples": 28}
+{"take": 7, "people": "52770267820", "club": "panathinaikos", "shots": [
+  {"shot": "r1", "wide": 1, "from": 0, "to": 120, "parts": 4, "scale": 75, "samples": 26},
+  {"shot": "r2", "wide": 1, "from": 0, "to": 70, "parts": 2, "scale": 75, "samples": 26},
+  {"shot": "r3", "wide": 1, "from": 0, "to": 90, "parts": 3, "scale": 75, "samples": 26},
+  {"shot": "r4", "wide": 1, "from": 0, "to": 72, "parts": 3, "scale": 75, "samples": 26},
+  {"shot": "r5", "wide": 1, "from": 0, "to": 104, "parts": 4, "scale": 75, "samples": 26}
 ]}
