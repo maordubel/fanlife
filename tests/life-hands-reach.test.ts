@@ -34,7 +34,7 @@ const VARIANTS: Partial<Record<string, readonly string[]>> = {
 /** played by a boy: the reach is held to on his body too */
 /** a place with more than one floor: he is on his own one. The goal is seen from the top of the steps: the man below stands two steps down, the players on the grass; on the papers round he stands in the box of the cycle, and the street is on its steps and its balconies */
 const floorsOf = (id: string, who: string): readonly number[] => id === 'before-the-street' ? (who === 'hero' ? [BOX.floor] : who === 'kiosk' ? [0] : [0, RIDE.step, RIDE.deck, RIDE.loft]) : id === 'over-the-hats' ? [who.startsWith('play:') ? GRASS : who === 'guard:0' ? -2 * STEP : 0] : [0]
-const BOYS_OWN: ReadonlySet<string> = new Set(['roof-run', 'swap-wall', 'through-crowd', 'hold-tongue', 'first-touch', 'street-football', 'dads-hand', 'half-the-yard'])
+const BOYS_OWN: ReadonlySet<string> = new Set(['roof-run', 'swap-wall', 'through-crowd', 'hold-tongue', 'first-touch', 'street-football', 'dads-hand', 'half-the-yard', 'till-the-glass'])
 /** the takes of those acts that nobody plays before he is a man */
 const GROWN: ReadonlySet<string> = new Set(['cafe', 'against'])
 /** where two people hug, and it is the scene: a father and his child, a man in the crowd after the cup */
@@ -105,7 +105,7 @@ describe.each(IN_WORLD.map(id => [id as string]))('the hands in %s', id => {
   it('never rest in front of the lap, and are where the thing is', () => {
     for (const v of [undefined, ...VARIANTS[id] ?? []]) for (const tap of [true, false]) for (const kid of [false, true]) {
       if (!kid && v === 'board') continue // nobody hides under the boards of a terrace after twelve
-      if (!kid && id === 'half-the-yard') continue // and the yard on a Monday is played at nine, by nobody else (tests/helpers/life-takes.ts)
+      if (!kid && (id === 'half-the-yard' || id === 'till-the-glass')) continue // and the yard on a Monday is played at nine, by nobody else (tests/helpers/life-takes.ts)
       const seen = watch(id, v, kid ? boys : men, tap), at = `${id}${v ? '#' + v : ''} ${tap ? 'played' : 'left alone'} on a ${kid ? 'boy' : 'man'}`
       if (id !== 'gate-flare') expect.soft(seen.lap, at).toEqual([])
       expect.soft(seen.wrung, at).toEqual([])

@@ -28,7 +28,7 @@ describe('the pictures of the plugged acts', () => {
     const paper = paperCanvas(), blank = () => { const c = paper.createElement() as unknown as {getContext: () => object}, g = c.getContext; c.getContext = () => new Proxy(g(), {get: (o, k) => k === 'createImageData' ? (w: number, h: number) => ({data: new Uint8ClampedArray(w * h * 4)}) : (o as Record<PropertyKey, unknown>)[k], set: () => true}); return c }
     const was = (globalThis as {document?: unknown}).document; (globalThis as {document?: unknown}).document = {createElement: blank}
     try {
-      const scene = new THREE.Scene(), arena = createArena({scene, keep: (x: unknown) => x, skin: {p: '#c8102e', s: '#ffffff', t: '#ffffff'}, banned: () => false, ground: () => 0, lite: true, year: () => 1990} as unknown as Parameters<typeof createArena>[0])
+      const scene = new THREE.Scene(), arena = createArena({scene, keep: (x: unknown) => x, skin: {p: '#c8102e', s: '#ffffff', t: '#ffffff'}, banned: () => false, paper: () => new THREE.MeshStandardMaterial(), ground: () => 0, lite: true, year: () => 1990} as unknown as Parameters<typeof createArena>[0])
       const seen = () => { let n = 0; scene.traverseVisible(x => { if ((x as THREE.Mesh).isMesh) n++ }); return n }
       expect(PLUGS.length).toBeGreaterThanOrEqual(7)
       for (const p of PLUGS) {
@@ -45,7 +45,7 @@ describe('the pictures of the plugged acts', () => {
     const was = (globalThis as {document?: unknown}).document; (globalThis as {document?: unknown}).document = {createElement: blank}
     try {
       // a kerb of sixteen centimetres where he stands, the road from two metres on
-      const scene = new THREE.Scene(), arena = createArena({scene, keep: (x: unknown) => x, skin: {p: '#c8102e', s: '#ffffff', t: '#ffffff'}, banned: () => false, ground: (_x: number, z: number) => z < 12 ? 0.16 : 0, lite: true, year: () => 1990} as unknown as Parameters<typeof createArena>[0])
+      const scene = new THREE.Scene(), arena = createArena({scene, keep: (x: unknown) => x, skin: {p: '#c8102e', s: '#ffffff', t: '#ffffff'}, banned: () => false, paper: () => new THREE.MeshStandardMaterial(), ground: (_x: number, z: number) => z < 12 ? 0.16 : 0, lite: true, year: () => 1990} as unknown as Parameters<typeof createArena>[0])
       const d = def3d('four-journeys' as ActId), s = d.start({act: 'four-journeys', seed: 3, level: 0} as Parameters<typeof d.start>[0])
       arena.update({act: 'four-journeys', scene: d.scene(s), anchor: {x: 10, z: 10, yaw: 0}, hero: d.hero(s), cast: d.cast(s), cam: d.cam(s, .46), t: 0, phase: 'play', fx: []} as unknown as ArenaFrame, 1 / 60, true)
       scene.updateMatrixWorld(true); const m = new THREE.Matrix4(), at = new THREE.Vector3(), low: number[] = []

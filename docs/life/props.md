@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19596 story lines read, 3554 name a thing a hand could hold, in 1300 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2538.
+19638 story lines read, 3568 name a thing a hand could hold, in 1302 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2548.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 13 | 2047 (81%) |
-| the mini-game that is about it | 344 | 37 (1%) |
+| an object drawn on the glass | 13 | 2053 (81%) |
+| the mini-game that is about it | 346 | 37 (1%) |
 | a model in the room, or in the street | 252 | 120 (5%) |
-| **nothing, the word alone** | 1929 | **334 (13%)** |
+| **nothing, the word alone** | 1937 | **338 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -75,7 +75,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | where | count | why |
 |---|---|---|
 | never printed | 45 | What a person wants, does with his hands and is like, and the note that ties two clubs' nights: written for whoever directs the scene. The player never reads it. |
-| the words of the mini-games | 146 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
+| the words of the mini-games | 150 | What is printed while his hands are busy (a cue, a control, a meter, a call), where a drawing would be in the way; a second thing on a card that already shows one; or the written picture of the scene (`.scene`), which is not printed. |
 | missions | 44 | The line is a title, a hint, or a second and third thing in one sentence. One thing is drawn for each line, two at most on a card. |
 | dramas | 32 | The same: a title, or a shout whose bubble holds nothing. |
 | street scenes | 14 | A title, or a second thing in the sentence beside the one that is drawn. |
@@ -174,8 +174,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | photo | 104 | 81 | · | 7 | 16 |
 | coat | 102 | 77 | · | 5 | 20 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| ball | 84 | 63 | 5 | 6 | 10 |
-| box | 70 | 58 | · | 1 | 11 |
+| ball | 85 | 64 | 5 | 6 | 10 |
+| box | 72 | 58 | · | 1 | 13 |
 | card | 67 | 52 | 4 | 1 | 10 |
 | list | 64 | 60 | · | · | 4 |
 | bag | 56 | 46 | 1 | 5 | 4 |
@@ -184,8 +184,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | newspaper | 50 | 34 | · | 5 | 11 |
 | pen | 50 | 43 | · | · | 7 |
 | coin | 49 | 37 | 1 | 2 | 9 |
+| cup | 49 | 40 | · | 2 | 7 |
 | drum | 47 | 36 | 1 | 1 | 9 |
-| cup | 47 | 38 | · | 2 | 7 |
 | shoes | 45 | 42 | · | 1 | 2 |
 | two-tickets | 43 | 34 | 1 | 2 | 6 |
 | note | 43 | 35 | · | 2 | 6 |
@@ -199,7 +199,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | tin | 26 | 24 | · | · | 2 |
 | paint | 25 | 16 | 2 | 1 | 6 |
 | boots | 25 | 19 | · | 1 | 5 |
-| crate | 23 | 17 | · | 1 | 5 |
+| crate | 24 | 17 | · | 1 | 6 |
 | programme | 22 | 19 | · | · | 3 |
 | cassette | 22 | 19 | · | · | 3 |
 | envelope | 22 | 16 | · | 1 | 5 |
@@ -237,6 +237,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | cups | 10 | 6 | 1 | · | 3 |
 | rope | 10 | 7 | · | · | 3 |
 | season-card | 9 | 9 | · | · | · |
+| sticky-tape | 9 | 8 | · | · | 1 |
 | wall-phone | 9 | 8 | 1 | · | · |
 | television | 9 | 7 | · | 2 | · |
 | microphone | 8 | 7 | · | · | 1 |
@@ -249,7 +250,6 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | whistle | 6 | 5 | · | · | 1 |
 | shop-bag | 6 | 5 | · | 1 | · |
 | pot | 6 | 6 | · | · | · |
-| sticky-tape | 5 | 5 | · | · | · |
 | cake | 5 | 4 | · | · | 1 |
 | passport | 5 | 3 | · | · | 2 |
 | spoon | 5 | 4 | · | · | 1 |

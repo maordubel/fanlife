@@ -5,6 +5,7 @@
  * parts are painted here. Everything goes into the palms and to the lips as they are posed in this frame.
  */
 import * as THREE from 'three'
+import {oneInk} from './look/oneInk'
 import type {MoodNow} from '@/lib/life/hood/mood'
 import {productProp} from '@/lib/life/products'
 import {paintedParts} from './human/print'
@@ -28,13 +29,7 @@ export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): 
   const got = new Map<MoodNow['of'], Main | 'wait' | 'none'>()
   let bits: {cig: THREE.Mesh; ember: THREE.Sprite; match: THREE.Mesh; flame: THREE.Mesh; core: THREE.Mesh; glow: THREE.Sprite; puffs: THREE.Sprite[]; key: THREE.Mesh; seed: THREE.Mesh; shells: THREE.Mesh[]} | null = null
   const each = (g: THREE.Object3D, f: (m: THREE.Mesh) => void) => g.traverse(v => { if ((v as THREE.Mesh).isMesh) f(v as THREE.Mesh) })
-  const inked = (tex: THREE.Texture | null): THREE.Texture | null => { const im = tex?.image as (CanvasImageSource & {width: number; height: number}) | undefined; if (!tex || !im || !o.ink || typeof document === 'undefined') return tex
-    const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d', {willReadFrequently: true}); if (!g) return tex
-    g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, cv.width, cv.height), p = d.data, i0 = new THREE.Color(o.ink).getHex(THREE.SRGBColorSpace), R = i0 >> 16 & 255, G = i0 >> 8 & 255, B = i0 & 255
-    for (let i = 0; i < p.length; i += 4) { const r = p[i]!, gr = p[i + 1]!, bl = p[i + 2]!, hi = Math.max(r, gr, bl), lo = Math.min(r, gr, bl), s = hi ? (hi - lo) / hi : 0
-      // (a printed red or blue, not the brown of the glass)
-      if (s > 0.5 && hi > 120 && (bl === hi || (r === hi && Math.abs(gr - bl) < 60))) { const k = hi / 255, w = 1 - s; p[i] = 255 * w * k + R * (1 - w); p[i + 1] = 255 * w * k + G * (1 - w); p[i + 2] = 255 * w * k + B * (1 - w) } }
-    g.putImageData(d, 0, 0); const t = o.keep(new THREE.CanvasTexture(cv)); t.colorSpace = tex.colorSpace; t.flipY = tex.flipY; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.anisotropy = tex.anisotropy; return t }
+  const inked = (tex: THREE.Texture | null): THREE.Texture | null => oneInk(tex, o.ink, o.keep)
   /** half of a mesh, by a height of its own */
   const part = (s: THREE.Mesh, keepIt: (yy: number) => boolean): THREE.Mesh => { const g = s.geometry.clone(), P = g.getAttribute('position'), I = g.index, tri: number[] = [], count = I ? I.count : P.count, at = (i: number) => (I ? I.getX(i) : i)
     for (let i = 0; i < count; i += 3) { const v = [at(i), at(i + 1), at(i + 2)]; if (keepIt((P.getY(v[0]!) + P.getY(v[1]!) + P.getY(v[2]!)) / 3)) tri.push(...v) }
