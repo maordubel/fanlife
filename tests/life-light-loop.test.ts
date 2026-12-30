@@ -72,7 +72,7 @@ describe('a computer opens like a phone does', () => {
   })
   it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
     expect(s).toMatch(/if \(picCap && warmOn && !warming && !resting\) lastLook\(\)\n\s+\{ const a = performance\.now\(\); composer\.render\(\)/)
-    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (bodyOf(m)) { sent += w;') /* (never in parts: hair and eyes without a face) */
+    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (bodyOf(m)) { sent += w;') /* (never in parts: hair and eyes without a face) */
     // (and the picture that ends a laying is one as well)
     expect(s).toMatch(/i < 8 && lastLook\(\); i\+\+\) \{ stepBack\(\); await pause\(\)/)
   })

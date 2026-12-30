@@ -50,6 +50,20 @@ describe('LIFE · every picture on the card is as large as it is seen (rule life
     const light = await after(20), heavy = await after(300)
     expect(light[1]).toBe(light[0]); expect(heavy[0]).toBeGreaterThan(HEAVY); expect(heavy[1]).toBeLessThanOrEqual(HEAVY)
   })
+  it('the desk\'s own files on a phone stand under the same ceiling: the helper of the packed form does not always arrive (554 MB, 30.12.2026)', () => {
+    class Bitmap { constructor(public width: number, public height: number) {} }
+    const was = (globalThis as {ImageBitmap?: unknown}).ImageBitmap; (globalThis as {ImageBitmap?: unknown}).ImageBitmap = Bitmap
+    try {
+      const up = new Map<THREE.Texture, number>(), sent = (t: THREE.Texture, at: number) => { up.set(t, at) }
+      const s = pictureStream({onCard: t => up.has(t), init: t => sent(t, 0), initAt: sent, cap: () => 512, ceiling: CARD.phone})
+      const all = Array.from({length: 380}, () => new THREE.Texture(new Bitmap(1024, 1024) as never)), ask = () => all.forEach((t, i) => s.ask(t, 4000, 3 + i / 4))
+      for (const t of all) t.addEventListener('dispose', () => up.delete(t))
+      ask(); s.plan(0); for (const t of all) s.put(t)
+      for (let n = 0.5; n < 12; n += 0.5) { ask(); s.plan(n); for (let k = 0; k < 20; k++) s.step(n) }
+      expect(Math.max(...up.values())).toBeLessThanOrEqual(512); expect(Math.min(...up.values())).toBeGreaterThan(0)
+      expect(s.bytes()).toBeLessThanOrEqual(CARD.phone)
+    } finally { (globalThis as {ImageBitmap?: unknown}).ImageBitmap = was }
+  })
   it('the ceiling holds: the far ones give, the near ones keep all of theirs', async () => {
     const near = Array.from({length: 4}, () => pic()), far = Array.from({length: 40}, () => pic()), max = 20 * 1048576, c = card(max)
     const ask = () => { for (const t of near) c.s.ask(t, 4000, 3); for (const t of far) c.s.ask(t, 4000, 40) }

@@ -117,7 +117,7 @@ describe('LIFE · the chair his father kept for him', () => {
     const chair = acrossFrom(L.hood!.people.find(q => q.id === 'dad')!.seat!)
     for (const q of starts) expect(calledOver(q, chair, open), JSON.stringify(q)).toBe(true)
     let called = 0, not = 0
-    for (let r = 2; r <= 34; r += 2) for (let k = 0; k < 24; k++) { const q = {x: chair.x + r * Math.cos(k * Math.PI / 12), z: chair.z + r * Math.sin(k * Math.PI / 12)}; if (!open(q.x, q.z)) continue
+    for (let r = 1; r <= 24; r += 1) for (let k = 0; k < 90; k++) { const q = {x: chair.x + r * Math.cos(k * Math.PI / 45), z: chair.z + r * Math.sin(k * Math.PI / 45)}; if (!open(q.x, q.z)) continue
       if (!calledOver(q, chair, open)) { not++; continue }
       called++; for (let at = {...q, there: false}, n = 0; !at.there && n < 900; n++) { at = stepToChair(at, chair, 0.1); if (far(at, chair) > 2.3) expect(open(at.x, at.z), `${JSON.stringify(q)} at ${at.x.toFixed(1)},${at.z.toFixed(1)}`).toBe(true) } }
     expect(called).toBeGreaterThan(40); expect(not).toBeGreaterThan(20)
@@ -140,7 +140,7 @@ describe('LIFE · the chair his father kept for him', () => {
     expect(chairKept(at({done: [...FIRST_DAY, THE_PROMISE.id]}), null)).toBe(false); expect(chairKept(at({}), 'lost-ball/search')).toBe(false); expect(chairKept({age: 6, day: 6, done: []}, null)).toBe(true)
     for (const club of ['hapoel-tel-aviv', 'panathinaikos']) { const s0 = startAt(club, THE_PROMISE.id), s = {...s0, day: 6, flags: {...s0.flags, 'heist:table:the-way-in': true as const}}, off = nextMissions(s).find(o => o.mission.id === THE_PROMISE.id); expect(off, club).toBeTruthy()
       const t = {who: 'dad' as const, start: 'm:the-way-in', nodes: {'m:the-way-in': {id: 'm:the-way-in', who: 'dad' as const, line: THE_PROMISE.offer, choices: []}}}, c = toTheChair(t)!
-      expect(c.start).toBe('seat'); expect(c.nodes.seat!.next).toBe(t.start); expect(c.nodes[t.start]).toBe(t.nodes[t.start]) }
+      expect(c.start).toBe('seat'); expect(c.nodes.seat!.next).toBe(t.start); expect(c.nodes['m:the-way-in']).toBe(t.nodes['m:the-way-in']) }
     expect(toTheChair(storyTalk(newPlay(startAt('panathinaikos', 'half-a-loaf')), 'dad', () => false))).toBeNull()
   })
   it('every main chapter opens as a meeting: both of them speak, and the last word is his who asks', () => {

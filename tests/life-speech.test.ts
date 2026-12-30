@@ -24,6 +24,8 @@ const LANGS: Record<string, Record<string, string>> = {en: SPEECH_WORDS, he: heS
 const beats = [...Object.values(STAGED).flat(), ...Object.values(ANSWERS).flatMap(a => a.reply ?? [])]
 const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(' ')
 
+import {TURN_SHOTS} from '@/lib/life/hood/turns'
+
 describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   it('every beat fits a bubble in every language: eight words, two short lines', () => {
     for (const [lang, t] of Object.entries(LANGS)) for (const [k, v] of Object.entries(t)) expect(fits(v), `${lang} ${k}: ${v}`).toBe(true)
@@ -31,7 +33,8 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   })
   it('every beat has its words in English, Hebrew and Greek with the same names in them, and no words are left over', () => {
     // (an act with nothing said over it, `still`, has no words: handover.ts)
-    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...Object.values(ANSWERS).map(a => a.key)])
+    // (and a line said over a picture alone, table-turns.ts, is said by the film)
+    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...TURN_SHOTS['turn-pair'].shots.map(q => q.caption!), ...Object.values(ANSWERS).map(a => a.key)])
     expect([...used].filter(k => !(k in SPEECH_WORDS))).toEqual([]); expect(Object.keys(SPEECH_WORDS).filter(k => !used.has(k))).toEqual([])
     for (const k of Object.keys(SPEECH_WORDS)) for (const [l, t] of Object.entries(LANGS)) { expect(t[k], `${l} ${k}`).toBeTruthy(); expect(marks(t[k]!), `${l} ${k}`).toBe(marks(SPEECH_WORDS[k]!)); expect((t[k]!.match(/\*/g) ?? []).length % 2, `${l} ${k}`).toBe(0) }
   })

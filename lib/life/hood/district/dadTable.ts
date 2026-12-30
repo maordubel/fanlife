@@ -38,13 +38,15 @@ export function stepToChair(at: V, chair: V & {face: number}, n: number): V & {t
   if (to === by) { const r = Math.hypot(x - c.x, z - c.z), min = 0.98; if (r < min) { const ox = (x - c.x) / (r || 1), oz = (z - c.z) / (r || 1), s = (by.x - c.x) * oz - (by.z - c.z) * ox > 0 ? 1 : -1; x = c.x + ox * min + oz * s * n; z = c.z + oz * min - ox * s * n } }
   return {x, z, there: false}
 }
-/** may he be walked to that chair from here: near enough to be called over, and nothing but open ground between. Further off, or with a
- *  house between, nobody calls: the way to his father is on his map, and he is called when he comes round the corner (the walk checks no walls) */
-export function calledOver(at: V, chair: V, open: (x: number, z: number) => boolean): boolean {
-  const d = Math.hypot(chair.x - at.x, chair.z - at.z), n = Math.ceil((d - 1.9) / 0.4)
-  if (d > TABLE.calls) return false
-  for (let i = 1; i <= n; i++) { const k = i * 0.4 / d; if (!open(at.x + (chair.x - at.x) * k, at.z + (chair.z - at.z) * k)) return false }
-  return true
+/** may he be walked to that chair from here: near enough to be called over, and nothing but open ground on the very steps he would take. Further
+ *  off, or with a house between, nobody calls: the way to his father is on his map, and he is called when he comes round the corner */
+export function calledOver(at: V, chair: V & {face: number}, open: (x: number, z: number) => boolean): boolean {
+  if (Math.hypot(chair.x - at.x, chair.z - at.z) > TABLE.calls) return false
+  // (the last two metres are the table's own: its chairs and its board are no ground, and he goes round them by `stepToChair`)
+  // (a body's width of it, not a line)
+  let q = {x: at.x, z: at.z, there: false}; const w = 0.14, clear = (x: number, z: number) => open(x, z) && open(x + w, z) && open(x - w, z) && open(x, z + w) && open(x, z - w)
+  for (let n = 0; n < 170 && !q.there; n++) { q = stepToChair(q, chair, 0.2); if (Math.hypot(chair.x - q.x, chair.z - q.z) < 1.9) return true; if (!clear(q.x, q.z)) return false }
+  return q.there
 }
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
 export function upFrom(seat: V & {face: number}, boy: V, reach: number, clear?: (x: number, z: number) => boolean): V {

@@ -29,11 +29,13 @@ export function cutDue(o: {from: P; to: CutTarget | null; busy: boolean}): boole
  * across the town is begun on his own feet and cut by itself once he is on his way: the picture dips and he is before the
  * gate. From thirteen the town opens and the road is his (the tap, the bus, the bicycle).
  */
-export const CHILD_CUT = {/** under this age */ to: 13, /** a road at least this long, m */ road: 150, /** walked, or come nearer, before the cut, m */ walked: 32} as const
+export const CHILD_CUT = {/** under this age */ to: 13, /** a road at least this long, m */ road: 150, /** walked toward it before the cut, m */ walked: 32} as const
 /** `from` where he stood when the step became his; `busy` a film, a ride, a card */
 export function childCutDue(o: {age: number; at: P; from: P | null; to: CutTarget | null; busy: boolean}): boolean {
   if (o.busy || o.age >= CHILD_CUT.to || !o.from || o.to?.kind !== 'step') return false
-  return Math.hypot(o.to.x - o.at.x, o.to.z - o.at.z) >= CHILD_CUT.road && Math.hypot(o.at.x - o.from.x, o.at.z - o.from.z) >= CHILD_CUT.walked
+  // (only a walk TOWARD it is his way there: a boy who went off to look at the town the other way was thrown across it to the gate, 30.12.2026)
+  const left = Math.hypot(o.to.x - o.at.x, o.to.z - o.at.z)
+  return left >= CHILD_CUT.road && Math.hypot(o.at.x - o.from.x, o.at.z - o.from.z) >= CHILD_CUT.walked && Math.hypot(o.to.x - o.from.x, o.to.z - o.from.z) - left >= CHILD_CUT.walked * 0.75
 }
 
 /** where the cut hands him back: on the line in from where he stands, CUT_SHORT short of the target (or the nearest open

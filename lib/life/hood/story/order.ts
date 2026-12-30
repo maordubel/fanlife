@@ -13,6 +13,7 @@
  *   3. ONE CHAPTER AT A TIME. While a shared chapter is in front of him, the club's own chapter (`local-*`, `found-*`) waits for the
  *      next free day, so two chapters never fight over the same afternoon.
  */
+import {passedFlag} from '../roam'
 import {STAGES, type Mission, type StageId, type StoryState} from './types'
 import {CHAPTERS, CHAPTERS_LATE} from './script'
 import {behind} from './first-day'
@@ -60,8 +61,10 @@ export function isElective(m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs'>): 
 }
 
 /** rule 2: an elective whose stage is behind him */
-export const expired = (state: Pick<StoryState, 'age'>, m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs' | 'age'>): boolean =>
-  isElective(m) && stageIx(state.age) > stageIx(m.age) + grace(m.id)
+export const expired = (state: Pick<StoryState, 'age'> & {flags?: StoryState['flags']}, m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs' | 'age'>): boolean =>
+  isElective(m) && (stageIx(state.age) > stageIx(m.age) + grace(m.id) || state.flags?.[passedFlag(m.id)] === true)
+/** what may pass him by while he roams (roam.ts): a small thing of a person, and never a night of his club, a year's own chapter or a matchday's */
+export const mayPassBy = (m: Pick<Mission, 'id' | 'kind' | 'prep' | 'needs' | 'aftermath' | 'day'>): boolean => isElective(m) && m.day !== 'matchday' && !isStation(m) && !isOfAYear(m.id)
 /** a biography's beat stays open one stage longer: the lean that opens it can land on the very chapter that ends its
  *  stage (F10 and F11 lean to the away life at 18 and 19), and a lean with no way left to follow it is a hole (audit, 16.12.2026) */
 /** (so does an arc of the screenplay: somebody who came over with a thing of his own may be what the last weeks of a stage

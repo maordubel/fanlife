@@ -6,6 +6,7 @@
  * holds two streets. The engine is the street's own (createStage, stepHood); what is missing is everything of the story.
  * The loading is the ride: the line, its stops passing, where he changes. No words in code; logical properties.
  */
+import {fetched} from '@/lib/life/hood/fetched'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import dynamic from 'next/dynamic'
 import type {QuarterId} from '@/lib/life/hood/district/quarters'
@@ -160,8 +161,8 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
     const seenAs: View = {...view(), ...(stroll ? {stroll} : {})}
     // they stand at the kerb while a car goes by
     const cars = (p: {x: number; z: number}) => level.cars.some(c => c.v > 0 && [0, 0.7, 1.4].some(q => { const k = carAt(c, run.sim.t + q); return Math.hypot(k.x - p.x, k.z - p.z) < c.len / 2 + 1 }))
-    const humans = import('@/lib/life/rush-render/human/kit').then(q => q.preloadHumans(lightStreet(quality), heroBody(age).cast)).catch(() => false)
-    void Promise.all([import('@/lib/life/rush-render/stage'), humans, facesReady()]).then(async ([{createStage}, ok]) => {
+    const humans = fetched(() => import('@/lib/life/rush-render/human/kit'), {still: () => alive}).then(q => q.preloadHumans(lightStreet(quality), heroBody(age).cast)).catch(() => false)
+    void Promise.all([fetched(() => import('@/lib/life/rush-render/stage'), {still: () => alive}), humans, facesReady()]).then(async ([{createStage}, ok]) => {
       if (!alive) return; setK(0.3)
       if (!document.hidden) await new Promise<void>(r => requestAnimationFrame(() => setTimeout(r, 0)))
       if (!alive) return
