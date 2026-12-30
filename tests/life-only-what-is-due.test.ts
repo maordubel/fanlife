@@ -41,6 +41,11 @@ describe('a program is built when its thing is about to be seen', () => {
     s.at(PROGRAMS.rest + 60); await s.pass(70); expect(s.programs.size).toBe(PROGRAMS.most)
     s.me.z = 0; await s.pass(600); expect(all.every(s.vis)).toBe(true)
   })
+  it('in play the pictures of a thing go up a portion a frame before it is drawn', async () => {
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), o = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()); scene.add(o); let left = 3, frames = 0, held = 0
+    const gate = programGate({scene, cam, near: () => true, person: () => false, held: () => held, compile: async () => { held++ }, pictures: () => (left > 0 ? (left--, 4e6) : 0), frame: async () => { frames++; expect((o.material as THREE.Material).visible).toBe(false) }})
+    gate.look(); for (let i = 0; i < 8; i++) gate.frame(); await new Promise(r => setTimeout(r, 5)); expect(frames).toBe(3); expect((o.material as THREE.Material).visible).toBe(true)
+  })
   it('a card that came back empty has nothing built', async () => { const s = street(), a = s.put(0, -5); await s.gate.first(() => false, now); expect(s.vis(a)).toBe(true); s.gate.reset(); expect(s.vis(a)).toBe(false); await s.gate.first(() => false, now); expect(s.vis(a)).toBe(true) })
 })
 

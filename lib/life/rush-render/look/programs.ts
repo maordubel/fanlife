@@ -21,7 +21,9 @@ export type GateDeps = {
   /** part of a person: never held */ person(o: THREE.Object3D): boolean
   /** builds what these things need; resolves when it is ready */ compile(list: THREE.Object3D[]): Promise<void>
   /** how many the card holds */ held(): number
-  /** ready to be drawn: its pictures go up before it is */ ready?(m: THREE.Material): void
+  /** sends a portion of its pictures, and says how many bytes went; 0: they are all up */ pictures?(m: THREE.Material): number
+  /** it may be drawn from now on */ ready?(m: THREE.Material): void
+  /** the next frame */ frame?(): Promise<void>
   now?: () => number
 }
 export type Gate = {
@@ -71,10 +73,14 @@ export function programGate(d: GateDeps): Gate {
   const kinds = (list: readonly THREE.Object3D[]): THREE.Object3D[] => { const met = new Set<string>(); return list.filter(o => { const k = how(o); return met.has(k) ? false : (met.add(k), true) }) }
   const open = (m: THREE.Material, on: THREE.Object3D[]) => { if (!wait.delete(m)) return; d.ready?.(m); m.visible = true; has.set(m, {at: clock(), on}) }
   /** builds these in order until `many` new programs are asked for or the frame has given enough */
-  const lot = async (list: THREE.Material[], many: number): Promise<number> => {
+  const lot = async (list: THREE.Material[], many: number, pictures: boolean): Promise<number> => {
     const had = d.held(), t = performance.now(), all: Promise<void>[] = [], mine = run; let i = 0
     while (i < list.length && d.held() - had < many && performance.now() - t < 10) { const m = list[i++]!, on = wait.get(m); if (on?.length) all.push(d.compile(kinds(on))) }
-    await Promise.all(all); if (mine === run) for (const m of list.slice(0, i)) open(m, wait.get(m) ?? []); return i
+    await Promise.all(all)
+    // (in play its pictures go up first, a portion a frame: two things that came with their own handed over 25 MB in one, the gate of
+    // 30.12.2026. Behind the loading the programs come first, on an empty card, and the pictures after all of them)
+    for (const m of list.slice(0, i)) { while (pictures && mine === run && (d.pictures?.(m) ?? 0) > 0) await d.frame?.(); if (mine === run) open(m, wait.get(m) ?? []) }
+    return i
   }
   const next = (least: number): THREE.Material[] => { lens(); const l: [THREE.Material, number][] = []; for (const [m, on] of wait) { const k = rank(on); if (k <= least) l.push([m, k]) } return l.sort((a, b) => a[1] - b[1]).map(x => x[0]) }
   /** over the ceiling: what nobody has been near for the longest goes first */
@@ -87,14 +93,14 @@ export function programGate(d: GateDeps): Gate {
     look,
     async first(stop, breath, onK) {
       look(); const list = next(0), mine = run; busy = true
-      try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), 4)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
+      try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), 4, false)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
     },
     frame() {
       if (busy || rest-- > 0) return
       if (++turn % 60 === 0) { if (clock() - looked > 4) look(); giveBack() }
       if (turn % 4 || !wait.size) return
       const list = next(3); if (!list.length) { rest = 12; return }
-      busy = true; const mine = run; void lot(list, 2).catch(() => undefined).finally(() => { if (mine === run) { busy = false; rest = 3 } })
+      busy = true; const mine = run; void lot(list, 2, true).catch(() => undefined).finally(() => { if (mine === run) { busy = false; rest = 3 } })
     },
     reset() { run++; busy = false; for (const [m, h] of has) { m.visible = false; wait.set(m, h.on) } has.clear() },
     waits: m => wait.has(m), owed: () => next(0).length, built: m => has.has(m), count: () => ({waiting: wait.size, built: has.size}),

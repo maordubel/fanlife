@@ -3852,7 +3852,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** a phone builds a program when its thing is about to be seen, and gives back what nobody is near (look/programs.ts) */
   const gate = phone && level.hood ? programGate({scene, cam, near: (o, m) => !(o as THREE.Mesh).geometry || (cold?.near(o as THREE.Mesh, m) ?? true), person: inPerson, held: () => (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0,
     compile: list => { const root = new THREE.Group(); root.children = list; const done = compileSafe(root, cam, scene); root.children = []; return done },
-    ready: m => { settled.add(m); const own: THREE.Texture[] = []; texOf(m, own); for (const t of own) if (!cold?.isCold(t)) upload(t) }}) : null
+    frame: nextFrame, ready: m => { settled.add(m) },
+    pictures: m => { const own: THREE.Texture[] = []; let n = 0; texOf(m, own); for (const t of own) { if (cold?.isCold(t) || uploaded.has(t)) continue; const w = stream.due(t); if (n && n + w > PORTION.bytes) break; if (upload(t)) n += Math.max(1, w); if (n > PORTION.bytes) break } return n }}) : null
   /** the people who are near and all that his first picture shows; the rest is built as he comes to it */
   const firstPrograms = async (onK: ((k: number) => void) | undefined, stop: () => boolean): Promise<void> => {
     const breath = async () => { phase = `programs ${(renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0}`; await pause() }, dead = () => stop() || renderer.getContext().isContextLost()
