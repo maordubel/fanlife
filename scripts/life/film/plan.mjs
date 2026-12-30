@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
-export const NEEDS = {h1994: ['h1994', 'crowd90'], h2010: ['h2010', 'crowd00'], h2026: ['h2026', 'crowd20'], s2026: ['s2026', 'crowd20'], hall: ['hall', 'crowd00'], run: ['run'], airold: ['crowd90'], airnew: ['crowd20'], airtlv: ['crowd20'], airend: ['crowd20'],
+export const NEEDS = {r1: ['r1'], r2: ['r2'], r3: ['r3'], r4: ['r4'], r5: ['r5'], r6: ['r6'], e1: ['e1', 'pcrowd'], e2: ['e2', 'pcrowd'], t1: ['t1'], t2: ['t2'], t3: ['t3'], t4: ['t4'], h1994: ['h1994', 'crowd90'], h2010: ['h2010', 'crowd00'], h2026: ['h2026', 'crowd20'], s2026: ['s2026', 'crowd20'], hall: ['hall', 'crowd00'], run: ['run'], airold: ['crowd90'], airnew: ['crowd20'], airtlv: ['crowd20'], airend: ['crowd20'],
   p1986: ['p1986', 'pcrowd80'], p2014: ['p2014', 'pcrowd'], p2022: ['p2022', 'pcrowd'], p2027: ['p2027', 'pcrowd'], pin: ['leo', 'pcrowd'], pover: ['leo', 'pcrowd'], pold: ['leoold', 'pcrowd80'], pdive: ['leo', 'pcrowd'], pring: ['leo', 'pcrowd'], pend: ['leo', 'pcrowd'], pacro: ['leo', 'pcrowd'], pring80: ['leoold', 'pcrowd80'], pmavro: [], psunny: []}
 const AIR = /^(air|pdive|pring|pend|pacro)/
 const plan = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'plan.json'), 'utf8')), jobs = []
