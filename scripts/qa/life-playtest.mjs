@@ -80,7 +80,11 @@ try {
     if (tree) { await walk(2500); const p = await ev(t => ({d: Math.hypot(window.__hood.sim.x - t.x, window.__hood.sim.z - t.z)}), tree); check(club, 'cannot walk through a tree', p && p.d > 0.3, {tree, ...p}) }
 
     // 4 · a sticker on the pavement is collected by walking over it
-    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]; window.__qa.put(p.x, p.z + 2.5, Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
+    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]
+      // (from open ground with nothing between: 2.5 m south of the first one is the inside of the kiosk, and which way he was let out of it was chance, 30.12.2026)
+      const open = (x, z) => { const o = window.__hoodShell.open(x, z); return o === true || !!o && !('blocked' in o) }
+      const from = Array.from({length: 16}, (_, k) => k / 16 * Math.PI * 2).find(t => [2.5, 2, 1.5, 1, 0.5].every(r => open(p.x + Math.sin(t) * r, p.z + Math.cos(t) * r))) ?? 0
+      window.__qa.put(p.x + Math.sin(from) * 2.5, p.z + Math.cos(from) * 2.5, from + Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
     if (st) { await walk(1800); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
     else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
 
