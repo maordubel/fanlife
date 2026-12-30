@@ -54,11 +54,16 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
     film.scene.traverse(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return
       const how = [(o as THREE.SkinnedMesh).isSkinnedMesh, (o as THREE.InstancedMesh).isInstancedMesh, !!(o as THREE.InstancedMesh).instanceColor, o.receiveShadow, Object.keys(m.geometry.attributes).join(), !!m.morphTargetInfluences?.length].join('|')
       let fresh = false; for (const x of matsOf(o)) { const k = x.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } } if (fresh) list.push(o) })
-    for (let i = 0; i < list.length && !stop(); i += PROGRAMS) {
-      const root = new THREE.Group(); root.children = list.slice(i, i + PROGRAMS); const was = r.getRenderTarget() // (a view of them, never their parent)
-      let mats: Set<THREE.Material> | null = null
-      try { r.setRenderTarget(target); mats = r.compile(root, film.cam, film.scene) as unknown as Set<THREE.Material> } catch { /* made at first use */ } finally { r.setRenderTarget(was); root.children = [] }
-      const t0 = performance.now(), made = () => { try { for (const m of mats ?? []) { const p = (r.properties.get(m) as {currentProgram?: {isReady?: () => boolean}}).currentProgram; if (p?.isReady && !p.isReady()) return false } } catch { /* gone meanwhile */ } return true }
+    // (counted in programs, not in things: most of the set needs nothing new, and the card was waited for all the same)
+    const built = () => r.info.programs?.length ?? 0
+    for (let i = 0; i < list.length && !stop();) {
+      const mats = new Set<THREE.Material>(), had = built(), from = performance.now()
+      while (i < list.length && built() - had < PROGRAMS && performance.now() - from < 12) {
+        const root = new THREE.Group(); root.children = list.slice(i, i += 2); const was = r.getRenderTarget() // (a view of them, never their parent)
+        try { r.setRenderTarget(target); for (const m of r.compile(root, film.cam, film.scene) as unknown as Set<THREE.Material>) mats.add(m) } catch { /* made at first use */ } finally { r.setRenderTarget(was); root.children = [] }
+      }
+      if (built() === had) { await d.frame(); continue }
+      const t0 = performance.now(), made = () => { try { for (const m of mats) { const p = (r.properties.get(m) as {currentProgram?: {isReady?: () => boolean}}).currentProgram; if (p?.isReady && !p.isReady()) return false } } catch { /* gone meanwhile */ } return true }
       do await d.pause(); while (!made() && !stop() && performance.now() - t0 < 4000)
     }
   }
