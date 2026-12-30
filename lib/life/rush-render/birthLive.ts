@@ -16,7 +16,7 @@ import {layIn, PORTION} from './look/layIn'
 import {asked, pictureStream} from './look/stream'
 
 /** the most the film's pictures may hold on the card, in bytes */
-export const FILM_CARD = {phone: 96 * 1048576, /** a phone that fell before */ tight: 64 * 1048576, desk: 150 * 1048576} as const
+export const FILM_CARD = {phone: 86 * 1048576, /** a phone that fell before */ tight: 64 * 1048576, desk: 150 * 1048576} as const
 /** programs made in one breath */
 const PROGRAMS = 5
 
