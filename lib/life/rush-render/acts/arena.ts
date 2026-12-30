@@ -11,6 +11,7 @@
  * act's own small palette; the club's colours come from its skin, minus every banned colour. What everything is made of,
  * its contact with the ground and the marks that guide him come from the one film stock (film.ts).
  */
+import {still} from '../look/painted'
 import * as THREE from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -60,7 +61,7 @@ const INK = {chalk: '#f4f1ea', glow: '#ffffff', wood: '#8a6a48', woodDark: '#5c4
 const MADE: Readonly<Record<string, Finish>> = {[INK.wood]: 'wood', [INK.bench]: 'wood', [INK.pole]: 'steel', [INK.glass]: 'pane', [INK.kerb]: 'concrete', [INK.pramCloth]: 'cloth', [INK.pram]: 'cloth', [INK.wheel]: 'dark', [INK.lid]: 'dark', [INK.bus]: 'club', [INK.busRoof]: 'club'}
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, keep: Keep, repeat = false): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
-  const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const t = still(keep(new THREE.CanvasTexture(c))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping
   return t
 }

@@ -9,6 +9,7 @@
  * Warm light is amber with an honest sodium-gold in it where the hour wants it (owner, 18.12.2026: rule life-light-gold):
  * a lamp, a window, the gold hour. Light only: a club's cloth on Hapoel's street is still never yellow.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import {Reflector} from 'three/examples/jsm/objects/Reflector.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -70,7 +71,7 @@ const HDR = (h: string, k: number) => C(h).multiplyScalar(k)
 
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
-  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const t = still(new THREE.CanvasTexture(c)); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return t
 }
 

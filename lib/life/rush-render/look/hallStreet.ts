@@ -1,4 +1,5 @@
 import {headFont} from '../../type'
+import {still} from './painted'
 import * as T from 'three'
 import {cloth} from './hallPrint'
 import {HALL_SHELL, type HallPlan} from '../../hood/places/hall'
@@ -77,7 +78,7 @@ function signArt(c:CanvasRenderingContext2D,text:string){
 export function hallSigns(out:T.Group,keep:Keep,ink:string,initials:string,night:boolean,original:boolean){
   const plane=keep(new T.PlaneGeometry()),u=HALL_SHELL.gable
   const put=(w:number,h:number,paint:(c:CanvasRenderingContext2D)=>void,at:V,sw:number,sh:number)=>{
-    const map=keep(new T.CanvasTexture(cloth(w,h,paint)));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+    const map=still(keep(new T.CanvasTexture(cloth(w,h,paint))));map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
     const m=new T.Mesh(plane,keep(new T.MeshStandardMaterial({map,roughness:.88,emissiveMap:map,emissive:night?'#888888':'#161616'})))
     m.position.set(...at);m.rotation.y=-Math.PI/2;m.scale.set(sw,sh,1);out.add(m)
   }
@@ -109,7 +110,7 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   }
   const plane=keep(new T.PlaneGeometry())
   function coat(seed:number,posters=false){
-    const map=keep(new T.CanvasTexture(renderWall(seed,posters?{ink,initials}:undefined)))
+    const map=still(keep(new T.CanvasTexture(renderWall(seed,posters?{ink,initials}:undefined))))
     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
     return keep(new T.MeshStandardMaterial({map,roughness:.96}))
   }
@@ -165,7 +166,7 @@ export function hallStreet(root:T.Group, h:HallPlan, solid:Part[], lights:Part[]
   block(0,8.48,.41,10.12,.13,.48,edge)
   // Match the intact envelope. Reuse club ink and initials instead of borrowing a sponsor campaign.
   const print=(width:number,height:number,paint:(ctx:CanvasRenderingContext2D)=>void)=>{
-    const map=keep(new T.CanvasTexture(cloth(width,height,paint)))
+    const map=still(keep(new T.CanvasTexture(cloth(width,height,paint))))
     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
     return keep(new T.MeshStandardMaterial({map,roughness:.88,emissiveMap:map,emissive:night?'#888888':'#161616'}))
   }

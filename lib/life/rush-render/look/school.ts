@@ -5,6 +5,7 @@
  * in its corner. Everything that is a plain box is ONE instanced mesh (a colour each): the whole school is a handful of
  * draw calls. No words of ours on anything.
  */
+import {still} from './painted'
 import {headFont} from '../../type'
 import {placeProp} from './props'
 import * as THREE from 'three'
@@ -198,7 +199,7 @@ export function dressSchool(c: SchoolCtx): {lights: THREE.PointLight[]; /** the 
     g.globalAlpha = 0.75; g.strokeRect(372, 26, 118, 140); g.beginPath(); g.moveTo(372, 96); g.lineTo(490, 96); g.stroke(); g.beginPath(); g.arc(431, 96, 16, 0, 6.3); g.stroke()
     for (const [fx, fy] of [[431, 154], [392, 132], [418, 136], [444, 136], [470, 132], [392, 106], [418, 110], [444, 110], [470, 106], [416, 76], [446, 76]] as const) { g.beginPath(); g.arc(fx, fy, 4, 0, 6.3); g.fill() }
     g.beginPath(); g.moveTo(446, 76); g.lineTo(462, 48); g.lineTo(456, 52); g.moveTo(462, 48); g.lineTo(463, 56); g.stroke()
-    const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace
+    const tex = still(keep(new THREE.CanvasTexture(cv))); tex.colorSpace = THREE.SRGBColorSpace
     const bm = new THREE.Mesh(keep(new THREE.PlaneGeometry(bw, 1.2)), keep(new THREE.MeshStandardMaterial({map: tex, roughness: 0.95}))); bm.rotation.y = Math.PI / 2; bm.position.set(C.x0 + 0.045, y + 1.6, zc); scene.add(bm)
     bx('#5e3f29', {x0: C.x0 + 0.04, x1: C.x0 + 0.12, z0: zc - bw / 2, z1: zc + bw / 2}, y + 0.95, y + 0.98)
     for (const [dz, col, w] of [[-0.9, chalk, 0.07], [-0.7, chalk, 0.05], [0.2, '#d9a0a0', 0.06], [1.1, '#55504a', 0.16]] as const) bx(col, {x0: C.x0 + 0.06, x1: C.x0 + 0.1, z0: zc + dz, z1: zc + dz + w}, y + 0.98, y + (w > 0.1 ? 1.03 : 1.0))

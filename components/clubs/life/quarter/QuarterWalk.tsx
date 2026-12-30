@@ -174,7 +174,9 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
       await st.warm(q => { if (alive) setK(0.6 + 0.4 * q) }, {sim: run.sim, view: seenAs}); if (!alive) return
       box.step('warm'); setK(1); setReady(true)
     }).catch(e => { if (!alive) return; box.step('fail', {why: String((e as Error)?.stack ?? e).slice(0, 1200)}); tell('the picture failed'); setSorry('err') })
-    const taken = (e: Event) => { e.preventDefault(); box.step('context lost', {hidden: document.hidden}); if (!document.hidden) { noteGpuHurt(); fell(store, start.tab) } window.clearTimeout(lost); lost = window.setTimeout(() => { if (!document.hidden) setSorry('lost') }, LOST_MS) }, given = () => { window.clearTimeout(lost); setSorry(s => s === 'lost' ? null : s) }
+    const taken = (e: Event) => { e.preventDefault(); box.step('context lost', {hidden: document.hidden}); if (!document.hidden) { noteGpuHurt(); fell(store, start.tab) } window.clearTimeout(lost); lost = window.setTimeout(() => { if (!document.hidden) setSorry('lost') }, LOST_MS) }, given = () => { window.clearTimeout(lost); setSorry(s => s === 'lost' ? null : s)
+      // (the loading card until the street is laid again: rush-render/look/calm.ts may give the card half a minute first)
+      const home = shownRef.current ? stageRef.current?.returned() : null; if (home) { setReady(false); void home.then(() => { if (alive) setReady(true) }) } }
     canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', given)
     const size = () => stageRef.current?.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight); window.addEventListener('resize', size)
 

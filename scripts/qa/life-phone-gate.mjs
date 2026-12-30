@@ -35,12 +35,17 @@ function watch(lose) {
   setInterval(() => { const o = document.querySelector('[data-life="hood-opening"]'); if (!o) return; window.__film = Math.max(window.__film ?? 0, +o.dataset.t || 0); window.__filmHeld = Math.max(window.__filmHeld ?? 0, window.__hoodGl?.()?.card?.mb ?? 0) }, 400)
   const turn = () => { if (f.programs || f.shapes || f.pictures || f.draws) log.push(f); f = nu(); requestAnimationFrame(turn) }; requestAnimationFrame(turn)
   const loading = () => (window.__hoodShell?.screen ?? 'boot') === 'boot'
-  const take = back => { const e = gl.getExtension('WEBGL_lose_context'), was = loading(); window.__lost = performance.now(); e.loseContext(); setTimeout(() => { window.__early = was && !loading(); window.__inLoad = was; e.restoreContext() }, back) }
+  const take = back => { const e = gl.getExtension('WEBGL_lose_context'), was = loading(); window.__lost = performance.now(); e.loseContext(); setTimeout(() => { window.__early ||= was && !loading(); window.__inLoad ||= was; e.restoreContext() }, back) }
   // 'late': the bar is full, the portions are laid (their small target is put down), and only his first picture is left: where the
   // owner's phone took it on 29.12.2026
   if (lose === 'late') tell('deleteFramebuffer', () => { if (gl && !window.__lost && document.querySelector('[role=progressbar][aria-valuenow="100"]')) take(1500) })
   // 'stroke': in the middle of what he is doing, when the case says so
   else if (lose === 'stroke') window.__take = () => take(1500)
+  // 'twice': in the middle of the loading, and again a quarter of a second after the street first shows, as on the owner's phone on
+  // 30.12.2026. This machine is slow, so the first fall is written down as a moment ago: on the phone the two were eleven seconds apart
+  else if (lose === 'twice') { let n = 0; const id = setInterval(() => { if (!gl) return; if (!n && made >= 60) { n = 1; take(260) } else if (n && !loading() && !gl.isContextLost()) { clearInterval(id); setTimeout(() => {
+    try { const k = 'fanlife.life.card.room.v1', r = JSON.parse(localStorage.getItem(k) ?? '{}'); localStorage.setItem(k, JSON.stringify({room: null, at: 0, ...r, falls: [Date.now() - 2000]})) } catch { /* private mode */ }
+    window.__first = window.__lost; window.__again = performance.now(); take(260) }, 250) } }, 20) }
   else if (lose) { const id = setInterval(() => { if (!gl || made < lose) return; clearInterval(id); take(260) }, 20) }
 }
 
@@ -143,14 +148,15 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     // a computer stood still on the opening film: the film has to run, and the street after it has to be reached by itself
     if (desk) await p.waitForFunction(() => window.__hoodShell?.screen === 'playing', null, {timeout: 240000, polling: 500})
     if (stop) for (let i = 1; i <= 8; i++) { const n = await p.evaluate(a => { window.__quarter.turn(a); return window.__frames.length }, i * Math.PI / 4); await p.waitForFunction(k => window.__frames.length >= k + 3, n, {timeout: 60000, polling: 200}) }
+    if (lose === 'twice') { await p.waitForFunction(() => window.__again, null, {timeout: 240000, polling: 200}); await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__again && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500}) }
     if (dog) await strokes(p, drawn, lose)
     if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
     if (plays) shown = await films(p, plays === true ? null : plays)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
-  const seen = await p.evaluate(() => ({frames: window.__frames, film: window.__film ?? 0, filmHeld: window.__filmHeld ?? null, lost: window.__lost ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
+  const seen = await p.evaluate(() => ({frames: window.__frames, film: window.__film ?? 0, filmHeld: window.__filmHeld ?? null, lost: window.__lost ?? null, again: window.__again ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
   await p.screenshot({path: path.join(out, `${name}.png`), timeout: 90000}).catch(() => undefined); await c.close()
   if (lose === 'stroke') seen.loading = null // (taken in the middle of play: that is what this case tries)
-  const r = {...seen, reached, errors, wasLost: !!lose, filmDue: !!fresh, held: seen.held === null ? null : Math.max(seen.held, ...shown.map(f => f.mb)), films: plays ? shown : null, asked: plays === true ? 5 : plays?.length ?? 0}, bad = judge(r, desk ? DESK : LIMITS), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
+  const r = {...seen, reached, errors, wasLost: !!lose, filmDue: !!fresh, twice: lose === 'twice', held: seen.held === null ? null : Math.max(seen.held, ...shown.map(f => f.mb)), films: plays ? shown : null, asked: plays === true ? 5 : plays?.length ?? 0}, bad = judge(r, desk ? DESK : LIMITS), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
   writeFileSync(path.join(out, `${name}.json`), JSON.stringify(r))
   console.log(`${bad.length ? 'REFUSED' : 'ok     '} ${name}: most in one frame ${top('programs')} programs, ${(top('shapes') / 1e6).toFixed(1)} MB shapes, ${(top('pictures') / 1e6).toFixed(1)} MB pictures, ${top('draws')} draws; card holds ${r.held ?? '?'} MB, ${seen.filmHeld ?? '?'} in the opening film (played to ${seen.film ?? 0} s)`)
   for (const f of shown) console.log(`        ${f.name}: ${f.film ?? 'never opened'}, ${f.mb} MB held, ${f.textures} pictures`)
@@ -164,7 +170,7 @@ try {
   const cookies = await login(browser), only = process.env.GATE_ONLY
   // (in halves, side by side, when CI asks: GATE_PART 1/2 and 2/2 together are every case)
   const [part, parts] = (process.env.GATE_PART ?? '1/1').split('/').map(Number)
-  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}]
+  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}]
   if (!(parts >= 1 && part >= 1 && part <= parts)) throw new Error(`GATE_PART ${process.env.GATE_PART}: no such part`)
   for (const [i, x] of cases.entries()) if ((only ? x.name.includes(only) : i % parts === part - 1)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }

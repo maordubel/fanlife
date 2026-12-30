@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {still} from './painted'
 import {OUTDOOR_CELLS, OUTDOOR_SHEET, outdoorSheet, type OutdoorAd} from '../../outdoorAds'
 import {inked} from './hallAdPrint'
 
@@ -70,7 +71,7 @@ export function hangTurning(o: {name: string; boards: readonly Hung['p'][]; list
       const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); if (!x) return
       const sheet = inked(img, o.ink), k = img.width / OUTDOOR_SHEET.w; x.imageSmoothingQuality = 'high'
       ads.forEach((a, i) => { const [cx, cy, w, h] = OUTDOOR_CELLS[a]; x.drawImage(sheet, (cx + 2) * k, (cy + 2) * k, (w - 4) * k, (h - 4) * k, (i % 2) * cw, Math.floor(i / 2) * ch, cw, ch) })
-      const t = o.keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; paper.map = t; paper.needsUpdate = true; mesh.visible = true }
+      const t = still(o.keep(new T.CanvasTexture(c))); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; paper.map = t; paper.needsUpdate = true; mesh.visible = true }
     img.src = outdoorSheet(o.lite) }
   const was: string[] = []
   return {mesh, at(t) { let moved = false

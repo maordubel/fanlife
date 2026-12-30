@@ -6,6 +6,7 @@
  * never lost behind one. Dad sits on the sofa by the radio; Mum and the cat go about their business; the toys lie
  * where he left them. Every colour is a neutral home colour or the club's own (his blanket, his rug) — never a rival's.
  */
+import {still} from './look/painted'
 import * as THREE from 'three'
 import {patrolAt, type Level} from '@/lib/life/rush/level'
 import {FLAT_DOORS, FLAT_RADIO, FLAT_SEAT, FLAT_WINDOW, onFlatFloor} from '@/lib/life/rush/flat'
@@ -50,7 +51,7 @@ const WALL_H = 2.55, WALL_T = 0.18
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, repeat: [number, number]): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h
   draw(c.getContext('2d')!, w, h)
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const t = still(new THREE.CanvasTexture(c)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return t
 }
 
