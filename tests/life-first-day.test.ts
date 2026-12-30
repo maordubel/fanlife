@@ -8,12 +8,13 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {openGround} from '@/lib/life/rush/sim'
 import {filmFrame, filmLength, filmSees, filmShots, filmWords, isDayTurn, isLater, type FilmWorld} from '@/lib/life/hood/film'
 import {FIRST_CLOCK, missionStart} from '@/lib/life/hood/daylight'
-import {AT_THE_TABLE, dayGoesOn, FIRST_DAY, FOLK_GO, FOLK_GONE, folkNow, folkOut, nextOfFirstDay, othersMeet} from '@/lib/life/hood/story/first-day'
+import {AT_THE_TABLE, chairKept, dayGoesOn, FIRST_DAY, FOLK_GO, FOLK_GONE, folkNow, folkOut, nextOfFirstDay, othersMeet, THE_PROMISE, toTheChair} from '@/lib/life/hood/story/first-day'
 import {castEntry} from '@/lib/life/hood/castBook'
 import {accept, missionById, MISSIONS, nextMissions, resolve} from '@/lib/life/hood/story/director'
 import {wayActBase} from '@/lib/life/hood/story/way-acts'
 import {TABLE_ROOM} from '@/lib/life/hood/table-turns'
 import {newPlay, startAt, storyTalk} from '@/lib/life/hood/story/play'
+import {handedOn} from '@/lib/life/hood/speech/handover'
 import {OFFERS} from '@/lib/life/hood/speech/staged-offers'
 import {STAGED} from '@/lib/life/hood/speech/staged'
 
@@ -124,6 +125,23 @@ describe('LIFE · the chair his father kept for him', () => {
   it('what he promised there is kept the first time they go, two years later', () => {
     const st = startAt('hapoel-tel-aviv'), made = missionById(AT_THE_TABLE)!.aftermath, kept = missionById('the-way-in')!
     expect(JSON.stringify(made)).toContain('promise:take-me-there'); expect(JSON.stringify(kept.aftermath)).toContain('promise:take-me-there'); expect(kept.age).toBeGreaterThan(st.age)
+  })
+  it('at eight it is the same chair, the same lens and the same words, and this time there is another', () => {
+    const w: FilmWorld = {...world(0.46, 0, 1.3), who: {x: 3, z: -5 + 2 * TABLE.half}}, len = filmShots('turn-ticket')[0]!.dur
+    for (let t = 0; t < len; t += 0.1) { const a = filmFrame('turn-ticket', t, w), b = filmFrame('turn-pair', t, w); expect(b.cam).toEqual(a.cam); expect(b.hero).toEqual(a.hero); expect(b.cast).toEqual(a.cast); expect(b.caption).toBe('sp.day.turn.1'); expect(b.thing).toMatchObject({id: 'tickets', up: 0}) }
+    const two = Array.from({length: 28}, (_, i) => filmFrame('turn-pair', len + 0.02 + i / 10, w)); expect(two[0]!.thing!.up).toBe(0); expect(two.at(-1)!.thing!.up).toBe(1); for (let i = 1; i < two.length; i++) expect(two[i]!.thing!.up).toBeGreaterThanOrEqual(two[i - 1]!.thing!.up)
+    // (called from further off than the chair: the first picture is a cut, never a glide over a boy who is not there)
+    expect(filmFrame('turn-pair', 0, w).glide).toBe(true); expect(filmFrame('turn-pair', 0, {...w, cutTo: true}).glide).toBe(false); expect(filmFrame('turn-pair', len + 0.1, {...w, cutTo: true}).glide).toBe(true)
+    expect(STAGED[THE_PROMISE.seat]!.map(b => b.key)).toEqual([STAGED[`story.m.${AT_THE_TABLE}.offer`]![1]!.key]); expect(handedOn({line: THE_PROMISE.offer, beat: STAGED[THE_PROMISE.offer]![0]!})).toMatchObject({thing: 'tickets', from: 'them'})
+  })
+  it('the chair is his on that match day until he has been inside, and only what is said there is said there', () => {
+    const at = (o: object) => ({age: 8, day: 6, done: [...FIRST_DAY], ...o}); expect(missionById(THE_PROMISE.id)!.age).toBe(THE_PROMISE.age)
+    expect(chairKept(at({}), null)).toBe(true); expect(chairKept(at({}), 'the-way-in/with-dad')).toBe(true); expect(chairKept(at({day: 3}), null)).toBe(false); expect(chairKept(at({age: 9}), null)).toBe(false)
+    expect(chairKept(at({done: [...FIRST_DAY, THE_PROMISE.id]}), null)).toBe(false); expect(chairKept(at({}), 'lost-ball/search')).toBe(false); expect(chairKept({age: 6, day: 6, done: []}, null)).toBe(true)
+    for (const club of ['hapoel-tel-aviv', 'panathinaikos']) { const s0 = startAt(club, THE_PROMISE.id), s = {...s0, day: 6, flags: {...s0.flags, 'heist:table:the-way-in': true as const}}, off = nextMissions(s).find(o => o.mission.id === THE_PROMISE.id); expect(off, club).toBeTruthy()
+      const t = {who: 'dad' as const, start: 'm:the-way-in', nodes: {'m:the-way-in': {id: 'm:the-way-in', who: 'dad' as const, line: THE_PROMISE.offer, choices: []}}}, c = toTheChair(t)!
+      expect(c.start).toBe('seat'); expect(c.nodes.seat!.next).toBe(t.start); expect(c.nodes[t.start]).toBe(t.nodes[t.start]) }
+    expect(toTheChair(storyTalk(newPlay(startAt('panathinaikos', 'half-a-loaf')), 'dad', () => false))).toBeNull()
   })
   it('every main chapter opens as a meeting: both of them speak, and the last word is his who asks', () => {
     for (const m of MISSIONS.filter(q => q.kind === 'main')) { const bs = STAGED[`story.m.${m.id}.offer`]; expect(bs, m.id).toBeTruthy()

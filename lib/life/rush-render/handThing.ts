@@ -32,10 +32,15 @@ export const transistor = (/** its aerial is on it (in THE VOICE IN THE RAIN the
     [plain(box(0.018, 0.01, 0.016, -0.084, 0.0665, -0.012)), '#8b8d92'], ...(whole ? [[up(rod(0.0036, 0.0036, 0.075, 0.037)), '#b9bcc2'], [up(rod(0.0027, 0.0027, 0.07, 0.109)), '#c8ccd2'], [up(rod(0.0019, 0.0019, 0.055, 0.171)), '#d6d9de'], [up(new THREE.SphereGeometry(0.0052, 10, 8).translate(0.2, 0, 0)), '#d6d9de']] as const : [])])
 }
 
+const ticketParts = (club: {a: string}): (readonly [G, string])[] => [[box(0.15, 0.07, 0.004), '#f1ead9'], [box(0.03, 0.07, 0.006, -0.06), club.a], [box(0.07, 0.01, 0.006, 0.02, 0.018), '#3b3b40'], [box(0.05, 0.007, 0.006, 0.01, -0.004), '#7b7870'], [box(0.06, 0.007, 0.006, 0.015, -0.02), '#7b7870']]
+/** where the second ticket stands to the first once it is out */
+const SECOND = {turn: 0.3, x: -0.012, y: 0.036, z: -0.007}
 /** things along x (giver → taker), their height y, their face z */
 const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> => ({
   newspaper: {geo: () => new THREE.BoxGeometry(0.31, 0.225, 0.014), map: 'news', half: 0.155, both: true, rough: 0.95},
-  ticket: {geo: () => paintedParts([[box(0.15, 0.07, 0.004), '#f1ead9'], [box(0.03, 0.07, 0.006, -0.06), club.a], [box(0.07, 0.01, 0.006, 0.02, 0.018), '#3b3b40'], [box(0.05, 0.007, 0.006, 0.01, -0.004), '#7b7870'], [box(0.06, 0.007, 0.006, 0.015, -0.02), '#7b7870']]), half: 0.07},
+  ticket: {geo: () => paintedParts(ticketParts(club)), half: 0.07},
+  // two of them, one a little out from behind the other
+  tickets: {geo: () => paintedParts([...ticketParts(club), ...ticketParts(club).map(([g, c]) => [g.rotateZ(SECOND.turn).translate(SECOND.x, SECOND.y, SECOND.z), c] as const)]), half: 0.07},
   stub: {geo: () => paintedParts([[box(0.085, 0.07, 0.004), '#f1ead9'], [box(0.03, 0.07, 0.006, -0.028), club.a], [box(0.035, 0.009, 0.006, 0.016, 0.01), '#3b3b40']]), half: 0.04},
   scarf: {geo: () => folded(0.3, 0.13, club.a, club.b, 6), half: 0.14, both: true, rough: 1},
   radio: {geo: transistor, map: 'radio', half: 0.1, both: true, rough: 0.55},
@@ -239,9 +244,9 @@ export type ShownThing = {/** what he has in his hands in this picture; after he
 /** what he shows them after it worked (hood/triumph.ts) */
 export function createShown(o: {/** the street's own ball (look/balls.ts): the one he plays with */ ball?: () => THREE.Mesh; scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; club: {a: string; b: string}; /** the alphabet of his street: what is painted on a sheet is in it */ tongue?: () => 'en' | 'he' | 'el'; /** what a newspaper is printed with, once it has come (look/housePrint.ts) */ front?: (m: THREE.MeshStandardMaterial) => void; /** the photograph, printed on its card */ snap?: (m: THREE.MeshStandardMaterial, id: PhotoId) => void}): ShownThing {
   const F = forms(o.club), made = new Map<string, {m: THREE.Mesh; w: number}>(), a = new THREE.Vector3(), b = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), M = new THREE.Matrix4()
-  const get = (id: HandThing | Sheet | 'hoop' | 'loaf' | 'slice' | 'slip' | 'sticker' | 'hat' | 'hatful' | 'coats' | 'phone' | 'camera' | 'papers') => { let q = made.get(id)
+  const get = (id: HandThing | 'second' | Sheet | 'hoop' | 'loaf' | 'slice' | 'slip' | 'sticker' | 'hat' | 'hatful' | 'coats' | 'phone' | 'camera' | 'papers') => { let q = made.get(id)
     if (!q && id === 'ball' && o.ball) { const m = o.ball(); m.visible = false; o.scene.add(m); q = {m, w: 0}; made.set(id, q) }
-    if (!q) { const big = isPrinted(id) || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slice' ? SLICE : id === 'slip' ? SLIP : id === 'sticker' ? STICKER : id === 'hat' ? hat(o.club) : id === 'hatful' ? hatful(o.club) : id === 'coats' ? COATS : id === 'phone' ? PHONE : id === 'camera' ? CAMERA : id === 'papers' ? PAPERS : F[id as HandThing]
+    if (!q) { const big = isPrinted(id) || id === 'flag' || id === 'scarf' ? cloth(id, o.club) : null, f = big ? null : id === 'second' || id === 'tickets' ? F.ticket : id === 'hoop' ? HOOP : id === 'loaf' ? LOAF : id === 'slice' ? SLICE : id === 'slip' ? SLIP : id === 'sticker' ? STICKER : id === 'hat' ? hat(o.club) : id === 'hatful' ? hatful(o.club) : id === 'coats' ? COATS : id === 'phone' ? PHONE : id === 'camera' ? CAMERA : id === 'papers' ? PAPERS : F[id as HandThing]
       const m = new THREE.Mesh(o.keep(big ? big.geo : f!.geo()), o.keep(new THREE.MeshStandardMaterial(isPrinted(id) ? {map: o.keep(clothPrint(id, o.club, o.tongue?.())), roughness: 1, side: THREE.DoubleSide} : f?.map === 'radio' ? {map: o.keep(radioPrint()), vertexColors: true, roughness: f.rough} : f?.map ? {color: '#f2ece0', map: o.keep(f.map === 'photo' ? blankPrint() : f.map === 'sticker' ? stickerPrint(o.club) : newsprint()), roughness: f.map === 'sticker' ? 0.45 : 0.95} : {vertexColors: true, roughness: big ? 1 : f?.rough ?? 0.8, side: big ? THREE.DoubleSide : THREE.FrontSide})))
       if (f?.map === 'news') o.front?.(m.material as THREE.MeshStandardMaterial)
       m.castShadow = true; m.visible = false; m.name = `shown:${id}`; o.scene.add(m); q = {m, w: big?.w ?? 0}; made.set(id, q) }
@@ -267,7 +272,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
       return }
     q.m.rotation.set(at.z / 0.11, 0, -at.x / 0.11) }
   return {place(thing, palm, eye, pic = {}, tall = 1.76) {
-    const near = new Set<string>(); for (let u = thing; u; u = u.also ?? null) near.add(u.id)
+    const near = new Set<string>(); for (let u = thing; u; u = u.also ?? null) near.add(u.id); if (thing?.id === 'tickets') near.add('second')
     for (const [k, q] of made) if (!near.has(k)) q.m.visible = false
     for (let u = thing?.also ?? null; u; u = u.also ?? null) if (u.at) laid(show(u.id as HandThing, pic), u, eye)
     if (kit && thing?.id !== 'kit') kit.visible = false
@@ -309,5 +314,7 @@ export function createShown(o: {/** the street's own ball (look/balls.ts): the o
     // (bread lies ON his hands, on both when both are there, and a man's fists are higher than a boy's: it hung over the one and was lost in the sleeve of the other)
     const bread = thing.id === 'loaf', two = bread && palm('l', b) && a.distanceTo(b) < 0.3; if (two) a.lerp(b, 0.5)
     q.m.quaternion.setFromRotationMatrix(M.makeBasis(x, y, z)); q.m.position.copy(a).addScaledVector(y, two ? 0.038 * tall - 0.01 : bread ? 0.072 : 0.05).addScaledVector(z, 0.03)
+    // (one behind the other in the same fingers, until a thumb moves it out)
+    if (thing.id === 'tickets') { const p = get('second').m, k = thing.up; p.visible = k > 0.01; p.quaternion.copy(q.m.quaternion); p.rotateZ(SECOND.turn * k); p.position.copy(q.m.position).addScaledVector(x, SECOND.x * k).addScaledVector(y, SECOND.y * k).addScaledVector(z, SECOND.z) }
   }}
 }

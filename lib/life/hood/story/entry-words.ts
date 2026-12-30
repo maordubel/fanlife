@@ -28,7 +28,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.bridge.f01-drawer': 'A drawer that will not open, and Dad swearing at it. You can hear them both from outside.',
   'story.entry.bridge.six-short': 'A shirt has gone up in the kiosk window. You have counted your coins twice.',
   'story.entry.bridge.f02-colour': 'Mum has left a scarf on the chair by the door. It is not hers.',
-  'story.entry.bridge.the-way-in': 'Two tickets on the kitchen table, under the salt. Nobody has said a word about them.',
+  'story.entry.bridge.the-way-in': 'Dad has been up since six. He will not say why.',
   'story.entry.bridge.monday-colours': '{mate} at the school gate: “Monday. Everyone in colours.”',
   'story.entry.bridge.the-window': 'A crash two doors down, then the kind of quiet the whole street can hear.',
   'story.entry.bridge.f03-window': 'The kiosk has the new shirt in the window. Yours is getting short in the sleeve.',

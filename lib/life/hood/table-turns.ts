@@ -3,13 +3,16 @@
  * life-the-turn-is-seen; 30.12.2026). The two of them on the two chairs of Dad's own table, the board between them, and one
  * ticket held over it: he leans over to see if there is another behind it. Filmed where they sit, never standing in the road:
  * `hero` is the chair that was kept for him, `who` the chair across from it. Pure.
+ *
+ * TWO YEARS LATER (`turn-pair`, said before he is asked: story/first-day.ts → THE_PROMISE): the same chair, the same lens, the same
+ * hand out of the same pocket and the same line over it. He looks behind it as he did at six, and this time there is another.
  */
 import type {Film, FilmActor, FilmCam, Geo, Shot, V} from './film'
 import {add, at3, ease, faceTo, mix, tallOf} from './triumph'
 
-export type TableTurnId = 'turn-ticket'
-export const TABLE_TURN_IDS: readonly TableTurnId[] = ['turn-ticket']
-export const TABLE_ROOM: Readonly<Record<TableTurnId, number>> = {'turn-ticket': 1.3}
+export type TableTurnId = 'turn-ticket' | 'turn-pair'
+export const TABLE_TURN_IDS: readonly TableTurnId[] = ['turn-ticket', 'turn-pair']
+export const TABLE_ROOM: Readonly<Record<TableTurnId, number>> = {'turn-ticket': 1.3, 'turn-pair': 1.3}
 /** a boy of six on a grown man's chair: his feet do not reach the ground (metres off it) */
 export const CHILD_SEAT = 0.15
 
@@ -32,6 +35,12 @@ const TICKET: readonly Shot[] = [
   {dur: 2.8, glide: true, open: true, caption: 'sp.day.turn.2', at: (k, g) => { const e = ease(k / 0.8), lean = Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.12) / 0.7))), H = add(g.H, g.a, 0.13 * lean)
     return {...inHis, cam: lens(g, mix(0.12, 1, e)), hero: {...boy(g, {mood: k > 0.75 ? 'worried' : 'surprised', bend: 0.2 * ease(k / 0.3), look: k > 0.8 ? at3(g.K, 1.2) : at3(add(g.K, g.d, -0.3), 1.0)}), ...H}, other: dad(g, 1, {mood: 'warm', look: at3(g.H, 1.0)})} }},
 ]
+/** the promise kept: the first picture is the first picture of two years before, to the frame; then a thumb moves, and there is one more behind it */
+const PAIR: readonly Shot[] = [
+  {...TICKET[0]!, at: (k, g) => ({...TICKET[0]!.at(k, g), thing: {id: 'tickets', up: 0, of: 'other'}})},
+  {dur: 2.9, glide: true, open: true, caption: 'sp.two.look', marks: [{at: 1.3, cue: 'page'}], at: (k, g) => { const e = ease(k / 0.8), lean = Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.1) / 0.6))), two = ease((k - 0.42) / 0.22), H = add(g.H, g.a, 0.13 * lean)
+    return {thing: {id: 'tickets', up: two, of: 'other'}, cam: lens(g, mix(0.12, 1, e), 0.25 * two), hero: {...boy(g, {mood: two > 0.4 ? 'surprised' : 'warm', joy: 0.9 * two, bend: 0.2 * ease(k / 0.3), look: k > 0.86 ? at3(g.K, 1.25) : two > 0.2 ? ticketAt(g, 1) : at3(add(g.K, g.d, -0.3), 1.0)}), ...H}, other: dad(g, 1, {mood: two > 0.5 ? 'laugh' : 'smile', joy: 0.7 * two, look: at3(g.H, 1.05)})} }},
+]
 /** what he answers, on the same two chairs; and the ticket goes back where it came from */
 const back = (say: (k: number) => {his: FilmActor['pose']; dads: FilmActor['pose']}): Shot => ({dur: 2.6, glide: true, open: true, at: (k, g) => { const s = say(k), T = tallOf(g), in_ = 1 - ease((k - 0.5) / 0.45)
   return {...inHis, cam: lens(g, 1, 0.3 * ease(k)), hero: boy(g, {look: at3(g.K, 1.2), bend: 0.2 * (1 - ease(k)), ...s.his, ...(T > 1.4 ? {bend: 0} : {})}), other: dad(g, in_, s.dads)} }})
@@ -39,4 +48,4 @@ export const TABLE_ANSWERS: Readonly<Record<`turn-ticket/${'whose' | 'knees'}`, 
   'turn-ticket/whose': back(k => ({his: {mood: 'neutral', speak: k < 0.3 ? 0.7 : 0}, dads: {mood: k > 0.35 ? 'worried' : 'warm', ...(k > 0.85 ? {lookDown: 0.3, look: null} : {})}})),
   'turn-ticket/knees': back(k => ({his: {mood: 'smile', joy: 0.6, speak: k < 0.3 ? 0.7 : 0}, dads: {mood: k > 0.3 ? 'laugh' : 'warm', joy: 0.8 * ease((k - 0.3) / 0.2)}})),
 }
-export const TABLE_SHOTS: Readonly<Record<TableTurnId, Film>> = {'turn-ticket': {with: 'dad', after: null, shots: [...TICKET]}}
+export const TABLE_SHOTS: Readonly<Record<TableTurnId, Film>> = {'turn-ticket': {with: 'dad', after: null, shots: [...TICKET]}, 'turn-pair': {with: 'dad', after: null, shots: [...PAIR]}}

@@ -134,7 +134,7 @@ const EN = {
   'story.m.six-short.aftermath': 'You wear it to bed. Nobody tells you not to.',
   'story.s.six-short.kiosk': '“Tidy. Tidier than I’d have done it. Here.”', 'story.s.six-short.neighbour': '“The car? It hasn’t been washed since it was new. Bucket’s by your door.”', 'story.s.six-short.neighbour.paid': '“I can see my face in it. I’m not sure I wanted to.”', 'story.s.six-short.shirt': '“Arms up. There. Now you look like you belong on this street.”',
   /* 3 · the-way-in */
-  'story.m.the-way-in.title': 'The Way In',
+  'story.m.the-way-in.title': 'The Way In', 'story.m.the-way-in.seat': '“Come here. I’ve saved you a seat.”',
   'story.m.the-way-in.offer': '“Two tickets on the table. Count them. Two. You’re coming with me today.”',
   'story.m.the-way-in.again': '“Tickets first. Then we walk.”', 'story.m.the-way-in.done': '“That step is yours now. Remember where it is.”',
   'story.m.the-way-in.a.with-dad': 'Walk the main street with Dad', 'story.m.the-way-in.a.short-cut': 'Take {mate}’s short cut past the pitch', 'story.m.the-way-in.a.old-hand': 'Go early with {neighbour}, who has always gone',

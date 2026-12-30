@@ -97,6 +97,7 @@ export const SPEECH_WORDS: Record<string, string> = {
   'sp.found.3': 'Dad. What does it *look* like?',
   'sp.found.4': '…Next time you won’t have to *ask*.',
   'sp.radio.again': 'The chair, quick! He’s *drowning* in there!',
+  'sp.two.look': 'You look behind it. There *is* another.',
   'sp.two.1': 'Count them.',
   'sp.two.2': 'One. *Two*.',
   'sp.two.3': 'So who’s the *other* one for?',
