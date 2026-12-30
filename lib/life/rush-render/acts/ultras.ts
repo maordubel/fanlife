@@ -45,7 +45,7 @@ export type Bench = {
   drumOf(parent: THREE.Object3D): {skin: THREE.Mesh; stick: THREE.Mesh}; beat(g: THREE.Object3D, d: {skin: THREE.Mesh; stick: THREE.Mesh}, who: string, side: 'l' | 'r', grip: Grip): void
   gBox: THREE.BufferGeometry; gPlane: THREE.BufferGeometry; gFlat: THREE.BufferGeometry; TOWN: typeof TOWN
   /** people on their way (the walkers of the period) */
-  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd; dress(c: Crowd): Promise<void>; pick(seed: number): string
+  crowd(parent: THREE.Object3D, n: number, what: {step?: boolean; up?: boolean; ride?: boolean; kids?: boolean}): Crowd; dress(c: Crowd, lamp?: {value: THREE.Vector3}): Promise<void>; pick(seed: number): string
 }
 export type Crowd = {step: THREE.InstancedMesh[]; go: THREE.InstancedBufferAttribute[]; up: THREE.InstancedMesh[]; ride: THREE.InstancedMesh[]; /** a class: every one of them a child of his own age, never a grown man made small */ kids?: boolean}
 export type Ultras = {
@@ -103,11 +103,11 @@ export function createUltras(o: {
     return {step: four('walk', what.step), go: [], up: four('up', what.up), ride: four('ride', what.ride), kids: what.kids}
   }
   const pick = (seed: number) => { const x = wob(seed * 31 + 7); return x < 0.5 ? o.cA : x < 0.62 ? o.cB : SHIRTS[Math.floor(wob(seed * 17 + 3) * SHIRTS.length)]! }
-  async function dress(c: Crowd): Promise<void> {
+  async function dress(c: Crowd, /** the lamp these stand in, where the street's hour is not what lights them */ lamp: {value: THREE.Vector3} = light): Promise<void> {
     // these stand beside him: the near bodies (`near-*`), the far ones only where the near did not come; a rider is far away on his saddle
     const era = crowdOf(o.year()), of = (k: string) => loadSet(era.replace('crowd', k) as SetId), near = c.step.length || c.up.length ? await (c.kids ? loadSet('near-class') : of('near')) : null
     const [walk, far] = await Promise.all([c.ride.length || (c.step.length && !near) ? of('walk') : null, c.up.length && !near ? loadSet(era) : null]), mats = new Map<string, THREE.Material>()
-    const wear = (from: string, who: number, map: THREE.Texture | null, walks: boolean) => { const k = from + who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, light, scarf, walks)); return m }
+    const wear = (from: string, who: number, map: THREE.Texture | null, walks: boolean) => { const k = from + who + (walks ? 'w' : ''); let m = mats.get(k); if (!m) mats.set(k, m = crowdMaterial(keep, map, lamp, scarf, walks)); return m }
     const put = (g: THREE.Group | null, from: string, poses: readonly string[]) => { for (const x of g ? peopleOf(g) : []) {
       const walks = x.pose === 'w0', all = poses.includes(x.pose) ? (walks ? c.step : x.pose === 'up' ? c.up : c.ride) : []; if (!all[x.who]) { x.geo.dispose(); continue }
       // (a class is a boy and a girl: each of them stands for two of the four)

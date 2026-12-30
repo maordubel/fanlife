@@ -48,6 +48,18 @@ export function missCardFor(m: Pick<Mission, 'id'> & {fail?: Fail}, o: {slip: bo
   return f.kind === 'none' ? null : f
 }
 
+/** what is said in the street at the very moment a way slips (challenge/run.ts) */
+const SLIPS: ReadonlySet<string> = new Set(['late', 'seen', 'spilt', 'broke'].map(k => `feel.n.${k}`))
+/**
+ * A soft slip is told as it happens, not at the end: the shutter came down on him, the kiosk man gave him the shirt all the same, he
+ * put it on, and only then a card said the shutter had come down (played 30.12.2026). He tries again there and then, or goes on late
+ * and nobody asks him twice. A night at the ground keeps its card for the end, when it is known where he stood.
+ */
+export function missNow(m: Pick<Mission, 'id' | 'day'> & {fail?: Fail}, o: {said: readonly string[]; snapFor: string | null}): Fail | null {
+  const f = m.day !== 'matchday' && o.said.some(k => SLIPS.has(k)) ? missCardFor(m, {slip: true, snapFor: o.snapFor}) : null
+  return f?.kind === 'soft' ? f : null
+}
+
 /** how he lived the moment he missed: from outside (the roar), or late (the rest of it) */
 export type Witness = 'heard-outside' | 'late'
 export const witnessFlag = (mission: string): string => `story:witness:${mission}`

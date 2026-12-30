@@ -4,7 +4,7 @@
  */
 import {COMBO, type Combo} from '../arcs'
 import {boardShows, coneAt, ENCORE, fiftyY, MIC, TRIALS, trialsLoose, type Encore, type Mic, type Trials} from '../bible'
-import {closing, chalkArrow, clubOf, farStand, foot, lettering, paperName, pitch, place} from './ground'
+import {closing, chalkArrow, clubOf, COATS, farStand, foot, lettering, paperName, pitch, place} from './ground'
 import type {Scene} from './index'
 import {holds} from './kit'
 import {LOOK} from './look'
@@ -129,7 +129,8 @@ export const encoreScene: Scene = {aspect: FULL, draw(g, W, H, st, ink, now, fx)
   if (gig) cloths(); else holds(g, 'grip', W * 0.5 - wd, hy, hh, 0.34, () => holds(g, 'grip', W * 0.5 + wd, hy, hh, -0.34, hung, {sleeve: club}), {sleeve: club, flip: true})
   if (gig) { g.lineWidth = hot || held ? 16 : 8; g.strokeStyle = hot || held ? LOOK.white : LOOK.paper; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 0.27, H * line); g.lineTo(W * 0.73, H * line); g.stroke() }
   if (held || (hot && !gig)) beacon(g, W * 0.5, H * line, W * 0.13, now, LOOK.white, fx.reduced)
-  for (let k = 0; k < 7; k++) { const up = k / 7 < 0.25 + good, hop = fx.reduced ? 0 : Math.abs(Math.sin(now * 5 + k)) * 14; sprite(g, up ? (['u-teen', 'u-girl', 'u-man', 'u-mum'] as const)[k % 4]! : 'f-teen', W * (k * 0.165), H * 1.1 - hop, {h: H * 0.24, dark: LOOK.night}) }
+  // (his own people, in their colours: seven black shapes stood here until 30.12.2026)
+  for (let k = 0; k < 7; k++) { const up = k / 7 < 0.25 + good, hop = fx.reduced ? 0 : Math.abs(Math.sin(now * 5 + k)) * 14; sprite(g, up ? (['u-teen', 'u-girl', 'u-man', 'u-mum'] as const)[k % 4]! : 'f-teen', W * (k * 0.165), H * 1.1 - hop, {h: H * 0.24, tint: k % 3 === 2 ? COATS[k % COATS.length]! : club}) }
   /* under their shoulders it is dark, all the way down the glass */ g.fillStyle = lin(g, 0, H * 0.98, 0, H * 1.08, [[0, alpha(LOOK.night, 0)], [1, LOOK.night]]); g.fillRect(-20, H * 0.98, W + 40, H * 0.4)
   g.fillStyle = rad(g, W * 0.5, H * line, 0, W * 0.5, [[0, alpha(club, held ? 0.4 : 0.12)], [1, alpha(club, 0)]]); g.fillRect(0, 0, W, H)
 }}

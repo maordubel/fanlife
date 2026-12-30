@@ -98,6 +98,17 @@ export function roomToStand(p: HomePlan, x: number, z: number, r = 0.28): boolea
   return !p.things.some(q => near(q, q.id.startsWith('wall') ? 0.12 : r)) && !p.things.some(q => q.id === 'table' && near({x0: q.x0 + 0.2, x1: q.x1 - 0.2, z0: q.z0 - 0.55, z1: q.z1 + 0.55}, r - 0.05))
 }
 export const roomAt = (p: HomePlan, x: number, z: number): RoomId | null => x > p.wallX ? null : ROOMS.find(r => { const q = p.rooms[r]; return x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1 }) ?? null
+/** two places in the flat with nothing of its walls between them: every step of the line is in a room, and it passes from one to another through the opening (a talk was filmed from inside the wall of the next room, 30.12.2026) */
+export function seesInFlat(p: HomePlan, ax: number, az: number, bx: number, bz: number): boolean {
+  const n = Math.max(2, Math.ceil(Math.hypot(bx - ax, bz - az) / 0.08)), xh = p.rooms.living.x1, dz = p.door.z; let was = roomAt(p, ax, az)
+  for (let i = 1; i <= n; i++) { const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n, now = roomAt(p, x, z); if (!now) return false
+    if (now !== was) { const two = [now, was]
+      if (two.includes('room') && (two.includes('hall') || x < xh - 2.15 || x > xh - 1.25)) return false
+      if (two.includes('kitchen') && two.includes('hall')) return false
+      if (two.includes('hall') && Math.abs(z - dz) > 0.95) return false }
+    was = now }
+  return true
+}
 export const onHomeFloor = (p: HomePlan, x: number, z: number) => p.floor.some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) && !p.things.some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1)
 
 /**

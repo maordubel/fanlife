@@ -84,7 +84,7 @@ export function ActCard({w: say, act, seed, mode, v, level = 0, reduced = false,
     warmSprites(); openStudio(photosRef.current)
     const tok = (n: string) => getComputedStyle(box.current!).getPropertyValue(n).trim()
     const ink: Ink = {bg: tok('--lg-navy'), b2: tok('--lg-navy-2'), b3: tok('--lg-navy-3'), cream: tok('--lg-cream'), dim: tok('--lg-cream-dim'), accent: tok('--lg-accent'), line: tok('--lg-line'), club: /* the club's own colour, not the one chosen to be read on navy: a red club's shirts, scarves and flags were all white (25.12.2026) */ clothOf(tok('--lg-hot') || tok('--club-primary') || tok('--lg-accent'), !!stage?.hapoel)}
-    const where: Fx['stage'] = stage ? {set: stage.set, plate: stage.plate, hapoel: stage.hapoel} : undefined
+    const where: Fx['stage'] = stage ? {set: stage.set, plate: stage.plate, print: stage.print, hapoel: stage.hapoel} : undefined
     const paint = (g: CanvasRenderingContext2D, W: number, H: number, s: ActState, now: number, fx0: Fx) => {
       const fx: Fx = {...fx0, stage: where}
       g.save()

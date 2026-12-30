@@ -122,11 +122,15 @@ function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
   hang('wardrobe-poster', print('/brand/magazine/photos/father-son.webp', 0.44, 0.62), 0.44, 0.62, [-4.43, 1.4, -5.926], 0, -0.04)
   // the dresser's glass was baked as a grey board over its plates: that board is taken off, the shelves stand open
   const inside = (p: THREE.Vector3) => p.x > -7.86 && p.x < -6.54 && p.y > 0.92 && p.y < 1.71 && p.z > 6.283 && p.z < 6.304
-  const v = new THREE.Vector3()
-  for (const o of group.children) { const mesh = o as THREE.Mesh; if (mesh.name !== 'home-flat.furniture' || !mesh.geometry.index) continue
+  // (a wall is not drawn from behind, and what hangs on it was: the telephone's white back stood in the air at his shoulder, 30.12.2026. The side it turns to its wall is taken off)
+  const v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), n = new THREE.Vector3(), c3 = new THREE.Vector3()
+  const toWall = (p: THREE.Vector3, d: THREE.Vector3) => p.y > 0.9 && p.y < 2.6 && ((p.x < -2.79 && p.x > -2.96 && d.x > 0.6 && Math.abs(p.z) > 1.1) || (p.x > -2.8 && ((p.z > 0.94 && p.z < 1.11 && d.z > 0.6) || (p.z < -0.94 && p.z > -1.11 && d.z < -0.6))))
+  for (const o of group.children) { const mesh = o as THREE.Mesh; if (!/^home-flat\.(furniture|dressing|props|decor)/.test(mesh.name) || !mesh.geometry.index) continue
     mesh.updateMatrix()
     const ix = mesh.geometry.index, pos = mesh.geometry.attributes.position!, keep: number[] = []
-    for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!tri.every(k => inside(v.fromBufferAttribute(pos, k).applyMatrix4(mesh.matrix)))) keep.push(...tri) }
+    for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; a.fromBufferAttribute(pos, tri[0]!).applyMatrix4(mesh.matrix); b.fromBufferAttribute(pos, tri[1]!).applyMatrix4(mesh.matrix); v.fromBufferAttribute(pos, tri[2]!).applyMatrix4(mesh.matrix)
+      const mid = c3.set((a.x + b.x + v.x) / 3, (a.y + b.y + v.y) / 3, (a.z + b.z + v.z) / 3), glass = mesh.name === 'home-flat.furniture' && inside(a) && inside(b) && inside(v)
+      if (!glass && !toWall(mid, n.crossVectors(b.sub(a), v.sub(a)).normalize())) keep.push(...tri) }
     if (keep.length < ix.count) mesh.geometry.setIndex(keep) }
   return 4
 }

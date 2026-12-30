@@ -7,7 +7,8 @@ import type {Row} from './family-kit'
 
 /** the wall at the corner, in every club's life: a car slows, and the piece is nearly done */
 const WALL: Row = {who: 'mate', at: 'near', does: 'work', then: 'look', lens: 'down', his: ['smile', 'worried'], mood: ['smile', 'worried'], hero: 'work', thing: ['brush', 'h'], cue: 'swell', replies: {'sign-with-a-shape': ['work', 'smile', 'brush'], 'leave-it-bare': ['hide', 'warm']}}
-const ROOF: Row = {who: 'dad', at: 'near', does: 'folded', then: 'look', lens: 'over', his: ['worried', 'surprised'], mood: ['neutral', 'smile'], hero: 'down', cue: 'click', replies: {tell: ['point', 'laugh'], rain: ['shrug', 'smile']}}
+// ("he is looking at my shoes": the shoes are what is seen first, 30.12.2026)
+const ROOF: Row = {who: 'dad', at: 'near', does: 'down', then: 'folded', lens: 'feet', his: ['worried', 'surprised'], mood: ['neutral', 'smile'], hero: 'down', cue: 'click', replies: {tell: ['point', 'laugh'], rain: ['shrug', 'smile']}}
 
 export const FAMILY = {
   /* ── the spine ── */

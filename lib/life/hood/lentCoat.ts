@@ -12,6 +12,12 @@ import type {KitWear} from './kitWear'
 export const COAT_NIGHTS: ReadonlySet<string> = new Set(['pao-other-side', 'pao-same-coat'])
 export const underCoat = (plan: string | null | undefined): boolean => !!plan && COAT_NIGHTS.has(plan.split('/')[0]!)
 
+/**
+ * THE SCARF ON THE CHAIR. Mum has left it by the door and Dad asks what he does with it: until he has said "it is already on me" it is not
+ * round his neck, and it stays off when he carries it or leaves it there. (He stood before Dad in the scarf while Dad told him where it lay, 30.12.2026.)
+ */
+export const onTheChair = (plan: string | null | undefined, next: string | null | undefined): boolean => (plan ? plan === 'f02-colour/carry' || plan === 'f02-colour/leave' : next === 'f02-colour')
+
 const CLOTH = '#2c2d33', LAPEL = '#212226', JUMPER = '#5a5d66'
 export function lentCoat(plan: string | null | undefined, his: KitWear | null): KitWear | null {
   if (!underCoat(plan)) return his

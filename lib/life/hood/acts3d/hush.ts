@@ -54,7 +54,7 @@ type Thing = {id: string; at: L3; to?: L3}
 type Place = {who: string; /** the other's eyes; his own */ eyes: L3; hero: {at: L3; eye: number; face: number}; /** where his eyes are before he has looked at anything */ rest: L3; things: readonly [Thing, Thing, Thing]; lens: ArenaCam; jolts: readonly [HushJolt, HushJolt]; hour: number; len: number}
 export const PLACES: Readonly<Record<HushV, Place>> = {
   kitchen: {who: 'mum', eyes: p3(-0.36, 1.5, -0.55), hero: {at: p3(0.2, 0, 0), eye: 1.12, face: -0.05}, rest: p3(-0.36, 1.5, -0.55), hour: 17 * 60 + 50, len: 25, jolts: ['lid', 'lamp'],
-    things: [{id: 'knee', at: p3(0.13, 0.38, 0.12)}, {id: 'ball', at: p3(-0.06, 0.11, 0.12)}, {id: 'clock', at: p3(0.32, 1.8, -1.3)}], lens: {at: p3(0, 1.02, 3), look: p3(0, 0.83, 0), fov: 40, rate: 2.4}},
+    things: [{id: 'knee', at: p3(0.13, 0.38, 0.12)}, {id: 'ball', at: p3(-0.06, 0.11, 0.12)}, {id: 'clock', at: p3(0.32, 1.62, -1.3)}], lens: {at: p3(0, 1.02, 3), look: p3(0, 0.83, 0), fov: 40, rate: 2.4}},
   board: {who: 'boy:0', eyes: p3(-0.29, 0.86, 0), hero: {at: p3(0.35, 0, 0), eye: 0.86, face: 0.4}, rest: p3(0, 1.42, 0), hour: 19 * 60 + 30, len: 28, jolts: ['coin', 'torch'],
     things: [{id: 'pal', at: p3(-0.29, 0.88, 0.05)}, {id: 'gap', at: p3(0.33, 1.38, -0.75)}, {id: 'ball', at: p3(-0.04, 0.2, 0.26)}], lens: {at: p3(0, 0.95, 2.65), look: p3(0, 0.79, 0), fov: 43, rate: 2.4}},
   dad: {who: 'dad', eyes: p3(-0.3, 1.66, 0.02), hero: {at: p3(0.22, 0, 0.06), eye: 1.12, face: 0.06}, rest: p3(-0.3, 1.66, 0.02), hour: 17 * 60 + 40, len: 27, jolts: ['lights', 'cup'],

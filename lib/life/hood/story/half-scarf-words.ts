@@ -10,7 +10,7 @@ export const HALF_SCARF_WORDS: Record<string, string> = {
   'story.m.half-a-loaf.c.not-yet': 'Don’t say it yet',
   'story.m.half-a-loaf.c.all-of-it': 'Tell her all of it',
   'story.m.half-a-loaf.aftermath': 'Supper was thin slices. Dad held his up to the lamp and read the paper through it.',
-  'story.mem.half-a-loaf.aftermath.scarf': 'Supper was thin slices. The old scarf by the door is half a scarf now. Dad hung his hat over it.',
+  'story.mem.half-a-loaf.aftermath.scarf': 'The old scarf by the door is half a scarf now. Supper was thin slices, and Dad held his up to the light.',
   'story.s.half-a-loaf.yards': '“They’ve got our ball. Grab it, and run!”',
   'story.s.half-a-loaf.road': '“One shot. The bread’s the post.”',
   'story.m.wrong-shirt.title': 'Inside Out',

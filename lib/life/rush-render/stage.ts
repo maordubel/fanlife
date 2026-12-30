@@ -82,7 +82,7 @@ import {hoodWord} from '@/lib/life/hood/words'
 import {schoolRoomAt, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {crewHere, type Crew} from '@/lib/life/hood/crews'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
-import {roomAt, type RoomId} from '@/lib/life/hood/places/home'
+import {roomAt, seesInFlat, type RoomId} from '@/lib/life/hood/places/home'
 import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
 import {hangAt, hangOver, overBus, roofsNear, type Hang} from '../hood/cinema/drone'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
@@ -106,6 +106,7 @@ import {dressSurface, loadScn, loadSurface, SCN, type SurfaceName} from './surfa
 import {loadProps, propCopy} from './props'
 import {dressDusk, dressSky, DUSK, type Block, type Dusk} from './look/dusk'
 import {createDaylight, type Daylight} from './look/daylight'
+import {createRain} from './look/rain'
 import {createDetail, type Detail} from './look/detail'
 import {venueSigns} from '../hood/places/venueSigns'
 import {storyLook} from './human/storyLook'
@@ -153,7 +154,7 @@ import {ballOf, ballsFor} from './look/balls'
 
 export type Quality = 'high' | 'lite'
 export type HoodInk = {marks: readonly InkMark[]; facts: InkFacts}
-export type View = {/** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; /** the film above is the last picture of a turn, held: the act he chose opens out of it, through the one he answered (never by way of the street behind it) */ onto?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the loading's own picture: nothing lies on the street yet to be picked up (what the story has for him is told later; all 318 of them stood in it, 1,362 draws) */ bare?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
+export type View = {/** the rain of the scene he is in (hood/rain.ts); `storm`: it lightens once as it comes */ rain?: {id: string; storm: boolean} | null; /** he is in a place with a roof (a shop, a hall, a café) */ roofed?: boolean; /** a close-up is opening over the street: the lens goes into the thing in front of him first (acts3d/entry.ts) */ into?: boolean; /** the film above is the last picture of a turn, held: the act he chose opens out of it, through the one he answered (never by way of the street behind it) */ onto?: boolean; hall?: import('../hood/places/hallStory').HallFrame; cam: 'chase' | 'eyes'; ending: boolean; endT: number; outcome: 'good' | 'ok' | 'slip' | null; intro: number; /** the briefing: the place seen from a slow crane before the run */ brief?: boolean; /** the loading's own picture: nothing lies on the street yet to be picked up (what the story has for him is told later; all 318 of them stood in it, 1,362 draws) */ bare?: boolean; /** the host draws every second frame on purpose (the title's crane): `dt` is two frames long */ halved?: boolean; /** a film moment (`lib/life/hood/film.ts`): the camera and the people do what the frame says, nothing else moves them */ film?: import('../hood/film').FilmFrame | null; /** a physical act played in the street (`lib/life/hood/acts3d`): its lens, his body and its props */ arena?: import('../hood/acts3d/types').ArenaFrame | null; /** the hood: how the job stands (the marker over whoever gives or takes it) */ hood?: {job: 'idle' | 'active' | 'done';
   /** the running mission asked for the room's own corner lens indoors (`Mission.lens`); otherwise one lens per place */
   relations?: Readonly<Record<string,unknown>>
   lens?: 'corner' | null
@@ -598,6 +599,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   let airBase = 0, airSet = -1
   let standDress: {dispose?: () => void; update(t: number, roar?: number, eyeZ?: number, hero?: {x: number; y: number; z: number}, ball?: {x: number; z: number} | null, eyeX?: number): void} | null = null, roarK = 0, surge = SURGE0
   /** who on the steps is out of a film's picture (between its lens and its people, or gone home), and whether the steps hold real people yet */
+  /** the lines of the picture's sight this frame (nobody stands across them) */ const sights: [number, number, number, number][] = []
   let terraceHide: import('./look/terracePeople').TerraceHide | null = null, peopled: 0 | 1 | 2 = 0, groundQuiet = false
   let pitchMen: ((m: {tl: import('../hood/liveMatch').Timeline; sec: number} | null | undefined, t: number) => import('../hood/pitchPlay').PitchFrame | null) | null = null
   const addGround = (z: number, wallZ: number) => {
@@ -1422,6 +1424,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** how long he has stood still outdoors */ let heroStood = 0
   let mountK = 0, fastK = 0, riding = false, parked = false
   const bikeOff = {x: 0, z: 0}
+  let heldScarf = false
   const besideHim = () => besideAt(mountK) * bikeSize()
   const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: Math.max(pedals.push, 0.45 * fastK), on: mountK, stand: fastK})
   const mountTick = (sim: {ride?: 'bike' | 'scooter'; speed: number; sprinting: boolean}, dt: number, h: number, snap: boolean) => {
@@ -1638,6 +1641,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   // the hood's street turns with the clock (look/daylight.ts); a mission's own stage keeps the hour it was built for
   const day: Daylight | null = duskDress ? createDaylight({pilotCity, streetLight: !!districtOf(spec.skin), scene, renderer, sky: duskDress.sky, hemi, key, lamps: lampLights, fixed: doorLights, gate: gateLight, wet: duskDress.wet, grade: {uNight: grade.uniforms.uNight as {value: number}}, bloom, bakeEnv: duskDress.bakeEnv, dryBelow: lite ? 0.3 : undefined}) : null
   if (level.hood) detail = createDetail(scene, lite)
+  const hoodRain = level.hood ? createRain({scene, keep, lite: lite || phone, rnd: Math.random}) : null; let rainK = 0, stormAt = -1
   let clock = 18 * 60 + 40, scanIn = 0, propsIn = 0
   // The governor. A phone that cannot hold the frame gets a softer picture before it gets a slower game: the drawing
   // scale steps down (and the wet road's mirror is redrawn less often), and steps back up when there is room again.
@@ -1909,10 +1913,15 @@ export function createStage(o: {/** the whole street is too much for this comput
       roarK += ((held ?? up) - roarK) * Math.min(1, dt * ((held ?? up) > 0.5 || held !== undefined ? 9 : 1.2)); standDress?.update(t, roarK, cam.position.z, {x: sim.x, y: hero.position.y, z: sim.z}, pf?.ball ?? null, cam.position.x) }
     duskDress?.matchday?.(!!view.hood?.matchday)
     districtDress?.matchday?.(!!view.hood?.matchday)
-    if (day) { day.set(view.arena?.clock ?? clock); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
+    // the rain of the scene: it closes in over a few seconds, and is there at once when the picture opens on it
+    { /* (a game on the way has its own sky: it goes on raining behind it, and he comes back to the rain he left) */ const want = view.arena ? rainK : view.rain ? 1 : 0, was = rainK; rainK = want === rainK ? rainK : reduced || dt <= 0 ? want : want > rainK ? Math.min(1, rainK + dt / 2.6) : Math.max(0, rainK - dt / (view.film ? 1.2 : 5))
+      if (was < 0.6 && rainK >= 0.6 && view.rain?.storm && !reduced) stormAt = t + 1.1
+      if (stormAt > 0 && t >= stormAt) { flash = Math.max(flash, 0.55); stormAt = -1 }
+      const hm = level.hood?.home; hoodRain?.update({k: reduced ? 0 : rainK, dt, cam, covered: !!view.arena || !!(hm && roomAt(hm, cam.position.x, cam.position.z)) || !!view.roofed, floor: hero.position.y - (view.film?.hero.up ?? 0)}) }
+    if (day) { day.set(view.arena?.clock ?? clock, view.arena ? 0 : rainK); if (--scanIn <= 0) { scanIn = 120; day.scan(); detail?.scan(); skipList = null; warmNew() } }
     else if (--scanIn <= 0) { scanIn = 120; warmNew() }
     if (--propsIn <= 0) { propsIn = 12; propKeep.near(sim.x, sim.z) }
-    horizon?.update(view.arena?.clock ?? clock); horizon?.follow(cam.position.x, cam.position.z)
+    horizon?.update(view.arena?.clock ?? clock, view.arena ? 0 : rainK); horizon?.follow(cam.position.x, cam.position.z)
     // out of the street into the dark under the stand his eyes open, and the ground is white for a moment when he comes out into it
     { const st = level.hood?.stand, dark = reduced || view.arena ? 0 : st && inTunnel(st, sim.x, sim.z) ? wayDark(st.wallZ - sim.z) : level.hood?.hall && inHallWay(level.hood.hall, sim.x, sim.z) ? 0.6 : 0
       eyesK = reduced ? 0 : eyesNow(eyesK, dark, dt); 
@@ -1937,6 +1946,12 @@ export function createStage(o: {/** the whole street is too much for this comput
     // would cross that line this frame is simply not in it (seen once: a stranger's head across Dad's first line)
     const lensTo = view.film ? view.film.hero : talkK > 0.4 && talkFace ? talkFace : null, lx0 = cam.position.x, lz0 = cam.position.z
     const lvx = lensTo ? lensTo.x - lx0 : 0, lvz = lensTo ? lensTo.z - lz0 : 0, lv2 = lvx * lvx + lvz * lvz || 1
+    // and nobody stands among the people of the picture, or before any of them (30.12.2026: "the big kid is slow on his left", and a woman's back was the whole of it): the lines from where the
+    // lens is, or is going, to everybody the picture is of
+    sights.length = 0
+    if (view.film && !view.film.open && view.film.roar === undefined) { const c = view.film.cam; for (const a of [view.film.hero, ...view.film.cast]) sights.push([c.x, c.z, a.x, a.z]) }
+    else if (!view.film && talkDir && talkFace) { const q = talkK > 0.02 ? talkPos : cam.position; sights.push([q.x, q.z, talkFace.x, talkFace.z], [q.x, q.z, sim.x, sim.z]) }
+    const inSight = (x: number, z: number) => sights.some(([ax, az, bx, bz]) => { const vx = bx - ax, vz = bz - az, u = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1))), ox = x - ax - vx * u, oz = z - az - vz * u; return ox * ox + oz * oz < 0.72 })
     const crewDay = {clock, ground: !groundQuiet}
     // indoors the walls hide the street: only somebody in the rooms, or in the doorway's own view, is drawn
     const hm = level.hood?.home, indoors = !!(hm && roomAt(hm, sim.x, sim.z))
@@ -1996,6 +2011,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       // kitchen filled the picture, 23.12.2026), so he is not in it until the lens has moved
       if (!speaks && !lensTo && inRoom) { const hx = sim.x - lx0, hz = sim.z - lz0, h2 = hx * hx + hz * hz || 1, u = ((p.x - lx0) * hx + (p.z - lz0) * hz) / h2, ox = p.x - (lx0 + hx * u), oz = p.z - (lz0 + hz * u)
         if (u > -0.1 && u < 1 - 0.35 / Math.sqrt(h2) && ox * ox + oz * oz < 0.17) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
+      if (!speaks && p.mode !== 'target' && inSight(p.x, p.z)) { const gone = extras[i]; if (gone) gone.visible = false; continue }
       if (!speaks && lensTo && p.mode !== 'target') { const u = Math.max(0, Math.min(1, ((p.x - lx0) * lvx + (p.z - lz0) * lvz) / lv2)), ox = p.x - (lx0 + lvx * u), oz = p.z - (lz0 + lvz * u); if (ox * ox + oz * oz < 0.8) { const gone = extras[i]; if (gone) gone.visible = false; continue } }
       if (d2 > 900 && p.mode !== 'target') {
         // past thirty metres he is the far body on every phone and desk (one draw for all of them): the street ahead was empty of people (28.12.2026)
@@ -2548,7 +2564,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       else if (view.intro > 0 || view.brief) pose(hero, {speed: 0, joy: 0.4, ticket: level.verb === 'run' && level.place !== 'flat'}, t, dt)
       else if (level.hood) {
         const hs = (hero.userData as FigureData).scarf
-        const scarfOn = !!view.hood?.scarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
+        // (the scarf in his hands is his scarf: he held one out with another round his neck, 30.12.2026)
+        { let q = view.film?.thing ?? null; while (q && q.id !== 'scarf') q = q.also ?? null; heldScarf = !!q && (heldScarf || !q.at || Math.hypot(q.at.x - hero.position.x, q.at.z - hero.position.z) < 0.62) }
+        const scarfOn = !!view.hood?.scarf && !heldScarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
         hs?.forEach(o => { o.visible = scarfOn })
         if (shopAt) pose(hero, {speed: 0, mood: 'smile', lookDown: shopAt.lookDown, gaze: true, reach: shopAt.reach, reachL: shopAt.reachL}, t, dt)
         else if (talkDir) {
@@ -3084,7 +3102,7 @@ export function createStage(o: {/** the whole street is too much for this comput
           const hmT = level.hood.home && roomAt(level.hood.home, sim.x, sim.z) ? level.hood.home : null
           const free = (x: number, z: number) => {
             // a talk at home is filmed from inside the flat (round 4: never through its walls)
-            if (hmT) { if (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3) return false }
+            if (hmT) { if (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3 || !seesInFlat(hmT, x, z, talkFace!.x, talkFace!.z) || !seesInFlat(hmT, x, z, hx, hz)) return false }
             else if (!level.crossings.some(c => Math.abs(z - c) < level.half) && Math.abs(x) > level.walk - 0.9) return false
             // nothing across the speaker's face, the boy's head or the middle of the pair
             const cy = hh + 0.25
@@ -3112,7 +3130,7 @@ export function createStage(o: {/** the whole street is too much for this comput
             const d0 = PAIR.off
             pickP: for (const k of [1, 0.82, 0.66]) for (const an of [1.2, 1.45, 0.95]) for (const sg of [pref, -pref]) {
               const c0 = Math.cos(an), s0 = Math.sin(an), vx = mx - (ax * c0 - px * sg * s0) * d0 * k, vz = mz - (az * c0 - pz * sg * s0) * d0 * k, vy = hero.position.y + 1.05
-              if (level.blocks.some(b => vx > b.x0 - 0.2 && vx < b.x1 + 0.2 && vz > b.z0 - 0.2 && vz < b.z1 + 0.2) || (hmT && (!roomAt(hmT, vx, vz) || vx > hmT.wallX - 0.3))) continue
+              if (level.blocks.some(b => vx > b.x0 - 0.2 && vx < b.x1 + 0.2 && vz > b.z0 - 0.2 && vz < b.z1 + 0.2) || (hmT && (!roomAt(hmT, vx, vz) || vx > hmT.wallX - 0.3 || !seesInFlat(hmT, vx, vz, mx, mz)))) continue
               if (blocked(vx, vy, vz, talkFace.x, talkFace.y, talkFace.z) || blocked(vx, vy, vz, hx, hh, hz) || blocked(vx, vy, vz, mx, hh - 0.3, mz)) continue
               talkFov = Math.max(24, Math.min(72, THREE.MathUtils.radToDeg(2 * Math.atan((cam.aspect < 0.8 ? PAIR.tall : PAIR.wide) / 2 / (d0 * k))))); talkPos.set(vx - mx, vy, vz - mz); pairAt.copy(talkPos).y = 0; talkPos.x = vx; talkPos.z = vz; talkLook.set(mx, vy - 0.06, mz); hit = true; pairOn = true; break pickP }
             talkMed = false
@@ -3129,7 +3147,7 @@ export function createStage(o: {/** the whole street is too much for this comput
             const near0 = (x: number, z: number, m: number) => level.blocks.some(b => x > b.x0 - m && x < b.x1 + m && z > b.z0 - m && z < b.z1 + m)
             let best = Infinity
             const look = (x: number, z: number, cost: number) => {
-              if (cost >= best || near0(x, z, 0.12) || (hmT && (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3))) return
+              if (cost >= best || near0(x, z, 0.12) || (hmT && (!roomAt(hmT, x, z) || x > hmT.wallX - 0.3 || !seesInFlat(hmT, x, z, sx, sz)))) return
               if (blocked(sx, sy, sz, x, y, z) || blocked(x, y, z, sx, sy, sz)) return
               const c = cost + (near0(x, z, 0.45) ? 0.6 : 0)
               if (c < best) { best = c; talkWant.set(x, y, z); hit = true }
@@ -3154,6 +3172,8 @@ export function createStage(o: {/** the whole street is too much for this comput
             for (const sg of [pref, -pref]) { talkWant.set(mx + px * sg * Math.max(2.6, dist * 0.8), hh + 0.4, mz + pz * sg * Math.max(2.6, dist * 0.8)); if (free(talkWant.x, talkWant.z)) { hit = true; break } }
             // still nothing: round the pair at three distances, the first clear lens wins
             if (!hit) ring: for (const r of [3.2, 2.4, 4.4]) for (let k = 0; k < 12; k++) { const an = k * Math.PI / 6; talkWant.set(mx + Math.cos(an) * r, hh + 0.4, mz + Math.sin(an) * r); if (free(talkWant.x, talkWant.z)) { hit = true; break ring } }
+            // (in the flat never through a wall, whatever else is in the way: the nearest open floor the face can be seen from)
+            if (!hit && hmT) flat: for (const r of [2.2, 1.7, 1.2, 0.9]) for (let k = 0; k < 16; k++) { const an = k * Math.PI / 8, x = talkFace.x + Math.cos(an) * r, z = talkFace.z + Math.sin(an) * r; if (x < hmT.wallX - 0.3 && Math.hypot(x - hx, z - hz) > 0.45 && seesInFlat(hmT, x, z, talkFace.x, talkFace.z) && !level.blocks.some(b => b.h > 1.2 && x > b.x0 - 0.2 && x < b.x1 + 0.2 && z > b.z0 - 0.2 && z < b.z1 + 0.2)) { talkWant.set(x, hh + 0.4, z); hit = true; break flat } }
             if (!hit) talkWant.set(mx - Math.sign(mx || 1) * 3.2, hh + 0.4, mz + 0.9)
           }
           // from the side the lens aims between them; an upright phone, or a line called from afar, leans it to the one who speaks
@@ -3185,6 +3205,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (af?.scene.k === 'kick' && darkNow) { const g = af.scene.posts?.[0]?.v ?? af.scene.wall?.v ?? 6, p = toWorld(af.anchor, {u: 0.7, v: g - 2.2}); talkLight.position.set(p.x, 3, p.z); talkLight.distance = 8; talkLight.intensity = 16 }
       // two behind a fogged window: the lamps of the road find their faces, and the one at home stays on them
       if (af?.scene.k === 'fogged') { const g = af.scene, p = toWorld(af.anchor, {u: 1.5, v: 1.0}), by = Math.abs(((g.road / 6.5) % 1) - 0.5) * 2; talkLight.position.set(p.x, arena!.up(af) + 1.85, p.z); talkLight.distance = 7; talkLight.intensity = g.home > 0 ? 7 + 3 * g.home : 5 + 3 * by * (1 - g.red) }
+      // his mother's kitchen is lit: the lamp over the table is a lamp (it was a grey room with a drawing of one, 30.12.2026); late, with the fridge open, it is off and only a little comes in
+      if (af?.scene.k === 'hush' && (af.scene.v === 'kitchen' || af.scene.v === 'scarf')) { const p = toWorld(af.anchor, {u: 0, v: 1.55}); talkLight.position.set(p.x, arena!.up(af) + 2.1, p.z); talkLight.distance = 9; talkLight.intensity = af.scene.v === 'kitchen' ? 15 : 5 }
       // faces in a conversation: a soft warm key from the lens's side and a cool rim from behind, so skin is never flat or grey
       if (troupe && talkFace) { const bx = talkFace.x - cam.position.x, bz = talkFace.z - cam.position.z, bl = Math.hypot(bx, bz) || 1; rimLight.position.set(talkFace.x + bx / bl * 1.1, talkFace.y + 0.55, talkFace.z + bz / bl * 1.1) }
       // it is a line round the back of his head: where he looks away from the lens it would stand in front of his face, and burn it and the wall beside him
@@ -3229,6 +3251,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (pilotCity && !homeRoom && !ownLens && !view.arena && !portraitQA && view.cam==='chase' && pull<.995) {
         near=Math.min(near,Math.max(.06,Math.hypot(cam.position.x-sim.x,cam.position.z-sim.z)*.32))
       }
+      // (a film hands over from an arm's length of him: until the lens is behind his back again nothing of him is cut. He was a
+      // hollow shell for its first second, 30.12.2026)
+      if (orbT < orbSpan && !ownLens && !view.arena && !portraitQA) near = Math.min(near, Math.max(0.06, Math.hypot(cam.position.x - hero.position.x, cam.position.z - hero.position.z) * 0.32))
       if (cam.near !== near) cam.near = near }
     // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
     // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)

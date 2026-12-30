@@ -18,7 +18,10 @@ export const BREAKFAST = at(7, 10)
 
 export const SCENE_HOURS: Readonly<Record<string, number>> = {
   /* ── the spine ── */
-  'six-short': at(9, 30), 'missing-square': at(10, 5), 'the-window': at(17, 20), 'the-box': at(19, 10),
+  'six-short': at(9, 30), 'missing-square': at(10, 5),
+  // (the night on the roof is a night: he hears it at home, and his father comes in from the road after it)
+  'hta-the-roof': at(18, 50), 'pao-the-roof': at(18, 50),
+  'the-window': at(17, 20), 'the-box': at(19, 10),
   // (the away days leave with the dawn and with the breakfast plates; the ground is hours up the road: `ROAD`)
   'first-away': at(5, 35), 'the-coach': at(9, 0), 'dads-last-away': at(8, 30),
   'the-wall': at(14, 20), 'dads-hero': at(18, 30), 'the-room': at(19, 20), 'the-only-bus': at(19, 0), 'the-steps': at(20, 30),

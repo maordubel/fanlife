@@ -22,7 +22,8 @@ export function place(g: G, W: number, H: number, fx: Fx | undefined, dim = 0.45
   g.fillStyle = lin(g, 0, 0, 0, H, [[0, base], [1, LOOK.night]]); g.fillRect(0, 0, W, H)
   const plate = fx?.stage?.plate
   if (plate) texture(g, plate, 0, 0, W, H)
-  g.fillStyle = alpha(LOOK.night, plate ? dim : dim * 0.4); g.fillRect(0, 0, W, H)
+  // (a photograph taken in the game has the game's own light in it: it is only put a step behind, 30.12.2026)
+  g.fillStyle = alpha(LOOK.night, !plate ? dim * 0.4 : plate.startsWith('/life/backs/') ? dim * 0.55 : dim); g.fillRect(0, 0, W, H)
 }
 /** one concrete step seen from the pitch: its lit tread and its face down to `h` */
 export function tread(g: G, W: number, y: number, h: number, lit = 1): void {
@@ -38,12 +39,27 @@ export function road(g: G, W: number, H: number, o: {lamp?: number; roll?: numbe
   texture(g, '/life/rush/tex/asphalt-albedo.webp', 0, y0, W, H - y0, 0.8, 'overlay')
   g.fillStyle = rad(g, W * (o.lamp ?? 0.5), y0 + (H - y0) * 0.45, 0, W * 0.75, [[0, alpha(LOOK.glowSoft, 0.34)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, y0, W, H - y0)
 }
-/** a pavement of slabs going away to `horizon`, one kerb each side; `roll` (0..1) brings the next row of slabs nearer */
-export function pavement(g: G, W: number, H: number, horizon: number, roll = 0): void {
+/** the sets with a roof over them: the floor there is a floor */
+export const INSIDE: ReadonlySet<string> = new Set(['home', 'flat', 'school', 'office', 'cafe', 'workshop', 'hall', 'shop', 'kiosk'])
+/** the speckled tiles of the house, going away to `horizon` (a kerb and paving stones ran through the living room until 30.12.2026) */
+function tiles(g: G, W: number, H: number, horizon: number, roll: number): void {
+  const y0 = H * horizon, low = H * 1.5, at = (t: number) => y0 + (low - y0) * t, side = (q: number, y: number) => W * 0.5 + q * W * (0.42 + 1.5 * (y - y0) / (low - y0))
+  g.fillStyle = lin(g, 0, y0, 0, H, [[0, mix(LOOK.paper, LOOK.night, 0.55)], [1, mix(LOOK.paper, LOOK.night, 0.34)]]); g.fillRect(0, y0, W, H - y0)
+  for (let i = 0; i < 420; i++) { const t = (hash(i * 3.1) + roll / 9) % 1, y = at(t * t), x = side((hash(i * 7.7) - 0.5) * 3, y); if (y > H) continue; g.fillStyle = alpha(i % 3 ? LOOK.concreteDark : LOOK.leather, 0.4); g.beginPath(); g.ellipse(x, y, 1.4 + 5 * t, 0.8 + 2.4 * t, hash(i) * 3, 0, TAU); g.fill() }
+  g.strokeStyle = alpha(LOOK.shadow, 0.3); for (let q = -6; q <= 6; q++) { g.lineWidth = 2; g.beginPath(); g.moveTo(side(q * 0.25, y0), y0); g.lineTo(side(q * 0.25, low), low); g.stroke() }
+  for (let i = 0; i < 9; i++) { const t = ((i + roll) / 9) ** 2, y = at(t); g.lineWidth = 1.5 + 3 * t; g.beginPath(); g.moveTo(-20, y); g.lineTo(W + 20, y); g.stroke() }
+  g.fillStyle = LOOK.woodDark; g.fillRect(-20, y0 - H * 0.012, W + 40, H * 0.014)
+  g.fillStyle = lin(g, 0, y0, 0, y0 + H * 0.12, [[0, alpha(LOOK.shadow, 0.45)], [1, alpha(LOOK.shadow, 0)]]); g.fillRect(0, y0, W, H * 0.12)
+}
+/** a pavement of slabs going away to `horizon`, one kerb each side; `roll` (0..1) brings the next row of slabs nearer. Under a roof (`set`): the floor of the house */
+export function pavement(g: G, W: number, H: number, horizon: number, roll = 0, set: string | undefined = undefined): void {
+  if (set && INSIDE.has(set)) { tiles(g, W, H, horizon, roll); return }
   const y0 = H * horizon, low = H * 1.5, at = (t: number) => y0 + (low - y0) * t, side = (q: number, y: number) => W * 0.5 + q * W * (0.3 + 1.5 * (y - y0) / (low - y0))
-  g.fillStyle = lin(g, 0, y0, 0, H, [[0, mix(LOOK.street, LOOK.night, 0.45)], [1, LOOK.street]]); g.fillRect(0, y0, W, H - y0); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, y0, W, H - y0, 0.7, 'soft-light')
+  g.fillStyle = lin(g, 0, y0, 0, H, [[0, mix(LOOK.streetHi, LOOK.night, 0.15)], [1, LOOK.streetHi]]); g.fillRect(0, y0, W, H - y0); texture(g, '/life/rush/tex/concrete-albedo.webp', 0, y0, W, H - y0, 0.7, 'soft-light')
   const strip = (a: number, b: number, c: string | CanvasGradient) => { g.beginPath(); g.moveTo(side(a, y0), y0); g.lineTo(side(b, y0), y0); g.lineTo(side(b, low), low); g.lineTo(side(a, low), low); g.closePath(); g.fillStyle = c; g.fill() }
-  strip(-0.62, 0.62, lin(g, 0, y0, 0, H, [[0, mix(LOOK.concreteDark, LOOK.night, 0.3)], [1, LOOK.concreteDark]])); strip(-0.68, -0.62, LOOK.concrete); strip(0.62, 0.68, LOOK.concrete)
+  strip(-0.62, 0.62, lin(g, 0, y0, 0, H, [[0, LOOK.slabDark], [0.35, mix(LOOK.slabDark, LOOK.slab, 0.6)], [1, LOOK.slab]])); strip(-0.68, -0.62, LOOK.slabHi); strip(0.62, 0.68, LOOK.slabHi)
+  // (no two slabs are the same: a row of his own street)
+  for (let i = 0; i < 9; i++) for (let q = -2; q < 2; q++) { const t = ((i + roll) / 9) ** 2, t1 = ((i + 1 + roll) / 9) ** 2, k = hash((i * 7 + q * 3 + 40)), a = at(t), b = at(t1); if (a > H) continue; g.beginPath(); g.moveTo(side(q * 0.31, a), a); g.lineTo(side(q * 0.31 + 0.31, a), a); g.lineTo(side(q * 0.31 + 0.31, b), b); g.lineTo(side(q * 0.31, b), b); g.closePath(); g.fillStyle = alpha(k > 0.5 ? LOOK.slabHi : LOOK.slabDark, 0.34 * Math.abs(k - 0.5) * 2); g.fill() }
   g.strokeStyle = alpha(LOOK.shadow, 0.42); for (let q = -2; q <= 2; q++) { g.lineWidth = 5; g.beginPath(); g.moveTo(side(q * 0.31, y0), y0); g.lineTo(side(q * 0.31, low), low); g.stroke() }
   for (let i = 0; i < 9; i++) { const t = ((i + roll) / 9) ** 2, y = at(t); g.lineWidth = 2 + 9 * t; g.beginPath(); g.moveTo(side(-0.62, y), y); g.lineTo(side(0.62, y), y); g.stroke() }
   g.fillStyle = rad(g, W * 0.45, H * 0.72, 0, W * 0.8, [[0, alpha(LOOK.glowSoft, 0.26)], [1, alpha(LOOK.glowSoft, 0)]]); g.fillRect(0, y0, W, H - y0)

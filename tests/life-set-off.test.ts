@@ -27,8 +27,8 @@ describe('LIFE · he said it, so he goes', () => {
   it('a first step that is over as he says it hands the walk to the next one', () => {
     const o = setOff(0, {x: 0, z: 0, step: 1}); expect(setOffStep(o, 0.1, {x: 0, z: 0, step: 2}, {x: 9, z: 0})).toBe('wait'); expect(setOffStep(o, 0.8, {x: 0, z: 0, step: 2}, {x: 9, z: 0})).toBe('go')
   })
-  it('both ways of accepting set him off, and any touch takes him back', () => { const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    expect(h.match(/offRef\.current = setsOff\(run\.sim\.t, run\.sim\)/g)).toHaveLength(2); expect(h).toMatch(/if \(o && \(moving \|\| raw\.act/) })
+  it('both ways of accepting set him off, and so does an answer owed to somebody near; any touch takes him back', () => { const h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(h.match(/offRef\.current = setsOff\(run\.sim\.t, run\.sim\)/g)).toHaveLength(3); expect(h).toContain('< SET_OFF.hand) offRef.current'); expect(h).toMatch(/if \(o && \(moving \|\| raw\.act/) })
 })
 
 /* the two real cities: every way of every mission of a childhood and a youth, chosen in front of whoever gives it */

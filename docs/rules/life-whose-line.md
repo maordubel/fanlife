@@ -6,5 +6,7 @@ Owner, 27.12.2026: "The picture does not connect to the text." Found on 29.12.20
 2. The one who gave it says it (`story/whose-line.ts` → `saysIt`), from where they stand, with their name on the objective (`story.o.talk.cast`). When the next thing to do is that word and they are not beside him, they walk over with it (rule life-they-come-themselves).
 3. What is about the other man stays his: his knees, the roof he fell from at that age, the seat he kept (`HIS_OWN_WORDS`). What Dad says is always Dad's. In the stand it is whoever is beside him there.
 4. The Hebrew of such a line fits both a man and a woman, or the one who says it.
+5. A line quoted in a scene played in beats (`speech/staged*.ts`) belongs to whoever is in front of him, beat by beat. Mum's
+   words about the bread stood in the boy's own bubble until 30.12.2026.
 
 Held by `tests/life-whose-line.test.ts`.

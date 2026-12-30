@@ -32,6 +32,12 @@ export const yesInside = (m: Scene | null | undefined, way: string): boolean => 
   return houseScene(m) && steps.length > 0 && steps.every(s => s.do === 'talk' && s.who === m!.giver || s.do === 'reach' && s.at === 'home')
 }
 
+/** what comes next is out in the street, by day or in the evening: the day that goes by meanwhile is seen there, and he is at his door in it */
+export const outInto = (m: Scene | null | undefined, to: number): boolean => !!m && !houseScene(m) && to >= 6 * 60 && to < 22 * 60
+/** he is in his room when the day has gone by, and it is his father or his mother who has something for him, about a thing of the house: they come in to him.
+ *  (He stood by the radio for a whole evening with "Dad is looking for you" over his head, went out to be told about the radio, and was brought back in; played 29.12.2026) */
+export const ownDoor = (m: Scene | null | undefined): boolean => houseScene(m) && (m!.giver === 'dad' || m!.giver === 'mum')
+
 /** he is in already, and whoever asked has started for the door meanwhile: it is put to him by the two of them, not across a room */
 export const calledBack = (m: Scene | null | undefined, home: HomePlan | null | undefined, him: V, who: V | null | undefined): boolean =>
   houseScene(m) && !!home && !!who && roomAt(home, him.x, him.z) !== null && Math.hypot(who.x - him.x, who.z - him.z) > 2 * HOUSE.apart

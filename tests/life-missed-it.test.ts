@@ -3,13 +3,14 @@
  * Every mission has a fail kind as data; MISSED IT only where a match moment is the anchor; the decision is saved before
  * it is played, the save round-trips through storage, and Try again gives back exactly the life before (no second keep).
  */
+import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {MISSIONS, accept, newLife, resolve} from '@/lib/life/hood/story/director'
 import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
 import {OF_A_YEAR} from '@/lib/life/hood/story/order'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
-import {WRITTEN_FAILS, carryOn, failOf, hasFail, missCard, missCardFor, witnessFlag} from '@/lib/life/hood/story/miss'
+import {WRITTEN_FAILS, carryOn, failOf, hasFail, missCard, missCardFor, missNow, witnessFlag} from '@/lib/life/hood/story/miss'
 import {trackOfMission} from '@/lib/life/hood/story/tracks'
 import {TRACK_RECORDS} from '@/lib/clubs/life/tracks'
 import {parseSave, readSave, writeSave, type HoodSave, type Store} from '@/lib/life/hood/save'
@@ -55,6 +56,13 @@ describe('the card and the choice', () => {
     expect(missCardFor(big, {slip: false, snapFor: big.id})).toBeNull()
     expect(missCardFor(big, {slip: true, snapFor: 'something-else'})).toBeNull()
     expect(missCardFor(none, {slip: true, snapFor: none.id})).toBeNull()
+  })
+  it('a soft slip is told as it happens; a night at the ground waits for its end', () => {
+    const m = MISSIONS.find(x => x.id === 'six-short')!
+    expect(missNow(m, {said: ['feel.n.late'], snapFor: m.id})?.kind).toBe('soft'); expect(missNow(m, {said: ['feel.n.warn'], snapFor: m.id})).toBeNull()
+    expect(missNow(m, {said: ['feel.n.late'], snapFor: null})).toBeNull(); expect(missNow(big, {said: ['feel.n.late'], snapFor: big.id})).toBeNull()
+    for (const x of MISSIONS) if (x.day === 'matchday') expect(missNow(x, {said: ['feel.n.late'], snapFor: x.id}), x.id).toBeNull()
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(host).toContain('missNow(ms, {said: fe.notes.map(q => q.what)'); expect(host).toContain('held: !!actOpen.current')
   })
   it('the big word only on MISSED IT; two buttons, both with words', () => {
     expect(missCard(failOf(big)).big).toBe('hood.miss.big')

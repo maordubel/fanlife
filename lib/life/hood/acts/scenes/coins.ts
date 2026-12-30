@@ -8,12 +8,11 @@ import {headFont} from '../../../type'
 import type {ActState, Coins} from '../acts'
 import {COINS, onSill} from '../acts'
 import type {Fx, Ink} from '../registry'
-import {clubOf, place, shirt} from './ground'
+import {clubOf, INSIDE, place, shirt} from './ground'
 import {LOOK} from './look'
 import {texture, alpha, beacon, coin, disc, grain, hash, lin, mix, noShadow, rad, rr, shade, TAU, vignette, wood, type G} from './paint'
 
 /** where he counts at a table and not at a shop's window */
-const INSIDE: ReadonlySet<string> = new Set(['home', 'flat', 'school', 'office', 'cafe', 'workshop', 'hall'])
 
 export const coinsScene = {
   aspect: 0.8,
