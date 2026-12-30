@@ -25,7 +25,8 @@ createServer((req, res) => {
       const name = u.searchParams.get('name') ?? ''
       if (req.method === 'GET') {
         if (name.startsWith('like.')) return send(200, json(`select name from public.worker_fanlife_files where name like ${lit(name.slice(5).replace(/\*$/, '') + '%')} order by name`))
-        return send(200, json(`select body, etag from public.worker_fanlife_files where name = ${lit(eq('name'))}`))
+        const cols = u.searchParams.get('select') === 'etag' ? 'etag' : 'body, etag'
+        return send(200, json(`select ${cols} from public.worker_fanlife_files where name = ${lit(eq('name'))}`))
       }
       const b = JSON.parse(body || '{}')
       if (req.method === 'POST') return send(201, json(`insert into public.worker_fanlife_files(name, body, etag) values (${lit(b.name)}, ${lit(b.body)}, ${lit(b.etag)}) on conflict (name) do nothing returning name, etag`))

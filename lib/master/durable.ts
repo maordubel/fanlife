@@ -132,7 +132,10 @@ export async function retireBlob(by: string): Promise<void> {
 /** the longest one store round-trip may take before it is abandoned */
 export const STORE_TIMEOUT_MS = 15_000
 const randomTag = () => `"${globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`}"`
+/** Files of this size and up are held by the instance between reads; all of them together never pass the second number (characters). */
+const HOLD_FROM = 16_000, HOLD_MAX = 8_000_000
 function supabaseStore(): DurableStore {
+  const held = new Map<string, { text: string; etag: string }>()
   // FAN_LIFE_STORE_URL: the browser sweeps point the store at a local PostgREST stand-in (scripts/qa/files-rest-shim.mjs).
   const base = () => `${(process.env.FAN_LIFE_STORE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL!).replace(/\/$/, '')}/rest/v1/${SB_TABLE}`
   const headers = (extra: Record<string, string> = {}) => { const k = process.env.SUPABASE_SERVICE_ROLE_KEY!; return { apikey: k, Authorization: `Bearer ${k}`, 'Content-Type': 'application/json', ...extra } }
@@ -147,9 +150,30 @@ function supabaseStore(): DurableStore {
     return text ? JSON.parse(text) : null
   }
   const q = (v: string) => encodeURIComponent(v)
+  /**
+   * Supabase's free plan gives 5 GB of egress a month (owner's alert, 30.12.2026). The shop file (300 KB) and the control file
+   * (1.6 MB) were sent whole on every fresh read, hundreds of times a day, almost always unchanged. A big file this instance has
+   * already read is asked for its etag first; the body travels only when it changed. Still the store's own answer, so a
+   * compare-and-swap built on it is as safe as before.
+   */
+  const keep = (name: string, text: string, etag: string) => {
+    held.delete(name)
+    if (text.length < HOLD_FROM || text.length > HOLD_MAX) return
+    held.set(name, { text, etag })
+    let sum = 0; for (const h of held.values()) sum += h.text.length
+    for (const [k, h] of held) { if (sum <= HOLD_MAX) break; held.delete(k); sum -= h.text.length } // oldest use first
+  }
   const rawRead = async (name: string): Promise<DurableRead> => {
+    const had = held.get(name)
+    if (had) {
+      const tag = (await call(`${base()}?name=eq.${q(name)}&select=etag`)) as { etag: string }[]
+      if (!tag[0]) { held.delete(name); return null }
+      if (tag[0].etag === had.etag) { keep(name, had.text, had.etag); return { ...had } }
+    }
     const rows = (await call(`${base()}?name=eq.${q(name)}&select=body,etag`)) as { body: string; etag: string }[]
-    return rows[0] ? { text: rows[0].body, etag: rows[0].etag } : null
+    if (!rows[0]) { held.delete(name); return null }
+    keep(name, rows[0].body, rows[0].etag)
+    return { text: rows[0].body, etag: rows[0].etag }
   }
   /** PostgREST answers at most 1000 rows a call: page until a short page, so a long prefix is never silently cut. `\\`, `%` and `_` in the prefix are matched literally. */
   const rawList = async (prefix: string): Promise<string[]> => {
@@ -171,9 +195,10 @@ function supabaseStore(): DurableStore {
     async write(name, text, etag) {
       const next = randomTag()
       const rows = (etag === null
-        ? await call(`${base()}?on_conflict=name`, { method: 'POST', headers: { Prefer: 'return=representation,resolution=ignore-duplicates' }, body: JSON.stringify({ name, body: text, etag: next }) })
-        : await call(`${base()}?name=eq.${q(name)}&etag=eq.${q(etag)}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ body: text, etag: next, updated_at: new Date().toISOString() }) })) as unknown[]
+        ? await call(`${base()}?on_conflict=name&select=etag`, { method: 'POST', headers: { Prefer: 'return=representation,resolution=ignore-duplicates' }, body: JSON.stringify({ name, body: text, etag: next }) })
+        : await call(`${base()}?name=eq.${q(name)}&etag=eq.${q(etag)}&select=etag`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ body: text, etag: next, updated_at: new Date().toISOString() }) })) as unknown[]
       await dropShared(name) // won or lost, the shared copy is no longer the newest
+      if (rows?.length) keep(name, text, next); else held.delete(name)
       return !!rows?.length // empty = somebody else wrote (or created) it first
     },
     async list(prefix, opts) {

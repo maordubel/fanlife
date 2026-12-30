@@ -491,3 +491,4 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-met-there](life-met-there.md) · LIFE: whoever he is sent to meet is there; the day before a street scene goes by over the street; nobody stands between the lens and a face (30.12.2026)
 - [life-rain-is-seen](life-rain-is-seen.md): a scene whose words are the rain has it: closed sky, wet road, drops; only the owner’s recordings may sound it
 - [life-what-is-seen-is-fixed](life-what-is-seen-is-fixed.md): a screenshot is read whole; a fault that is seen is handled in the same round; nothing stands in a doorway
+- [supabase-egress](supabase-egress.md) · Supabase stays free: 5 GB of egress a month is the narrow limit; a big store file is asked for its etag first, a save returns no body, every writer changes the etag (30.12.2026)
