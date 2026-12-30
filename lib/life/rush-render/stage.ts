@@ -3384,10 +3384,10 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
     if (gate && warmOn && !warming && !resting && performance.now() >= calmTill) gate.frame()
     if (quiet) newcomers(); else { cutPeople(); if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) admitted.add(r) }
+    if (picCap && warmOn && !warming && !resting) lastLook()
     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
-    for (const [o, m] of stepped) o.layers.mask = m
+    stepBack()
     if (quiet) { const at = performance.now(), gap = Math.round(at - late.last), n = renderer.info.programs?.length ?? 0; if (late.last && gap > 350 && gap < 20_000 && !document.hidden) { late.n++; if (gap > late.worst) { late.worst = gap; late.at = `${Math.round(cam.position.x)},${Math.round(cam.position.z)} draw ${Math.round(drawMs)} programs +${n - lateProgs}` } } late.last = at; lateProgs = n } else late.last = 0
-    stepped.length = 0
     if (jolt > 0.0005) { cam.position.x -= shX; cam.position.y -= shY; cam.rotation.z -= shR }
     lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles
   }
@@ -3661,7 +3661,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     // (whoever came into the picture while the rest was being laid is laid too, before it is drawn: on a slow card that takes seconds)
     for (let i = 0; i < 4 && (!i || lay.owed() > BREATH); i++) { await lay.lay(null, () => run !== restRun); if (run !== restRun) return }
     // (and nobody else draws the street in the same frame: twice was 1,365 draws in one breath)
-    renderer.shadowMap.needsUpdate = true; if (!onGlass) composer.render(); await nextFrame(); if (run !== restRun) return; resting = false; laidEnd = performance.now(); stops.n++; stops.ms += Math.round(laidEnd - since); stops.worst = Math.max(stops.worst, Math.round(laidEnd - since)) }
+    // (nor what came while it was laid: its pictures go up in portions too)
+    if (!onGlass) for (let i = 0; i < 8 && lastLook(); i++) { stepBack(); await pause(); if (run !== restRun) return }
+    renderer.shadowMap.needsUpdate = true; if (!onGlass) composer.render(); stepBack(); await nextFrame(); if (run !== restRun) return; resting = false; laidEnd = performance.now(); stops.n++; stops.ms += Math.round(laidEnd - since); stops.worst = Math.max(stops.worst, Math.round(laidEnd - since)) }
   /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow
    *  computer it had not come to them yet. Asked every frame, so a cloth that is all up is looked at once, until something of it is put down */
   let upWhole = new WeakSet<THREE.Material>(), /** what the card would not take is not asked again and again: the picture never waits for it */ refused = new WeakSet<THREE.Texture>()
@@ -3672,6 +3674,19 @@ export function createStage(o: {/** the whole street is too much for this comput
       let owes = false; for (const x of all) { const own: THREE.Texture[] = []; texOf(x, own); const off = own.filter(t => !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture); if (off.length) { owes = true; for (const t of off) ts.add(t) } else upWhole.add(x) }
       if (owes) cold?.want(m) })
     return [...ts] }
+  /** a phone's last look before a picture: no thing in it is drawn on first use, wherever it came from. What the card does not hold goes up
+   *  a portion a picture and the rest steps out of this one. A thing that came in the middle of the film of the day brought six pictures of a
+   *  thousand pixels, 25 MB, in the very frame that first drew it (the gate, 30.12.2026). True: something had to step out */
+  const lookF = new THREE.Frustum(), lookM = new THREE.Matrix4(), lookOwn: THREE.Texture[] = []
+  const lastLook = (): boolean => { let sent = 0, left = false; cam.updateMatrixWorld(); lookF.setFromProjectionMatrix(lookM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
+    scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers)) return
+      lookOwn.length = 0; if (Array.isArray(m.material)) { for (const x of m.material) if (x.visible) texOf(x, lookOwn) } else if (m.material.visible) texOf(m.material, lookOwn)
+      let n = 0; for (const t of lookOwn) { const im = t.image as {width?: number; data?: unknown} | null | undefined; if (im && (im.width || im.data) && !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) lookOwn[n++] = t }
+      lookOwn.length = n; if (!n || m.frustumCulled && !lookF.intersectsObject(m)) return
+      cold?.want(m); let w = 0; for (const t of lookOwn) w += stream.due(t)
+      if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); return }
+      sent += w; for (const t of [...lookOwn]) sendSeen(t) })
+    return left }
   /** the pictures of a computer's cut, so much a frame, and each as large as this lens sees it: sent whole, and made smaller seconds
    *  later, they stood on the card beside everything else (393 MB where the street asks for 330, 29.12.2026) */
   const DESK_BREATH = 12e6, whole = (t: THREE.Texture) => stream.due(t)
@@ -3738,7 +3753,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const putCrowd = (many = Infinity) => { for (const t of wornDue.splice(0, many)) try { stream.put(t) } catch { /* drawn on first use instead */ } }
   const cutPeople = () => { meetCrowd(); putCrowd() }
   /** out of this one picture, and back right after it */
-  const stepped: [THREE.Object3D, number][] = [], stepOut = (o: THREE.Object3D) => { stepped.push([o, o.layers.mask]); o.layers.mask = 0 }
+  const stepped: [THREE.Object3D, number][] = [], stepOut = (o: THREE.Object3D) => { stepped.push([o, o.layers.mask]); o.layers.mask = 0 }, stepBack = () => { for (let i = stepped.length; i--;) stepped[i]![0].layers.mask = stepped[i]![1]; stepped.length = 0 }
   /** who has been drawn before, and who is being made ready off the camera. The street used to stand still for everybody who came round a
    *  corner, and for every new wall, several times a minute (owner, 30.12.2026: "it gets stuck all the time, without a crash") */
   const admitted = new WeakSet<THREE.Object3D>(), arriving = new WeakMap<THREE.Object3D, {built: boolean}>()
