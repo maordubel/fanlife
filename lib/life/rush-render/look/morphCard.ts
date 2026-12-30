@@ -34,6 +34,31 @@ export function lighten(t: THREE.DataArrayTexture): boolean {
   return true
 }
 
+/** a half float as a full one. Pure */
+export function whole(h: number): number {
+  const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, m = h & 1023
+  return e ? s * 2 ** (e - 15) * (1 + m / 1024) : s * 2 ** -14 * (m / 1024)
+}
+let TABLE: Float32Array | null = null
+type Packed = THREE.BufferAttribute & {packed?: Uint16Array; isGLBufferAttribute?: boolean}
+/**
+ * three also sends every shape of a face to the card as points of its own, which no program reads since the picture of shapes
+ * took their place: 62 MB of a street on 30.12.2026, on the card and once more in the page. Here they are kept by the page in half
+ * floats and are never sent; whoever asks for the array itself gets a fresh copy in full floats. The picture is made from them.
+ */
+export function packShapes(g: THREE.BufferGeometry): number {
+  let saved = 0; const T = (TABLE ??= Float32Array.from({length: 65536}, (_, i) => whole(i)))
+  for (const list of Object.values(g.morphAttributes)) for (const a of (list ?? []) as Packed[]) {
+    if (a.packed || !(a instanceof THREE.BufferAttribute) || !(a.array instanceof Float32Array)) continue
+    const h = halves(a.array), n = a.itemSize; saved += a.array.byteLength; a.packed = h
+    a.getComponent = (i, c) => T[h[i * n + c]!]!; a.getX = i => T[h[i * n]!]!; a.getY = i => T[h[i * n + 1]!]!; a.getZ = i => T[h[i * n + 2]!]!
+    a.getW = i => T[h[i * n + 3] ?? 0]! // (three asks for a fourth of every point; left to itself that was a fresh copy of the array for each)
+    Object.defineProperty(a, 'array', {configurable: true, enumerable: true, get: () => { const out = new Float32Array(h.length); for (let i = 0; i < h.length; i++) out[i] = T[h[i]!]!; return out }})
+    ;(a as {isGLBufferAttribute: boolean}).isGLBufferAttribute = true // (three's own word for "the card's points are not mine to send")
+  }
+  return saved
+}
+
 let done = false
 /** every picture of shapes three makes from here on is a light one. The street keeps no other array of full floats */
 export function lightFaces(): void {
@@ -41,5 +66,8 @@ export function lightFaces(): void {
   done = true
   const own = Object.getOwnPropertyDescriptor(THREE.Texture.prototype, 'needsUpdate')
   if (!own?.set) return // (three was changed: the heavy picture is still the right picture)
+  // (the renderer listens for a shape's end in the moment it first takes it, before anything of it is sent)
+  const listen = THREE.EventDispatcher.prototype.addEventListener
+  THREE.BufferGeometry.prototype.addEventListener = function (this: THREE.BufferGeometry, ...a: Parameters<typeof listen>) { if (a[0] === ('dispose' as never)) packShapes(this); listen.apply(this, a) } as never
   Object.defineProperty(THREE.DataArrayTexture.prototype, 'needsUpdate', {configurable: true, set(this: THREE.DataArrayTexture, v: boolean) { if (v) lighten(this); own.set!.call(this, v) }})
 }

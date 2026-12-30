@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import type {ProductModel} from '../../products'
 import {loadForDevice} from './packed'
+import {onPhone} from './diet'
 
 /**
  * The rooms' and the streets' real things: CC0 pieces from Poly Haven, rebuilt for a phone by `scripts/life/props/build.mjs`
@@ -118,7 +119,9 @@ export function onceDrawn(piece: THREE.Object3D | readonly THREE.Object3D[], the
 
 /** how near he is when a place's things are fetched: well before a door is reached on foot or by car */
 export const WAKE = 48
-type Waiting = {g: THREE.Group; go: () => void}
+/** on a phone a small piece (a kettle, a chair) is asked for later than a wardrobe: it is a speck from farther, and mostly behind a wall */
+export const wakeOf = (o: Pick<PropPlace, 'w' | 'h' | 'd'>, phone: boolean): number => !phone ? WAKE : Math.min(WAKE, Math.max(18, 12 + 14 * Math.max(o.w ?? 0, o.h ?? 0, o.d ?? 0)))
+type Waiting = {g: THREE.Group; go: () => void; wake: number}
 let waiting: Waiting[] = []
 const keepers = new Set<THREE.Object3D>()
 /**
@@ -136,7 +139,7 @@ export function keepProps(scene: THREE.Object3D): {near(x: number, z: number): n
       for (const w of waiting) {
         const root = rootOf(w.g)
         if (root !== scene) { (keepers.has(root) || !(root as THREE.Scene).isScene ? rest : now).push(w); continue }
-        w.g.getWorldPosition(at); (Math.hypot(at.x - x, at.z - z) <= WAKE ? now : rest).push(w)
+        w.g.getWorldPosition(at); (Math.hypot(at.x - x, at.z - z) <= w.wake ? now : rest).push(w)
       }
       waiting = rest; now.forEach(w => w.go())
       return now.length
@@ -167,7 +170,7 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
     onceDrawn(piece, () => { for (const r of o.replaces ?? []) r.removeFromParent(); o.shown?.() })
     o.ready?.(g)
   })
-  if (keepers.size) waiting.push({g, go}); else go()
+  if (keepers.size) waiting.push({g, go, wake: wakeOf(o, onPhone())}); else go()
   return g
 }
 

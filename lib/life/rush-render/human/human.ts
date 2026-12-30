@@ -12,7 +12,7 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {inkYosef} from './yosefR5'
 import {farFigure, type Gesture, type Pose} from '../figure'
-import {CAST_LITE, charNow, drawnBody, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
+import {CAST_LITE, charNow, drawnBody, dropLooks, loadChar, loadLodBody, loadLook, lookNow, STAND_IN, type CastId, type CharAsset, type Layer, type LookRow} from './kit'
 import {reachTwoBone} from './ik'
 import {LAP, STEP_L, STEP_R} from './cloth'
 import {mouthOf} from './mouth'
@@ -294,6 +294,9 @@ export function humanGrip(fig: THREE.Object3D | null | undefined, side: GripAt, 
  * does not move its arms, which nobody sees past MERGED_FROM metres. Its parts' maps are not carried (a far shirt is its colour).
  */
 export const MERGED_FROM = 13
+/** metres from the lens at which a phone asks for what a person wears: in the picture, and out of it (behind a door, round a corner);
+ *  past `gone` for `rest` seconds he gives it back; no more than so many are read at once */
+export const DUE = {seen: 60, behind: 30, gone: 130, rest: 40, atOnce: 2} as const
 /** on a phone a person waiting for his skinned body wears the far body from here, metres: the jointed stand-in is a wooden
  *  doll, and it stood four steps from him at the gate on a matchday, where there are more people than bodies (23.12.2026) */
 export const DOLL_TO = 2
@@ -815,6 +818,31 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
   // looks that have arrived and wait for a moment nobody sees (swap.ts); the files still on their way (the boot card's gate)
   const waiting = new Map<Human, {a: CharAsset; look: LookRow; at: number}>(), inflight = new Map<Promise<unknown>, Human>()
   let hidden = true, cutNow = false
+  /**
+   * On a phone nobody's clothes and face are read before he is about to come in (owner, 30.12.2026; rule life-only-what-is-due):
+   * what he will wear is written down here, and asked for when he is this near, in the picture or behind the door he will come
+   * out of, or when a film or a talk asks whether he is ready. Who has gone far for a while gives it back.
+   */
+  const owed = new Map<Human, () => void>(), farSince = new Map<Human, number>()
+  const askNow = (h: Human) => { const go = owed.get(h); if (go) { owed.delete(h); go() } }
+  const later = (h: Human, go: () => void) => { if (x.lite && !h.o.hero && (h.o.rank ?? 2) > 0) owed.set(h, go); else go() }
+  let dueAt = 0
+  const whoIsDue = (eye: THREE.Vector3, now: number) => {
+    if (now < dueAt) return; dueAt = now + 0.25
+    if (owed.size && inflight.size < DUE.atOnce) { let best: Human | null = null, d = Infinity
+      for (const h of owed.keys()) { if (h.dead) { owed.delete(h); continue } h.root.getWorldPosition(v1); const k = v1.distanceTo(eye); if (k < (h.dist < 1e8 && (h.order ?? 0) < 1e3 ? DUE.seen : DUE.behind) && k < d) { d = k; best = h } }
+      if (best) askNow(best) }
+    if (!x.lite || hidden) return
+    let left = false
+    for (const [h, look] of looks) {
+      if (h.dead || h.o.hero || !h.model || h.asset?.id !== look.asset) { farSince.delete(h); continue }
+      h.root.getWorldPosition(v1); if (v1.distanceTo(eye) < DUE.gone) { farSince.delete(h); continue }
+      const t = farSince.get(h) ?? now; farSince.set(h, t); if (now - t < DUE.rest) continue
+      const plain = charNow(drawnBody(h.cast, true)) // (nobody has read the plain one: out here nobody sees that he has none)
+      farSince.delete(h); looks.delete(h); strip(h); if (plain) build(h, plain); later(h, () => wearNow(h, look)); looks.set(h, look); left = true
+    }
+    if (left) dropLooks(new Set([...looks].filter(([h]) => !owed.has(h)).map(([, l]) => l.asset)))
+  }
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), bs = new THREE.Sphere()
   const lensF = new THREE.Frustum(), spv = new THREE.Matrix4(), sb = new THREE.Sphere()
   /** the old body goes: its clips, its bones and everything hung on them (scarf, bag, catch-lights), its shadow */
@@ -876,6 +904,14 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
     Object.assign(h, {asset: null, model: null, mixer: null, acts: new Map(), b: {}, qb: {}, qi: {}, mem: [], morph: [], lap: [], mouth: [], fine: [], far: false, tails: [], pack: null, scarf: [], blob: null, worn: null, rig: null, hair: null})
     h.s.fresh = true; h.s.gName = ''; h.s.gT = 0; h.s.kick = 0
   }
+  /** the file a person's plain body comes from (a phone downloads a few: whoever is not among them is played by his stand-in) */
+  const bodyOf = (cast: CastId): CastId => x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast
+  const bareNow = (h: Human): void => { const put = (a: CharAsset) => { if (!gone && !h.dead && !h.model) build(h, a) }, p = loadChar(bodyOf(h.cast)).then(put, () => loadChar(STAND_IN[h.cast]).then(put, () => { standIn(h) })); inflight.set(p, h); void p.finally(() => inflight.delete(p)) }
+  /** his look is asked for and put on as soon as it may be */
+  const wearNow = (h: Human, look: LookRow): void => {
+    const p = loadLook(look, !x.lite || !!h.o.hero).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden || !h.model) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h); if (!h.model) bareNow(h) })
+    inflight.set(p, h); void p.finally(() => inflight.delete(p))
+  }
   return {
     make(cast, o, fallback) {
       const root = new THREE.Group()
@@ -887,9 +923,9 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       h.madeAt = performance.now() / 1000; all.push(h); h.look = newLook(h.s.seed); h.faces = faces
       faces.push(h.self = {root, says: false, get shown() { return !h.dead && h.dist < 1e8 }, eyes: out => eyesOf(h, out)})
       // a phone downloads five bodies: whoever is not among them is played by his stand-in
-      const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
+      const id = bodyOf(cast), now = charNow(id)
       if (now) build(h, now)
-      else loadChar(id).then(a => build(h, a), () => loadChar(STAND_IN[cast]).then(a => build(h, a), () => { standIn(h) }))
+      else later(h, () => bareNow(h))
       // on a desk the player's own body comes up to its high tier when it arrives (never waited for), unless a look has him; a phone never fetches it: his look comes in its own high body
       if (o.hero && !x.lite) heroHi(h, cast, id)
       return root
@@ -906,18 +942,18 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       const u = h.root.userData as {child: boolean; tall: number}
       u.child = !!o.child; u.tall = o.height / 1.87
       if (worn) { build(h, worn); return }
-      const id = x.lite && !CAST_LITE.includes(cast) ? STAND_IN[cast] : charNow(cast) ? cast : charNow(STAND_IN[cast]) ? STAND_IN[cast] : cast, now = charNow(id)
+      const id = bodyOf(cast), now = charNow(id)
       if (now) build(h, now)
-      else loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
+      else if (!owed.has(h)) loadChar(id).then(a => { if (h.cast === cast && !h.model) build(h, a) }, () => undefined)
       if (o.hero && !x.lite) heroHi(h, cast, id)
       // a body that changed (the boy grew) is dressed again in whatever look he was given
-      if (lk) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
+      if (lk && !owed.has(h)) loadLook(lk, !x.lite || !!o.hero).then(a => { if (!gone && !h.dead && looks.get(h) === lk && h.cast === cast) { strip(h); build(h, a) } }, () => undefined)
     },
     wear(fig, look) {
       const h = humanOf(fig); if (!h || gone || h.dead) return
-      if (!look) { if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
+      if (!look) { owed.delete(h); if (looks.delete(h)) { const now = charNow(h.cast) ?? charNow(STAND_IN[h.cast]); if (now) { strip(h); build(h, now) } } return }
       // asked again while it is on its way, it is not fetched a second time (asked every frame, it never went on: 23.12.2026)
-      if (looks.get(h)?.asset === look.asset && (!h.asset || waiting.has(h) || [...inflight.values()].includes(h) || dressedAt.get(h)===period(look.asset))) return
+      if (looks.get(h)?.asset === look.asset && (!h.asset || owed.has(h) || waiting.has(h) || [...inflight.values()].includes(h) || dressedAt.get(h)===period(look.asset))) return
       looks.set(h, look)
       // the boot card waits for the player's and the first voice's look (life-hero-waited-for); for anyone else he stands in his plain body until the look is here; it goes on at once behind the boot card,
       // otherwise at the next moment nobody sees (a cut, out of the frame, far away: swap.ts, checked in `update`)
@@ -925,14 +961,14 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       // a desk dresses the people with a name in the look's high tier (kit.ts loadLook: the shipped look when it has none)
       // and so is the player on a phone, from the first picture: the two files weigh the same, and a second change of body
       // in the middle of the street was seen (the hair turned from curls to a fringe twelve seconds in)
-      const p = loadLook(look, !x.lite || !!h.o.hero).then(a => { if (gone || h.dead || looks.get(h) !== look) return; if (hidden) { strip(h); build(h, a) } else waiting.set(h, {a, look, at: performance.now() / 1000}) }, () => { looks.delete(h) })
-      inflight.set(p, h); void p.finally(() => inflight.delete(p))
+      later(h, () => wearNow(h, look))
     },
     unseen(on) { hidden = on },
-    here(fig) { const h = humanOf(fig); return !h || !!h.model },
-    coming(fig) { const h = humanOf(fig); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
+    here(fig) { const h = humanOf(fig); if (h) askNow(h); return !h || !!h.model },
+    coming(fig) { const h = humanOf(fig); if (h) askNow(h); return !!h && (waiting.has(h) || [...inflight.values()].includes(h)) },
     cut() { cutNow = true },
     async dressing(fig) { const only = fig ? humanOf(fig) : null
+      for (const h of [...owed.keys()]) if (!only || h === only) askNow(h)
       // (a look that has just gone on asks for its shirt: the shirt is waited for too)
       for (let i = 0; i < 3; i++) { const p = [...inflight].filter(([, h]) => !only || h === only).map(([q]) => q); if (!p.length) return; await Promise.allSettled(p) } },
     update(eye, speaker, lens, cam) {
@@ -958,6 +994,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
         h.tier = named && h.dist >= 0 && h.dist < 1e8 ? Math.max(0, h.dist - NAMED_FURTHER) : h.dist
       }
       const order = all.slice().sort((p, q) => p.order! - q.order!), clockNow = performance.now() / 1000
+      whoIsDue(eye, clockNow)
       farPool.begin()
       const near = x.lite && x.crowded?.() ? LOD_CROWD : LOD_BODY
       order.forEach((h, i) => {
@@ -1027,7 +1064,9 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
     roots: () => all.map(h => h.root),
     count: () => ({made: all.length, skinned: all.filter(h => h.skinned && h.model && h.dist < 1e8).length, far: farPool.count}),
     dispose() {
-      gone = true; waiting.clear(); inflight.clear()
+      gone = true; waiting.clear(); inflight.clear(); owed.clear()
+      // (another year, another street: what these people wore is given back with them)
+      if (x.lite) dropLooks(new Set())
       for (const h of all) { h.dead = true; h.mixer?.stopAllAction(); if (h.model) h.mixer?.uncacheRoot(h.model); h.model?.traverse(n => { const sk = (n as THREE.SkinnedMesh).skeleton; if (sk) sk.dispose() }); if (h.classic) (h.classic.userData as {materials?: THREE.Material[]}).materials?.forEach(m => m.dispose()) }
       portraits.forEach(g => g.dispose()); portraits.clear()
       for(const cache of characterShapes.values())cache.forEach(g=>g.dispose())

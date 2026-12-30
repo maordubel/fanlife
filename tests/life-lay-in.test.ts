@@ -53,7 +53,7 @@ describe('LIFE · the street is handed to a phone’s card in portions (28.12.20
   it('the stage lays the street before it is shown, and again by portions when the card comes back', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s).toMatch(/if \(!away\) await lay\.lay\(/)
-    expect(s).toMatch(/if \(emptied && run === restRun\) \{ duskDress\?\.bakeEnv\(\); applyScale\(\); void joinLater\(await spreadCompile\(null, undefined, 5, 0, Infinity, true\), 2, 120\)\.catch\(\(\) => undefined\); await lay\.lay\(/)
+    expect(s).toMatch(/if \(emptied && run === restRun\) \{ duskDress\?\.bakeEnv\(\); applyScale\(\); gate\?\.reset\(\); await firstPrograms\(undefined, \(\) => run !== restRun\); await lay\.lay\(/)
   })
   it('a game whose place goes up in portions waits with its film, from the frame that begins it to the last (28.12.2026: the film ran on behind a still of the street)', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
