@@ -37,7 +37,7 @@ import {answerFilm} from '@/lib/life/hood/answers'
 import {atHome, echoFilm, echoReply, endFilmOf, endOf, endSays, isEcho, isEnd, isFamily, isLook, liesIn, lookFilm, momentFilm, momentReply, saidWhole} from '@/lib/life/hood/family-turns'
 import {saysOf} from '@/lib/life/hood/family-says'
 import type {Say} from './FilmSay'
-import {acrossFrom, besideSeat, stepToChair, tableOf as dadTableAt} from '@/lib/life/hood/district/dadTable'
+import {acrossFrom, besideSeat, calledOver, stepToChair, tableOf as dadTableAt} from '@/lib/life/hood/district/dadTable'
 import {atTheTable, inTheStand, TURN_FILM_IDS, TURN_FILMS, TURN_HOME, TURN_SHOTS, turnRoom, type TurnFilmId} from '@/lib/life/hood/turns'
 import {STAND_WITH, askSpot} from '@/lib/life/hood/stand-turns'
 import {guideFlag, guideNext, type GuideId} from '@/lib/life/hood/guide-first'
@@ -2362,13 +2362,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
 
   /** the chair his father kept for him (story/first-day.ts): called over, he walks round to it and sits; the morning is said across the table; then he gets down on the open side of it */
   const chairOf = useRef<{leg: 'to' | 'on' | 'up'; x: number; z: number; face: number; idle: number} | null>(null)
+  const letGoRef = useRef(false) // (he was let go, and stays so until his father speaks to him again)
   const sitsDown = useCallback((dt: number, scr: string) => {
     const run = runRef.current, seat = level.hood?.people.find(q => q.id === 'dad')?.seat, pl = playRef.current; if (!run || !seat || filmRef.current) return
     const chair = acrossFrom(seat), said = scr === 'dialogue' && talkRef.current?.script.who === 'dad', on = pl.plan?.startsWith(`${AT_THE_TABLE}/`) || (said && !pl.plan && focusOf(pl)?.id === AT_THE_TABLE), c = chairOf.current, sim = run.sim
+    if (said || !on) letGoRef.current = false; else if (letGoRef.current) return
     if (!on && !c) return
-    if (on && c?.leg !== 'up') { const idle = said || !c ? 0 : c.idle + dt
+    if (on && c?.leg !== 'up') { const idle = said || !c || scr !== 'playing' ? 0 : c.idle + dt
       // (nothing is being said, and the stick is his: he is not held to it)
-      if (idle > 5) { chairOf.current = null; return }
+      if (idle > 5) { chairOf.current = null; letGoRef.current = true; return }
       const n = stepToChair(sim, chair, c?.leg === 'on' ? 9 : 1.45 * dt), dx = n.x - sim.x, dz = n.z - sim.z
       chairOf.current = {leg: n.there ? 'on' : 'to', x: chair.x, z: chair.z, face: n.there ? chair.face : Math.hypot(dx, dz) > 1e-4 ? Math.atan2(dx, dz) : c?.face ?? sim.heading, idle}
       sim.x = n.x; sim.z = n.z; sim.heading = chairOf.current.face; sim.vx = 0; sim.vz = 0; return }
@@ -3067,7 +3069,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
                 idleRef.current = 0; if (turnIdle.current >= (fm && nextOfFirstDay(pl.state) === fm.id ? TURN.soon / 2 : TURN.still) /* (one day, one breath between its pieces) */) { playTurnRef.current(t, inR); acc = 0; break } } }
             // his father calls him from where he sits (story/first-day.ts): the chair, and then the dead radio. Nobody gets up and walks over for it
             const calls = !!fm && CALLED_OUT.has(fm.id) && nextOfFirstDay(pl.state) === fm.id
-            if (calls && free && !later && idleRef.current > (cameRef.current.has(fm.id) ? COMES.rest : 0.5) /* (told “not now”: he calls again) */ && !pendingDone.current) {
+            const seat0 = calls ? level.hood?.people.find(q => q.id === 'dad')?.seat : null
+            if (calls && free && !later && (!seat0 || calledOver(run.sim, acrossFrom(seat0), (x, z) => openGround(level, x, z))) && idleRef.current > (cameRef.current.has(fm.id) ? COMES.rest : 0.5) /* (told “not now”: he calls again) */ && !pendingDone.current) {
               idleRef.current = 0; cameRef.current.add('first'); cameRef.current.add(fm.id); const pt = wokeRef.current ? feelRef.current.pending : null; if (wokeRef.current) firstMade()
               openScript(pt ?? storyTalk(pl, fm.giver, hereNow, fm.id)); acc = 0; break }
             if (!comesRef.current) { const first = wokeRef.current && !!feelRef.current.pending && free && !cameRef.current.has('first')

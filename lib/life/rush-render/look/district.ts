@@ -335,6 +335,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     for (const g of d.green) {
       const p = open(g.p); if (p.length < 3) continue
       if (x.lots.some(l => p.every(q => q.x > l.x0 - 6 && q.x < l.x1 + 6 && q.z > l.z0 - 6 && q.z < l.z1 + 6))) continue
+      // (a yard's scrap marked as a pitch was a green rug on the pavement: owner's report, seen 30.12.2026. Under a hundred metres it stays paved)
+      if (g.kind === 'pitch' && Math.abs(THREE.ShapeUtils.area(p.map(q => new THREE.Vector2(q.x, q.z)))) < 100) continue
       const k = g.kind === 'pitch' ? 'pitch' : g.kind === 'playground' ? 'playground' : g.kind === 'beach' ? 'beach' : 'park', a = (byKind[k] ??= {pos: [], idx: []})
       const tri = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q.x, q.z)), [])
       const base = a.pos.length / 3, y = k === 'pitch' ? 0.035 : 0.025
@@ -922,7 +924,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         // the sea side: the low wall to sit on, a gap with steps down to the sand every so often, the double-globe lamps
         if (rnd() < 0.82) ledges.push({x: q.x + q.nx * sd * 0.5, y: 0.3, z: q.z + q.nz * sd * 0.5, ry: q.ry, sx: 0.7, sy: 0.6, sz: 11.2})
         else for (let k = 0; k < 3; k++) steps.push({x: q.x + q.nx * sd * (0.9 + k * 0.6), y: 0.12 - k * 0.12, z: q.z + q.nz * sd * (0.9 + k * 0.6), ry: q.ry, sx: 0.6, sy: 0.24, sz: 6})
-        if (Math.round(q.x * 7 + q.z * 3) % 2 === 0) { gPoles.push({x: q.x, y: 2.4, z: q.z}); gBars.push({x: q.x, y: 4.5, z: q.z, ry: q.ry + Math.PI / 2}); for (const o of [-0.55, 0.55]) globes.push({x: q.x + Math.sin(q.ry + Math.PI / 2) * o, y: 4.75, z: q.z + Math.cos(q.ry + Math.PI / 2) * o}) }
+        if (Math.round(q.x * 7 + q.z * 3) % 2 === 0) { gPoles.push({x: q.x, y: 2.4, z: q.z}); gBars.push({x: q.x, y: 4.5, z: q.z, ry: q.ry}) /* (along the two globes it carries: it lay across them, and they hung in the air, 30.12.2026) */; for (const o of [-0.55, 0.55]) globes.push({x: q.x + Math.sin(q.ry + Math.PI / 2) * o, y: 4.75, z: q.z + Math.cos(q.ry + Math.PI / 2) * o}) }
         else { benches.push({x: q.x - q.nx * sd * 0.9, y: 0.45, z: q.z - q.nz * sd * 0.9, ry: q.ry}); sits.push({x: q.x - q.nx * sd * 0.9, z: q.z - q.nz * sd * 0.9, ry: q.ry + sd * Math.PI / 2}) }
       } else palm(q.x, q.z, 7 + rnd() * 2.5)
     }

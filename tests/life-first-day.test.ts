@@ -2,7 +2,7 @@
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {DAY_CUT_SAYS, DAY_CUTS, cutInto, dayCutPlace, dayCutRoom, isDayCut} from '@/lib/life/hood/day-cuts'
-import {acrossFrom, stepToChair, TABLE} from '@/lib/life/hood/district/dadTable'
+import {acrossFrom, calledOver, stepToChair, TABLE} from '@/lib/life/hood/district/dadTable'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {openGround} from '@/lib/life/rush/sim'
@@ -109,6 +109,17 @@ describe('LIFE · the chair his father kept for him', () => {
     const side = (s: 1 | -1): FilmWorld => ({hero: {x: chair.x, z: chair.z}, who: {x: seat.x, z: seat.z}, toward: {x: mid.x + s * 9 * Math.cos(seat.face), z: mid.z - s * 9 * Math.sin(seat.face)}, small: true, tall: true, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: 1.16, v: 0}})
     expect(TABLE_ROOM['turn-ticket']).toBeGreaterThan(1)
     expect([1, -1].some(s => filmSees('turn-ticket', side(s as 1 | -1), open, () => true))).toBe(true)
+  })
+  // (the walk to the chair checks no walls: run off behind the houses and he was drawn back through them, review of 30.12.2026)
+  for (const [id, starts] of [['hapoel-tel-aviv', [{x: 41.3, z: -14.7}, {x: 30.3, z: -3.48}]], ['panathinaikos', [{x: 6.5, z: -28.3}]]] as const) it(`${id}: his father calls him over from where the day begins, and never through a house`, () => {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), open = (x: number, z: number) => openGround(L, x, z)
+    const chair = acrossFrom(L.hood!.people.find(q => q.id === 'dad')!.seat!)
+    for (const q of starts) expect(calledOver(q, chair, open), JSON.stringify(q)).toBe(true)
+    let called = 0, not = 0
+    for (let r = 2; r <= 34; r += 2) for (let k = 0; k < 24; k++) { const q = {x: chair.x + r * Math.cos(k * Math.PI / 12), z: chair.z + r * Math.sin(k * Math.PI / 12)}; if (!open(q.x, q.z)) continue
+      if (!calledOver(q, chair, open)) { not++; continue }
+      called++; for (let at = {...q, there: false}, n = 0; !at.there && n < 900; n++) { at = stepToChair(at, chair, 0.1); if (far(at, chair) > 2.3) expect(open(at.x, at.z), `${JSON.stringify(q)} at ${at.x.toFixed(1)},${at.z.toFixed(1)}`).toBe(true) } }
+    expect(called).toBeGreaterThan(40); expect(not).toBeGreaterThan(20)
   })
   it('what he promised there is kept the first time they go, two years later', () => {
     const st = startAt('hapoel-tel-aviv'), made = missionById(AT_THE_TABLE)!.aftermath, kept = missionById('the-way-in')!

@@ -124,9 +124,13 @@ async function strokes(p, drawn, lose) {
 async function rooms(p) {
   const at = s => p.waitForFunction(q => window.__hoodShell?.screen === q, s, {timeout: 60000, polling: 200})
   for (const to of ['cupboard', 'bag', 'album', 'map', 'cupboard']) {
-    for (let n = 0; (await p.evaluate(() => window.__hoodShell?.screen)) !== 'playing'; n++) { if (n > 200) throw new Error(`he never came back to the street before the ${to}`)
-      await p.evaluate(() => { const h = window.__hoodShell; if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(h.screen)) h.go({t: 'back'}); else [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1)?.click() }); await p.waitForTimeout(400) }
-    await p.evaluate(t => window.__hoodShell.go({t: 'open', to: t}), to); await at(to); await p.waitForTimeout(5000)
+    // (the street is his and the room is opened in the same breath: his father called him again between the two, 30.12.2026)
+    for (let n = 0; !(await p.evaluate(t => { const h = window.__hoodShell; if (h.screen === 'playing') { h.go({t: 'open', to: t}); return true }
+      if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(h.screen)) h.go({t: 'back'})
+      // (a line still being said is tapped on, as a thumb does: a runner draws a picture in two seconds, and the answers come after the last word)
+      else ([...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1) ?? document.querySelector('[data-life="hood-talk"] > button[data-face]'))?.click()
+      return false }, to)); n++) { if (n > 200) throw new Error(`he never came back to the street before the ${to}`); await p.waitForTimeout(400) }
+    await at(to); await p.waitForTimeout(5000)
     if (to === 'cupboard') console.log(`        (the wardrobe: ${await p.evaluate(() => window.__hoodGl?.()?.card?.mb ?? 0)} MB held)`)
   }
 }

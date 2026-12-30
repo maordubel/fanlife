@@ -46,6 +46,8 @@ const HAND: Readonly<Record<string, string>> = {
   'stp-low-window/far-holder': 'banner-crew', 'stp-low-window/grips': 'banner-crew', 'r-abroad-s4/the-banner': 'tifo-mosaic cuff-roll',
   // (what is played with the thing that was sent for: the cloth goes up)
   'r-ter-s1/the-cloth': 'banner-crew', 'r-ter-s3/roll-it': 'banner-crew',
+  // (a meeting is won by the people in it; the cans are paid for: three scenes of one terrace, not three times one game)
+  'r-ter-s1/the-meeting': 'three-yeses', 'r-ter-s2/the-cans': 'coin-count',
   'r-ter-s2/ask-the-team': 'tifo-mosaic banner-crew', 'stp-ink-runs/skip-letter': 'tifo-mosaic chalk-goal', 'stp-black-card/fold': 'tifo-mosaic chalk-goal',
   'stp-black-card/cut': 'tifo-mosaic print-room', 'stp-next-hands/let-him': 'banner-crew ticket-desk', 
   'kit-dry-top/the-hamper': 'shirt-rescue drawer-pull', 'fanzine-letter/the-page': 'fanzine-deadline print-room', 'the-room/the-letter': 'fanzine-deadline print-room',

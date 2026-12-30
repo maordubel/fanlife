@@ -8,7 +8,7 @@ import type {Terrace} from './streetSeats'
 
 type V = {x: number; z: number}
 /** half the way between the two chairs; `door` keeps the way out of the house free; `reach` is how far from his spot it may stand */
-export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1} as const
+export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1, /** as far as a father's voice carries over his street */ calls: 21} as const
 export type DadTable = {terrace: Terrace; dad: V & {face: number}; friend: V & {face: number}; watcher: (V & {face: number}) | null}
 
 /** the nearest free place to where he stood: both chairs, the table and a step round it on open pavement, clear of the door */
@@ -37,6 +37,14 @@ export function stepToChair(at: V, chair: V & {face: number}, n: number): V & {t
   let x = at.x + (to.x - at.x) / (d || 1) * Math.min(n, d), z = at.z + (to.z - at.z) / (d || 1) * Math.min(n, d)
   if (to === by) { const r = Math.hypot(x - c.x, z - c.z), min = 0.98; if (r < min) { const ox = (x - c.x) / (r || 1), oz = (z - c.z) / (r || 1), s = (by.x - c.x) * oz - (by.z - c.z) * ox > 0 ? 1 : -1; x = c.x + ox * min + oz * s * n; z = c.z + oz * min - ox * s * n } }
   return {x, z, there: false}
+}
+/** may he be walked to that chair from here: near enough to be called over, and nothing but open ground between. Further off, or with a
+ *  house between, nobody calls: the way to his father is on his map, and he is called when he comes round the corner (the walk checks no walls) */
+export function calledOver(at: V, chair: V, open: (x: number, z: number) => boolean): boolean {
+  const d = Math.hypot(chair.x - at.x, chair.z - at.z), n = Math.ceil((d - 1.9) / 0.4)
+  if (d > TABLE.calls) return false
+  for (let i = 1; i <= n; i++) { const k = i * 0.4 / d; if (!open(at.x + (chair.x - at.x) * k, at.z + (chair.z - at.z) * k)) return false }
+  return true
 }
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
 export function upFrom(seat: V & {face: number}, boy: V, reach: number, clear?: (x: number, z: number) => boolean): V {

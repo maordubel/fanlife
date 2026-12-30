@@ -14,3 +14,8 @@ it('LIFE · the ground in a doorway, which is no room, carries him too: he does 
   const g = roomFloors({home: {y: 0.16, rooms: {hall: {x0: 0, x1: 2, z0: 0, z1: 2}}, floor: [{x0: 1.8, x1: 2.9, z0: 0.5, z1: 1.5}]}})
   expect(g(2.4, 1)).toBe(0.16); expect(g(2.4, 1.8)).toBe(0)
 })
+
+it('LIFE · the court carries the people on it at the height it is drawn: nobody plays without shoes (30.12.2026)', async () => {
+  const {COURT_FLOOR} = await import('@/lib/life/hood/places/court'), g = roomFloors({court: {lot: {x0: 0, x1: 10, z0: 0, z1: 10}}})
+  expect(g(5, 5)).toBe(COURT_FLOOR); expect(g(12, 5)).toBe(0); expect(COURT_FLOOR).toBeGreaterThan(0.05)
+})

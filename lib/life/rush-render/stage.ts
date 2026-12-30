@@ -3749,7 +3749,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (somebody who is in the picture already is never taken out of it in parts: his coat came in its near cut and for one picture his hair and his eyes stood in the air, 30.12.2026. His goes up first, and the walls wait)
       if (bodyOf(m)) { sent += w; for (const t of [...lookOwn]) sendSeen(t); return }
       owing.push({m, w, ts: [...lookOwn]}) })
-    for (const {m, w, ts} of owing) { if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue } sent += w; for (const t of ts) if (!onCard(t)) sendSeen(t) }
+    for (const {m, ts} of owing) { let w = 0; for (const t of ts) if (!onCard(t)) w += stream.due(t) // (two walls may share one: what the first has just sent is owed no more)
+      if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue } sent += w; for (const t of ts) if (!onCard(t)) sendSeen(t) }
     owing.length = 0; return left }
   /** the pictures of a computer's cut, so much a frame, and each as large as this lens sees it: sent whole, and made smaller seconds
    *  later, they stood on the card beside everything else (393 MB where the street asks for 330, 29.12.2026) */
