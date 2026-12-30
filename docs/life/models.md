@@ -401,7 +401,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/field` | pitch, grass, football, goal, net, bench, club, neighbourhood | any | every club | 13582 | 391 | 24.54 · 8.71 · 46.21 | close, ear, set |
 | `games/flag` | flag, terrace, supporters, matchday | any | every club | 252 | 11 | 1.92 · 3.1 · 0.22 | close, flight, hands +5 |
 | `games/flare` | flare, terrace, supporters, matchday, handheld | any | every club | 156 | 12 | 0.04 · 0.29 · 0.04 | arena, set, ultras |
-| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, shopSet |
+| `games/front` | car, inside, dashboard, wheel, seats, road | any | every club | 2800 | 92 | 1.98 · 0.98 · 3.42 | last, set, ownFlat +1 |
 | `games/goods-cap` | cap, goods, stall | any | every club | 368 | 17 | 0.2 · 0.2 · 0.2 | square |
 | `games/goods-cone` | sunflower seeds, paper cone, goods, kiosk | any | every club | 368 | 19 | 0.12 · 0.18 · 0.11 | **not named in code** |
 | `games/goods-cup` | cup, drink, goods, stall | any | every club | 216 | 12 | 0.11 · 0.16 · 0.11 | **not named in code** |

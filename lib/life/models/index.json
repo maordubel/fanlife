@@ -901,6 +901,7 @@
    "usedIn": [
     "lib/life/rush-render/acts/last.ts",
     "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/ownFlat.ts",
     "lib/life/rush-render/look/shopSet.ts"
    ]
   },
