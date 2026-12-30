@@ -19,7 +19,8 @@ import {buildHall} from '@/lib/life/rush-render/look/hallBowl'
 let RED = '#c8102e'; const WHITE = '#f7f4ee'
 const INK: Record<string, string> = {'hapoel-tel-aviv': '#c8102e', panathinaikos: '#0b7a3b'}
 type Key = {t: number; p: Pose}
-export type Who = {name: string; cast: CastId; height: number; look?: string; lead?: string; kit?: string; top?: string; child?: boolean; scarf?: boolean; grey?: boolean; rank?: number; at?: [number, number, number]; turn?: number; phase?: number; pose: Pose | Key[]; on?: string; sit?: [number, number, number]; face?: Record<string, number>; aim?: Record<string, [number, number, number]>; sway?: number}
+export type Who = {name: string; cast: CastId; height: number; look?: string; lead?: string; kit?: string; top?: string; child?: boolean; scarf?: boolean; grey?: boolean; rank?: number; at?: [number, number, number]; turn?: number; phase?: number; pose: Pose | Key[]; on?: string; sit?: [number, number, number]; face?: Record<string, number>; aim?: Record<string, [number, number, number]>; sway?: number
+  /** acting, in seconds of the shot: face units and bone turns [yaw, pitch, roll] keyed in time, each eased into the next */ keys?: {face?: [number, Record<string, number>][]; bone?: Record<string, [number, number, number, number][]>; voice?: [number, Record<string, number>][]; blink?: [number, Record<string, number>][]}}
 export type Ask = {people?: Who[]; frames?: number; fps?: number; warm?: number; year?: number; club?: string; set?: 'bloomfield-old' | 'hall' | 'leoforos' | null; setYear?: number; hallShot?: string}
 
 /* ───────── writing out ───────── */
@@ -81,6 +82,22 @@ function meshes(root: T.Object3D, all = false): T.Mesh[] { root.updateMatrixWorl
 
 /** the director's hand on top of the game's pose: a face held a little longer, a limb pointed where the lens needs it (world directions, his own facing) */
 const NEXT: Record<string, string> = {upperarm: 'lowerarm', lowerarm: 'hand', thigh: 'calf', calf: 'foot', hand: 'middle_01'}
+const eased = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * (3 - 2 * x) }
+function keyed<V>(l: readonly (readonly [number, ...V[]])[], t: number): [number, number, number] { let i = 0; while (i < l.length - 1 && l[i + 1]![0] <= t) i++; const j = Math.min(l.length - 1, i + 1); return [i, j, i === j ? 0 : eased((t - l[i]![0]) / Math.max(1e-6, l[j]![0] - l[i]![0]))] }
+/** how a bone stood when its body was bound */
+function bound(f: T.Object3D, bone: T.Object3D): T.Quaternion | null { let r: T.Quaternion | null = null; f.traverse(o => { const k = (o as T.SkinnedMesh).skeleton; if (r || !k) return; const i = k.bones.indexOf(bone as T.Bone); if (i >= 0) r = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(k.boneInverses[i]!.clone().invert())) }); return r }
+/** what the shot's own time asks of a face, a neck, a back: over the game's pose, never instead of it */
+function act(f: T.Object3D, w: Who, tt: number) {
+  const K = w.keys; if (!K) return
+  const set: Record<string, number> = {}
+  for (const l of [K.face, K.blink, K.voice]) if (l?.length) { const [i, j, u] = keyed(l as never, tt), a = l[i]![1], b = l[j]![1], v = l !== K.face; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = (a[k] ?? 0) * (1 - u) + (b[k] ?? 0) * u; set[k] = v ? Math.max(set[k] ?? 0, x) : x } }
+  f.traverse(o => { const m = o as T.Mesh; if (m.morphTargetDictionary && m.morphTargetInfluences) for (const [k, v] of Object.entries(set)) for (const n of [k, k + 'Left', k + 'Right']) { const i = m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = v } })
+  if (K.bone) { const by: Record<string, T.Object3D> = {}; f.traverse(o => { by[o.name] ??= o }); const fq = f.getWorldQuaternion(new T.Quaternion()), q = new T.Quaternion(), p = new T.Quaternion(), e = new T.Euler()
+    for (const [n, l] of Object.entries(K.bone)) { const o = by[n]; if (!o) { console.log('no bone', n, Object.keys(by).slice(0, 80).join(' ')); continue } const [i, j, u] = keyed(l as never, tt), v = [1, 2, 3].map(k => (l[i]![k]! * (1 - u) + l[j]![k]! * u)); e.set(v[1]!, v[0]!, v[2]!, 'YXZ'); q.setFromEuler(e)
+      if (n.startsWith('eye_')) { // an eye is laid in its head afresh, from how the two were bound: whatever the game last did with it is not added to
+        const B = bound(f, o), H = bound(f, o.parent!); if (B && H) { o.quaternion.copy(H.invert().multiply(q).multiply(B)); o.updateMatrixWorld(true); continue } }
+      q.premultiply(fq).multiply(p.copy(fq).invert()); o.getWorldQuaternion(p); q.multiply(p); o.parent!.getWorldQuaternion(p); o.quaternion.copy(p.invert().multiply(q)); o.updateMatrixWorld(true) } }
+}
 function touch(f: T.Object3D, w: Who, t: number) {
   if (w.face) f.traverse(o => { const m = o as T.Mesh; if (m.morphTargetDictionary && m.morphTargetInfluences) for (const [k, v] of Object.entries(w.face!)) for (const n of [k, k + '_L', k + '_R', k + 'Left', k + 'Right']) { const i = m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = v } })
   if (!w.aim) return
@@ -131,7 +148,7 @@ async function dump(o: Ask) {
       troupe.cut(); await troupe.dressing(f)
     }
     const poseAt = (w: Who, t: number): Pose => { if (!Array.isArray(w.pose)) return w.pose; let p = w.pose[0]!.p; for (const k of w.pose) if (t >= k.t) p = k.p; return p }
-    const step = (t: number, tt: number) => { who.forEach((w, i) => { const f = figs[i]!; pose(f, {speed: 0, awake: true, busy: true, ...poseAt(w, tt)}, t + (w.phase ?? 0) * 7, 1 / fps); if (w.on) { const c = figs[who.findIndex(q => q.name === w.on)]!; c.updateMatrixWorld(true); const a = humanPoint(c, 'shoulderL', new T.Vector3()), z = humanPoint(c, 'shoulderR', new T.Vector3()); if (a && z) { const s = w.sit ?? [0, 0, 0]; f.position.set((a.x + z.x) / 2 + s[0], (a.y + z.y) / 2 + s[1], (a.z + z.z) / 2 + s[2]) } } }); troupe.update(cam.position, null, undefined, cam); scene.updateMatrixWorld(true); who.forEach((w, i) => touch(figs[i]!, w, t)); scene.updateMatrixWorld(true) }
+    const step = (t: number, tt: number) => { who.forEach((w, i) => { const f = figs[i]!; pose(f, {speed: 0, awake: true, busy: true, ...poseAt(w, tt)}, t + (w.phase ?? 0) * 7, 1 / fps); if (w.on) { const c = figs[who.findIndex(q => q.name === w.on)]!; c.updateMatrixWorld(true); const a = humanPoint(c, 'shoulderL', new T.Vector3()), z = humanPoint(c, 'shoulderR', new T.Vector3()); if (a && z) { const s = w.sit ?? [0, 0, 0]; f.position.set((a.x + z.x) / 2 + s[0], (a.y + z.y) / 2 + s[1], (a.z + z.z) / 2 + s[2]) } } }); troupe.update(cam.position, null, undefined, cam); scene.updateMatrixWorld(true); who.forEach((w, i) => { touch(figs[i]!, w, t); act(figs[i]!, w, tt) }); scene.updateMatrixWorld(true) }
     let t = 0; const W = Math.round((o.warm ?? 2) * fps); for (let i = 0; i < W; i++) { step(t, -1); t += 1 / fps } gl.render(scene, cam); await new Promise(r => setTimeout(r, 800)); troupe.cut(); step(t, -1); gl.render(scene, cam)
     const list = figs.map((f, i) => meshes(f, true).map(m => { const d = one(m, who[i]!.name, true), k = shown(m) || /Head|kit_/.test(m.name) ? bake(gl, m, who[i]!.rank ? 512 : /Head|kit_shirt/.test(m.name) ? 2048 : 1024) : null; if (k) { const g = d.mat as Mesh; g.map = k; g.color = [1, 1, 1]; g.vc = false; d.color = null; d.uv = uvs(m.geometry, null) } return {m, d} }))
     for (let i = 0; i < F; i++) { step(t, i / fps); t += 1 / fps; who.forEach((w, k) => (hands[w.name] ??= []).push([handOf(figs[k]!, 'l'), handOf(figs[k]!, 'r')])); for (const l of list) for (const x of l) (x.d.frames as unknown[]).push(shown(x.m) ? put(verts(x.m, true)) : null) }
