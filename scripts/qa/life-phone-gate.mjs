@@ -101,6 +101,10 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
   await c.addCookies(cookies); await c.addInitScript(watch, lose)
   const p = await c.newPage(); p.on('pageerror', e => errors.push(e.message.slice(0, 200)))
   let reached = true
+  // a quarter on foot is a light street: from its stairs a phone draws about a hundred things and never the 150 the story's street is known by
+  // (a runner waited four minutes for a passer-by to make them up, 30.12.2026). The largest portion of it while it is laid is 34. This only
+  // says when it is drawn; no limit is moved by it, and he turns all the way round in it, so its heaviest view is the one measured
+  const drawn = stop ? 80 : LIMITS.street
   try {
     // (a quarter of Athens on foot is a page of its own: docs/rules/life-athens-map.md)
     await p.goto(stop ? `${base}/clubs/${club}/life/athens?to=${stop}&from=ampelokipoi&year=1995&quality=high` : `${base}/qa/life-world?club=${club}&quality=high&start=${fresh ? 'title&filmwait=1&filmrate=1.01' : 'play'}${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
@@ -110,12 +114,13 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     //  just inside seven minutes and the next branch, drawing the same, was cut off at 32.4. The wait is the machine's, no limit is moved by it)
     await p.waitForFunction(() => ['playing', 'dialogue', 'story'].includes(window.__hoodShell?.screen), null, {timeout: desk && fresh ? 720000 : 420000, polling: 500})
     // the street itself is drawn (a whole frame, not a portion of one), after the card was given back as well
-    await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), LIMITS.street, {timeout: 240000, polling: 500})
+    await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), drawn, {timeout: 240000, polling: 500})
     // what the card holds afterwards is read when the street has drawn itself a dozen times, a third of a second on a phone: it gives
     // back with every picture it draws, and in software a picture takes two seconds (136 MB at the 2nd, 111 at the 10th)
-    if (lose) await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, LIMITS.street, {timeout: 240000, polling: 500})
+    if (lose) await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500})
     // a computer stood still on the opening film: the film has to run, and the street after it has to be reached by itself
     if (desk) await p.waitForFunction(() => window.__hoodShell?.screen === 'playing', null, {timeout: 240000, polling: 500})
+    if (stop) for (let i = 1; i <= 8; i++) { const n = await p.evaluate(a => { window.__quarter.turn(a); return window.__frames.length }, i * Math.PI / 4); await p.waitForFunction(k => window.__frames.length >= k + 3, n, {timeout: 60000, polling: 200}) }
     if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
     if (plays) shown = await films(p, plays === true ? null : plays)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
