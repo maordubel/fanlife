@@ -945,6 +945,8 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
       const lensCut = x.lite && !!cam
       if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
+      // (through a talk's narrow lens a man over the road is as large as one at his elbow)
+      const narrow = cam instanceof THREE.PerspectiveCamera ? Math.min(2.2, Math.max(1, 0.53 / Math.tan(cam.fov * Math.PI / 360))) : 1
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
         h.root.getWorldPosition(v1)
@@ -984,7 +986,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
         if (h.prop && !on) h.prop.visible = false
         if (h.puff && !on) h.puff.visible = false
         const wasFar = h.farOn; h.farOn = false
-        if (!(on && h.model) && h.dist >= 0 && h.dist < 1e8 && (h.o.rank ?? 2) > 0 && (h.root.getWorldPosition(v1), v1.distanceTo(eye) < DOLL_WAIT.near)) {
+        if (!(on && h.model) && h.dist >= 0 && h.dist < 1e8 && (h.o.rank ?? 2) > 0 && (h.root.getWorldPosition(v1), v1.distanceTo(eye) < DOLL_WAIT.near * narrow)) {
           h.dollAt ??= clockNow
           if (clockNow - h.dollAt < DOLL_WAIT.s) { if (h.classic) h.classic.visible = false; if (h.merged) h.merged.visible = false; return }
         } else h.dollAt = undefined

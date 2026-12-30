@@ -86,10 +86,11 @@ try {
 
     // 5 · a car stops for him instead of driving through him
     // (one that drives, with road left before its next corner: cars turn into other streets, `lib/life/rush/traffic.ts`)
-    const car = await ev(() => { const H = window.__hood, go = H.level.cars.filter(c => c.path && c.v > 0), ahead = c => { const all = c.path.cum[c.path.cum.length - 1]; return all - (((c.p0 + c.v * (H.sim.t - (c.held || 0))) % all + all) % all) }
+    // (the street has a clock of its own: it goes on while he stands in a talk or a film, sim.ts → streetT, 30.12.2026)
+    const car = await ev(() => { const H = window.__hood, street = H.sim.t + (H.sim.stroll || 0), go = H.level.cars.filter(c => c.path && c.v > 0), ahead = c => { const all = c.path.cum[c.path.cum.length - 1]; return all - (((c.p0 + c.v * (street - (c.held || 0))) % all + all) % all) }
       const c = go.find(c => ahead(c) > 40) || go[0]; if (!c) return null; return {i: H.level.cars.indexOf(c)} })
     if (car) {
-      const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t
+      const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t + (H.sim.stroll || 0)
         const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 1.5 - (c.held || 0))) % total + total) % total
         let k = 1; while (k < lp.cum.length - 1 && lp.cum[k] < u) k++
         const a = lp.pts[k - 1], b = lp.pts[k], f = (u - lp.cum[k - 1]) / ((lp.cum[k] - lp.cum[k - 1]) || 1)
@@ -168,8 +169,9 @@ try {
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
-    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
-    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.w >= 60 && wayW.h <= 40)), wayW)
+    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent, cut: wy.scrollWidth - wy.clientWidth} })
+    // (measured on the text itself: a short way, “117 m”, is whole in a chip of 57 px, and a long one was cut in one of 68, 30.12.2026)
+    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.cut <= 1 && wayW.h <= 40)), wayW)
     await page.setViewportSize({width: 1366, height: 768}); await sleep(1500)
     const wayD = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
     await page.setViewportSize({width: 390, height: 844}); await sleep(1500)

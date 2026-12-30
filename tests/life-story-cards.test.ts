@@ -20,6 +20,7 @@ import {HEIST_WORDS} from '@/lib/life/hood/story/heist-words'
 import {FEEL_WORDS} from '@/lib/life/hood/story/feel/words'
 import {CHALLENGES} from '@/lib/life/hood/story/challenge/table'
 import {failOf} from '@/lib/life/hood/story/miss'
+import {FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {accept, applyEffects, missionById, newLife, nextMissions, resolve} from '@/lib/life/hood/story/director'
 import {QUESTS} from '@/lib/life/hood/story/tracks'
 import {CAST_WHO} from '@/lib/life/hood/cast'
@@ -32,7 +33,7 @@ const PERSONS = ['dad', 'mate', 'kiosk', 'neighbour'], PLACES = ['home', 'kiosk'
 const CLUB = /Olympiacos|Petah|AEK|Panathinaikos|Atalanta|Celtic|Pauli|Partizan|Fenerbah|Raja|Zrinjski|Hapoel|Pogi|Kobi|Rachel|Ofir|Amit|Efi|Rafi|Yaron|Barry|Batya|Keren|Yonatan|Alex|Shani|Soko|Aliza|Tamar|Melanie|Nike|UEFA/i
 const rng = (seed: number) => { let r = seed; return (n: number) => { r = (r * 1103515245 + 12345) % 2147483648; return r % n } }
 /** a life that has reached a card: its age, its chapter lived, and the face on the wall for the grown-up ones */
-const reached = (id: string): StoryState => { const c = cardOf(id)!; return {...newLife(), age: c.age, flags: {...(c.of ? {[`story:done:${c.of}`]: true} : {}), ...Object.fromEntries((c.needs?.has ?? []).map(f => [f, true]))}} }
+const reached = (id: string): StoryState => { const c = cardOf(id)!; return {...newLife(), age: c.age, /* (his first day is behind him: nothing else is offered inside it, first-day.ts) */ done: [...FIRST_DAY], flags: {...(c.of ? {[`story:done:${c.of}`]: true} : {}), ...Object.fromEntries((c.needs?.has ?? []).map(f => [f, true]))}} }
 
 describe('the 24 playable mission cards', () => {
   it('are M01 to M24, each its own mission, never a copy of a chapter', () => {

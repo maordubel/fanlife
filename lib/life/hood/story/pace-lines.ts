@@ -86,8 +86,6 @@ export const LINE_HOLDS: Readonly<Record<string, readonly number[]>> = {
   "r-dist-s4/the-gate": [1],
   "r-owner-s1/the-ledger": [1],
   "r-story-s2/the-stop": [0],
-  "r-ter-s2/ask-the-team": [1],
-  "r-ter-s3/carry-it-in": [0],
   "r-ter-s5/the-long-way": [1],
   "school-run/the-long-way": [1],
   "scout-bad-day/the-second-look": [1],

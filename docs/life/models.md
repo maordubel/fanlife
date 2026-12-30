@@ -209,7 +209,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
 | `props/alarm-clock` | alarm, clock | any | every club | 1731 | 229 | 0.13 · 0.17 · 0.07 | venueDress, face, homeStory |
-| `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, venueDress +6 |
+| `props/armchair` | armchair | any | every club | 5400 | 547 | 0.85 · 1.07 · 0.77 | chapter2023late, chapterCombos, home +8 |
 | `props/ball` | ball, street football | any | every club | 2098 | 270 | 0.51 · 0.22 · 0.22 | HoodHost, ObjectAction, chapterStageA +50 |
 | `props/barrier` | barrier, matchday, gate, obstacle | any | every club | 3600 | 270 | 1.56 · 1.11 · 0.44 | HoodHost, castBook, scenes +8 |
 | `props/basket` | basket | any | every club | 3604 | 293 | 0.37 · 0.22 · 0.27 | chapter2023late, flight, papers +4 |
@@ -307,7 +307,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/shelf-plain` | shelf, plain | any | every club | 182 | 228 | 1 · 2.08 · 0.26 | venueDress |
 | `props/shutter-door` | shutter, door | any | every club | 1104 | 265 | 3.08 · 2.4 · 0.3 | **not named in code** |
 | `props/shutter-window` | shutter, window | any | every club | 1104 | 249 | 5.1 · 1.85 · 0.3 | **not named in code** |
-| `props/side-table` | side, table | any | every club | 2100 | 212 | 0.55 · 0.55 · 0.45 | venueDress, homeStory, venue |
+| `props/side-table` | side, table | any | every club | 2100 | 212 | 0.55 · 0.55 · 0.45 | home, venueDress, home +2 |
 | `props/sofa` | sofa | any | every club | 4101 | 378 | 1.57 · 0.8 · 0.66 | chapter2012growth, chapter2015newhall, goals +23 |
 | `props/sofa-3` | sofa | any | every club | 4499 | 380 | 2.73 · 1.12 · 0.92 | **not named in code** |
 | `props/sofa-leather` | sofa, leather | any | every club | 2728 | 325 | 1.81 · 0.71 · 0.82 | venue |

@@ -154,6 +154,8 @@ function applyAll(s: StoryState, effects: readonly Effect[]): StoryState {
 const slotAt = (s: StoryState) => { let i = 0; while (i < LIFE_SPINE.length && LIFE_SPINE[i]!.some(id => s.done.includes(id))) i++; return i }
 const openOf = (s: StoryState, m: Mission): Approach[] => m.approaches.filter(a => holds(s, a.needs))
 function offersOf(s: StoryState): {m: Mission; ways: Approach[]; why: string}[] {
+  // his first day is one story: until its evening is lived nothing else is in front of him (first-day.ts, rule life-the-day-leads-to-the-game)
+  if (s.age === 6 && !s.done.includes('open-radio')) { const m = BY_ID.get(['one-ticket', 'first-noise', 'the-street-empties', 'open-radio'].find(id => !s.done.includes(id))!)!; return [{m, ways: openOf(s, m), why: 'side'}] }
   const slot = LIFE_SPINE[slotAt(s)]
   const ahead = slot ? slot.map(id => BY_ID.get(id)!) : []
   const waits = !ahead.length || ahead.some(m => m.day === 'any') ? 0 : (MATCHDAY - s.day + 7) % 7

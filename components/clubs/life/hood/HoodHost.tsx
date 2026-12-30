@@ -1186,6 +1186,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => { if (shell.screen === 'playing') backRef.current = false }, [shell.screen])
   // whoever opened the talk, the act's title gives it the glass
   useEffect(() => { if (shell.screen === 'dialogue') cinemaRef.current?.untitle() }, [shell.screen])
+  useEffect(() => { if (talk?.script) cinemaRef.current?.spoken() }, [talk?.script])
   // (what the narrator may call yesterday: the last chapter lived, and the day it was lived on)
   useEffect(() => { const d = play.state.done; if (d.length) lastDone.current = {id: d[d.length - 1]!, day: dayIndex(play.state.week, play.state.day)} }, [play.state.done.length]) // eslint-disable-line react-hooks/exhaustive-deps
   // U09 lives over the shop: anything that takes the screen away closes it (no stale preview waiting under a film)

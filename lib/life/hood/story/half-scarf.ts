@@ -24,7 +24,7 @@ const s = (id: string, line: string) => `story.s.${id}.${line}`
 export const HALF_SCARF_CHILD: Mission[] = [
   /* chapter 2 · bread, a ball, three big ones, and the kitchen */
   {
-    ...child, id: 'half-a-loaf', age: 6, giver: 'dad', place: 'home', day: 'any', hour: 17 * 60 + 15, needs: {has: ['story:done:first-noise']}, turnAfterGame: true, turnAtEnd: true,
+    ...child, id: 'half-a-loaf', age: 6, giver: 'dad', place: 'home', day: 'any', hour: 16 * 60 + 10, needs: {has: ['story:done:first-noise']}, turnAfterGame: true, turnAtEnd: true,
     approaches: [
       a('the-yards', [talk('mate', s('half-a-loaf', 'yards'))], [{bond: 'mate', n: 1}, {flag: 'story:half-scarf'}]),
       a('the-road', [talk('mate', s('half-a-loaf', 'road'))], [{rep: 1}]),

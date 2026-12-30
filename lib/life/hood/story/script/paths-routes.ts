@@ -39,13 +39,13 @@ export const ROUTE_SCENES: readonly PathScene[] = [
   /* R-TER · the terrace: somebody noticed what your hands do */
   ...route({code: 'R-TER', age: 26, open: ['story:route:ultras', ...leans('crew', 'maker'), ...openedBy('R-TER', 'T11', 'T15')], until: UNTIL.life, scenes: [
     ['S1', ELDER, 'pitch', [['the-cloth', [get('home', 'cloth')]], ['the-meeting', [go('school')]]],
-      [['hands', [sf('R-TER', 'role', 'hands'), bond('mate', 3)]], ['organise', [sf('R-TER', 'role', 'organise'), bond('neighbour', 2), rep()]], ['crowd', [sf('R-TER', 'role', 'crowd'), rep()]]], [], 'banner-crew', 'banner-crew'],
+      [['hands', [sf('R-TER', 'role', 'hands'), bond('mate', 3)]], ['organise', [sf('R-TER', 'role', 'organise'), bond('neighbour', 2), rep()]], ['crowd', [sf('R-TER', 'role', 'crowd'), rep()]]], [], 'banner-crew', null],
     ['S2', ELDER, 'pitch', [['the-cans', [get('kiosk', 'paint')]], ['ask-the-team', [t('mate', 'team'), go('pitch')]]],
-      [['fix', [sf('R-TER', 'mistake', 'fixed'), sf('R-TER', 'stroke', 'fixed'), bond('neighbour', 3)]], ['stay', [sf('R-TER', 'mistake', 'kept'), sf('R-TER', 'stroke', 'kept'), bond('mate', 3), rep()]], ['hand', [sf('R-TER', 'mistake', 'handed'), sf('R-TER', 'stroke', 'handed'), bond('mate', 3)]]], [], 'print-room', 'print-room'],
+      [['fix', [sf('R-TER', 'mistake', 'fixed'), sf('R-TER', 'stroke', 'fixed'), bond('neighbour', 3)]], ['stay', [sf('R-TER', 'mistake', 'kept'), sf('R-TER', 'stroke', 'kept'), bond('mate', 3), rep()]], ['hand', [sf('R-TER', 'mistake', 'handed'), sf('R-TER', 'stroke', 'handed'), bond('mate', 3)]]], [], 'print-room', null],
     ['S5', ELDER, 'corner', [['the-lane', [go('corner'), t('neighbour', 'lane')]], ['the-long-way', [go('school'), go('corner')]]],
       [['go', [sf('R-TER', 'raid', 'go'), rep(2)]], ['lookout', [sf('R-TER', 'raid', 'lookout'), bond('neighbour', 3)]], ['declined', [sf('R-TER', 'raid', 'declined'), rep()]]], [], 'banner-crew', null],
     ['S3', ELDER, 'ground', [['roll-it', [get('home', 'cloth')]], ['carry-it-in', [go('ground'), t('mate', 'carry')]]],
-      [['handle', [sf('R-TER', 'night', 'handled'), bond('neighbour', 3)]], ['pass', [sf('R-TER', 'night', 'passed'), bond('mate', 2), rep()]], ['smaller', [sf('R-TER', 'night', 'smaller'), rep(2), bond('mate', 2)]]], [], 'banner-crew', 'banner-crew'],
+      [['handle', [sf('R-TER', 'night', 'handled'), bond('neighbour', 3)]], ['pass', [sf('R-TER', 'night', 'passed'), bond('mate', 2), rep()]], ['smaller', [sf('R-TER', 'night', 'smaller'), rep(2), bond('mate', 2)]]], [], 'banner-crew', null],
     ['S4', NEIGHBOUR, 'ground', [['the-tunnel', [go('ground'), t('neighbour', 'started')]], ['the-sign', [go('ground')]]],
       [['join', [sf('R-TER', 'next', 'joined'), bond('child', 3), rep()]], ['another', [sf('R-TER', 'next', 'another'), bond('child', 1), rep()]], ['leave', [sf('R-TER', 'next', 'left'), bond('child', 2)]]], [keep('banner-offcut')], 'banner-crew', null],
   ]}),

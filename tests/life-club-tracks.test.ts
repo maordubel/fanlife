@@ -9,6 +9,7 @@ import {TRACKS, TRACK_MISSIONS, IDENTITIES, QUESTS, stationAge, stationId, track
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
 import {TRACK_WORDS} from '@/lib/life/hood/story/track-words'
 import {failOf} from '@/lib/life/hood/story/miss'
+import {FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {missionById, newLife, nextMissions} from '@/lib/life/hood/story/director'
 import {startAt} from '@/lib/life/hood/story/play'
 import {HTA_REGISTRY, TRACK_RECORDS, trackNights, watchAfter} from '@/lib/clubs/life/tracks'
@@ -98,9 +99,11 @@ describe('the eleven club tracks', () => {
   })
 
   it('a track opens only on its own club, in order, and the stand can start at any station', () => {
-    const life = withTrack(newLife(), 'olympiacos')
+    // (from the morning after his first day: that day is one story and nothing else is offered inside it, first-day.ts)
+    const after = {...newLife(), done: [...FIRST_DAY]}, life = withTrack(after, 'olympiacos')
+    expect(nextMissions(withTrack(newLife(), 'olympiacos')).map(o => o.mission.id)).toEqual([FIRST_DAY[0]])
     expect(nextMissions(life).some(o => o.mission.id === 'oly-fold')).toBe(true)
-    expect(nextMissions(withTrack(newLife(), 'celtic')).some(o => o.mission.id === 'oly-fold')).toBe(false)
+    expect(nextMissions(withTrack(after, 'celtic')).some(o => o.mission.id === 'oly-fold')).toBe(false)
     expect(nextMissions(life).some(o => o.mission.id === 'oly-unfold')).toBe(false)
     for (const id of ['oly-unfold', 'hpt-but-we-won', 'zri-the-coat', 'raj-empty-bench']) {
       const s = startAt(trackOfMission(id)!.club, id)

@@ -163,8 +163,9 @@ describe('the story in the street', {timeout: 120_000}, () => {
     // a chapter is never behind a menu (feel pass, 24.11.2026): its offer first, the small jobs behind "Something else?"
     expect(t.start).toBe('m:first-noise')
     const offer = t.nodes['m:first-noise']!
-    expect(offer.choices!.map(c => c.key)).toEqual(['story.m.first-noise.a.kiosk-first', 'story.m.first-noise.a.scarf-first', 'story.m.first-noise.a.next-door', 'story.talk.other', 'story.talk.later'])
-    expect(t.nodes.menu!.choices!.some(c => c.key === 'story.m.old-photo.title')).toBe(true)
+    // (nothing else is asked of him inside his first day: first-day.ts)
+    expect(offer.choices!.map(c => c.key)).toEqual(['story.m.first-noise.a.kiosk-first', 'story.m.first-noise.a.scarf-first', 'story.m.first-noise.a.next-door', 'story.talk.later'])
+    { const later = storyTalk(newPlay(startAt(null, 'open-wall')), 'dad'); expect(later.nodes.menu!.choices!.some(c => c.key === 'story.m.old-photo.title')).toBe(true) }
     expect(offer.choices!.at(-1)!.effect).toBeUndefined()
     play = applyEffect(run, sl, play, 'story:accept:first-noise:next-door').play
     expect(play.plan).toBe(planKey('first-noise', 'next-door')); expect(run.job).toBe('active')

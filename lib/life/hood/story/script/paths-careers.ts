@@ -115,7 +115,7 @@ export const CAREER_SCENES: readonly PathScene[] = [
   /* JOB14 · community organiser (HALL.02, CIVIC.01, then the written promise as a staffed shift) */
   ...career('JOB14', {first: 'civic-leaflet', until: UNTIL.life}, [
     ['organiser-shift', '3', 29, NEIGHBOUR, 'school', [['the-rota', [get('kiosk', 'paper')]], ['ask-her', [go('school'), t('mate', 'ask')]]],
-      [['staffed', [sf('JOB14', 'promise', 'staffed'), {rep: 2}]], ['do-it-yourself', [sf('JOB14', 'promise', 'alone')]]], [keep('rota-sheet')], 'late-shift', 'three-yeses'],
+      [['staffed', [sf('JOB14', 'promise', 'staffed'), {rep: 2}]], ['do-it-yourself', [sf('JOB14', 'promise', 'alone')]]], [keep('rota-sheet')], 'late-shift', null],
   ]),
   /* JOB16 · exhibition curator (entry: DRAW.02, the window) */
   ...career('JOB16', {first: 'draw-the-window', until: UNTIL.life}, [

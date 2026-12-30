@@ -6260,10 +6260,12 @@
    "usedIn": [
     "lib/life/content/chapter2023late.ts",
     "lib/life/content/chapterCombos.ts",
+    "lib/life/hood/places/home.ts",
     "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/story/drama/worker-adult.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
     "lib/life/rush-render/flat.ts",
+    "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/rush/flat.ts",
     "lib/life/rush/level.ts"
@@ -9552,7 +9554,9 @@
    ],
    "source": "https://polyhaven.com/a/side_table_01",
    "usedIn": [
+    "lib/life/hood/places/home.ts",
     "lib/life/hood/places/venueDress.ts",
+    "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeStory.ts",
     "lib/life/rush-render/look/venue.ts"
    ]

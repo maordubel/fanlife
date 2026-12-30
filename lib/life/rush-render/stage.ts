@@ -149,6 +149,7 @@ import {townOfClub} from '@/lib/life/hood/bills'
 import {createCloths} from '../../kit/worn/cloth'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {nearHand} from '@/lib/life/hood/castPlace'
+import {newSeam} from './seam'
 import {alonePicture, inLens, LENS_CLEAR, inPerson, inTheLens, lensHidden, lensHide, lensReach, opensBehind, roundTalk} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
@@ -1889,6 +1890,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     const v = p.side ? toFace(p.from, p.to, p.side, p.t / WAY_IN.push, plainP(hero.position)) : push(p.from, p.to, p.t / WAY_IN.push, p.at)
     camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
   }
+  const seam = newSeam(); /** whoever is out of this one picture (only of the drawing: hidden, his body stopped and the next look at him was cut at the chin, 30.12.2026) */ let aloneFig: THREE.Object3D | null = null
   let gaitX = 0, gaitZ = 0, gait = 0, ontoDone: View['film'] = null
   function render(sim: Sim, view: View, dtReal: number) {
     if (view.film && view.film === ontoDone) view = {...view, film: null}
@@ -2748,7 +2750,9 @@ export function createStage(o: {/** the whole street is too much for this comput
         const close = film.lens === 'close', ly = on && !on.who ? H.y + c.ly : H.y + (child && !on ? (close ? 1.05 : 0.85) : (close ? 1.5 : 1.25))
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, ...(placed ? {lx: c.lx, ly: H.y + c.ly, lz: c.lz} : {lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04})} }
       // (a film that grows out of the game: its lens sets off from the picture he was playing in)
-      if (film.cut && film.glide && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
+      // (out of a talk whose last picture looked the other way it is a clean cut: the lens swung over a bare pavement to find him, 30.12.2026)
+      const awayCut = talkK > 0.4 && film.cut && film.glide && (tmp3.set(0, 0, -1).applyQuaternion(prevQ).add(prevPos), opensBehind(prevPos, tmp3, c, {x: c.lx, z: c.lz}))
+      if (film.cut && film.glide && !awayCut && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
       else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
@@ -3125,6 +3129,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
         const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT || (child && vt?.beat && (talkDir!.gesture === 'shoulder' || talkDir!.gesture === 'ruffle')) /* (a man's sleeve on its way to a small boy's shoulder goes over his mouth: that look is on the man, 30.12.2026) */ ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '') + (view.hood?.chair?.there ? ':sat' : '')
+        // (the boy's own face while the other speaks: a dark sleeve came into its corner as Dad opened his hands, 30.12.2026)
+        if (shot === 'close' && !both && talkK > 0.9) aloneFig = talkFace.fig ?? null
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
@@ -3420,6 +3426,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (cold && warmOn && !warmBusy && !resting) { const wait = cold.frame(performance.now() / 1000, quiet ? {bytes: PORTION.bytes, of: t => (uploaded.has(t) ? 0 : stream.due(t))} : undefined); for (const o of wait) stepOut(o) }
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
     if (quiet) newcomers(); else { cutPeople(); if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) admitted.add(r) }
+    if (aloneFig) { const f = aloneFig; aloneFig = null; f.traverse(stepOut); if (troupe) for (const r of troupe.roots()) if (r.parent === f) r.traverse(stepOut) }
+    // between a film and the talk after it there is a frame that belongs to neither: the lens stood in the wall of the house, and Dad was gone from the room. The last picture stays until the next one is ready (seam.ts)
+    if (seam.keep({film: !!view.film || !!view.arena, talk: !!vt, face: !!talkFace, dt: dtReal})) { /* the glass keeps what it shows */ } else
     { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     for (const [o, m] of stepped) o.layers.mask = m
     if (quiet) { const at = performance.now(), gap = Math.round(at - late.last), n = renderer.info.programs?.length ?? 0; if (late.last && gap > 350 && gap < 20_000 && !document.hidden) { late.n++; if (gap > late.worst) { late.worst = gap; late.at = `${Math.round(cam.position.x)},${Math.round(cam.position.z)} draw ${Math.round(drawMs)} programs +${n - lateProgs}` } } late.last = at; lateProgs = n } else late.last = 0
@@ -3773,7 +3782,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const putCrowd = (many = Infinity) => { for (const t of wornDue.splice(0, many)) try { stream.put(t) } catch { /* drawn on first use instead */ } }
   const cutPeople = () => { meetCrowd(); putCrowd() }
   /** out of this one picture, and back right after it */
-  const stepped: [THREE.Object3D, number][] = [], stepOut = (o: THREE.Object3D) => { stepped.push([o, o.layers.mask]); o.layers.mask = 0 }
+  const stepped: [THREE.Object3D, number][] = [], stepOut = (o: THREE.Object3D) => { if (!o.layers.mask) return; stepped.push([o, o.layers.mask]); o.layers.mask = 0 }
   /** who has been drawn before, and who is being made ready off the camera. The street used to stand still for everybody who came round a
    *  corner, and for every new wall, several times a minute (owner, 30.12.2026: "it gets stuck all the time, without a crash") */
   const admitted = new WeakSet<THREE.Object3D>(), arriving = new WeakMap<THREE.Object3D, {built: boolean}>()
