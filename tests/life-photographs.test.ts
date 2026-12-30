@@ -5,6 +5,8 @@ import sharp from 'sharp'
 import * as THREE from 'three'
 import {describe, expect, it, vi} from 'vitest'
 import {lookFilm} from '@/lib/life/hood/family-turns'
+import {wonAfter} from '@/lib/life/hood/triumph'
+import {TURN_FILMS} from '@/lib/life/hood/turns'
 import {createShown} from '@/lib/life/rush-render/handThing'
 import {PHOTO_BUILD, photoOf, photoSrc, type PhotoId} from '@/lib/life/photographs'
 
@@ -20,7 +22,11 @@ describe('the photographs', () => {
     expect(worst).toBeLessThan(40)
   })
   it('each goes to the scene that tells of it', () => {
-    expect(photoOf(lookFilm('family-photo'))).toBe('fence'); expect(photoOf('turn-f01-drawer')).toBe('fence'); expect(photoOf('fam-old-photo')).toBe('shoulders'); expect(photoOf(null)).toBe('together'); for (const own of ['fam-the-photo', 'fam-press-cropped', 'fam-f20-picture']) expect(photoOf(own), 'his own years are not his father’s').toBe('together')
+    expect(photoOf(lookFilm('family-photo'))).toBe('fence'); expect(photoOf(TURN_FILMS['f01-drawer'])).toBe('fence'); expect(photoOf('fam-old-photo')).toBe('shoulders'); expect(photoOf(null)).toBe('together'); for (const own of ['fam-the-photo', 'fam-press-cropped', 'fam-f20-picture']) expect(photoOf(own), 'his own years are not his father’s').toBe('together')
+  })
+  it('is the same one when it worked: the success of a chapter about a photograph holds that photograph', () => {
+    const won = (id: string) => wonAfter({id, kind: 'main', way: 'look', choice: null, said: '“So.”', tall: 1.2, night: false, nth: 0})
+    expect(won('old-photo')).toMatchObject({thing: 'photo', photo: 'shoulders'}); expect(won('f01-drawer')).toMatchObject({thing: 'photo', photo: 'fence'}); expect(won('the-photo')?.photo).toBeUndefined()
   })
   it('is printed also when it is not the main thing of the picture (the one he gives away in the-box)', () => {
     const g = new Proxy({}, {get: () => () => ({addColorStop() {}}), set: () => true}); vi.stubGlobal('document', {createElement: () => ({getContext: () => g})})
