@@ -68,6 +68,23 @@ export type VenuePlan = {
   /** where the bible's occupants stand, one each */ people: {x: number; z: number; face: number}[]
   ceiling: number
   y: number
+  /** a room with a glass door to a balcony along its right side (picture: rush-render/look/ownFlat.ts) */ balcony: Balcony | null
+  /** the furniture of a flat furnished as a home, and its balcony's walls and rail: solid, drawn by ownFlat.ts */ fitted: (Rect & {h: number})[]
+}
+
+/** `at` is the wall between the room and the balcony, `open` the doorway in it, `rail` where the balcony ends */
+export type Balcony = {at: number; rail: number; open: {z0: number; z1: number}; walls: Rect[]}
+/** the two rented flats that are furnished as homes (owner, 30.12.2026): how deep the balcony is and where its door stands open,
+ *  every piece of furniture by its footprint, and for each of the story's things its footprint and where he stands to use it.
+ *  Metres of the room: across from its left wall, then from the street side. The same flat in every town. */
+type Fit = {deep: number; rail: number; open: readonly [number, number]; solid: readonly (readonly [number, number, number, number, number])[]; use: Readonly<Record<string, readonly [number, number, number, number, number, number]>>}
+export const FITTED: Partial<Record<VenueId, {room: string; fit: Fit}>> = {
+  flat_luxury: {room: 'Living room', fit: {deep: 1.75, rail: 0.4, open: [2.35, 4.2],
+    solid: [[0, 1.15, 4.92, 5.2, 2.2], [1.32, 2.12, 4.0, 4.78, 1], [0.86, 1.24, 4.44, 4.82, 0.4], [0.08, 0.62, 2.85, 3.35, 1], [0, 0.48, 1.72, 2.7, 0.9], [0, 0.46, 0.2, 1.56, 0.6], [1.5, 2.3, 0.08, 0.5, 1], [4.55, 5.1, 4.76, 5.14, 0.6], [6.2, 6.6, 0.1, 1.5, 0.6], [6.2, 6.6, 4.2, 5.1, 0.6]],
+    use: {table: [0.02, 0.62, 3.5, 4.4, 1.2, 3.72], sofa: [4.3, 5.12, 0.3, 2.1, 3.75, 1.55], screen: [4.6, 5.05, 4.8, 5.1, 4.55, 3.95], lamp: [0.1, 0.4, 0.5, 0.8, 1.1, 0.95], 'photo frame': [0, 0.06, 1.8, 2.6, 1.15, 2.2], window: [6.6, 6.62, 2.4, 3.4, 5.95, 2.9]}}},
+  flat_average: {room: 'Living room', fit: {deep: 1.35, rail: 0.36, open: [0.5, 1.75],
+    solid: [[0, 0.6, 0.12, 1.42, 0.95], [0.3, 0.64, 2.28, 2.62, 0.8], [0.84, 1.18, 2.28, 2.62, 0.8], [1.16, 1.8, 3.02, 3.92, 0.45], [3.72, 4.02, 2.0, 3.0, 1.8], [3.62, 4.02, 3.1, 4.2, 0.7], [4.75, 5.0, 3.6, 4.2, 0.7]],
+    use: {sofa: [0.02, 0.87, 2.76, 4.56, 2.25, 3.4], table: [0, 1.22, 1.58, 2.1, 1.85, 1.95], radio: [3.76, 4.0, 2.1, 2.5, 3.0, 2.4], calendar: [3.6, 4.0, 4.54, 4.6, 3.1, 3.85], window: [5.04, 5.06, 0.7, 1.7, 4.62, 1.15]}}},
 }
 
 export const VENUE = {gap: 1.2, wall: 0.16, ceiling: 3.2, y: 0.16, door: 1.6, margin: 0.7} as const
@@ -80,10 +97,6 @@ export const VENUE = {gap: 1.2, wall: 0.16, ceiling: 3.2, y: 0.16, door: 1.6, ma
 // standing position, so neighbouring items sharing a desk still have distinct actions.
 type Setting = readonly [number, number, number, number]
 const settings: Partial<Record<VenueId, Record<string, Setting>>> = {
-  flat_luxury: {
-    sofa:[1.35,4.6,1.35,3.55], screen:[5.6,4.7,5.6,3.65], lamp:[.46,2.9,1.23,2.85],
-    window:[5.78,5.15,5.02,3.74], 'photo frame':[1.4,5.16,2.3,3.7]
-  },
   cafe: {
     table:[1.65,2.4,2.81,2.35], chair:[1.65,3.18,2.45,3.28],
     newspaper:[1.22,2.4,1.22,1.46], radio:[5.5,4.32,5.5,3.36],
@@ -123,10 +136,15 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
   const P = (u: number, vv: number) => ({x: x0 + u, z: frontZ + dir * vv})
   const R = (u0: number, u1: number, v0: number, v1: number): Rect => { const a = frontZ + dir * v0, b = frontZ + dir * v1; return {x0: x0 + u0, x1: x0 + u1, z0: Math.min(a, b), z1: Math.max(a, b)} }
   const inward = dir > 0 ? 0 : Math.PI
+  let balcony: Balcony | null = null
   for (const room of list) {
     const u0 = (W - room.w) / 2, open = OPEN.has(room.place) || OPEN.has(room.room)
     const rr: VenueRoom = {...R(u0, u0 + room.w, v, v + room.d), name: room.room, open, atmosphere: room.atmosphere, occupants: room.occupants}
     rooms.push(rr)
+    const home = FITTED[id]?.room === room.room ? FITTED[id]!.fit : null, at0 = u0, v0 = v
+    const Q = (a: number, b: number, c: number, d: number) => R(at0 + a, at0 + b, v0 + c, v0 + d)
+    if (home) { const w = room.w - home.deep, [a, b] = home.open, o = Q(w, w, a, b)
+      balcony = {at: rr.x0 + w, rail: rr.x1 - home.rail, open: {z0: o.z0, z1: o.z1}, walls: [Q(w - 0.07, w + 0.07, 0, a), Q(w - 0.07, w + 0.07, b, room.d), Q(room.w - home.rail, room.w, 0, room.d)]} }
     // the props round the room: along the back wall, then the two side walls, the front wall's corners; a door at the front
     const m = VENUE.margin, slots: {u: number; v: number; face: number}[] = []
     const n = room.props.length, back = Math.ceil(n / 3), side = Math.ceil((n - back) / 2)
@@ -140,7 +158,10 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
     for (let i = 0; i < side; i++) slots.push({u: u0 + m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / side, face: Math.PI / 2})
     for (let i = 0; i < n - back - side; i++) slots.push({u: u0 + room.w - m, v: v + 1.2 + ((room.d - 2.2) * (i + 0.5)) / Math.max(1, n - back - side), face: -Math.PI / 2})
     room.props.forEach((p, i) => {
-      const shape = shapeOf(p.object), setting = id==='flat_luxury' && room.room==='Living room' && p.object==='table' ? [5.36,2.1,5.36,1.14] as const : settings[id]?.[p.object.toLowerCase()]
+      const own = home?.use[p.object.toLowerCase()]
+      if (own) { const [a, b, c, d, su, sv] = own, stand = P(at0 + su, v0 + sv), shape = shapeOf(p.object), left = a < room.w / 2
+        things.push({...Q(a, b, c, d), id: p.id, shape, h: HEIGHT[shape], face: left ? Math.PI / 2 : -Math.PI / 2}); spots.push({id: p.id, object: p.object, purpose: p.purpose, room: room.room, shape, ...stand, r: 1.0}); return }
+      const shape = shapeOf(p.object), setting = settings[id]?.[p.object.toLowerCase()]
       const s = setting ? {u:u0+setting[0], v:v+setting[1], face:shape==='window'||shape==='wall'||shape==='clock' ? inward : inward+Math.PI} : shape === 'door' ? {u: W / 2, v: v + 0.25, face: inward} : slots[i]!
       const at = P(s.u, s.v), big = shape === 'table' || shape === 'counter' ? [1.4, 0.8] : shape === 'sofa' ? [1.8, 0.8] : shape === 'tall' ? [1.2, 0.45] : shape === 'bench' ? [1.6, 0.45] : shape === 'tree' || shape === 'fountain' ? [1.0, 1.0] : shape === 'goal' ? [2.0, 0.6] : [0.5, 0.5]
       // a box along the wall it stands against: long side along the wall
@@ -170,7 +191,9 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
   const cx = x0 + W / 2, ways: Rect[] = [{x0: cx - 0.7, x1: cx + 0.7, ...((a, b) => ({z0: Math.min(a, b), z1: Math.max(a, b)}))(frontZ - dir, frontZ + dir * 1.1)}]
   for (let i = 1; i < rooms.length; i++) { const a = rooms[i - 1]!, edge = dir > 0 ? a.z1 : a.z0; ways.push({x0: cx - 0.8, x1: cx + 0.8, z0: edge - 1.1, z1: edge + 1.1}) }
   const stood = things.filter(t => t.shape !== 'door' && t.shape !== 'wall' && t.shape !== 'window' && t.shape !== 'clock')
-  const dress = rooms.flatMap(r => dressRoom(`${id}/${r.name}`, r, dir, stood, spots, ways))
+  const fit = FITTED[id]?.fit, r0 = rooms[0], fitted: (Rect & {h: number})[] = fit && r0 ? [...fit.solid.map(([a, b, c, d, h]) => ({x0: r0.x0 + a, x1: r0.x0 + b, z0: Math.min(frontZ + dir * c, frontZ + dir * d), z1: Math.max(frontZ + dir * c, frontZ + dir * d), h})), ...(balcony as Balcony | null)!.walls.map((q, i) => ({...q, h: i < 2 ? 2.4 : 1.05}))] : []
+  if (balcony) { const b = balcony as Balcony; ways.push({x0: b.at - 0.7, x1: b.at + 0.7, z0: b.open.z0, z1: b.open.z1}) }
+  const dress = rooms.flatMap(r => dressRoom(`${id}/${r.name}`, r, dir, [...stood, ...fitted], spots, ways))
   // each stands by something of the room, off the ways, off every spot he uses and off each other: three in a heap in the
   // middle hid the whole room from the lens (frames of 23.12.2026)
   const solid: Rect[] = [...stood, ...dress.flatMap(q => q.rect ? [q.rect] : [])]
@@ -190,11 +213,11 @@ export function venuePlan(id: VenueId, x0: number, frontZ: number, dir: 1 | -1):
       here.push(best); people.push({...best, face: Math.atan2(mx - best.x, mz - best.z)})
     }
   })
-  return {id, lot, frontZ, door, dir, rooms, floor, dress, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y}
+  return {id, lot, frontZ, door, dir, rooms, floor, dress, things: things.filter(t => t.shape !== 'door'), spots, people, ceiling: VENUE.ceiling, y: VENUE.y, balcony, fitted}
 }
 
 const inside = (q: Rect, x: number, z: number) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1
-export const solidThings = (p: VenuePlan): (Rect & {h: number})[] => [...p.things.filter(t => SOLID.has(t.shape)), ...p.dress.flatMap(q => (q.rect ? [{...q.rect, h: q.h ?? 0.8}] : []))]
+export const solidThings = (p: VenuePlan): (Rect & {h: number})[] => [...p.fitted, ...p.things.filter(t => SOLID.has(t.shape)), ...p.dress.flatMap(q => (q.rect ? [{...q.rect, h: q.h ?? 0.8}] : []))]
 /** a place's front is a wall, and so are its two corners, and he goes in and out by its door (the real cities draw a front and
  *  leave the ground under it open): where he is held beside the door, on whichever side of the wall he is, or null */
 /** from the street he is held farther out than from the room: the painted wall stands 17 cm before the line, and with his back against it the lens looked from inside the house (review, 25.12.2026) */

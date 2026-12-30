@@ -47,8 +47,8 @@
    "phone": "/life/pets/dubel-m.glb",
    "far": "/life/pets/dubel-lod1.glb",
    "farPhone": "/life/pets/dubel-lod1-m.glb",
-   "kb": 578,
-   "phoneKb": 618,
+   "kb": 577,
+   "phoneKb": 616,
    "tris": 20000,
    "farTris": 4000,
    "draws": 1,
@@ -755,6 +755,8 @@
     "lib/life/rush-render/figure.ts",
     "lib/life/rush-render/human/holds.ts",
     "lib/life/rush-render/human/human.ts",
+    "lib/life/rush-render/look/flatArt.ts",
+    "lib/life/rush-render/look/ownFlat.ts",
     "lib/life/rush-render/stage.ts"
    ]
   },
@@ -2247,10 +2249,12 @@
     "lib/life/rush-render/birth.ts",
     "lib/life/rush-render/flat.ts",
     "lib/life/rush-render/life.ts",
+    "lib/life/rush-render/look/flatArt.ts",
     "lib/life/rush-render/look/hallBowl.ts",
     "lib/life/rush-render/look/home.ts",
     "lib/life/rush-render/look/homeDetail.ts",
     "lib/life/rush-render/look/homeStory.ts",
+    "lib/life/rush-render/look/ownFlat.ts",
     "lib/life/rush-render/look/shop.ts",
     "lib/life/rush-render/look/shopGoods.ts",
     "lib/life/rush-render/look/venue.ts",
@@ -6664,7 +6668,9 @@
     "lib/life/hood/paper/engine.ts",
     "lib/life/hood/paper/films.ts",
     "lib/life/hood/places/venueDress.ts",
-    "lib/life/rush-render/look/homeStory.ts"
+    "lib/life/rush-render/look/flatArt.ts",
+    "lib/life/rush-render/look/homeStory.ts",
+    "lib/life/rush-render/look/ownFlat.ts"
    ]
   },
   {
@@ -6702,6 +6708,7 @@
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
     "lib/life/hood/era.ts",
+    "lib/life/hood/places/venueDress.ts",
     "lib/life/hood/speech/where.ts",
     "lib/life/hood/story/childhood.ts",
     "lib/life/hood/story/drama/worker-talks.gen.ts",
@@ -8493,9 +8500,7 @@
     1.19
    ],
    "source": "https://polyhaven.com/a/mid_century_lounge_chair",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/low-table",
@@ -8714,9 +8719,7 @@
     0.99
    ],
    "source": "https://polyhaven.com/a/modern_arm_chair_01",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/modern-coffee-table",
@@ -8745,9 +8748,7 @@
     1.2
    ],
    "source": "https://polyhaven.com/a/modern_coffee_table_01",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/monobloc",
@@ -9077,7 +9078,6 @@
    ],
    "source": "https://polyhaven.com/a/planter_box_01",
    "usedIn": [
-    "lib/life/hood/places/venueDress.ts",
     "lib/life/rush-render/acts/patch.ts"
    ]
   },
@@ -9465,9 +9465,7 @@
     0.26
    ],
    "source": "https://polyhaven.com/a/Shelf_01",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/shutter-door",
@@ -10303,9 +10301,7 @@
     0.22
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_02",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/vase-tall",
@@ -10333,9 +10329,7 @@
     0.11
    ],
    "source": "https://polyhaven.com/a/ceramic_vase_03",
-   "usedIn": [
-    "lib/life/hood/places/venueDress.ts"
-   ]
+   "usedIn": []
   },
   {
    "id": "props/vitrine",

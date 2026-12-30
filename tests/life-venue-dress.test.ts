@@ -6,7 +6,9 @@ import {PROPS} from '@/lib/life/rush-render/look/props'
 const indoor = ALL_ROOMS.filter(r => (VENUES as readonly string[]).includes(r.place) && r.place !== 'park' && r.room !== 'Training pitch')
 it('LIFE · every indoor room of the neighbourhood is lived in, with pieces that exist', () => {
   for (const r of indoor) {
-    const list = VENUE_DRESS[`${r.place}/${r.room}`]; expect(list?.length, `${r.place}/${r.room}`).toBeGreaterThan(4)
+    // (a flat furnished as a home stands its own pieces, by the plan: places/venue.ts FITTED)
+    const own = venuePlan(r.place as (typeof VENUES)[number], 0, 0, 1), fitted = own.balcony && own.rooms[0]!.name === r.room ? own.fitted.length : 0
+    const list = VENUE_DRESS[`${r.place}/${r.room}`]; expect((list?.length ?? 0) + fitted, `${r.place}/${r.room}`).toBeGreaterThan(4)
     for (const q of list!) { expect(PROPS as readonly string[], q.prop).toContain(q.prop); expect(existsSync(`public/life/props/${q.prop}.glb`)).toBe(true)
       expect(q.u >= 0 && q.u <= r.w && q.v >= 0 && q.v <= r.d, `${r.place}/${r.room} ${q.prop} ${q.u},${q.v}`).toBe(true) }
   }
@@ -37,5 +39,12 @@ it('LIFE · the room\'s people stand by its walls and things: none in the way in
       expect(p.spots.some(s => Math.hypot(s.x - q.x, s.z - q.z) < 0.55), `${id}${dir} on a spot`).toBe(false)
       for (const o of p.people.slice(i + 1)) expect(Math.hypot(o.x - q.x, o.z - q.z), `${id}${dir} heap`).toBeGreaterThan(0.9)
     })
+  }
+})
+it('LIFE · the two furnished flats have a balcony he can step out on and cannot fall from, on either side of a street', () => {
+  for (const id of ['flat_luxury', 'flat_average'] as const) for (const dir of [1, -1] as const) {
+    const p = venuePlan(id, 0, 0, dir), b = p.balcony!, r = p.rooms[0]!, solid = solidThings(p), z = (b.open.z0 + b.open.z1) / 2, in_ = (x: number, zz: number, R = 0.22) => solid.some(q => x > q.x0 - R && x < q.x1 + R && zz > q.z0 - R && zz < q.z1 + R)
+    for (let x = b.at - 0.6; x <= b.at + 0.4; x += 0.05) expect(in_(x, z), `${id} ${dir}: the way out at ${x.toFixed(2)}`).toBe(false)
+    for (let q = r.z0; q <= r.z1; q += 0.1) expect(solid.some(w => b.rail + 0.05 > w.x0 - 0.22 && b.rail + 0.05 < w.x1 + 0.22 && q >= w.z0 - 0.22 && q <= w.z1 + 0.22), `${id} ${dir}: the rail at ${q.toFixed(1)}`).toBe(true)
   }
 })

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-type Point = {x:number; z:number}
+type Point = {x:number; z:number; /** the lens says how high it is; a survey without one does not */ y?:number}
 export type CutRoom = (inside:boolean, instant?:boolean, eye?:Point, player?:Point)=>void
 
 /** Keep the enclosing walls. Lower only the planes between the camera and the player.
