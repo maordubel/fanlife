@@ -7,6 +7,8 @@
 import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
+import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
+import {createHartov, type Hartov} from './hartov'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -47,8 +49,8 @@ import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} fro
 import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
-import {addSolids, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
-import {kerbDraws, streetTrees} from '@/lib/life/hood/district/streetTrees'
+import {addSolids, type Solid, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {kerbDraws, streetTrees, hatehiyaRow, HATEHIYA_ROW, trunkSolids} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
@@ -224,7 +226,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the family's car has its place by the door before anything else is laid
   { const door = LAID && x.door ? doorBay(d, WALLS, x.door) : null; if (door) LAID!.add({...door, hl: door.hl + 0.5})
     // a tree was there before the bench: nothing is set down on a trunk (seen in Athens: a trunk up through a café table)
-    if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
+    if (LAID) for (const t of streetTrees(d, x.lots, x.town)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18})
+    if (LAID) for (const t of hatehiyaRow(d)) LAID.add({x: t.x, z: t.z, ry: 0, hw: 0.18, hl: 0.18}) }
   // the city's own surfaces (Poly Haven, CC0; scripts/life/city/textures.py): `metres` is how much ground one tile covers
   const loader = new THREE.TextureLoader()
   // THE WORKER's own ground plates (`public/life/art/*--tile.webp`, catalogue class `tlv`: Tel Aviv only, rule life-worker-art)
@@ -348,6 +351,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const localCity=d.club==='panathinaikos'||d.club==='hapoel-tel-aviv'
   // the houses of the two towns wear Blender's city kit (look/cityKit.ts): fronts with depth beside him, their own picture down
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
+  /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
+  const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures}) : null
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -406,6 +411,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       let run = 0; const fronts: FrontWall[] = [], dressed = !!cityKit && b.kind !== 'civic'
       for (let i = 0; i < p.length; i++) {
         const a = p[i]!, e = p[(i + 1) % p.length]!, L = Math.hypot(e.x - a.x, e.z - a.z); if (L < 0.05) continue
+        if (court && b.id === WORKS.building && courtDraws(court, a, e)) { run += L; continue }
         if (dressed && fitsKit({L, h})) {
           const mx = (a.x + e.x) / 2, mz = (a.z + e.z) / 2, turn = inside(p, {x: mx + (e.z - a.z) / L * 0.4, z: mz - (e.x - a.x) / L * 0.4}) ? -1 : 1, nx = (e.z - a.z) / L * turn, nz = -(e.x - a.x) / L * turn
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
@@ -625,10 +631,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
-  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); cityKit?.update(eye) }
+  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); hartov?.update(eye); cityKit?.update(eye) }
   // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
   if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
+  if (hartov) { const was = setEvening, h = hartov; h.setEvening(x.night ? 1 : 0); setEvening = lit => { was?.(lit); h.setEvening(lit) } }
   return {courtTrees: !!(x.pieces && x.groves), fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on
     if (matchdayG?.userData.overGate) { gatePlate ??= G.parent?.getObjectByName('gate-plate'); if (gatePlate) gatePlate.visible = !on } }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}
 }
@@ -649,9 +656,11 @@ const BODY_R = 0.26
 /** what already stands on the pilots' street while it is laid (hood/district/clear.ts); null: another club's, as it was */
 let LAID: Laid | null = null, WALLS: {p: V[]}[] = []
 const EARLY: ReadonlySet<ThingUse> = new Set(['bench', 'stop', 'cafe', 'tavli', 'cat', 'payphone', 'garage'])
-let SOLIDS: {x: number; z: number; r: number}[] | null = null
+let SOLIDS: Solid[] | null = null
 /** single-part street things that never stand on the asphalt (checked against the district being dressed) */
 const KERBSIDE = new Set(['district-bin', 'district-bench', 'district-poster-pillar', 'district-promenade-totem'])
+/** the year it is in the story, for what changes while he grows up in the one street */
+const yearOf = (x: Pick<DistrictCtx, 'year' | 'yearNow'>) => x.yearNow?.() ?? x.year ?? 2026
 let DISTRICT: District | null = null
 /** the real cars and things of the district being dressed (one is dressed at a time) */
 let FLEET: Fleet, THINGS: StreetThings
@@ -659,7 +668,7 @@ let FLEET: Fleet, THINGS: StreetThings
 const byPlace = (q: V, k = 0) => Math.abs(Math.sin(q.x * 12.9898 + q.z * 78.233 + k * 37.719) * 43758.5453) % 1
 const BB = new THREE.Box3(), UNIT_BOX = new THREE.BoxGeometry(1, 1, 1)
 /** an instance's footprint as a row of circles along its longer side (a bench, a parked car, a wall to sit on) */
-function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
+function solidsOf(g: THREE.BufferGeometry, list: Put[], live?: () => boolean) {
   if (!SOLIDS) return
   if (!g.boundingBox) g.computeBoundingBox()
   BB.copy(g.boundingBox!)
@@ -671,7 +680,7 @@ function solidsOf(g: THREE.BufferGeometry, list: Put[]) {
     const along = hx >= hz ? 'x' : 'z', long = Math.max(hx, hz), r = Math.min(hx, hz), n = Math.max(1, Math.ceil((long - r) / Math.max(0.2, r)) + 1)
     for (let k = 0; k < n; k++) {
       const u = n === 1 ? 0 : -(long - r) + 2 * (long - r) * k / (n - 1), lx = cx + (along === 'x' ? u : 0), lz = cz + (along === 'z' ? u : 0)
-      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R})
+      SOLIDS.push({x: p.x + lx * c + lz * s, z: p.z - lx * s + lz * c, r: r + BODY_R, live})
     }
   }
 }
@@ -910,11 +919,13 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   for (let k = kerbDraws(d, x.town); k > 0; k--) rnd()
   // the neighbourhood court's own (places/court.ts): the same Blender trees, on its lot; without the kit look/court.ts draws them
   if (x.pieces && x.groves) x.pieces(x.groves.map(t => ({m: t.palm ? 'tree_palm' : 'tree_young', x: t.x, y: 0, z: t.z, ry: t.x * 6.28, sx: t.k ?? (t.palm ? 0.72 : 0.8), sy: t.k ?? (t.palm ? 0.72 : 0.8), wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0})))
-  for (const t of streetTrees(d, x.lots, x.town)) {
+  // (the row before the works opposite the ground is planted when he is grown: drawn and solid from its own year, its places kept free before)
+  const planted = () => yearOf(x) >= HATEHIYA_ROW.from, row = x.pieces || planted() ? hatehiyaRow(d) : [], young = new Set(row); SOLIDS?.push(...trunkSolids(row).map(t => ({...t, live: planted})))
+  for (const t of [...streetTrees(d, x.lots, x.town), ...row]) {
     // Blender's trees where the kit stands: a forked trunk and a crown of leaves, not a ball (scripts/life/blender/city/geo.py)
     if (x.pieces) {
       const m = t.kind === 'palm' ? 'tree_palm' : t.kind === 'orange' ? 'tree_young' : t.k < 0.8 ? 'tree_young' : 'tree_ficus', s = t.kind === 'palm' ? t.k / 9 : t.kind === 'orange' ? 0.95 : Math.min(1.15, 0.86 * t.k)
-      x.pieces([{m, x: t.x, y: 0, z: t.z, ry: (t.u ?? t.x) * 6.28, sx: s, sy: s, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}])
+      x.pieces([{when: young.has(t) ? planted : undefined, m, x: t.x, y: 0, z: t.z, ry: (t.u ?? t.x) * 6.28, sx: s, sy: s, wall: '#ffffff', paint: '#ffffff', wear: 0, u: 0, v: 0, lit: 0}])
       if (t.kind === 'orange') white.push({x: t.x, y: 0.5, z: t.z, sx: 1, sy: 1, sz: 1}); if (t.pole) greenPoles.push({x: t.pole.x, y: 3.2, z: t.pole.z}); continue
     }
     if (t.kind === 'palm') palm(t.x, t.z, t.k)
@@ -2161,6 +2172,19 @@ function overhead(x: DistrictCtx, G: THREE.Group, d: District, inWay: (q: V, r: 
     void THINGS.stand('bicycle', list.filter(p => p.use === 'school').flatMap(p => [-0.75, 0.15, 0.6].map(u => ({x: p.x + Math.cos(p.ry) * u + Math.sin(p.ry) * 0.35, z: p.z - Math.sin(p.ry) * u + Math.cos(p.ry) * 0.35, ry: p.ry + 0.06 * u}))))
     for (const use of new Set(list.map(p => p.use))) void THINGS.stand(use, list.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
   }
+  // the garages round the ground (hatehiya.ts): their tyres, crates and skips by the wall, and the oil before their shutters
+  const kit = worksKit(d, q => !!roadAt(d, q.x, q.z, 0)), stood = kit.things.filter(p => { const f = {x: p.x, z: p.z, ry: p.ry, hw: p.w / 2, hl: p.d / 2}
+    if (!free(p, 0.3) || phones.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 1.4) || (LAID && LAID.taken(f, -0.04)) || inWall(WALLS, f, -0.04)) return false
+    LAID?.add(f); return true })
+  if (stood.length) {
+    solidsOf(UNIT_BOX, stood.map(p => ({x: p.x, y: 0.5, z: p.z, ry: p.ry, sx: p.w, sz: p.d})))
+    for (const use of ['tyres', 'crates', 'dumpster'] as const) void THINGS.stand(use, stood.filter(p => p.use === use).map(p => ({x: p.x, z: p.z, ry: p.ry})))
+  }
+  if (kit.stains.length) {
+    const spot = canvas(128, 128, ctx => { for (let i = 0; i < 26; i++) { const a = byPlace({x: i, z: 3}) * 6.28, o = byPlace({x: i, z: 5}) ** 1.4 * 38, r = 5 + 20 * byPlace({x: i, z: 9}) * (1 - o / 60), g = ctx.createRadialGradient(64 + Math.cos(a) * o, 64 + Math.sin(a) * o, 0, 64 + Math.cos(a) * o, 64 + Math.sin(a) * o, r); g.addColorStop(0, 'rgba(255,255,255,.42)'); g.addColorStop(0.7, 'rgba(255,255,255,.26)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128) } }, x.keep)
+    const oil = x.keep(new THREE.MeshStandardMaterial({map: spot, color: '#1d1a18', roughness: 0.42, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8}))
+    batch(G, x.keep, new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), oil, kit.stains.map(p => ({x: p.x, y: 0.035, z: p.z, ry: p.ry, sx: p.r, sz: p.r * 0.8})), false, 'district-oil')
+  }
 }
 /** the paints of the street's cars, by era (before 1995: the older palette) */
 export const carPaints = (old: boolean) => old ? ['#e8e2d2', '#8a2f26', '#2f4a6a', '#c9b48a', '#4d5a3c', '#a9a59b', '#5a4636'] : ['#d9d9d6', '#2a2c30', '#8a8f99', '#3a4a6a', '#9a2c2c', '#e8e6e0']
@@ -2257,6 +2281,15 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
       cabins.push({x: p.x - Math.sin(ry) * 0.15, y: 1.22, z: p.z - Math.cos(ry) * 0.15, ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
       for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: p.x + Math.cos(ry) * wx + Math.sin(ry) * wz, y: 0.32, z: p.z - Math.sin(ry) * wx + Math.cos(ry) * wz, ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
     }
+  }
+  // the court on HaTehiya (hatehiya.ts): its posts and tubs are solid, and two of its people's cars stand in it
+  const court = worksCourt(d), inside = court ? courtKit(court) : null
+  if (court && inside) for (const [list, live] of [[inside.solids, undefined], [inside.later, () => yearOf(x) >= WORKS.board]] as const) solidsOf(UNIT_BOX, list.map(q => ({x: q.x, y: 0.5, z: q.z, ry: Math.atan2(court.wall.nx, court.wall.nz), sx: q.w, sz: q.l})), live)
+  for (const q of inside?.cars ?? []) {
+    const len = old ? 4.1 : 4.4, foot = {x: q.x, z: q.z, ry: q.ry, hw: 0.98, hl: 2.32}; if (inWall(WALLS, foot, 0.05) || LAID?.taken(foot, 0.05)) continue
+    LAID?.add(foot); bodies[Math.floor(byPlace(q) * paints.length)]!.push({x: q.x, y: 0.62, z: q.z, ry: q.ry, sx: 1.72, sy: 0.62, sz: len})
+    cabins.push({x: q.x - Math.sin(q.ry) * 0.15, y: 1.22, z: q.z - Math.cos(q.ry) * 0.15, ry: q.ry, sx: 1.55, sy: 0.55, sz: len * 0.52})
+    for (const [wx, wz] of [[-0.82, -1.35], [0.82, -1.35], [-0.82, 1.35], [0.82, 1.35]] as const) wheels.push({x: q.x + Math.cos(q.ry) * wx + Math.sin(q.ry) * wz, y: 0.32, z: q.z - Math.sin(q.ry) * wx + Math.cos(q.ry) * wz, ry: q.ry, rz: Math.PI / 2, sx: 0.32, sy: 0.22, sz: 0.32})
   }
   // a kiosk at the corner nearest each crossing with lights (the periptero is Athens' own)
   for (const sg of [] as V[]) { if (rnd() < 0.5) continue; const ox = (rnd() < 0.5 ? -1 : 1) * 6, oz = (rnd() < 0.5 ? -1 : 1) * 6; kiosks.push({x: sg.x + ox, y: 1.25, z: sg.z + oz, sx: 1.8, sy: 2.5, sz: 1.5}); kroof.push({x: sg.x + ox, y: 2.6, z: sg.z + oz, sx: 2.6, sy: 0.12, sz: 2.2}) }

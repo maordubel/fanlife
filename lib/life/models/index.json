@@ -584,7 +584,8 @@
    "source": "own work, built in Blender in this repository",
    "usedIn": [
     "lib/life/rush-render/acts/arena.ts",
-    "lib/life/rush-render/acts/set.ts"
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/hartov.ts"
    ]
   },
   {
@@ -2173,6 +2174,7 @@
     "lib/life/rush-render/life.ts",
     "lib/life/rush-render/look/balls.ts",
     "lib/life/rush-render/look/district.ts",
+    "lib/life/rush-render/look/hartov.ts",
     "lib/life/rush-render/look/venue.ts",
     "lib/life/rush-render/stage.ts"
    ]
@@ -11046,6 +11048,58 @@
    ]
   },
   {
+   "id": "city/hartov/court",
+   "kind": "street",
+   "tags": [
+    "workshop",
+    "factory",
+    "court",
+    "gallery",
+    "railing",
+    "passage",
+    "parking",
+    "entrance",
+    "door",
+    "sign",
+    "office"
+   ],
+   "use": "HaTehiya 14 and Har-Tov, opposite Bloomfield",
+   "from": null,
+   "to": null,
+   "town": "tlv",
+   "club": "hapoel-tel-aviv",
+   "file": "/life/city/hartov/court.glb",
+   "phone": null,
+   "far": null,
+   "kb": 589,
+   "phoneKb": null,
+   "tris": 10554,
+   "farTris": null,
+   "draws": 7,
+   "size": [
+    14.66,
+    10.6,
+    17.12
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "components/clubs/life/hood/HoodHost.tsx",
+    "components/clubs/life/hood/paper/drawn.tsx",
+    "lib/life/hood/castBook.ts",
+    "lib/life/hood/closet.ts",
+    "lib/life/hood/level.ts",
+    "lib/life/hood/map/atlas.ts",
+    "lib/life/hood/paper/films.ts",
+    "lib/life/hood/places/hall.ts",
+    "lib/life/hood/scenes.ts",
+    "lib/life/hood/streetPeople.ts",
+    "lib/life/rush-render/acts/arena.ts",
+    "lib/life/rush-render/acts/set.ts",
+    "lib/life/rush-render/look/hartov.ts",
+    "lib/life/wardrobe/types.ts"
+   ]
+  },
+  {
    "id": "city/kit/kit",
    "kind": "street",
    "tags": [
@@ -12019,6 +12073,7 @@
    "usedIn": [
     "lib/life/hood/acts3d/sneak.ts",
     "lib/life/hood/acts3d/types.ts",
+    "lib/life/hood/district/hatehiya.ts",
     "lib/life/rush-render/acts/ultras.ts",
     "lib/life/rush-render/look/district.ts",
     "lib/life/rush-render/look/things.ts"

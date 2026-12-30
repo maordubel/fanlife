@@ -12,6 +12,7 @@
  */
 import {approach, carriageway} from './carriageway'
 import {kerbside, onRoad} from './footprints'
+import {beforeWorks, worksWall} from './hatehiya'
 import {districtGates, GROUND_SIDES} from './standGates'
 import type {District} from './build'
 import type {Rect} from '@/lib/life/rush/level'
@@ -137,6 +138,14 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
   if (!byKey) { byKey = new Map(); made.set(d, byKey) }
   byKey.set(key, out)
   return out
+}
+/** the row before the long works on HaTehiya (rule life-hartov-front): the city's air photograph of 2023 shows a row of round crowns
+ *  along its pavement, the one of 2014 a bare pavement. Read off the picture as shares of the wall from its east end; the
+ *  canopy survey this plan was made with does not hold them. From the year the square opposite was laid. Pure */
+export const HATEHIYA_ROW = {from: 2019, off: 2.0, r: 2.6, at: [0.11, 0.19, 0.27, 0.36, 0.44, 0.56, 0.64, 0.9, 0.95]} as const
+export function hatehiyaRow(d: District): StreetTree[] {
+  const w = worksWall(d); if (!w) return []
+  return HATEHIYA_ROW.at.map((t, i) => ({...beforeWorks(w, t * w.L, HATEHIYA_ROW.off), kind: 'tree' as const, k: 0.82 + 0.1 * hash(i, 14, 1), r: HATEHIYA_ROW.r, u: hash(i, 14, 2)})).filter(q => !onRoad(d, q.x, q.z))
 }
 /** each trunk as a solid circle, a body's width added (for footprints.addSolids) */
 export const trunkSolids = (trees: readonly StreetTree[]) => trees.map(t => ({x: t.x, z: t.z, r: TRUNK_R[t.kind] + BODY_R}))

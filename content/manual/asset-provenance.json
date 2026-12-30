@@ -2558,7 +2558,7 @@
       "folder": "public/life/film",
       "match": [
         "manifest.json",
-    "baby.glb",
+        "baby.glb",
         "crib.glb"
       ],
       "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -4289,6 +4289,36 @@
       ],
       "confidence": 2,
       "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
+    },
+    {
+      "key": "life-hartov",
+      "kind": "backdrop",
+      "origin": "maor-upload",
+      "folder": "public/life/city",
+      "match": [
+        "hartov/court.webp",
+        "hartov/court-m.webp",
+        "hartov/street.webp",
+        "hartov/street-m.webp",
+        "hartov/office.webp",
+        "hartov/office-m.webp",
+        "hartov/cutout.webp",
+        "hartov/cutout-m.webp",
+        "hartov/sign-old.webp",
+        "hartov/sign-old-m.webp",
+        "hartov/sign-new.webp",
+        "hartov/sign-new-m.webp",
+        "hartov/court.glb"
+      ],
+      "sourceUrl": "https://dubelteam.wixsite.com/har-tov-eng",
+      "sourceTitle": "Built in Blender (scripts/life/blender/hartov) after photographs of the building the owner gave; the old board is off Har-Tov's own site, the new one is set in the house's own type",
+      "treatment": [
+        "crop",
+        "grade",
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "התחייה 14: חזית הרחוב, החצר הפנימית וכניסת המפעל, נבנו בבלנדר לפי תמונות שמסר הבעלים. השלט הישן נלקח מאתר המפעל, החדש נכתב מחדש; שמות של חברות אחרות הושמטו."
     }
   ]
 }

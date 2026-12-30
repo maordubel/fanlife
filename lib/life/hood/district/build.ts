@@ -34,7 +34,14 @@ export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'f
 /** does the building stand in the story's year? Elsewhere in the city a low block stays before its year (its street would have a hole); in a precinct the hole is the truth */
 export const standsIn = (b: Pick<DBuilding, 'y' | 'to' | 'h' | 'real'>, year: number) => b.real ? (!b.y || b.y <= year) && (!b.to || year <= b.to) : !b.y || b.y <= year || b.h < 21
 /** streets drawn exactly as they stood: every footprint where it is and as long as it is, none made up (OSM metres; `ring`: the ground's own way round, already in the game's metres) */
-export type Precinct = {at: V; reach: number; raised: Record<string, number>; leave: readonly number[]; ring: V[]; ringWalk: number
+/** opens a court into a footprint from its longest wall: it starts `from` metres along that wall (from its small-x end), `wide` along it, `deep` in */
+export function openCourt(p: readonly V[], o: {from: number; wide: number; deep: number}): V[] {
+  let k = 0, L = 0; p.forEach((a, i) => { const e = p[(i + 1) % p.length]!, l = Math.hypot(e.x - a.x, e.z - a.z); if (l > L) { L = l; k = i } })
+  const a = p[k]!, e = p[(k + 1) % p.length]!, back = a.x > e.x, tx = (e.x - a.x) / L, tz = (e.z - a.z) / L, s = inPoly([...p], {x: (a.x + e.x) / 2 - tz, z: (a.z + e.z) / 2 + tx}) ? 1 : -1
+  const at = (t: number, y: number): V => ({x: Math.round((a.x + tx * t - tz * s * y) * 10) / 10, z: Math.round((a.z + tz * t + tx * s * y) * 10) / 10}), t0 = back ? L - o.from - o.wide : o.from, t1 = t0 + o.wide
+  return [...p.slice(0, k + 1), at(t0, 0), at(t0, o.deep), at(t1, o.deep), at(t1, 0), ...p.slice(k + 1)]
+}
+export type Precinct = {/** courts a footprint does not show: the building's id, and the opening (metres of the plan) */ courts?: Record<string, {from: number; wide: number; deep: number}>; at: V; reach: number; raised: Record<string, number>; leave: readonly number[]; ring: V[]; ringWalk: number
   /** workshops the register does not call so */ works: readonly number[]; /** the crowns the photograph shows (radius in real metres) */ trees: DTree[]; /** its garden's paths, `w` real metres wide (one point: a round place) */ paths: {w: number; p: V[]}[]
   traced: {id: number; p: V[]; floors: number; h: number; to?: number; roof?: 'tile' | 'sheet' | 'flat'}[]}
 /** a real tree crown (the city's canopy survey): its middle and radius, metres */
@@ -243,7 +250,8 @@ export function buildDistrict({osm, home, ground, route: way, marks: marksIn, sq
         if (precinct!.leave.includes(g.id)) continue
         const q = setBack(p), f = Math.max(1, g.floors || Math.min(2, Math.round((g.h ?? 4) / 6))); if (!sits(q)) continue
         const y = precinct!.raised[String(g.id)] ?? (g.year && g.year > 1800 ? g.year : undefined)
-        exact.push({id: g.id, p: q, levels: f, h: Math.round((f > 5 && g.h ? g.h : f * 3.2 + (f === 1 ? 1.4 : 0.9)) * 10) / 10, kind: precinct!.works.includes(g.id) || f === 1 && Math.abs(areaOf(q)) > 60 ? 'industrial' : 'flat', src: 'gis', hm: 'floors', real: true, ...(y ? {y} : {})}); continue
+        const court = precinct!.courts?.[String(g.id)]
+        exact.push({id: g.id, p: court ? openCourt(q, court) : q, levels: f, h: Math.round((f > 5 && g.h ? g.h : f * 3.2 + (f === 1 ? 1.4 : 0.9)) * 10) / 10, kind: precinct!.works.includes(g.id) || f === 1 && Math.abs(areaOf(q)) > 60 ? 'industrial' : 'flat', src: 'gis', hm: 'floors', real: true, ...(y ? {y} : {})}); continue
       }
       p = shrink(p)
       // a surveyed height far past its floors (a spire, a mast, a survey slip) is drawn to its floors

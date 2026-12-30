@@ -8,7 +8,7 @@ import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import {centred} from '@/lib/life/hood/district/level'
 import {decodeWide, vdec, type WideRaw} from '@/lib/life/hood/district/wide'
-import {standWide, WIDE_TONES, WIDE_TRIS} from '@/lib/life/rush-render/look/wideCity'
+import {wideHeight, standWide, WIDE_TONES, WIDE_TRIS} from '@/lib/life/rush-render/look/wideCity'
 
 const CLUBS = ['hapoel-tel-aviv', 'panathinaikos']
 const read = <T,>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T
@@ -63,6 +63,9 @@ describe('LIFE full city (Overture, 19.12.2026)', () => {
         for (const m of r.meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose() }
       }
     })
+  })
+  it('a shed nobody measured is one storey, not a tower', () => {
+    expect(wideHeight(12, 9.6)).toBe(3); expect(wideHeight(12, -16)).toBe(3); expect(wideHeight(12, 180)).toBe(12); expect(wideHeight(40, 20)).toBe(40); expect(wideHeight(2, 90)).toBe(3)
   })
   it('the walls are greys and whites, never yellow', () => {
     for (const hex of Object.values(WIDE_TONES).flat()) {

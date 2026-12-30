@@ -13,7 +13,7 @@ const BASE = /^(?:t_|g_|s_|r_|a_(?!tent|ret))/, BASE2 = new Set(['t_bal2', 't_ro
 export const sheetOf = (p: Put): {u: number; v: number} => (p.cell ? {u: p.u - (p.cell[0] + (BASE2.has(p.m) ? 1 : 0.5)) * BAY, v: p.v - p.cell[1] * STOREY} : {u: p.u, v: p.v})
 
 /** a placed piece: `m` its name in the kit, standing at x, y, z, facing `ry` (its +z), stretched sx along the wall and sy up */
-export type Put = {m: string; x: number; y: number; z: number; ry: number; sx: number; sy: number; flip?: boolean
+export type Put = {/** a loose piece that comes to the street later in his life: laid only once it is there */ when?: () => boolean; m: string; x: number; y: number; z: number; ry: number; sx: number; sy: number; flip?: boolean
   /** the plaster's colour, the paint of its shutters, doors and frames */ wall: string; paint: string
   /** how much of the plaster has gone, 0–1 */ wear: number
   /** metres along the front and up it, so the plaster runs on from bay to bay */ u: number; v: number
@@ -92,8 +92,8 @@ export type Composed = {plan?: string; ground?: readonly string[]; wall?: string
  *  small windows, bars, a shutter and the bare wall between them, its upper floors a row of wide windows; grey and tired plaster */
 export function workshopFront(id: number, L: number, h: number, street: boolean): Composed {
   const n = baysOf(L), fl = storeysOf(h), way = Math.floor(dice(id, 21) * n)
-  const ground = Array.from({length: n}, (_, b) => { const r = dice(id, 40 + b * 3); return street ? b === way && n > 1 ? 'g_door2' : r < 0.58 ? 'g_shutter' : r < 0.78 ? 'g_home' : r < 0.9 ? 't_blank' : 'g_bars' : r < 0.36 ? 't_blank' : r < 0.62 ? 't_small' : r < 0.8 ? 'g_bars' : r < 0.93 ? 'g_shutter' : 'g_door2' })
-  return {ground, ...(fl > 1 ? {plan: Array.from({length: n}, (_, b) => b % 9 === way % 9 ? 'S' : 'K').join('')} : {}), wall: pick(['#d9d4c8', '#cfccc2', '#e0d6c0', '#d3cfc9', '#dccbb2'], Math.floor(id / 8), 22), paint: pick(['#5d7280', '#6b6f6c', '#7d4a38', '#4f6b5c', '#8a8d88'], Math.floor(id / 8), 23), wear: 0.45 + 0.2 * dice(id, 24)}
+  const ground = Array.from({length: n}, (_, b) => { const r = dice(id, 40 + b * 3); return street ? b === way && n > 1 ? 'g_door2' : r < 0.72 ? 'g_shutter' : r < 0.84 ? 'g_bars' : 't_blank' : r < 0.36 ? 't_blank' : r < 0.62 ? 't_small' : r < 0.8 ? 'g_bars' : r < 0.93 ? 'g_shutter' : 'g_door2' })
+  return {ground, ...(fl > 1 ? {plan: Array.from({length: n}, (_, b) => b % 9 === way % 9 ? 'S' : 'K').join('')} : {}), wall: pick(['#c4beb0', '#b9b6ac', '#cbbfa6', '#bdbab4', '#c6b59c'], Math.floor(id / 8), 22), paint: pick(['#5d7280', '#6b6f6c', '#7d4a38', '#4f6b5c', '#8a8d88'], Math.floor(id / 8), 23), wear: 0.62 + 0.24 * dice(id, 24)}
 }
 
 export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number; manner?: Manner} & Composed): Put[] {

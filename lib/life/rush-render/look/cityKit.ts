@@ -363,7 +363,7 @@ export function createCityKit(x: {parent: THREE.Object3D; lite: boolean; town: F
           lay(p, s.box[i]!, l); if (d < 30) cast(p)
         })
       }
-      for (const {p, m} of loose) { const d = Math.hypot(p.x - eye.x, p.z - eye.z), tree = TREE.test(p.m), small = /^[dyk]_/.test(p.m); if (d > (tree ? R.tree : !small ? R.tree * 0.75 : p.m[0] === 'k' ? R.mid * 0.8 : R.mid)) continue; lay(p, m, d < R.near && p.y < 6 ? 0 : 1); if (d < 24) cast(p) }
+      for (const {p, m} of loose) { if (p.when && !p.when()) continue; const d = Math.hypot(p.x - eye.x, p.z - eye.z), tree = TREE.test(p.m), small = /^[dyk]_/.test(p.m); if (d > (tree ? R.tree : !small ? R.tree * 0.75 : p.m[0] === 'k' ? R.mid * 0.8 : R.mid)) continue; lay(p, m, d < R.near && p.y < 6 ? 0 : 1); if (d < 24) cast(p) }
       for (const r of runs.values()) r.close()
       if (flip && hide) hide.needsUpdate = true
       if (x.shadow) {

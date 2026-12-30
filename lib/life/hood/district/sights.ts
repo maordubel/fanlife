@@ -5,9 +5,10 @@
  * are `hood.sight.*` (words.ts); nothing here invents a fact about a place, only what anyone on that pavement sees.
  */
 import type {District} from './build'
+import {inCourt, WORKS, worksCourt} from './hatehiya'
 
 type V = {x: number; z: number}
-export type SightId = 'sea' | 'promenade' | 'clock' | 'lycabettus' | 'floodlights'
+export type SightId = 'sea' | 'promenade' | 'clock' | 'lycabettus' | 'floodlights' | 'hartov'
 export type Sight = {id: SightId; at: V; r: number; key: string}
 
 const segDist = (p: V[], q: V) => { let m = Infinity; for (let i = 0; i + 1 < p.length; i++) { const a = p[i]!, b = p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / l2)); m = Math.min(m, Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z)) } return m }
@@ -29,6 +30,8 @@ export function sightsOf(d: District): Sight[] {
   if ((d.skyline ?? []).some(m => m.glyph === 'chapelHill')) { const L = route.length, q = route[Math.min(L - 1, Math.max(1, Math.floor(L * 0.3)))]!; out.push({id: 'lycabettus', at: q, r: 40, key: 'hood.sight.lycabettus'}) }
   const g = d.rooms.find(r => r.id === 'ground')
   if (g) out.push({id: 'floodlights', at: g.door, r: 230, key: 'hood.sight.floodlights'})
+  // the court of HaTehiya 14, before Har-Tov's door (rule life-hartov-front)
+  const works = worksCourt(d); if (works) out.push({id: 'hartov', at: inCourt(works, WORKS.door, works.deep - 1.4), r: 9, key: 'hood.sight.hartov'})
   return out
 }
 

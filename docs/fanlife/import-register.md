@@ -177,7 +177,7 @@ Read at their source that day: licence, what it needs, and whether it can touch 
 | Infinigen (world builder) | plants, trees and small things grown in Blender, `life-toolbox.yml` → `scripts/life/infinigen` | BSD-3-Clause | trial: runs in Actions; every mesh is thinned before a phone sees it |
 | TRELLIS.2 (image to 3D) | our own drawn things as solid models | MIT | next: needs a graphics card of 24 GB, so through its public page on Hugging Face; a visitor without a (free) account gets no runs there |
 | UniRig (rigging) | bones for a body that has none | MIT | candidate: needs an NVIDIA card; every body in LIFE already has its bones |
-| MCP for Blender (3D artist) | the same Blender, by hand in its window | GPL-3.0 | not connected: it needs Blender open on a screen; our jobs drive Blender itself (`bpy`) and have no such need |
+| MCP for Blender (3D artist) | the same Blender, by hand in its window | GPL-3.0 | not connected: it needs Blender open on a screen; our jobs drive Blender itself (`bpy`) and have no such need; Har-Tov's court was built that way (`scripts/life/blender/hartov`) |
 | HY-Motion 1.0 (animator) | none | Tencent community licence: does not apply in the EU, the UK and South Korea, its results included | rejected: the game is served in Greece |
 | HunyuanVideo-Foley (sound effects) | none | the same licence, the same exclusion | rejected |
 | MCP for Unity, LLMUnity, Mirror, Aura Autopilot | none: plugins of Unity (Autopilot: also Unreal, Godot, Roblox) | MIT, Apache-2.0, MIT, Apache-2.0 | rejected for LIFE, which has no such engine. The playtester's work is done by `life-playtest.yml` and the phone gate |
