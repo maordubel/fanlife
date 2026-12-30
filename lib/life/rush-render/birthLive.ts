@@ -50,9 +50,11 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
   const texturesOf = (root: THREE.Object3D, to = new Set<THREE.Texture>()) => { const ts: THREE.Texture[] = []; root.traverse(o => { for (const m of matsOf(o)) d.pictures(m, ts) }); for (const t of ts) if (!lent(t)) to.add(t); return to }
   let gone = false
   /** a few materials at a time, each for the way its thing is drawn, and the next only when the card has made these */
+  /** what any shot really shows: a body carries a hat and glasses it never puts on, and each was a program beside the street's */
+  const shownOnce = new Set<THREE.Object3D>()
   const programs = async (stop: () => boolean) => {
     const list: THREE.Object3D[] = [], met = new Set<string>()
-    film.scene.traverse(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return
+    film.scene.traverse(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !shownOnce.has(o)) return
       const how = [(o as THREE.SkinnedMesh).isSkinnedMesh, (o as THREE.InstancedMesh).isInstancedMesh, !!(o as THREE.InstancedMesh).instanceColor, o.receiveShadow, Object.keys(m.geometry.attributes).join(), !!m.morphTargetInfluences?.length].join('|')
       let fresh = false; for (const x of matsOf(o)) { const k = x.uuid + how; if (!met.has(k)) { met.add(k); fresh = true } } if (fresh) list.push(o) })
     // (counted in programs, not in things: most of the set needs nothing new, and the card was waited for all the same)
@@ -82,7 +84,7 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
       const stop = () => gone || halt(), aspect = fit()
       await film.whole; if (stop()) return false
       // the whole film is looked through once, so every picture is asked for at the largest it is ever seen
-      for (const s of TOLD) for (const k of [0.02, 0.5, 0.97]) { if (stop()) return false; film.frame(birthStart(s.id) + s.dur * k, 0.05, aspect); film.scene.updateMatrixWorld(true); cold.look(performance.now() / 1000); await d.frame() }
+      for (const s of TOLD) for (const k of [0.02, 0.25, 0.5, 0.75, 0.97]) { if (stop()) return false; film.frame(birthStart(s.id) + s.dur * k, 0.05, aspect); film.scene.updateMatrixWorld(true); film.scene.traverseVisible(o => { shownOnce.add(o) }); cold.look(performance.now() / 1000); await d.frame() }
       stream.plan(performance.now() / 1000)
       let sent = 0
       for (const t of seen) { if (stop()) return false; const w = stream.due(t); if (!w) continue; if (sent && sent + w > PORTION.bytes) { await d.pause(); sent = 0 } try { stream.put(t) } catch { /* at first use */ } sent += w }
