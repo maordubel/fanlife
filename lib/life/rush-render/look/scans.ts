@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {loadForDevice} from './packed'
+import type {DueFiles} from './due'
 import type {District} from '@/lib/life/hood/district/build'
 import manifest from '@/public/life/scans/manifest.json'
 
@@ -50,7 +51,7 @@ export type ScanDress = {/** QA: the scans standing now */ probe(): {slug: strin
  * Stand the club's scans. Returns at once; each arrives after `delay` ms, in turn. A placed scan is one mesh per piece;
  * a prop stood many times is one instanced draw per part, every slot used (never a hidden instance).
  */
-export function dressScans(x: {group: THREE.Group; district: District; year: number | null; /** a phone: small props in cells that leave the lens */ lite?: boolean; delay?: number; onSolid?: (list: {x: number; z: number; r: number}[]) => void}): ScanDress {
+export function dressScans(x: {group: THREE.Group; district: District; year: number | null; /** a phone: small props in cells that leave the lens */ lite?: boolean; /** when each is read (due.ts) */ due?: DueFiles; delay?: number; onSolid?: (list: {x: number; z: number; r: number}[]) => void}): ScanDress {
   const rows = scanRows(x.district.club).filter(r => x.year == null || r.from == null || x.year >= r.from)
   const made: {slug: string; puts: number; triangles: number; objs: THREE.Object3D[]}[] = []
   const owned: {dispose(): void}[] = []
@@ -96,7 +97,8 @@ export function dressScans(x: {group: THREE.Group; district: District; year: num
     if (r.role === 'dress') x.onSolid?.(r.puts.map(p => ({x: p.x, z: p.z, r: Math.max(0.25, Math.min(r.size[0], r.size[2]) * 0.42)})))
     made.push({slug: r.slug, puts: r.puts.length, triangles: Math.round(tris), objs})
   }
-  const timer = setTimeout(() => { void rows.reduce((p, r) => p.then(() => (gone ? undefined : one(r))), Promise.resolve()) }, x.delay ?? 2200)
+  const timer = setTimeout(() => { if (x.due) { let line: Promise<unknown> = Promise.resolve(); for (const r of rows) x.due.when(r.puts, 90 + Math.hypot(r.size[0], r.size[1], r.size[2]) * 4, () => { line = line.then(() => (gone ? undefined : one(r))) }); return }
+    void rows.reduce((p, r) => p.then(() => (gone ? undefined : one(r))), Promise.resolve()) }, x.delay ?? 2200)
   return {
     probe: () => made.map(({slug, puts, triangles}) => ({slug, puts, triangles})),
     dispose() {

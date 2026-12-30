@@ -125,8 +125,20 @@ export function plainGlass(root: THREE.Object3D): void {
   })
 }
 
+/** Models read side by side on a phone. Each stands in the page three times while it is read (its file, its unpacked shape, its
+ *  pictures), and a street that asked for a hundred together held them all at once: 1.3 GB of page where a phone allows about
+ *  one and a half (measured 30.12.2026). The rest wait in line; a person goes before a thing. */
+export const AT_ONCE = 4
+let READING = 0
+const LINE: {first: boolean; go: () => void}[] = []
+async function inTurn<T>(first: boolean, job: () => Promise<T>): Promise<T> {
+  if (READING >= AT_ONCE) await new Promise<void>(go => { const e = {first, go}, i = first ? LINE.findIndex(x => !x.first) : -1; if (i < 0) LINE.push(e); else LINE.splice(i, 0, e) }); else READING++
+  try { return await job() } finally { const n = LINE.shift(); if (n) n.go(); else READING-- }
+}
+
 /** a phone reads its own packed copy of a model (`-m`), and the desk's file if that one fails; a desk reads its own */
-export async function loadForDevice(l: GLTFLoader, url: string, phone = readsPacked()): Promise<GLTF> {
+export const loadForDevice = (l: GLTFLoader, url: string, phone = readsPacked()): Promise<GLTF> => phone ? inTurn(url.includes('/cast/'), () => readModel(l, url, true)) : readModel(l, url, false)
+async function readModel(l: GLTFLoader, url: string, phone: boolean): Promise<GLTF> {
   const g = phone ? await using(async r => {
     if (!r) return null
     try { const m = await read(r, l.setKTX2Loader(r as KTX2Loader).loadAsync(url.replace('.glb', '-m.glb'))); if (!whole(m)) return null; storePictures(m, url.replace('.glb', '-m.glb')); return m } catch { return null /* the desk's file, below */ }
