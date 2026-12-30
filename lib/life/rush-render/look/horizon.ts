@@ -79,9 +79,9 @@ export function horizonBudget(club: string, year: number): {draws: number; trian
   return {draws: H.sea ? 2 : 1, triangles: t}
 }
 
-export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: string; year: number | null; keep: <T extends {dispose(): void}>(x: T) => T; banned?: (hex: string) => boolean}): Horizon | null {
+export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: string; year: number | null; keep: <T extends {dispose(): void}>(x: T) => T; banned?: (hex: string) => boolean; /** a quarter of the city away from his street (hood/quarter): the ring of roofs alone, open where the water is. What stands on its horizon is the quarter's own (district.ts skyline) */ ring?: {open: (x: number, z: number) => boolean}}): Horizon | null {
   const p = cityOf(o.clubId); if (!p) return null
-  const year = o.year ?? 2026, H = horizonOf(p, year), ok = (h: string, f = '#8a8f99') => o.banned?.(h) ? f : h
+  const year = o.year ?? 2026, H = o.ring ? {...horizonOf(p, year), landmarks: [], sea: null} : horizonOf(p, year), ok = (h: string, f = '#8a8f99') => o.banned?.(h) ? f : h
   const centre = {x: 0, z: (o.level.bounds.z0 + o.level.bounds.z1) / 2}
   const pos: number[] = [], base: number[] = [], haze: number[] = [], lit: number[] = [], owner: number[] = []
   const ids: string[] = [], items: {id: string; rel: number; R: number; h: number}[] = []
@@ -99,6 +99,7 @@ export function dressHorizon(o: {scene: THREE.Scene; level: Level; clubId: strin
   for (let i = 0; i < N; i++) {
     const r0 = -180 + i * 360 / N, r1 = r0 + 360 / N, mid = (r0 + r1) / 2
     if (onSea(mid)) continue
+    if (o.ring && [500, 700, RR].some(R => { const q = dirOf(mid); return o.ring!.open(centre.x + q.x * R, centre.z + q.z * R) })) continue
     const d0 = dirOf(r0), d1 = dirOf(r1), h = (10 + rnd() * 16 + (rnd() < 0.12 ? 14 : 0)) * UP
     const A = [centre.x + d0.x * RR, -8, centre.z + d0.z * RR], B = [centre.x + d1.x * RR, -8, centre.z + d1.z * RR], C = [B[0]!, h, B[2]!], D = [A[0]!, h, A[2]!]
     const c = i % 3 ? RING : RING_DARK

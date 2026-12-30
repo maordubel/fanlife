@@ -31,6 +31,8 @@
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { color: color-mix(in srgb, var(--lg-cream) 62%, transparent); }
 .main { background: var(--lg-club); box-shadow: none; color: var(--lg-on-hot, var(--lg-on-accent)); }
+.metro { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.metro small { font-size: var(--fs-2); letter-spacing: var(--ls-label); }
 /* on a phone the names of Athens are a row under the thumb: all of them, also those the plan has no room for */
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-inline-size: 0; }
 .chips li { flex: none; }

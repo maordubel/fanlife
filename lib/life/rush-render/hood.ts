@@ -136,8 +136,8 @@ export function dressHood(x: HoodCtx): HoodDress {
     figure(who) { return (figs.find(q => q.p.id === who)?.f as THREE.Group | undefined) ?? null },
     update(sim, view, t, dt, talk, amb, child, hero, film) {
       const job = view.hood?.job ?? 'idle'
-      const j = hood.jobs[0]!
-      let live: string | null = job === 'idle' ? j.giver : null
+      const j = hood.jobs[0] /* a quarter he only walks has none */
+      let live: string | null = job === 'idle' ? j?.giver ?? null : null
       const st = job === 'active' ? level.steps[sim.step] : null
       if (st?.kind === 'talk') live = hood.people.find(p => Math.hypot(p.x - st.x, p.z - st.z) < 0.5)?.id ?? null
       let faceAt: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null
@@ -223,7 +223,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           if (q.at) { const away = mv > 0.3 || !!p.from || !!p.beside
             if (!away && q.at.work(f, {d, calls: calls || !!hail, child}, t, dt)) continue
             q.at.idle(f, {home: p, away, child}) }
-          pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
+          pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j?.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
             gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r ? 'open' : hail || calls ? 'wave' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
         }

@@ -4,11 +4,13 @@
  * on its real streets. Run: node --import tsx scripts/life/city/athens.ts [quarter]
  */
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
-import {buildDistrict, inPoly, nearestOn, toLocal, type District, type OsmExtract, type RoomId} from '@/lib/life/hood/district/build'
+import {buildDistrict, inPoly, nearestOn, simplify, toLocal, type District, type OsmExtract, type RoomId} from '@/lib/life/hood/district/build'
 import {auditQuarter} from './athens-audit'
+import {atSea, seaOf} from '@/lib/life/hood/district/sea'
 import {QUARTERS, type QuarterId} from '@/lib/life/hood/district/quarters'
 
 type V = {x: number; z: number}
+const SEA_PAST = 120
 const WALKED = /^(primary|secondary|tertiary|residential|unclassified|living_street|pedestrian|footway|steps|path)(_link)?$/
 /** the shortest way on the real streets through the places, in order */
 function walkOf(osm: OsmExtract, through: V[]): V[] {
@@ -36,6 +38,9 @@ function walkOf(osm: OsmExtract, through: V[]): V[] {
   return out
 }
 
+/** storeys above the street, the ground floor with them, counted on the spot where the map gives none: by the building's own id on the map */
+const SEEN: Readonly<Record<number, number>> = {490181503: 6}
+
 /** the kinds of place a quarter keeps from the builder: real, mapped ones only (nobody lives here and no club's rooms stand here yet) */
 const KEPT: ReadonlySet<RoomId> = new Set<RoomId>(['kiosk', 'cafe', 'school', 'pitch', 'park', 'bus', 'station', 'workshop', 'business', 'ground'])
 /** a quarter's file: a district whose rooms are its real places, and where it stands on the map of Athens */
@@ -51,6 +56,7 @@ export function buildQuarter(id: QuarterId): QuarterFile {
   const old = q.old?.ring.map(p => toLocal(osm, p[0], p[1]))
   const mp = `content/life/city/athens/${id}.ml.json`, ml = existsSync(mp) ? (JSON.parse(readFileSync(mp, 'utf8')) as {buildings: {p: [number, number][]; h: number | null; f: number | null}[]}).buildings : []
   const d = buildDistrict({osm, home, ground: end, route: way, squeeze: 1, fill: false, ml, usual: v => old && inPoly(old, v) ? q.old!.storeys : q.storeys})
+  d.buildings = d.buildings.map(b => SEEN[b.id] ? {...b, levels: SEEN[b.id]!, h: Math.round(SEEN[b.id]! * 31) / 10, hm: 'floors' as const} : b)
   const c = Math.cos(d.turn * Math.PI / 180), s = Math.sin(d.turn * Math.PI / 180), T = (v: V): V => ({x: Math.round(((v.x - home.x) * c + (v.z - home.z) * s) * 10) / 10, z: Math.round((-(v.x - home.x) * s + (v.z - home.z) * c) * 10) / 10})
   const closed = (p: readonly [number, number][]) => p.length > 4 && p[0]![0] === p[p.length - 1]![0] && p[0]![1] === p[p.length - 1]![1]
   const squares = osm.ways.filter(w => (w.t.highway === 'pedestrian' || w.t.highway === 'footway') && closed(w.p as [number, number][])).map(w => ({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, p: w.p.map(([x, z]) => T({x, z}))}))
@@ -60,6 +66,9 @@ export function buildQuarter(id: QuarterId): QuarterFile {
   d.streets = d.streets.map(st => stairs.has(st.id) ? {...st, walk: 1.6} : st)
   const places = q.walk.map((p, i) => ({id: p.id, at: nearestOn(d.route!, T(at[i]!)).at})).map(p => ({id: p.id, at: {x: Math.round(p.at.x * 10) / 10, z: Math.round(p.at.z * 10) / 10}}))
   const file: QuarterFile = {...d, rooms: d.rooms.filter(r => KEPT.has(r.id) && r.basis === 'osm' && (r.id !== 'ground' || !!q.ground)), groundShape: q.ground ? d.groundShape : null, quarter: id, places, squares, centre: osm.origin}
+  // the harbour's water in its own outlines, a little past the last street (the picture carries it on to the horizon)
+  const shore = osm.ways.filter(w => w.t.natural === 'coastline').map(w => w.p.map(([x, z]) => T({x, z})))
+  if (shore.length) { const b = d.bounds, r1 = (p: V[]) => simplify(p.map(q => ({x: Math.round(q.x * 10) / 10, z: Math.round(q.z * 10) / 10})), 0.8), sea = seaOf(shore, {x0: b.x0 - SEA_PAST, x1: b.x1 + SEA_PAST, z0: b.z0 - SEA_PAST, z1: b.z1 + SEA_PAST}); file.sea = {water: sea.water.map(r1), islands: sea.islands.map(r1).filter(p => p.length > 2)} }
   // a house drawn inside another, and a scrap of street the quarter's edge cuts from everything else, are left out
   for (let k = 0; k < 3; k++) { const f = auditQuarter(file), out = new Set(f.nested), cut = new Set(f.cut.map(c => Number(c.split(' ')[0]))); if (!out.size && !cut.size) break
     if (f.cut.filter(c => !stairs.has(Number(c.split(' ')[0]))).length > file.streets.length * 0.02) throw new Error(`${id}: ${cut.size} of ${file.streets.length} streets cut off from ${places[0]!.id}`)
@@ -87,5 +96,6 @@ else if (process.argv[1]?.endsWith('athens.ts')) {
   for (const q of QUARTERS) { if (process.argv[2] && process.argv[2] !== q.id) continue
     const t = Date.now(), d = buildQuarter(q.id), json = JSON.stringify(d); writeFileSync(`public/life/city/athens/${q.id}.json`, json)
     const L = d.route!.reduce((a, p, i) => i ? a + Math.hypot(p.x - d.route![i - 1]!.x, p.z - d.route![i - 1]!.z) : 0, 0)
+    if (d.sea) { const wet = d.streets.filter(st => st.road > 0 && st.p.some(p => atSea(d.sea, p))).length, dry = d.places.filter(p => atSea(d.sea, p.at)).length; console.log('  sea', d.sea.water.map(p => p.length), 'islands', d.sea.islands.length, 'streets touching it', wet, 'places in it', dry) }
     console.log(q.id, Math.round(json.length / 1024) + 'KB', 'streets', d.streets.length, 'buildings', d.buildings.length, 'ml', d.buildings.filter(b => b.src === 'ml').length, 'est.height', d.buildings.filter(b => b.hm === 'fallback').length, 'walk', Math.round(L) + 'm', 'stops', d.bus?.stops.length, 'coast', d.coast?.length, 'ground', d.groundShape?.length ?? '-', 'rooms', d.rooms.map(r => r.id).join(','), (Date.now() - t) + 'ms') }
 }

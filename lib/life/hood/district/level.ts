@@ -5,6 +5,7 @@
  * driving their roads and people walking their pavements. Round 1 of `docs/fanlife/life-city-district.md`: the rooms
  * keep the plan's own turn (a later round turns them to their street). Pure.
  */
+import {athensCity, isQuarter, pilotTown} from './pilot'
 import {castEntry} from '../castBook'
 import {districtGates} from './standGates'
 import {groundLots, groundWall} from './groundPlot'
@@ -44,6 +45,7 @@ export function shifted<T>(o: T, dx: number, dz: number): T {
 
 /** the district moved so that the ground's door stands on x = 0 (the bowl, the terrace and the camera's ground stand there) */
 export function centred(d: District): District {
+  if (isQuarter(d.club)) return structuredClone(d)
   const g = d.rooms.find(r => r.id === 'ground')!, dx = -g.door.x
   const moved = shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], skyline: d.skyline ?? [], trees: d.trees ?? [], groundShape: d.groundShape ?? null, bus: d.bus ?? null} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'skyline' | 'trees' | 'groundShape' | 'bus'>, dx, 0)
   // (the roads' net is packed as x, z, x, z: `shifted` moves only named x and z)
@@ -97,8 +99,9 @@ function nearestStreet(d: District, p: V): string | null {
 /** the hood level, on the real district */
 export function cityLevel(base: Level, raw: District, seed: number): Level {
   const hood = base.hood; if (!hood) return base
-  const d = fitWalks(nearHome(centred(raw), -raw.rooms.find(r => r.id === 'ground')!.door.x))
-  const pilot = d.club==='hapoel-tel-aviv' || d.club==='panathinaikos'
+  // (a quarter of Athens is walked from its station: it keeps its own middle, with a ground in it or none)
+  const d = isQuarter(raw.club) ? fitWalks(structuredClone(raw)) : fitWalks(nearHome(centred(raw), -raw.rooms.find(r => r.id === 'ground')!.door.x))
+  const pilot = pilotTown(d.club)
   const R = (id: RoomId): DRoom | undefined => d.rooms.find(r => r.id === id)
   // a door the source data put on the carriageway (Tel Aviv's meeting corner sat in the middle of the Geula junction: report
   // 20261219074344-768879, "located in the middle of the road, not a good spot") is set on the nearest kerb before any
@@ -307,7 +310,7 @@ export function cityLevel(base: Level, raw: District, seed: number): Level {
       const clearLine = (pts: [number, number][]) => { if (!pilot) return true; let bad = 0, all = 0
         for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i]!, [bx, bz] = pts[i + 1]!, l = Math.hypot(bx - ax, bz - az); for (let t = 0; t < l; t += 3) { all++; if (behindFront(d, ax + (bx - ax) * t / l, az + (bz - az) * t / l)) bad++ } }
         return all > 0 && bad / all < 0.04 }
-      const n = Math.min(pilot ? 7 : 6, Math.round(L / (d.club === 'panathinaikos' ? 45 : 55)) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
+      const n = Math.min(pilot ? 7 : 6, Math.round(L / (athensCity(d.club) ? 45 : 55)) + (s.cls === 'pedestrian' ? (pilot ? 3 : 2) : 0))
       // a person walks where the pavement really is clear: its middle, else its kerb edge, else not on that side at all
       // (owner, 19.12.2026: "people walking through houses"; Athens' streets where the houses stand at the kerb)
       const sideLine = (sd: number) => { for (const o of [s.road / 2 + s.walk / 2, s.road / 2 + 0.55]) { const line = offsetLine(s.p, sd * o), pts = pilot ? pavementRun(d, line) : line; if (pts && clearLine(pts)) return pts } return null }
