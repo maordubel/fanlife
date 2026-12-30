@@ -258,7 +258,10 @@ describe('the mission ends after its game, never instead of it (25.12.2026)', ()
     expect(held).toBeGreaterThan(0)
     expect(clock).toBeGreaterThan(held)
     // let go in both ends: the pictures are up, or he left before they were
-    expect(host.match(/coming\.current = false/g)?.length).toBe(2)
+    // and when the phone took the card in the middle of play: once the street is laid on it again, or the picture is gone (30.12.2026)
+    expect(host.match(/coming\.current = false/g)?.length).toBe(3)
+    expect(host).toMatch(/void home\.then\(\(\) => \{ if \(my !== backs\.current\) return; coming\.current = false/)
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toMatch(/removeEventListener\('webglcontextrestored', again\); home\(\)/)
   })
   it('the stand does not empty round him while he plays in it', () => {
     const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')

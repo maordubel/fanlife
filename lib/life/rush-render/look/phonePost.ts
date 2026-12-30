@@ -21,6 +21,8 @@ export type PhonePost = {
   setSize(w: number, h: number): void
   setPixelRatio(r: number): void
   dispose(): void
+  /** a card that fell draws its edges plain from here on: the samples were a third of what this picture weighs */
+  plain(): void
   /** what the street is drawn into (a shader is compiled against it before it is first seen) */
   readonly readBuffer: THREE.WebGLRenderTarget
 }
@@ -55,6 +57,7 @@ export function createPhonePost(renderer: THREE.WebGLRenderer, scene: THREE.Scen
     },
     setSize(a, b) { w = a; h = b; fit() },
     setPixelRatio(r) { ratio = r; fit() },
+    plain() { if (target.samples) { target.dispose(); target.samples = 0 } },
     dispose() { target.dispose(); quad.dispose() },
   }
 }

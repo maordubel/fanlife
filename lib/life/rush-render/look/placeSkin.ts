@@ -4,6 +4,7 @@
  * own plain tone, and nobody waits: a front is painted when he comes within `NEAR` metres, a room as he comes to its door,
  * one picture at a time in a quiet moment, and a picture nobody is near is let go (a phone's memory: rule life-crash-box).
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {FLOOR, paintFloor, paintWall, ROOM, STRIP} from './placeWalls'
@@ -36,7 +37,7 @@ export function nearPicture(o: {tone: string; mat: THREE.MeshStandardMaterial; p
       const c = document.createElement('canvas'); [c.width, c.height] = o.px; const g = c.getContext('2d'); if (!g) return
       // metres, and up is up
       g.setTransform(c.width / o.m[0], 0, 0, -c.height / o.m[1], 0, c.height); o.paint(g)
-      pic = new THREE.CanvasTexture(c); pic.colorSpace = THREE.SRGBColorSpace; pic.anisotropy = 8; if (o.repeat) pic.wrapS = pic.wrapT = THREE.RepeatWrapping
+      pic = still(new THREE.CanvasTexture(c)); pic.colorSpace = THREE.SRGBColorSpace; pic.anisotropy = 8; if (o.repeat) pic.wrapS = pic.wrapT = THREE.RepeatWrapping
       o.mat.map = pic; o.mat.color.set('#ffffff') })
   }}
 }

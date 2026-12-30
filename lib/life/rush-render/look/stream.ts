@@ -124,6 +124,7 @@ export type Stream = {
   /** the nearest things that are still softer than they should be */ soft(metres: number): number
   /** the card fell: from now on it holds no more than this */ hold(ceiling: number): void
   /** somebody else needs room beside it for a while: no more than this until it is said again (`Infinity`: all its own once more) */ lend(ceiling: number): void
+  /** a street that has only just come up starts lower and rises when it stands (look/calm.ts); `Infinity`: it stands */ ease(ceiling: number): void
   bytes(): number; stats(): {mb: number; want: number; less: number; owed: number; store: number}
 }
 
@@ -131,7 +132,7 @@ export function pictureStream(d: StreamDeps): Stream {
   const rows = new Map<object, Row>()
   /** what is owed, the nearest first */
   let queue: Row[] = []
-  let most = d.ceiling, top = most, lent = Infinity, turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
+  let most = d.ceiling, top = most, lent = Infinity, eased = Infinity, turn = 1, less = 0, lessAt = -1e9, wanted = 0, /** bytes up now */ used = 0
   const sizeOf = (t: THREE.Texture): [number, number] | null => { const own = t.userData.size as [number, number] | undefined; if (own) return own; const i = t.image as {width?: number; height?: number; naturalWidth?: number; naturalHeight?: number} | null; const w = i?.naturalWidth || i?.width, h = i?.naturalHeight || i?.height; return w && h ? [w, h] : null }
   const first = (r: Row) => r.t.values().next().value as THREE.Texture
   /** the sizes this picture may stand at, largest first; null: it has one size only (painted by the game, or small) */
@@ -242,8 +243,9 @@ export function pictureStream(d: StreamDeps): Stream {
     off(t) { const r = rows.get(t.source); if (!r) return; r.t.delete(t); if (!r.t.size) rows.delete(t.source); else if (!up(r)) { used -= r.now ? weigh(first(r), r.now) : 0; r.now = 0 } },
     reset() { for (const r of rows.values()) { r.now = 0; r.over = 0 } queue = []; used = 0 },
     soft: m => queue.reduce((n, r) => n + (r.far <= m && r.now < goal(r, less) ? 1 : 0), 0),
-    hold(ceiling) { most = Math.min(most, ceiling); top = Math.min(most, lent) },
-    lend(ceiling) { lent = ceiling; top = Math.min(most, lent) },
+    hold(ceiling) { most = Math.min(most, ceiling); top = Math.min(most, lent, eased) },
+    lend(ceiling) { lent = ceiling; top = Math.min(most, lent, eased) },
+    ease(ceiling) { eased = ceiling; top = Math.min(most, lent, eased) },
     bytes: () => [...rows.values()].reduce((n, r) => n + (up(r) ? weigh(first(r), r.now || 0) : 0), 0),
     stats() { let owed = 0; for (const r of rows.values()) if (r.now && goal(r, less) > r.now) owed++; return {mb: Math.round(this.bytes() / 1048576), want: Math.round(wanted / 1048576), less, owed, store: Math.round(storeBytes() / 1048576)} },
   }

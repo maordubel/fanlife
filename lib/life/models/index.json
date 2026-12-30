@@ -47,8 +47,8 @@
    "phone": "/life/pets/dubel-m.glb",
    "far": "/life/pets/dubel-lod1.glb",
    "farPhone": "/life/pets/dubel-lod1-m.glb",
-   "kb": 559,
-   "phoneKb": 598,
+   "kb": 578,
+   "phoneKb": 618,
    "tris": 20000,
    "farTris": 4000,
    "draws": 1,
@@ -62,6 +62,37 @@
     "lib/life/rush-render/acts/hands.ts",
     "lib/life/rush-render/look/petBody.ts",
     "lib/life/rush-render/look/pets.ts"
+   ]
+  },
+  {
+   "id": "pets/shahor",
+   "kind": "animal",
+   "tags": [
+    "dog",
+    "animal",
+    "companion",
+    "labrador"
+   ],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/pets/shahor.glb",
+   "phone": "/life/pets/shahor-m.glb",
+   "far": "/life/pets/shahor-lod1.glb",
+   "farPhone": "/life/pets/shahor-lod1-m.glb",
+   "kb": 632,
+   "phoneKb": 487,
+   "tris": 15365,
+   "farTris": 3194,
+   "draws": 1,
+   "size": null,
+   "skinned": true,
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/hood/quarter/stroll.ts",
+    "lib/life/rush-render/look/petBody.ts",
+    "lib/life/rush-render/look/stroll.ts"
    ]
   },
   {

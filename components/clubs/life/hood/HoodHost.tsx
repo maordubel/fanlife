@@ -1189,17 +1189,22 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const canvasGen = useRef(0)
   /** the black box (blackbox.ts): this opening's steps, and what to do when the picture fails */
   const boxRef = useRef<ReturnType<typeof openBox> | null>(null), failRef = useRef<((e: unknown) => void) | null>(null)
+  const redrawRef = useRef<(() => void) | null>(null), coming = useRef(false), backs = useRef(0)
   const canvasKey = useMemo(() => ++canvasGen.current, [level, spec, club.skin, qualityEff, reducedStage, people, probe]) // eslint-disable-line react-hooks/exhaustive-deps
   // the picture's context lost (GOLD 22): pause and save at once; three.js rebuilds on restore, the life is the canonical state
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); boxRef.current?.step('context lost', {hidden: document.hidden}); /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
+    const lost = (e: Event) => { e.preventDefault(); { const s = stageRef.current?.stats(); boxRef.current?.step('context lost', {hidden: document.hidden, phase: s?.phase, programs: s?.programs, mb: s?.card?.mb, textures: s?.textures, geometries: s?.geometries, scale: s?.scale}) } /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
     // a picture that does not come back in a few seconds of his looking at it: the page opens anew (comeBack.ts), never a still one for ever
     let late = 0
     const wait = () => { window.clearTimeout(late); if (!document.hidden) late = window.setTimeout(() => { if (document.hidden) return; boxRef.current?.step('not given back'); setSorry('lost') }, LOST_MS) }
     const seen = () => { if (stageLost(c)) wait() }
-    const back = () => { window.clearTimeout(late); if (sorryRef.current === 'lost') setSorry(null); showBanner('minor', w('hood.gl.back')) }
+    /* given back in the middle of play: the loading card, until the street is laid again (it was a bare, still street for as long as that took) */
+    const back = () => { window.clearTimeout(late); if (sorryRef.current === 'lost') setSorry(null)
+      const home = ready ? stageRef.current?.returned() : null; if (!home) { showBanner('minor', w('hood.gl.back')); return }
+      const my = ++backs.current; coming.current = true; setRebuilding(true)
+      void home.then(() => { if (my !== backs.current) return; coming.current = false; setRebuilding(false); boxRef.current?.step('street up'); redrawRef.current?.(); showBanner('minor', w('hood.gl.back')) }) }
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back); document.addEventListener('visibilitychange', seen)
     return () => { window.clearTimeout(late); document.removeEventListener('visibilitychange', seen); c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
   }, [ready, persist, go, showBanner, w, canvasKey, setSorry])
@@ -1682,7 +1687,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (shell.screen === 'name') void film.ready(facts); else if (shell.screen === 'title') void film.off()
   }, [shell.screen, ownOpening, club])
   // (the street rests under the map: the drawn city and the street in 3D were more than the phone holds together, 25.12.2026)
-  const onMap = shell.screen === 'map', redrawRef = useRef<(() => void) | null>(null), coming = useRef(false)
+  const onMap = shell.screen === 'map'
   useEffect(() => {
     let back: Promise<void> | null = null
     try { back = stageRef.current?.rest(onMap, onMap) ?? null } catch (e) { failRef.current?.(e) }

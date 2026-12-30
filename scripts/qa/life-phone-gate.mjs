@@ -35,10 +35,17 @@ function watch(lose) {
   setInterval(() => { const o = document.querySelector('[data-life="hood-opening"]'); if (!o) return; window.__film = Math.max(window.__film ?? 0, +o.dataset.t || 0); window.__filmHeld = Math.max(window.__filmHeld ?? 0, window.__hoodGl?.()?.card?.mb ?? 0) }, 400)
   const turn = () => { if (f.programs || f.shapes || f.pictures || f.draws) log.push(f); f = nu(); requestAnimationFrame(turn) }; requestAnimationFrame(turn)
   const loading = () => (window.__hoodShell?.screen ?? 'boot') === 'boot'
-  const take = back => { const e = gl.getExtension('WEBGL_lose_context'), was = loading(); window.__lost = performance.now(); e.loseContext(); setTimeout(() => { window.__early = was && !loading(); window.__inLoad = was; e.restoreContext() }, back) }
+  const take = back => { const e = gl.getExtension('WEBGL_lose_context'), was = loading(); window.__lost = performance.now(); e.loseContext(); setTimeout(() => { window.__early ||= was && !loading(); window.__inLoad ||= was; e.restoreContext() }, back) }
   // 'late': the bar is full, the portions are laid (their small target is put down), and only his first picture is left: where the
   // owner's phone took it on 29.12.2026
   if (lose === 'late') tell('deleteFramebuffer', () => { if (gl && !window.__lost && document.querySelector('[role=progressbar][aria-valuenow="100"]')) take(1500) })
+  // 'stroke': in the middle of what he is doing, when the case says so
+  else if (lose === 'stroke') window.__take = () => take(1500)
+  // 'twice': in the middle of the loading, and again a quarter of a second after the street first shows, as on the owner's phone on
+  // 30.12.2026. This machine is slow, so the first fall is written down as a moment ago: on the phone the two were eleven seconds apart
+  else if (lose === 'twice') { let n = 0; const id = setInterval(() => { if (!gl) return; if (!n && made >= 60) { n = 1; take(260) } else if (n && !loading() && !gl.isContextLost()) { clearInterval(id); setTimeout(() => {
+    try { const k = 'fanlife.life.card.room.v1', r = JSON.parse(localStorage.getItem(k) ?? '{}'); localStorage.setItem(k, JSON.stringify({room: null, at: 0, ...r, falls: [Date.now() - 2000]})) } catch { /* private mode */ }
+    window.__first = window.__lost; window.__again = performance.now(); take(260) }, 250) } }, 20) }
   else if (lose) { const id = setInterval(() => { if (!gl || made < lose) return; clearInterval(id); take(260) }, 20) }
 }
 
@@ -95,7 +102,22 @@ async function dayTurns(p) {
   await p.waitForTimeout(8000)
 }
 
-async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop}) {
+/** the man and his dog on their round (hood/quarter/stroll.ts): walked up to, stroked, left and stroked again. A body, a coat of layers and a
+ *  man's own face come to the card on the way there: each frame of it is held to the same limits, and the card may be taken with his hand
+ *  on the dog's head (owner, 30.12.2026: what is new may not bring a crash) */
+async function strokes(p, drawn, lose) {
+  const there = () => p.evaluate(() => { const q = window.__quarter, o = q.stroll, a = o.man.face; q.go(o.dog.x + Math.sin(a) * 0.9 + Math.cos(a), o.dog.z + Math.cos(a) * 0.9 - Math.sin(a), a + Math.PI) })
+  for (let n = 0; n < 2; n++) {
+    await there(); await p.waitForFunction(() => window.__quarter.stroll.mode === 'wait' && document.querySelector('[data-life="quarter-dog"]'), null, {timeout: 120000, polling: 200})
+    await p.waitForFunction(() => performance.getEntriesByType('resource').some(e => /pets\/shahor(-m)?\.glb/.test(e.name)), null, {timeout: 60000, polling: 200}); await p.waitForTimeout(3000)
+    await p.evaluate(() => document.querySelector('[data-life="quarter-dog"]').click()); await p.waitForFunction(() => window.__quarter.stroll.pet > 0.3, null, {timeout: 60000, polling: 50})
+    if (lose === 'stroke' && !n) { await p.evaluate(() => window.__take()); await p.waitForFunction(k => window.__frames.filter(f => f.t > window.__lost && f.draws > k).length >= 12, drawn, {timeout: 240000, polling: 500}) }
+    await p.waitForFunction(() => window.__quarter.stroll.pet < 0, null, {timeout: 120000, polling: 200})
+    await p.evaluate(() => { const q = window.__quarter; q.go(q.mouths[0].x + 3, q.mouths[0].z + 3) }); await p.waitForTimeout(3000)
+  }
+}
+
+async function run(browser, cookies, {name, club, lose, turns, plays, desk, fresh, stop, dog}) {
   // (one drawn pixel per point: what is handed over is the same, and software draws it in a third of the time)
   const c = await browser.newContext(desk ? {viewport: {width: 1024, height: 560}} : {...devices['iPhone 14'], deviceScaleFactor: 1}), errors = []; let shown = []
   await c.addCookies(cookies); await c.addInitScript(watch, lose)
@@ -107,7 +129,7 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
   const drawn = stop ? 80 : LIMITS.street
   try {
     // (a quarter of Athens on foot is a page of its own: docs/rules/life-athens-map.md)
-    await p.goto(stop ? `${base}/clubs/${club}/life/athens?to=${stop}&from=ampelokipoi&year=1995&quality=high` : `${base}/qa/life-world?club=${club}&quality=high&start=${fresh ? 'title&filmwait=1&filmrate=1.01' : 'play'}${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
+    await p.goto(stop ? `${base}/clubs/${club}/life/athens?to=${stop}&from=ampelokipoi&year=${dog ? 2010 : 1995}&quality=high` : `${base}/qa/life-world?club=${club}&quality=high&start=${fresh ? 'title&filmwait=1&filmrate=1.01' : 'play'}${turns || plays /* (a held hour never goes by) */ ? '' : '&clock=17:00'}`, {waitUntil: 'domcontentloaded', timeout: 240000})
     // a new life the way a player starts one: the title, his name, the opening film on its own set, and the street under its last light
     if (fresh) { await p.waitForFunction(() => window.__hoodShell?.screen === 'title', null, {timeout: 420000, polling: 500}); await p.evaluate(() => window.__hoodShell.go({t: 'new'})); await p.waitForSelector('form', {timeout: 60000}); await p.evaluate(() => document.querySelector('form').requestSubmit()) }
     // however slow the machine, a film that moves is waited for: what is refused is one that stands still, or a street that does not come after it
@@ -122,16 +144,19 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     await p.waitForFunction(n => window.__frames.some(f => f.t > (window.__lost ?? 0) && f.draws > n), drawn, {timeout: 240000, polling: 500})
     // what the card holds afterwards is read when the street has drawn itself a dozen times, a third of a second on a phone: it gives
     // back with every picture it draws, and in software a picture takes two seconds (136 MB at the 2nd, 111 at the 10th)
-    if (lose) await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500})
+    if (lose && lose !== 'stroke') await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500})
     // a computer stood still on the opening film: the film has to run, and the street after it has to be reached by itself
     if (desk) await p.waitForFunction(() => window.__hoodShell?.screen === 'playing', null, {timeout: 240000, polling: 500})
     if (stop) for (let i = 1; i <= 8; i++) { const n = await p.evaluate(a => { window.__quarter.turn(a); return window.__frames.length }, i * Math.PI / 4); await p.waitForFunction(k => window.__frames.length >= k + 3, n, {timeout: 60000, polling: 200}) }
+    if (lose === 'twice') { await p.waitForFunction(() => window.__again, null, {timeout: 240000, polling: 200}); await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__again && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500}) }
+    if (dog) await strokes(p, drawn, lose)
     if (turns) await dayTurns(p); else await p.waitForTimeout(12000)
     if (plays) shown = await films(p, plays === true ? null : plays)
   } catch (e) { reached = false; errors.push(String(e.message).slice(0, 160)) }
-  const seen = await p.evaluate(() => ({frames: window.__frames, film: window.__film ?? 0, filmHeld: window.__filmHeld ?? null, lost: window.__lost ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
+  const seen = await p.evaluate(() => ({frames: window.__frames, film: window.__film ?? 0, filmHeld: window.__filmHeld ?? null, lost: window.__lost ?? null, again: window.__again ?? null, early: !!window.__early, loading: window.__lost ? !!window.__inLoad : null, held: window.__hoodGl?.()?.card?.mb ?? null, sorry: !!document.querySelector('[data-life="hood-sorry"]')})).catch(() => ({frames: [], lost: null, held: null, sorry: false}))
   await p.screenshot({path: path.join(out, `${name}.png`), timeout: 90000}).catch(() => undefined); await c.close()
-  const r = {...seen, reached, errors, wasLost: !!lose, filmDue: !!fresh, held: seen.held === null ? null : Math.max(seen.held, ...shown.map(f => f.mb)), films: plays ? shown : null, asked: plays === true ? 5 : plays?.length ?? 0}, bad = judge(r, desk ? DESK : LIMITS), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
+  if (lose === 'stroke') seen.loading = null // (taken in the middle of play: that is what this case tries)
+  const r = {...seen, reached, errors, wasLost: !!lose, filmDue: !!fresh, twice: lose === 'twice', held: seen.held === null ? null : Math.max(seen.held, ...shown.map(f => f.mb)), films: plays ? shown : null, asked: plays === true ? 5 : plays?.length ?? 0}, bad = judge(r, desk ? DESK : LIMITS), top = k => Math.max(0, ...seen.frames.map(f => f[k]))
   writeFileSync(path.join(out, `${name}.json`), JSON.stringify(r))
   console.log(`${bad.length ? 'REFUSED' : 'ok     '} ${name}: most in one frame ${top('programs')} programs, ${(top('shapes') / 1e6).toFixed(1)} MB shapes, ${(top('pictures') / 1e6).toFixed(1)} MB pictures, ${top('draws')} draws; card holds ${r.held ?? '?'} MB, ${seen.filmHeld ?? '?'} in the opening film (played to ${seen.film ?? 0} s)`)
   for (const f of shown) console.log(`        ${f.name}: ${f.film ?? 'never opened'}, ${f.mb} MB held, ${f.textures} pictures`)
@@ -145,7 +170,7 @@ try {
   const cookies = await login(browser), only = process.env.GATE_ONLY
   // (in halves, side by side, when CI asks: GATE_PART 1/2 and 2/2 together are every case)
   const [part, parts] = (process.env.GATE_PART ?? '1/1').split('/').map(Number)
-  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}]
+  const cases = [{name: 'hapoel-opens', club: 'hapoel-tel-aviv', fresh: true}, {name: 'hapoel-card-taken', club: 'hapoel-tel-aviv', lose: 120}, {name: 'hapoel-card-taken-late', club: 'hapoel-tel-aviv', lose: 'late'}, {name: 'hapoel-card-twice', club: 'hapoel-tel-aviv', lose: 'twice'}, {name: 'panathinaikos-opens', club: 'panathinaikos', fresh: true, plays: ['mood'] /* the print in its own green: it is inked again here */}, {name: 'hapoel-day-turns', club: 'hapoel-tel-aviv', turns: true}, {name: 'hapoel-films', club: 'hapoel-tel-aviv', plays: true}, {name: 'hapoel-computer-opens', club: 'hapoel-tel-aviv', desk: true, fresh: true}, {name: 'athens-piraeus', club: 'panathinaikos', stop: 'piraeus'}, {name: 'athens-kentro-card-taken', club: 'panathinaikos', stop: 'monastiraki', lose: 'late'}, {name: 'athens-kypseli-dog', club: 'panathinaikos', stop: 'kypseli', dog: true}, {name: 'athens-kypseli-stroke-card-taken', club: 'panathinaikos', stop: 'kypseli', dog: true, lose: 'stroke'}]
   if (!(parts >= 1 && part >= 1 && part <= parts)) throw new Error(`GATE_PART ${process.env.GATE_PART}: no such part`)
   for (const [i, x] of cases.entries()) if ((only ? x.name.includes(only) : i % parts === part - 1)) bad += await run(browser, cookies, x)
 } finally { await browser?.close(); server?.kill() }

@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-413 models. 87 of them are named by no file of the game's code: the first place to look for something new.
+414 models. 87 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -457,7 +457,8 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | model | words | years | where | triangles | phone KB | size w·h·d (m) | already used in |
 |---|---|---|---|---|---|---|---|
 | `fauna/kiosk-dog` | dog, animal, kiosk | any | every club | 1950 | 289 |  | flight, matchday, papers +1 |
-| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 598 |  | HoodHost, pets, outdoorAds +3 |
+| `pets/dubel` | dog, animal, companion | any | every club | 20000 | 618 |  | HoodHost, pets, outdoorAds +3 |
+| `pets/shahor` | dog, animal, companion, labrador | any | every club | 15365 | 487 |  | stroll, petBody, stroll |
 | `pets/tul` | dog, animal, companion | any | every club | 13904 | 495 |  | HoodHost, pets, petBody +1 |
 | `studio/small/cat-black` | cat, animal, alley | any | every club | 4687 | 475 | 0.51 · 0.56 · 0.74 | things |
 | `studio/small/cat-tabby` | cat, animal, alley | any | every club | 2724 | 584 | 0.14 · 0.3 · 0.59 | things |

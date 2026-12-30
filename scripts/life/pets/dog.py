@@ -227,7 +227,7 @@ def main(src, out):
     bpy.ops.wm.save_as_mainfile(filepath=out)
 
 
-def sculpt(P, ear):
+def sculpt(P, ear, lean=1.0):
     """the last measured change, over the finished animal: his own proportions. Skin, eyes, teeth, collar and bones all pass through it."""
     a, b = np.array([0, -.175, .43]), np.array([0, -.325, .565]); u = (b - a) / np.linalg.norm(b - a); P = P.copy(); x, y, z = P.T.copy()
     # ── belly level to the groin, the chest a little deeper
@@ -247,7 +247,27 @@ def sculpt(P, ear):
     P[:, 2] -= hd * (np.maximum(z - .635, 0) * .20 + 3.2 * np.maximum(np.abs(x) - .012, 0) ** 2 * smooth(.60, .64, z) * (1 - np.clip(ear * 2, 0, 1)))
     e = np.clip(ear, 0, 1) * smooth(.635, .67, z); P[:, 2] += e * (z - .645) * .30; P[:, 0] -= e * np.sign(x) * (z - .645) * .22; P[:, 1] += e * (y + .345) * .50
     # the head set close to the shoulders
-    t = (np.c_[x, y, z] - a) @ u / np.linalg.norm(b - a); return P - u * (.036 * smooth(0, 1, t))[:, None]
+    t = (np.c_[x, y, z] - a) @ u / np.linalg.norm(b - a); P = P - u * (.036 * smooth(0, 1, t))[:, None]; return P + (athlete(P) - P) * lean
+
+
+def athlete(P):
+    """the owner, 30.12.2026: he was an athlete, and a handsome one. The chest is the widest and the deepest of him, the waist is
+    drawn in and up, the rump is narrower than the ribs and lean, the back runs level or a little down from the withers."""
+    P = P.copy(); x, y, z = P.T.copy(); s = np.sign(x); ax = np.abs(x)
+    # ── rump and thighs: everything outside the bone comes in; the hock and the paw stay where they are
+    w = smooth(.17, .24, y) * smooth(.15, .25, z); inn = np.interp(z, [.18, .28, .36, .45, .50], [.060, .054, .054, .044, .040]); k = np.interp(z, [.18, .28, .36, .45, .50], [.60, .46, .46, .50, .55])
+    P[:, 0] = np.where(ax > inn, s * (inn + (ax - inn) * (1 - w * (1 - k))), x)
+    # the back of the thigh drawn forward, to a clean line from the tail to the hock; a hollow before the thigh
+    w = smooth(.31, .44, y) * smooth(.17, .26, z); P[:, 1] -= .036 * w
+    # ── the waist: in from the sides, and the belly drawn up from the last rib to the groin
+    w = bump(.13, .13, y) * smooth(.22, .27, z); P[:, 0] *= 1 - .13 * w
+    up = np.interp(y, [-.10, -.02, .06, .13, .20, .27, .33], [0, .010, .036, .062, .074, .058, 0]); P[:, 2] += up * smooth(.44, .27, z) * smooth(.20, .24, z) * (1 - smooth(.045, .078, ax) * smooth(.14, .21, y))
+    # ── withers up, loin and croup down
+    P[:, 2] += (np.interp(y, [-.26, -.17, -.09, .02, .12, .22, .32, .42], [0, .010, .014, .004, -.004, -.016, -.026, -.022])) * smooth(.28, .44, z)
+    # ── the shoulder stands out from the ribs behind it, the back is two long muscles with a line between
+    P[:, 0] += s * (.007 * bump(-.17, .075, y) - .006 * bump(-.075, .05, y)) * bump(.36, .12, z) * smooth(.05, .09, ax)
+    P[:, 2] -= .0045 * (1 - smooth(.0, .020, ax)) * smooth(-.10, 0, y) * (1 - smooth(.28, .34, y)) * smooth(.42, .46, z)
+    return P
 
 
 def settle(o, arm):
@@ -259,6 +279,7 @@ def settle(o, arm):
     eyes = {s: P[(pt == 1) & (np.sign(P[:, 0]) == s)].mean(0) for s in (1, -1)}
     for s, e in eyes.items():  # smaller eyes, set in
         r = np.linalg.norm(P - e, axis=1); k = (1 - smooth(.014, .032, r)) * .24; P = P + (e - P) * k[:, None] * [1, .3, 1.25]
+    seated = sculpt(P, ear, .30)  # sitting, the thigh bunches into a full muscle
     put(o, sculpt(P, ear)); bpy.context.view_layer.objects.active = arm
     for x in bpy.data.objects: x.select_set(x is arm)
     bpy.ops.object.mode_set(mode='EDIT')
@@ -267,6 +288,9 @@ def settle(o, arm):
     import fold; fold.fold(o, arm); Q = coords(o); E = []
     for s in (1, -1): k = (pt == 1) & (np.sign(Q[:, 0]) == s); E.append((Q[k].mean(0), float(np.ptp(Q[k][:, 0])) / 2))
     fold.shut(o, E, pt, W[:, names.index('jaw')])
+    cap = np.empty(len(P) * 3); o.data.attributes['cap'].data.foreach_get('vector', cap); cap = cap.reshape(-1, 3)[:, 0]
+    for s in (1, -1): k = cap == s; c = Q[k].mean(0); seated[k] = [c[0] * .5, c[1], c[2]] + (Q[k] - c) * .1  # the patch of the lying shape stays inside
+    q = o.shape_key_add(name='seated'); q.data.foreach_set('co', (Q + (seated - Q) * smooth(.02, .20, P[:, 1])[:, None]).ravel()); q.value = 0
 
 
 def unwrap(o):

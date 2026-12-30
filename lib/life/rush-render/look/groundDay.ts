@@ -13,6 +13,7 @@
  * Colours are the clubs' own (Hapoel red and white, Panathinaikos green and white); never yellow (rule
  * yellow-hapoel-only, the `banned` filter).
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import {onRoad} from '@/lib/life/hood/district/footprints'
@@ -63,7 +64,7 @@ function hutPaint(main: string, keep: Keep): THREE.CanvasTexture | null {
   g.fillStyle = 'rgba(20,16,14,.4)'; g.fillRect(0, 166, 256, 3)
   for (let i = 0; i < 46; i++) { const x = r() * 256, h = 30 + r() * 120, a = g.createLinearGradient(0, 0, 0, h); a.addColorStop(0, `rgba(70,52,38,${0.08 + r() * 0.16})`); a.addColorStop(1, 'rgba(70,52,38,0)'); g.fillStyle = a; g.fillRect(x, 0, 1 + r() * 5, h) }
   for (let i = 0; i < 60; i++) { g.fillStyle = r() < 0.6 ? 'rgba(122,98,76,.7)' : 'rgba(60,48,40,.45)'; g.fillRect(r() * 256, 256 - r() * r() * 150, 1 + r() * 5, 1 + r() * 9) }
-  const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+  const t = still(keep(new THREE.CanvasTexture(cv))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 /** its board, in the town's own language */
 function hutWord(word: string, main: string, keep: Keep): THREE.CanvasTexture | null {
@@ -71,7 +72,7 @@ function hutWord(word: string, main: string, keep: Keep): THREE.CanvasTexture | 
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; const g = cv.getContext('2d')!
   g.fillStyle = main; g.fillRect(0, 0, 512, 96); g.strokeStyle = '#f1ede2'; g.lineWidth = 4; g.strokeRect(8, 8, 496, 80)
   g.fillStyle = '#f1ede2'; g.font = headFont(58); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, 256, 52, 460)
-  const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
+  const t = still(keep(new THREE.CanvasTexture(cv))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t
 }
 
 export function groundDay(c: GroundDayCtx): THREE.Group | null {
