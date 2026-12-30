@@ -235,7 +235,7 @@ describe('wiring (source guards)', () => {
   })
   it('a look goes on at once only while unseen; cuts and the camera reach the troupe', () => {
     expect(human).not.toMatch(/then changes between two frames/)
-    expect(human).toMatch(/if \(hidden\) \{ strip\(h\); build\(h, a\) \} else waiting\.set/)
+    expect(human).toMatch(/if \(hidden \|\| !h\.model\) \{ strip\(h\); build\(h, a\) \} else waiting\.set/) // (or when he has nothing on yet: a phone reads his clothes first, rule life-only-what-is-due)
     expect(stage).toMatch(/troupe\?\.cut\(\)/)
     expect(stage).toMatch(/troupe\?\.unseen\(false\)/)
     expect(stage).toMatch(/minRank: view\.film \? 2 : 1, keep: view\.film \?/); expect(stage).toMatch(/troupe\?\.update\(cam\.position, .*\}, cam\)/)

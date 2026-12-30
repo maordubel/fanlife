@@ -50,6 +50,7 @@ import {instanceProp, placeProp, type PropId} from './props'
 import {productProp} from '@/lib/life/products'
 import {kitKiosks, kitLamps, kitShelters} from './kitDress'
 import {createFleet, type Fleet} from './fleet'
+import {dueFiles} from './due'
 import {createThings, thingFor, type Spot, type StreetThings, type ThingUse} from './things'
 import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
@@ -66,6 +67,7 @@ import {FACADE_REPEAT, ROOF_UV, eraAirCon, facadeKit, facadeOffset, facadeUnits,
 
 type V = {x: number; z: number}
 export type DistrictCtx = {
+  /** where he will stand when it opens */ start?: {x: number; z: number}
   scene: THREE.Scene; district: District; lots: readonly Rect[]; night: boolean; lite: boolean
   keep: <T extends {dispose(): void}>(x: T) => T
   roadMat: THREE.MeshStandardMaterial; paveMat: THREE.MeshStandardMaterial; facadeTex: THREE.Texture
@@ -225,7 +227,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = pilotTown(d.club); x.scene.add(G)
   // the real cars and the real street things (fleet.ts, things.ts): the dressers below hand them their places
   const gone = () => !!G.userData.gone, scarf = clothOf(d.club), fleet = createFleet({parent: G, lite: x.lite, year: x.year, town: x.town, plates: x.town !== 'other' || /^(maccabi-haifa|hapoel-)/.test(d.club), banned: x.banned, gone}, keep)
-  const things = createThings({parent: G, lite: x.lite, year: x.year, town: x.town, banned: x.banned, gone, scarf: scarf ? {a: scarf.main, b: scarf.second} : undefined}, keep)
+  // a phone reads a thing's file when he is on his way to the nearest of its kind (due.ts)
+  const due = x.lite ? dueFiles(true, x.start ?? null) : undefined
+  const things = createThings({parent: G, lite: x.lite, year: x.year, town: x.town, banned: x.banned, gone, due, scarf: scarf ? {a: scarf.main, b: scarf.second} : undefined}, keep)
   // what is stood early (a bench, a stop, a café's table) keeps its place from what is laid after it
   { const stand = things.stand; things.stand = (use, spots, replaces) => { if (LAID && EARLY.has(use)) { const k = STUDIO[thingFor(use, x.year, x.town, x.lite)[0] ?? '']; if (k) for (const p of spots) LAID.add({x: p.x, z: p.z, ry: p.ry ?? 0, hw: k.size[0]! / 2, hl: k.size[1]! / 2}) } return stand(use, spots, replaces) } }
   FLEET = fleet; THINGS = things; WALLS = wallsOf(d, x.lots, x.home); LAID = G.userData.pilotSurfaces ? layStreet(d, WALLS) : null
@@ -644,7 +648,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (matchdayG) void fleet.guard((x.year ?? 1995) >= 2010 ? 'suv-15' : 'vw-bus', (matchdayG.userData.vans ?? []) as {x: number; z: number; ry: number}[], d.club === 'panathinaikos' ? '#33466e' : '#eef0f2', day, matchdayG.children.filter(o => /^matchday-police-(van|stripe|glass|wheels|light)$/.test(o.name)))
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
-  const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
+  const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, due, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
   const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); hartov?.update(eye); cityKit?.update(eye) }
   // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
   if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }

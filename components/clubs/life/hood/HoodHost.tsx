@@ -1194,7 +1194,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); boxRef.current?.step('context lost', {hidden: document.hidden}); /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
+    const lost = (e: Event) => { e.preventDefault(); { const s = stageRef.current?.stats(); boxRef.current?.step('context lost', {hidden: document.hidden, phase: s?.phase, programs: s?.programs, mb: s?.card?.mb, textures: s?.textures}) } /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
     // a picture that does not come back in a few seconds of his looking at it: the page opens anew (comeBack.ts), never a still one for ever
     let late = 0
     const wait = () => { window.clearTimeout(late); if (!document.hidden) late = window.setTimeout(() => { if (document.hidden) return; boxRef.current?.step('not given back'); setSorry('lost') }, LOST_MS) }

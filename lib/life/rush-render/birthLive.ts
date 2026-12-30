@@ -26,6 +26,7 @@ export type BirthLiveDeps = {
   /** the glass, in drawn pixels */ size: () => {w: number; h: number}
   /** the card has finished what it was sent */ pause: () => Promise<void>; frame: () => Promise<void>
   /** what the street wears as well: never taken off the card from here */ shared: () => ReadonlySet<THREE.Texture>
+  /** the materials the street wears: they keep their programs */ worn: () => ReadonlySet<THREE.Material>
 }
 export type BirthLive = {
   /** everything of it is on the card; false: it was stopped */ lay(stop: () => boolean): Promise<boolean>
@@ -71,6 +72,11 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
   const mine = (f: () => void) => { const clear = r.autoClear, exp = r.toneMappingExposure, was = r.getRenderTarget(); r.autoClear = true; r.shadowMap.needsUpdate = true
     try { f() } finally { r.setRenderTarget(was); r.autoClear = clear; r.toneMappingExposure = exp } }
   const drop = (ts: Iterable<THREE.Texture>) => { const keep = d.shared(); for (const t of ts) if (!keep.has(t)) { t.dispose(); stream.off(t) } }
+  /** what these wear gives its programs back, unless the street or a set that stays wears it too (rule life-only-what-is-due) */
+  const undress = (gs: readonly THREE.Object3D[]) => {
+    const going = new Set(gs), worn = new Set<THREE.Material>(), off = new Set<THREE.Material>(), street = d.worn()
+    const walk = (o: THREE.Object3D, out: boolean) => { const g = out || going.has(o); for (const m of matsOf(o)) (g ? off : worn).add(m); for (const c of o.children) walk(c, g) }
+    walk(film.scene, false); for (const m of off) if (!worn.has(m) && !street.has(m)) m.dispose() }
   return {
     async lay(halt) {
       const stop = () => gone || halt(), aspect = fit()
@@ -91,8 +97,9 @@ export function birthLive(d: BirthLiveDeps): BirthLive {
       const stay = new Set(shots.flatMap(s => film.setsOf(s))), out2: THREE.Object3D[] = film.sets().filter(g => !stay.has(g)), kept = new Set<THREE.Texture>(), shapes = new Set<THREE.BufferGeometry>()
       for (const g of stay) { texturesOf(g, kept); g.traverse(o => { const x = (o as THREE.Mesh).geometry; if (x) shapes.add(x) }) }
       for (const g of out2) { drop([...texturesOf(g)].filter(t => !kept.has(t))); g.traverse(o => { const x = (o as THREE.Mesh).geometry; if (x && !shapes.has(x)) x.dispose() }) }
+      undress(out2)
     },
     mb: () => Math.round(stream.bytes() / 1048576),
-    dispose() { if (gone) return; gone = true; drop(texturesOf(film.scene)); film.scene.traverse(o => { (o as THREE.Mesh).geometry?.dispose() }); film.dispose(); target.dispose(); out.dispose() },
+    dispose() { if (gone) return; gone = true; undress([film.scene]); drop(texturesOf(film.scene)); film.scene.traverse(o => { (o as THREE.Mesh).geometry?.dispose() }); film.dispose(); target.dispose(); out.dispose() },
   }
 }

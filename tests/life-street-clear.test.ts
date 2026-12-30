@@ -30,8 +30,11 @@ async function dressed(club: 'hapoel-tel-aviv' | 'panathinaikos', year: number, 
   const raw = JSON.parse(fs.readFileSync(path.resolve('public/life/city', `${club}.json`), 'utf8')) as District
   const level = cityLevel(hoodLevel({id: club, skin: {strings: {}}, cast: {}, born: 1978} as never, 7), raw, 7), city = level.hood!.city!, scene = new THREE.Scene(), h = level.hood!.home
   const m = () => new THREE.MeshStandardMaterial()
-  dressDistrict({scene, district: city.district, lots: city.lots, night: false, lite, keep: (x: unknown) => x, rnd: seeded(99), roadMat: m(), paveMat: m(), facadeTex: new THREE.Texture(), plaster: ['#d8cdb8', '#c9b9a0'], banned: () => false, year, town: club === 'panathinaikos' ? 'ath' : 'tlv', seats: city.seats, door: level.hood!.door,
+  const street = dressDistrict({scene, district: city.district, lots: city.lots, night: false, lite, keep: (x: unknown) => x, rnd: seeded(99), roadMat: m(), paveMat: m(), facadeTex: new THREE.Texture(), plaster: ['#d8cdb8', '#c9b9a0'], banned: () => false, year, town: club === 'panathinaikos' ? 'ath' : 'tlv', seats: city.seats, door: level.hood!.door,
     home: homeAt(h)} as never)
+  await new Promise(r => setTimeout(r, 50))
+  // (a phone reads a thing on the way to it, rule life-only-what-is-due: he walks the whole town, so that every one of them stands)
+  const cam = new THREE.PerspectiveCamera(), all = city.district.buildings.flatMap(b => b.p); for (let x = Math.min(...all.map(q => q.x)); x < Math.max(...all.map(q => q.x)) + 90; x += 90) for (let z = Math.min(...all.map(q => q.z)); z < Math.max(...all.map(q => q.z)) + 90; z += 90) { cam.position.set(x, 2, z); cam.updateMatrixWorld(); street.view(cam) }
   await new Promise(r => setTimeout(r, 50))
   const items = (n: string): Item[] => { let l: Item[] = []; scene.traverse(o => { if (o.name === n && o.userData.standing) l = (o.userData.standing as () => Item[])() }); return l }
   return {level, d: city.district, cars: items('fleet'), things: items('things')}
