@@ -2,14 +2,14 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19665 story lines read, 3573 name a thing a hand could hold, in 1306 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2557.
+19666 story lines read, 3572 name a thing a hand could hold, in 1306 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2556.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 12 | 2061 (81%) |
+| an object drawn on the glass | 12 | 2060 (81%) |
 | the mini-game that is about it | 349 | 38 (1%) |
 | a model in the room, or in the street | 255 | 120 (5%) |
-| **nothing, the word alone** | 1941 | **338 (13%)** |
+| **nothing, the word alone** | 1940 | **338 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
@@ -188,8 +188,8 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | cup | 49 | 40 | · | 2 | 7 |
 | drum | 47 | 36 | 1 | 1 | 9 |
 | shoes | 45 | 42 | · | 1 | 2 |
-| two-tickets | 43 | 34 | 1 | 2 | 6 |
 | note | 43 | 35 | · | 2 | 6 |
+| two-tickets | 42 | 33 | 1 | 2 | 6 |
 | album | 40 | 29 | 2 | 5 | 4 |
 | phone | 39 | 31 | 1 | 2 | 5 |
 | half-ticket | 38 | 33 | · | · | 5 |

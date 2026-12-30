@@ -1052,12 +1052,14 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** what is being said now is said across his father's table (story/first-day.ts → THE_PROMISE): he goes to the chair for it, and stays on it */
   const atTable = useRef(false), offTable = useRef(0)
   /** nothing stands between him and that chair (asked again only when he has moved: it walks the whole way in its head) */
-  const wayTo = useRef<{k: string; ok: boolean; of: unknown} | null>(null), hears = useCallback((seat: {x: number; z: number; face: number}): boolean => { const s = runRef.current?.sim; if (!s) return false
-    const k = `${Math.round(s.x * 4)}:${Math.round(s.z * 4)}`; if (wayTo.current?.k !== k || wayTo.current.of !== level) wayTo.current = {k, of: level, ok: calledOver(s, acrossFrom(seat), (x, z) => openGround(level, x, z))}
-    return wayTo.current.ok }, [level])
+  const chairWay = useRef<{k: string; ok: boolean; of: unknown} | null>(null), hears = useCallback((seat: {x: number; z: number; face: number}): boolean => { const s = runRef.current?.sim; if (!s) return false
+    const k = `${Math.round(s.x * 4)}:${Math.round(s.z * 4)}`; if (chairWay.current?.k !== k || chairWay.current.of !== level) chairWay.current = {k, of: level, ok: calledOver(s, acrossFrom(seat), (x, z) => openGround(level, x, z))}
+    return chairWay.current.ok }, [level])
   /** may he be called to the chair from here: his father sits at the board, the other chair is kept, and nothing is between them */
   const canSit = useCallback((): boolean => { const run = runRef.current, seat = level.hood?.people.find(q => q.id === 'dad')?.seat, ps = playRef.current
     return !!run && !!seat && !ps.plan && chairKept(ps.state, ps.plan) && comesRef.current?.who !== 'dad' && hears(seat) }, [level, hears])
+  /** is it the ticket that his father has for him next (before a great night the paper comes first, and he brings that over himself) */
+  const tellsOf = useRef<{of: unknown; yes: boolean} | null>(null), atChair = useCallback((pl: StoryPlay): boolean => { if (tellsOf.current?.of !== pl.state) tellsOf.current = {of: pl.state, yes: !!toTheChair(storyTalk(pl, 'dad', undefined, THE_PROMISE.id))}; return tellsOf.current.yes }, [])
   /** the talk as it is had there, or as it was */
   const seated = useCallback((t: TalkScript): TalkScript => { const s = t.who === 'dad' && canSit() ? toTheChair(t) : null; if (s) { atTable.current = true; offTable.current = 0 } return s ?? t }, [canSit])
   /** who has already been spoken with in this chapter: nobody calls him over to say what they have just settled */
@@ -3127,7 +3129,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               else { const moving = Math.hypot(run.sim.vx, run.sim.vz) > 0.4 || Math.hypot(rawRef.current.x, rawRef.current.y) > 0.15 || !!goRef.current; if (!moving) turnIdle.current += STEP; else turnIdle.current = 0 // (whoever walks is never cut)
                 idleRef.current = 0; if (turnIdle.current >= (fm && nextOfFirstDay(pl.state) === fm.id ? TURN.soon / 2 : TURN.still) /* (one day, one breath between its pieces) */) { playTurnRef.current(t, inR); acc = 0; break } } }
             // his father calls him from where he sits (story/first-day.ts): the chair, and then the dead radio. Nobody gets up and walks over for it
-            const kept = !!fm && fm.id === THE_PROMISE.id && !pl.plan && !wokeRef.current && canSit(), calls = kept || (!!fm && CALLED_OUT.has(fm.id) && nextOfFirstDay(pl.state) === fm.id)
+            const kept = !!fm && fm.id === THE_PROMISE.id && !pl.plan && !wokeRef.current && atChair(pl) && canSit(), calls = kept || (!!fm && CALLED_OUT.has(fm.id) && nextOfFirstDay(pl.state) === fm.id)
             const seat0 = calls ? level.hood?.people.find(q => q.id === 'dad')?.seat : null
             if (calls && free && !later && maybeCome(roamRef.current) /* (a boy who is off down the street is left to it: roam.ts) */ && (!seat0 || hears(seat0)) && idleRef.current > (cameRef.current.has(fm.id) ? COMES.rest : 0.5) /* (told “not now”: he calls again) */ && !pendingDone.current) {
               idleRef.current = 0; cameRef.current.add('first'); cameRef.current.add(fm.id); const pt = wokeRef.current ? feelRef.current.pending : null; if (wokeRef.current) firstMade()
