@@ -23,6 +23,8 @@ export const dayGoesOn = (id: string, done: readonly string[] = []): boolean => 
 /** the piece of his first day that is in front of him; null: it is over (a life from before the morning was written has lived it) */
 export const nextOfFirstDay = (s: {age: number; done: readonly string[]}): string | null =>
   s.age > 6 || s.done.includes(LAST) ? null : FIRST_DAY.find(id => !s.done.includes(id)) ?? null
+/** the street's own small meetings wait for the day after: on this day he meets his father, his friend and the man at the kiosk (a woman asked a boy of six to write on the stub of a match he had not been to, between two pieces of the day, 30.12.2026) */
+export const othersMeet = (s: {age: number; done: readonly string[]}): boolean => nextOfFirstDay(s) === null
 /** lived, or behind him: the morning belongs to a day whose evening he has had */
 export const behind = (s: {done: readonly string[]}, id: string): boolean => s.done.includes(id) || (WRITTEN_LATER.includes(id) && s.done.includes(LAST))
 /** the day's own street: from the early afternoon only those who go to the match are out in it, all of them one way, and by the evening nobody is */

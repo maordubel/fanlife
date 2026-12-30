@@ -116,7 +116,7 @@ export const CAST_BOOK: readonly CastEntry[] = [
     picks: [k('hold', 'hold', 'Hold the last test for him', 'Your hand on the knob, his on the case. It clears.', 'He hands you the screwdriver as you come in.', 1, 2),
       k('try', 'dial', 'Ask to try yourself', 'You make it worse. He makes you listen to the difference instead of a lecture.', 'He puts a broken set in front of you: yours to listen to.', 2, 1),
       k('guess', 'paper', 'Say what you think it is', '“Think, or know?” He goes back to listening.', 'He keeps his ear to the set when you come in.', -1, -1)]},
-  {id: 'crowd-aliza', name: 'Aliza', role: 'the ticket woman', sex: 'f', kind: 'fiction', off: 35, from: 6, to: 19, at: 'kiosk', motion: 'write', look: L(S2, GR, BG, BK, {grey: true}),
+  {id: 'crowd-aliza', name: 'Aliza', role: 'the ticket woman', sex: 'f', kind: 'fiction', off: 35, from: 8, to: 19, at: 'kiosk', motion: 'write', look: L(S2, GR, BG, BK, {grey: true}),
     want: 'To write on the back of a ticket who came with whom.', hands: 'Knows who sat next to you by how your ticket is folded.', warms: 'Names of people the others forgot.', cools: 'A photo cut so someone at the edge is gone.',
     see: 'Aliza, writing on the back of a ticket', title: 'The back of the ticket', say: 'She holds out your ticket stub and a pen. “Write who you came with. The score, everyone remembers.”',
     picks: [k('friend', 'paper', 'Write your friend’s name', 'She reads it twice, and keeps the stub in her tin.', 'She tells you who you came with, years ago, from the stub.', 2, 1),

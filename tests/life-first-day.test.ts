@@ -8,7 +8,8 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {openGround} from '@/lib/life/rush/sim'
 import {filmFrame, filmLength, filmSees, filmShots, filmWords, isDayTurn, isLater, type FilmWorld} from '@/lib/life/hood/film'
 import {FIRST_CLOCK, missionStart} from '@/lib/life/hood/daylight'
-import {AT_THE_TABLE, dayGoesOn, FIRST_DAY, FOLK_GO, FOLK_GONE, folkNow, folkOut, nextOfFirstDay} from '@/lib/life/hood/story/first-day'
+import {AT_THE_TABLE, dayGoesOn, FIRST_DAY, FOLK_GO, FOLK_GONE, folkNow, folkOut, nextOfFirstDay, othersMeet} from '@/lib/life/hood/story/first-day'
+import {castEntry} from '@/lib/life/hood/castBook'
 import {accept, missionById, MISSIONS, nextMissions, resolve} from '@/lib/life/hood/story/director'
 import {wayActBase} from '@/lib/life/hood/story/way-acts'
 import {TABLE_ROOM} from '@/lib/life/hood/table-turns'
@@ -121,6 +122,12 @@ describe('LIFE · the chair his father kept for him', () => {
   it('between two pieces of the day nobody has another story for him', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'), f = src.slice(src.indexOf('const storyFor = useCallback'), src.indexOf('const dr = dramaFor('))
     expect(f).toContain('if (nextOfFirstDay(playRef.current.state) !== null) return null')
+  })
+  it('and nobody of the street stops him: the small meetings start the day after, and the ticket woman once he has been to a match', () => {
+    for (let n = 0; n < FIRST_DAY.length; n++) expect(othersMeet({age: 6, done: FIRST_DAY.slice(0, n)})).toBe(false)
+    expect(othersMeet({age: 6, done: FIRST_DAY})).toBe(true); expect(othersMeet({age: 30, done: []})).toBe(true)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8').match(/othersMeet\(/g)).toHaveLength(3)
+    expect(castEntry('crowd-aliza')!.from).toBeGreaterThanOrEqual(missionById('the-way-in')!.age)
   })
   it('whoever has walked up to him about one thing says that thing first', () => {
     const s0 = startAt('hapoel-tel-aviv', 'half-a-loaf'), play = newPlay(s0), his = nextMissions(s0).filter(o => o.mission.giver === 'dad' && !o.mission.prep)

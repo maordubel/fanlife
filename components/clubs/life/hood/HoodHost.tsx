@@ -211,7 +211,7 @@ import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turn
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {cutInto, dayCutPlace, DAY_CUT_SAYS, isDayCut, type DayCutId} from '@/lib/life/hood/day-cuts'
-import {AT_THE_TABLE, CALLED_OUT, dayGoesOn, FIRST_DAY, folkNow, nextOfFirstDay} from '@/lib/life/hood/story/first-day'
+import {AT_THE_TABLE, CALLED_OUT, dayGoesOn, FIRST_DAY, folkNow, nextOfFirstDay, othersMeet} from '@/lib/life/hood/story/first-day'
 import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, WON_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
 import {filmAbsent, filmSees, nobodyElse, turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, saysHour, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSeen, filmWaiting, filmScoreAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {FILMS, type Film as FilmPlan, type FilmCam} from '@/lib/life/hood/film'
@@ -3467,7 +3467,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (radioNow({at, week: ps.week, flags: ps.flags, lines: rl})) { setPlay({...playRef.current, state: {...ps, flags: {...ps.flags, [radioFlag(ps.week)]: true}}}); cue('click'); showBanner('minor', hoodWord('hood.radio.title'), rl.join(' · ')); window.setTimeout(persist, 0) } }
           // (Mum's loaf first: the kiosk is folding up — bread.ts)
           if (breadRef.current?.phase === 'out' && at.includes('kiosk')) { if (sceneRef.current) { sceneRef.current = null; setSceneNow(null) } return 'bread' as const }
-          const sc = at.length ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan, matchday: ps.day === 6, week: ps.week}) : null
+          const sc = at.length && othersMeet(ps) ? sceneAt({age: ps.age, at, flags: ps.flags, busy: !!playRef.current.plan, matchday: ps.day === 6, week: ps.week}) : null
           // (with no scene there, the kiosk's window has this week's shirt: shirtEye.ts)
           const eye = !sc && at.includes('kiosk') && !playRef.current.plan && shirtEye({things: club.things, born: club.born, age: ps.age, week: ps.week, flags: ps.flags}) ? 'the-eye' : null
           // (and at the corner, once a year, the away list is pinned up: trip.ts)
@@ -3867,7 +3867,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const rn = runRef.current!, {x, z} = rn.sim, hp = level.hood?.home, sc = level.hood?.yard, out: (Touchable & {on: (() => void) | null})[] = []
     const spot = (id: string, s: {x: number; z: number}, r: number, on: () => void) => out.push({k: 'spot', id, x: s.x, z: s.z, lo: 0.2, hi: 1.5, wide: 0.6, r, on})
     for (const p of level.hood!.people) if (!p.gone && !p.beside) out.push({k: 'person', id: p.id, x: p.x, z: p.z, lo: 0, hi: 1.8, wide: 0.5, r: p.r, on: null})
-    for (const c of streets?.cast(x, z) ?? level.hood?.cast ?? []) { const e = castEntry(c.id); if (e && castHere(e, playRef.current.state.age)) out.push({k: 'spot', id: c.id, x: c.x, z: c.z, lo: 0, hi: 1.8, wide: 0.5, r: 1.8, on: () => { castSpotRef.current = c; actOn('cast') }}) }
+    if (othersMeet(playRef.current.state)) for (const c of streets?.cast(x, z) ?? level.hood?.cast ?? []) { const e = castEntry(c.id); if (e && castHere(e, playRef.current.state.age)) out.push({k: 'spot', id: c.id, x: c.x, z: c.z, lo: 0, hi: 1.8, wide: 0.5, r: 1.8, on: () => { castSpotRef.current = c; actOn('cast') }}) }
     if (hp && roomAt(hp, x, z) !== null) { const d = stageRef.current?.pet?.()
       if (d) { out.push({k: 'dog', id: 'dubel', x: d.x, z: d.z, lo: 0, hi: 0.7, wide: 0.5, r: 1.25, on: () => actOn('dog')}); out.push({k: 'cat', id: 'tul', x: d.cat.x, z: d.cat.z, lo: d.cat.up * 0.4, hi: 0.3 + d.cat.up * 0.5, wide: 0.4, r: 1.05, on: () => actOn('cat')}) }
       spot('cupboard', hp.spots.cupboard, 1.1, () => actOn('cupboard')); spot('table', hp.spots.table, 1.2, () => actOn('table')); spot('radio', hp.spots.radio, 1.1, () => actOn('radio')) }
@@ -4081,7 +4081,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   function castSpotAt(x: number, z: number): boolean {
     const age = playRef.current.state.age
     let best: CastSpot | null = null, bd = 1.8
-    for (const cs of streets?.cast(x,z)??level.hood?.cast ?? []) { const c = castEntry(cs.id); if (!c || !castHere(c, age)) continue; const d = Math.hypot(cs.x - x, cs.z - z); if (d < bd) { bd = d; best = cs } }
+    for (const cs of streets?.cast(x,z)??level.hood?.cast ?? []) { const c = castEntry(cs.id); if (!c || !castHere(c, age) || !othersMeet(playRef.current.state)) continue; const d = Math.hypot(cs.x - x, cs.z - z); if (d < bd) { bd = d; best = cs } }
     castSpotRef.current = best; return !!best
   }
   /** his name on this club, or his role */
