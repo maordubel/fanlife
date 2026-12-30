@@ -12,8 +12,8 @@ import {DAY_MINUTES, wrapDay} from './daylight'
 import {GATES_EMPTY} from './groundDay'
 
 /** `near`: a scene this close to the clock begins as it is (minutes); `early`: the light stops this long before it, for the walk over;
- *  `still`/`roam`: seconds of a free street before the day goes on, standing or walking about; `soon`: and then somebody comes; `none`: the hour of a morning nobody has a scene in */
-export const TURN = {near: 75, early: 12, still: 4, roam: 22, soon: 1.6, none: 8 * 60 + 20} as const
+ *  `still`: seconds he stands, where it goes on, before the day goes on (whoever walks is never cut: roam.ts); `soon`: and then somebody comes; `none`: the hour of a morning nobody has a scene in */
+export const TURN = {near: 75, early: 12, still: 4, soon: 1.6, none: 8 * 60 + 20} as const
 export type Turn = {k: 'night' | 'later'; /** minutes of the day it lands on */ to: number}
 
 /** minutes from one hour forward to another (0 … 1439) */

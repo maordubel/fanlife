@@ -127,6 +127,10 @@ function finishHome(group: THREE.Group, owned: {dispose(): void}[]): number {
   const toWall = (p: THREE.Vector3, d: THREE.Vector3) => p.y > 0.9 && p.y < 2.6 && ((p.x < -2.79 && p.x > -2.96 && d.x > 0.6 && Math.abs(p.z) > 1.1) || (p.x > -2.8 && ((p.z > 0.94 && p.z < 1.11 && d.z > 0.6) || (p.z < -0.94 && p.z > -1.11 && d.z < -0.6))))
   for (const o of group.children) { const mesh = o as THREE.Mesh; if (!/^home-flat\.(furniture|dressing|props|decor)/.test(mesh.name) || !mesh.geometry.index) continue
     mesh.updateMatrix()
+    // Dad's armchair was baked in front of his room's doorway: it stands behind the table, still turned to the television (places/home.ts `set-armchair`)
+    { const P = mesh.geometry.attributes.position!, back = mesh.matrix.clone().invert(), turn = new THREE.Matrix4().makeTranslation(-6.75, 0, 1.95).multiply(new THREE.Matrix4().makeRotationY(-1.58)).multiply(new THREE.Matrix4().makeTranslation(3.4, 0, 2.2))
+      for (let i = 0; i < P.count; i++) { a.fromBufferAttribute(P, i).applyMatrix4(mesh.matrix); if (a.x < -3.95 || a.x > -2.82 || a.z < -2.68 || a.z > -1.7 || a.y < 0.004 || a.y > 1.15) continue; a.applyMatrix4(turn).applyMatrix4(back); P.setXYZ(i, a.x, a.y, a.z) }
+      P.needsUpdate = true; mesh.geometry.computeBoundingSphere(); mesh.geometry.computeBoundingBox() }
     const ix = mesh.geometry.index, pos = mesh.geometry.attributes.position!, keep: number[] = []
     for (let i = 0; i < ix.count; i += 3) { const tri = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; a.fromBufferAttribute(pos, tri[0]!).applyMatrix4(mesh.matrix); b.fromBufferAttribute(pos, tri[1]!).applyMatrix4(mesh.matrix); v.fromBufferAttribute(pos, tri[2]!).applyMatrix4(mesh.matrix)
       const mid = c3.set((a.x + b.x + v.x) / 3, (a.y + b.y + v.y) / 3, (a.z + b.z + v.z) / 3), glass = mesh.name === 'home-flat.furniture' && inside(a) && inside(b) && inside(v)
