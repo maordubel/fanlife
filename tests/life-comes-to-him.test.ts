@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from 'vitest'
 import {readFileSync} from 'node:fs'
-import {COMES, comesStep, homeward, roundTheCorner, setOff, staysWith, stride, whoComes, type Comes} from '@/lib/life/hood/district/comes'
+import {COMES, comesStep, homeward, roundTheCorner, setOff, staysWith, stride, walled, whoComes, type Comes} from '@/lib/life/hood/district/comes'
 import {besideHim} from '@/lib/life/hood/speech/view'
 
 // (the ground of a small street: a long house from z 20 to 30, and nothing else)
@@ -27,6 +27,14 @@ describe('they come to him (rule life-one-yes)', () => {
     expect(roundTheCorner(() => false, {x: 0, z: 0, heading: 0})).toBeNull()
     // nothing opens behind him: asked a second time, they come from wherever the street does
     const ahead = (_x: number, z: number) => z > 1 || Math.hypot(_x, z) < 0.5; expect(roundTheCorner(ahead, {x: 0, z: 0, heading: 0})).toBeNull(); expect(roundTheCorner(ahead, {x: 0, z: 0, heading: 0}, 1)).not.toBeNull()
+  })
+  it('never speaks to him through the front of a place: a wall between them is not in front of him (30.12.2026)', () => {
+    // (a place whose front is the long house of this street, he just inside it, its inside open by its door only)
+    const flat = {frontZ: 20, dir: 1, lot: {x0: -5, x1: 5, z0: 20, z1: 40}, rooms: []}, level = {hood: {people: [], venues: {flat_luxury: flat}}, standers: [], steps: []} as never
+    expect(walled(level, {x: 0, z: 19}, {x: 0, z: 31})).toBe(true)
+    expect(walled(level, {x: 0, z: 31}, {x: 2, z: 32}), 'both inside').toBe(false)
+    expect(walled(level, {x: 0, z: 10}, {x: 0, z: 19}), 'both outside').toBe(false)
+    expect(walled({hood: {people: []}} as never, {x: 0, z: 19}, {x: 0, z: 31}), 'no place here').toBe(false)
   })
   it('comes once for each thing, never over a mission, and not before he has had a moment of his own', () => {
     const o = {free: true, plan: null, giver: 'dad', mission: 'open-radio', came: new Set<string>(), idle: COMES.rest}
