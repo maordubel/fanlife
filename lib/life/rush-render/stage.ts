@@ -3677,12 +3677,18 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** a phone's last look before a picture: no thing in it is drawn on first use, wherever it came from. What the card does not hold goes up
    *  a portion a picture and the rest steps out of this one. A thing that came in the middle of the film of the day brought six pictures of a
    *  thousand pixels, 25 MB, in the very frame that first drew it (the gate, 30.12.2026). True: something had to step out */
-  const lookF = new THREE.Frustum(), lookM = new THREE.Matrix4(), lookOwn: THREE.Texture[] = []
+  const lookF = new THREE.Frustum(), lookM = new THREE.Matrix4(), lookOwn: THREE.Texture[] = [], lookMap = new WeakMap<THREE.Material, THREE.Texture | null | undefined>()
+  /** nothing of it is still on its way */
+  const whole1 = (x: THREE.Material): boolean => { const own: THREE.Texture[] = []; texOf(x, own); return own.every(t => onCard(t) || (t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) }
   const lastLook = (): boolean => { let sent = 0, left = false; cam.updateMatrixWorld(); lookF.setFromProjectionMatrix(lookM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
     scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry || !m.layers.test(cam.layers)) return
-      lookOwn.length = 0; if (Array.isArray(m.material)) { for (const x of m.material) if (x.visible) texOf(x, lookOwn) } else if (m.material.visible) texOf(m.material, lookOwn)
+      // (a cloth that is all up is looked at once, until something of it is put down or another picture is put on it)
+      const all = Array.isArray(m.material) ? m.material : [m.material]; lookOwn.length = 0; let known = true
+      for (const x of all) if (x.visible && !(upWhole.has(x) && lookMap.get(x) === (x as THREE.MeshStandardMaterial).map)) { known = false; texOf(x, lookOwn) }
+      if (known) return
       let n = 0; for (const t of lookOwn) { const im = t.image as {width?: number; data?: unknown} | null | undefined; if (im && (im.width || im.data) && !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) lookOwn[n++] = t }
-      lookOwn.length = n; if (!n || m.frustumCulled && !lookF.intersectsObject(m)) return
+      lookOwn.length = n; if (!n) { for (const x of all) if (x.visible && whole1(x)) { upWhole.add(x); lookMap.set(x, (x as THREE.MeshStandardMaterial).map) } return }
+      if (m.frustumCulled && !lookF.intersectsObject(m)) return
       cold?.want(m); let w = 0; for (const t of lookOwn) w += stream.due(t)
       if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); return }
       sent += w; for (const t of [...lookOwn]) sendSeen(t) })
