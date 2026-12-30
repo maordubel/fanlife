@@ -31,6 +31,7 @@ import {PAPERS_ID} from '../acts3d/papers'
 import {FOGGED_ID} from '../acts3d/fogged'
 import {COLOURS_ID} from '../acts3d/colours'
 import {EAR_ID} from '../acts3d/ear'
+import {PATCH_ID} from '../acts3d/patch'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -67,6 +68,8 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'first-noise/scarf-first': {act: 'last-bus', say: 'story.s.first-noise.mate', v: 'street'},
   // everybody said Monday, and he is the only one: at the gate, alone or on Ofir's three
   'monday-colours/open': {act: COLOURS_ID as unknown as ActId, go: 'school'}, 'monday-colours/under': {act: COLOURS_ID as unknown as ActId, go: 'school', v: 'under'},
+  // the neighbour's window (acts3d/patch.ts): he comes back from the kiosk with the tape, and the box is waiting
+  'the-window/own-up': {act: PATCH_ID as unknown as ActId, go: 'home'},
   // the small one's own match, at the hour of his: with a wire in one ear, or without
   'their-saturday/radio-in-one-ear': {act: EAR_ID as unknown as ActId, go: 'pitch'}, 'their-saturday/go-to-theirs': {act: EAR_ID as unknown as ActId, go: 'pitch', v: 'side'},
   'no-ticket/fence': {act: HUSH_ID as unknown as ActId, go: 'pitch', v: 'board'},
@@ -442,7 +445,7 @@ export const TURN_ON_THE_WAY: ReadonlySet<string> = new Set([
   'too-dear', // the coins are counted at the coach door; the far gate comes after the ride
   'hta-cup-stall', // the queue is at the stall he is leaving
   'md18-way-out', // he loses his father in the push before he finds him by the lamp post
-  'the-window/own-up', 'f03-window', 'organiser-shift/ask-her', 'cup-static/next-door', 'away-the-list/both-riders', 'fanzine-proof/show-the-proof',
+  'f03-window', 'organiser-shift/ask-her', 'cup-static/next-door', 'away-the-list/both-riders', 'fanzine-proof/show-the-proof',
   'fanzine-letter/the-page', 'fanzine-letter/the-letter', 'coach-rotate/the-shy-one', 'ata-the-window/whistle', 'loyal-taxi/the-cafe',
   // he is still where the question finds him: at the gate, on the stairs, at the bell; the way's last step is what he does about it
   'f06-envelope/buy', 'f20-picture/pose', 'f30-tickets/home', 'm06-double-knot/bolt', 'm09-wind/run', 'm09-wind/deputy', 'hall-small-to-sew/stencil',

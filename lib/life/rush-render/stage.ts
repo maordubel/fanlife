@@ -95,6 +95,7 @@ import {EYES, eyesNow, wayCeiling, wayDark, waySlope} from '@/lib/life/hood/plac
 import {cutTo, MEDIUM, type Face, type Lens} from '../hood/speech/view'
 import {dressHood, type HoodDress, type TalkDir} from './hood'
 import {createArena} from './acts/arena'
+import {housePaper} from './look/housePrint'
 import {keepFace, onShoulder, shoulderOf, turned as lensTurned, type Head3} from '../hood/acts3d/project'
 import {faceSide, landing, mixP, push, swing, toFace, WAY_IN, type Lens as WayLens, type P3} from '../hood/acts3d/entry'
 import {onStage, toLocal, toWorld} from '@/lib/life/hood/acts3d'
@@ -1176,7 +1177,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const doorLights: THREE.PointLight[] = []
   const hoodDress: HoodDress | null = level.hood ? dressHood({club: spec.skin, detailed: !!districtOf(spec.skin), look: level.hood ? placesLook(spec.skin, level.hood.year) : undefined, lights: doorLights, scene, keep, level, skin, night, lite, banned: h => bannedColour(h, skin), tint, person: (L0, id) => { const nb = neighbourBody(streetYear()), his = heroAgeNow() + 30; /* his father goes grey with the years; a dressed look does it by itself (human.ts period) */ const L = id === 'dad' && his >= 50 ? {...L0, hex: {...L0.hex, hair: his >= 62 ? '#a8a199' : '#6f655b'}} as Look : L0; const f = lookFig(L, {rank: 1, who: id === 'neighbour' && nb.female ? undefined : id ?? undefined, years: () => heroAgeNow() + (id === 'mate' ? 0 : id === 'dad' ? 30 : 45), female: id === 'neighbour' ? nb.female : undefined, cast: id === 'dad' ? 'father' : id === 'kiosk' ? 'father_heavy' : id === 'neighbour' ? nb.cast : id === 'mate' ? 'teen' : undefined, scale: id === 'mate' ? 0.81 : id === 'neighbour' ? nb.height / 1.87 : undefined, drop: id ? NEVER_WORN[id] : undefined, idle: id ? signatureIdle(id, null, streetYear()) : undefined}); if (id) named.set(id, f); return f }, sign: (a, b, c, w, h) => signTex(a, b, c, w, h)}) : null
   // the physical acts' props (acts/arena.ts): built with the street so they are warmed with it
-  const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z), lite, year: () => streetYear()}) : null
+  const arena = level.hood ? createArena({scene, keep, skin, banned: h => bannedColour(h, skin), ground: (x, z) => groundAt(x, z), lite, year: () => streetYear(), paper: () => housePaper({town: townOfClub(spec.skin, skin.town), lite, banned: h => bannedColour(h, skin), own: skin.p, keep})}) : null
   // the flat behind the front door (look/home.ts): part of the street's own scene
   let pets: PetsDress | null = null, petAct: {what: 'stroke-dog' | 'stroke-cat' | 'kick'; t: number} | null = null
   let doorScarf: THREE.Object3D | null = null, courtBall: THREE.Mesh | null = null

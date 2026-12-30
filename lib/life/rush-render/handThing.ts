@@ -55,6 +55,7 @@ const forms = (club: {a: string; b: string}): Readonly<Record<HandThing, Form>> 
   shirt: {geo: () => paintedParts([[box(0.28, 0.2, 0.035), club.a], [box(0.09, 0.02, 0.04, 0, 0.092), club.b], [box(0.05, 0.05, 0.038, 0.06, 0.03), club.b]]), half: 0.13, both: true, rough: 1},
   flag: {geo: () => folded(0.32, 0.18, club.a, club.b, 2), half: 0.15, both: true, rough: 1},
   book: {geo: () => paintedParts([[box(0.22, 0.27, 0.022), club.a], [box(0.206, 0.262, 0.016, 0.01), '#f1ead9'], [box(0.22, 0.27, 0.003, 0, 0, 0.011), club.a], [box(0.22, 0.27, 0.003, 0, 0, -0.011), club.a], [box(0.12, 0.03, 0.028, 0.01, 0.06), '#f1ead9']]), half: 0.1, both: true},
+  tape: {geo: () => paintedParts([[new THREE.TorusGeometry(0.042, 0.011, 6, 20).scale(1, 1, 1.5), '#e9e6de'], [new THREE.TorusGeometry(0.03, 0.004, 5, 20).scale(1, 1, 3.6), '#8f7f73']]), half: 0.045},
   cassette: {geo: () => paintedParts([[box(0.1, 0.064, 0.012), '#33353a'], [box(0.084, 0.034, 0.014, 0, 0.008), '#efe6cf'], [box(0.04, 0.012, 0.016, 0, 0.004), '#5a5f70']]), half: 0.045},
   poster: {geo: () => paintedParts([[rod(0.024, 0.024, 0.42), '#efe8d8'], [rod(0.0246, 0.0246, 0.012, 0.03), club.a]]), half: 0.17, both: true},
   cup: {geo: () => paintedParts([[new THREE.CylinderGeometry(0.036, 0.027, 0.09, 14), '#d9d4c8'], [new THREE.CylinderGeometry(0.0365, 0.034, 0.02, 14).translate(0, 0.015, 0), club.a]]), half: 0.02},

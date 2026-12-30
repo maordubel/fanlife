@@ -12314,6 +12314,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act.cue.panes-send`: “Two at once. Hold a room: a friend goes”
 - `story.act.cue.papers-flick`: “The light touches it: flick”
 - `story.act.cue.papers-last`: “Any flick. He’s waiting”
+- `story.act.cue.patch-drag`: “Drag it up to where it fits”
+- `story.act.cue.patch-off`: “Tap it to take it off”
+- `story.act.cue.patch-pull`: “Pull the tape across”
+- `story.act.cue.patch-tape`: “Last bit of tape”
 - `story.act.cue.paw-brush`: “Long strokes, head to tail”
 - `story.act.cue.paw-creep`: “Drag up, very slowly”
 - `story.act.cue.paw-hold`: “Hold still. He comes”
@@ -13357,6 +13361,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.how.mosaic`: “Sweep your hand over them”
 - `story.act3d.how.moves`: “Draw the ball round them”
 - `story.act3d.how.panes`: “Drag a wall. Hold a room to send a friend”
+- `story.act3d.how.patch`: “Drag a piece up to where it fits, and let go.”
 - `story.act3d.how.paw`: “Slowly, and let go when he stiffens”
 - `story.act3d.how.press`: “Straight in, then circles”
 - `story.act3d.how.rally`: “One touch: flick when it’s at your foot”
@@ -13662,6 +13667,22 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.panes.say.work.end`: “I sent it without you. It’s fine.”
 - `story.act3d.panes.say.work.there`: “Good. Here. And here.”
 - `story.act3d.panes.say.work.want`: “It goes out tonight. Are you here?”
+- `story.act3d.patch.ctl.move`: “Next place”
+- `story.act3d.patch.ctl.other`: “Another piece”
+- `story.act3d.patch.ctl.press`: “Stick it”
+- `story.act3d.patch.goal.end`: “Listen”
+- `story.act3d.patch.goal.pull`: “One strip across”
+- `story.act3d.patch.goal.work`: “Close it, piece by piece”
+- `story.act3d.patch.hint`: “The letters and the edges say where each one goes.”
+- `story.act3d.patch.say.end.draught`: “I’ve got just the sock for that.”
+- `story.act3d.patch.say.end.half`: “Leave it. Tea first.”
+- `story.act3d.patch.say.end.sealed`: “Now I can’t see you. Good.”
+- `story.act3d.patch.say.half`: “The street’s going dark. Keep going.”
+- `story.act3d.patch.say.hi`: “I’ve swept up. Let’s start.”
+- `story.act3d.patch.say.low`: “Easy. There isn’t much tape.”
+- `story.act3d.patch.say.out`: “And that was the tape.”
+- `story.act3d.patch.say.right`: “There. That one’s home.”
+- `story.act3d.patch.say.wrong`: “Look at the letters.”
 - `story.act3d.paw.ctl.go`: “Gently”
 - `story.act3d.paw.goal.brush`: “Brush with the coat”
 - `story.act3d.paw.goal.end`: “He is still here”
@@ -13809,6 +13830,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.score.level`: “Found”
 - `story.act3d.score.lift`: “times over the hats”
 - `story.act3d.score.panes`: “you came”
+- `story.act3d.score.patch`: “pieces in place”
 - `story.act3d.score.square`: “steps”
 - `story.act3d.score.throng`: “People passed”
 - `story.act3d.score.wind`: “of the scarf round you”
@@ -13937,6 +13959,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.stat.moves.two`: “Us [n] · [of] them”
 - `story.act3d.stat.panes`: “You came [n] times out of [of]”
 - `story.act3d.stat.panes.one`: “You came once out of [of]”
+- `story.act3d.stat.patch`: “Light still getting out: [n]%”
 - `story.act3d.stat.paw`: “Scares: [of]. He came anyway”
 - `story.act3d.stat.paw.gentle`: “Not one scare. He came by himself”
 - `story.act3d.stat.paw.max`: “He knew the step”
@@ -14039,6 +14062,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.act3d.tap.mosaic`: “One more row”
 - `story.act3d.tap.moves`: “Play it for me”
 - `story.act3d.tap.panes`: “To whoever needs you”
+- `story.act3d.tap.patch`: “Put this one up for me”
 - `story.act3d.tap.paw`: “One slow step”
 - `story.act3d.tap.press`: “Work the press”
 - `story.act3d.tap.rally`: “Hit it for me”
@@ -14590,6 +14614,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.call.act.tile-flick.left`: “Somebody else wins it, by a finger.”
 - `story.call.act.tile-flick.no`: “You go”
 - `story.call.act.tile-flick.yes`: “My go”
+- `story.call.act.till-the-glass.ask`: “You’ve got the tape? The box is cut.”
+- `story.call.act.till-the-glass.left`: “You hand over the tape and stand there. It gets closed without you.”
+- `story.call.act.till-the-glass.no`: “You do it”
+- `story.call.act.till-the-glass.yes`: “Let’s close it”
 - `story.call.act.touchline-mic.ask`: “It’s live in a moment. Will you hold the mic?”
 - `story.call.act.touchline-mic.left`: “Somebody else speaks. He says it nearly right.”
 - `story.call.act.touchline-mic.no`: “Not my voice”
@@ -15793,6 +15821,9 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.mem.md08.told.man`: “A big man was crying.”
 - `story.mem.md08.told.net`: “The ball was still spinning.”
 - `story.mem.md08.told.scorer`: “He ran the wrong way.”
+- `story.mem.patch.draught`: “I kept that sock. It outlived the window.”
+- `story.mem.patch.half`: “Half a window, and we drank the tea anyway. Good tea.”
+- `story.mem.patch.sealed`: “That cardboard held till the glass came. Not a breath of wind.”
 - `story.mem.roof.owe`: “The one from the roof is by the stairs. He still has the notebook, and you are still in it.”
 - `story.mem.roof.past`: “The one from the roof is by the stairs. He holds out a hand, just in case.”
 - `story.mem.roof.word`: “The one from the roof is by the stairs, on his own. He nods to you, once.”

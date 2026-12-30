@@ -77,7 +77,7 @@ const at = (o: THREE.Object3D, p: L3, dy = 0) => o.position.set(-p.u, p.y + dy, 
 /** a real match is on: its ball is the match's, not the yard's */
 const onPitch = (s: ArenaFrame['scene']) => s.k === 'lift' || s.k === 'up' || (s.k === 'toss' && s.v === 'pitch')
 
-export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string; s: string; t: string}; banned: (hex: string) => boolean; ground: (x: number, z: number) => number; lite: boolean; year: () => number | null}): Arena {
+export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string; s: string; t: string}; banned: (hex: string) => boolean; ground: (x: number, z: number) => number; lite: boolean; year: () => number | null; paper: () => THREE.Material}): Arena {
   const {scene, keep} = o
   const club = [o.skin.p, o.skin.s, o.skin.t].filter(c => !o.banned(c))
   const cA = club[0] ?? INK.chalk, cB = club.find(c => c !== cA) ?? INK.busDark
@@ -259,7 +259,7 @@ export function createArena(o: {scene: THREE.Scene; keep: Keep; skin: {p: string
   // the night on the roof (roof.ts)
   const storm = createRoof({lite: o.lite, bench, cA, accent, chalk: INK.chalk, basic, blob})
   // the acts written as one file each (plugs.ts)
-  const plugs = createPlugs({keep, lite: o.lite, bench, end, ball, cA, cB, accent, strong, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: film.stone, basic, blob, ring: ringTex, arrow: arrowTex, soft})
+  const plugs = createPlugs({keep, lite: o.lite, paper: o.paper, banned: o.banned, bench, end, ball, cA, cB, accent, strong, chalk: INK.chalk, dark: INK.busDark, warn: INK.warn, paint: mPaint, stone: film.stone, basic, blob, ring: ringTex, arrow: arrowTex, soft})
   // (their empty places stand in the scene from the start: a picture made later is made into its place, in the picture)
   root.add(...Object.values(plugs.groups))
   const groups = {...plugs.groups, kick, carry, run: runG, rope: ropeG, chant: chantG, spray: sprayG, frisk: friskG, ...ultras.groups, ...matchday.groups, ...handsOf.groups, ...closeTo.groups, ...lastOf.groups, ...yardOf.groups, ...storm.groups} as const

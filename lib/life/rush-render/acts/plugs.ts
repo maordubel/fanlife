@@ -21,6 +21,7 @@ import {drawPapers} from './papers'
 import {drawFogged} from './fogged'
 import {drawColours} from './colours'
 import {drawEar} from './ear'
+import {drawPatch} from './patch'
 
 export type PictureKit = {
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -31,6 +32,8 @@ export type PictureKit = {
   cA: string; cB: string; accent: string; /** the one of the club's colours that is most of a colour */ strong: string; chalk: string; dark: string; warn: string
   paint: THREE.Material; stone: THREE.Material
   basic: (p: THREE.MeshBasicMaterialParameters) => THREE.MeshBasicMaterial
+  /** the town's paper (look/housePrint.ts): the one sheet the whole street shares */ paper: () => THREE.Material
+  /** a colour this club never wears */ banned: (hex: string) => boolean
   blob: THREE.CanvasTexture; ring: THREE.CanvasTexture; arrow: THREE.CanvasTexture; soft: THREE.CanvasTexture
 }
 export type ActPicture = {
@@ -46,7 +49,7 @@ export type ActPicture = {
   /** the end is far off or he stands on its steps: he is as high as the act says */
   steps?: boolean
 }
-const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial, wind: drawWind, lift: drawLift, papers: drawPapers, fogged: drawFogged, colours: drawColours, ear: drawEar}
+const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial, wind: drawWind, lift: drawLift, papers: drawPapers, fogged: drawFogged, colours: drawColours, ear: drawEar, patch: drawPatch}
 export const isPlug = (k: string): k is PlugKind => k in MAKE
 /**
  * A picture is built the first time its act is asked for, never at the street's opening: together they hold more

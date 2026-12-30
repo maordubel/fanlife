@@ -154,7 +154,7 @@ const EN = {
   /* 4b · the-window */
   'story.m.the-window.title': 'The Window',
   'story.m.the-window.offer': '“That ball came through my kitchen window. I’m not cross. I am curious who is going to put it right.”',
-  'story.m.the-window.again': '“The window is still a window with a hole in it.”', 'story.m.the-window.done': '“Good as new. Better: now it has a story.”',
+  'story.m.the-window.again': '“The window is still a window with a hole in it.”', 'story.m.the-window.done': '“Now that window has a story.”',
   'story.m.the-window.a.own-up': 'Own up and tape it till the glass comes', 'story.m.the-window.a.work-it-off': 'Work it off: the shopping and the front step', 'story.m.the-window.a.pay': 'Pay for it from your tin',
   'story.m.the-window.c': '{mate} kicked it, not you. Nobody saw.',
   'story.m.the-window.c.tell-dad': 'Tell Dad how it really went', 'story.m.the-window.c.keep-quiet': 'Keep it between you and {mate}',
