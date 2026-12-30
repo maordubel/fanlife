@@ -9,6 +9,7 @@
  * and two painted planes: six draws, under a hundred triangles. Colours from the town's plaster greys and the lit amber of its
  * windows; no yellow, no word, no sign.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {Level} from '../../rush/level'
@@ -53,7 +54,7 @@ export function dressEdge(o: {scene: THREE.Scene; level: Level; night: boolean; 
   for (let y = 0; y < 4; y++) for (let x = 0; x < 30; x++) { const lit = r() < (o.night ? 0.4 : 0.1); c.fillStyle = lit ? '#ffb27a' : '#3a4150'; c.fillRect(48 + x * 66, 20 + y * 46, 36, 28) }
   c.fillStyle = '#2b2e36'; c.fillRect(cw / 2 - 180, ch - 150, 360, 150); c.fillStyle = '#4a4e58'; for (let y = ch - 150; y < ch; y += 7) c.fillRect(cw / 2 - 180, y, 360, 3)
   c.fillStyle = '#23262d'; c.fillRect(0, ch - 18, cw, 18)
-  const tex = keep(new THREE.CanvasTexture(cv)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
+  const tex = still(keep(new THREE.CanvasTexture(cv))); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8
   const face = new THREE.Mesh(keep(new THREE.PlaneGeometry(W, H)), keep(new THREE.MeshStandardMaterial({map: tex, roughness: 0.9, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.25})))
   face.rotation.y = Math.PI; face.position.set(0, H / 2, zEnd - 0.03); g.add(face)
   return {dispose() { scene.remove(g); tex.dispose() }}

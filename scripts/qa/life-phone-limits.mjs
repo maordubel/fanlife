@@ -17,6 +17,8 @@ export function judge(r, limits = LIMITS) {
   if (r.wasLost && r.lost === null) bad.push('the card was never taken away, so its return was not tested')
   if (r.early) bad.push('the loading card went while the graphics card was away')
   if (r.wasLost && r.loading === false) bad.push('the card was taken after the loading, so the loading was not tested')
+  // the browser closes the page at the third fall within half a minute: after the second one the card is left alone (rush-render/look/calm.ts)
+  if (r.twice) { if (!r.again) bad.push('the card was not taken a second time'); else { const n = r.frames.filter(f => f.t > r.again + 1200 && f.t < r.again + 29000).reduce((a, f) => a + f.shapes + f.pictures, 0); if (n > 1e6) bad.push(`${(n / 1e6).toFixed(1)} MB were sent within half a minute of the second fall; the third one closes the page`) } }
   if (r.sorry) bad.push('it ended on "Sorry, we crashed"')
   if (r.films && r.films.length < (r.asked ?? 5)) bad.push('the films were not all played')
   for (const f of r.films ?? []) if (!f.film) bad.push(`the film "${f.name}" never opened, so it was not measured`)

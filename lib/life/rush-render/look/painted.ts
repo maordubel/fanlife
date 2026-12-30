@@ -31,3 +31,19 @@ export function painted(w: number, h: number, paint: (g: CanvasRenderingContext2
   t.userData.size = [w, h] // (who counts megabytes reads this: to ask for the picture is to paint it)
   return t
 }
+
+/**
+ * A canvas that is painted once and never again (30.12.2026). The page held 156 of them while the street loaded, 53 MB beside the
+ * pictures already sent from them, and on a phone a canvas lives in the graphics process: the very one that ran out. Once such a
+ * picture is on the card its dots are kept by the page, exactly as they were, and the canvas gives its memory back; a card that
+ * was taken away is sent the dots again.
+ *
+ * Only for a canvas nobody draws on afterwards: whoever does keeps his canvas, and does not say `still`.
+ */
+export const still = <T extends THREE.Texture>(t: T): T => { t.userData.still = true; return t }
+/** its picture is on the card: the canvas is put down. True when it was */
+export function putDown(t: THREE.Texture): boolean {
+  const c = t.userData.still && !t.userData.size ? t.source.data as HTMLCanvasElement | null : null
+  if (!c || typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || !c.width || !c.height) return false
+  try { const dots = c.getContext('2d')?.getImageData(0, 0, c.width, c.height); if (!dots) return false; t.source.data = dots; c.width = c.height = 0; return true } catch { return false /* a picture from elsewhere may not be read: it stays as it is */ }
+}

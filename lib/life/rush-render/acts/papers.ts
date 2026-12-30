@@ -4,6 +4,7 @@
  * behind) with a boy among the papers; and one light that is not the day's: the lamp's, whose edge crosses the road and climbs
  * both walls. The mats, the cloths on the rails and that edge are the brightest things here; everything else waits for the sun.
  */
+import {still} from '../look/painted'
 import * as THREE from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
@@ -29,7 +30,7 @@ export function drawPapers(o: PictureKit): ActPicture {
   const {lite} = o, {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, shades, film} = o.bench, G = group('acts3d-papers')
   const box = (w: number, h: number, d: number, x: number, y: number, z: number, c: string, as?: Finish) => part(new THREE.BoxGeometry(w, h, d).translate(x, y, z), c, as)
   const rod = (r: number, h: number, x: number, y: number, z: number, c: string, as?: Finish) => part(new THREE.CylinderGeometry(r, r, h, 10).translate(x, y, z), c, as)
-  const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!); const t = o.keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
+  const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!); const t = still(o.keep(new THREE.CanvasTexture(c))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
   const lay = (w: number, h: number, map: THREE.Texture, colour: string, name: string, flat = true) => { const g = new THREE.PlaneGeometry(w, h); if (flat) g.rotateX(Math.PI / 2) /* the top of the picture is the far edge */; return mk(o.keep(g), o.basic({map, color: colour, blending: THREE.AdditiveBlending, side: THREE.DoubleSide}), name, G) }
 
   /* ─── the lane ─── */

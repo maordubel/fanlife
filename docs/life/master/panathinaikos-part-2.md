@@ -22863,6 +22863,7 @@ Every remaining English line the story prints on this club, by family, with its 
 - `story.keep.second-shirt`: “A second shirt, swapped”
 - `story.keep.service-receipt`: “A receipt from a roadside stop”
 - `story.keep.setlist`: “The setlist”
+- `story.keep.shahor-ball`: “Shahor’s old ball”
 - `story.keep.shelf-double`: “Your spare”
 - `story.keep.shelf-piece`: “The one that was missing”
 - `story.keep.shirt`: “The first shirt”

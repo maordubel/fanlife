@@ -15,6 +15,7 @@
  *    the cassette player as a teenager; a desk lamp and books as a young man; always the club's rug by the bed.
  * No words, no logos, no faces; the club's colour only on what the boy owns; never yellow.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
 import type {InteriorKit} from '@/lib/life/hood/places/interior'
@@ -41,7 +42,7 @@ export type StoryCtx = {
 function painted(keep: StoryCtx['keep'], w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat = false): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); if (!g) return null
-  draw(g); const t = keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t
+  draw(g); const t = still(keep(new THREE.CanvasTexture(cv))); t.colorSpace = THREE.SRGBColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t
 }
 
 export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: string[]} {

@@ -15,6 +15,7 @@
  * Every part of a place is one merged, vertex-coloured mesh (a draw or two a place); every colour through the club's
  * policy; never yellow.
  */
+import {still} from './painted'
 import * as THREE from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -43,7 +44,7 @@ const soft = (w: number, h: number, d: number, r: number) => new RoundedBoxGeome
 const tilted = (w: number, h: number, d: number, ax: number, x: number, y: number, z: number, az = 0) => new THREE.BoxGeometry(w, h, d).rotateX(ax).rotateZ(az).translate(x, y, z)
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
+  const t = still(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t
 }
 const mesh = (g: THREE.BufferGeometry, m: THREE.Material, name: string) => { const o = new THREE.Mesh(g, m); o.name = name; o.receiveShadow = true; return o }
 

@@ -1,5 +1,5 @@
 {
- "note": "LIFE: the family’s dog and cat, built by scripts/life/pets",
+ "note": "LIFE: the family’s dog and cat, and a labrador of the neighbourhood, built by scripts/life/pets",
  "animals": [
   {
    "id": "dubel",
@@ -9,13 +9,13 @@
     "url": "https://sketchfab.com/3d-models/db650c92277e4880ab445c8d25d1fe4b",
     "licence": "CC-BY-4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "originalSha256": "0e8e185901b4948f29dc4a96e62ddc66687452b515a588741cfa36b0023103da",
+    "originalSha256": "fd39125591db7a09512d1e49bebec39926e4dd0b351e1016ddc41ae6e15af401",
     "changes": "proportions, tail, ears, eyes, teeth, collar, skeleton, shape keys and clips rebuilt; coat painted new by code (scripts/life/pets)"
    },
    "files": [
     {
      "file": "dubel.glb",
-     "bytes": 571992,
+     "bytes": 591876,
      "triangles": 20000,
      "texture": 1024,
      "clips": [
@@ -32,13 +32,14 @@
      "shapes": [
       "folded",
       "shut",
-      "yawn"
+      "yawn",
+      "seated"
      ],
-     "sha256": "c72cfffd00ba1d0bb237cb670ef630e9d68cfba668319562d8c99ad3f3663566"
+     "sha256": "8c9b4c2fbc7f631ea85b334f82bcc1847aeffc5713f52d18f65dc7d3562d26b9"
     },
     {
      "file": "dubel-lod1.glb",
-     "bytes": 218776,
+     "bytes": 223816,
      "triangles": 4000,
      "texture": 512,
      "clips": [
@@ -55,9 +56,10 @@
      "shapes": [
       "folded",
       "shut",
-      "yawn"
+      "yawn",
+      "seated"
      ],
-     "sha256": "5dd014ed05281328f2a17bfc569b873a18e26af97d6669d9d87c3152325f0cd7"
+     "sha256": "4ab20bb244e7dc5bf3684b8c42492f8ac4001512be6d5cc7dae9f3d4f2b2a9f3"
     }
    ]
   },
@@ -100,6 +102,53 @@
      ],
      "shapes": [],
      "sha256": "682d923f0adf3b2535afac3cc08c2ade5aee5bb55e998b819d9e77452253be73"
+    }
+   ]
+  },
+  {
+   "id": "shahor",
+   "base": {
+    "title": "Labrador Dog",
+    "author": "kenchoo",
+    "url": "https://sketchfab.com/3d-models/1f56cfbab07e4fe49b5d9e521c82073a",
+    "after": "\"Dog\" by all of life (https://skfb.ly/oHLVz), CC BY 4.0",
+    "licence": "CC-BY-4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "originalSha256": "6537d99636d0175bc42dfa63c8999d4b6376f9032a7f8d5563d7bbf807a2965a",
+    "changes": "proportions, closed mouth, size, skeleton, weights, clips and collar rebuilt; coat and eyes painted by code (scripts/life/pets)"
+   },
+   "files": [
+    {
+     "file": "shahor.glb",
+     "bytes": 647136,
+     "triangles": 15365,
+     "texture": 1024,
+     "clips": [
+      "idle",
+      "look",
+      "walk",
+      "trot",
+      "sit",
+      "wag"
+     ],
+     "shapes": [],
+     "sha256": "84c517ac1f7a2d5c48ada10d155fea8546fae11e677c4fd4781d956c2157b127"
+    },
+    {
+     "file": "shahor-lod1.glb",
+     "bytes": 210672,
+     "triangles": 3194,
+     "texture": 512,
+     "clips": [
+      "idle",
+      "look",
+      "walk",
+      "trot",
+      "sit",
+      "wag"
+     ],
+     "shapes": [],
+     "sha256": "81064e6d421a71a9c47035b443646a7b6248428c621bbd90d49d67b761131253"
     }
    ]
   }

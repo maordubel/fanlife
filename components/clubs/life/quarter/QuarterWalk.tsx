@@ -18,7 +18,8 @@ import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {boxReport, openBox, readBox, sendBox} from '@/lib/life/hood/blackbox'
 import {LOST_MS, noteBack} from '@/lib/life/hood/comeBack'
 import {BEAT_MS, fell, markUp, openOn, sessionOf, tabName, type Rung} from '@/lib/life/hood/spare'
-import {browserStore, readSave, writeSettings, type HoodSettings, type Store} from '@/lib/life/hood/save'
+import {besideDog, canStroke, giveBall, startStroll, stepStroll, stroke, STROLL, type Stroll} from '@/lib/life/hood/quarter/stroll'
+import {browserStore, readSave, writeSave, writeSettings, type HoodSettings, type Store} from '@/lib/life/hood/save'
 import {clubLang, langDir, loadLang, setScreenLang, type Lang} from '@/lib/life/hood/lang'
 import {hoodWord} from '@/lib/life/hood/words'
 import {accentFor, hotFor} from '@/lib/life/hood/shell'
@@ -29,7 +30,8 @@ import {stickAt as stickPush, STICK} from '@/lib/life/hood/stick'
 import {startHood, stepHood, type HoodRun} from '@/lib/life/hood/run'
 import {clockAfter} from '@/lib/life/hood/daylight'
 import {cityAir, soundScene} from '@/lib/life/hood/soundScene'
-import {STEP, type Input} from '@/lib/life/rush/sim'
+import {openGround, STEP, type Input} from '@/lib/life/rush/sim'
+import {carAt} from '@/lib/life/rush/level'
 import {lightStreet} from '@/lib/life/rush-render/look/diet'
 import {heroBody} from '@/lib/life/rush-render/human/age'
 import {gpuHurt, noteGpuHurt} from '@/lib/life/rush-render/look/sharp'
@@ -115,8 +117,8 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
   const [gpuDown, setGpuDown] = useState(false), quality = pickQuality({gpuDown, saved: settings.quality, asked, coarse, district: true})
   const [raw, setRaw] = useState<AthensRaw | null>(null), [noMap, setNoMap] = useState(false), [said, setWords] = useState(lang === 'en' ? 1 : 0)
   const w = useCallback<W>((k, v) => hoodWord(k, v), [])
-  const [k, setK] = useState(0.03), [ready, setReady] = useState(false), [sorry, setSorry] = useState<'lost' | 'err' | 'died' | null>(null), [picking, setPicking] = useState(false), [near, setNear] = useState<string | null>(null), [touch, setTouch] = useState(coarse), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null), [leaving, setLeaving] = useState(false)
-  const canvasRef = useRef<HTMLCanvasElement | null>(null), stageRef = useRef<Stage | null>(null), runRef = useRef<HoodRun | null>(null), keys = useRef<Record<string, boolean>>({}), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0}), lookPtr = useRef({id: -1, x: 0, y: 0}), steer = useRef<SteerFrame | null>(null), arrow = useRef<HTMLElement | null>(null), dist = useRef<HTMLElement | null>(null), named = useRef<HTMLElement | null>(null), sound = useRef<LifeSound | null>(null), sprint = useRef(false), still = useRef(false), clock = useRef(12 * 60 + 40)
+  const [k, setK] = useState(0.03), [ready, setReady] = useState(false), [sorry, setSorry] = useState<'lost' | 'err' | 'died' | null>(null), [picking, setPicking] = useState(false), [near, setNear] = useState<string | null>(null), [dogNear, setDogNear] = useState(false), [gift, setGift] = useState(false), [touch, setTouch] = useState(coarse), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null), [leaving, setLeaving] = useState(false)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null), stageRef = useRef<Stage | null>(null), runRef = useRef<HoodRun | null>(null), keys = useRef<Record<string, boolean>>({}), stick = useRef({id: -1, ox: 0, oy: 0, x: 0, y: 0}), lookPtr = useRef({id: -1, x: 0, y: 0}), steer = useRef<SteerFrame | null>(null), arrow = useRef<HTMLElement | null>(null), dist = useRef<HTMLElement | null>(null), named = useRef<HTMLElement | null>(null), sound = useRef<LifeSound | null>(null), petRef = useRef<() => void>(() => {}), sprint = useRef(false), strollRef = useRef<Stroll | null>(null), still = useRef(false), clock = useRef(12 * 60 + 40)
   still.current = picking || !!sorry || leaving
   useEffect(() => { let on = true; void loadLang(lang).then(t => { if (on) { setScreenLang(lang, t); setWords(n => n + 1) } }).catch(() => { if (on) setWords(n => n + 1) }); void loadAthens().then(m => { if (on) { if (m) setRaw(m); else setNoMap(true) } }); return () => { on = false } }, [lang])
 
@@ -153,7 +155,11 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
     const run = startHood(level); run.sim.heading = facing(level, level.start); runRef.current = run
     const view = (): View => { const st = save?.story?.state, flags = st?.flags ?? {}, keeps = st?.keeps ?? []
       return {cam: 'chase', ending: false, endT: 0, outcome: null, intro: 0, brief: false, hood: {matchday: false, groundFull: false, job: 'idle', shirt: keeps.includes('shirt'), wear: closetWear({flags, done: st?.done ?? [], year}, null, clothOf(club.id, club.skin))}} as View }
-    const seenAs = view()
+    // the man and his dog, somewhere on their round when he comes up (the square's bus stop finds them near)
+    const stroll = quarter === STROLL.in ? startStroll(to === 'kypseli' ? 0.93 : 0.3 + 0.5 * Math.random()) : null; strollRef.current = stroll
+    const seenAs: View = {...view(), ...(stroll ? {stroll} : {})}
+    // they stand at the kerb while a car goes by
+    const cars = (p: {x: number; z: number}) => level.cars.some(c => c.v > 0 && [0, 0.7, 1.4].some(q => { const k = carAt(c, run.sim.t + q); return Math.hypot(k.x - p.x, k.z - p.z) < c.len / 2 + 1 }))
     const humans = import('@/lib/life/rush-render/human/kit').then(q => q.preloadHumans(lightStreet(quality), heroBody(age).cast)).catch(() => false)
     void Promise.all([import('@/lib/life/rush-render/stage'), humans, facesReady()]).then(async ([{createStage}, ok]) => {
       if (!alive) return; setK(0.3)
@@ -168,7 +174,9 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
       await st.warm(q => { if (alive) setK(0.6 + 0.4 * q) }, {sim: run.sim, view: seenAs}); if (!alive) return
       box.step('warm'); setK(1); setReady(true)
     }).catch(e => { if (!alive) return; box.step('fail', {why: String((e as Error)?.stack ?? e).slice(0, 1200)}); tell('the picture failed'); setSorry('err') })
-    const taken = (e: Event) => { e.preventDefault(); box.step('context lost', {hidden: document.hidden}); if (!document.hidden) { noteGpuHurt(); fell(store, start.tab) } window.clearTimeout(lost); lost = window.setTimeout(() => { if (!document.hidden) setSorry('lost') }, LOST_MS) }, given = () => { window.clearTimeout(lost); setSorry(s => s === 'lost' ? null : s) }
+    const taken = (e: Event) => { e.preventDefault(); box.step('context lost', {hidden: document.hidden}); if (!document.hidden) { noteGpuHurt(); fell(store, start.tab) } window.clearTimeout(lost); lost = window.setTimeout(() => { if (!document.hidden) setSorry('lost') }, LOST_MS) }, given = () => { window.clearTimeout(lost); setSorry(s => s === 'lost' ? null : s)
+      // (the loading card until the street is laid again: rush-render/look/calm.ts may give the card half a minute first)
+      const home = shownRef.current ? stageRef.current?.returned() : null; if (home) { setReady(false); void home.then(() => { if (alive) setReady(true) }) } }
     canvas.addEventListener('webglcontextlost', taken); canvas.addEventListener('webglcontextrestored', given)
     const size = () => stageRef.current?.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight); window.addEventListener('resize', size)
 
@@ -180,12 +188,17 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame); const real = Math.max(0, Math.min((now - last) / 1000, 0.25)); last = now
       const st = stageRef.current; if (!st || !shownRef.current) return
-      if (!still.current) { clock.current = clockAfter(clock.current, real); st.setClock(clock.current); acc += real; let n = 0; while (acc >= STEP && n++ < 12) { stepHood(run, pad(), STEP); acc -= STEP } if (n >= 12) acc = 0 }
+      if (!still.current) { clock.current = clockAfter(clock.current, real); st.setClock(clock.current); acc += real; let n = 0; while (acc >= STEP && n++ < 12) { stepHood(run, stroll && stroll.pet >= 0 ? {x: 0, z: 0, sprint: false, act: false} : pad(), STEP); acc -= STEP
+          if (stroll) { stepStroll(stroll, run.sim, STEP, cars)
+            // a stroke: he goes the last step to him by himself, and faces him
+            if (stroll.pet >= 0) { const g = besideDog(stroll, run.sim), e = Math.min(1, STEP * 6); if (openGround(level, g.x, g.z)) { run.sim.x += (g.x - run.sim.x) * e; run.sim.z += (g.z - run.sim.z) * e } run.sim.heading = Math.atan2(stroll.dog.x - run.sim.x, stroll.dog.z - run.sim.z) } } } if (n >= 12) acc = 0 }
+      // the lens comes round to their side while his hand is on the dog
+      if (stroll && stroll.pet >= 0 && lookPtr.current.id === -1) { const to = run.sim.heading + 1.15, d = Math.atan2(Math.sin(to - st.viewYaw()), Math.cos(to - st.viewYaw())); st.look(d * Math.min(1, real * 4), 0) }
       st.render(run.sim, seenAs, real)
       const s = stick.current; if (s.id !== -1) setStickAt({x: s.ox, y: s.oy, dx: Math.max(-1, Math.min(1, s.x)) * STICK.radius, dy: Math.max(-1, Math.min(1, s.y)) * STICK.radius})
       const {sim} = run, snd = sound.current
       if (++tick % 20 === 0) {
-        const m = atMouth(built.mouths, sim); setNear(m?.stop.id ?? null)
+        const m = atMouth(built.mouths, sim); setNear(m?.stop.id ?? null); setDogNear(!!stroll && canStroke(stroll, sim))
         const sc = soundScene({clock: clock.current, toGround: Infinity, matchday: false, speed: sim.speed, sprinting: sim.sprinting, covered: still.current, talking: false, town: 'ath'})
         snd?.loop('street', sc.street.name, sc.street.level); gap = sc.stepEvery; snd?.setSurface(sc.floor)
         if (level.hood?.city?.district.sea) { let sea = Infinity; for (const l of level.hood.city.district.sea.water) for (const q of l) sea = Math.min(sea, Math.hypot(q.x - sim.x, q.z - sim.z)); const air = cityAir({club: 'olympiacos', year, clock: clock.current, covered: still.current, toSea: sea}); snd?.city('sea', air.level) }
@@ -200,7 +213,7 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
       if (snd && gap > 0 && !still.current) { stepIn -= real; if (stepIn <= 0) { stepIn = gap; snd.play('step') } }
     }
     raf = requestAnimationFrame(frame)
-    if (probe) Object.assign(window as object, {__quarter: {run, mouths: built.mouths, go: (x: number, z: number, h?: number) => { run.sim.x = x; run.sim.z = z; if (h !== undefined) run.sim.heading = h }, clock: (m: number) => { clock.current = m }, turn: (y: number) => stageRef.current?.look(y - (stageRef.current?.viewYaw() ?? 0), 0)}})
+    if (probe) Object.assign(window as object, {__quarter: {run, stroll, mouths: built.mouths, go: (x: number, z: number, h?: number) => { run.sim.x = x; run.sim.z = z; if (h !== undefined) run.sim.heading = h }, clock: (m: number) => { clock.current = m }, turn: (y: number) => stageRef.current?.look(y - (stageRef.current?.viewYaw() ?? 0), 0)}})
     // (the measure of the phone gate, by the names it already asks for)
     if (owner || probe) Object.assign(window as object, {__hoodGl: () => stageRef.current?.stats() ?? null})
     return () => { alive = false; cancelAnimationFrame(raf); window.clearInterval(beat); window.clearTimeout(lost); document.removeEventListener('visibilitychange', seen); window.removeEventListener('pagehide', left); left(); window.removeEventListener('resize', size); canvas.removeEventListener('webglcontextlost', taken); canvas.removeEventListener('webglcontextrestored', given); stageRef.current?.dispose(); stageRef.current = null; setReady(false) }
@@ -210,7 +223,8 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
 
   // keys and the first touch (the sound wakes on it, and the thumb stick shows)
   useEffect(() => {
-    const down = (e: KeyboardEvent) => { if (KEYS.has(e.code)) { if (!still.current) e.preventDefault(); keys.current[e.code] = true } else if (e.code === 'Escape') setPicking(false) ; wake() }, up = (e: KeyboardEvent) => { keys.current[e.code] = false }, blur = () => { keys.current = {} }
+    const down = (e: KeyboardEvent) => { if (KEYS.has(e.code)) { if (!still.current) e.preventDefault(); keys.current[e.code] = true } else if (e.code === 'Escape') setPicking(false); else if (e.code === 'KeyE' && !e.repeat && !still.current) petRef.current()
+       wake() }, up = (e: KeyboardEvent) => { keys.current[e.code] = false }, blur = () => { keys.current = {} }
     let asked = false
     const wake = () => { if (!settings.sound || asked) { sound.current?.wake(); return } asked = true; void import('../sound').then(m => { sound.current = new m.LifeSound(); sound.current.wake() }) }, point = (e: PointerEvent) => { if (e.pointerType === 'touch') setTouch(true); wake() }
     window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', blur); window.addEventListener('pointerdown', point)
@@ -223,6 +237,11 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
   const lookOff = (e: React.PointerEvent) => { if (e.pointerId === lookPtr.current.id) lookPtr.current.id = -1 }
   const lookOn = {onPointerDown: (e: React.PointerEvent) => { if (lookPtr.current.id === -1) { lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY}; hold(e) } }, onPointerMove: (e: React.PointerEvent) => { const L = lookPtr.current; if (e.pointerId !== L.id) return; const dx = e.clientX - L.x, dy = e.clientY - L.y; L.x = e.clientX; L.y = e.clientY; stageRef.current?.look(-dx * 3.6 / Math.max(320, innerWidth), -dy * 1.4 / Math.max(480, innerHeight)) }, onPointerUp: lookOff, onPointerCancel: lookOff}
 
+  // a hand on the dog. The first time in this life he gives his ball for it, straight into the Box of the life that waits at home
+  const pet = () => { const o = strollRef.current, run = runRef.current; if (!o || !run || !canStroke(o, run.sim)) return
+    stroke(o); setDogNear(false); sound.current?.play('dog-brush'); if (!giveBall(readSave(store, club.id))) return
+    window.setTimeout(() => { const kept = giveBall(readSave(store, club.id)); if (kept && writeSave(store, club.id, kept)) { sound.current?.play('keep'); setGift(true); window.setTimeout(() => setGift(false), 5200) } }, STROLL.stroke * 1000) }
+  petRef.current = pet
   const {accent, on: onAccent} = accentFor(club.skin, club.id), hot = hotFor(club.skin, club.id), here = stopById(near) ?? dest
   return (
     <div className={hood.lgRoot + ' ' + css.root} dir={langDir(lang)} lang={lang} data-lang={lang} data-dir={langDir(lang)} data-reduced={reduced} data-life="quarter" data-quarter={quarter} data-ready={ready} data-screen={ready ? 'playing' : 'boot'} style={{'--lg-accent': accent, '--lg-on-accent': onAccent, '--lg-hot': hot.hot, '--lg-on-hot': hot.on, '--lg-club': hot.hot} as React.CSSProperties}>
@@ -236,7 +255,7 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
           <button type="button" className="min-h-tap" onClick={goHome} data-life="quarter-back"><Icon n="back" /><span>{w('quarter.home')}</span></button>
         </header>
         <footer className={css.foot} dir="ltr">
-          {near ? <button type="button" dir="auto" className={css.go + ' min-h-tap'} onClick={() => setPicking(true)} data-life="quarter-down">{w('quarter.metro')}</button> : <p className={css.way}><i ref={arrow} aria-hidden="true">↑</i><span ref={dist} dir="auto" /></p>}
+          {gift ? <p className={css.gift} role="status" dir="auto" data-life="quarter-ball">{w('quarter.dog.ball')}</p> : dogNear ? <button type="button" dir="auto" className={css.go + ' min-h-tap'} onClick={pet} data-life="quarter-dog">{w('quarter.dog')}</button> : near ? <button type="button" dir="auto" className={css.go + ' min-h-tap'} onClick={() => setPicking(true)} data-life="quarter-down">{w(stopById(near)?.bus ? 'quarter.ride' : 'quarter.metro')}</button> : <p className={css.way}><i ref={arrow} aria-hidden="true">↑</i><span ref={dist} dir="auto" /></p>}
           {touch && <button type="button" className={css.run + ' min-h-tap'} aria-label={w('hood.act.sprint')} onPointerDown={() => { sprint.current = true }} onPointerUp={() => { sprint.current = false }} onPointerCancel={() => { sprint.current = false }} onPointerLeave={() => { sprint.current = false }} onContextMenu={e => e.preventDefault()}><Icon n="sprint" /></button>}
         </footer>
       </>}

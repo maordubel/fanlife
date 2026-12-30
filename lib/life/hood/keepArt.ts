@@ -82,7 +82,7 @@ export const KEEP_ART: Readonly<Record<string, Art>> = {
   'dead-radio': a('radio', 'dead'), headphones: a('headphones'),
   // ── small things ──
   'foreign-coin': a('coin', 'foreign'), 'flask-cup': a('cup', 'flask'), 'halftime-cup': a('cup', 'paper'), 'w-armchair-mug-memory': a('cup', 'mug'), 'draw-prize': a('trophy', 'tin'), 'their-badge': a('badge', 'theirs'), 'the-mark': a('badge', 'mark'),
-  'press-pass': a('lanyard', 'press'), 'duty-badge': a('lanyard', 'duty'), 'venue-lanyard': a('lanyard', 'venue'), 'the-first-whistle': a('whistle'), 'coach-whistle': a('whistle', 'cord'), 'socket-adaptor': a('adaptor'), 'two-rings': a('rings'),
+  'press-pass': a('lanyard', 'press'), 'duty-badge': a('lanyard', 'duty'), 'venue-lanyard': a('lanyard', 'venue'), 'the-first-whistle': a('whistle'), 'shahor-ball': a('ball', 'tennis'), 'coach-whistle': a('whistle', 'cord'), 'socket-adaptor': a('adaptor'), 'two-rings': a('rings'),
   'two-clocks': a('clock', 'two', {n: 2}), 'paint-chip': a('chip'), chalk: a('chalk', 'stick'), 'chalk-tally': a('chalk', 'tally'), 'yard-chalk': a('chalk', 'posts'), 'closed-board': a('chalk', 'board', {wear: 'smear'}), 'double-board': a('chalk', 'double'),
   'the-wall-piece': a('wall'), 'kiosk-sign': a('sign', 'kiosk'), 'coach-sign': a('sign', 'coach'), 'old-set-board': a('sign', 'board'), 'cardboard-letter': a('cutout'), 'seat-number': a('seat'), 'vendors-tray': a('tray'),
   box: a('box'), 'tin-of-stubs': a('box', 'stubs'), 'dads-rail': a('shirt', 'rail', {n: 3}), 'paper-map': a('map'), 'map-with-a-mark': a('map', 'mark'), 'road-map': a('map', 'road'),

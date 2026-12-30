@@ -4,6 +4,7 @@
  * the ultras' bench: painted sets from Blender, the album's own men on the cards (`hood/swapDeck.ts`), the family's scanned
  * dog in another coat (`look/petBody.ts`). No new light.
  */
+import {still} from '../look/painted'
 import {facesReady, headFont} from '../../type'
 import * as THREE from 'three'
 import type {ArenaFrame, L3, PawScene, StallScene, SwapScene, TossScene} from '@/lib/life/hood/acts3d/types'
@@ -38,7 +39,7 @@ export function createHands(o: {
   const {keep, lite, end} = o, {group, mk, inst, more, clear, sent, piece, part, built, glows, pools, gBox, gPlane, gFlat, TOWN, crowd, dress, pick} = o.bench
   const groups = {stall: group('acts3d-stall'), swap: group('acts3d-swap'), toss: group('acts3d-toss'), paw: group('acts3d-paw')}
   const std = (p: THREE.MeshStandardMaterialParameters) => keep(new THREE.MeshStandardMaterial({roughness: 0.8, metalness: 0, ...p}))
-  const face = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; draw(g); const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; void facesReady().then(() => { g.clearRect(0, 0, w, h); draw(g); t.needsUpdate = true }); return t }
+  const face = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; draw(g); const t = still(keep(new THREE.CanvasTexture(c))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; void facesReady().then(() => { g.clearRect(0, 0, w, h); draw(g); t.needsUpdate = true }); return t }
   const round = o.basic({color: o.dark, transparent: false}); round.depthWrite = true; for (const g of [groups.stall, groups.swap, groups.toss, groups.paw]) { const m = mk(gFlat, round, 'round', g); m.position.set(0, -0.3, 8); m.scale.set(140, 1, 140) }
   // a number in the house's own display face, as big as a phone needs it
   const digit = (t: string, ink: string, bg?: (g: CanvasRenderingContext2D) => void) => face(128, 128, g => { bg?.(g); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = headFont(96); g.fillText(t, 64, 70, 104) })

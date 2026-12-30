@@ -6,6 +6,7 @@
  *
  * The lines are kept as lines (`Stroke`) and laid on one small canvas, sent to the card only when something on it changed.
  */
+import {still} from '../look/painted'
 import * as THREE from 'three'
 import type {ArenaFrame, L3} from '@/lib/life/hood/acts3d/types'
 import {CAR, leftOf, type FoggedScene, type Stroke} from '@/lib/life/hood/acts3d/fogged'
@@ -72,7 +73,7 @@ export function drawFogged(o: PictureKit): ActPicture {
 
   /* ─── the street: an evening that goes past, out of focus ─── */
   const land = film.ground('asphalt', G, {hour: 'evening'}); land.mesh.position.y = ROAD
-  const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); if (g) draw(g); const t = o.keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace; return t }
+  const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); if (g) draw(g); const t = still(o.keep(new THREE.CanvasTexture(c))); t.colorSpace = THREE.SRGBColorSpace; return t }
   const far = tex(1024, 256, g => {
     const sky = g.createLinearGradient(0, 0, 0, 256); sky.addColorStop(0, '#1d2739'); sky.addColorStop(0.45, '#2c394d'); sky.addColorStop(1, '#1a212c'); g.fillStyle = sky; g.fillRect(0, 0, 1024, 256)
     let x = 0, i = 0; while (x < 1024) { const w = 70 + 90 * wob(i), h = 110 + 90 * wob(i + 40); g.fillStyle = `rgb(${24 + 12 * wob(i + 7)},${31 + 12 * wob(i + 7)},${43 + 12 * wob(i + 7)})`; g.fillRect(x, 256 - h, w, h)

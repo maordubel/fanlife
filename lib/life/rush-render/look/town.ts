@@ -16,6 +16,7 @@
  * Era-aware through `era.ts` (the story's decade). Every colour through the club's policy; never yellow; no text, no
  * flag, no face. One shadow light (none of this casts on `lite`), instanced throughout.
  */
+import {still} from './painted'
 import {headFont} from '../../type'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -68,7 +69,7 @@ export function painted(parts: [THREE.BufferGeometry, string][]): THREE.BufferGe
 }
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
-  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const t = still(new THREE.CanvasTexture(c)); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return t
 }
 /** marks that read as a sign from across the street and say nothing up close (no readable text in the world) */

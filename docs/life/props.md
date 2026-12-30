@@ -2,18 +2,18 @@
 
 Written by `node --import tsx scripts/life/story/props.ts`. Do not edit by hand. Nouns: `lib/life/hood/thingWords.ts`. Drawings: `lib/life/hood/keepArt.ts`, `components/clubs/life/hood/KeepObject.tsx`.
 
-19664 story lines read, 3572 name a thing a hand could hold, in 1305 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2556.
+19665 story lines read, 3573 name a thing a hand could hold, in 1306 nodes (a mission, a drama, a scene, a person, a game). One row of the count is one thing in one node: 2557.
 
 | carried by | before 24.12.2026 | now |
 |---|---|---|
-| an object drawn on the glass | 12 | 2060 (81%) |
+| an object drawn on the glass | 12 | 2061 (81%) |
 | the mini-game that is about it | 349 | 38 (1%) |
 | a model in the room, or in the street | 256 | 120 (5%) |
-| **nothing, the word alone** | 1939 | **338 (13%)** |
+| **nothing, the word alone** | 1940 | **338 (13%)** |
 
 A thing carried in more than one way is counted once, by the first of these. "Drawn" means the screen is asked and answers with a drawing; it is not a claim that a person looked at it. In a talk the same thing is held out again only after 45 seconds, so ten lines about one ticket show it once. A card of several lines (Dad's list, the last card) shows one thing for all of them and each of its lines is counted, so the true number is a little higher there.
 
-## What he keeps: 294 things, 12 he carries
+## What he keeps: 295 things, 12 he carries
 
 Every one has its own row. `nothing` is a thing the sentence itself says is not an object (a promise, a name).
 
@@ -61,6 +61,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | headphones | 1 | headphones |
 | coin | 1 | foreign-coin |
 | trophy | 1 | draw-prize |
+| ball | 1 | shahor-ball |
 | adaptor | 1 | socket-adaptor |
 | rings | 1 | two-rings |
 | clock | 1 | two-clocks |
@@ -174,7 +175,7 @@ Every one has its own row. `nothing` is a thing the sentence itself says is not 
 | photo | 104 | 81 | · | 7 | 16 |
 | coat | 102 | 77 | · | 5 | 20 |
 | shirt | 100 | 80 | 4 | 8 | 8 |
-| ball | 86 | 65 | 5 | 6 | 10 |
+| ball | 87 | 66 | 5 | 6 | 10 |
 | box | 72 | 58 | · | 1 | 13 |
 | card | 67 | 52 | 4 | 1 | 10 |
 | list | 64 | 59 | · | · | 5 |

@@ -11,6 +11,7 @@
  * list per club is cut and filtered by `scripts/life/cut-graffiti.py`, and every colour below goes through
  * `paint()`, which drops anything the club's rival-colour policy forbids (the yellow band for Hapoel too).
  */
+import {still} from './look/painted'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
@@ -52,7 +53,7 @@ function seeded(seed: number) { let s = (seed >>> 0) % 2147483647 || 1984; retur
 function canvas(w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, repeat?: [number, number]) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h
   draw(cv.getContext('2d')!, w, h)
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  const t = still(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat) }
   return t
 }
