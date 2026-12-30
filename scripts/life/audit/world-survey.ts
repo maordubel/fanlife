@@ -50,7 +50,22 @@ export function survey(level: Level, extra: readonly T[] = []) {
   const miss: string[] = [], narrow: string[] = []
   // (how near he must come: a person is talked to at 2.2 m; a thing on the ground is picked up at about 1.1 m; a spot used at 1 m)
   const reachOf = (id: string) => id.startsWith('person') || id.startsWith('cast') ? 2.6 : id.startsWith('pickup') || id.startsWith('sticker') || id.startsWith('spot') ? 1.1 : 3
-  for (const t of targets) { const c = nearestFree(t.x, t.z, reachOf(t.id)); if (c < 0 || !reach[c]) miss.push(t.id); else if (neck[c]! < 0.45) narrow.push(`${t.id}(${(neck[c]! * 2 + BODY * 2).toFixed(1)}m)`) }
+  // (half a metre is too coarse for a doorway of 1.2 m or a balcony: what the grid above did not reach is walked again round it at ten
+  //  centimetres, from the ground that was reached, with the same body and the same narrowest gap: 30.12.2026)
+  const close = (t: T, r: number): {got: boolean; gap: number} => {
+    const g = 0.1, R = 8, n = Math.round(2 * R / g) + 1, ox = t.x - R, oz = t.z - R, on = new Uint8Array(n * n), far = new Float32Array(n * n)
+    const inside = (k: {x0: number; x1: number; z0: number; z1: number}, x: number, z: number) => x >= k.x0 && x <= k.x1 && z >= k.z0 && z <= k.z1
+    const near = <K extends {x0: number; x1: number; z0: number; z1: number}>(ks: readonly K[]) => ks.filter(k => k.x1 > ox - 1 && k.x0 < ox + 2 * R + 1 && k.z1 > oz - 1 && k.z0 < oz + 2 * R + 1), areas = near(level.areas), blocks = near(level.blocks)
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = ox + i * g, z = oz + j * g; if (areas.some(a => inside(a, x, z)) && !blocks.some(k => inside(k, x, z))) on[j * n + i] = 1 }
+    // how far each point is from the nearest thing, measured to the middle of the ten centimetres it stands in
+    const M = 6; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (on[j * n + i]) { let d = M * g; for (let dj = -M; dj <= M; dj++) for (let di = -M; di <= M; di++) { const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < n && b < n && !on[b * n + a]) d = Math.min(d, Math.hypot(di, dj) * g) } far[j * n + i] = d }
+    const w = new Float32Array(n * n), todo: number[] = []
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = ox + i * g, z = oz + j * g, a = ix(x), b1 = iz(z); if (a < 0 || b1 < 0 || a >= nx || b1 >= nz || far[j * n + i]! < BODY || !reach[b1 * nx + a] || Math.hypot(b.x0 + a * G - x, b.z0 + b1 * G - z) > g) continue; w[j * n + i] = far[j * n + i]!; todo.push(j * n + i) }
+    for (let h = 0; h < todo.length; h++) { const c = todo[h]!, i = c % n, j = (c - i) / n; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) { const a = i + di, bj = j + dj, m = bj * n + a; if (a < 0 || bj < 0 || a >= n || bj >= n || far[m]! < BODY) continue; const v = Math.min(w[c]!, far[m]!); if (v > w[m]!) { w[m] = v; todo.push(m) } } }
+    let best = 0; for (let c = 0; c < w.length; c++) if (w[c]! && Math.hypot(ox + (c % n) * g - t.x, oz + Math.floor(c / n) * g - t.z) <= r) best = Math.max(best, w[c]!)
+    return {got: best > 0, gap: best * 2}
+  }
+  for (const t of targets) { const c = nearestFree(t.x, t.z, reachOf(t.id)); if (c < 0 || !reach[c]) { const q = close(t, reachOf(t.id)); if (!q.got) miss.push(t.id); else if (q.gap < 0.9) narrow.push(`${t.id}(${q.gap.toFixed(1)}m)`) } else if (neck[c]! < 0.45) narrow.push(`${t.id}(${(neck[c]! * 2 + BODY * 2).toFixed(1)}m)`) }
   let islands = 0; for (let c = 0; c < free.length; c++) if (free[c] && !reach[c]) islands++
   // emptiness: 10 m cells of walkable street with nothing in 10 m
   const things = [...targets, ...level.blocks.map(k => ({id: 'b', x: (k.x0 + k.x1) / 2, z: (k.z0 + k.z1) / 2})), ...level.standers.map(s => ({id: 's', x: s.x, z: s.z}))]

@@ -140,7 +140,7 @@ function acrossTown(t: Hands, p: VenuePlan) {
 }
 /** the flat by the square: honey tiles, peeling cream frames, an orange sofa, a bar in the kitchen's corner, music on white shelves */
 function byTheSquare(t: Hands, p: VenuePlan) {
-  const U = 4.05, cream = '#e3d9b8', {a, c, D, H} = glassWall(t, p, U, {frame: cream, head: 2.3, t: 0.1}), r = roll(31), pine = '#c48a55', pine2 = '#b57b48'
+  const U = 4.05, cream = '#e3dbc4', {a, c, D, H} = glassWall(t, p, U, {frame: cream, head: 2.3, t: 0.1}), r = roll(31), pine = '#c48a55', pine2 = '#b57b48'
   // the double door, both leaves folded back onto the balcony's wall; thin curtains; three records over it
   for (const [v, s] of [[a - 0.02, -1], [c + 0.02, 1]] as const) { const q = v + s * 0.3, lo = Math.min(v, v + s * 0.6), hi = Math.max(v, v + s * 0.6); if (lo < 0) continue; t.box(cream, U + 0.09, U + 0.13, lo, hi, 0.03, 0.75); for (const x of [lo, hi - 0.08]) t.box(cream, U + 0.09, U + 0.13, x, x + 0.08, 0.75, 2.24); t.box(cream, U + 0.09, U + 0.13, lo, hi, 2.16, 2.24); t.box(cream, U + 0.09, U + 0.13, lo, hi, 1.45, 1.51); t.box('#c9d4d2', U + 0.105, U + 0.112, lo + 0.08, hi - 0.08, 0.75, 2.16); void q }
   for (const v of [a - 0.12, c + 0.12]) for (let k = 0; k < 6; k++) t.cyl(k % 2 ? '#f3f0e6' : '#e5e1d3', U - 0.13 + (k % 2) * 0.025, v - 0.11 + k * 0.045, 0.05, 2.42, 0.026, 0.022, 7); t.rod('#8d8a80', [U - 0.12, 0.05, 2.44], [U - 0.12, c + 0.4, 2.44], 0.011)
@@ -173,12 +173,12 @@ function byTheSquare(t: Hands, p: VenuePlan) {
   // a lamp on a pole by the sofa's end; a bare bulb
   t.to('over'); t.rod('#4a4640', [2.0, 2.3, H], [2.0, 2.3, 2.55], 0.006); t.cyl('#d9d5ca', 2.0, 2.3, 2.5, 2.57, 0.022, 0.026, 8); t.ball('#fff1df', 2.0, 2.3, 2.45, 0.05)
   // ---- the balcony ----
-  t.to('balcony'); const R0 = 5.04; t.box('#b9aa93', U + 0.07, 5.4, 0, D, 0.004, 0.02); for (let u = U + 0.27; u < R0; u += 0.2) t.box('#8d7f6b', u, u + 0.006, 0, D, 0.02, 0.0204); for (let v = 0.2; v < D; v += 0.2) t.box('#8d7f6b', U + 0.07, R0, v, v + 0.006, 0.02, 0.0204)
-  for (const [on, v] of [['front', 0.03], ['back', D - 0.03]] as const) { t.to(on); t.box('#e6e0d2', U + 0.07, 5.38, v - 0.03, v + 0.03, 0, H) } t.to('balcony') // (its two ends: each leaves when the lens is past it)
+  t.to('balcony'); const R0 = 5.44; t.box('#b9aa93', U + 0.07, 5.8, 0, D, 0.004, 0.02); for (let u = U + 0.27; u < R0; u += 0.2) t.box('#8d7f6b', u, u + 0.006, 0, D, 0.02, 0.0204); for (let v = 0.2; v < D; v += 0.2) t.box('#8d7f6b', U + 0.07, R0, v, v + 0.006, 0.02, 0.0204)
+  for (const [on, v] of [['front', 0.03], ['back', D - 0.03]] as const) { t.to(on); t.box('#e6e0d2', U + 0.07, 5.78, v - 0.03, v + 0.03, 0, H) } t.to('balcony') // (its two ends: each leaves when the lens is past it)
   // a low plastered wall, and over it the iron rail, painted rust-red more than once
   t.box('#dfd8c8', R0 + 0.02, R0 + 0.16, 0.03, D - 0.03, 0, 0.62); t.box('#cfc7b5', R0, R0 + 0.18, 0.03, D - 0.03, 0.62, 0.66); for (let v = 0.3; v < D; v += 0.62) t.rod('#9a4f3d', [R0 + 0.09, v, 0.66], [R0 + 0.09, v, 1.0], 0.016, 0.016, 6); t.rod('#a85945', [R0 + 0.09, 0.05, 1.01], [R0 + 0.09, D - 0.05, 1.01], 0.034, 0.034, 10); t.rod('#9a4f3d', [R0 + 0.09, 0.05, 0.83], [R0 + 0.09, D - 0.05, 0.83], 0.012, 0.012, 5)
-  t.cyl('#bfd0cf', 4.66, 3.9, 0.68, 0.692, 0.27, 0.27, 22); t.cyl('#33373a', 4.66, 3.9, 0.66, 0.68, 0.275, 0.275, 22, true); for (let k = 0; k < 3; k++) { const q = k * 2.09; t.rod('#33373a', [4.66 + Math.cos(q) * 0.22, 3.9 + Math.sin(q) * 0.22, 0], [4.66 + Math.cos(q) * 0.2, 3.9 + Math.sin(q) * 0.2, 0.67], 0.01, 0.01, 5) } t.cyl('#8b5a3a', 4.6, 3.84, 0.692, 0.72, 0.05, 0.055, 12)
-  pot(t, 4.86, 0.28, 0.02, 0.32); t.leaves(LEAF, 4.86, 0.28, 0.62, 0.2, 0.4, 60, 0.13, r); pot(t, 4.86, 3.1, 0.02, 0.3); t.leaves(LEAF, 4.86, 3.1, 0.52, 0.2, 0.3, 50, 0.11, r, 0.9)
+  t.cyl('#bfd0cf', 5.06, 3.9, 0.68, 0.692, 0.27, 0.27, 22); t.cyl('#33373a', 5.06, 3.9, 0.66, 0.68, 0.275, 0.275, 22, true); for (let k = 0; k < 3; k++) { const q = k * 2.09; t.rod('#33373a', [5.06 + Math.cos(q) * 0.22, 3.9 + Math.sin(q) * 0.22, 0], [5.06 + Math.cos(q) * 0.2, 3.9 + Math.sin(q) * 0.2, 0.67], 0.01, 0.01, 5) } t.cyl('#8b5a3a', 5.0, 3.84, 0.692, 0.72, 0.05, 0.055, 12)
+  pot(t, 5.26, 0.28, 0.02, 0.32); t.leaves(LEAF, 5.26, 0.28, 0.62, 0.2, 0.4, 60, 0.13, r); pot(t, 5.26, 3.1, 0.02, 0.3); t.leaves(LEAF, 5.26, 3.1, 0.52, 0.2, 0.3, 50, 0.11, r, 0.9)
 }
 
 export function dressOwnFlat(o: {scene: THREE.Object3D; plan: VenuePlan; gr: boolean; lite: boolean; night: boolean; club: string; second: string; keep: Keep; std: (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial}): OwnFlat | null {
