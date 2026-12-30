@@ -60,7 +60,7 @@ def hold(w, t):
     """where the tin is, and which way it stands"""
     h = hand(w, t)
     if BACK:
-        x = -.38 if w == 'driver' else .38; hid = (x + .04, .85, .108 if w == 'driver' else .100), (.12, 1, -.30); u = ease((t - TAKE) / .16); up = (.10, 1, .20); at = (h[0], h[1] + .03, h[2] + .01); return lerp(hid[0], at, u), lerp(hid[1], up, u)
+        x = -.38 if w == 'driver' else .38; hid = (x + (.088 if w == 'driver' else .066), .812 if w == 'driver' else .826, .118 if w == 'driver' else .110), (.08, 1, -.50); u = ease((t - TAKE) / .16); up = (.10, 1, .20); at = (h[0], h[1] + .03, h[2] + .01); return lerp(hid[0], at, u), lerp(hid[1], up, u)
     return (h[0], h[1] + .025, h[2] + .005), (.04 if w == 'driver' else -.04, 1, .10)
 TAKE = 1.31
 crowd = None if os.environ.get('BARE') else Crowd()
