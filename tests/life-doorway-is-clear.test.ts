@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest'
 import * as THREE from 'three'
 import {dressHome} from '@/lib/life/rush-render/look/home'
+import {dressThresholds, type Doorway} from '@/lib/life/rush-render/look/thresholds'
 import {dressShop} from '@/lib/life/rush-render/look/shop'
 import {dressVenue} from '@/lib/life/rush-render/look/venue'
 import {placesLook} from '@/lib/life/hood/places/worker'
@@ -35,4 +36,18 @@ describe('a doorway is empty', () => {
       for (const [id, plan] of Object.entries(h.venues ?? {})) see(id, scene => dressVenue({...base, scene, plan} as never), plan!.door, 'x')
     } finally { g.document = doc }
   }, 60_000)
+})
+
+describe('the door is a whole door', () => {
+  it('stands its full height while he is at home, wherever the lens is; a shop\'s is cut only with its wall', () => {
+    const scene = new THREE.Scene(), door = (id: string, kind: Doorway['kind']): Doorway => ({id, x: 0, z: 0, w: 1.2, kind, out: {x: 1, z: 0}, y: 0})
+    const T = dressThresholds({scene, doors: [door('home', 'wood'), door('shop-club', 'glass')], lite: true, keep: <T,>(x: T) => x, std: (c: THREE.ColorRepresentation, o?: object) => new THREE.MeshStandardMaterial({color: c, ...o})} as never)
+    const tall = (id: string) => { const g = scene.getObjectByName('door-' + id)!; g.updateMatrixWorld(true); return Math.max(...g.children.filter(o => o.type === 'Group').map(o => new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y)) }
+    const full = tall('home'), glass = tall('shop-club'); expect(full).toBeGreaterThan(1.9)
+    for (const eye of [{x: -3, z: 0}, {x: 3, z: 0.4}]) { for (let i = 0; i < 90; i++) T.update(-4, 0, 'home', 0.5, 1 / 30, eye); expect(tall('home'), `lens at ${eye.x}`).toBeCloseTo(full, 3) }
+    for (let i = 0; i < 90; i++) T.update(-4, 0, 'shop-club', 0.5, 1 / 30, {x: -2, z: 0})
+    expect(tall('shop-club')).toBeCloseTo(glass, 3)
+    for (let i = 0; i < 90; i++) T.update(-4, 0, 'shop-club', 0.5, 1 / 30, {x: 2, z: 0})
+    expect(tall('shop-club')).toBeLessThan(glass * 0.6)
+  })
 })

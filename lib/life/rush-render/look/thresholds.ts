@@ -5,8 +5,9 @@
  * Every doorway the street has (the flat, the two shops, every place, the hall) gets the same four things:
  *  · a real DOOR that swings open as he comes to it and closes behind him when he has gone (eased, never a pop), in the
  *    place's own kind: the flat's varnished wood with its little window, a shop's glass in a steel frame, a place's
- *    painted wood, the hall's red steel pair (A 00:14); while he is inside it sinks with the cut walls so the lens
- *    still sees him;
+ *    painted wood, the hall's red steel pair (A 00:14); where a lens stands outside the room he is in and the front wall is cut for it,
+ *    the door is cut with it. The flat's walls are never cut, so its door never is: it stood in the open doorway at half
+ *    its height, a brown block, the whole time he was at home (owner, 30.12.2026);
  *  · a MAT on the pavement and a small LAMP over the door that glows as the street gets dark, with its pool of light on
  *    the pavement: the door reads as a door from down the street;
  *  · the WAY OUT: once he is in, a soft spill of the street's light lies on the floor just inside the door (cool by day,
@@ -26,8 +27,8 @@ export type Doorway = {
   /** the place's own leaf and frame (placeDoor.ts); without one the door is its kind's */ own?: {map: THREE.Texture; frame: string} | null
 }
 export type Thresholds = {
-  /** every frame: where he is, which doorway's room he is in (null: the street), the street lamps' light 0..1, seconds */
-  update(x: number, z: number, inside: string | null, lit: number, dt: number): void
+  /** every frame: where he is, which doorway's room he is in (null: the street), the street lamps' light 0..1, seconds, and where the lens is */
+  update(x: number, z: number, inside: string | null, lit: number, dt: number, eye?: {x: number; z: number}): void
   /** the doors that do not open for him yet (hood/homesShown.ts) */ lock(shut: ReadonlySet<string> | undefined): void
   /** how open each door is (0..1), for the test stand */ probe(): Record<string, number>
 }
@@ -78,7 +79,7 @@ export function dressThresholds(c: {
   }
   const handle = keep(std('#c9ccd0', {roughness: 0.25, metalness: 0.85})), mat = keep(std('#ffffff', {roughness: 1, map: coirTex()}))
   const lampBody = keep(std('#2b2d31', {roughness: 0.5})), lampGlass = keep(new THREE.MeshBasicMaterial({color: '#ffe0b0', toneMapped: false}))
-  type Live = {d: Doorway; leaves: {pivot: THREE.Group; sign: number}[]; open: number; sink: number; pool: THREE.Mesh; spill: THREE.Mesh; poolM: THREE.MeshBasicMaterial; spillM: THREE.MeshBasicMaterial; lampG: THREE.MeshBasicMaterial; /** the jambs and the head of a place's own door: they go with its front, or a post stands across the room for the lens */ posts: THREE.Mesh[]}
+  type Live = {d: Doorway; leaves: {pivot: THREE.Group; sign: number}[]; open: number; sink: number; way: number; pool: THREE.Mesh; spill: THREE.Mesh; poolM: THREE.MeshBasicMaterial; spillM: THREE.MeshBasicMaterial; lampG: THREE.MeshBasicMaterial; /** the jambs and the head of a place's own door: they go with its front, or a post stands across the room for the lens */ posts: THREE.Mesh[]}
   const live: Live[] = []
   for (const d of c.doors) {
     const g = new THREE.Group(); g.name = 'door-' + d.id; c.scene.add(g)
@@ -114,32 +115,35 @@ export function dressThresholds(c: {
     spillM.blending = THREE.CustomBlending; spillM.blendSrc = THREE.DstColorFactor; spillM.blendDst = THREE.OneFactor; spillM.premultipliedAlpha = true
     const pool = new THREE.Mesh(quad, poolM); pool.scale.set(2.6, 1, Math.max(2.4, d.w + 1.2)); pool.position.set(1.1, 0.02, 0); pool.renderOrder = 2; g.add(pool)
     const spill = new THREE.Mesh(quad, spillM); spill.scale.set(2.4, 1, d.w + 0.8); spill.position.set(-1.0, 0.018, 0); spill.renderOrder = 2; g.add(spill)
-    live.push({d, leaves, open: 0, sink: 0, pool, spill, poolM, spillM, lampG, posts})
+    live.push({d, leaves, open: 0, sink: 0, way: 0, pool, spill, poolM, spillM, lampG, posts})
   }
   function M(k: DoorKind) { return mats[k] }
   const ease = (t: number) => t * t * (3 - 2 * t)
   let locked: ReadonlySet<string> | undefined
   return {
     lock(shut) { locked = shut },
-    update(x, z, inside, lit, dt) {
+    update(x, z, inside, lit, dt, eye) {
       const k = Math.min(1, dt * 3.5)
       for (const L of live) {
         const d = L.d, dist = Math.hypot(x - d.x, z - d.z), mine = inside === d.id
         // open as he comes within a stride and a half, stay open while he is in the doorway's reach, close behind him
         // (the hall is walked through under its own roof: its doors stay open behind him until the lens is through as well)
-        const want = !locked?.has(d.id.replace('venue-', '')) && dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) ? 1 : 0
+        // (and the flat's stays open until the lens has come in after him: it is not shut in its face)
+        const beyond = eye ? (eye.x - d.x) * d.out.x + (eye.z - d.z) * d.out.z : -9
+        const want = !locked?.has(d.id.replace('venue-', '')) && (dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) || (mine && d.id === 'home' && beyond > -0.35 && beyond < 4)) ? 1 : 0
         L.open += (want - L.open) * k; if (Math.abs(want - L.open) < 0.002) L.open = want
         const a = ease(L.open) * 1.75  // about a hundred degrees, into the room
         for (const lf of L.leaves) lf.pivot.rotation.y = lf.sign * a
-        // inside, the door sinks with the cut walls (the one lens looks over them); outside it stands full height
-        L.sink += ((mine ? 1 : 0) - L.sink) * k
+        // the door is cut when its wall is (roomCut.ts: the lens is in it or beyond it), and only where walls are cut at all
+        const cut = mine && d.id !== 'home' && beyond > -0.3
+        L.sink += ((cut ? 1 : 0) - L.sink) * k; L.way += ((mine ? 1 : 0) - L.way) * k
         // (the hall keeps its walls and its ceiling, so its doors keep their height)
         const sy = d.kind === 'steel' ? 1 : 1 - 0.55 * ease(L.sink)
         for (const lf of L.leaves) lf.pivot.scale.y = sy
         for (const post of L.posts) post.visible = L.sink < 0.5
         // the lamp and its pool as the street darkens; the way-out spill only while he is inside
         L.poolM.opacity = 0.22 * lit; L.lampG.color.setRGB(0.35 + 0.65 * lit, 0.3 + 0.58 * lit, 0.22 + 0.47 * lit)
-        L.spillM.color.set(lit > 0.5 ? '#ffd9a8' : '#dfe9f2'); L.spillM.opacity = 0.5 * ease(L.sink) * (dist < 14 ? 1 : 0)
+        L.spillM.color.set(lit > 0.5 ? '#ffd9a8' : '#dfe9f2'); L.spillM.opacity = 0.5 * ease(L.way) * (dist < 14 ? 1 : 0)
         L.pool.visible = L.poolM.opacity > 0.01; L.spill.visible = L.spillM.opacity > 0.01
       }
     },

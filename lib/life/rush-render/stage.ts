@@ -2883,7 +2883,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       for (const k of ['club', 'fanlife'] as const) shopDress[k]?.cut(k === shopIn,false,cam.position,sim)
       thresholds?.lock(level.hood?.shut)
       for (const [k, dv] of Object.entries(venueDress)) { dv?.named(!level.hood?.shut?.has(k)); dv?.cut(!!venIn && k === venIn.id,false,cam.position,sim); if (venIn && k === venIn.id) { dv?.outside(day ? day.dark : night); dv?.evening(0) } else dv?.evening(day ? Math.min(1, day.light.lit) : night ? 1 : 0) }
-      thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt)
+      thresholds?.update(sim.x, sim.z, hmIn ? 'home' : shopIn ? 'shop-' + shopIn : venIn ? 'venue-' + venIn.id : level.hood?.hall && inHall(level.hood.hall, sim.x, sim.z) ? 'hall' : null, day ? day.light.lit : night ? 1 : 0.2, dt, cam.position)
       const roomFrames = Math.min(6, Math.max(0, dtReal * 60))
       if (shopIn || venIn) roomLight.color.lerp(roomTone.set(roomTones[shopIn || venIn!.id] ?? '#fff1dc'),1 - Math.pow(.87, roomFrames))
       if (shopIn) { const pl = level.hood!.shops![shopIn]; lightRoom(sim.x, sim.z, pl.y + pl.ceiling - 0.4, roomFrames) } else if (venIn) lightRoom(sim.x, sim.z, venIn.y + venIn.ceiling - 0.4, roomFrames); else roomLight.intensity *= Math.pow(.85, roomFrames)
