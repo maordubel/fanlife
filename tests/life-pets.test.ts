@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import {ADOPT_MAX, DUBEL, TUL, adopt, adoptedCount, adoptedPets, canAdopt, catSpot, dogBed} from '@/lib/life/hood/pets'
-import {THROWS, asksForBall, free, kickBall, newPets, petLine, petLineFlag, petsStep, strokeCat, strokeDog, type DogAct, type HeroAt} from '@/lib/life/hood/petMind'
+import {BODY, THROWS, asksForBall, fits, free, solids, kickBall, newPets, petLine, petLineFlag, petsStep, strokeCat, strokeDog, type DogAct, type HeroAt} from '@/lib/life/hood/petMind'
 import {homePlan, roomAt} from '@/lib/life/hood/places/home'
 import {HOOD_WORDS} from '@/lib/life/hood/words'
 
@@ -62,5 +62,25 @@ describe('adopting, later in life', () => {
   })
   it('has its words', () => {
     for (const k of ['use', 'dubel.kid', 'dubel.teen', 'dubel.grown', 'tul.kid', 'tul.teen', 'tul.grown', 'adopt.dog.young', 'adopt.cat.young', 'adopt.dog.full', 'adopt.cat.full', 'adopt.dog.done', 'adopt.cat.done']) expect(HOOD_WORDS[`hood.pet.${k}`], k).toBeTruthy()
+  })
+})
+
+describe('his body stays out of the furniture (owner, 31.12.2026)', () => {
+  for (const set of [false, true]) it(`${set ? 'the baked flat' : 'the drawn flat'}: head, middle and haunches, over ten minutes of him`, () => {
+    const p = homePlan({x: -6, z: -40}, 6, set), R = p.rooms, mid = (r: {x0: number; x1: number; z0: number; z1: number}) => ({x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2})
+    const stops = [{x: p.wallX - 1.4, z: p.door.z}, {x: R.living.x1 - 0.8, z: mid(R.living).z}, {x: R.kitchen.x1 - 0.9, z: R.kitchen.z0 + 1.6}, p.spots.bed, p.spots.radio, p.spots.table]
+    let s = newPets(p), bad = 0, gone = 0, worst = '', last = {x: s.dog.x, z: s.dog.z}
+    const inIt = (x: number, z: number) => solids(p).find(t => x > t.x0 + 0.01 && x < t.x1 - 0.01 && z > t.z0 + 0.01 && z < t.z1 - 0.01)
+    for (let i = 0; i < 18000; i++) {
+      const h = stops[Math.floor(i / 900) % stops.length]!; s = petsStep(s, p, {...h, view: i / 700}, 1 / 30)
+      if (asksForBall(s) && i % 200 === 0) s = kickBall(s, p, h, i / 300)
+      const d = s.dog, sx = Math.sin(d.face), cz = Math.cos(d.face); gone += Math.hypot(d.x - last.x, d.z - last.z); last = {x: d.x, z: d.z}
+      for (const r of [0, BODY.head, -BODY.tail]) if (inIt(d.x + sx * r, d.z + cz * r)) { bad++; worst ||= `${d.act} ${d.mode} ${(d.x - R.living.x0).toFixed(2)},${(d.z - p.door.z).toFixed(2)}` }
+    }
+    expect(worst).toBe(''); expect(bad).toBe(0)
+    expect(gone).toBeGreaterThan(60) // (and he still gets about)
+  })
+  it('every place he rests has room for the whole of him', () => {
+    for (const set of [false, true]) { const p = homePlan({x: -6, z: -40}, 6, set), b = dogBed(p); expect([0, 0.8, 1.57, 2.4, 3.14, -0.8, -1.57, -2.4].some(a => fits(p, b, a))).toBe(true) }
   })
 })

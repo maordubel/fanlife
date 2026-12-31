@@ -194,7 +194,7 @@ export function dressHood(x: HoodCtx): HoodDress {
               reach = a > 0.02 ? rR : null; reachL = a > 0.02 && d < 0.5 ? rL : null }
           }
           // (what he was at stays by him: a broom in his left hand, a ball under his foot)
-          const by = q.at?.idle(f, {home: p, away: mv > 0.3 || !!p.from, child}); if (by && real && !reachL && !kneel) reachL = wl.set(by.x, by.y, by.z)
+          const by = q.at?.idle(f, {home: p, away: mv > 0.3 || !!p.from, child, rests: !!amb?.friendRests}); if (by && real && !reachL && !kneel) reachL = wl.set(by.x, by.y, by.z)
           if (real && talk.beat === 'scarf' && small) kneel = 1 // he stays down at the boy's eye level for the whole of it
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
@@ -223,9 +223,9 @@ export function dressHood(x: HoodCtx): HoodDress {
           const calls = !!amb?.captions.some(c => c.spot === p.id)
           // he sees the boy coming and smiles; one hand calls him over, rests, calls again; open palms as he gets near
           // busy with something of his own until the boy is near (business.ts), and it stays by him while he looks up
-          if (q.at) { const away = mv > 0.3 || !!p.from || !!p.beside
-            if (!away && q.at.work(f, {d, calls: calls || !!hail, child}, t, dt)) continue
-            q.at.idle(f, {home: p, away, child}) }
+          if (q.at) { const rests = !!amb?.friendRests, away = mv > 0.3 || !!p.from || !!p.beside
+            if (!away && q.at.work(f, {d, calls: calls || !!hail, child, rests}, t, dt)) continue
+            q.at.idle(f, {home: p, away, child, rests}) }
           pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j?.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
             gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r && p.id !== 'kiosk' /* (behind his counter he looks up from his coins: two open hands in a doorway asked for something) */ ? 'open' : hail || calls ? 'wave' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)

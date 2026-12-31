@@ -35,7 +35,7 @@ export const PROPS = [
 export type PropId = (typeof PROPS)[number] | `product:${ProductModel}`
 export type Face = 'x+' | 'x-' | 'z+' | 'z-'
 
-export interface PropPlace {
+export interface PropPlace { /** a bottle somebody is drinking from: its cap is off */ open?: boolean;
   x: number; y: number; z: number
   /** the way its front looks (default +z) */
   face?: Face
@@ -148,6 +148,30 @@ export function keepProps(scene: THREE.Object3D): {near(x: number, z: number): n
   }
 }
 
+/** where our bottles' crown cap begins, of the bottle's height (scripts/life/products: the glass closes under it) */
+export const CAP_FROM = 0.95
+/**
+ * A bottle on a table is an open one; on a shelf, in a crate or in a fridge it is closed (owner, 31.12.2026). The crown cap is
+ * its own ring of the same mesh: its sides go, and its lid comes down into the neck and takes the dark of the glass, so an
+ * open bottle costs no new mesh, material or picture.
+ */
+export function openBottle(geo: THREE.BufferGeometry): THREE.BufferGeometry {
+  const g = geo.clone(), p = g.getAttribute('position'), uv = g.getAttribute('uv'), ix = g.getIndex()
+  let lo = Infinity, hi = -Infinity; for (let i = 0; i < p.count; i++) { lo = Math.min(lo, p.getY(i)); hi = Math.max(hi, p.getY(i)) }
+  const from = lo + (hi - lo) * CAP_FROM, lid = hi - (hi - lo) * 0.004
+  // the cap is told from the glass that passes inside it by its width: at the mouth the glass is the narrowest ring there is
+  let mouth = Infinity; for (let i = 0; i < p.count; i++) if (p.getY(i) >= from && p.getY(i) < lid) mouth = Math.min(mouth, Math.hypot(p.getX(i), p.getZ(i)))
+  const cap = (i: number) => p.getY(i) >= from && (p.getY(i) >= lid || Math.hypot(p.getX(i), p.getZ(i)) > mouth + (hi - lo) * 0.002)
+  let dark = -1; if (uv) for (let i = 0; i < p.count; i++) if (!cap(i) && (dark < 0 || Math.abs(p.getY(i) - (lo + (hi - lo) * 0.7)) < Math.abs(p.getY(dark) - (lo + (hi - lo) * 0.7)))) dark = i
+  const keepI: number[] = [], n = ix ? ix.count : p.count, at = (k: number) => (ix ? ix.getX(k) : k)
+  for (let k = 0; k < n; k += 3) { const t = [at(k), at(k + 1), at(k + 2)], c = t.filter(cap).length; if (c === 0 || (c === 3 && t.every(i => p.getY(i) >= lid))) keepI.push(...t) }
+  for (let i = 0; i < p.count; i++) if (p.getY(i) >= lid) { p.setY(i, from + (hi - lo) * 0.005); if (dark >= 0) uv.setXY(i, uv.getX(dark), uv.getY(dark)) }
+  g.setIndex(keepI); return g
+}
+const OPENED = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>()
+const uncap = (piece: THREE.Object3D, keep?: <T extends {dispose(): void}>(x: T) => T) => piece.traverse(x => { const m = x as THREE.Mesh; if (!m.isMesh) return
+  let g = OPENED.get(m.geometry); if (!g) { g = openBottle(m.geometry); OPENED.set(m.geometry, g) } keep?.(g); m.geometry = g })
+
 /**
  * Stand a piece in a room. Returns its group at once (empty until the piece arrives) so the caller can
  * hang it, hide it with the room or move it like anything else it drew.
@@ -160,6 +184,7 @@ export function placeProp(parent: THREE.Object3D, id: PropId, o: PropPlace, keep
     if (!src || !g.parent) return
     const piece = src.clone(true), size = src.userData.size as THREE.Vector3
     piece.scale.set(...fitScale(size, o))
+    if (o.open) uncap(piece, keep)
     const tint = o.tint ? new THREE.Color(o.tint) : null, k = o.tintK ?? 0.75
     piece.traverse(x => { const m = x as THREE.Mesh; if (!m.isMesh) return
       m.castShadow = o.shadow ?? false

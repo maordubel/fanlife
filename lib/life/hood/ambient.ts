@@ -20,7 +20,7 @@ export type AmbSpot = {
 }
 export type AmbCaption = {id: number; spot: string; key: string; t0: number; until: number}
 export type Ball = {x: number; z: number; state: 'play' | /** the boy has stopped it under his foot and is looking at him: the invitation */ 'offer' | 'pass' | 'yours' | 'back'; homeX: number; wallX: number; z0: number; fx: number; fz: number; tx: number; tz: number; p: number; dur: number; t0: number; last: number; kicks: number; /** THREE AT THE WALL: the shots taken and the ones that went in; null when it is only a kickabout */ shoot: {n: number; goals: number} | null; /** the ball in flight is a shot, and whether it is going in */ shot?: {in: boolean} | null}
-export type AmbState = {spots: AmbSpot[]; t: number; noticed: Record<string, number>; said: Record<string, number>; count: Record<string, number>; captions: AmbCaption[]; n: number; ball: Ball | null; /** where he was a step ago (his speed and direction are read from it) */ me?: {x: number; z: number}; /** when the player last kicked the ball back */ kickAt: number}
+export type AmbState = {spots: AmbSpot[]; t: number; noticed: Record<string, number>; said: Record<string, number>; count: Record<string, number>; captions: AmbCaption[]; n: number; ball: Ball | null; /** their ball has rolled away down the street (threshold.ts): they have none until it is back */ lost?: boolean; /** another ball is out near the friend who keeps one up: his is put away */ friendRests?: boolean; /** where he was a step ago (his speed and direction are read from it) */ me?: {x: number; z: number}; /** when the player last kicked the ball back */ kickAt: number}
 export type AmbEvent = {k: 'caption'; spot: string; key: string} | {k: 'kick'} | {k: 'notice'; spot: string} | /** the boy has stopped the ball and lifted a hand */ {k: 'invite'} | /** three at the wall are taken: how many went in */ {k: 'three'; goals: number} | {k: 'shot'; in: boolean}
 
 const CAPTION_S = 3.6
@@ -88,7 +88,7 @@ export const AIM = {speed: 2.6, zone: 0.36, after: 3} as const
 export const aimAt = (t: number): number => Math.cos(t * AIM.speed)
 /** the aim on the glass now, or null when the ball at his feet is not a shot */
 export const ballAim = (a: AmbState, me: {x: number; z: number}): number | null => a.ball?.shoot && ballYours(a, me) ? aimAt(a.t - a.ball.t0) : null
-export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !!a.ball && a.ball.state === 'yours' && Math.hypot(a.ball.x - me.x, a.ball.z - me.z) < REACH
+export const ballYours = (a: AmbState, me: {x: number; z: number}): boolean => !a.lost && !!a.ball && a.ball.state === 'yours' && Math.hypot(a.ball.x - me.x, a.ball.z - me.z) < REACH
 
 const PERIOD = 1.5
 /** the invitation: seen from `see` metres, played inside `pass` when he slows under `slow` m/s or walks toward them, held `hold` seconds, offered again after `rest` (after `again` once he has played) */
@@ -105,7 +105,7 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
       if (s.lines.length && a.t - (a.said[s.id] ?? -999) > s.every && a.captions.length < 2 && a.t - a.noticed[s.id]! > 0.7) { const n = a.count[s.id] ?? 0; a.count[s.id] = n + 1; say(a, s.id, s.lines[n % s.lines.length]!, out) }
     } else if (d > s.r * 2.4 && a.noticed[s.id] !== undefined && a.t - a.noticed[s.id]! > 20) delete a.noticed[s.id]
   }
-  const b = a.ball
+  const b = a.lost ? null : a.ball
   if (b) {
     const dk = Math.hypot(b.homeX - me.x, b.z0 - me.z)
     // where he is going: his own speed and direction, from where he was a step ago
@@ -157,3 +157,15 @@ export function stepAmbient(a: AmbState, me: {x: number; z: number}, act: boolea
 
 /** every words key the street may say (for the test that none is missing) */
 export const ambientKeys = (a: AmbState): string[] => [...a.spots.flatMap(s => s.lines), 'hood.amb.kids.pass', 'hood.amb.kids.nice', 'hood.amb.kids.again', 'hood.amb.kids.three', 'hood.amb.kids.in', 'hood.amb.kids.wide', 'hood.amb.kids.three.0', 'hood.amb.kids.three.1', 'hood.amb.kids.three.2', 'hood.amb.kids.three.3']
+
+/** how near the children's wall a ball in the street is one ball too many (owner, 31.12.2026: "there are two balls") */
+export const ONE_BALL = 14
+/**
+ * ONE BALL IN THE STREET. A ball that rolls to his feet is the children's own, so while it is out theirs is not at the wall;
+ * and a friend keeps his ball up only where no other is in the picture. Returns whose are left.
+ */
+export function oneBall(o: {kids: {x: number; z: number} | null; loose: {x: number; z: number} | null; friend: {x: number; z: number}}): {kids: boolean; friend: boolean} {
+  const by = (a: {x: number; z: number} | null, c: {x: number; z: number} | null) => !!a && !!c && Math.hypot(a.x - c.x, a.z - c.z) < ONE_BALL
+  const kids = !!o.kids && !by(o.kids, o.loose)
+  return {kids, friend: !by(o.friend, o.loose) && !(kids && by(o.friend, o.kids))}
+}
