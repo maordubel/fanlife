@@ -11,7 +11,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
  * signed by the server when the shirt was graded. Gate 5 serves a shirt's spec only for a token
  * that verifies, so the /kits page itself carries no answer to a shirt nobody built (brief §15–16).
  *
- * Production MUST set `KIT_UNLOCK_KEY` (a private Vercel secret); the fallback keeps local and
+ * Production signs with `KIT_UNLOCK_KEY`, or with the service key the server already holds; the last fallback keeps local and
  * test builds deterministic and is public, like the Royal Rumble key it follows.
  *
  * The same signature signs hint receipts, so the server counts the hints it gave rather than the
@@ -20,7 +20,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
  */
 
 function key(): string {
-  return signingKey([process.env.KIT_UNLOCK_KEY], 'kit-unlock-local-development')
+  return signingKey([process.env.KIT_UNLOCK_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY], 'kit-unlock-local-development')
 }
 
 export function kitSign(payload: string, length = 20): string {

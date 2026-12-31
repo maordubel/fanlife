@@ -123,4 +123,10 @@ describe('should-build — the Ignored Build Step', () => {
       expect(out.trim(), dir).toBe('')
     }
   })
+
+  it('signs with a key the live site has: every signing key falls back to the service key (31.12.2026)', () => {
+    // /archive failed on Vercel: two features named only a key nobody had set there
+    for (const file of ['lib/kit/unlock.ts', 'lib/game/royal-rumble.ts', 'lib/game/blind-cow/token.ts', 'lib/clubs/kit-unlock.ts', 'lib/clubs/memory-deck.ts', 'lib/challenges/seal.ts'])
+      expect(readFileSync(join(ROOT, file), 'utf8'), file).toMatch(/signingKey\(\[[^\]]*process\.env\.SUPABASE_SERVICE_ROLE_KEY\]/)
+  })
 })

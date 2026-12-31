@@ -143,11 +143,11 @@ function priceForPercentile(percentile: number): RoyalRumblePrice {
  * for the 9-99 score. It is deliberately only +/-2: history decides the rating; the
  * key only breaks ties inside that historical estimate.
  *
- * Production should set ROYAL_RUMBLE_RATING_KEY to a private Vercel/Supabase secret.
+ * Production uses ROYAL_RUMBLE_RATING_KEY, or the service key the server already holds.
  * The fallback keeps local/test builds deterministic without changing the public UI.
  */
 function privateNudge(slug: string): number {
-  const key = signingKey([process.env.ROYAL_RUMBLE_RATING_KEY], 'royal-rumble-local-development')
+  const key = signingKey([process.env.ROYAL_RUMBLE_RATING_KEY, process.env.SUPABASE_SERVICE_ROLE_KEY], 'royal-rumble-local-development')
   const hex = createHmac('sha256', key).update(slug).digest('hex').slice(0, 8)
   return (Number.parseInt(hex, 16) % 5) - 2
 }
