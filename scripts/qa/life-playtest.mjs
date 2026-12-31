@@ -49,6 +49,9 @@ try {
     // (a miss says what was on the glass)
     check(club, 'reaches free play', await settle(), {on: await ev(() => ({screen: window.__hoodShell.screen, dialog: document.querySelector('[role="dialog"]')?.getAttribute('data-life') ?? null, buttons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).slice(0, 8).map(b => b.getAttribute('data-life') ?? b.textContent)}))})
     await shot('0-start')
+    // (from here on he is put down all over the city: as one who strolls by his own hand, so that nobody calls him in the middle of it. His
+    // father had begun to speak, and the next checks were walked with him on his way to the kept chair, 31.12.2026)
+    await ev(() => window.__hoodRoam?.(0)); await settle()
     // helpers in the page: the district's footprints, the sim, a walk by the real keys
     await ev(() => {
       const H = window.__hood, d = H.level.hood.city.district

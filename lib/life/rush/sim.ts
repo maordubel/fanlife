@@ -489,7 +489,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
   for (const w of level.walkers) {
     if (w.off) continue
     const p = walkerAt(w, streetT(s)), dx = s.x - p.x, dz = s.z - p.z, d2 = dx * dx + dz * dz
-    if (d2 < 0.5) { const d = Math.sqrt(d2) || 0.01; if (inArea(level, s.x + dx / d * 0.05, s.z + dz / d * 0.05)) { s.x += dx / d * 0.05; s.z += dz / d * 0.05 } s.vx *= 0.9; s.vz *= 0.9 }
+    if (d2 < 0.5) { const d = Math.sqrt(d2) || 0.01; if (openGround(level, s.x + dx / d * 0.05, s.z + dz / d * 0.05)) { s.x += dx / d * 0.05; s.z += dz / d * 0.05 } s.vx *= 0.9; s.vz *= 0.9 }
   }
 
   // a surge: for a while, on one stretch, the crowd pushes and every step is slower — never a wall
@@ -506,7 +506,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const d = Math.sqrt(d2) || 0.01
       // (he is eased off him no faster than he walks: squeezed past him along a wall, he was popped a quarter of a metre in one step)
       const off = Math.min(0.6 - d, Math.max(0.1, Math.hypot(s.vx, s.vz) * dt)), ox = s.x + dx / d * off, oz = s.z + dz / d * off
-      if (inArea(level, ox, oz)) { s.x = ox; s.z = oz }
+      if (openGround(level, ox, oz)) { s.x = ox; s.z = oz }
       // walking into somebody who stands still: he steps round them (to the side his walk leans, else the open side),
       // never pinned between them and a wall (playtest r5: the boy stood against Ofir at the corner with the arrow
       // pointing straight through him)
@@ -515,7 +515,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
         const tx = -nz, tz = nx, lean = s.vx * tx + s.vz * tz, step = Math.min(0.06, into * dt)
         for (const sg of Math.abs(lean) > 0.05 ? [Math.sign(lean), -Math.sign(lean)] : [1, -1]) {
           const qx = s.x + tx * sg * step, qz = s.z + tz * sg * step
-          if (inArea(level, qx, qz)) { s.x = qx; s.z = qz; break }
+          if (openGround(level, qx, qz)) { s.x = qx; s.z = qz; break }
         }
       }
       if (p.role === 'rival' && s.stagger <= 0 && (level.verb === 'carry' || level.verb === 'sneak')) knock(s, level, 'shove', p)
@@ -529,7 +529,7 @@ export function stepSim(level: Level, s: Sim, input0: Input, dt = STEP): Sim {
       const at = patrolAt(p, s.t), dx = s.x - at.x, dz = s.z - at.z, d = Math.hypot(dx, dz), rr = p.role === 'cat' ? 0.5 : 0.62
       if (d >= rr) continue
       const k = d || 0.01, ox = at.x + dx / k * rr, oz = at.z + dz / k * rr
-      if (inArea(level, ox, oz)) { s.x = ox; s.z = oz }
+      if (openGround(level, ox, oz)) { s.x = ox; s.z = oz }
       if (s.sprinting && s.stagger <= 0 && s.t - s.bumpAt > 1.2) { s.bumpAt = s.t; knock(s, level, p.role === 'cat' ? 'cat' : p.role === 'dad' ? 'dad' : 'mum', at) }
     }
     for (const tr of level.trips) if (s.sprinting && s.stagger <= 0 && s.t - s.bumpAt > 1.2 && Math.hypot(tr.x - s.x, tr.z - s.z) < 0.55) {

@@ -96,6 +96,10 @@ describe('LIFE · speech: the bubble', () => {
       expect(over(box, headRect(m)), `${i}`).toBe(false); expect(over(box, headRect(o)), `${i}`).toBe(false)
     }
   })
+  it('a line on the edge of the picture stays where it is while it is being read, unless a face comes under it (31.12.2026)', () => {
+    const o = {mouth: null, size: {w: 200, h: 70}, view: {w: 390, h: 844}, safe: {t: 60, b: 40, l: 12, r: 12}, last: 'dock-l' as const}
+    expect(place({...o, heads: [], was: 80}).y).toBe(80); expect(place({...o, heads: [], was: null}).y).toBeGreaterThan(600); expect(place({...o, heads: [{x: 100, y: 110, r: 40}], was: 80}).y).not.toBe(80)
+  })
   it('a voice with no mouth in the picture is docked to the edge it comes from', () => {
     const size = {w: 180, h: 70}, dad = place({mouth: null, size, view, safe, heads: []}), me = place({mouth: null, size, view, safe, heads: [], hero: true})
     expect(dad.slot).toBe('dock-l'); expect(dad.x).toBe(12); expect(me.slot).toBe('dock-r'); expect(place({mouth: {x: 520, y: 300, r: 20}, size, view, safe, heads: []}).slot).toBe('dock-r')

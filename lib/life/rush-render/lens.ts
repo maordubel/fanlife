@@ -75,6 +75,11 @@ export function opensBehind(pos: At, look: At, toPos: At, toLook: At): boolean {
   const a = Math.atan2(look.x - pos.x, look.z - pos.z), b = Math.atan2(toLook.x - toPos.x, toLook.z - toPos.z), d = Math.atan2(Math.sin(b - a), Math.cos(b - a))
   return Math.abs(d) > CUT_FROM || Math.hypot(toPos.x - pos.x, toPos.z - pos.z) > CUT_OVER
 }
+/** a move of the lens that would go through somebody: it is a cut (called from the door to his father's table, it flew over the board and through the boy to get behind him, 31.12.2026) */
+export function throughHim(pos: At, to: At, him: At, near = 0.4): boolean {
+  const dx = to.x - pos.x, dz = to.z - pos.z, u = Math.max(0, Math.min(1, ((him.x - pos.x) * dx + (him.z - pos.z) * dz) / (dx * dx + dz * dz || 1)))
+  return Math.hypot(pos.x + dx * u - him.x, pos.z + dz * u - him.z) < near
+}
 /** where a passer walks while two people talk on his pavement: his own pace along his own way (`face`), and a step aside that opens before them and closes after. `k` is how far into the talk we are */
 export const TALK_ROOM = {near: 2.7, far: 5} as const
 export function roundTalk(p: At & {face: number}, mid: At, k: number): At {

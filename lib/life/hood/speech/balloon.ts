@@ -26,7 +26,7 @@ export const inPicture = (m: Mouth | null, view: {w: number; h: number}, safe: S
 /** the edge a voice with no mouth in the picture comes from */
 export const dockSide = (m: Mouth | null, view: {w: number}, hero: boolean): 'dock-l' | 'dock-r' => m ? (m.x < view.w / 2 ? 'dock-l' : 'dock-r') : hero ? 'dock-r' : 'dock-l'
 
-export function place(o: {mouth: Mouth | null; size: {w: number; h: number}; view: {w: number; h: number}; safe: Safe; heads: readonly Mouth[]; bodies?: readonly Mouth[]; taken?: readonly Rect[]; last?: Slot | null; hero?: boolean; /** clear air between the head and the bubble (a thought floats higher) */ gap?: number}): Placed {
+export function place(o: {mouth: Mouth | null; size: {w: number; h: number}; view: {w: number; h: number}; safe: Safe; heads: readonly Mouth[]; bodies?: readonly Mouth[]; taken?: readonly Rect[]; last?: Slot | null; /** where this very line stands on its edge already: it stays there while it is said */ was?: number | null; hero?: boolean; /** clear air between the head and the bubble (a thought floats higher) */ gap?: number}): Placed {
   const {size: s, view, safe} = o, clampX = (x: number) => Math.max(safe.l, Math.min(view.w - safe.r - s.w, x)), clampY = (y: number) => Math.max(safe.t, Math.min(view.h - safe.b - s.h, y))
   if (inPicture(o.mouth, view, safe)) {
     const m = o.mouth, gap = o.gap ?? 16
@@ -54,6 +54,9 @@ export function place(o: {mouth: Mouth | null; size: {w: number; h: number}; vie
     }
   }
   const slot = dockSide(o.mouth, view, !!o.hero), x = slot === 'dock-l' ? safe.l : view.w - safe.r - s.w
+  // (a line that is being read does not move: the lens settled on the boy, and his father's words went from the top of the picture to its foot in the middle of them, 31.12.2026)
+  if (typeof o.was === 'number' && o.last === slot) { const y0 = clampY(o.was), box = {x, y: y0, w: s.w, h: s.h}
+    if (!o.heads.some(q => hit(box, headRect(q), 4) > 0) && !(o.taken ?? []).some(q => hit(box, q, 6) > 0)) return {x, y: y0, slot, tail: {x: slot === 'dock-l' ? 4 : s.w - 4, y: s.h / 2, ang: slot === 'dock-l' ? Math.PI / 2 : -Math.PI / 2, len: 0}} }
   let y = clampY(o.mouth && o.mouth.y > safe.t ? o.mouth.y - s.h / 2 : view.h - safe.b - s.h)
   // a docked voice moves up its edge until it covers no face and no other bubble
   for (let k = 0; k < 24; k++) { const box = {x, y, w: s.w, h: s.h}; if (!o.heads.some(q => hit(box, headRect(q), 4) > 0) && !(o.taken ?? []).some(q => hit(box, q, 6) > 0)) break; y -= 22; if (y < safe.t) { y = clampY(view.h - safe.b - s.h); break } }

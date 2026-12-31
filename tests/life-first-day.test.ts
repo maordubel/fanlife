@@ -132,7 +132,7 @@ describe('LIFE · the chair his father kept for him', () => {
     const two = Array.from({length: 28}, (_, i) => filmFrame('turn-pair', len + 0.02 + i / 10, w)); expect(two[0]!.thing!.up).toBe(0); expect(two.at(-1)!.thing!.up).toBe(1); for (let i = 1; i < two.length; i++) expect(two[i]!.thing!.up).toBeGreaterThanOrEqual(two[i - 1]!.thing!.up)
     // (called from further off than the chair: the first picture is a cut, never a glide over a boy who is not there)
     expect(filmFrame('turn-pair', 0, w).glide).toBe(true); expect(filmFrame('turn-pair', 0, {...w, cutTo: true}).glide).toBe(false); expect(filmFrame('turn-pair', len + 0.1, {...w, cutTo: true}).glide).toBe(true)
-    expect(STAGED[THE_PROMISE.seat]!.map(b => b.key)).toEqual([STAGED[`story.m.${AT_THE_TABLE}.offer`]![1]!.key]); expect(handedOn({line: THE_PROMISE.offer, beat: STAGED[THE_PROMISE.offer]![0]!})).toMatchObject({thing: 'tickets', from: 'them'})
+    expect(STAGED[THE_PROMISE.seat]!.map(b => b.key)).toEqual([STAGED[`story.m.${AT_THE_TABLE}.offer`]![1]!.key]); expect(handedOn({line: THE_PROMISE.offer, beat: STAGED[THE_PROMISE.offer]![1]!})).toMatchObject({thing: 'tickets', from: 'them'})
   })
   it('the chair is his on that match day until he has been inside, and only what is said there is said there', () => {
     const at = (o: object) => ({age: 8, day: 6, done: [...FIRST_DAY], ...o}); expect(missionById(THE_PROMISE.id)!.age).toBe(THE_PROMISE.age)

@@ -1585,7 +1585,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     // across his father's table, on the two chairs of it (table-turns.ts), from the side of it that is open
     if (atTheTable(id)) {
       const seat = level.hood?.people.find(q => q.id === 'dad')?.seat; if (!seat || !filmCan()) { then(false); return }
-      const chair = acrossFrom(seat), age = playRef.current.state.age, upright = window.innerWidth < window.innerHeight * 0.8, w1 = (s: number): FilmWorld => ({hero: chair, who: seat, toward: {x: chair.x + 10 * s * Math.cos(chair.face), z: chair.z - 10 * s * Math.sin(chair.face)}, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(age).height, v: 0}, tall: upright, small: age < 12, still: reducedRef.current, cutTo: id === THE_PROMISE.film && chairOf.current?.leg !== 'on'})
+      const chair = acrossFrom(seat), age = playRef.current.state.age, upright = window.innerWidth < window.innerHeight * 0.8, w1 = (s: number): FilmWorld => ({hero: chair, who: seat, toward: {x: chair.x + 10 * s * Math.cos(chair.face), z: chair.z - 10 * s * Math.sin(chair.face)}, won: {thing: null, up: false, mood: 'warm', pals: 0, first: null, line: '', tall: heroBody(age).height, v: 0}, tall: upright, small: age < 12, still: reducedRef.current, cutTo: true})
       const open = (x: number, z: number) => openGround(level, x, z) || Math.hypot(x - (seat.x + chair.x) / 2, z - (seat.z + chair.z) / 2) < 1.3, world = [1, -1].map(w1).find(v => filmSees(id, v, () => true, open))
       if (!world) { then(false); return }
       setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0; run.sim.x = chair.x; run.sim.z = chair.z; run.sim.heading = chair.face
@@ -2386,7 +2386,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [go, persist, afterward, openScript, bringer, seated, canSit])
 
   /** the chair his father kept for him (story/first-day.ts): called over, he walks round to it and sits; the morning is said across the table; then he gets down on the open side of it */
-  const chairOf = useRef<{leg: 'to' | 'on' | 'up'; x: number; z: number; face: number; idle: number} | null>(null)
+  const chairOf = useRef<{leg: 'to' | 'on' | 'up'; x: number; z: number; face: number; idle: number; /** where that step left him */ at: {x: number; z: number}} | null>(null)
   const letGoRef = useRef(false) // (he was let go, and stays so until his father speaks to him again)
   const sitsDown = useCallback((dt: number, scr: string) => {
     const run = runRef.current, seat = level.hood?.people.find(q => q.id === 'dad')?.seat, pl = playRef.current; if (!run || !seat || filmRef.current) return
@@ -2395,18 +2395,20 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     offTable.current = said ? 0 : offTable.current + dt; if (offTable.current > 0.5) atTable.current = false
     if (said || !on) letGoRef.current = false; else if (letGoRef.current) return
     if (!on && !c) return
+    // (only along a way that is open: spoken to with a house between them he was walked to the chair straight through it, playtest, 31.12.2026)
+    if (on && c?.leg !== 'up' && (!c || Math.hypot(sim.x - c.at.x, sim.z - c.at.z) > 1) && !hears(seat)) { chairOf.current = null; return }
     if (on && c?.leg !== 'up') { const idle = said || !c || scr !== 'playing' ? 0 : c.idle + dt
       // (nothing is being said, and the stick is his: he is not held to it)
       if (idle > 5) { chairOf.current = null; letGoRef.current = true; return }
       const n = stepToChair(sim, chair, c?.leg === 'on' ? 9 : 1.45 * dt), dx = n.x - sim.x, dz = n.z - sim.z
-      chairOf.current = {leg: n.there ? 'on' : 'to', x: chair.x, z: chair.z, face: n.there ? chair.face : Math.hypot(dx, dz) > 1e-4 ? Math.atan2(dx, dz) : c?.face ?? sim.heading, idle}
+      chairOf.current = {leg: n.there ? 'on' : 'to', x: chair.x, z: chair.z, face: n.there ? chair.face : Math.hypot(dx, dz) > 1e-4 ? Math.atan2(dx, dz) : c?.face ?? sim.heading, idle, at: {x: n.x, z: n.z}}
       sim.x = n.x; sim.z = n.z; sim.heading = chairOf.current.face; sim.vx = 0; sim.vz = 0; return }
     // up, and out beside it on the side he can stand on
     const free = (q: {x: number; z: number}) => openGround(level, q.x, q.z), sides = [1, -1].map(s => besideSeat(chair, {x: chair.x + s * Math.cos(chair.face), z: chair.z - s * Math.sin(chair.face)})), to = c!.leg === 'up' ? c! : sides.find(free) ?? sides[0]!
     const dx = to.x - sim.x, dz = to.z - sim.z, d = Math.hypot(dx, dz), n = Math.min(d, 1.3 * dt)
     if (d < 0.05) { chairOf.current = null; return }
-    sim.x += dx / d * n; sim.z += dz / d * n; sim.heading = Math.atan2(dx, dz); sim.vx = 0; sim.vz = 0; chairOf.current = {leg: 'up', x: to.x, z: to.z, face: sim.heading, idle: 0}
-  }, [level])
+    sim.x += dx / d * n; sim.z += dz / d * n; sim.heading = Math.atan2(dx, dz); sim.vx = 0; sim.vz = 0; chairOf.current = {leg: 'up', x: to.x, z: to.z, face: sim.heading, idle: 0, at: {x: sim.x, z: sim.z}}
+  }, [level, hears])
   const finishIntro = useCallback(() => {
     // the QA stand may start at a later chapter (the director walked on without the street); a life always starts on its title card
     const p = newPlay(lifeAt(club.id, chapterAt))

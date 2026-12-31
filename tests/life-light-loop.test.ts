@@ -70,6 +70,10 @@ describe('a computer opens like a phone does', () => {
     // (the last one out is the first one back: stepped out twice, he gets his own layers again and not none)
     expect(s).toMatch(/composer\.render\(\); const b[^\n]+\n(?:\s+\}\n)?\s+stepBack\(\)\n/); expect(s).toMatch(/stepBack = \(\) => \{ for \(let i = stepped\.length; i--;\)/)
   })
+  it('a cut that falls while the street is being laid is cut to when it is back, never drifted to (31.12.2026)', () => {
+    expect(s).toContain('if (resting) { if (view.film?.cut) cutOwed = `${view.film.id}:${view.film.shot}`; return }')
+    expect(s).toMatch(/cutOwed === `\$\{view\.film\.id\}:\$\{view\.film\.shot\}`\) view = \{\.\.\.view, film: \{\.\.\.view\.film, cut: true\}\}/)
+  })
   it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
     expect(s).toMatch(/if \(picCap && warmOn && !warming && !resting\) lastLook\(\)\n\s+\{ const a = performance\.now\(\); composer\.render\(\)/)
     const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (bodyOf(m)) { sent += w;') /* (never in parts: hair and eyes without a face) */

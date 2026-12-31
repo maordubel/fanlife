@@ -73,7 +73,10 @@ async function films(p, only) {
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
-    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, e => { day = 'failed'; console.log(`        (day: ${String(e.message).slice(0, 160)})`) })
+    // (seen free and asked in the same breath: his father began to speak between the two, the film waited behind the talk, and "never opened" was written over a card that held, 31.12.2026)
+    const asked = async () => { for (let n = 0; n < 600; n++) { const r = await p.evaluate(`window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.() ? {said: (${ask})() ?? null} : null`); if (r) { if (!r.said) console.log(`        (${name}: there is no room for it where he stands)`); return } await notNow(); if (n % 5 === 4) await sayOn(); await p.waitForTimeout(400) } throw new Error('he was never free for the film') }
+    if (ask) await asked()
+    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (!ask) void dayTurns(p).then(() => { day = 'over' }, e => { day = 'failed'; console.log(`        (day: ${String(e.message).slice(0, 160)})`) })
     // (the day has its own two waits, for the night to come and for the film to move, and fails by them: a slow machine took 248 seconds over
     // it and a slower one was cut off at 300 in the middle of it, 29.12.2026)
     while (ask ? Date.now() - from < 300000 : day !== 'failed') { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id

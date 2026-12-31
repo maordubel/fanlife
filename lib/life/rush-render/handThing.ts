@@ -80,7 +80,7 @@ export const HAND_FORMS = Object.keys(forms({a: '#888888', b: '#ffffff'})) as Ha
 export const SHOWN_FORMS: readonly string[] = [...HAND_FORMS, 'loot', 'banner', 'shout', 'shout-odd', 'hoop', 'loaf', 'slice', 'slip', 'sticker', 'hat', 'hatful', 'coats', 'phone', 'camera', 'papers']
 
 export type HandSide = {reach: THREE.Vector3 | null; reachL: THREE.Vector3 | null; /** 0 … 1: his eyes are on the thing */ look: number; grip: number}
-export type HandAt = {/** the feet */ x: number; z: number; /** how high his chest is */ chest: number}
+export type HandAt = {/** the feet */ x: number; z: number; /** how high his chest is */ chest: number; /** something stands between them, and what passes goes over it: this high (a table) */ over?: number}
 export type HandPass = {
   /** this frame's act (null: nothing passes; what one of them holds he keeps until the talk is over) */
   step(pass: (Handover & {at: string}) | null, talking: boolean, dt: number, them: HandAt | null, hero: HandAt, still: boolean, /** he is where he will stand (not on his way over) */ there?: boolean): void
@@ -125,7 +125,7 @@ export function createHandPass(o: {scene: THREE.Scene; keep: <T extends {dispose
       const g = giver(), G0 = g === 'them' ? them : hero, T0 = g === 'them' ? hero : them, half = F[cur.thing].half
       ax.set(T0.x - G0.x, 0, T0.z - G0.z); apart = ax.length() || 1; ax.divideScalar(apart)
       // where they meet: between them, a little nearer the one who is given it, at the lower chest of the two
-      const mh = Math.min(G0.chest, T0.chest) + Math.min(0.12, Math.abs(G0.chest - T0.chest) * 0.3), mx = G0.x + ax.x * apart * 0.54, mz = G0.z + ax.z * apart * 0.54
+      const mh = Math.max(hero.over ?? 0, Math.min(G0.chest, T0.chest) + Math.min(0.12, Math.abs(G0.chest - T0.chest) * 0.3)), mx = G0.x + ax.x * apart * 0.54, mz = G0.z + ax.z * apart * 0.54
       vg.set(mx - ax.x * half * 0.86, mh, mz - ax.z * half * 0.86)
       // the taker: out to its other end, then in to his own chest, in front of his eyes
       vt.set(mx + ax.x * half * 0.86, mh, mz + ax.z * half * 0.86)

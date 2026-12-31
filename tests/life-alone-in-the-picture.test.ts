@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {alonePicture, inTheLens, opensBehind, roundTalk, TALK_ROOM} from '@/lib/life/rush-render/lens'
+import {alonePicture, inTheLens, opensBehind, roundTalk, throughHim, TALK_ROOM} from '@/lib/life/rush-render/lens'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {startHood} from '@/lib/life/hood/run'
 import {walkerAt} from '@/lib/life/rush/level'
@@ -42,5 +42,10 @@ describe('LIFE · two people talk on a pavement (30.12.2026)', () => {
     const L = hoodLevel({id: 'hapoel-tel-aviv', skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), s = startHood(L).sim, w = L.walkers.find(q => Math.hypot(walkerAt(q, 0).x - walkerAt(q, 1).x, walkerAt(q, 0).z - walkerAt(q, 1).z) > 0.4)!, t = s.t, a = walkerAt(w, streetT(s))
     for (let i = 0; i < 60; i++) streetOn(L, s, 1 / 60)
     const b = walkerAt(w, streetT(s)); expect(s.t).toBe(t); expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(0.3)
+  })
+  it('a move that would go through him is a cut, and one beside him is not (31.12.2026)', () => {
+    const him = {x: 30.3, z: 0.78}
+    expect(throughHim({x: 30.35, z: 1.4}, {x: 31.16, z: -0.36}, him)).toBe(true); expect(throughHim({x: 30.3, z: 1.9}, {x: 30.4, z: -1}, him)).toBe(true)
+    expect(throughHim({x: 31.28, z: -0.44}, {x: 31.17, z: -0.36}, him)).toBe(false); expect(throughHim({x: 28, z: 3}, {x: 33, z: 3}, him)).toBe(false)
   })
 })

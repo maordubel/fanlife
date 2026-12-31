@@ -153,7 +153,8 @@ import {createCloths} from '../../kit/worn/cloth'
 import {ask as askStreet, glance, newBrain, shutterHalf, type Body as StreetBody, type StreetCtx} from '../hood/streetBrain'
 import {nearHand} from '@/lib/life/hood/castPlace'
 import {newSeam} from './seam'
-import {alonePicture, inLens, LENS_CLEAR, inPerson, inTheLens, lensHidden, lensHide, lensReach, opensBehind, roundTalk} from './lens'
+import {acrossFrom} from '../hood/district/dadTable'
+import {alonePicture, inLens, LENS_CLEAR, inPerson, inTheLens, lensHidden, lensHide, lensReach, opensBehind, throughHim, roundTalk} from './lens'
 import {noMirrorList} from './look/detail'
 import {stickerFace} from './look/stickerFace'
 import {homePortal, rootFar} from './look/phoneCull'
@@ -1839,7 +1840,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     fastRays(list)
   }
   /** the picture of two people while something passes between them: how far off, and how much of the height it holds (upright phone · wide) */
-  const PAIR = {off: 3.1, tall: 2.45, wide: 1.9} as const, pairAt = new THREE.Vector3(); let pairOn = false
+  const PAIR = {off: 3.1, tall: 2.45, wide: 1.9} as const, pairAt = new THREE.Vector3(); let pairOn = false, hhWas = 1.16
   const talkPos = new THREE.Vector3(), talkLook = new THREE.Vector3(), talkWant = new THREE.Vector3(), talkAim = new THREE.Vector3()
   const talkLight = new THREE.PointLight('#ffcdb4', 0, 6, 1.8); let nearLit = 1, backLit = 1; if (level.hood) scene.add(talkLight)
   /** between his eyes, standing on what he stands on, by his own height */
@@ -1883,15 +1884,18 @@ export function createStage(o: {/** the whole street is too much for this comput
     camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; cam.position.copy(camPos); cam.lookAt(camLook)
   }
   const seam = newSeam(); /** whoever is out of this one picture (only of the drawing: hidden, his body stopped and the next look at him was cut at the chin, 30.12.2026) */ let aloneFig: THREE.Object3D | null = null, /** the lens of the talk is on the boy's own face */ onBoy = false
-  let gaitX = 0, gaitZ = 0, gait = 0, ontoDone: View['film'] = null
+  let gaitX = 0, gaitZ = 0, gait = 0, ontoDone: View['film'] = null, cutOwed = '', filmCuts = false
   function render(sim: Sim, view: View, dtReal: number) {
     if (view.film && view.film === ontoDone) view = {...view, film: null}
     else if (view.film) ontoDone = null
     // (a film's seconds wait while the street is being laid: what was not drawn is not told, and he loses no picture of it)
     if (view.film?.wait) view.film.wait.on = resting
+    // (a cut that falls while the street is being laid is still owed when it is back: it was lost, and the lens drifted to the new picture over a bare pavement, 31.12.2026)
+    if (resting && view.film?.cut) cutOwed = `${view.film.id}:${view.film.shot}`
     // (a game whose place is still going up in portions waits with its film: it ran on behind the last picture, 28.12.2026)
     if (resting && view.arena?.hold) view.arena.hold.on = true
     if (resting) return
+    if (cutOwed) { if (view.film && !view.film.cut && cutOwed === `${view.film.id}:${view.film.shot}`) view = {...view, film: {...view.film, cut: true}}; cutOwed = '' }
     // the conversation's own clock: a new line starts it again; the scarf going on is held a little longer than life
     const vt = view.hood?.talk ?? null
     if ((vt?.key ?? '') !== talkKey) { talkKey = vt?.key ?? ''; talkT = 0; shotKey = '' }
@@ -1944,7 +1948,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     { const them = vt ? hoodDress?.figure(vt.who) ?? null : null
       const chest = (f: THREE.Object3D, or: number) => (humanPoint(f, 'neck', hpN) ? (hpN.y - f.position.y) * 0.77 : or)
       // (it starts when they stand at arm's length, and not from down the street)
-      handPass.step(vt?.pass ?? null, !!vt, dt, them?.visible ? {x: them.position.x, z: them.position.z, chest: them.position.y + chest(them, 1.1)} : null, {x: hero.position.x, z: hero.position.z, chest: hero.position.y + chest(hero, child ? 0.82 : 1.1)}, !!reduced, !vt || !hoodDress || hoodDress.stands(vt.who)) }
+      handPass.step(vt?.pass ?? null, !!vt, dt, them?.visible ? {x: them.position.x, z: them.position.z, chest: them.position.y + chest(them, 1.1)} : null, {x: hero.position.x, z: hero.position.z, chest: hero.position.y + chest(hero, child ? 0.82 : 1.1), ...(view.hood?.chair?.there ? {over: hero.position.y - CHILD_SEAT + 1.0} : {})}, !!reduced, !vt || !hoodDress || hoodDress.stands(vt.who)) }
     pairK += ((handPass.two ? 1 : 0) - pairK) * Math.min(1, dt * 5) // (both faces are sharp while something passes between them)
     const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0, hand: handPass.hands('them'), giving: handPass.busy, seated: vt.who === 'dad' && !!view.hood?.chair} : null
     t += dt
@@ -2745,7 +2749,8 @@ export function createStage(o: {/** the whole street is too much for this comput
         c = {...c, x: A.x, y: Math.min(hmF.y + hmF.ceiling - 0.2, close ? Math.min(c.y, ly + 0.15) : c.y), z: A.z, ...(placed ? {lx: c.lx, ly: H.y + c.ly, lz: c.lz} : {lx: H.x + (l.x - H.x) * 0.04, ly, lz: H.z + (l.z - H.z) * 0.04})} }
       // (a film that grows out of the game: its lens sets off from the picture he was playing in)
       // (out of a talk whose last picture looked the other way it is a clean cut: the lens swung over a bare pavement to find him, 30.12.2026)
-      const awayCut = talkK > 0.4 && film.cut && film.glide && (tmp3.set(0, 0, -1).applyQuaternion(prevQ).add(prevPos), opensBehind(prevPos, tmp3, c, {x: c.lx, z: c.lz}))
+      const awayCut = talkK > 0.4 && film.cut && film.glide && (tmp3.set(0, 0, -1).applyQuaternion(prevQ).add(prevPos), opensBehind(prevPos, tmp3, c, {x: c.lx, z: c.lz}) || throughHim(prevPos, c, hero.position))
+      filmCuts = awayCut || !film.glide
       if (film.cut && film.glide && !awayCut && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
       else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
@@ -3123,16 +3128,20 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (up in the stand it is a cut: on the way round the whole end comes into the picture at once, and the street is laid in the middle of the move)
       // (a scene that has jumped, from the street into the flat, opens on the face that speaks: on the way there the lens passed through the wall, blue sky and plaster, 30.12.2026)
       leapT = Math.max(0, leapT - dtReal)
+      // (the talk's lens lets go over most of a second: over a film's first picture it was a flight across the table from the last face to it, however plainly that picture was cut to, 31.12.2026)
+      if (view.film?.cut && filmCuts) talkK = 0
+      const talkWas = talkK
       talkK = reduced || (on === 1 && leapT > 0) || (on === 1 && (stood.get(hero)?.y ?? hero.position.y) > 0.5) || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
         // (a line called from afar is never the reverse shot: the boy is not there to be looked at)
-        const farT = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT || (child && vt?.beat && (talkDir!.gesture === 'shoulder' || talkDir!.gesture === 'ruffle')) /* (a man's sleeve on its way to a small boy's shoulder goes over his mouth: that look is on the man, 30.12.2026) */ ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '') + (view.hood?.chair?.there ? ':sat' : '')
+        /* (called over to the table he is on his way: the look is on the one who calls until he sits. The boy's own face was filmed from where he had stood, and it was a picture of the pavement, 31.12.2026) */ const onWay = !!view.hood?.chair && !view.hood.chair.there, farT = onWay || Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) > 3.2, shot = farT || (child && vt?.beat && (talkDir!.gesture === 'shoulder' || talkDir!.gesture === 'ruffle')) /* (a man's sleeve on its way to a small boy's shoulder goes over his mouth: that look is on the man, 30.12.2026) */ ? 'two' : vt?.beat ? talkDir!.shot ?? 'two' : talkLens?.on === 'hero' ? 'close' : 'two', medium = !farT && !vt?.beat, both = farT || view.hood?.chair /* (across a table the two are too far apart for one narrow picture: both faces were cut by its edges. Over his shoulder, and the thing comes to the lens, 31.12.2026) */ ? null : handPass.two, key = both ? 'pass:' + handPass.at : talkKey + shot + (farT ? ':far' : '') + (view.hood?.chair?.there ? ':sat' : '')
         // somebody calling to him from down the street (the first line of the game is Dad, eight metres off) is still a
         // close shot of the one who speaks: the lens stands where the boy WOULD stand for a talk, on the line between them
         const dR = Math.hypot(talkFace.x - sim.x, talkFace.z - sim.z) || 1, ax = (talkFace.x - sim.x) / dR, az = (talkFace.z - sim.z) / dR, px = az, pz = -ax
         const farTalk = dR > 3.2, hx = farTalk ? talkFace.x - ax * 1.25 : sim.x, hz = farTalk ? talkFace.z - az * 1.25 : sim.z
         // (his eyes are over the ground he stands on: up in the stand a talk with a boy was filmed from under the terrace, 28.12.2026)
-        const under = stood.get(hero)?.y ?? hero.position.y, hh = (child ? 1.16 : 1.58) + (under > 0.5 ? under : 0), mx = (hx + talkFace.x) / 2, mz = (hz + talkFace.z) / 2
+        const under = stood.get(hero)?.y ?? hero.position.y, satAt = view.hood?.chair?.there && key !== shotKey && humanPoint(hero, 'eyes', headP) ? headP.y : null, hh = satAt ?? (view.hood?.chair?.there ? hhWas : (child ? 1.16 : 1.58) + (under > 0.5 ? under : 0)) /* (on a chair his eyes are where they are, and not where he would stand: the picture of his face was a picture of the street over his head, 31.12.2026) */, mx = (hx + talkFace.x) / 2, mz = (hz + talkFace.z) / 2
+        hhWas = hh
         if (key !== shotKey) {
           shotKey = key; occluders = null
           talkFov = shot === 'close' ? 40 : 44
@@ -3159,7 +3168,9 @@ export function createStage(o: {/** the whole street is too much for this comput
           const pref = Math.abs(mx + px) < Math.abs(mx - px) ? 1 : -1
           if (farT) {
             // called from down the street: a plain medium shot of the one who speaks, from the boy's side of him
-            for (const sg of [pref, -pref]) { talkWant.set(talkFace.x - ax * 2.6 + px * sg * 0.6, talkFace.y + 0.05, talkFace.z - az * 2.6 + pz * sg * 0.6); if (free(talkWant.x, talkWant.z)) break }
+            // (nearer than that he is between the lens and the man: it stands in front of him, on the side he does not walk by)
+            const off = Math.max(1.3, Math.min(2.6, dR - 0.4)), side = (sg: number) => ({x: talkFace!.x - ax * off + px * sg * 0.6, z: talkFace!.z - az * off + pz * sg * 0.6}), seat = onWay ? level.hood.people.find(q => q.id === 'dad')?.seat : null, first = seat && throughHim(sim, acrossFrom(seat), side(pref), 0.5) ? -pref : pref
+            for (const sg of [first, -first]) { const q = side(sg); talkWant.set(q.x, talkFace.y + 0.05, q.z); if (free(talkWant.x, talkWant.z)) break }
             talkAim.set(talkFace.x, talkFace.y - 0.14, talkFace.z); talkFov = cam.aspect < 0.8 ? 46 : 40
             talkPos.copy(talkWant); talkLook.copy(talkAim)
           } else {
@@ -3224,14 +3235,15 @@ export function createStage(o: {/** the whole street is too much for this comput
           }
         }
         // the first look of a talk that lies behind the lens is cut to: turned to, it swept the street and its passers while the first words were said to nobody (30.12.2026)
-        if (on === 1 && talkK < 0.3 && opensBehind(camPos, camLook, talkPos, talkLook)) talkK = 1
+        if (on === 1 && talkWas < 0.3 /* (as it was before this frame: a slow one brought it past the mark at once, and it swung) */ && opensBehind(camPos, camLook, talkPos, talkLook)) talkK = 1
         // (two people never stand quite still: the picture of the pair rides on where they stand, softly)
         if (both && pairOn) { const q = Math.min(1, dtReal * 5); talkLook.x += (mx - talkLook.x) * q; talkLook.z += (mz - talkLook.z) * q; talkPos.x = talkLook.x + pairAt.x; talkPos.z = talkLook.z + pairAt.z }
         if (medium && talkMed) { const h0 = shot === 'close', q = Math.min(1, dtReal * 4); talkLook.lerp(tmp.set(h0 ? hx : talkFace.x, (h0 ? hh : talkFace.y) + (cam.aspect >= 0.8 ? -0.2 : 0.06), h0 ? hz : talkFace.z), q) }
         // (the boy's own face while the other speaks: a dark sleeve came into its corner as Dad opened his hands, 30.12.2026. Only when the lens is truly on the boy: where there was no room for that look it was on the man, and he was gone from his own picture)
         onBoy = shot === 'close' && !both && Math.hypot(talkLook.x - hx, talkLook.z - hz) < 0.45
         if (onBoy && talkK > 0.9) aloneFig = talkFace.fig ?? null
-        talkLight.position.set(mx + (talkPos.x - mx) * 0.45, troupe ? talkFace.y + 0.35 : 2.3, mz + (talkPos.z - mz) * 0.45)
+        // (over a table it stands higher and nearer the lens: an arm above the board it burned the wood and the seat of the chair white, 31.12.2026)
+        { const sat = !!view.hood?.chair?.there, near1 = sat ? 0.85 : 0.45; talkLight.position.set(mx + (talkPos.x - mx) * near1, troupe ? talkFace.y + (sat ? 0.8 : 0.35) : 2.3, mz + (talkPos.z - mz) * near1) }
       }
       if (talkK > 0.002) {
         const e = talkK * talkK * (3 - 2 * talkK)

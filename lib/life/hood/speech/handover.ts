@@ -19,7 +19,7 @@ export const HANDOVERS: Readonly<Record<string, Handover>> = {
   // Dad and the paper, before a big night
   'sp.table.1': get('newspaper'),
   // two years after the one: he counts them himself
-  'sp.two.1': get('tickets'),
+  /* (they are his to count: they go over as he counts them, and not behind the last picture of the film) */ 'sp.two.2': get('tickets'),
   // the first day: what the kiosk man says is for him, and not for his father
   'sp.noise.kiosk.2': get('sweet'),
   // the dead radio is in his hands while he speaks of it
