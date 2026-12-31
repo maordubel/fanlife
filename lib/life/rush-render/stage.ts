@@ -3856,11 +3856,11 @@ export function createStage(o: {/** the whole street is too much for this comput
   const admitted = new WeakSet<THREE.Object3D>(), arriving = new WeakMap<THREE.Object3D, {built: boolean}>()
   let making = false, lateProgs = 0
   /** builds what a person shows, and nothing of what he carries unseen (a hat, glasses, a beard: each was a program) */
-  const wornPrograms = async (r: THREE.Object3D): Promise<void> => { const worn: THREE.Object3D[] = []; r.traverseVisible(o => { if ((o as THREE.Mesh).material) worn.push(o) })
+  const wornPrograms = async (r: THREE.Object3D): Promise<void> => { const lot = phone ? 4 : 12, worn: THREE.Object3D[] = []; r.traverseVisible(o => { if ((o as THREE.Mesh).material) worn.push(o) })
     // (a few at a time: a dressed man is thirteen programs, and a card that had just come back got them all in one frame. The gate, 30.12.2026)
     const tops = worn.filter(o => { for (let q = o.parent; q && q !== r; q = q.parent) if ((q as THREE.Mesh).material) return false; return true })
-    for (let i = 0; i < tops.length && restRun >= 0; i += 4) { if (i) await nextFrame()
-      const root = new THREE.Group(); root.children = tops.slice(i, i + 4); const done = compileSafe(root, cam, scene); root.children = []; await done } }
+    for (let i = 0; i < tops.length && restRun >= 0; i += lot) { if (i) await nextFrame()
+      const root = new THREE.Group(); root.children = tops.slice(i, i + lot); const done = compileSafe(root, cam, scene); root.children = []; await done } }
   const soonF = new THREE.Frustum(), soonM = new THREE.Matrix4(), soonB = new THREE.Sphere(new THREE.Vector3(), 1.6)
   /** in the picture, or near enough to walk into it: whose programs a phone builds now */
   const soonSeen = (r: THREE.Object3D): boolean => { r.getWorldPosition(soonB.center); if (soonB.center.distanceTo(cam.position) < 12) return true; soonB.center.y += 0.9; return soonB.center.distanceTo(cam.position) < 70 && soonF.setFromProjectionMatrix(soonM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)).intersectsSphere(soonB) }
@@ -3963,7 +3963,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   /** a phone builds a program when its thing is about to be seen, and gives back what nobody is near (look/programs.ts). So does a computer
    *  whose card sits inside its processor: a third of a second a program there, and the whole town asked for 206 of them (report 20261231061737) */
-  const gate = (phone || onSmallDesk()) && level.hood ? programGate({scene, cam, near: (o, m) => !(o as THREE.Mesh).geometry || (cold?.near(o as THREE.Mesh, m) ?? true), person: inPerson, told: o => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.name === 'acts3d') return true; return false }, held: () => (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0,
+  const gate = (phone || onSmallDesk()) && level.hood ? programGate({scene, cam, many: phone ? 4 : 12, near: (o, m) => !(o as THREE.Mesh).geometry || (cold?.near(o as THREE.Mesh, m) ?? true), person: inPerson, told: o => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.name === 'acts3d') return true; return false }, held: () => (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0,
     compile: list => { const root = new THREE.Group(); root.children = list; const done = compileSafe(root, cam, scene); root.children = []; return done },
     frame: nextFrame, ready: m => { settled.add(m) },
     pictures: m => { const own: THREE.Texture[] = []; let n = 0; texOf(m, own); for (const t of own) { if (cold?.isCold(t) || uploaded.has(t)) continue; const w = stream.due(t); if (n && n + w > PORTION.bytes) break; if (upload(t)) n += Math.max(1, w); if (n > PORTION.bytes) break } return n }}) : null

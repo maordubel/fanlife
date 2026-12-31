@@ -5,6 +5,7 @@ import {AHEAD, dueFiles} from '@/lib/life/rush-render/look/due'
 import {PROGRAMS, programGate} from '@/lib/life/rush-render/look/programs'
 import {WAKE, wakeOf} from '@/lib/life/rush-render/look/props'
 import {frontPieces} from '@/lib/life/rush-render/look/cityFronts'
+import {castSpots} from '@/lib/life/hood/castPlace'
 import {half, packShapes, whole} from '@/lib/life/rush-render/look/morphCard'
 
 /** rule life-only-what-is-due (owner, 30.12.2026: "one solution, strong and stable"; "characters load only when they are due") */
@@ -99,5 +100,18 @@ describe('LIFE · a computer with its card inside the processor is kept like a p
     expect(s).toMatch(/const gate = \(phone \|\| onSmallDesk\(\)\) && level\.hood \? programGate\(/)
     expect(s).toMatch(/if \(deskHood && gate\) \{[^\n]*await firstPrograms\([^\n]*> DESK_COMPILE_MS\) \}\s+else if \(deskHood\) void joinLater\(/)
     expect(s).toMatch(/ceilingFor\(phone, gpuHurt\(\), [^\n]*!phone && onSmallDesk\(\)\)/)
+  })
+})
+
+describe('LIFE · where the people of a town stand is found by looking at what is near', () => {
+  it('a town of thousands of things costs no more than the few round each place', () => {
+    const zone = {yard: [{x0: 0, x1: 8, z0: 0, z1: 8}]}, table = {x0: 3, x1: 4.6, z0: 3, z1: 3.9, h: 0.75}
+    const far = Array.from({length: 20_000}, (_, i) => ({x0: 100 + i, x1: 101 + i, z0: 50, z1: 51, h: 0.75}))
+    const cast = Array.from({length: 40}, (_, i) => ({id: `p${i}`, at: 'yard', motion: i % 2 ? 'fold' : 'stand', from: 0, to: 90})) as unknown as Parameters<typeof castSpots>[0]
+    let read = 0; const seen = far.map(o => new Proxy(o, {get: (t, k) => { read++; return t[k as keyof typeof t] }}))
+    const at = (solid: Parameters<typeof castSpots>[1]['solid']) => castSpots(cast, {y: {}, zone, solid, keepOut: []} as unknown as Parameters<typeof castSpots>[1])
+    const near = at([table]), all = at([table, ...seen])
+    expect(all).toEqual(near); expect(near.some(s => s.work)).toBe(true)
+    expect(read / far.length).toBeLessThan(400) // (it was thousands for each)
   })
 })
