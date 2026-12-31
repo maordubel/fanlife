@@ -61,6 +61,9 @@ export function fastRays<T extends THREE.Object3D>(list: T[]): T[] {
     const g = (o as unknown as THREE.Mesh).geometry as THREE.BufferGeometry | undefined
     if (g?.isBufferGeometry && !known.has(g) && (g.index?.count ?? g.attributes.position?.count ?? 0) / 3 > SMALL && whole(g)) { known.add(g); queue.push(new WeakRef(g)) }
   }
+  // (the heaviest first: a town's thousand shapes take most of a minute, and nearly all the reading was in a few of them)
+  const big = (r: WeakRef<THREE.BufferGeometry>) => { const g = r.deref(); return g ? g.index?.count ?? g.attributes.position?.count ?? 0 : 0 }
+  if (queue.length > 1) { const w = new Map(queue.map(r => [r, big(r)])); queue.sort((a, b) => w.get(b)! - w.get(a)!) }
   if (queue.length && !due) due = setTimeout(next, REST_MS)
   return list
 }
