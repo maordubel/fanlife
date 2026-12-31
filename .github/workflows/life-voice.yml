@@ -24,5 +24,5 @@ jobs:
       - name: Commit the recordings
         run: |
           git config user.name "life-voice" && git config user.email "actions@github.com"
-          git add public/life/voice && git commit -qm "LIFE voice: the narrator's lines recorded (Kokoro, Daniel)" || exit 0
+          git add public/life/voice && git commit -qm "LIFE voice: the narrator's lines recorded (Kokoro, George)" || exit 0
           git push -q origin HEAD:${{ github.ref_name }}
