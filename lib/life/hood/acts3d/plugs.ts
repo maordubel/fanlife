@@ -17,8 +17,14 @@ import {FOGGED_PLUG} from './fogged'
 import {COLOURS_PLUG} from './colours'
 import {EAR_PLUG} from './ear'
 import {PATCH_PLUG} from './patch'
+import {DRAWER_PLUG} from './drawer'
+import {PACKET_PLUG} from './packet'
+import {POST_PLUG} from './post'
+import {RING_PLUG} from './ring'
+import {LINES_PLUG} from './lines'
+import {FREE_PLUG} from './free'
 
-export const PLUGS: readonly Plug[] = [THRONG_PLUG, HUSH_PLUG, LEVEL_PLUG, TURN_PLUG, PANES_PLUG, FACE_PLUG, FLIGHT_PLUG, SQUARE_PLUG, AERIAL_PLUG, WIND_PLUG, LIFT_PLUG, PAPERS_PLUG, FOGGED_PLUG, COLOURS_PLUG, EAR_PLUG, PATCH_PLUG]
+export const PLUGS: readonly Plug[] = [THRONG_PLUG, HUSH_PLUG, LEVEL_PLUG, TURN_PLUG, PANES_PLUG, FACE_PLUG, FLIGHT_PLUG, SQUARE_PLUG, AERIAL_PLUG, WIND_PLUG, LIFT_PLUG, PAPERS_PLUG, FOGGED_PLUG, COLOURS_PLUG, EAR_PLUG, PATCH_PLUG, DRAWER_PLUG, PACKET_PLUG, POST_PLUG, RING_PLUG, LINES_PLUG, FREE_PLUG]
 const BY_KIND = new Map<string, Plug>(PLUGS.map(p => [p.kind, p]))
 export const plugOf = (kind: Kind | string | undefined): Plug | undefined => BY_KIND.get(kind ?? '')
 export const plugAct = (act: string): Plug | undefined => PLUGS.find(p => p.id === act)
