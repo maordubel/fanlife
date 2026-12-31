@@ -274,7 +274,8 @@ function entry(s: TinS): FilmShot[] {
   return [
     // from the street: his back, the hatch, and the man in it
     shot(1.9, [p3(0.95, 1.62, -1.75), p3(-0.42, 1.38, 0.3), tall ? 56 : 38], [p3(0.8, 1.6, -1.5), p3(-0.44, 1.4, 0.3), tall ? 54 : 36], 'step'),
-    shot(1.7, [p3(0.55, 1.36, 1.25), tin, tall ? 38 : 28], [p3(0.42, 1.34, 1.12), tin, tall ? 36 : 26], 'coins'),
+    // (the tin and the whole of the face over it)
+    shot(1.7, [p3(0.55, 1.4, 1.42), p3(tin.u + 0.02, tin.y + 0.14, tin.v), tall ? 54 : 38], [p3(0.44, 1.38, 1.3), p3(tin.u + 0.02, tin.y + 0.14, tin.v), tall ? 53 : 37], 'coins'),
     shot(1.8, [p3(-0.3, 1.75, 1.95), p3(-0.16, 1.24, 0.2), tall ? 54 : 38], [c.at, c.look, c.fov], 'tick'),
   ]
 }
