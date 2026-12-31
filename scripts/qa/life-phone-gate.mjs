@@ -122,11 +122,13 @@ async function strokes(p, drawn, lose) {
 /** his own rooms over the street that stands: the wardrobe draws him once more, from the front, for its glass (a phone was closed on that
  *  very step after three minutes of play, 30.12.2026). Opened and closed twice, with the bag, the album and the map between */
 async function rooms(p) {
-  const at = s => p.waitForFunction(q => window.__hoodShell?.screen === q, s, {timeout: 60000, polling: 200})
   for (const to of ['cupboard', 'bag', 'album', 'map', 'cupboard']) {
-    for (let n = 0; (await p.evaluate(() => window.__hoodShell?.screen)) !== 'playing'; n++) { if (n > 200) throw new Error(`he never came back to the street before the ${to}`)
-      await p.evaluate(() => { const h = window.__hoodShell; if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(h.screen)) h.go({t: 'back'}); else [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1)?.click() }); await p.waitForTimeout(400) }
-    await p.evaluate(t => window.__hoodShell.go({t: 'open', to: t}), to); await at(to); await p.waitForTimeout(5000)
+    // (looked at and opened in one breath: between the two a talk of the street opened, the game rightly opens no room over a talk, and the
+    //  case waited a minute for a room nobody had asked for again. A slow machine, 31.12.2026)
+    for (let n = 0; !await p.evaluate(t => { const h = window.__hoodShell, s = h?.screen; if (s === t) return true
+      if (s === 'playing') h.go({t: 'open', to: t}); else if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(s)) h.go({t: 'back'}); else [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1)?.click()
+      return false }, to); n++) { if (n > 200) throw new Error(`the ${to} never opened`); await p.waitForTimeout(400) }
+    await p.waitForTimeout(5000)
     if (to === 'cupboard') console.log(`        (the wardrobe: ${await p.evaluate(() => window.__hoodGl?.()?.card?.mb ?? 0)} MB held)`)
   }
 }
