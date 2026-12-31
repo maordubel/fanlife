@@ -66,7 +66,7 @@ jobs:
         with: {name: town, path: /tmp/town, retention-days: 3}
   render:
     needs: [plan, people]
-    if: always() && needs.plan.result == 'success' && needs.people.result != 'failure' && needs.plan.outputs.jobs != '[]'
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.people.result != 'failure' && needs.plan.outputs.jobs != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, max-parallel: 16, matrix: {job: '${{ fromJSON(needs.plan.outputs.jobs) }}'}}
@@ -94,7 +94,7 @@ jobs:
         with: {name: "film-${{ matrix.job.shot }}${{ matrix.job.wide && 'w' || '' }}${{ matrix.job.road }}-${{ matrix.job.from }}", path: /tmp/out, retention-days: 3, compression-level: 0}
   air:
     needs: [plan, people, town]
-    if: always() && needs.people.result != 'failure' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]'
+    if: ${{ !cancelled() && needs.people.result != 'failure' && needs.town.result != 'failure' && needs.plan.outputs.air != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, max-parallel: 8, matrix: {job: '${{ fromJSON(needs.plan.outputs.air) }}'}}
