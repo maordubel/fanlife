@@ -29,6 +29,7 @@ import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
 import type {VenuePlan, VenueThing} from '@/lib/life/hood/places/venue'
+import {dressOwnFlat} from './ownFlat'
 import {ballOf, ballsFor} from './balls'
 
 export type VenueCtx = {
@@ -183,7 +184,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   // a home has a number over its bell from the first day, on an enamel plate; its name comes with the story
   if (home && plan) { const plate = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.22, 0.147)), keep(new THREE.MeshStandardMaterial({map: keep(plateTexture(4 + [...p.id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % 37)), roughness: 0.35})))
     plate.position.set(plan.x(plan.door[0] - 0.13), y + 1.72, fz - d * (T + 0.05)); plate.rotation.y = d > 0 ? Math.PI : 0; scene.add(plate); skinWalls.push({g: plate, axis: 'z', at: fz}) }
-  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
+  const inWalls = face ? hangWalls({id: p.id, rooms: p.rooms.map((r, i) => ({...r, ...(i === 0 && p.balcony ? {x1: p.balcony.x0, glass: true} : {}), on: i < p.rooms.length - 1})).filter(r => !r.open), front: {z: fz, a: p.door.x - p.door.w / 2, b: p.door.x + p.door.w / 2, sill: SILL, head: HEAD}, y, high: p.ceiling, top: H - y, dir: d, through: (L.x0 + L.x1) / 2, ink, lite: c.lite, std, keep}) : null
   if (inWalls) { skins.push(inWalls.pic); for (const q of inWalls.walls) { scene.add(q.mesh); skinWalls.push({g: q.mesh, axis: q.axis, at: q.at}) } }
 
   /* the real furniture (CC0, `props.ts`): the boxes drawn since a mark leave the instanced pack when the piece is first drawn */
@@ -375,7 +376,10 @@ export function dressVenue(c: VenueCtx): VenueDress {
     if (!arts.has(art)) arts.set(art, keep(std('#ffffff', {map: keep(wallArt(art, club, second, p.id.length)), roughness: 0.7})))
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), arts.get(art)!); m.position.set(px, py, pz); m.rotation.y = yaw; scene.add(m); return m
   }
-  for (const t of p.things) prop(t)
+  // (a flat furnished as a home draws its own first room, the story's things in it too: ownFlat.ts)
+  const own = p.balcony && typeof document !== 'undefined' ? dressOwnFlat({scene, plan: p, gr: ink.gr, lite: c.lite, night: c.night, club, second, keep, std}) : null, ownRoom = own ? p.rooms[0]!.name : null
+  if (own) { skins.push(own.pic); onWall.push(...own.walls) }
+  for (const t of p.things) if (!ownRoom || p.spots.find(q => q.id === t.id)?.room !== ownRoom) prop(t)
   /* what the room is lived in with (places/venueDress.ts) */
   for (const q of p.dress) {
     const g = placeProp(scene, q.prop as PropId, {x: q.x, y: y + (q.y ?? 0), z: q.z, face: q.face, turn: q.turn, w: q.w, d: q.d, h: q.h, tint: q.tint, tintK: q.tintK, shadow: !c.lite && !q.hung && !q.y}, keep)
@@ -387,7 +391,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     }
   }
   // the wall he faces as he comes in carries one large thing of the place's own
-  for (const rm of p.rooms) { const b = BIG_ART[`${p.id}/${rm.name}`]; if (!b || rm.open || typeof document === 'undefined') continue
+  for (const rm of p.rooms) { const b = BIG_ART[`${p.id}/${rm.name}`]; if (!b || rm.open || rm.name === ownRoom || typeof document === 'undefined') continue
     const wz = d > 0 ? rm.z1 : rm.z0, g = new THREE.Group(), bar = keep(std(b.frame, {roughness: 0.6})), m = new THREE.Mesh(box, bar)
     m.scale.set(b.w + 0.08, b.h + 0.08, 0.035); m.position.set(rm.x0 + b.u, y + b.y, wz - d * 0.03); g.add(m); scene.add(g)
     g.add(picture(b.art, b.w, b.h, rm.x0 + b.u, y + b.y, wz - d * 0.052, d > 0 ? Math.PI : 0)); onWall.push({g, axis: 'z', at: wz}) }
@@ -458,17 +462,17 @@ export function dressVenue(c: VenueCtx): VenueDress {
     const RUG: Partial<Record<string, [string, string, RugKind]>> = {cafe: ['#23524e', '#b56348', 'diamonds'], media: ['#344454', '#8b9aa6', 'plain'], office: ['#324c42', club, 'plain'], adult_home: ['#803e38', '#b56348', 'diamonds'],
       flat_cheap: ['#755849', '#b77056', 'stripes'], flat_average: ['#385971', '#b56348', 'diamonds'], flat_luxury: ['#aaa095', '#6f6a62', 'plain']}
     const rug = RUG[p.id]
-    if (rug && typeof document !== 'undefined') {
+    if (rug && r.name !== ownRoom && typeof document !== 'undefined') {
       const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(rw, rd)), keep(std('#ffffff', {map: keep(rugTexture(rug[2], rug[0], '#e3d3b9', rug[1])), roughness: 0.95})))
       m.rotation.x = -Math.PI / 2; m.position.set(mx, y + 0.012, mz); m.receiveShadow = true; scene.add(m)
     }
     if (/office|media|business/.test(p.id)) { const px = r.x1 - 0.45, pz = d > 0 ? r.z1 - 0.45 : r.z0 + 0.45
       if (!p.things.some(t => px > t.x0 - 0.3 && px < t.x1 + 0.3 && pz > t.z0 - 0.3 && pz < t.z1 + 0.3)) {
         placeProp(scene, 'plant', {x: px, y, z: pz, h: 1.25, shadow: !c.lite}, keep) } }
-    if (!p.dress.some(q => /lamp|fluorescent|fan/.test(q.prop) && q.side === 'm' && q.x > r.x0 && q.x < r.x1 && q.z > r.z0 && q.z < r.z1)) {
+    if (r.name !== ownRoom && !p.dress.some(q => /lamp|fluorescent|fan/.test(q.prop) && q.side === 'm' && q.x > r.x0 && q.x < r.x1 && q.z > r.z0 && q.z < r.z1)) {
     const lamp = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.16, 0.26, 0.2, 16, 1, true)), keep(std(lk.warm ? '#d9c7a6' : '#e6e8ea', {side: THREE.DoubleSide, emissive: new THREE.Color(lk.warm ? '#ffcf91' : '#e8f0f6'), emissiveIntensity: 0.5})))
     lamp.position.set(mx, top - 0.55, mz); lamp.userData.role = 'cut'; scene.add(lamp); hung.push(lamp) } }
-  { const shut = p.rooms.filter(r => !r.open), shade = contactShade(shut, [...p.things.filter(q => q.h > 0.3 && !/wall|window|door|clock/.test(q.shape)), ...p.dress.flatMap(q => q.rect ? [q.rect] : [])]
+  { const shut = p.rooms.filter(r => !r.open), shade = contactShade(shut, [...p.things.filter(q => q.h > 0.3 && !/wall|window|door|clock/.test(q.shape)), ...p.dress.flatMap(q => q.rect ? [q.rect] : []), ...p.fitted.filter(q => q.h < 2.3)]
       .filter(q => shut.some(r => q.x0 >= r.x0 - 0.1 && q.x1 <= r.x1 + 0.1 && q.z0 >= r.z0 - 0.1 && q.z1 <= r.z1 + 0.1)), y + 0.016, keep, {gaps: [{x0: p.door.x - p.door.w / 2, x1: p.door.x + p.door.w / 2, z0: fz - 0.5, z1: fz + 0.5},
       ...p.rooms.slice(0, -1).map(r => { const e = d > 0 ? r.z1 : r.z0, dx = (L.x0 + L.x1) / 2; return {x0: dx - 0.8, x1: dx + 0.8, z0: e - 0.4, z1: e + 0.4} })]})
     if (shade) scene.add(shade) }
@@ -492,6 +496,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
     for (const h of onWall) h.g.visible = !inside || (!!eye && !!player && (eye[h.axis] - h.at) * Math.sign(player[h.axis] - h.at) >= 0.23)
     // its pictures are painted as he comes near and let go when he has left; past the glass nobody sees a wall
     if (eye) { const far = Math.hypot(eye.x - p.door.x, eye.z - fz); for (const q of skins) q.near(far); if (inWalls && far > 40) for (const q of inWalls.walls) q.mesh.visible = false }
+    if (own && eye) { own.view.near(Math.hypot(eye.x - p.door.x, eye.z - fz)); const high = eye.y ?? y + 1.6; own.view.look({x: eye.x, y: high, z: eye.z}); for (const q of own.over) q.visible = !inside || high < y + 2.35 }
     if (!shown) { sign.visible = false; if (gearM) gearM.visible = false }
   }
   // lit by the stage's one interior light while he is inside (no light of its own)
@@ -500,6 +505,7 @@ export function dressVenue(c: VenueCtx): VenueDress {
   const views: Partial<Record<'day' | 'night', THREE.Texture>> = {}
   let shownDark: boolean | null = null
   const outside = (dark: boolean) => {
+    own?.view.hour(dark)
     if (!panes.length || dark === shownDark) return
     shownDark = dark; const k = dark ? 'night' : 'day', map = views[k] ??= keep(windowView(dark))
     for (const m of panes) { m.map = map; m.color.set(dark ? '#c8ccd8' : '#ffffff'); m.needsUpdate = true }

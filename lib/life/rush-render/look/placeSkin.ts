@@ -17,7 +17,7 @@ type Std = (c: THREE.ColorRepresentation, o?: THREE.MeshStandardMaterialParamete
 
 /** one picture at a time, when the frame has nothing better to do */
 const queue: (() => void)[] = []; let busy = false
-const later = (f: () => void) => { queue.push(f); if (busy) return; busy = true
+export const later = (f: () => void) => { queue.push(f); if (busy) return; busy = true
   const w = window as unknown as {requestIdleCallback?: (f: () => void, o: {timeout: number}) => void}
   const next = () => { const job = queue.shift(); try { job?.() } catch (e) { console.warn('LIFE: a wall kept its plain tone', e) } if (queue.length) ask(); else busy = false }, ask = () => (w.requestIdleCallback ? w.requestIdleCallback(next, {timeout: 400}) : setTimeout(next, 30)); ask() }
 
@@ -61,7 +61,7 @@ export function hangFront(o: {id: string; plan: FrontPlan; x0: number; x1: numbe
 export type Wall = {mesh: THREE.Mesh; axis: 'x' | 'z'; at: number}
 type Rect = {x0: number; x1: number; z0: number; z1: number}
 /** the walls of a place's rooms, seen from inside: both sides, and the far one round the doorway in it */
-export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another room, or the pitch, is through its far wall */ on: boolean})[]; /** the wall the street is behind: where it stands, the door, the glass's sill and head */ front: {z: number; a: number; b: number; sill: number; head: number}; y: number; high: number; /** how far the wall itself goes on over the ceiling: the lens looks in from above, and saw the street's colour there */ top?: number; dir: 1 | -1; through: number; ink: Ink; lite: boolean; std: Std; keep: Keep}): {walls: Wall[]; pic: Picture} | null {
+export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another room, or the pitch, is through its far wall */ on: boolean; /** its right side is glass and a balcony (ownFlat.ts): no paper there */ glass?: boolean})[]; /** the wall the street is behind: where it stands, the door, the glass's sill and head */ front: {z: number; a: number; b: number; sill: number; head: number}; y: number; high: number; /** how far the wall itself goes on over the ceiling: the lens looks in from above, and saw the street's colour there */ top?: number; dir: 1 | -1; through: number; ink: Ink; lite: boolean; std: Std; keep: Keep}): {walls: Wall[]; pic: Picture} | null {
   const room = ROOM[o.id as keyof typeof ROOM]; if (!room || !o.rooms.length) return null
   const mat = o.keep(o.std(room.wall, {roughness: 0.84})), px = o.lite ? 384 : 768, walls: Wall[] = [], off = 0.006, T = 0.16, stand = new Map<string, {axis: 'x' | 'z'; at: number; list: THREE.BufferGeometry[]}>()
   const sheet = (len: number, v0: number, v1: number, u0: number) => { const g = new THREE.PlaneGeometry(len, v1 - v0), uv = g.getAttribute('uv') as THREE.BufferAttribute
@@ -71,7 +71,7 @@ export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another r
     const k = `${axis}${at.toFixed(2)}${yaw.toFixed(1)}`, w = stand.get(k) ?? {axis, at, list: []}; w.list.push(sheet(len, v0, v1, u0).rotateY(yaw).translate(x, o.y + (v0 + v1) / 2, z)); stand.set(k, w)
     if (o.top && v1 === o.high && o.top > v1 + 0.02) { const g = sheet(len, v1, o.top, u0), uv = g.getAttribute('uv') as THREE.BufferAttribute; for (let q = 0; q < uv.count; q++) uv.setY(q, Math.min(0.996, o.high / STRIP.h - 0.004)); w.list.push(g.rotateY(yaw).translate(x, o.y + (v1 + o.top) / 2, z)) } }
   o.rooms.forEach((r, i) => { const L = r.z1 - r.z0, W = r.x1 - r.x0, cz = (r.z0 + r.z1) / 2, far = o.dir > 0 ? r.z1 : r.z0, zf = far - o.dir * off, yaw = facing(o.dir)
-    put(L, r.x0 + off, cz, Math.PI / 2, 'x', r.x0); put(L, r.x1 - off, cz, -Math.PI / 2, 'x', r.x1)
+    put(L, r.x0 + off, cz, Math.PI / 2, 'x', r.x0); if (!r.glass) put(L, r.x1 - off, cz, -Math.PI / 2, 'x', r.x1)
     // the back of the partition he came through
     if (i > 0) { const p = o.rooms[i - 1]!, n = o.dir > 0 ? Math.max(r.z0, p.z1 + T) : Math.min(r.z1, p.z0 - T), z = n + o.dir * off, a = o.through - 0.83, b = o.through + 0.83, was = o.dir > 0 ? p.z1 : p.z0
       put(a - r.x0, (r.x0 + a) / 2, z, yaw + Math.PI, 'z', was); put(r.x1 - b, (b + r.x1) / 2, z, yaw + Math.PI, 'z', was); put(b - a, o.through, z, yaw + Math.PI, 'z', was, 2.18, o.high) }
@@ -86,5 +86,5 @@ export function hangWalls(o: {id: string; rooms: readonly (Rect & {/** another r
 /** a floor with a pattern of its own, or null where the photographed floor stays */
 export function patternFloor(o: {id: string; ink: Ink; lite: boolean; std: Std; keep: Keep}): {pic: Picture; m: number} | null {
   const f = (FLOOR as Record<string, {m: number}>)[o.id]; if (!f) return null
-  const px = o.lite ? 256 : 512; return {m: f.m, pic: nearPicture({tone: '#a79a88', mat: o.keep(o.std('#a79a88', {roughness: 0.42})), px: [px, px], m: [f.m, f.m], range: NEAR.room, repeat: true, keep: o.keep, paint: g => paintFloor(g, o.id, o.ink)})}
+  const px = o.lite ? 256 : 512; return {m: f.m, pic: nearPicture({tone: '#a79a88', mat: o.keep(o.std('#a79a88', {roughness: o.id === 'flat_luxury' ? 0.3 : 0.42})), px: [px, px], m: [f.m, f.m], range: NEAR.room, repeat: true, keep: o.keep, paint: g => paintFloor(g, o.id, o.ink)})}
 }

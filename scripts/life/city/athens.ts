@@ -4,7 +4,7 @@
  * on its real streets. Run: node --import tsx scripts/life/city/athens.ts [quarter]
  */
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
-import {buildDistrict, inPoly, nearestOn, simplify, toLocal, type District, type OsmExtract, type RoomId} from '@/lib/life/hood/district/build'
+import {RAISED, buildDistrict, inPoly, nearestOn, simplify, toLocal, type District, type OsmExtract, type RoomId} from '@/lib/life/hood/district/build'
 import {auditQuarter} from './athens-audit'
 import {atSea, seaOf} from '@/lib/life/hood/district/sea'
 import {QUARTERS, type QuarterId} from '@/lib/life/hood/district/quarters'
@@ -38,8 +38,9 @@ function walkOf(osm: OsmExtract, through: V[]): V[] {
   return out
 }
 
-/** storeys above the street, the ground floor with them, counted on the spot where the map gives none: by the building's own id on the map */
-const SEEN: Readonly<Record<number, number>> = {490181503: 6}
+/** what the map does not say and the street does, by the building's own id on the map: storeys above the street with the ground floor (`levels`),
+ *  the top one of them standing back from it (`ret`, metres), flats half under the pavement (`semi`) */
+const SEEN: Readonly<Record<number, {levels: number; ret?: number; semi?: true}>> = {490181503: {levels: 6, ret: 3, semi: true}}
 
 /** the kinds of place a quarter keeps from the builder: real, mapped ones only (nobody lives here and no club's rooms stand here yet) */
 const KEPT: ReadonlySet<RoomId> = new Set<RoomId>(['kiosk', 'cafe', 'school', 'pitch', 'park', 'bus', 'station', 'workshop', 'business', 'ground'])
@@ -56,7 +57,7 @@ export function buildQuarter(id: QuarterId): QuarterFile {
   const old = q.old?.ring.map(p => toLocal(osm, p[0], p[1]))
   const mp = `content/life/city/athens/${id}.ml.json`, ml = existsSync(mp) ? (JSON.parse(readFileSync(mp, 'utf8')) as {buildings: {p: [number, number][]; h: number | null; f: number | null}[]}).buildings : []
   const d = buildDistrict({osm, home, ground: end, route: way, squeeze: 1, fill: false, ml, usual: v => old && inPoly(old, v) ? q.old!.storeys : q.storeys})
-  d.buildings = d.buildings.map(b => SEEN[b.id] ? {...b, levels: SEEN[b.id]!, h: Math.round(SEEN[b.id]! * 31) / 10, hm: 'floors' as const} : b)
+  d.buildings = d.buildings.map(b => SEEN[b.id] ? {...b, ...SEEN[b.id]!, h: Math.round((SEEN[b.id]!.levels - (SEEN[b.id]!.ret ? 1 : 0)) * 31 + (SEEN[b.id]!.semi ? RAISED * 10 : 0)) / 10, hm: 'floors' as const} : b)
   const c = Math.cos(d.turn * Math.PI / 180), s = Math.sin(d.turn * Math.PI / 180), T = (v: V): V => ({x: Math.round(((v.x - home.x) * c + (v.z - home.z) * s) * 10) / 10, z: Math.round((-(v.x - home.x) * s + (v.z - home.z) * c) * 10) / 10})
   const closed = (p: readonly [number, number][]) => p.length > 4 && p[0]![0] === p[p.length - 1]![0] && p[0]![1] === p[p.length - 1]![1]
   const squares = osm.ways.filter(w => (w.t.highway === 'pedestrian' || w.t.highway === 'footway') && closed(w.p as [number, number][])).map(w => ({id: w.id, name: w.t['name:en'] ?? w.t.name ?? null, p: w.p.map(([x, z]) => T({x, z}))}))

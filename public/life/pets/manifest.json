@@ -15,7 +15,7 @@
    "files": [
     {
      "file": "dubel.glb",
-     "bytes": 591876,
+     "bytes": 590672,
      "triangles": 20000,
      "texture": 1024,
      "clips": [
@@ -24,10 +24,10 @@
       "walk",
       "trot",
       "sit",
+      "wag",
       "lie-down",
       "lying",
-      "yawn",
-      "wag"
+      "yawn"
      ],
      "shapes": [
       "folded",
@@ -35,11 +35,11 @@
       "yawn",
       "seated"
      ],
-     "sha256": "8c9b4c2fbc7f631ea85b334f82bcc1847aeffc5713f52d18f65dc7d3562d26b9"
+     "sha256": "36080d6f01e790fc5bc377ec9de51ea18f071d2c08dfe1865ff674334615df51"
     },
     {
      "file": "dubel-lod1.glb",
-     "bytes": 223816,
+     "bytes": 223920,
      "triangles": 4000,
      "texture": 512,
      "clips": [
@@ -48,10 +48,10 @@
       "walk",
       "trot",
       "sit",
+      "wag",
       "lie-down",
       "lying",
-      "yawn",
-      "wag"
+      "yawn"
      ],
      "shapes": [
       "folded",
@@ -59,7 +59,7 @@
       "yawn",
       "seated"
      ],
-     "sha256": "4ab20bb244e7dc5bf3684b8c42492f8ac4001512be6d5cc7dae9f3d4f2b2a9f3"
+     "sha256": "ff82b3d47a0f7e21a690768b9d32a2d3c0c93b4f193fc7554f0a0c1c3c3f36f9"
     }
    ]
   },
