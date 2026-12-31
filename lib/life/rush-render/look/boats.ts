@@ -4,6 +4,7 @@
  * boat is one geometry and one draw. The coastal ferry of the 1970s to today, white over blue, her ramp down on the quay;
  * the wooden caique with her high bow; the sailing boat with her sail tied along the boom. Bow along +z, water at y 0.
  */
+import {headFont} from '../../type'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {BOAT, type Boat} from '@/lib/life/hood/district/moor'
@@ -88,8 +89,8 @@ export const BOAT_PAINT: Readonly<Record<Boat, readonly string[]>> = {ferry: ['#
 /** the line's name along her side and hers on the stern, on the line's own blue: our house, our cat */
 export function ferryName(g: CanvasRenderingContext2D, w: number, h: number): void {
   g.clearRect(0, 0, w, h); g.fillStyle = '#f4f2ea'; g.textAlign = 'center'; g.textBaseline = 'middle'
-  g.font = `700 ${h * 0.44}px Arial, sans-serif`; g.fillText('DUBEL LINES', w / 2, h * 0.27, w * 0.94)
-  g.font = `700 ${h * 0.24}px Arial, sans-serif`; g.fillText('ΤΟΥΛ · ΠΕΙΡΑΙΕΥΣ', w / 2, h * 0.77, w * 0.6)
+  g.font = headFont(h * 0.44); g.fillText('DUBEL LINES', w / 2, h * 0.27, w * 0.94)
+  g.font = headFont(h * 0.24); g.fillText('ΤΟΥΛ · ΠΕΙΡΑΙΕΥΣ', w / 2, h * 0.77, w * 0.6)
 }
 /** her two sides' names and the stern's: `ferryName` in its upper half, and in its lower */
 export function ferryNames(): THREE.BufferGeometry {
