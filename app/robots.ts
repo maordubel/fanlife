@@ -17,6 +17,9 @@ export default function robots(): MetadataRoute.Robots {
     // budget (the deployment was paused on 10.11.2026). Aggressive scrapers that send no visitors are refused outright.
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/qa/', '/master/', '/api/', '/*?'] },
+      // Robots that collect text to train models send nobody. Meta's asked for every filter of the shop: 35 of 44 seconds of processor in
+      // 23 minutes (31.12.2026). Its link preview (facebookexternalhit) and the search robots stay welcome.
+      { userAgent: ['meta-externalagent', 'GPTBot', 'ClaudeBot', 'Amazonbot', 'Applebot-Extended', 'ImagesiftBot', 'Barkrowler', 'BLEXBot'], disallow: '/' },
       { userAgent: ['Bytespider', 'PetalBot', 'CCBot', 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'DataForSeoBot', 'SERankingBacklinksBot'], disallow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
