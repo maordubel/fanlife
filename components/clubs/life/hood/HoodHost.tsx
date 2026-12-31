@@ -72,6 +72,7 @@ import {peopleWorkOf} from '@/lib/life/hood/people'
 import {applyPrint, readPrint} from '@/lib/life/hood/print'
 import {afterPick, castBookName, castEntry, castHere, castMeet} from '@/lib/life/hood/castBook'
 import {localVars} from '@/lib/life/hood/story/drama/local'
+import {localShown} from '@/lib/life/hood/local-words'
 import {DRAMAS, FARES, dramaActDone, dramaById, lineKey, dramaChoose, dramaFor, dramaScript, dramaStay, parseDramaEffect, type DramaOutcome} from '@/lib/life/hood/story/drama'
 import {dramaFace} from '@/lib/life/hood/story/drama/faces'
 import {portraitOf} from '@/lib/life/hood/portraits'
@@ -172,7 +173,7 @@ import {passedBar, WAY, wayOpen, wayX} from '@/lib/life/hood/places/wayIn'
 import {atBarrier, inStand, inTunnel, onWalkway, pitchCentre, standHeight, throughGate, walkwaySpot} from '@/lib/life/hood/places/stand'
 import {terraceFlags, type Terrace} from '@/lib/life/hood/terrace'
 import {concourseOf, metFlag} from '@/lib/life/hood/concourse'
-import {rivalNight, type RivalId} from '@/lib/life/hood/rivals/ground'
+import {rivalNight, RIVALS, type RivalId} from '@/lib/life/hood/rivals/ground'
 import {awayNight, endNameKey, nightGround, routeCallback, routeFlags, routeFor, routeOfMission, standAtGate, standRoute, turnBack, type Stand, type StandRoute} from '@/lib/life/hood/standRoute'
 import {ConcourseBar} from './StandBars'
 import {CityMap} from './CityMap'
@@ -281,7 +282,7 @@ import {gateNumber, GATE_MISSIONS, halfTicket} from '@/lib/life/hood/cinema/gate
 import {atStreetGate, districtGates as groundGates, doorGates, gateLanding} from '@/lib/life/hood/district/standGates'
 import {groundEra} from '@/lib/life/hood/district/groundEra'
 import {gatedKey} from '@/lib/life/hood/story/tracks/scenes'
-import {actCut, chapterCut, chapterOf as cinemaChapter, cardGate, gateAfter, gateCut, gateOnArrive, gateTears, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
+import {actCut, chapterCut, chapterOf as cinemaChapter, cardGate, gateAfter, gateCut, gateOnArrive, gateTears, gateOnRoute, headCut, lostNight, meetCut, nightKindOf, rideCut, roadCut, stageCut, takeCut, voCut} from '@/lib/life/hood/cinema'
 import {PATHS} from '@/lib/life/hood/story/script/paths'
 import {kitWearNow} from '@/lib/life/hood/kitWear'
 import {bannedColour} from '@/lib/life/rush-render/colour'
@@ -620,7 +621,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    *  by the gate he really walks through (standRoute.ts). There is no choice in the tunnel. */
   const standMode=useRef<Stand>('family')
   // a night at a rival's real ground (hood/rivals/ground.ts): he is behind the goal there, whichever stand is his at home
-  const awayAt=useRef<RivalId|null>(null), awayTonight=(mission:string|null|undefined)=>{const n=liveM.current?.night??(mission?nights[mission]:null); return n?.match&&nightGround(n)==='away'?rivalNight(n.match.home,n.on):null}
+  const awayAt=useRef<RivalId|null>(null), awayTonight=(mission:string|null|undefined)=>{const n=liveM.current?.night??(mission?nights[mission]:null); return n?.match&&['away','moved'].includes(nightGround(n))?rivalNight(n.match.home,n.on):null}
   const routeRef = useRef<{night: string; locked: boolean; called: boolean} | null>(null), [routeNow, setRouteNow] = useState<StandRoute | null>(null), [inGround, setInGround] = useState(false)
   /** sim.t of the last time a gate turned him back (a child at the end's gate): the line once every few seconds */
   const turnAt = useRef(-1e9)
@@ -748,7 +749,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // the story's age when the stage is built: the body and look the boot card waits for are his own (a new life is 6)
   const ageNow = useRef(play.state.age); ageNow.current = play.state.age
   // the drama layer's local words (story/drama/local.ts): the club's end, district, walk, money, rival … in his year
-  const local = useMemo(() => ({...FARES, ...localVars(club.id, {country: club.country, year: streetYear})}), [club.id, club.country, streetYear])
+  const local = useMemo(() => ({...FARES, ...localShown(localVars(club.id, {country: club.country, year: streetYear}), hoodWord, clubShown)}), [club.id, club.country, streetYear, langGen]) // eslint-disable-line react-hooks/exhaustive-deps
   const localRef = useRef(local); localRef.current = local
   const terraceCue = useRef({time: -100, section: 1, level: 0})
   const kidsWay = play.state.flags['love:kids']
@@ -782,7 +783,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const radioNight = nights['open-radio'] ?? null, radio = useMemo(() => radioOf(radioNight), [radioNight])
   const radioVars = useMemo(() => radio ? {rThem: clubShown(radioNight?.match?.us === 'away' ? radio.sides[0] : radio.sides[1]), rSides: radio.sides.map(clubShown).join(' – '), rDay: slateDate(radio.on), rName: clubShown(radio.names[0] ?? ''), rName2: clubShown(radio.names[1] ?? '')} : {rThem: storyWord('story.radio.them' as never, {}), rSides: storyWord('story.radio.sides' as never, {}), rDay: storyWord('story.radio.day' as never, {}), rName: '', rName2: ''}, [radio, radioNight, langGen]) // eslint-disable-line react-hooks/exhaustive-deps
   const castNow = () => { const m = missionById(playRef.current.plan?.split('/')[0] ?? ''); return m ? speakerRef.current(byOf(m)) : '' }
-  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, storyVars.ultras), {...(k === CAST_SAYS ? {who: castNow()} : {}), ...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.') ? {neighbour: storyVars.neighbour, efi: storyVars.efi} : {}), ...(k.startsWith('sp.radio.') || k.startsWith('sp.day.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
+  const w = useCallback((k: string, extra: Record<string, string> = {}) => k === 'hood.name.default' ? heroDefault : k.startsWith('say:') ? saidRef.current[k] ?? '' : k.startsWith('story.') || k.startsWith('feel.') || k.startsWith('era.') ? storyWord(gatedKey(k, nightGround(nights[k.split('.')[2]!]) === 'moved' ? null : storyVars.ultras), {...(k === CAST_SAYS ? {who: castNow()} : {}), ...storyVars, ...radioVars, ...feelVars(feelRef.current, playRef.current), ...extra}) : k.startsWith('watch.') ? watchWord(k as WatchKey, extra) : hoodWord(k, {...vars, ...(k.startsWith('sp.') ? {neighbour: storyVars.neighbour, efi: storyVars.efi} : {}), ...(k.startsWith('sp.radio.') || k.startsWith('sp.day.') ? radioVars : {}), ...(k.startsWith('dr.') || k.startsWith('ci.') ? local : {}), ...extra}), [vars, storyVars, radioVars, heroDefault, local, langGen])
   /** a place's first-visit line (words: hood.reveal.<id>), or nothing for a place without one */
   const revealLine = (id: string): string | undefined => { const k = 'hood.reveal.' + id, v = hoodWord(k); return v && v !== k ? v : undefined }
 
@@ -858,7 +859,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const freshRun = useCallback((p: StoryPlay = newPlay()) => {
     homeFrom.current=null;putBack(comesRef.current);comesRef.current=null;grassRef.current=offGrass(grassRef.current);cameRef.current=new Set();errandRef.current=null;idleRef.current=0;noWayRef.current=null;leaveCompany(companyRef.current);companyRef.current=null;leaveBeside(besideRef.current);besideRef.current=null;qaBeside.current=null
     runRef.current = startHood(level)
-    gateCutAt.current = -1e9; gateNights.current.clear(); turnAt.current = -1e9
+    gateCutAt.current = -1e9; gateNights.current.clear(); rode.current.clear(); turnAt.current = -1e9
     routeRef.current = null; setRouteNow(null); standMode.current = 'family'; awayAt.current = null
     race.current = null; rideMode.current = 'walk'; rideNow.current = {no: null, on: false, hold: 0}; stageRef.current?.leaveBike?.(); lastStreet.current=null
     clockRef.current = clock0; daySeenRef.current = null; turnIdle.current = 0; roamRef.current = newRoam('', {x: 0, z: 0}); roamWas.current = {clock: null, door: null, n: 0}; yesTurn.current = null; leadSaid.current = new Set(); roadDone.current = ''; loadedAt.current = false
@@ -2140,7 +2141,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (due) { const walk = due === 'walk' && om ? filmAfter(om.id) : null
         setPlay({...pl, state: {...pl.state, flags: {...pl.state.flags, [ARRIVAL_FLAG]: true, ...(walk && om ? {[walkInFlag(om.id)]: true} : {})}}}); window.setTimeout(persist, 0)
         if (shellRef.current.screen === 'playing') { if (walk) playFilm(walk, inside); else if (due === 'film') playFilm('first-arrival', inside); else if (ticket) cinemaRef.current?.push(ticket) } } }
-  }, [afterward, club.id, persist, playFilm, setPlay]), atGateRef = useRef(atGate); atGateRef.current = atGate
+  }, [afterward, club.id, persist, playFilm, setPlay]), atGateRef = useRef(atGate)
+  /** a home night at the Olympic Stadium (nightGround `moved`): the ride there is said once, before anything the gate says or asks */
+  const rode = useRef(new Set<string>())
+  atGateRef.current = () => { const id = playRef.current.plan?.split('/')[0], ci = cinemaRef.current
+    if (!id || !ci || rode.current.has(id) || playRef.current.state.day !== MATCHDAY || shellRef.current.screen !== 'playing' || nightGround(nights[id]) !== 'moved') return atGate()
+    rode.current.add(id); ci.beat([rideCut(w('hood.ride.oaka'))], atGate) }
 
   const handle = useCallback((evs: HoodEvent[]) => {
     const run = runRef.current!, j = run.level.hood!.jobs[0]
@@ -2843,7 +2849,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         await new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
         if (!alive) return
       }
-      try { const mk = (q: Quality) => createStage({heroAge: openAge, onSlow: () => { box('slow card'); freshPage.current() }, standView:()=>awayAt.current?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
+      try { const mk = (q: Quality) => createStage({heroAge: openAge, onSlow: () => { box('slow card'); freshPage.current() }, standView:()=>awayAt.current&&RIVALS[awayAt.current].club!==club.id?'ultras':standMode.current, awayAt:()=>awayAt.current, broughtTo: () => broughtTo(playRef.current.state.flags), terraceCalendar: () => yearRef.current ?? level.hood?.year ?? 1990, terraceCue: () => terraceCue.current, canvas, level, spec, skin: club.skin, quality: q, reduced: reducedStage, gateLabel: club.skin.strings.gate ?? club.skin.strings.ground ?? '', people: ok ? 'human' : 'classic'}); let st: Stage; try { st = mk(qualityEff) } catch (e) { failRef.current?.(e); if (qualityEff === 'lite') throw e; if (probe) console.error('life:stage high', e); try { canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext() } catch { /* already gone */ } noteGpuHurt(); if (alive) setGpuDown(true); return /* the light street is built on a fresh canvas (the key below), never on this one's spent context */ } stageRef.current = st; st.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight); setBootK(0.55)
         // every texture uploaded and every program built behind the boot card, so nothing compiles while he walks
         const t0 = performance.now(); box('built')
         // (the QA stand's `nowarm=1` keeps the old way, to measure against)

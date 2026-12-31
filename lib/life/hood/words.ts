@@ -32,6 +32,7 @@ import {SPEECH_WORDS} from './speech/words'
 import {FLOOR_WORDS} from './floor-words'
 import {INK_WORDS} from './ink-words'
 import {fillLine} from './i18n/fill'
+import {LOCAL_WORDS} from './local-words'
 const EN = {
   // the play glass (playGlass.ts): a mission way played with an ability. No clock, and the weaker ending is only a different memory
   'hood.play.leave': 'Leave it', 'hood.play.n': '{n} of {of}', 'hood.play.end.clean': 'That is how it is done.', 'hood.play.end.part': 'Not quite. It will do.',
@@ -546,6 +547,12 @@ const EN = {
   'hood.route.after.away': 'From the away end, packed in with ours.',
   'hood.route.label.neutral': 'Our end',
   'hood.route.after.neutral': 'From our end of nobody’s ground.',
+  // a home night of the seasons his club played at the Olympic Stadium of Athens (rule life-rival-grounds): no gate of its own ground is named there
+  'hood.ride.oaka': 'The electric to the Olympic Stadium',
+  'hood.route.label.moved.family': 'Olympic Stadium · the long side',
+  'hood.route.label.moved.ultras': 'Olympic Stadium · behind the goal',
+  'hood.route.after.moved.family': 'From the long side of the Olympic Stadium: the whole pitch, over the running track, and every clap around you.',
+  'hood.route.after.moved.ultras': 'From behind the goal at the Olympic Stadium: the pitch a long way off, over the running track, and your voice left there.',
   'hood.route.after.family': 'From the long side: the whole pitch, and every clap of the men around you.',
   'hood.route.after.family.n': 'From Gate {gate}, the long side: the whole pitch, and every clap of the men around you.',
   'hood.route.after.ultras': 'From behind the goal: half a pitch through the flags, and your voice left in the end.',
@@ -588,7 +595,7 @@ const SIGNAL_WORDS: Record<string, string> = {
   'hood.report.sending': 'Sending…', 'hood.report.sent': 'Report saved. Claude will read it.', 'hood.report.failed': 'Not saved. Try again.',
 }
 export type HoodKey = keyof typeof EN
-export const HOOD_WORDS: Record<string, string> = {...EN, ...MATCH_FILM_WORDS, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...TABLE_WORDS, ...PACKET_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
+export const HOOD_WORDS: Record<string, string> = {...EN, ...LOCAL_WORDS, ...MATCH_FILM_WORDS, ...CREW_WORDS, ...FLOOR_WORDS, ...INK_WORDS, ...ENTRY_WORDS.en, ...STREET_PEOPLE_WORDS, ...castBookWords(), ...dramaWords(), ...CAST_WORDS, ...HUD_WORDS, ...PAPER_WORDS, ...MAP_WORDS, ...REVEAL_WORDS, ...CINEMA_WORDS, ...DRIVE_WORDS, ...GUIDE_WORDS, ...CITY_WORDS, ...VENUE_WORDS, ...FIRST_USE_WORDS, ...PLAYER_GUIDE_WORDS, ...SIGNAL_WORDS, ...BREAK_WORDS, ...TABLE_WORDS, ...PACKET_WORDS, ...BOARD_WORDS, ...SPEECH_WORDS}
 
 /** words that arrive later (THE WORKER's conversations, loaded on its club only: story/drama/worker.ts) */
 export const addHoodWords = (w: Record<string, string>): void => { Object.assign(HOOD_WORDS, w) }

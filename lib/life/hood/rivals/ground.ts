@@ -42,6 +42,8 @@ const DAYS: Readonly<Record<RivalId, readonly (readonly [string, string])[]>> = 
   'oaka-panathinaikos': [['1984-07-01', '1988-06-30'], ['1989-07-01', '2000-06-30'], ['2005-07-01', '2007-06-30'], ['2008-07-01', '2013-06-30'], ['2018-07-01', '2020-06-30']],
   'oaka-olympiacos': [['1984-07-01', '1989-06-30'], ['1997-07-01', '2002-06-30']], 'oaka-aek': [['1985-07-01', '1987-06-30'], ['2004-07-01', '2022-06-30']],
 }
+/** the seasons a club's own home was the Olympic Stadium, by the year each began: what is said of "the ground" in that year */
+export const oakaYear = (club: string | null | undefined, year: number | null | undefined): boolean => typeof year === 'number' && Object.values(RIVALS).some(r => r.club === club && modelOf(r.id) === 'oaka' && DAYS[r.id].some(([from, to]) => year >= +from.slice(0, 4) && year < +to.slice(0, 4)))
 const AT: readonly [RegExp, readonly RivalId[]][] = [[/^(aek|aek athens|aek athens fc)$/i, ['goumas', 'oaka-aek']], [/^(olympiacos|olympiakos|olympiacos (cfp|fc|piraeus))$/i, ['karaiskakis', 'oaka-olympiacos']], [/^(panathinaikos|panathinaikos (ac|fc|ao|athens))$/i, ['oaka-panathinaikos']]]
 /** the real ground of a night, by the home side's name in the record and its day; null keeps the three away grounds (or, at home, the club's own) */
 export function rivalNight(homeSide: string, on: string | null | undefined): RivalId | null {
@@ -50,3 +52,5 @@ export function rivalNight(homeSide: string, on: string | null | undefined): Riv
   const day = on.slice(0, 10)
   return ids.find(id => DAYS[id].some(([from, to]) => day >= from && day <= to)) ?? null
 }
+/** a home night his club played at the Olympic Stadium, or null: at its own ground */
+export const movedHome = (homeSide: string | null | undefined, on: string | null | undefined): OakaId | null => { const id = homeSide ? rivalNight(homeSide, on) : null; return id && modelOf(id) === 'oaka' ? id as OakaId : null }

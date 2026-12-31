@@ -7,6 +7,9 @@ import {modelOf, RIVALS, rivalGround, rivalNight, rivalRows, rivalStands, type R
 import {toMeasured, turnMeasured} from '@/lib/life/hood/measured'
 import {rivalBoards, rivalShows, RIVAL_HIDDEN} from '@/lib/life/rush-render/look/rivalBowl'
 import {partFile} from '@/lib/life/rush-render/look/bloomfieldAsset'
+import {movedHome, oakaYear} from '@/lib/life/hood/rivals/ground'
+import {nightGround, standRoute, turnBack} from '@/lib/life/hood/standRoute'
+import {hoodWord} from '@/lib/life/hood/words'
 import {OUTDOOR_CELLS} from '@/lib/life/outdoorAds'
 
 const IDS: RivalId[] = ['goumas', 'karaiskakis', 'oaka-panathinaikos']
@@ -61,5 +64,24 @@ describe('the Olympic Stadium, one model the three clubs took in turn', () => {
     const [a, b] = PLAN.arch.feet as [number, number]; expect(b - a).toBe(304); expect(PLAN.arch.rise).toBe(72); expect(PLAN.arch.r * 2).toBeCloseTo(3.2); expect(PLAN.torsion.r * 2).toBeCloseTo(3.6)
     // the track is the map's: its inner edge 39 metres from the long axis, and the first row clears its outer edge
     expect(PLAN.oval.track[0]).toBe(39); expect(PLAN.oval.r).toBeGreaterThan(PLAN.oval.track[1]! + 1)
+  })
+})
+
+describe('a home night in the seasons home was the Olympic Stadium', () => {
+  const home = (club: string, on: string) => ({on, match: {us: 'home', home: club}})
+  it('is played there, and only there', () => {
+    expect(nightGround(home('Panathinaikos', '1987-10-21'))).toBe('moved'); expect(nightGround(home('Panathinaikos', '1996-04-17'))).toBe('moved')
+    expect(nightGround(home('Panathinaikos', '2002-12-12'))).toBe('home'); expect(nightGround(home('Panathinaikos', '1988-10-02'))).toBe('home')
+    expect(nightGround(home('AEK Athens', '1995-04-02'))).toBe('home'); expect(nightGround(home('AEK Athens', '2010-04-02'))).toBe('moved'); expect(nightGround({match: {us: 'home'}})).toBe('home')
+    expect(movedHome('AEK Athens', '1995-04-02')).toBeNull(); expect(movedHome('Panathinaikos', '1995-09-27')).toBe('oaka-panathinaikos')
+    expect([1983, 1984, 1987, 1988, 1989, 1999, 2000].map(y => oakaYear('panathinaikos', y))).toEqual([false, true, true, false, true, true, false])
+  })
+  it('names no gate of his own ground, and has him in the stand he went in by', () => {
+    for (const stand of ['family', 'ultras'] as const) { const r = standRoute('panathinaikos', stand, {away: 'moved'})
+      expect(r.gate).toBeNull(); expect(r.stand).toBe(stand); for (const k of [r.label, r.after]) { expect(hoodWord(k)).not.toBe(k); expect(hoodWord(k)).toContain('Olympic Stadium'); expect(hoodWord(k)).not.toMatch(/\{|\d/) }
+      expect(viewThere('oaka-panathinaikos', 'panathinaikos', stand)).toBe(stand) }
+    expect(turnBack('panathinaikos', 'family', {age: 20, approach: 'friends-gate', mission: 'hta-two-gates', away: true})?.gate).toBeNull()
+    const host = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(host).toContain("nightGround(nights[id]) !== 'moved'"); expect(host).toContain("=== 'moved' ? null : storyVars.ultras")
   })
 })

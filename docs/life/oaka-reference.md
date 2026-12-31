@@ -30,7 +30,7 @@ A single night moved there (a European one, a derby) is not covered: only whole 
 
 ## What is not connected yet
 
-- **Panathinaikos's own home nights there.** The model, his own end and the dates are ready (`viewThere`), but the words of those nights speak of Leoforos. Whoever writes them decides night by night.
+- **The street outside it.** His home nights there are connected (owner, 31.12.2026): the ride is one card at the gate, and the walk he makes is still the one round his own ground.
 - **The outside** (`oaka/outside-terrace`, `oaka/outside-seats`) waits for a street of its own: Marousi is not a quarter he walks.
 
 Left out: the Olympic rings, sponsors, the clubs' crests.

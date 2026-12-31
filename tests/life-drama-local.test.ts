@@ -8,6 +8,9 @@ import {DRAMAS, dramaWords, FARES} from '@/lib/life/hood/story/drama'
 import {LOCAL_KEYS, localSources, localVars, fillLocal} from '@/lib/life/hood/story/drama/local'
 import {BASKETBALL_CLUBS, courtTalk, fillPorted, setWorker, workerFor, workerNext} from '@/lib/life/hood/story/drama/worker'
 import {DATA} from '@/lib/life/hood/story/drama/worker-talks.gen'
+import {localShown} from '@/lib/life/hood/local-words'
+import he from '@/lib/life/hood/i18n/he.json'
+import el from '@/lib/life/hood/i18n/el.json'
 import {REGISTRY} from '@/lib/master/registry'
 /** a story year (written through a call: the life guards read a bare `year: NNNN` as a stamped memory) */
 const yr = (y: number) => y
@@ -64,11 +67,20 @@ describe('the drama layer’s local words', () => {
     expect(localVars('zrinjski-mostar', {year: yr(2010)}).derby).toBe('the old rivals')
     expect(localVars('zrinjski-mostar', {year: yr(1988)}).stadium).toBe('the ground')
     expect(localVars('zrinjski-mostar', {year: yr(1988)}).walk).toBe('the walk to the ground')
-    expect(localVars('aek-athens', {year: yr(2010)}).transport).toBe('the bus')
+    expect(localVars('aek-athens', {year: yr(2010)}).transport).toBe('the electric')
     expect(localVars('hapoel-petah-tikva', {country: 'Israel', year: yr(2005)}).stadium).toBe('the municipal ground')
-    expect(localVars('panathinaikos', {country: 'Greece', year: yr(1990)}).transport).toBe('the bus')
-    expect(localVars('panathinaikos', {country: 'Greece', year: yr(2005)}).walk).toBe('the walk along Alexandras Avenue')
+    expect(localVars('panathinaikos', {country: 'Greece', year: yr(1988)}).transport).toBe('the bus')
+    expect(localVars('panathinaikos', {country: 'Greece', year: yr(2002)}).walk).toBe('the walk along Alexandras Avenue')
+    // the seasons home was the Olympic Stadium (rivals/ground.ts): no avenue, no Gate 13
+    expect(localVars('panathinaikos', {country: 'Greece', year: yr(1995)})).toMatchObject({ground: 'the ground', stadium: 'the Olympic Stadium', walk: 'the walk from Irini station', transport: 'the electric'})
     expect(localVars('olympiacos', {year: yr(2000)}).district).toBe('Nikaia')
+  })
+  it('a Hebrew or a Greek line is filled in its own language, for every club and year', () => {
+    for (const [lang, t] of [['he', he], ['el', el]] as const) { const table = t as Record<string, string>, word = (k: string) => table[k] ?? `?${k}`
+      for (const club of CLUBS) for (const y of YEARS) { const v = localShown(localVars(club, {country: country(club), year: y}), word, n => `«${n}»`)
+        for (const k of LOCAL_KEYS) expect(k === 'derby' && v[k].startsWith('«') ? '' : v[k].replace('U-Bahn', '').replace('Gewiss', ''), `${lang} ${club} ${y} ${k}`).not.toMatch(/[A-Za-z?]/) } }
+    const heb = localShown(localVars('panathinaikos', {year: yr(1995)}), k => (he as Record<string, string>)[k]!, n => n)
+    expect(fillLocal((he as Record<string, string>)['dr.gx-mic-03.c.ride.short.l0']!, heb)).toContain('תיקח רכבת חשמלית, ואז הליכה מתחנת איריני')
   })
   it('every value names its source', () => {
     for (const club of CLUBS) for (const [k, s] of Object.entries(localSources(club))) expect(s, `${club} ${k}`).toMatch(/\S/)

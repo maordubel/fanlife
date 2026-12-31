@@ -30,7 +30,7 @@ export type CinemaCut =
   | {id: string; k: 'act'; family: Family; dir: 'in' | 'out'}
   | {id: string; k: 'vo'; text: string; role: VoiceRole; voice: string | null; quiet?: boolean}
   | {id: string; k: 'head'; who: HeadWho; line: string; text: string; voice: string | null}
-  | {id: string; k: 'road'; road: string; /** the thing the road's name is about, drawn on its card */ thing?: Said}
+  | {id: string; k: 'road'; road: string; /** the thing the road's name is about, drawn on its card */ thing?: Said; /** a match day's ride, not a road of the story: its small word */ small?: string}
   | {id: string; k: 'stage'; stage: StageId; n: number; text: string; voice: string | null}
   | {id: string; k: 'take'; mission: string; kicker: string | null}
   /** a threshold beat with one verb (gate.ts): the ticket shown and torn, the stairs, the wall, the clock, his father's or his friends' end */
@@ -91,6 +91,9 @@ export const gateCut = (g: GateCall): CinemaCut => ({id: cid('gate'), k: 'gate',
 
 /** the first step on a road */
 export const roadCut = (road: string, thing?: Said | null): CinemaCut => ({id: cid('road'), k: 'road', road, ...(thing ? {thing} : {})})
+
+/** the ride to a ground that is not round the corner: a home night of the seasons his club played across the city */
+export const rideCut = (road: string): CinemaCut => ({id: cid('ride'), k: 'road', road, small: 'cinema.ride'})
 
 const STAGE_N: Readonly<Record<StageId, number>> = {child: 1, teen: 2, young: 3, adult: 4}
 /** a new part of the life */
