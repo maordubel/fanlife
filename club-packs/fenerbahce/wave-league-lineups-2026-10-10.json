@@ -1,0 +1,1182 @@
+{
+ "sources": [
+  {
+   "id": "s365-4906153",
+   "title": "365Scores: Fenerbahçe SK 6-1 24 Erzincanspor, 2026-12-22",
+   "url": "https://webws.365scores.com/web/game/?gameId=4906153",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1925332",
+   "title": "LiveScore: Fenerbahçe SK 6-1 24 Erzincanspor, 2026-12-22 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1925332",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4764335",
+   "title": "365Scores: Kasimpasa 0-0 Fenerbahçe SK, 2026-12-18",
+   "url": "https://webws.365scores.com/web/game/?gameId=4764335",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821091",
+   "title": "LiveScore: Kasimpasa 0-0 Fenerbahçe SK, 2026-12-18 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821091",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763717",
+   "title": "365Scores: Fenerbahçe SK 3-1 Trabzonspor, 2026-12-13",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763717",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821098",
+   "title": "LiveScore: Fenerbahçe SK 3-1 Trabzonspor, 2026-12-13 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821098",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763728",
+   "title": "365Scores: Başakşehir 2-2 Fenerbahçe SK, 2026-12-05",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763728",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821073",
+   "title": "LiveScore: Başakşehir 2-2 Fenerbahçe SK, 2026-12-05 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821073",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763732",
+   "title": "365Scores: Fenerbahçe SK 3-0 Erzurumspor FK, 2026-11-29",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763732",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821058",
+   "title": "LiveScore: Fenerbahçe SK 3-0 Erzurumspor FK, 2026-11-29 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821058",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763743",
+   "title": "365Scores: Kocaelispor 2-2 Fenerbahçe SK, 2026-11-21",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763743",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821051",
+   "title": "LiveScore: Kocaelispor 2-2 Fenerbahçe SK, 2026-11-21 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821051",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763749",
+   "title": "365Scores: Corum FK 0-5 Fenerbahçe SK, 2026-11-08",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763749",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821080",
+   "title": "LiveScore: Corum FK 0-5 Fenerbahçe SK, 2026-11-08 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821080",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763757",
+   "title": "365Scores: Fenerbahçe SK 1-2 Goztepe, 2026-10-31",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763757",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821045",
+   "title": "LiveScore: Fenerbahçe SK 1-2 Goztepe, 2026-10-31 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821045",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4763765",
+   "title": "365Scores: Galatasaray 2-1 Fenerbahçe SK, 2026-10-26",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763765",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821035",
+   "title": "LiveScore: Galatasaray 2-1 Fenerbahçe SK, 2026-10-26 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821035",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4764321",
+   "title": "365Scores: Fenerbahçe SK 3-0 Alanyaspor, 2026-10-17",
+   "url": "https://webws.365scores.com/web/game/?gameId=4764321",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821028",
+   "title": "LiveScore: Fenerbahçe SK 3-0 Alanyaspor, 2026-10-17 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821028",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4764310",
+   "title": "365Scores: Rizespor 0-3 Fenerbahçe SK, 2026-10-10",
+   "url": "https://webws.365scores.com/web/game/?gameId=4764310",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "ls-lu-1821021",
+   "title": "LiveScore: Rizespor 0-3 Fenerbahçe SK, 2026-10-10 (line-ups)",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821021",
+   "publisher": "LiveScore",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  },
+  {
+   "id": "s365-4864596",
+   "title": "365Scores: Turan Tovuz 0-2 Fenerbahçe SK, 2026-10-03",
+   "url": "https://webws.365scores.com/web/game/?gameId=4864596",
+   "publisher": "365Scores",
+   "access": "available",
+   "checkedAt": "2026-12-31"
+  }
+ ],
+ "matches": [
+  {
+   "id": "a-m-2026-12-22-fenerbahce-sk-24-erzincanspor",
+   "value": {
+    "name": "Fenerbahçe SK 6-1 24 Erzincanspor",
+    "on": "2026-12-22",
+    "competition": "Turkiye Cup - Qualification",
+    "score": "6-1",
+    "venue": null,
+    "lineup": [
+     "Mert Günok",
+     "Levent Mercan",
+     "Kojo Peprah Oppong",
+     "Yigit Demir",
+     "Mert Muldur",
+     "İsmail Yüksek",
+     "Dorgeles Nene",
+     "Bartuğ Elmaz",
+     "Irfan Kahveci",
+     "Kerem Aktürkoğlu",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Jayden Oosterwolde",
+     "Ognjen Mimović",
+     "Adnan Efe Fettahoğlu",
+     "Ali Demirbilek",
+     "Çağrı Balta",
+     "Ö. Tiryakigil",
+     "Tarik Cetin",
+     "N'Golo Kanté",
+     "Oğuz Aydin",
+     "Vedat Muriqi"
+    ],
+    "scorers": [
+     "Dorgeles Nene",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Dorgeles Nene",
+     "Irfan Kahveci",
+     "Romelu Lukaku"
+    ]
+   },
+   "sources": [
+    "s365-4906153",
+    "ls-lu-1925332"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-12-18-kasimpasa-fenerbahce-sk",
+   "value": {
+    "name": "Kasimpasa 0-0 Fenerbahçe SK",
+    "on": "2026-12-18",
+    "competition": "Super Lig",
+    "score": "0-0",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Mert Muldur",
+     "N'Golo Kanté",
+     "Matteo Guendouzi",
+     "Oğuz Aydin",
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Vedat Muriqi"
+    ],
+    "bench": [
+     "Kojo Peprah Oppong",
+     "İsmail Yüksek",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Romelu Lukaku",
+     "Mert Günok",
+     "Yigit Demir",
+     "Levent Mercan",
+     "Bartuğ Elmaz",
+     "Mert Hakan Yandaş"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4764335",
+    "ls-lu-1821091"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames).",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-12-13-fenerbahce-sk-trabzonspor",
+   "value": {
+    "name": "Fenerbahçe SK 3-1 Trabzonspor",
+    "on": "2026-12-13",
+    "competition": "Super Lig",
+    "score": "3-1",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "Matteo Guendouzi",
+     "N'Golo Kanté",
+     "Oğuz Aydin",
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Vedat Muriqi"
+    ],
+    "bench": [
+     "Kojo Peprah Oppong",
+     "İsmail Yüksek",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Mert Günok",
+     "Yigit Demir",
+     "Ognjen Mimović",
+     "Mert Muldur",
+     "Levent Mercan",
+     "Bartuğ Elmaz"
+    ],
+    "scorers": [
+     "Milan Skriniar",
+     "Vedat Muriqi",
+     "Mason Greenwood"
+    ]
+   },
+   "sources": [
+    "s365-4763717",
+    "ls-lu-1821098"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-12-05-basaksehir-fenerbahce-sk",
+   "value": {
+    "name": "Başakşehir 2-2 Fenerbahçe SK",
+    "on": "2026-12-05",
+    "competition": "Super Lig",
+    "score": "2-2",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Kojo Peprah Oppong",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "N'Golo Kanté",
+     "İsmail Yüksek",
+     "Kerem Aktürkoğlu",
+     "Mason Greenwood",
+     "Oğuz Aydin",
+     "Vedat Muriqi"
+    ],
+    "bench": [
+     "Nathan Aké",
+     "Matteo Guendouzi",
+     "Irfan Kahveci",
+     "Dorgeles Nene",
+     "Romelu Lukaku",
+     "Mert Günok",
+     "Mert Muldur",
+     "Levent Mercan",
+     "Bartuğ Elmaz",
+     "Mert Hakan Yandaş"
+    ],
+    "scorers": [
+     "Mason Greenwood",
+     "Dorgeles Nene"
+    ]
+   },
+   "sources": [
+    "s365-4763728",
+    "ls-lu-1821073"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-11-29-fenerbahce-sk-erzurumspor-fk",
+   "value": {
+    "name": "Fenerbahçe SK 3-0 Erzurumspor FK",
+    "on": "2026-11-29",
+    "competition": "Super Lig",
+    "score": "3-0",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Archie Brown",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "N'Golo Kanté",
+     "İsmail Yüksek",
+     "Kerem Aktürkoğlu",
+     "Mason Greenwood",
+     "Oğuz Aydin",
+     "Vedat Muriqi"
+    ],
+    "bench": [
+     "Mert Muldur",
+     "Matteo Guendouzi",
+     "Irfan Kahveci",
+     "Dorgeles Nene",
+     "Romelu Lukaku",
+     "Mert Günok",
+     "Yigit Demir",
+     "Ognjen Mimović",
+     "Bartuğ Elmaz",
+     "Mert Hakan Yandaş"
+    ],
+    "scorers": [
+     "Oğuz Aydin",
+     "Milan Skriniar",
+     "Mason Greenwood"
+    ]
+   },
+   "sources": [
+    "s365-4763732",
+    "ls-lu-1821058"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-11-21-kocaelispor-fenerbahce-sk",
+   "value": {
+    "name": "Kocaelispor 2-2 Fenerbahçe SK",
+    "on": "2026-11-21",
+    "competition": "Super Lig",
+    "score": "2-2",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Kojo Peprah Oppong",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "İsmail Yüksek",
+     "Matteo Guendouzi",
+     "Oğuz Aydin",
+     "Irfan Kahveci",
+     "Mason Greenwood",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Mert Muldur",
+     "N'Golo Kanté",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Vedat Muriqi",
+     "Mert Günok",
+     "Yigit Demir",
+     "Ognjen Mimović",
+     "Bartuğ Elmaz",
+     "Mert Hakan Yandaş"
+    ],
+    "scorers": [
+     "Milan Skriniar",
+     "Mason Greenwood"
+    ]
+   },
+   "sources": [
+    "s365-4763743",
+    "ls-lu-1821051"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-11-08-corum-fk-fenerbahce-sk",
+   "value": {
+    "name": "Corum FK 0-5 Fenerbahçe SK",
+    "on": "2026-11-08",
+    "competition": "Super Lig",
+    "score": "0-5",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Kojo Peprah Oppong",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "İsmail Yüksek",
+     "Matteo Guendouzi",
+     "Oğuz Aydin",
+     "Irfan Kahveci",
+     "Mason Greenwood",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Mert Muldur",
+     "N'Golo Kanté",
+     "Mert Hakan Yandaş",
+     "Kerem Aktürkoğlu",
+     "Vedat Muriqi",
+     "Mert Günok",
+     "Yigit Demir",
+     "Ognjen Mimović",
+     "Bartuğ Elmaz",
+     "Dorgeles Nene"
+    ],
+    "scorers": [
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Irfan Kahveci",
+     "Mason Greenwood",
+     "Oğuz Aydin"
+    ]
+   },
+   "sources": [
+    "s365-4763749",
+    "ls-lu-1821080"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-10-31-fenerbahce-sk-goztepe",
+   "value": {
+    "name": "Fenerbahçe SK 1-2 Goztepe",
+    "on": "2026-10-31",
+    "competition": "Super Lig",
+    "score": "1-2",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Kojo Peprah Oppong",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "Matteo Guendouzi",
+     "N'Golo Kanté",
+     "Kerem Aktürkoğlu",
+     "Irfan Kahveci",
+     "Oğuz Aydin",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Yigit Demir",
+     "Mert Muldur",
+     "Dorgeles Nene",
+     "Vedat Muriqi",
+     "Mert Günok",
+     "Tarik Cetin",
+     "Ognjen Mimović",
+     "Bartuğ Elmaz",
+     "İsmail Yüksek",
+     "Mert Hakan Yandaş"
+    ],
+    "scorers": [
+     "Matteo Guendouzi"
+    ]
+   },
+   "sources": [
+    "s365-4763757",
+    "ls-lu-1821045"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-10-26-galatasaray-fenerbahce-sk",
+   "value": {
+    "name": "Galatasaray 2-1 Fenerbahçe SK",
+    "on": "2026-10-26",
+    "competition": "Super Lig",
+    "score": "2-1",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Archie Brown",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "N'Golo Kanté",
+     "Matteo Guendouzi",
+     "Oğuz Aydin",
+     "Irfan Kahveci",
+     "Mason Greenwood",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Kojo Peprah Oppong",
+     "Mert Hakan Yandaş",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Vedat Muriqi",
+     "Mert Günok",
+     "Yigit Demir",
+     "Mert Muldur",
+     "Bartuğ Elmaz",
+     "İsmail Yüksek"
+    ],
+    "scorers": [
+     "Irfan Kahveci"
+    ]
+   },
+   "sources": [
+    "s365-4763765",
+    "ls-lu-1821035"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-10-17-fenerbahce-sk-alanyaspor",
+   "value": {
+    "name": "Fenerbahçe SK 3-0 Alanyaspor",
+    "on": "2026-10-17",
+    "competition": "Super Lig",
+    "score": "3-0",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "Matteo Guendouzi",
+     "N'Golo Kanté",
+     "Oğuz Aydin",
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Romelu Lukaku"
+    ],
+    "bench": [
+     "Archie Brown",
+     "Mert Hakan Yandaş",
+     "Dorgeles Nene",
+     "Kerem Aktürkoğlu",
+     "Vedat Muriqi",
+     "Mert Günok",
+     "Yigit Demir",
+     "Kojo Peprah Oppong",
+     "Bartuğ Elmaz",
+     "İsmail Yüksek"
+    ],
+    "scorers": [
+     "Romelu Lukaku",
+     "Kerem Aktürkoğlu",
+     "Vedat Muriqi"
+    ]
+   },
+   "sources": [
+    "s365-4764321",
+    "ls-lu-1821028"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-10-10-rizespor-fenerbahce-sk",
+   "value": {
+    "name": "Rizespor 0-3 Fenerbahçe SK",
+    "on": "2026-10-10",
+    "competition": "Super Lig",
+    "score": "0-3",
+    "venue": null,
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "Matteo Guendouzi",
+     "N'Golo Kanté",
+     "Kerem Aktürkoğlu",
+     "Marco Asensio",
+     "Mason Greenwood",
+     "Vedat Muriqi"
+    ],
+    "bench": [
+     "Kojo Peprah Oppong",
+     "İsmail Yüksek",
+     "Irfan Kahveci",
+     "Oğuz Aydin",
+     "Romelu Lukaku",
+     "Mert Günok",
+     "Levent Mercan",
+     "Bartuğ Elmaz",
+     "Mert Hakan Yandaş",
+     "Dorgeles Nene"
+    ],
+    "scorers": [
+     "Marco Asensio",
+     "Irfan Kahveci",
+     "Oğuz Aydin"
+    ]
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Two publishers (365Scores, LiveScore) agree on date, clubs, score and the starting eleven (≥10 of 11 surnames); both print the same scorers.",
+   "confidence": 3,
+   "status": "approved",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce"
+  },
+  {
+   "id": "a-m-2026-10-03-turan-tovuz-fenerbahce-sk",
+   "value": {
+    "name": "Turan Tovuz 0-2 Fenerbahçe SK",
+    "on": "2026-10-03",
+    "competition": "Club Friendlies",
+    "score": "0-2",
+    "venue": null,
+    "lineup": [
+     "Mert Günok",
+     "Levent Mercan",
+     "Archie Brown",
+     "Matteo Guendouzi",
+     "Nelson Semedo",
+     "Efe Yılmaz",
+     "N'Golo Kanté",
+     "Alaettin Ekici",
+     "Marco Asensio",
+     "Mason Greenwood",
+     "Çağrı Balta"
+    ],
+    "bench": [
+     "Tarik Cetin",
+     "Adnan Efe Fettahoğlu",
+     "Onur Kuşcu",
+     "Ercüment Sancaklı",
+     "Selahattin Sevim",
+     "Baran Yolaçan",
+     "Yi̇ği̇t Çolak",
+     "Ederson Moraes",
+     "Doruk Yazıcı",
+     "Gökmen Özdemir"
+    ],
+    "scorers": []
+   },
+   "sources": [
+    "s365-4864596"
+   ],
+   "researchedAt": "2026-12-31",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "One publisher only — LiveScore lists no matching match (date, both clubs, score).",
+   "confidence": 2,
+   "status": "review",
+   "approvedAt": null,
+   "approvedBy": null
+  }
+ ],
+ "players": [
+  {
+   "id": "p-3980763f0ada260936",
+   "value": {
+    "name": "Mert Günok",
+    "positions": [
+     "GK"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4906153",
+    "ls-lu-1925332"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: GK."
+  },
+  {
+   "id": "p-f7fcc944e4525f0d05",
+   "value": {
+    "name": "Levent Mercan",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764321",
+    "ls-lu-1821028"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-cba4c80f03b33bfaf9",
+   "value": {
+    "name": "Kojo Peprah Oppong",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4763757",
+    "ls-lu-1821045"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-b4a3df827ee178eddc",
+   "value": {
+    "name": "Yiğit Demir",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4906153",
+    "ls-lu-1925332"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-084622ab9c17bc6de4",
+   "value": {
+    "name": "İsmail Yüksek",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4763749",
+    "ls-lu-1821080"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  },
+  {
+   "id": "p-b4252140c91a00df20",
+   "value": {
+    "name": "Bartuğ Elmaz",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4906153",
+    "ls-lu-1925332"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  },
+  {
+   "id": "p-dc0edec78b884a3250",
+   "value": {
+    "name": "İrfan Kahveci",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764321",
+    "ls-lu-1821028"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  },
+  {
+   "id": "p-5a874d3e279114c12b",
+   "value": {
+    "name": "Romelu Lukaku",
+    "positions": [
+     "FW"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764321",
+    "ls-lu-1821028"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: FW."
+  },
+  {
+   "id": "p-f81b2a06d3a6bcea80",
+   "value": {
+    "name": "Archie Brown",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-015d5f9002d220e4f6",
+   "value": {
+    "name": "Nathan Aké",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-742c36c6b10b0e591c",
+   "value": {
+    "name": "Milan Škriniar",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-edf08826ad29bbe34a",
+   "value": {
+    "name": "Mert Müldür",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764335",
+    "ls-lu-1821091"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-fcec3a8c7ec6c1cfc7",
+   "value": {
+    "name": "N'Golo Kanté",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  },
+  {
+   "id": "p-7f0e51a37994fc9c22",
+   "value": {
+    "name": "Mattéo Guendouzi",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  },
+  {
+   "id": "p-acf26ee36cb9fc2fe4",
+   "value": {
+    "name": "Vedat Muriqi",
+    "positions": [
+     "FW"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: FW."
+  },
+  {
+   "id": "p-9b7af8e0d6044de530",
+   "value": {
+    "name": "Nélson Semedo",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: DF."
+  },
+  {
+   "id": "p-2ffa3eaba09222c46e",
+   "value": {
+    "name": "Marco Asensio",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false
+   },
+   "sources": [
+    "s365-4764310",
+    "ls-lu-1821021"
+   ],
+   "confidence": 3,
+   "status": "approved",
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:cross-source-review-league-lineups-fenerbahce",
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "notes": "Both publishers (365Scores, LiveScore) list him in the same line on the agreed team sheets: MF."
+  }
+ ],
+ "kits": [],
+ "rivals": []
+}
