@@ -696,21 +696,30 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const cinemaRef = useRef<CinemaHandle | null>(null), cinemaAct = useRef<string | null>(null), cinemaAfter = useRef<string | null>(null), /** the act of the life he was last seen in (null: a life just begun or loaded, set silently), and the one whose title is still to come */ stageWas = useRef<string | null>(null), stageDue = useRef<string | null>(null)
   const reducedEff = reduced || settings.reduced || osReduced
   const reducedRef = useRef(reducedEff); reducedRef.current = reducedEff
+  /** makes the game's sound and wakes it: the first touch, or the switch that ends a silence */
+  const wakeSound = useRef<(() => void) | null>(null), silentWas = useRef(false)
   const touchRef = useRef(touch); touchRef.current = touch
   soundOn.current = settings.sound; voicesOnRef.current = settings.voices !== false; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
     { const s = takeSound(); if (s) { if (soundOn.current) { soundRef.current = s; s.set(true); s.musicVolume(musicVol.current) } else s.close() } }
-    const wake = () => { if (!soundOn.current) return; if (!soundRef.current) { soundRef.current = new LifeSound(); soundRef.current.set(true); soundRef.current.musicVolume(musicVol.current) } soundRef.current.wake() }
+    const wake = wakeSound.current = () => { if (!soundOn.current) return; if (!soundRef.current) { soundRef.current = new LifeSound(); soundRef.current.set(true); soundRef.current.musicVolume(musicVol.current) } soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
     // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
     setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
-    return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
+    return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); wakeSound.current = null; soundRef.current?.close(); soundRef.current = null }
   }, [])
   // (heard as he presses it: the game rests behind the settings, and nothing else would tell the score until he is back)
   useEffect(() => { soundRef.current?.musicVolume(settings.music) }, [settings.music])
   // the mute is the whole game's, at once: what already sounds stops too (31.12.2026: only new sounds obeyed it, and the street and the score played on)
+  // (a game opened silent has no sound yet: the switch he turns it on with is the tap that makes it. The café's table, a page in a frame, reads the mute from here: highlights/seat.ts)
   useEffect(() => { soundRef.current?.set(settings.sound); if (!settings.sound) hushVoices() }, [settings.sound])
+  useEffect(() => {
+    document.documentElement.dataset.lifeSound = settings.sound ? 'on' : 'off'
+    if (settings.sound && silentWas.current && !soundRef.current) wakeSound.current?.()
+    silentWas.current = !settings.sound
+  }, [settings.sound])
+  useEffect(() => () => { delete document.documentElement.dataset.lifeSound }, [])
   // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
   const [gpuDown, setGpuDown] = useState(false)
   const builtOnce = useRef(false), [rebuilding, setRebuilding] = useState(false)

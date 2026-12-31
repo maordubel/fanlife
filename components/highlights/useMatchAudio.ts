@@ -1,5 +1,6 @@
 'use client'
 import {useCallback,useEffect,useRef} from 'react'
+import {hand,seatHushed} from './seat'
 
 /**
  * The ground's sound (17.11.2026, "upgrade the sound in the game"): a crowd that is ALWAYS there while you watch — the murmur
@@ -11,17 +12,17 @@ import {useCallback,useEffect,useRef} from 'react'
 const SRC=(n:string)=>`/life/sfx/${n}.m4a`
 export type MatchCue='kick'|'goal'|'concede'|'whistle'|'final'|'save'|'post'|'card'|'win'|'build'
 export function useMatchAudio(on:boolean,active:boolean){
- const bed=useRef<HTMLAudioElement|null>(null),fade=useRef<number|null>(null),onRef=useRef(on)
+ const bed=useRef<HTMLAudioElement|null>(null),fade=useRef<number|null>(null),onRef=useRef(on),at=useRef(0),put=useRef<(v:number)=>void>(()=>undefined)
  onRef.current=on
  const ramp=useCallback((to:number,ms=900)=>{const a=bed.current;if(!a)return;if(fade.current)window.clearInterval(fade.current)
-  const from=a.volume,t0=performance.now();fade.current=window.setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1&&fade.current){window.clearInterval(fade.current);fade.current=null;if(to===0)a.pause()}},40)},[])
+  const from=at.current,t0=performance.now();fade.current=window.setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);put.current(at.current=Math.max(0,Math.min(1,from+(to-from)*k)));if(k>=1&&fade.current){window.clearInterval(fade.current);fade.current=null;if(to===0)a.pause()}},40)},[])
  useEffect(()=>{
-  if(!active||!on){ramp(0,500);return}
-  try{if(!bed.current){const a=new Audio(SRC('crowd-real-murmur'));a.loop=true;a.volume=0;bed.current=a}
+  if(!active||!on||seatHushed()){ramp(0,500);return}
+  try{if(!bed.current){const a=new Audio(SRC('crowd-real-murmur'));a.loop=true;put.current=hand(a);put.current(at.current=0);bed.current=a}
    void bed.current.play().catch(()=>undefined);ramp(0.22,1400)}catch{/* no audio here */}
  },[active,on,ramp])
  useEffect(()=>()=>{if(fade.current)window.clearInterval(fade.current);bed.current?.pause();bed.current=null},[])
- const one=useCallback((n:string,v:number)=>{if(!onRef.current)return;try{const a=new Audio(SRC(n));a.volume=v;void a.play().catch(()=>undefined)}catch{/* no audio */}},[])
+ const one=useCallback((n:string,v:number)=>{if(!onRef.current||seatHushed())return;try{const a=new Audio(SRC(n));hand(a)(v);void a.play().catch(()=>undefined)}catch{/* no audio */}},[])
  const duck=useCallback((ms:number)=>{ramp(0.06,250);window.setTimeout(()=>{if(onRef.current)ramp(0.22,1600)},ms)},[ramp])
  return useCallback((c:MatchCue)=>{
   switch(c){

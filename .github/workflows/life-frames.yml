@@ -55,8 +55,8 @@ jobs:
         if: always()
         with: {name: 'life-frames-${{ strategy.job-index }}', path: /tmp/life-frames, retention-days: 3}
   push:
-    needs: frames
-    if: always() && needs.frames.result != 'cancelled' && github.ref_name != 'main'
+    needs: [build, frames]
+    if: always() && needs.build.result == 'success' && needs.frames.result != 'cancelled' && github.ref_name != 'main'
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:

@@ -1,4 +1,5 @@
 'use client'
+import {hand,seatHushed} from '@/components/highlights/seat'
 import {useCallback,useEffect,useRef,useState} from 'react'
 import {ROLE_FAMILY,roleOf} from '@/lib/legends/roles'
 import {familyLabel} from '@/lib/clubs/display-name'
@@ -95,6 +96,6 @@ export function useRumbleSound(){
  const [on,setOn]=useState(true),ref=useRef(true)
  useEffect(()=>{try{const v=window.localStorage.getItem(SOUND_KEY)!=='off';ref.current=v;setOn(v)}catch{}},[])
  const toggle=useCallback(()=>{const next=!ref.current;ref.current=next;setOn(next);try{window.localStorage.setItem(SOUND_KEY,next?'on':'off')}catch{}},[])
- const play=useCallback((name:Sfx,volume=.6)=>{if(!ref.current)return;try{const a=new Audio(SFX[name]);a.volume=volume;void a.play().catch(()=>undefined)}catch{}},[])
+ const play=useCallback((name:Sfx,volume=.6)=>{if(!ref.current||seatHushed())return;try{const a=new Audio(SFX[name]);hand(a)(volume);void a.play().catch(()=>undefined)}catch{}},[])
  return {on,toggle,play}
 }

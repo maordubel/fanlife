@@ -491,17 +491,22 @@ export class LifeSound implements VoiceOut {
   /**
    * Is what we hear what we hold? An element that plays past the graph cannot be turned down by it. When a deck runs on for
    * three seconds and nothing of it comes into the graph, it is given the other file; if that one goes past it too, there is
-   * no score at all: a story without one is better than one nobody can turn down.
+   * no score at all: a story without one is better than one nobody can turn down. Asked only until the first note is heard: the
+   * way in is then proven, and the quiet a track ends in is the track's own (most of ours end in three seconds of it and more).
    */
+  private proven: 'webm' | 'm4a' | null = null
   private heard(d: Deck) {
     const c = this.ctx
     if (!c || c.state !== 'running' || !d.ear || d.el.paused || !d.track || document.hidden) { d.heardAt = undefined; return }
+    const kind = this.musicExt(), end = d.el.duration
+    if (this.proven === kind || (Number.isFinite(end) && d.el.currentTime > end - 12)) { d.heardAt = undefined; return }
     const b = new Uint8Array(d.ear.fftSize); d.ear.getByteTimeDomainData(b)
     const now = d.el.currentTime
-    if (d.heardAt === undefined || now < d.heardAt || b.some(v => Math.abs(v - 128) > 1)) { d.heardAt = now; return }
+    if (b.some(v => Math.abs(v - 128) > 1)) { this.proven = kind; return }
+    if (d.heardAt === undefined || now < d.heardAt) { d.heardAt = now; return }
     if (now - d.heardAt < 3) return
     d.heardAt = undefined; d.el.pause()
-    if (this.musicExt() === 'm4a') { this.live = null; this.noDeck = true; this.decks.forEach(q => q.el.pause()); return }
+    if (kind === 'm4a') { this.live = null; this.noDeck = true; this.decks.forEach(q => q.el.pause()); return }
     this.deaf = true; d.el.src = `/life/music/${d.track}.m4a`; void d.el.play().catch(() => { /* the next tap */ })
   }
   /** the player's own volume, the moment he sets it: the game is resting behind the settings, and the director is not asked until it runs again */
