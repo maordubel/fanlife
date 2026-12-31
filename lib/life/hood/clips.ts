@@ -10,8 +10,8 @@ export type Clip = {club: string; /** the youngest he can be */ from: number; se
 
 export const CLIPS: Readonly<Record<ClipId, Clip>> = {
   // two of the end bring the drum, and the way in: the film of the gate (street-to-stand) is its next picture
-  'drum-ride': {club: 'panathinaikos', from: 18, seconds: 12.2, tall: '/life/clips/drum-ride.tall.mp4', wide: '/life/clips/drum-ride.wide.mp4', lines: [
-    {at: 1, to: 2.45, key: 'film.clip.drum-ride.1'}, {at: 2.6, to: 4.4, key: 'film.clip.drum-ride.2'}, {at: 7.8, to: 12.2, key: 'film.clip.drum-ride.3'}]},
+  'drum-ride': {club: 'panathinaikos', from: 18, seconds: 12.1, tall: '/life/clips/drum-ride.tall.mp4', wide: '/life/clips/drum-ride.wide.mp4', lines: [
+    {at: 1, to: 2.45, key: 'film.clip.drum-ride.1'}, {at: 2.6, to: 4.4, key: 'film.clip.drum-ride.2'}, {at: 7.8, to: 12.1, key: 'film.clip.drum-ride.3'}]},
 }
 export const clipFlag = (id: ClipId): string => `clip:${id}`
 
