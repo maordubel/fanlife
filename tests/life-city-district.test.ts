@@ -76,7 +76,7 @@ describe('the walk\'s sights (district/sights.ts)', () => {
   const tlv = JSON.parse(readJson('public/life/city/hapoel-tel-aviv.json', 'utf8'))
   const pao = JSON.parse(readJson('public/life/city/panathinaikos.json', 'utf8'))
   it('Tel Aviv shows the sea, the promenade, the clock and the floodlights; Athens Lycabettus and the floodlights', () => {
-    expect(sightsOf(tlv).map(s => s.id).sort()).toEqual(['clock', 'floodlights', 'hartov', 'promenade', 'sea'])
+    expect(sightsOf(tlv).map(s => s.id).sort()).toEqual(['clock', 'floodlights', 'hartov', 'kiss', 'promenade', 'sea'])
     expect(sightsOf(pao).map(s => s.id).sort()).toEqual(['floodlights', 'lycabettus'])
   })
   it('each sight speaks once', () => {
