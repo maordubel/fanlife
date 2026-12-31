@@ -25,6 +25,12 @@ import {drawPatch} from './patch'
 import {drawStack} from './stack'
 import {drawWash} from './wash'
 import {drawTin} from './tin'
+import {drawDrawer} from './drawer'
+import {drawPacket} from './packet'
+import {drawPost} from './post'
+import {drawRing} from './ring'
+import {drawLines} from './lines'
+import {drawFree} from './free'
 
 export type PictureKit = {
   keep: <T extends {dispose(): void}>(x: T) => T
@@ -52,7 +58,7 @@ export type ActPicture = {
   /** the end is far off or he stands on its steps: he is as high as the act says */
   steps?: boolean
 }
-const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial, wind: drawWind, lift: drawLift, papers: drawPapers, fogged: drawFogged, colours: drawColours, ear: drawEar, patch: drawPatch, stack: drawStack, wash: drawWash, tin: drawTin}
+const MAKE: Record<PlugKind, (o: PictureKit) => ActPicture> = {throng: drawThrong, hush: drawHush, level: drawLevel, turn: drawTurn, panes: drawPanes, face: drawFace, flight: drawFlight, square: drawSquare, aerial: drawAerial, wind: drawWind, lift: drawLift, papers: drawPapers, fogged: drawFogged, colours: drawColours, ear: drawEar, patch: drawPatch, drawer: drawDrawer, packet: drawPacket, post: drawPost, ring: drawRing, lines: drawLines, free: drawFree, stack: drawStack, wash: drawWash, tin: drawTin}
 export const isPlug = (k: string): k is PlugKind => k in MAKE
 /**
  * A picture is built the first time its act is asked for, never at the street's opening: together they hold more

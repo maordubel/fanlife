@@ -1187,7 +1187,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** a physical act is played in the street (acts3d): where, and the frame the stage draws it from (null: the street's own camera) */
   const arenaRef = useRef<ArenaFrame | null>(null)
   const world = useMemo(() => {
-    if (!playAct || !isInWorld(playAct) || !runRef.current) return null
+    // (the version is asked too: one act id may be a game in the street here and a card there)
+    if (!playAct || !isInWorld(playAct, qaV.current ?? actVariant(playRef.current.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(playRef.current.plan?.split('/')[0] ?? ''), playRef.current.plan?.split('/')[1], playAct)) || !runRef.current) return null
     const sim = runRef.current.sim, anchor = (twoRef.current && level.hood?.court ? courtAnchor(level.hood.court) : null) ?? setOf(def3d(playAct).kind) ?? (level.hood?.city ? anchorInCity(def3d(playAct).kind, {x: sim.x, z: sim.z}, (x, z) => openGround(level, x, z), streetYawAt(level, sim.x, sim.z), level.paths) : anchorFor(def3d(playAct).kind, {x: sim.x, z: sim.z}, {half: HOOD.half, walk: HOOD.walk, gateZ: -HOOD.length, top: 18, crossings: level.crossings, sideW: HOOD.sideW, blocks: level.blocks})), from = toLocal(anchor, {x: sim.x, z: sim.z})
     // a mark far from where he stands (a room, the stand) is cut to, not walked to
     return {anchor, from: Math.hypot(from.u, from.v) > 14 ? {u: 0, y: 0, v: 0} : {u: from.u, y: 0, v: from.v}}

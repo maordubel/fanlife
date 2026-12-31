@@ -71,7 +71,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'gang-after-loss/chips-for-all': 'pocket-check',
   'gang-results/the-notebook': 'spot-the-shirt',
   'hall-guarantor/beside': 'ticket-desk',
-  'her-seat/ahead': 'pocket-check',
   'home-the-word/the-window': 'street-football',
   'hpt-rotterdam/promise': 'drawer-pull',
   'hta-how-many/radio': 'four-sightlines',

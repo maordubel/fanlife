@@ -345,8 +345,8 @@ const PLAIN: Partial<Record<string, {v: string; own: string}>> = {'kit-detective
 /** the run (acts3d/run.ts): there is a bus only where the words name one; where he walks away he is alone, and somebody calls after him; everywhere else it is a race with a friend */
 const RUN_FOR_A_BUS: ReadonlySet<string> = new Set(['cel-way-home', 'r-way-s2', 'r-way-s3', 'ata-other-city', 'f10-way', 'm10-rival-bus', 'bus-saturday', 'away-abroad'])
 const RUN_AWAY: ReadonlySet<string> = new Set(['ul05-banner', 'grounded'])
-/** and a line of the script that opens a game asks for its own table by name (his tin against the card in the window) */
-const SAID_V: Readonly<Record<string, Partial<Record<string, string>>>> = {'f03-window': {'coin-count': 'window'}}
+/** and a line of the script that opens a game asks for its own table by name (his tin against the card in the window, the kitchen drawer with Dad on his knees, the first packet of his life) */
+const SAID_V: Readonly<Record<string, Partial<Record<string, string>>>> = {'f03-window': {'coin-count': 'window'}, 'f01-drawer': {'drawer-pull': 'sink'}, 'f06-envelope': {'packet-open': 'first'}}
 export const actVariant = (missionId: string | null | undefined, act: ActId): string | undefined => {
   // (no mission at all is a story of the drama: its table is the plain one too)
   const own = missionId ? (cardOf(missionId)?.vary as Partial<Record<string, string>> | undefined)?.[act] : undefined, plain = PLAIN[act]

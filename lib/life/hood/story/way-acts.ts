@@ -58,6 +58,7 @@ export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC
   // the bundle is in his arms and the street is asleep: every papers round is the round itself, and never the same morning
   'papers/round': PAPERS_ID as unknown as ActId}
 const LEVEL_ID = 'eye-level' // (acts3d/level.ts)
+const FREE_ID = 'is-it-free' // (acts3d/free.ts)
 /** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it (`say`), or where he gets to (`go`), in the variant of that year */
 export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never; get?: never} | {go: string; say?: never; get?: never} | {get: string; say?: never; go?: never})>> = {
   // the old flat games of his childhood, played in the street (acts3d/{stack,wash,tin}.ts): each opens when what he was sent for is in his hands (`get`: the last thing he fetches there)
@@ -65,6 +66,9 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'no-ticket/radio': {act: 'crate-shift', say: 'story.s.no-ticket.radio', v: 'seat'}, 'the-shutters/help-clear': {act: 'crate-shift', get: 'kiosk', v: 'his'},
   'six-short/car': {act: WASH_ID as unknown as ActId, get: 'home'},
   'first-noise/kiosk-first': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'radio-check/batteries': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'pay-back/coin': {act: 'coin-count', go: 'kiosk', v: 'one'},
+  // (acts3d/{drawer,packet,free}.ts) four coins out of the kitchen drawer; three things in Dad's, in their order; three packets nobody has looked into; and a scarf that holds a place
+  'the-window/pay': {act: 'drawer-pull', say: 'story.s.the-window.pay', v: 'pay'}, 'the-box/his-first': {act: 'drawer-pull', say: 'story.s.the-box.dad-first', v: 'box'},
+  'missing-square/packets': {act: 'packet-open', say: 'story.s.missing-square.kiosk', v: 'packets'}, 'her-seat/ahead': {act: FREE_ID as unknown as ActId, go: 'ground', v: 'hers'},
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
   'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},
