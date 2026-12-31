@@ -14,7 +14,10 @@ import {athensCity, isQuarter, pilotTown, quarterOf} from '@/lib/life/hood/distr
 import type {QuarterId} from '@/lib/life/hood/district/quarters'
 import {mouthParts, paintSign, paintStairs} from './metroMouth'
 import {groundFrame, rivalOutside} from './rivalOutside'
+import {BOAT_PAINT, boatShape, ferryName, ferryNames} from './boats'
 import {quay, seaMesh} from './harbour'
+import {berths} from '@/lib/life/hood/district/moor'
+import {atSea} from '@/lib/life/hood/district/sea'
 import {slopes, localHeights} from './cityRelief'
 import {localStreet, shopSites} from './localStreet'
 import * as THREE from 'three'
@@ -319,6 +322,12 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     const q = quay(d)
     batch(G, keep, new THREE.BoxGeometry(1, 1, 1), keep(new THREE.MeshStandardMaterial({color: '#b9b2a4', roughness: 0.9})), q.stone, false, 'district-quay')
     batch(G, keep, new THREE.CylinderGeometry(0.2, 0.15, 0.5, 8), keep(new THREE.MeshStandardMaterial({color: '#23262a', roughness: 0.55, metalness: 0.5})), q.bollards.map(p => ({x: p.x, y: 0.27, z: p.z, sx: 1, sy: 1, sz: 1})), false, 'district-bollards')
+    // what is tied up there: ferries in the port's own basin, small boats in the small harbours (moor.ts, boats.ts)
+    const fleet = berths(d, x.lite ? {ferry: 4, caique: 20, sail: 16} : undefined)
+    if (fleet.length) { const side = keep(new THREE.MeshStandardMaterial({color: '#ffffff', vertexColors: true, roughness: 0.62}))
+      for (const kind of ['ferry', 'caique', 'sail'] as const) { const hue = BOAT_PAINT[kind], list = fleet.filter(b => b.kind === kind).map(b => ({x: b.x, y: -0.05, z: b.z, ry: b.ry, c: hue[Math.floor(b.u * 991) % hue.length]!}))
+        batch(G, keep, boatShape(kind), side, list, !x.lite, `district-${kind}`, undefined, kind === 'ferry' ? 384 : undefined)
+        if (kind === 'ferry' && list.length) { const t = canvas(1024, 256, g => ferryName(g, 1024, 256), keep); t.anisotropy = 4; batch(G, keep, ferryNames(), keep(new THREE.MeshStandardMaterial({map: t, transparent: true, depthWrite: false, roughness: 0.7})), list.map(({c: _, ...q}) => q), false, 'district-ferry-name', undefined, 384) } } }
   } else for (const c of d.coast ?? []) {
     if (c.length < 2) continue
     let nx = 0, nz = 0; for (let i = 1; i < c.length; i++) { nx += -(c[i]!.z - c[i - 1]!.z); nz += c[i]!.x - c[i - 1]!.x }
@@ -2369,6 +2378,8 @@ function dressKerbs(x: DistrictCtx, G: THREE.Group, d: District) {
   }
   // the street before his own door is the one he is seen in most: a small bin may stand there, never the big green one (30.12.2026: it filled the picture of every talk with his father)
   const atHome = (p: V) => !!x.home && Math.hypot(p.x - x.home.wallX, p.z - x.home.doorZ) < 20
+  // a street on a harbour's edge has its far pavement over the water: nothing is set down there
+  if (d.sea) for (const l of [bins, scoot, cabinets, bags]) { const dry = l.filter(p => !atSea(d.sea, p)); l.splice(0, l.length, ...dry) }
   // each on a place of its own, at the size of what is really drawn there
   if (LAID) for (const [l, hw, hl, turn] of [[bins.filter(p => byPlace(p) < 0.3), 0.76, 0.8, Math.PI / 2], [bins.filter(p => byPlace(p) >= 0.3), 0.42, 0.36, 0], [scoot, 0.39, 0.89, 0], [cabinets, 0.36, 0.18, 0], [bags, 0.25, 0.25, 0]] as [Put[], number, number, number][]) {
     const from = l === scoot || l === cabinets || l === bags ? l : bins, put = LAID.settle(l, hw, hl, {turn}), kinds = new Map(l.map((p, i) => [p, i]))

@@ -80,6 +80,8 @@ export type District = {
   /** the quarter of Athens' one map it is laid on (clubQuarter.ts) */ quarter?: string
   /** a quarter's paved squares, by their outlines (scripts/life/city/athens.ts) */
   squares?: {id: number; name: string | null; p: V[]}[]
+  /** a quarter's named places (the station, the port): what is moored asks where the port is */
+  places?: {id: string; at: V}[]
   mouths?: {id: string; name: string; lines: number[]; x: number; z: number; ry: number; /** no room for stairs on this pavement: the sign alone */ sign?: true}[]
   /** the real tree crowns near the walk, where the city surveys them (Tel Aviv-Yafo's canopy 2024) */
   trees?: DTree[]
