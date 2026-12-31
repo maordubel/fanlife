@@ -3730,6 +3730,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   let layRun = -1
   /** how often the picture stood while something was laid, and for how long (ms) */
   const stops = {n: 0, ms: 0, worst: 0}, /** pictures that came late by themselves: more than a third of a second after the one before */ late = {n: 0, worst: 0, at: '', last: 0}
+  // (a look at another app is not a late picture: no picture is asked for while the page is away, and 13 and 17 seconds stood in the phone's reports with a draw of 12 ms, 31.12.2026)
+  if (typeof document !== 'undefined') { const away = () => { late.last = 0 }; document.addEventListener('visibilitychange', away); keep({dispose: () => document.removeEventListener('visibilitychange', away)}) }
   const layNow = async (): Promise<void> => { const run = layRun = ++restRun; resting = true; const since = performance.now(); phase = 'laying'
     if (gate) { await gate.first(() => run !== restRun, pause); if (run !== restRun) return }
     await sendWorn(() => run !== restRun); if (run !== restRun) return
