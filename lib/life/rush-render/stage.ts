@@ -3961,8 +3961,9 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     phase = 'programs done'; return []
   }
-  /** a phone builds a program when its thing is about to be seen, and gives back what nobody is near (look/programs.ts) */
-  const gate = phone && level.hood ? programGate({scene, cam, near: (o, m) => !(o as THREE.Mesh).geometry || (cold?.near(o as THREE.Mesh, m) ?? true), person: inPerson, told: o => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.name === 'acts3d') return true; return false }, held: () => (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0,
+  /** a phone builds a program when its thing is about to be seen, and gives back what nobody is near (look/programs.ts). So does a computer
+   *  whose card sits inside its processor: a third of a second a program there, and the whole town asked for 206 of them (report 20261231061737) */
+  const gate = (phone || onSmallDesk()) && level.hood ? programGate({scene, cam, near: (o, m) => !(o as THREE.Mesh).geometry || (cold?.near(o as THREE.Mesh, m) ?? true), person: inPerson, told: o => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.name === 'acts3d') return true; return false }, held: () => (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0,
     compile: list => { const root = new THREE.Group(); root.children = list; const done = compileSafe(root, cam, scene); root.children = []; return done },
     frame: nextFrame, ready: m => { settled.add(m) },
     pictures: m => { const own: THREE.Texture[] = []; let n = 0; texOf(m, own); for (const t of own) { if (cold?.isCold(t) || uploaded.has(t)) continue; const w = stream.due(t); if (n && n + w > PORTION.bytes) break; if (upload(t)) n += Math.max(1, w); if (n > PORTION.bytes) break } return n }}) : null
@@ -4090,7 +4091,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     // a computer too gets them by the handful, and its loading ends when what is round him is ready: the whole town in one breath,
     // with the wait given up after six seconds, left the opening film standing on it for minutes (29.12.2026)
     const deskHood = !onHand && !!level.hood
-    if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.48 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
+    if (deskHood && gate) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 + 0.48 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS) }
+    else if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.48 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
     // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
     // up inside the first frame of the film, and it stood still
     if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; detail?.scan(); aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
