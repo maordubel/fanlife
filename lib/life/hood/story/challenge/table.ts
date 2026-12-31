@@ -51,7 +51,6 @@ const WRITTEN_CHALLENGES: Readonly<Record<string, Challenge>> = {
   // childhood
   // (first-noise has none: the street that leaves for the match is what hurries him, not a clock on the glass: first-day.ts)
   'six-short/crates': {kind: 'carry', knocks: 2, clock: {reason: 'kiosk-shuts', seconds: 70}},
-  'six-short/car': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 100}},
   'six-short/bottles': {kind: 'timed', clock: {reason: 'kiosk-shuts', seconds: 110}},
   'the-way-in/with-dad': {kind: 'play', skill: 'pace', at: 'ground', who: 'dad'},
   'the-way-in/short-cut': {kind: 'sneak', at: 'pitch', clock: {reason: 'kickoff', seconds: 120}},

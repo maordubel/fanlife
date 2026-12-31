@@ -34,6 +34,7 @@ describe('the six have a place in the story', () => {
     const o = IN_FULL_AT[key!], st = mission.approaches.find(x => x.id === way)!.steps[a!.at]!
     if (o?.say) { expect(st.do === 'talk' && st.say).toBe(o.say); expect(STORY_WORDS[o.say as never]).toBeTruthy() }
     if (o?.go) expect(st).toMatchObject({do: 'reach', at: o.go})
+    if (o?.get) expect(st).toMatchObject({do: 'collect', at: o.get})
   })
   /**
    * A mission asks one question of its own (its turn), and a game may not answer it first. Each of these was read against

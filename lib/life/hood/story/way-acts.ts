@@ -33,6 +33,7 @@ import {FOGGED_ID} from '../acts3d/fogged'
 import {COLOURS_ID} from '../acts3d/colours'
 import {EAR_ID} from '../acts3d/ear'
 import {PATCH_ID} from '../acts3d/patch'
+import {WASH_ID} from '../acts3d/wash'
 import {THRONG_ID} from '../acts3d/throng'
 import {TURN_ID} from '../acts3d/turn'
 import {actAfterSay} from './script'
@@ -58,7 +59,12 @@ export const IN_FULL: Readonly<Record<string, ActId>> = {'the-end/carry': MOSAIC
   'papers/round': PAPERS_ID as unknown as ActId}
 const LEVEL_ID = 'eye-level' // (acts3d/level.ts)
 /** the wave of the hands (acts3d/{hand,cab,mark}.ts): each opens on the line of whoever asks for it (`say`), or where he gets to (`go`), in the variant of that year */
-export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never} | {go: string; say?: never})>> = {
+export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({say: string; go?: never; get?: never} | {go: string; say?: never; get?: never} | {get: string; say?: never; go?: never})>> = {
+  // the old flat games of his childhood, played in the street (acts3d/{stack,wash,tin}.ts): each opens when what he was sent for is in his hands (`get`: the last thing he fetches there)
+  'six-short/crates': {act: 'crate-shift', get: 'kiosk', v: 'kiosk'}, 'six-short/bottles': {act: 'crate-shift', get: 'kiosk', v: 'empties'}, 'pay-back/work': {act: 'crate-shift', get: 'kiosk', v: 'kiosk'}, 'f03-window/crates': {act: 'crate-shift', get: 'kiosk', v: 'kiosk'},
+  'no-ticket/radio': {act: 'crate-shift', say: 'story.s.no-ticket.radio', v: 'seat'}, 'the-shutters/help-clear': {act: 'crate-shift', get: 'kiosk', v: 'his'},
+  'six-short/car': {act: WASH_ID as unknown as ActId, get: 'home'},
+  'first-noise/kiosk-first': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'radio-check/batteries': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'pay-back/coin': {act: 'coin-count', go: 'kiosk', v: 'one'},
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
   'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},
@@ -285,7 +291,9 @@ export function wayAct(m: Pick<Mission, 'id' | 'approaches' | 'giver' | 'place'>
   if (!b) return null
   const spread = SPREAD[`${m.id}/${approachId}`], full = IN_FULL[`${m.id}/${approachId}`]
   if (full) return {act: full, at: b.at}
-  const mine = IN_FULL_AT[`${m.id}/${approachId}`], at = mine ? m.approaches.find(x => x.id === approachId)!.steps.findIndex(st => (mine.say ? st.do === 'talk' && st.say === mine.say : st.do === 'reach' && st.at === mine.go)) : -1
+  const mine = IN_FULL_AT[`${m.id}/${approachId}`], own = mine ? m.approaches.find(x => x.id === approachId)!.steps : []
+  // (a thing he fetches in two rounds at one place is all in his hands after the last of them)
+  const at = !mine ? -1 : mine.get ? own.map(st => st.do === 'collect' && st.at === mine.get).lastIndexOf(true) : own.findIndex(st => (mine.say ? st.do === 'talk' && st.say === mine.say : st.do === 'reach' && st.at === mine.go))
   if (mine && at >= 0) return {act: mine.act, at, ...(mine.v ? {v: mine.v} : {})}
   return {act: spread && b.pool.includes(spread) ? spread : b.act, at: b.at, ...(b.v ? {v: b.v} : {})}
 }

@@ -158,7 +158,7 @@ const HAND: Readonly<Record<string, string>> = {
   'r-ter-s5/the-long-way': 'dads-pace concourse-walk four-journeys', 'r-way-s2/count-again': 'find-my-people', 'r-way-s2/the-stop': 'keepsake-give four-journeys', 'r-way-s4/sit-down': 'radio-dial cup-table',
   'radio-aerial/swap': 'drawer-pull', 'radio-check/listen': 'radio-dial', 'radio-clean-channel/the-mic': 'radio-dial', 'radio-late-sub/the-board': 'touchline-mic',
   'radio-late-sub/the-clock': 'radio-dial four-sightlines', 'return-empty-corner/the-call': 'phone-call', 'return-quiet/the-step': 'four-sightlines terrace-echo',
-  'six-short/car': 'cuff-roll', 'sponsor-second/on-the-date': 'coin-count', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',
+  'sponsor-second/on-the-date': 'coin-count', 'stand-through-it/the-picture': 'one-exposure', 'steward-spots/the-sign': 'concourse-walk banner-crew',
   'street-five-marks/five-papers': 'programme-hunt ticket-desk', 'street-kiosk-quiz/the-hint': 'spot-the-shirt programme-hunt', 'street-kiosk-quiz/three-cards': 'kit-detective programme-hunt',
   'street-shutters/last-customer': 'late-shift coin-count', 'street-the-name/the-margin': 'fanzine-deadline ticket-desk', 'sunday-call/ring': 'phone-call',
   'sunday-table/dads-pace': 'dads-pace concourse-walk', 'sunday-table/three-seats': 'ticket-desk coin-count', 'the-banner/old-sheets': 'tifo-mosaic banner-crew', 'the-coupon/ask-dad': 'kit-detective coin-count',
