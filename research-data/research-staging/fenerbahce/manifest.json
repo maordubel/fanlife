@@ -1,6 +1,6 @@
 {
  "club": "fenerbahce",
- "snapshotAsOf": "2026-11-22",
+ "snapshotAsOf": "2026-12-31",
  "researchVersion": 1,
  "contentHash": "3411e19a3ad14f3734e14e21d841f414309c22e1dc1fdc4a2f42a26d375bd9de",
  "approvedForProduction": 0,
@@ -12,7 +12,7 @@
  },
  "collection": {
   "schemaVersion": 1,
-  "runId": "2026-11-22T11-48-11-083Z-631956",
+  "runId": "2026-12-31T12-19-12-333Z-2d7df1",
   "state": "blocked",
   "historicalOnly": true,
   "completeArchiveClaim": false,

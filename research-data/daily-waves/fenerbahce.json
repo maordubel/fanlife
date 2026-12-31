@@ -2370,6 +2370,430 @@
    "publisher": "OpenFootball",
    "checkedAt": "2026-11-22",
    "access": "available"
+  },
+  {
+   "id": "daily-src-2b244d0a1c2d75f12cce6a95",
+   "url": "https://webws.365scores.com/web/game/?gameId=4764335",
+   "title": "365Scores: Kasimpasa 0-0 Fenerbahçe SK, 2026-12-18",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-032fa0d35bfa6c27dabf50e9",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821091",
+   "title": "LiveScore: Kasimpasa 0-0 Fenerbahçe SK, 2026-12-18 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-e5987c26efacb5f7ce417e8d",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763717",
+   "title": "365Scores: Fenerbahçe SK 3-1 Trabzonspor, 2026-12-13",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-0954894440a09c4d510d28b1",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821098",
+   "title": "LiveScore: Fenerbahçe SK 3-1 Trabzonspor, 2026-12-13 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a00dc06da89a11004b82c0ac",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763728",
+   "title": "365Scores: Başakşehir 2-2 Fenerbahçe SK, 2026-12-05",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-8feb025bcdc3b3be10026e10",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821073",
+   "title": "LiveScore: Başakşehir 2-2 Fenerbahçe SK, 2026-12-05 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-90191f769749418c45ac7fa9",
+   "url": "https://webws.365scores.com/web/game/?gameId=4763732",
+   "title": "365Scores: Fenerbahçe SK 3-0 Erzurumspor FK, 2026-11-29",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-55adef078ffd65883a35f07d",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1821058",
+   "title": "LiveScore: Fenerbahçe SK 3-0 Erzurumspor FK, 2026-11-29 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7e3656fd79982b991b5bdb9c",
+   "url": "https://webws.365scores.com/web/game/?gameId=4906153",
+   "title": "365Scores: Fenerbahçe SK 6-1 24 Erzincanspor, 2026-12-22",
+   "publisher": "365Scores",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-dad0acdb15e143470be97a85",
+   "url": "https://prod-cdn-public-api.livescore.com/v1/api/app/lineups/soccer/1925332",
+   "title": "LiveScore: Fenerbahçe SK 6-1 24 Erzincanspor, 2026-12-22 (line-ups)",
+   "publisher": "LiveScore",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ee4bc4e0083c1d62aef3235a",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2049659--",
+   "title": "UEFA: LASK 2-2 Fenerbahçe, 2026-12-09",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-3b8be3ac3df431eb4c2c66b9",
+   "url": "https://www.uefa.com/uefachampionsleague/match/2049640--",
+   "title": "UEFA: Shakhtar 0-1 Fenerbahçe, 2026-11-25",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-42abaac7bddcc4b0640c96a2",
+   "url": "https://www.uefa.com/uefachampionsleague/match/53224--",
+   "title": "UEFA: Fenerbahçe 0-2 Man Utd, 1996-10-16",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-8f540d25b1861caef2c7566e",
+   "url": "https://www.uefa.com/uefachampionsleague/match/53105--",
+   "title": "UEFA: Fenerbahçe 0-1 Juventus, 1996-09-25",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-795eaa629685e24eca43a886",
+   "url": "https://www.uefa.com/uefachampionsleague/match/53102--",
+   "title": "UEFA: SK Rapid 1-1 Fenerbahçe, 1996-09-11",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-46b39d10077597145f933806",
+   "url": "https://www.uefa.com/uefachampionsleague/match/52919--",
+   "title": "UEFA: Fenerbahçe 1-1 M. Tel-Aviv, 1996-08-21",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-30b6d93f0a2d9b9203966873",
+   "url": "https://www.uefa.com/uefachampionsleague/match/52918--",
+   "title": "UEFA: M. Tel-Aviv 0-1 Fenerbahçe, 1996-08-07",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-57ea2f0cee9e8df9436890c4",
+   "url": "https://www.uefa.com/uefachampionsleague/match/52171--",
+   "title": "UEFA: Real Betis 2-0 Fenerbahçe, 1995-09-26",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-165344bf3ff3c8942d06ec5b",
+   "url": "https://www.uefa.com/uefachampionsleague/match/52170--",
+   "title": "UEFA: Fenerbahçe 1-2 Real Betis, 1995-09-12",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-e22d4c6ab337e47febd39952",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51933--",
+   "title": "UEFA: Partizani 0-4 Fenerbahçe, 1995-08-22",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-bcc572088868b489446ecee8",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51932--",
+   "title": "UEFA: Fenerbahçe 2-0 Partizani, 1995-08-08",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ebf5f1a46a1c147fb7171d4d",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51323--",
+   "title": "UEFA: Fenerbahçe 1-5 Cannes, 1994-09-27",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a3e48a5b538089f0abc93610",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51322--",
+   "title": "UEFA: Cannes 4-0 Fenerbahçe, 1994-09-13",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5716d3172b2b67d10b96a64e",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51168--",
+   "title": "UEFA: Turan 0-2 Fenerbahçe, 1994-08-23",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-992cff0117220164c5b4e1fc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/51167--",
+   "title": "UEFA: Fenerbahçe 5-0 Turan, 1994-08-09",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5f9d514c4227ca35ee6639af",
+   "url": "https://www.uefa.com/uefachampionsleague/match/6683--",
+   "title": "UEFA: Sigma Olomouc 7-1 Fenerbahçe, 1992-11-04",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ece14e773c858e7c307c1747",
+   "url": "https://www.uefa.com/uefachampionsleague/match/6682--",
+   "title": "UEFA: Fenerbahçe 1-0 Sigma Olomouc, 1992-10-21",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-47591f2cfc75ee55c3972287",
+   "url": "https://www.uefa.com/uefachampionsleague/match/6184--",
+   "title": "UEFA: Botev Plovdiv 2-2 Fenerbahçe, 1992-09-30",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-428e0be5bf9c5bfc57bd411a",
+   "url": "https://www.uefa.com/uefachampionsleague/match/6183--",
+   "title": "UEFA: Fenerbahçe 3-1 Botev Plovdiv, 1992-09-16",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-6346cedc6796731adbd7ba80",
+   "url": "https://www.uefa.com/uefachampionsleague/match/3251--",
+   "title": "UEFA: Atalanta 4-1 Fenerbahçe, 1990-11-07",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-784eef8822ae2bbd35f734db",
+   "url": "https://www.uefa.com/uefachampionsleague/match/3250--",
+   "title": "UEFA: Fenerbahçe 0-1 Atalanta, 1990-10-24",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-02dda2721cdd9259757c107f",
+   "url": "https://www.uefa.com/uefachampionsleague/match/3159--",
+   "title": "UEFA: Vitória SC 2-3 Fenerbahçe, 1990-10-03",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b49308d6fbad5e6265073071",
+   "url": "https://www.uefa.com/uefachampionsleague/match/3158--",
+   "title": "UEFA: Fenerbahçe 3-0 Vitória SC, 1990-09-19",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a9b1243384e97c518364b481",
+   "url": "https://www.uefa.com/uefachampionsleague/match/1256--",
+   "title": "UEFA: Fenerbahçe 1-2 Sparta Praha, 1989-09-27",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-c4398ee5b722b9c6f75e9ac9",
+   "url": "https://www.uefa.com/uefachampionsleague/match/1255--",
+   "title": "UEFA: Sparta Praha 3-1 Fenerbahçe, 1989-09-13",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ad897a04e5b8edeec088d4e9",
+   "url": "https://www.uefa.com/uefachampionsleague/match/63970--",
+   "title": "UEFA: Fenerbahçe 2-1 IFK Göteborg, 1985-11-06",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b005759d209f01f44e9484fe",
+   "url": "https://www.uefa.com/uefachampionsleague/match/63969--",
+   "title": "UEFA: IFK Göteborg 4-0 Fenerbahçe, 1985-10-23",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-66428eabca145ac920550753",
+   "url": "https://www.uefa.com/uefachampionsleague/match/63936--",
+   "title": "UEFA: Fenerbahçe 0-0 Bordeaux, 1985-10-02",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a914cef9826eaf5ce91eaebb",
+   "url": "https://www.uefa.com/uefachampionsleague/match/63935--",
+   "title": "UEFA: Bordeaux 2-3 Fenerbahçe, 1985-09-18",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-c5eafdbae4d3c97aec02f7d7",
+   "url": "https://www.uefa.com/uefachampionsleague/match/67339--",
+   "title": "UEFA: Fiorentina 2-0 Fenerbahçe, 1984-10-03",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-202706d17fe09203fcca4bce",
+   "url": "https://www.uefa.com/uefachampionsleague/match/67338--",
+   "title": "UEFA: Fenerbahçe 0-1 Fiorentina, 1984-09-19",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ed547b72ff2f1a73755a5afc",
+   "url": "https://www.uefa.com/uefachampionsleague/match/1112--",
+   "title": "UEFA: Bohemians Praha 4-0 Fenerbahçe, 1983-09-28",
+   "publisher": "UEFA",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ce945d6e43701cbb1d60f63c",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382795262",
+   "title": "Sabih Arca",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-b8b4e3873acc77d2f4d500a2",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381390645",
+   "title": "Cihat Arman",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-ff530c21e4072cb0676d1065",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382484422",
+   "title": "Horace Armitage",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-398cef059a8c823228565478",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392914680",
+   "title": "Osman Arpacıoğlu",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-a8fb84fd14485844de47c1c4",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1382683498",
+   "title": "Tolgay Arslan",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-5f4db188d794fedc8b2cc9df",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393362162",
+   "title": "Marco Asensio",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-722764182a6740a9202773f0",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381397968",
+   "title": "Kemal Aslan",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-cff801b426f54d03d2b0840a",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1385827757",
+   "title": "Dalian Atkinson",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-14a41f8ec2ee829cee0a5325",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388306322",
+   "title": "2015–16 Fenerbahçe S.K. season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-7d17a14f5e69bbcaa8ee45ee",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1388300619",
+   "title": "2014–15 Fenerbahçe S.K. season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
+  },
+  {
+   "id": "daily-src-1f83a1f5e6311848e2ea70db",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1389000836",
+   "title": "2013–14 Fenerbahçe S.K. season",
+   "publisher": "English Wikipedia",
+   "checkedAt": "2026-12-31",
+   "access": "available"
   }
  ],
  "archive": [
@@ -11581,6 +12005,1039 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8d4e7935013c47794f7f2a07-moment",
+   "value": {
+    "name": "Kasimpasa 0–0 Fenerbahçe SK",
+    "on": "2026-12-18",
+    "precision": "day",
+    "hint": "Super Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-2b244d0a1c2d75f12cce6a95",
+    "daily-src-032fa0d35bfa6c27dabf50e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2bb17f6ac5f1b336c269128-moment",
+   "value": {
+    "name": "Fenerbahçe SK 3–1 Trabzonspor",
+    "on": "2026-12-13",
+    "precision": "day",
+    "hint": "Super Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e5987c26efacb5f7ce417e8d",
+    "daily-src-0954894440a09c4d510d28b1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fe2992169d81cc50203d1a75-moment",
+   "value": {
+    "name": "Başakşehir 2–2 Fenerbahçe SK",
+    "on": "2026-12-05",
+    "precision": "day",
+    "hint": "Super Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a00dc06da89a11004b82c0ac",
+    "daily-src-8feb025bcdc3b3be10026e10"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fb5a243e3a1698352d2acde6-moment",
+   "value": {
+    "name": "Fenerbahçe SK 3–0 Erzurumspor FK",
+    "on": "2026-11-29",
+    "precision": "day",
+    "hint": "Super Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-90191f769749418c45ac7fa9",
+    "daily-src-55adef078ffd65883a35f07d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-633d5c974530727fba300d49-moment",
+   "value": {
+    "name": "LASK 2–2 Fenerbahçe",
+    "on": "2026-12-09",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ee4bc4e0083c1d62aef3235a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-41b87c94d0a1d1d46e1e54fa-moment",
+   "value": {
+    "name": "Shakhtar 0–1 Fenerbahçe",
+    "on": "2026-11-25",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3b8be3ac3df431eb4c2c66b9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afb3e954c28840b9a93ef22e-moment",
+   "value": {
+    "name": "Fenerbahçe 0–2 Man Utd",
+    "on": "1996-10-16",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-42abaac7bddcc4b0640c96a2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a4c3c415ef66ba4f9c8c62e1-moment",
+   "value": {
+    "name": "Fenerbahçe 0–1 Juventus",
+    "on": "1996-09-25",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8f540d25b1861caef2c7566e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-24aa3fe5ca4cea1b0875f5e0-moment",
+   "value": {
+    "name": "SK Rapid 1–1 Fenerbahçe",
+    "on": "1996-09-11",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-795eaa629685e24eca43a886"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b4e73e9415d9df1f80ef14-moment",
+   "value": {
+    "name": "Fenerbahçe 1–1 M. Tel-Aviv",
+    "on": "1996-08-21",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-46b39d10077597145f933806"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-07e0f3aba9d8aadd4516616b-moment",
+   "value": {
+    "name": "M. Tel-Aviv 0–1 Fenerbahçe",
+    "on": "1996-08-07",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-30b6d93f0a2d9b9203966873"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7fe2e351dfcc84b999df612a-moment",
+   "value": {
+    "name": "Real Betis 2–0 Fenerbahçe",
+    "on": "1995-09-26",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-57ea2f0cee9e8df9436890c4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3fe2c13cbce6c5eac87f165b-moment",
+   "value": {
+    "name": "Fenerbahçe 1–2 Real Betis",
+    "on": "1995-09-12",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-165344bf3ff3c8942d06ec5b"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c8abcbf3b627ac8bb78d621a-moment",
+   "value": {
+    "name": "Partizani 0–4 Fenerbahçe",
+    "on": "1995-08-22",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e22d4c6ab337e47febd39952"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e1c705f8ca4ec5c8dacf606d-moment",
+   "value": {
+    "name": "Fenerbahçe 2–0 Partizani",
+    "on": "1995-08-08",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-bcc572088868b489446ecee8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bc5852dbeabb99c00d24d71f-moment",
+   "value": {
+    "name": "Fenerbahçe 1–5 Cannes",
+    "on": "1994-09-27",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ebf5f1a46a1c147fb7171d4d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f7e7e185579f1f66aba7173b-moment",
+   "value": {
+    "name": "Cannes 4–0 Fenerbahçe",
+    "on": "1994-09-13",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a3e48a5b538089f0abc93610"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5fe331abcfa780144d01bec9-moment",
+   "value": {
+    "name": "Turan 0–2 Fenerbahçe",
+    "on": "1994-08-23",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5716d3172b2b67d10b96a64e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-886f6fe4035bad91a2af9fe7-moment",
+   "value": {
+    "name": "Fenerbahçe 5–0 Turan",
+    "on": "1994-08-09",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-992cff0117220164c5b4e1fc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5c5651e14507564d99fe2980-moment",
+   "value": {
+    "name": "Sigma Olomouc 7–1 Fenerbahçe",
+    "on": "1992-11-04",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5f9d514c4227ca35ee6639af"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-39c2a0e95c061e019f5a8c60-moment",
+   "value": {
+    "name": "Fenerbahçe 1–0 Sigma Olomouc",
+    "on": "1992-10-21",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ece14e773c858e7c307c1747"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-23773a5deeb19194396446b5-moment",
+   "value": {
+    "name": "Botev Plovdiv 2–2 Fenerbahçe",
+    "on": "1992-09-30",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-47591f2cfc75ee55c3972287"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-aa5d6bb775cde66b365da11b-moment",
+   "value": {
+    "name": "Fenerbahçe 3–1 Botev Plovdiv",
+    "on": "1992-09-16",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-428e0be5bf9c5bfc57bd411a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3c9d1c4f2365cafa572fe33e-moment",
+   "value": {
+    "name": "Atalanta 4–1 Fenerbahçe",
+    "on": "1990-11-07",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6346cedc6796731adbd7ba80"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c16c814ab09ad67b42ec25aa-moment",
+   "value": {
+    "name": "Fenerbahçe 0–1 Atalanta",
+    "on": "1990-10-24",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-784eef8822ae2bbd35f734db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7447d7976b0501207fa11626-moment",
+   "value": {
+    "name": "Vitória SC 2–3 Fenerbahçe",
+    "on": "1990-10-03",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-02dda2721cdd9259757c107f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9487eb1c8e1053352088530e-moment",
+   "value": {
+    "name": "Fenerbahçe 3–0 Vitória SC",
+    "on": "1990-09-19",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b49308d6fbad5e6265073071"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-834e7d487e148f350a15b029-moment",
+   "value": {
+    "name": "Fenerbahçe 1–2 Sparta Praha",
+    "on": "1989-09-27",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a9b1243384e97c518364b481"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-75982f297ab410498caebb7f-moment",
+   "value": {
+    "name": "Sparta Praha 3–1 Fenerbahçe",
+    "on": "1989-09-13",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c4398ee5b722b9c6f75e9ac9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-52ea970e15b1654516b2cca1-moment",
+   "value": {
+    "name": "Fenerbahçe 2–1 IFK Göteborg",
+    "on": "1985-11-06",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ad897a04e5b8edeec088d4e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0676f57ed78639bc6890b42d-moment",
+   "value": {
+    "name": "IFK Göteborg 4–0 Fenerbahçe",
+    "on": "1985-10-23",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b005759d209f01f44e9484fe"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6c28bfdddfab9f3be89ddd1b-moment",
+   "value": {
+    "name": "Fenerbahçe 0–0 Bordeaux",
+    "on": "1985-10-02",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-66428eabca145ac920550753"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a1a3127b624a21b36bf382f5-moment",
+   "value": {
+    "name": "Bordeaux 2–3 Fenerbahçe",
+    "on": "1985-09-18",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a914cef9826eaf5ce91eaebb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b55064e74bbbcd6bbba9886e-moment",
+   "value": {
+    "name": "Fiorentina 2–0 Fenerbahçe",
+    "on": "1984-10-03",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c5eafdbae4d3c97aec02f7d7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a544fa9f9c825671cb19ae04-moment",
+   "value": {
+    "name": "Fenerbahçe 0–1 Fiorentina",
+    "on": "1984-09-19",
+    "precision": "day",
+    "hint": "UEFA Europa League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-202706d17fe09203fcca4bce"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7e8779656669a1091df53854-moment",
+   "value": {
+    "name": "Bohemians Praha 4–0 Fenerbahçe",
+    "on": "1983-09-28",
+    "precision": "day",
+    "hint": "UEFA Champions League",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ed547b72ff2f1a73755a5afc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4ee7a50d47a7a134d2be3d07-moment",
+   "value": {
+    "name": "Tuzlaspor 1–2 Fenerbahçe",
+    "on": "2015-12-16",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-233da00a981ad8396417efca-moment",
+   "value": {
+    "name": "Fenerbahçe 4–2 Antalyaspor",
+    "on": "2015-12-23",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-943f45c632437ac522f2c429-moment",
+   "value": {
+    "name": "Giresunspor 0–2 Fenerbahçe",
+    "on": "2016-01-10",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fc04299fb77f9cbeb979a4ed-moment",
+   "value": {
+    "name": "Fenerbahçe 6–1 Giresunspor",
+    "on": "2016-01-13",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d4f9fe338987ded68cf8c08e-moment",
+   "value": {
+    "name": "Fenerbahçe 1–0 Tuzlaspor",
+    "on": "2016-01-21",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83c13d50d67372785221a02f-moment",
+   "value": {
+    "name": "Antalyaspor 0–0 Fenerbahçe",
+    "on": "2016-01-27",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6189c797b7e3e5014298f984-moment",
+   "value": {
+    "name": "Fenerbahçe 1–0 Kayserispor",
+    "on": "2016-01-30",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a9d549914b23a8f3aeba1ac5-moment",
+   "value": {
+    "name": "Amed 3–3 Fenerbahçe",
+    "on": "2016-02-09",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2f0da3b06543a5ac2f7e95ac-moment",
+   "value": {
+    "name": "Fenerbahçe 3–1 Amed",
+    "on": "2016-03-03",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-559131fa493f2ef7f6a951de-moment",
+   "value": {
+    "name": "Konyaspor 0–3 Fenerbahçe",
+    "on": "2016-04-20",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4601b1c325e5772bfe3a7480-moment",
+   "value": {
+    "name": "Fenerbahçe 2–0 Konyaspor",
+    "on": "2016-05-05",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1f036e5907002a43d643120c-moment",
+   "value": {
+    "name": "Galatasaray 1–0 Fenerbahçe",
+    "on": "2016-05-26",
+    "precision": "day",
+    "hint": "Turkish Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9643610268b1c49c59723d79-moment",
+   "value": {
+    "name": "Fenerbahçe 0–0 Galatasaray",
+    "on": "2014-08-25",
+    "precision": "day",
+    "hint": "Turkish Super Cup",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -27868,6 +29325,2024 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-8d4e7935013c47794f7f2a07",
+   "value": {
+    "name": "Kasimpasa 0–0 Fenerbahçe SK",
+    "on": "2026-12-18",
+    "home": "Kasimpasa",
+    "away": "Fenerbahçe SK",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Super Lig",
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Mert Muldur",
+     "N'Golo Kanté",
+     "Matteo Guendouzi",
+     "Oğuz Aydin",
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Vedat Muriqi"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-2b244d0a1c2d75f12cce6a95",
+    "daily-src-032fa0d35bfa6c27dabf50e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f2bb17f6ac5f1b336c269128",
+   "value": {
+    "name": "Fenerbahçe SK 3–1 Trabzonspor",
+    "on": "2026-12-13",
+    "home": "Fenerbahçe SK",
+    "away": "Trabzonspor",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Super Lig",
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Nathan Aké",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "Matteo Guendouzi",
+     "N'Golo Kanté",
+     "Oğuz Aydin",
+     "Mason Greenwood",
+     "Irfan Kahveci",
+     "Vedat Muriqi"
+    ],
+    "scorers": [
+     {
+      "name": "Milan Skriniar",
+      "minute": null
+     },
+     {
+      "name": "Vedat Muriqi",
+      "minute": null
+     },
+     {
+      "name": "Mason Greenwood",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e5987c26efacb5f7ce417e8d",
+    "daily-src-0954894440a09c4d510d28b1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fe2992169d81cc50203d1a75",
+   "value": {
+    "name": "Başakşehir 2–2 Fenerbahçe SK",
+    "on": "2026-12-05",
+    "home": "Başakşehir",
+    "away": "Fenerbahçe SK",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Super Lig",
+    "lineup": [
+     "Ederson Moraes",
+     "Archie Brown",
+     "Kojo Peprah Oppong",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "N'Golo Kanté",
+     "İsmail Yüksek",
+     "Kerem Aktürkoğlu",
+     "Mason Greenwood",
+     "Oğuz Aydin",
+     "Vedat Muriqi"
+    ],
+    "scorers": [
+     {
+      "name": "Mason Greenwood",
+      "minute": null
+     },
+     {
+      "name": "Dorgeles Nene",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a00dc06da89a11004b82c0ac",
+    "daily-src-8feb025bcdc3b3be10026e10"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fb5a243e3a1698352d2acde6",
+   "value": {
+    "name": "Fenerbahçe SK 3–0 Erzurumspor FK",
+    "on": "2026-11-29",
+    "home": "Fenerbahçe SK",
+    "away": "Erzurumspor FK",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Super Lig",
+    "lineup": [
+     "Ederson Moraes",
+     "Levent Mercan",
+     "Archie Brown",
+     "Milan Skriniar",
+     "Nelson Semedo",
+     "N'Golo Kanté",
+     "İsmail Yüksek",
+     "Kerem Aktürkoğlu",
+     "Mason Greenwood",
+     "Oğuz Aydin",
+     "Vedat Muriqi"
+    ],
+    "scorers": [
+     {
+      "name": "Oğuz Aydin",
+      "minute": null
+     },
+     {
+      "name": "Milan Skriniar",
+      "minute": null
+     },
+     {
+      "name": "Mason Greenwood",
+      "minute": null
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-90191f769749418c45ac7fa9",
+    "daily-src-55adef078ffd65883a35f07d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-633d5c974530727fba300d49",
+   "value": {
+    "name": "LASK 2–2 Fenerbahçe",
+    "on": "2026-12-09",
+    "home": "LASK",
+    "away": "Fenerbahçe",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Ederson",
+     "Archie Brown",
+     "İsmail Yüksek",
+     "Mattéo Guendouzi",
+     "Mason Greenwood",
+     "Nathan Aké",
+     "Mert Müldür",
+     "Vedat Muriqi",
+     "Milan Škriniar",
+     "Dorgeles Nene",
+     "N'Golo Kanté"
+    ],
+    "scorers": [
+     {
+      "name": "Mattéo Guendouzi",
+      "minute": 26
+     },
+     {
+      "name": "Mason Greenwood",
+      "minute": 76
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ee4bc4e0083c1d62aef3235a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-41b87c94d0a1d1d46e1e54fa",
+   "value": {
+    "name": "Shakhtar 0–1 Fenerbahçe",
+    "on": "2026-11-25",
+    "home": "Shakhtar",
+    "away": "Fenerbahçe",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Ederson",
+     "Archie Brown",
+     "İsmail Yüksek",
+     "Kerem Aktürkoğlu",
+     "Mason Greenwood",
+     "Vedat Muriqi",
+     "Kojo Peprah Oppong",
+     "Nélson Semedo",
+     "Milan Škriniar",
+     "Oğuz Aydın",
+     "N'Golo Kanté"
+    ],
+    "scorers": [
+     {
+      "name": "Vedat Muriqi",
+      "minute": 56
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-3b8be3ac3df431eb4c2c66b9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-afb3e954c28840b9a93ef22e",
+   "value": {
+    "name": "Fenerbahçe 0–2 Man Utd",
+    "on": "1996-10-16",
+    "home": "Fenerbahçe",
+    "away": "Man Utd",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Kemalettin Sentürk",
+     "Halil Ibrahim Kara",
+     "Tuncay Akgün",
+     "Elvir Bolić",
+     "Jay-Jay Okocha",
+     "Emil Kostadinov",
+     "Bülent Uygun"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-42abaac7bddcc4b0640c96a2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a4c3c415ef66ba4f9c8c62e1",
+   "value": {
+    "name": "Fenerbahçe 0–1 Juventus",
+    "on": "1996-09-25",
+    "home": "Fenerbahçe",
+    "away": "Juventus",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Kemalettin Sentürk",
+     "Jes Høgh",
+     "Halil Ibrahim Kara",
+     "Tuncay Akgün",
+     "Elvir Bolić",
+     "Jay-Jay Okocha",
+     "Tarik Dasgün",
+     "Bülent Uygun"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-8f540d25b1861caef2c7566e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-24aa3fe5ca4cea1b0875f5e0",
+   "value": {
+    "name": "SK Rapid 1–1 Fenerbahçe",
+    "on": "1996-09-11",
+    "home": "SK Rapid",
+    "away": "Fenerbahçe",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Kemalettin Sentürk",
+     "Halil Ibrahim Kara",
+     "Tayfun Korkut",
+     "Elvir Bolić",
+     "Jay-Jay Okocha",
+     "Bülent Uygun",
+     "Tarik Dasgün"
+    ],
+    "scorers": [
+     {
+      "name": "Elvir Bolić",
+      "minute": 30
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-795eaa629685e24eca43a886"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-20b4e73e9415d9df1f80ef14",
+   "value": {
+    "name": "Fenerbahçe 1–1 M. Tel-Aviv",
+    "on": "1996-08-21",
+    "home": "Fenerbahçe",
+    "away": "M. Tel-Aviv",
+    "score": "1-1",
+    "homeGoals": 1,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Kemalettin Sentürk",
+     "Halil Ibrahim Kara",
+     "Tayfun Korkut",
+     "Elvir Bolić",
+     "Jay-Jay Okocha",
+     "Bülent Uygun",
+     "Tarik Dasgün"
+    ],
+    "scorers": [
+     {
+      "name": "Jay-Jay Okocha",
+      "minute": 19
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-46b39d10077597145f933806"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-07e0f3aba9d8aadd4516616b",
+   "value": {
+    "name": "M. Tel-Aviv 0–1 Fenerbahçe",
+    "on": "1996-08-07",
+    "home": "M. Tel-Aviv",
+    "away": "Fenerbahçe",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Kemalettin Sentürk",
+     "Halil Ibrahim Kara",
+     "Tayfun Korkut",
+     "Elvir Bolić",
+     "Jay-Jay Okocha",
+     "Emil Kostadinov",
+     "Bülent Uygun"
+    ],
+    "scorers": [
+     {
+      "name": "Kemalettin Sentürk",
+      "minute": 43
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-30b6d93f0a2d9b9203966873"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7fe2e351dfcc84b999df612a",
+   "value": {
+    "name": "Real Betis 2–0 Fenerbahçe",
+    "on": "1995-09-26",
+    "home": "Real Betis",
+    "away": "Fenerbahçe",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Emre Aşık",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Oğuz Çetin",
+     "Halil Ibrahim Kara",
+     "Tayfun Korkut",
+     "Saffet Akbas",
+     "Aygün Taskiran",
+     "Bülent Uygun",
+     "Aykut Kocaman"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-57ea2f0cee9e8df9436890c4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3fe2c13cbce6c5eac87f165b",
+   "value": {
+    "name": "Fenerbahçe 1–2 Real Betis",
+    "on": "1995-09-12",
+    "home": "Fenerbahçe",
+    "away": "Real Betis",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Oğuz Çetin",
+     "Erol Bulut",
+     "Tayfun Korkut",
+     "Kemalettin Sentürk",
+     "Elvir Bolić",
+     "Bülent Uygun",
+     "Aygün Taskiran"
+    ],
+    "scorers": [
+     {
+      "name": "Aykut Kocaman",
+      "minute": 75
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-165344bf3ff3c8942d06ec5b"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c8abcbf3b627ac8bb78d621a",
+   "value": {
+    "name": "Partizani 0–4 Fenerbahçe",
+    "on": "1995-08-22",
+    "home": "Partizani",
+    "away": "Fenerbahçe",
+    "score": "0-4",
+    "homeGoals": 0,
+    "awayGoals": 4,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Ilker Yagcioclu",
+     "Emre Aşık",
+     "Jes Høgh",
+     "Oğuz Çetin",
+     "Erol Bulut",
+     "Tayfun Korkut",
+     "Bülent Uygun",
+     "Elvir Bolić",
+     "Kemalettin Sentürk",
+     "Ali Nail Durmus"
+    ],
+    "scorers": [
+     {
+      "name": "Bülent Uygun",
+      "minute": 14
+     },
+     {
+      "name": "Kemalettin Sentürk",
+      "minute": 24
+     },
+     {
+      "name": "Elvir Bolić",
+      "minute": 60
+     },
+     {
+      "name": "Aygün Taskiran",
+      "minute": 86
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-e22d4c6ab337e47febd39952"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-e1c705f8ca4ec5c8dacf606d",
+   "value": {
+    "name": "Fenerbahçe 2–0 Partizani",
+    "on": "1995-08-08",
+    "home": "Fenerbahçe",
+    "away": "Partizani",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Rüştü Reçber",
+     "Saffet Akbas",
+     "Alozia Uche Okechukwu",
+     "Jes Høgh",
+     "Oğuz Çetin",
+     "Erol Bulut",
+     "Tayfun Korkut",
+     "Tarik Dasgün",
+     "Elvir Bolić",
+     "Kemalettin Sentürk",
+     "Feyyaz Uçar"
+    ],
+    "scorers": [
+     {
+      "name": "Elvir Bolić",
+      "minute": 71
+     },
+     {
+      "name": "Bülent Uygun",
+      "minute": 87
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-bcc572088868b489446ecee8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-bc5852dbeabb99c00d24d71f",
+   "value": {
+    "name": "Fenerbahçe 1–5 Cannes",
+    "on": "1994-09-27",
+    "home": "Fenerbahçe",
+    "away": "Cannes",
+    "score": "1-5",
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Tayfur Havutçu",
+     "Alozia Uche Okechukwu",
+     "Müjdat Yetkiner",
+     "Oğuz Çetin",
+     "Feyyaz Uçar",
+     "Ilker Yagcioclu",
+     "Kemalettin Sentürk",
+     "Brian Nielsen",
+     "Bülent Uygun",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Bülent Uygun",
+      "minute": 59
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ebf5f1a46a1c147fb7171d4d"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-f7e7e185579f1f66aba7173b",
+   "value": {
+    "name": "Cannes 4–0 Fenerbahçe",
+    "on": "1994-09-13",
+    "home": "Cannes",
+    "away": "Fenerbahçe",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Tayfur Havutçu",
+     "Alozia Uche Okechukwu",
+     "Semíh Yuvakuran",
+     "Oğuz Çetin",
+     "Mechur Colak",
+     "Ilker Yagcioclu",
+     "Kemalettin Sentürk",
+     "Brian Nielsen",
+     "Bülent Uygun",
+     "Aykut Kocaman"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a3e48a5b538089f0abc93610"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5fe331abcfa780144d01bec9",
+   "value": {
+    "name": "Turan 0–2 Fenerbahçe",
+    "on": "1994-08-23",
+    "home": "Turan",
+    "away": "Fenerbahçe",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Tayfur Havutçu",
+     "Toprak Kirtoglu",
+     "Semíh Yuvakuran",
+     "Oğuz Çetin",
+     "Nuri Kanburoglu",
+     "Ilker Yagcioclu",
+     "Kemalettin Sentürk",
+     "Brian Nielsen",
+     "Bülent Uygun",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Ali Nail Durmus",
+      "minute": 83
+     },
+     {
+      "name": "Bülent Uygun",
+      "minute": 87
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5716d3172b2b67d10b96a64e"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-886f6fe4035bad91a2af9fe7",
+   "value": {
+    "name": "Fenerbahçe 5–0 Turan",
+    "on": "1994-08-09",
+    "home": "Fenerbahçe",
+    "away": "Turan",
+    "score": "5-0",
+    "homeGoals": 5,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Tayfur Havutçu",
+     "Toprak Kirtoglu",
+     "Semíh Yuvakuran",
+     "Müjdat Yetkiner",
+     "Mechur Colak",
+     "Ilker Yagcioclu",
+     "Kemalettin Sentürk",
+     "Brian Nielsen",
+     "Bülent Uygun",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Bülent Uygun",
+      "minute": 16
+     },
+     {
+      "name": "Aykut Kocaman",
+      "minute": 41
+     },
+     {
+      "name": "Aykut Kocaman",
+      "minute": 61
+     },
+     {
+      "name": "Brian Nielsen",
+      "minute": 80
+     },
+     {
+      "name": "Aygün Taskiran",
+      "minute": 87
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-992cff0117220164c5b4e1fc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-5c5651e14507564d99fe2980",
+   "value": {
+    "name": "Sigma Olomouc 7–1 Fenerbahçe",
+    "on": "1992-11-04",
+    "home": "Sigma Olomouc",
+    "away": "Fenerbahçe",
+    "score": "7-1",
+    "homeGoals": 7,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Ismail Kartal",
+     "Semíh Yuvakuran",
+     "Džoni Novak",
+     "Müjdat Yetkiner",
+     "Oğuz Çetin",
+     "Senol Ustaömer",
+     "Ridvan Dilmen",
+     "Stanimir Stoilov",
+     "Gerson Depaulo",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Aykut Kocaman",
+      "minute": 38
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5f9d514c4227ca35ee6639af"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-39c2a0e95c061e019f5a8c60",
+   "value": {
+    "name": "Fenerbahçe 1–0 Sigma Olomouc",
+    "on": "1992-10-21",
+    "home": "Fenerbahçe",
+    "away": "Sigma Olomouc",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Ismail Kartal",
+     "Semíh Yuvakuran",
+     "Džoni Novak",
+     "Müjdat Yetkiner",
+     "Oğuz Çetin",
+     "Senol Ustaömer",
+     "Ridvan Dilmen",
+     "Ilker Yagcioclu",
+     "Gerson Depaulo",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Ismail Kartal",
+      "minute": 36
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ece14e773c858e7c307c1747"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-23773a5deeb19194396446b5",
+   "value": {
+    "name": "Botev Plovdiv 2–2 Fenerbahçe",
+    "on": "1992-09-30",
+    "home": "Botev Plovdiv",
+    "away": "Fenerbahçe",
+    "score": "2-2",
+    "homeGoals": 2,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Ismail Kartal",
+     "Semíh Yuvakuran",
+     "Džoni Novak",
+     "Müjdat Yetkiner",
+     "Nuri Kanburoglu",
+     "Hakan Tecimer",
+     "Ridvan Dilmen",
+     "Stanimir Stoilov",
+     "Gerson Depaulo",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Ridvan Dilmen",
+      "minute": 36
+     },
+     {
+      "name": "Ridvan Dilmen",
+      "minute": 75
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-47591f2cfc75ee55c3972287"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-aa5d6bb775cde66b365da11b",
+   "value": {
+    "name": "Fenerbahçe 3–1 Botev Plovdiv",
+    "on": "1992-09-16",
+    "home": "Fenerbahçe",
+    "away": "Botev Plovdiv",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Engin Ipekoglu",
+     "Müjdat Yetkiner",
+     "Semíh Yuvakuran",
+     "Džoni Novak",
+     "Nuri Kanburoglu",
+     "Oğuz Çetin",
+     "Ridvan Dilmen",
+     "Stanimir Stoilov",
+     "Gerson Depaulo",
+     "Tanju Çolak",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Aykut Kocaman",
+      "minute": 15
+     },
+     {
+      "name": "Aykut Kocaman",
+      "minute": 36
+     },
+     {
+      "name": "Tanju Çolak",
+      "minute": 54
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-428e0be5bf9c5bfc57bd411a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-3c9d1c4f2365cafa572fe33e",
+   "value": {
+    "name": "Atalanta 4–1 Fenerbahçe",
+    "on": "1990-11-07",
+    "home": "Atalanta",
+    "away": "Fenerbahçe",
+    "score": "4-1",
+    "homeGoals": 4,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Harald Schumacher",
+     "Ahmet Suphi Evke",
+     "Semíh Yuvakuran",
+     "Ercan Kol",
+     "Müjdat Yetkiner",
+     "Gökhan Gedikali",
+     "Ismail Kartal",
+     "Ridvan Dilmen",
+     "Fadilj Vokri",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Ismail Kartal",
+      "minute": 90
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-6346cedc6796731adbd7ba80"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-c16c814ab09ad67b42ec25aa",
+   "value": {
+    "name": "Fenerbahçe 0–1 Atalanta",
+    "on": "1990-10-24",
+    "home": "Fenerbahçe",
+    "away": "Atalanta",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Harald Schumacher",
+     "Erdi Demir",
+     "Semíh Yuvakuran",
+     "Hasan Özdemir",
+     "Müjdat Yetkiner",
+     "Ismail Kartal",
+     "Hakan Tecimer",
+     "Senol Çorlu",
+     "Fadilj Vokri",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-784eef8822ae2bbd35f734db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7447d7976b0501207fa11626",
+   "value": {
+    "name": "Vitória SC 2–3 Fenerbahçe",
+    "on": "1990-10-03",
+    "home": "Vitória SC",
+    "away": "Fenerbahçe",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Harald Schumacher",
+     "Erdi Demir",
+     "Semíh Yuvakuran",
+     "Gökhan Gedikali",
+     "Ercan Kol",
+     "Turhan Sofuoglu",
+     "Müjdat Yetkiner",
+     "Senol Çorlu",
+     "Fadilj Vokri",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Müjdat Yetkiner",
+      "minute": 9
+     },
+     {
+      "name": "Aykut Kocaman",
+      "minute": 25
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-02dda2721cdd9259757c107f"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9487eb1c8e1053352088530e",
+   "value": {
+    "name": "Fenerbahçe 3–0 Vitória SC",
+    "on": "1990-09-19",
+    "home": "Fenerbahçe",
+    "away": "Vitória SC",
+    "score": "3-0",
+    "homeGoals": 3,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Harald Schumacher",
+     "Erdi Demir",
+     "Semíh Yuvakuran",
+     "Gökhan Gedikali",
+     "Ercan Kol",
+     "Turhan Sofuoglu",
+     "Hakan Tecimer",
+     "Senol Çorlu",
+     "Fadilj Vokri",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Fadilj Vokri",
+      "minute": 35
+     },
+     {
+      "name": "Turhan Sofuoglu",
+      "minute": 40
+     },
+     {
+      "name": "Senol Çorlu",
+      "minute": 63
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b49308d6fbad5e6265073071"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-834e7d487e148f350a15b029",
+   "value": {
+    "name": "Fenerbahçe 1–2 Sparta Praha",
+    "on": "1989-09-27",
+    "home": "Fenerbahçe",
+    "away": "Sparta Praha",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Harald Schumacher",
+     "Ismail Kartal",
+     "Senol Ustaömer",
+     "Hasan Özdemir",
+     "Nezihi Tosuncuk",
+     "Müjdat Yetkiner",
+     "Hakan Tecimer",
+     "Ridvan Dilmen",
+     "Senol Çorlu",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Oğuz Çetin",
+      "minute": 82
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a9b1243384e97c518364b481"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-75982f297ab410498caebb7f",
+   "value": {
+    "name": "Sparta Praha 3–1 Fenerbahçe",
+    "on": "1989-09-13",
+    "home": "Sparta Praha",
+    "away": "Fenerbahçe",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Harald Schumacher",
+     "Ismail Kartal",
+     "Sedat Karaoglu",
+     "Nezihi Tosuncuk",
+     "Müjdat Yetkiner",
+     "Hasan Özdemir",
+     "Hakan Tecimer",
+     "Senol Çorlu",
+     "Henrik Nielsen",
+     "Oğuz Çetin",
+     "Aykut Kocaman"
+    ],
+    "scorers": [
+     {
+      "name": "Hakan Tecimer",
+      "minute": 18
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c4398ee5b722b9c6f75e9ac9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-52ea970e15b1654516b2cca1",
+   "value": {
+    "name": "Fenerbahçe 2–1 IFK Göteborg",
+    "on": "1985-11-06",
+    "home": "Fenerbahçe",
+    "away": "IFK Göteborg",
+    "score": "2-1",
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Yasar Duran",
+     "Ismail Kartal",
+     "Birol Altin",
+     "Hasan Özdemir",
+     "Erdogan Arica",
+     "Yüksel Kepoglu",
+     "Dusan Pesic",
+     "Müjdat Yetkiner",
+     "Ilyas Tüfekci",
+     "Zafer Tüzün",
+     "Selcuk Yula"
+    ],
+    "scorers": [
+     {
+      "name": "Ilyas Tüfekci",
+      "minute": 65
+     },
+     {
+      "name": "Zafer Tüzün",
+      "minute": 76
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ad897a04e5b8edeec088d4e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-0676f57ed78639bc6890b42d",
+   "value": {
+    "name": "IFK Göteborg 4–0 Fenerbahçe",
+    "on": "1985-10-23",
+    "home": "IFK Göteborg",
+    "away": "Fenerbahçe",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Yasar Duran",
+     "Ismail Kartal",
+     "Erdogan Arica",
+     "Cem Pamiroglu",
+     "Abdülkerim Durmaz",
+     "Onder Cakar",
+     "Dusan Pesic",
+     "Müjdat Yetkiner",
+     "Onur Alpkaydor",
+     "Ilyas Tüfekci",
+     "Selcuk Yula"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b005759d209f01f44e9484fe"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6c28bfdddfab9f3be89ddd1b",
+   "value": {
+    "name": "Fenerbahçe 0–0 Bordeaux",
+    "on": "1985-10-02",
+    "home": "Fenerbahçe",
+    "away": "Bordeaux",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Yasar Duran",
+     "Ismail Kartal",
+     "Erdogan Arica",
+     "Cem Pamiroglu",
+     "Abdülkerim Durmaz",
+     "Onder Cakar",
+     "Dusan Pesic",
+     "Müjdat Yetkiner",
+     "Senol Çorlu",
+     "Hüseyin Çakiroglu",
+     "Selcuk Yula"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-66428eabca145ac920550753"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a1a3127b624a21b36bf382f5",
+   "value": {
+    "name": "Bordeaux 2–3 Fenerbahçe",
+    "on": "1985-09-18",
+    "home": "Bordeaux",
+    "away": "Fenerbahçe",
+    "score": "2-3",
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Yasar Duran",
+     "Ismail Kartal",
+     "Erdogan Arica",
+     "Cem Pamiroglu",
+     "Abdülkerim Durmaz",
+     "Onder Cakar",
+     "Dusan Pesic",
+     "Müjdat Yetkiner",
+     "Senol Çorlu",
+     "Ilyas Tüfekci",
+     "Selcuk Yula"
+    ],
+    "scorers": [
+     {
+      "name": "Selcuk Yula",
+      "minute": 21
+     },
+     {
+      "name": "Senol Çorlu",
+      "minute": 59
+     },
+     {
+      "name": "Hüseyin Çakiroglu",
+      "minute": 77
+     }
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a914cef9826eaf5ce91eaebb"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-b55064e74bbbcd6bbba9886e",
+   "value": {
+    "name": "Fiorentina 2–0 Fenerbahçe",
+    "on": "1984-10-03",
+    "home": "Fiorentina",
+    "away": "Fenerbahçe",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Yasar Duran",
+     "Erdogan Arica",
+     "Abdülkerim Durmaz",
+     "Ismail Kartal",
+     "Cem Pamiroglu",
+     "Arif Kocabiyik",
+     "Onder Cakar",
+     "Engin Verel",
+     "Müjdat Yetkiner",
+     "Senol Çorlu",
+     "Dusan Pesic"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-c5eafdbae4d3c97aec02f7d7"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a544fa9f9c825671cb19ae04",
+   "value": {
+    "name": "Fenerbahçe 0–1 Fiorentina",
+    "on": "1984-09-19",
+    "home": "Fenerbahçe",
+    "away": "Fiorentina",
+    "score": "0-1",
+    "homeGoals": 0,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "UEFA Europa League",
+    "lineup": [
+     "Yasar Duran",
+     "Abdülkerim Durmaz",
+     "Ismail Kartal",
+     "Cem Pamiroglu",
+     "Onder Cakar",
+     "Hüseyin Çakiroglu",
+     "Sedat Karaoglu",
+     "Engin Verel",
+     "Müjdat Yetkiner",
+     "Senol Çorlu",
+     "Dusan Pesic"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-202706d17fe09203fcca4bce"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-7e8779656669a1091df53854",
+   "value": {
+    "name": "Bohemians Praha 4–0 Fenerbahçe",
+    "on": "1983-09-28",
+    "home": "Bohemians Praha",
+    "away": "Fenerbahçe",
+    "score": "4-0",
+    "homeGoals": 4,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "UEFA Champions League",
+    "lineup": [
+     "Yasar Duran",
+     "Erdogan Arica",
+     "Suat Karalic",
+     "Ismail Kartal",
+     "Kiziltan Özcan",
+     "Cem Pamiroglu",
+     "Engin Verel",
+     "Müjdat Yetkiner",
+     "Srebrenko Repčić",
+     "Selcuk Yula",
+     "Ilyas Tüfekci"
+    ],
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ed547b72ff2f1a73755a5afc"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4ee7a50d47a7a134d2be3d07",
+   "value": {
+    "name": "Tuzlaspor 1–2 Fenerbahçe",
+    "on": "2015-12-16",
+    "home": "Tuzlaspor",
+    "away": "Fenerbahçe",
+    "score": "1-2",
+    "homeGoals": 1,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Tuzla Town Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-233da00a981ad8396417efca",
+   "value": {
+    "name": "Fenerbahçe 4–2 Antalyaspor",
+    "on": "2015-12-23",
+    "home": "Fenerbahçe",
+    "away": "Antalyaspor",
+    "score": "4-2",
+    "homeGoals": 4,
+    "awayGoals": 2,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Şükrü Saracoğlu Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-943f45c632437ac522f2c429",
+   "value": {
+    "name": "Giresunspor 0–2 Fenerbahçe",
+    "on": "2016-01-10",
+    "home": "Giresunspor",
+    "away": "Fenerbahçe",
+    "score": "0-2",
+    "homeGoals": 0,
+    "awayGoals": 2,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Giresun Atatürk Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-fc04299fb77f9cbeb979a4ed",
+   "value": {
+    "name": "Fenerbahçe 6–1 Giresunspor",
+    "on": "2016-01-13",
+    "home": "Fenerbahçe",
+    "away": "Giresunspor",
+    "score": "6-1",
+    "homeGoals": 6,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Şükrü Saracoğlu Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-d4f9fe338987ded68cf8c08e",
+   "value": {
+    "name": "Fenerbahçe 1–0 Tuzlaspor",
+    "on": "2016-01-21",
+    "home": "Fenerbahçe",
+    "away": "Tuzlaspor",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Şükrü Saracoğlu Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-83c13d50d67372785221a02f",
+   "value": {
+    "name": "Antalyaspor 0–0 Fenerbahçe",
+    "on": "2016-01-27",
+    "home": "Antalyaspor",
+    "away": "Fenerbahçe",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "New Antalya Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-6189c797b7e3e5014298f984",
+   "value": {
+    "name": "Fenerbahçe 1–0 Kayserispor",
+    "on": "2016-01-30",
+    "home": "Fenerbahçe",
+    "away": "Kayserispor",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Şükrü Saracoğlu Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-a9d549914b23a8f3aeba1ac5",
+   "value": {
+    "name": "Amed 3–3 Fenerbahçe",
+    "on": "2016-02-09",
+    "home": "Amed",
+    "away": "Fenerbahçe",
+    "score": "3-3",
+    "homeGoals": 3,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Seyrantepe DİSKİ Sport Facility",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-2f0da3b06543a5ac2f7e95ac",
+   "value": {
+    "name": "Fenerbahçe 3–1 Amed",
+    "on": "2016-03-03",
+    "home": "Fenerbahçe",
+    "away": "Amed",
+    "score": "3-1",
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Ülker Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-559131fa493f2ef7f6a951de",
+   "value": {
+    "name": "Konyaspor 0–3 Fenerbahçe",
+    "on": "2016-04-20",
+    "home": "Konyaspor",
+    "away": "Fenerbahçe",
+    "score": "0-3",
+    "homeGoals": 0,
+    "awayGoals": 3,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Torku Arena",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-4601b1c325e5772bfe3a7480",
+   "value": {
+    "name": "Fenerbahçe 2–0 Konyaspor",
+    "on": "2016-05-05",
+    "home": "Fenerbahçe",
+    "away": "Konyaspor",
+    "score": "2-0",
+    "homeGoals": 2,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "Ülker Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-1f036e5907002a43d643120c",
+   "value": {
+    "name": "Galatasaray 1–0 Fenerbahçe",
+    "on": "2016-05-26",
+    "home": "Galatasaray",
+    "away": "Fenerbahçe",
+    "score": "1-0",
+    "homeGoals": 1,
+    "awayGoals": 0,
+    "us": "away",
+    "competition": "Turkish Cup",
+    "season": "2015/16",
+    "venue": "New Antalya Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-match-9643610268b1c49c59723d79",
+   "value": {
+    "name": "Fenerbahçe 0–0 Galatasaray",
+    "on": "2014-08-25",
+    "home": "Fenerbahçe",
+    "away": "Galatasaray",
+    "score": "0-0",
+    "homeGoals": 0,
+    "awayGoals": 0,
+    "us": "home",
+    "competition": "Turkish Super Cup",
+    "season": "2014/15",
+    "venue": "Manisa 19 Mayıs Stadium",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "players": [
@@ -28580,6 +32055,605 @@
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
    "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-86a0970aed80cd4235dcabfa",
+   "value": {
+    "name": "Mert Günok",
+    "positions": [
+     "GK"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-7e3656fd79982b991b5bdb9c",
+    "daily-src-dad0acdb15e143470be97a85"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-e8c6b7c7e8c16f25e90df6e7",
+   "value": {
+    "name": "Levent Mercan",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-0fe1564c96423f649e16785b",
+    "daily-src-6a5fb6020cce7486664f4448"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-5882303cfe55b26d1bc6aff7",
+   "value": {
+    "name": "Kojo Peprah Oppong",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-d29907a6acde503694b6c5e1",
+    "daily-src-85dcbd939140179e8aa5ae57"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-42e1d721b19c735aaa542827",
+   "value": {
+    "name": "Yiğit Demir",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-7e3656fd79982b991b5bdb9c",
+    "daily-src-dad0acdb15e143470be97a85"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-37f7d13a66718a12ecaea73c",
+   "value": {
+    "name": "İsmail Yüksek",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-27609d4a74f503c057100148",
+    "daily-src-dcefa286cca5c09f9a0d56f8"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-7bb2a57ca90daf048f273e4c",
+   "value": {
+    "name": "Bartuğ Elmaz",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-7e3656fd79982b991b5bdb9c",
+    "daily-src-dad0acdb15e143470be97a85"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-cd9b71d50a1fce4b83703d3c",
+   "value": {
+    "name": "İrfan Kahveci",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-0fe1564c96423f649e16785b",
+    "daily-src-6a5fb6020cce7486664f4448"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-ea4a98bf6313c9c172ab332b",
+   "value": {
+    "name": "Romelu Lukaku",
+    "positions": [
+     "FW"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-0fe1564c96423f649e16785b",
+    "daily-src-6a5fb6020cce7486664f4448"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-6b702e2981200d5e0ebd0764",
+   "value": {
+    "name": "Archie Brown",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-05ad3421edbf504db60ad2fd",
+   "value": {
+    "name": "Nathan Aké",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-8d9887a8489e980b016dfd47",
+   "value": {
+    "name": "Milan Škriniar",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-928bdac035621954a9e0fca3",
+   "value": {
+    "name": "Mert Müldür",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-2b244d0a1c2d75f12cce6a95",
+    "daily-src-032fa0d35bfa6c27dabf50e9"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-e162cf6be328965e82c89c21",
+   "value": {
+    "name": "N'Golo Kanté",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-e5024566d1d2701081b237e6",
+   "value": {
+    "name": "Mattéo Guendouzi",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c12affd75b5b0f18acadac3f",
+   "value": {
+    "name": "Vedat Muriqi",
+    "positions": [
+     "FW"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-19dc261b792e69dfef52bd35",
+   "value": {
+    "name": "Nélson Semedo",
+    "positions": [
+     "DF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c44054200c4a632076addbd3",
+   "value": {
+    "name": "Marco Asensio",
+    "positions": [
+     "MF"
+    ],
+    "sensitive": false,
+    "sport": "football"
+   },
+   "sources": [
+    "daily-src-b37d7ecd1ae72939971b9be6",
+    "daily-src-43f295285c9b01d5b5c93ca1"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-3f991f9966f69ad38e36f6a5",
+   "value": {
+    "name": "Sabih Arca",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 1918,
+    "toYear": 1929,
+    "career": {
+     "apps": 215,
+     "goals": 64,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ce945d6e43701cbb1d60f63c"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-704937f8865f2b4f052a51b8",
+   "value": {
+    "name": "Cihat Arman",
+    "aliases": [],
+    "positions": [
+     "GK"
+    ],
+    "fromYear": 1939,
+    "toYear": 1951,
+    "career": {
+     "apps": 308,
+     "goals": 0,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-b8b4e3873acc77d2f4d500a2"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c32a37385ac3f0a77af1f992",
+   "value": {
+    "name": "Horace Armitage",
+    "aliases": [],
+    "positions": [],
+    "fromYear": 1908,
+    "toYear": 1908,
+    "archiveOnly": true,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-ff530c21e4072cb0676d1065"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-c3309431a3c5378f6374ea3b",
+   "value": {
+    "name": "Osman Arpacıoğlu",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1971,
+    "toYear": 1977,
+    "career": {
+     "apps": 136,
+     "goals": 60,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-398cef059a8c823228565478"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-14a9b1fff4abdaa5ddbec616",
+   "value": {
+    "name": "Tolgay Arslan",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2019,
+    "toYear": 2020,
+    "career": {
+     "apps": 33,
+     "goals": 2,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-a8fb84fd14485844de47c1c4"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-0f801da06c252c3e835c558e",
+   "value": {
+    "name": "Marco Asensio",
+    "aliases": [],
+    "positions": [],
+    "fromYear": 2025,
+    "toYear": null,
+    "career": {
+     "apps": 28,
+     "goals": 13,
+     "basis": "English Wikipedia club stint table"
+    },
+    "archiveOnly": true,
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-5f4db188d794fedc8b2cc9df"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-ea20055afa1384aab0e00d4b",
+   "value": {
+    "name": "Kemal Aslan",
+    "aliases": [],
+    "positions": [
+     "MF"
+    ],
+    "fromYear": 2003,
+    "toYear": 2008,
+    "career": {
+     "apps": 70,
+     "goals": 4,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-722764182a6740a9202773f0"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-player-80921ef86bdb45e1183e5534",
+   "value": {
+    "name": "Dalian Atkinson",
+    "aliases": [],
+    "positions": [
+     "FW"
+    ],
+    "fromYear": 1995,
+    "toYear": 1997,
+    "career": {
+     "apps": 21,
+     "goals": 10,
+     "basis": "English Wikipedia club stint table"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-cff801b426f54d03d2b0840a"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
   }
  ],
  "seasons": [
@@ -28801,6 +32875,66 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-f421bdb8af2c5110ed085c18",
+   "value": {
+    "name": "2015/16 season",
+    "season": "2015/16",
+    "league": "Süper Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-d173134916387fdbe6951185",
+   "value": {
+    "name": "2014/15 season",
+    "season": "2014/15",
+    "league": "Süper Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-season-5f9b9903c91889f8a386ffa8",
+   "value": {
+    "name": "2013/14 season",
+    "season": "2013/14",
+    "league": "Süper Lig",
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1f83a1f5e6311848e2ea70db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
    "approvedBy": "automated:daily-research-single-source"
   }
  ],
@@ -29760,6 +33894,267 @@
    "conflictFree": true,
    "researchedAt": "2026-11-22",
    "approvedAt": "2026-11-22",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-b62d69d8260e10a1e8d49daf",
+   "value": {
+    "name": "Fenerbahçe 2015/16 home kit",
+    "season": "2015/16",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388306322",
+    "wikiKit": {
+     "pattern": "_fb1516h",
+     "body": "1c0f45",
+     "left": "ffff00",
+     "right": "ffff00",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-54d573973f1526c8cf55de59",
+   "value": {
+    "name": "Fenerbahçe 2015/16 away kit",
+    "season": "2015/16",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388306322",
+    "wikiKit": {
+     "pattern": "_fb1516a",
+     "body": "cfcfcf",
+     "left": "cfcfcf",
+     "right": "cfcfcf",
+     "shorts": "cfcfcf",
+     "socks": "cfcfcf"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-ae978faf1e12a3fe806e524c",
+   "value": {
+    "name": "Fenerbahçe 2015/16 third kit",
+    "season": "2015/16",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388306322",
+    "wikiKit": {
+     "pattern": "_fb1516t",
+     "body": "1c0f45",
+     "left": "1c0f45",
+     "right": "1c0f45",
+     "shorts": "7fff00",
+     "socks": "1c0f45"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-14a41f8ec2ee829cee0a5325"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4f0f18ebebf26f4f48677eed",
+   "value": {
+    "name": "Fenerbahçe 2014/15 home kit",
+    "season": "2014/15",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388300619",
+    "wikiKit": {
+     "pattern": "_fb1415h",
+     "body": "000040",
+     "left": "000040",
+     "right": "000040",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-4945edb00d79a100a0dd76f3",
+   "value": {
+    "name": "Fenerbahçe 2014/15 away kit",
+    "season": "2014/15",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388300619",
+    "wikiKit": {
+     "pattern": "_fb1415a",
+     "body": "ffffff",
+     "left": "ffffff",
+     "right": "ffffff",
+     "shorts": "ffffff",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-5b2b0788937742b51048defa",
+   "value": {
+    "name": "Fenerbahçe 2014/15 third kit",
+    "season": "2014/15",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1388300619",
+    "wikiKit": {
+     "pattern": "_fb1415t",
+     "body": "000060",
+     "left": "000060",
+     "right": "000060",
+     "shorts": "000060",
+     "socks": "000060"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-7d17a14f5e69bbcaa8ee45ee"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-e31b29482e1e11ed392e10d0",
+   "value": {
+    "name": "Fenerbahçe 2013/14 home kit",
+    "season": "2013/14",
+    "type": "HOME",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1389000836",
+    "wikiKit": {
+     "pattern": "_fsk1314H",
+     "body": null,
+     "left": null,
+     "right": null,
+     "shorts": "000040",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1f83a1f5e6311848e2ea70db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-c51460c8e5b5b796ef4a98fd",
+   "value": {
+    "name": "Fenerbahçe 2013/14 away kit",
+    "season": "2013/14",
+    "type": "AWAY",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1389000836",
+    "wikiKit": {
+     "pattern": "_fsk1314A",
+     "body": null,
+     "left": null,
+     "right": null,
+     "shorts": "000040",
+     "socks": "ffffff"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1f83a1f5e6311848e2ea70db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
+   "approvedBy": "automated:daily-research-single-source"
+  },
+  {
+   "id": "daily-kit-391dae550c66e99190b0f3d5",
+   "value": {
+    "name": "Fenerbahçe 2013/14 third kit",
+    "season": "2013/14",
+    "type": "THIRD",
+    "referenceUrl": "https://en.wikipedia.org/w/index.php?oldid=1389000836",
+    "wikiKit": {
+     "pattern": "_fsk1314T",
+     "body": null,
+     "left": null,
+     "right": null,
+     "shorts": "000040",
+     "socks": "000040"
+    },
+    "sport": "football",
+    "sensitive": false
+   },
+   "sources": [
+    "daily-src-1f83a1f5e6311848e2ea70db"
+   ],
+   "status": "approved",
+   "confidence": 2,
+   "parserCertainty": "high",
+   "conflictFree": true,
+   "researchedAt": "2026-12-31",
+   "approvedAt": "2026-12-31",
    "approvedBy": "automated:daily-research-single-source"
   }
  ]
