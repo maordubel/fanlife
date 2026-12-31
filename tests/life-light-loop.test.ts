@@ -71,7 +71,7 @@ describe('a computer opens like a phone does', () => {
     expect(s).toMatch(/composer\.render\(\); const b[^\n]+\n(?:\s+\}\n)?\s+stepBack\(\)\n/); expect(s).toMatch(/stepBack = \(\) => \{ for \(let i = stepped\.length; i--;\)/)
   })
   it('a cut that falls while the street is being laid is cut to when it is back, never drifted to (31.12.2026)', () => {
-    expect(s).toContain('if (resting) { if (view.film?.cut) cutOwed = `${view.film.id}:${view.film.shot}`; return }')
+    expect(s).toContain('if (resting && view.film?.cut) cutOwed = `${view.film.id}:${view.film.shot}`')
     expect(s).toMatch(/cutOwed === `\$\{view\.film\.id\}:\$\{view\.film\.shot\}`\) view = \{\.\.\.view, film: \{\.\.\.view\.film, cut: true\}\}/)
   })
   it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
