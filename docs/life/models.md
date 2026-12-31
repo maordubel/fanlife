@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-414 models. 93 of them are named by no file of the game's code: the first place to look for something new.
+418 models. 95 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -376,6 +376,10 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `leoforos/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday | 2001– | panathinaikos | 118766 | 2318 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday | –2000 | panathinaikos | 45206 | 863 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/outside` | stadium, gate, wall, matchday, approach | any | panathinaikos | 12508 | 230 | 171.27 · 31.05 · 116.33 | hta-canon, chapter1996army, chapter2000double +19 |
+| `oaka/inside-seats` |  | any | every club | 91664 | 1838 | 3019.38 · 263.59 · 2994.5 | bloomfieldAsset, bloomfieldOld |
+| `oaka/inside-terrace` |  | any | every club | 54628 | 1050 | 3019.38 · 263.59 · 2994.5 | bloomfieldAsset, bloomfieldOld |
+| `oaka/outside-seats` |  | any | every club | 15868 | 286 | 371.02 · 74.78 · 288 | **not named in code** |
+| `oaka/outside-terrace` |  | any | every club | 8100 | 142 | 371.02 · 53.37 · 288 | **not named in code** |
 | `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 9620 | 295 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games

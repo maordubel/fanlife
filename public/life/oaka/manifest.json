@@ -1,0 +1,81 @@
+{
+ "note": "The Olympic Stadium of Athens (OAKA), 1982 and from 2004, modelled and baked in Blender by scripts/life/blender/rivals/ (README.md). The photographs were used to measure places and shapes; no pixel of one is here.",
+ "licence": "own geometry and bake; its pictures are old Bloomfield's sheet (public/life/bloomfield/manifest.json)",
+ "treatment": [
+  "bake",
+  "meshopt"
+ ],
+ "brands": "no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)",
+ "triangles": 170260,
+ "bytes": 3396564,
+ "files": [
+  {
+   "file": "inside-terrace.glb",
+   "bytes": 1075140,
+   "sha256": "5306acf320f534b287c379dd5a591515da9aeb84975ed1a835db370b45e64b81",
+   "triangles": 54628,
+   "nodes": {
+    "bowl.trim": 40130,
+    "east.trim": 1822,
+    "far.trim": 864,
+    "masts.lamp": 320,
+    "masts.trim": 1824,
+    "own-family.trim": 2976,
+    "own-ultras.trim": 3028,
+    "screens.trim": 56,
+    "south.trim": 1786,
+    "west.trim": 1822
+   }
+  },
+  {
+   "file": "inside-seats.glb",
+   "bytes": 1882504,
+   "sha256": "eabd3f934eac792efcc7a19dd211ef4ec2fa92e3db94b29c01d30b41e7f828ac",
+   "triangles": 91664,
+   "nodes": {
+    "bowl.trim": 40130,
+    "bowl-mix.trim": 20904,
+    "east.trim": 1822,
+    "east-mix.trim": 1020,
+    "far.trim": 864,
+    "own-family.trim": 2976,
+    "own-family-mix.trim": 2376,
+    "own-ultras.trim": 3028,
+    "own-ultras-mix.trim": 2928,
+    "roof.lamp": 492,
+    "roof.trim": 6924,
+    "screens.trim": 56,
+    "south.trim": 1786,
+    "south-mix.trim": 1020,
+    "trusses.trim": 2496,
+    "west.trim": 1822,
+    "west-mix.trim": 1020
+   }
+  },
+  {
+   "file": "outside-terrace.glb",
+   "bytes": 145572,
+   "sha256": "038aac0b1e9cb1bcbac89b950ee72d60f4ba52710d834eb77c5b2726f867cb1d",
+   "triangles": 8100,
+   "nodes": {
+    "bowl.trim": 5900,
+    "masts.lamp": 320,
+    "masts.trim": 1824,
+    "screens.trim": 56
+   }
+  },
+  {
+   "file": "outside-seats.glb",
+   "bytes": 293348,
+   "sha256": "b41bc4dd7c8bab40bfd3d6a74c3bba70ae2377d265bf74a86680f53504ac5625",
+   "triangles": 15868,
+   "nodes": {
+    "bowl.trim": 5900,
+    "roof.lamp": 492,
+    "roof.trim": 6924,
+    "screens.trim": 56,
+    "trusses.trim": 2496
+   }
+  }
+ ]
+}

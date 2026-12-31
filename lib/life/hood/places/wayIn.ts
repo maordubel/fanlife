@@ -55,7 +55,7 @@ export type WayStyle = 'old' | 'leo' | 'new'
 const BUILT_ANEW = 2000
 export function wayStyle(club: string | null | undefined, year: number, away?: RivalId | null): WayStyle {
   const rival = away ?? rivalGround(club)
-  if (rival) return rival === 'goumas' ? 'old' : 'new'
+  if (rival) return rival === 'goumas' || (rival.startsWith('oaka') && year < 2004) ? 'old' : 'new'
   if (club === 'panathinaikos') return 'leo'
   return (club === 'hapoel-tel-aviv' ? !!oldBloomfield(year) : year < BUILT_ANEW) ? 'old' : 'new'
 }

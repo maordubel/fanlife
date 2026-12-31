@@ -12,3 +12,5 @@ node scripts/life/blender/bloomfield/game_shots.mjs <out> --ground goumas --crow
 ```
 
 The same with `karaiskakis` ("Karaiskakis as rebuilt in 2004"). In a plan `west` is always the end he stands in and `south` the family stand, whatever the compass says. `goumas-town.json` holds footprints of the blocks over the rim: © OpenStreetMap contributors, ODbL.
+
+`oaka` is the Olympic Stadium ("The Olympic Stadium of Athens (OAKA), 1982 and from 2004"), for all three clubs: four files, inside and outside, before and after its roof (docs/life/oaka-reference.md). Its pictures: `--ground oaka-panathinaikos`, `oaka-olympiacos`, `oaka-aek`.

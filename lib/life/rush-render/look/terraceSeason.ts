@@ -407,7 +407,7 @@ export function terraceSeason(c: StandCtx) {
   // old Bloomfield and Leoforos, measured and modelled (look/bloomfieldOld.ts, look/leoforosBowl.ts): once its bowl is up, nothing of the ground is drawn here
   // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
   const home=!READY.stand?null:c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):c.pilotClub==='panathinaikos'?leoforosBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):rivalGround(c.pilotClub)?rivalBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]},rivalGround(c.pilotClub)!):null
-  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt):home
+  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt,c.pilotClub):home
   let real=false
   const athens=c.pilotClub==='panathinaikos'
   const made=READY.stand&&!!venueSigns(c.pilotClub).club

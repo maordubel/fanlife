@@ -3180,6 +3180,108 @@
    ]
   },
   {
+   "id": "oaka/inside-seats",
+   "kind": "ground",
+   "tags": [],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/oaka/inside-seats.glb",
+   "phone": null,
+   "far": null,
+   "kb": 1838,
+   "phoneKb": null,
+   "tris": 91664,
+   "farTris": null,
+   "draws": 17,
+   "size": [
+    3019.38,
+    263.59,
+    2994.5
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "oaka/inside-terrace",
+   "kind": "ground",
+   "tags": [],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/oaka/inside-terrace.glb",
+   "phone": null,
+   "far": null,
+   "kb": 1050,
+   "phoneKb": null,
+   "tris": 54628,
+   "farTris": null,
+   "draws": 10,
+   "size": [
+    3019.38,
+    263.59,
+    2994.5
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": [
+    "lib/life/rush-render/look/bloomfieldAsset.ts",
+    "lib/life/rush-render/look/bloomfieldOld.ts"
+   ]
+  },
+  {
+   "id": "oaka/outside-seats",
+   "kind": "ground",
+   "tags": [],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/oaka/outside-seats.glb",
+   "phone": null,
+   "far": null,
+   "kb": 286,
+   "phoneKb": null,
+   "tris": 15868,
+   "farTris": null,
+   "draws": 5,
+   "size": [
+    371.02,
+    74.78,
+    288
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
+   "id": "oaka/outside-terrace",
+   "kind": "ground",
+   "tags": [],
+   "from": null,
+   "to": null,
+   "town": null,
+   "club": null,
+   "file": "/life/oaka/outside-terrace.glb",
+   "phone": null,
+   "far": null,
+   "kb": 142,
+   "phoneKb": null,
+   "tris": 8100,
+   "farTris": null,
+   "draws": 4,
+   "size": [
+    371.02,
+    53.37,
+    288
+   ],
+   "source": "own work, built in Blender in this repository",
+   "usedIn": []
+  },
+  {
    "id": "ussishkin/arena",
    "kind": "ground",
    "tags": [

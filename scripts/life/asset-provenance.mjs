@@ -114,7 +114,7 @@ const SHIPPED = [
   // the transition films' paper world (scripts/life/paper)
   'public/life/paper',
   // 21.12.2026 — Ussishkin Arena 2003-2005, modelled and baked in Blender (scripts/life/blender/ussishkin/, manifest.json)
-  'public/life/ussishkin', 'public/life/bloomfield', 'public/life/leoforos', 'public/life/goumas', 'public/life/karaiskakis',
+  'public/life/ussishkin', 'public/life/bloomfield', 'public/life/leoforos', 'public/life/goumas', 'public/life/karaiskakis', 'public/life/oaka',
   // 25.12.2026 — FAN LIFE's own posters and own products: drawn and modelled in this repository, no real brand on any
   'public/life/hall-ads', 'public/life/paperwork', 'public/life/products',
   // 30.12.2026 — the acts' backgrounds and the printed photographs, both photographed out of the game itself (scripts/life/pose)

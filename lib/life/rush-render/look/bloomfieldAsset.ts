@@ -13,8 +13,8 @@ export const OLD_BLOOMFIELD_ROOT = '/life/bloomfield/'
 export type OldPart = 'inside-terrace' | 'inside-seats' | 'outside' | 'matchday' | LeoforosPart | RivalPart
 /** Leoforos's own files, on the same sheet of pictures (scripts/life/blender/leoforos/) */
 export type LeoforosPart = 'leoforos/inside-terrace' | 'leoforos/inside-seats' | 'leoforos/outside'
-/** the two Athens rivals' grounds, on the same sheet too (scripts/life/blender/rivals/) */
-export type RivalPart = 'goumas/inside-terrace' | 'goumas/inside-seats' | 'karaiskakis/inside-seats'
+/** the two Athens rivals' grounds and the Olympic Stadium the three clubs shared, on the same sheet too (scripts/life/blender/rivals/) */
+export type RivalPart = 'goumas/inside-terrace' | 'goumas/inside-seats' | 'karaiskakis/inside-seats' | 'oaka/inside-terrace' | 'oaka/inside-seats' | 'oaka/outside-terrace' | 'oaka/outside-seats'
 export const partFile = (part: OldPart) => part.includes('/') ? `/life/${part}.glb` : `${OLD_BLOOMFIELD_ROOT}${part}.glb`
 export type OldModel = {/** one mesh a node, by its name */ nodes: Map<string, T.Mesh>; materials: Map<string, T.Material>}
 export const trimFile = (kind: 'color' | 'normal' | 'orm', lite: boolean) => `${OLD_BLOOMFIELD_ROOT}trim-${kind}-${lite ? 1024 : 2048}.webp`
