@@ -88,7 +88,7 @@ jobs:
       - uses: actions/download-artifact@v4
         if: matrix.job.town
         with: {name: town, path: /tmp/film, run-id: '${{ needs.plan.outputs.town || github.run_id }}', github-token: '${{ github.token }}'}
-      - run: python scripts/life/film/${{ contains('r1 r2 r3 r4 r5 r6 t1 t2 t3 t4', matrix.job.shot) && 'ride' || contains('e1 e2', matrix.job.shot) && 'end' || 'render' }}.py ${{ matrix.job.shot }} /tmp/film /tmp/out --from ${{ matrix.job.from }} --to ${{ matrix.job.to }} --step ${{ matrix.job.step }} --scale ${{ matrix.job.scale }} --samples ${{ matrix.job.samples }} --wide ${{ matrix.job.wide }} --road '${{ matrix.job.road }}'
+      - run: python scripts/life/film/${{ matrix.job.script }}.py ${{ matrix.job.shot }} /tmp/film /tmp/out --from ${{ matrix.job.from }} --to ${{ matrix.job.to }} --step ${{ matrix.job.step }} --scale ${{ matrix.job.scale }} --samples ${{ matrix.job.samples }} --wide ${{ matrix.job.wide }} --road '${{ matrix.job.road }}'
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "film-${{ matrix.job.shot }}${{ matrix.job.wide && 'w' || '' }}${{ matrix.job.road }}-${{ matrix.job.from }}", path: /tmp/out, retention-days: 3, compression-level: 0}

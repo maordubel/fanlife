@@ -1,4 +1,4 @@
-{"take": 11, "club": "panathinaikos", "shots": [
+{"take": 12, "people": "52936146626", "club": "panathinaikos", "shots": [
   {"shot": "b1", "wide": 1, "from": 0, "to": 112, "parts": 7, "scale": 100, "samples": 40},
   {"shot": "h1", "wide": 1, "from": 0, "to": 48, "parts": 3, "scale": 100, "samples": 40},
   {"shot": "h2", "wide": 1, "from": 0, "to": 48, "parts": 3, "scale": 100, "samples": 40},
