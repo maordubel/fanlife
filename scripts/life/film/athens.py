@@ -1,6 +1,6 @@
 """LIFE · the film kit: Athens round the street of the blue car: the same houses block after block, their roofs, a kerb with no room left on it, the lit rock at the end."""
 from kit import *
-import os, random, air, pao
+import os, random, bmesh, air, pao
 R = random.Random(13)
 CARS = ['fiat-500', 'hatch-87', 'hatch-12', 'punto-95', 'renault-4', 'saloon-10', 'saloon-98', 'sedan-86', 'suv-15']
 INK = [(.80, .79, .76), (.62, .63, .64), (.05, .055, .065), (.26, .27, .29), (.36, .035, .03), (.10, .17, .13), (.52, .43, .27), (.13, .20, .32), (.74, .70, .60), (.40, .42, .43)]
@@ -16,7 +16,7 @@ def fleet(GAME):
     """each of the game's cars as one mesh standing on the road, nose to +z, its length measured"""
     out = []
     for n in CARS:
-        old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(GAME, n + '.glb')); new = [o for o in bpy.data.objects if o not in old]; ms = [o for o in new if o.type == 'MESH']; bpy.context.view_layer.update()
+        old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(GAME, n + '.glb')); new = [o for o in bpy.data.objects if o not in old]; ms = [o for o in new if o.type == 'MESH' and not (o.parent and o.parent.name.startswith(('lod1', 'lod2')))]; bpy.context.view_layer.update()
         V, F, I, M = [], [], [], []
         for o in ms:
             k = len(V); V += [tuple(o.matrix_world @ v.co) for v in o.data.vertices]
@@ -28,6 +28,7 @@ def fleet(GAME):
         if hi[0] - lo[0] > hi[1] - lo[1]: P = np.stack([-P[:, 1], P[:, 0], P[:, 2]], 1); lo, hi = P.min(0), P.max(0)
         P -= [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]; me = bpy.data.meshes.new('parked-' + n); me.from_pydata(P.tolist(), [], F); [me.materials.append(m) for m in M]; me.polygons.foreach_set('material_index', I); me.update()
         uv = me.uv_layers.new(); src = [tuple(o.data.uv_layers.active.data[i].uv) if o.data.uv_layers.active else (0, 0) for o in ms for f in o.data.polygons for i in f.loop_indices]; uv.data.foreach_set('uv', [x for t in src for x in t])
+        g = bmesh.new(); g.from_mesh(me); bmesh.ops.remove_doubles(g, verts=g.verts, dist=.002); g.to_mesh(me); g.free(); me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(38)) # a body panel is one bent sheet, not facets
         [lacquer(m) for m in M if m]; [bpy.data.objects.remove(o) for o in new]; out.append((me, float(hi[1] - lo[1]), [m.name for m in M if m])); print(n, [round(float(x), 2) for x in hi - lo], out[-1][2])
     return out
 def parked(GAME, xs, z0, z1, skip=lambda x, z: False):
