@@ -15,5 +15,8 @@ Owner, 27.12.2026: "The picture does not connect to the text." Found on 29.12.20
    him from wherever she is. She stood three metres off with something to tell him, and his father came in her place (30.12.2026).
 10. The flat is furnished for the age he is and the year it is (`stage.ts → dressHome`), never for a boy of eleven. Whoever works at
    a table there stands up to it: what she holds comes up to her hands (`castPlace.ts → nearHand`).
+11. A body has a width: nobody's middle comes nearer than `GIRTH` to a wall of the flat, so through his eyes a wall is a wall. What is
+   drawn on the floor is in the plan too (the chairs round both tables and at his desk): neither he nor DUBEL stands in it. A pair of
+   hands at work has its work in it: his mother has a potato, a knife and a bowl (`look/peeling.ts`), never air (owner, 31.12.2026).
 
 Test: `tests/life-in-the-house.test.ts`, both pilots.

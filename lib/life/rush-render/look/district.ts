@@ -4,6 +4,7 @@
  * the street's own materials (the stage's asphalt and slabs, its plaster, its facade grain and its windows): the look
  * is the engine's, only the layout is the city's. Lamps along every pavement. Buildings on a room's lot give way.
  */
+import {openBottle} from './openBottle'
 import {still} from './painted'
 import {headFont} from '../../type'
 import {bicycleGeometry} from './scooter'
@@ -2020,7 +2021,7 @@ function dressSeats(x: DistrictCtx, G: THREE.Group, seats: StreetSeats) {
   // the grown-ups' own things on Dad's table (rule life-tarantino-law): two SUNNYs and a pack of MAVRO,
   // on the free side of the board. A child's day has them in the picture and never in his hands
   for (const q of laid) if (q.board) { const ry = (q.ry ?? 0) + Math.PI / 2, c = Math.cos(ry), s = Math.sin(ry), on = (id: 'sunny-bottle' | 'mavro-pack', u: number, v: number, turn: number) =>
-    THINGS.tops.push(placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn}, keep))
+    THINGS.tops.push(placeProp(G, productProp(id), {x: q.x + u * c + v * s, y: 0.735, z: q.z - u * s + v * c, turn: ry + turn, ...(id === 'sunny-bottle' ? {ready: (g: THREE.Object3D) => openBottle(g, keep)} : {})}, keep))
     on('sunny-bottle', -0.3, 0.28, 0.4); /* (never on the line between the two who sit: it stood before the boy’s face as he was promised the ground, 30.12.2026) */ on('sunny-bottle', 0.24, 0.27, -0.7); on('mavro-pack', 0.3, -0.24, 0.5) }
   batch(G, keep, new THREE.CylinderGeometry(1, 1, 1, 6), std('#d8d4cc', {metalness: 0.4, roughness: 0.4}), poles)
   // canvas in the beach's own colours: faded red, blue and cream, never yellow

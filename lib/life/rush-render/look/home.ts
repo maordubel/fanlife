@@ -211,7 +211,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const darkM0 = keep(std('#2a2622', {roughness: 0.7}))
   for (const b of p.things) {
     if (b.id.startsWith('set-')) continue // the baked set draws its own furniture
-    if (b.id === 'armchair' || b.id === 'side-table') continue // (homeStory.ts draws them where they stand)
+    if (b.id === 'armchair' || b.id === 'side-table' || b.id.startsWith('chair-')) continue // (homeStory.ts draws them where they stand; a chair is drawn with its table)
     const m = furn(b.id, b.id === 'bed' || b.id === 'table' ? kit.wood : (WOOD[b.id] ?? kit.wood))
     if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
       const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05

@@ -82,7 +82,7 @@ export const ENTRY_WORDS: Record<string, string> = {
   'story.entry.bridge.arms-up': 'A shirt in the kiosk window, no bigger than your hand.',
   'story.entry.bridge.f19-shelf': 'Your shelf at home, one season next to the other. One gap.',
   'story.entry.bridge.the-armchair': 'Dad has bought a bigger television. He says it’s for the news.',
-  'story.entry.bridge.their-first': 'Very small shoes by the door. On the wrong feet, and in a hurry.',
+  'story.entry.bridge.their-first': 'Very small shoes at your father’s door. On the wrong feet, and in a hurry.',
   'story.entry.bridge.f20-picture': '{mate} has bought a camera with a timer. Nobody trusts the timer.',
   'story.entry.bridge.dads-last-away': 'Dad on the stairs with a flask and two cups. He has been ready since six.',
   'story.entry.bridge.f21-place': 'A new bus stop up the road. The old one left a clean square on the pavement.',

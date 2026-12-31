@@ -10,7 +10,11 @@ import {atHome, isFamily} from '@/lib/life/hood/family-turns'
 import {filmSees, nobodyElse, saysHour, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {openLook} from '@/lib/life/hood/opening'
-import {homePlan, radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
+import {GIRTH, homePlan, radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
+import {free as dogMay, newPets, petsStep} from '@/lib/life/hood/petMind'
+import {openBottle} from '@/lib/life/rush-render/look/openBottle'
+import {stroke} from '@/lib/life/rush-render/look/peeling'
+import * as THREE from 'three'
 import {startHood} from '@/lib/life/hood/run'
 import {MISSIONS} from '@/lib/life/hood/story/director'
 import {TURN_FILMS, TURN_HOME, turnRoom, type StreetTurnId} from '@/lib/life/hood/turns'
@@ -110,5 +114,31 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     const p = homePlan({x: -20, z: 40}, 18), xh = p.rooms.living.x1, chair = p.things.find(t => t.id === 'armchair')!
     for (const b of p.things.filter(t => !t.id.startsWith('wall'))) expect(b.x0 < xh - 1.1 && b.x1 > xh - 2.3 && b.z1 > p.door.z - 5.2 && b.z0 < p.door.z - 0.9, b.id).toBe(false)
     expect(roomToStand(p, (chair.x0 + chair.x1) / 2, (chair.z0 + chair.z1) / 2)).toBe(false); expect(roomToStand(p, xh - 1.7, p.door.z - 2.2)).toBe(true); expect(roomToStand(p, xh - 0.3, p.door.z)).toBe(true)
+  })
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: a body never stands in a wall of the flat, so through his eyes there is a wall (owner, 31.12.2026)`, () => {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), R = L.hood!.home!.rooms
+    const near = (x: number, z: number) => openGround(L, x, z)
+    for (let x = R.living.x0; x < R.living.x1 - GIRTH; x += 0.2) { expect(near(x, R.kitchen.z1 - 0.1), `back ${x}`).toBe(false); expect(near(x, R.room.z0 + 0.1), `room ${x}`).toBe(false) }
+    for (let z = R.room.z0; z < R.kitchen.z1; z += 0.2) expect(near(R.living.x0 + 0.1, z), `side ${z}`).toBe(false)
+    for (let z = R.kitchen.z0; z < R.kitchen.z1; z += 0.2) expect(near(R.kitchen.x1 - 0.1, z), `kitchen ${z}`).toBe(false)
+    // and every doorway is still a way
+    const Z = L.hood!.home!.door.z; for (let x = R.hall.x0 - 0.5; x < R.hall.x1 + 0.4; x += 0.05) expect(near(x, Z), `hall ${x}`).toBe(true)
+    for (let z = R.room.z1 - 0.6; z < R.room.z1 + 0.6; z += 0.05) expect(near(R.room.x1 - 1.7, z), `his door ${z}`).toBe(true)
+  })
+  it('the chairs are where they are drawn, and the dog goes round them', () => {
+    const p = homePlan({x: -20, z: 40}, 18), chairs = p.things.filter(t => t.id.startsWith('chair-')); expect(chairs).toHaveLength(6)
+    expect(readFileSync('lib/life/rush-render/look/home.ts', 'utf8')).toContain("b.id.startsWith('chair-')) continue")
+    let s = newPets(p); const by = [{x: p.rooms.kitchen.x0 + 4.4, z: p.rooms.kitchen.z0 + 1.4}, {x: p.rooms.kitchen.x0 + 2, z: p.rooms.kitchen.z0 + 2.9}, {x: p.rooms.living.x0 + 4.8, z: p.door.z}]
+    for (let t = 0; t < 120; t += 0.05) { s = petsStep(s, p, {...by[Math.floor(t / 40)]!, view: t}, 0.05); if (s.dog.mode !== 'lie') for (const c of chairs) expect(s.dog.x > c.x0 && s.dog.x < c.x1 && s.dog.z > c.z0 && s.dog.z < c.z1, `${c.id} at ${t.toFixed(1)}`).toBe(false) }
+    expect(dogMay(p, {x: (chairs[3]!.x0 + chairs[3]!.x1) / 2, z: (chairs[3]!.z0 + chairs[3]!.z1) / 2})).toBe(false)
+  })
+  it('a bottle on a table is open, its cap beside it; and what she peels is in her hands', () => {
+    const g = new THREE.CylinderGeometry(0.03, 0.03, 0.2325, 12, 12).translate(0, 0.11625, 0), m = new THREE.Mesh(g, new THREE.MeshStandardMaterial()), root = new THREE.Group(); root.add(m); openBottle(root, x => x)
+    const P = m.geometry.getAttribute('position'); let top = 0, beside = 0; for (let i = 0; i < P.count; i++) { if (P.getX(i) < 0.031) top = Math.max(top, P.getY(i)); else beside = Math.max(beside, P.getY(i)) }
+    expect(top).toBeLessThan(0.2151); expect(beside).toBeGreaterThan(0); expect(beside).toBeLessThan(0.03)
+    let was = stroke(0).k; for (let t = 0; t < 6; t += 1 / 30) { const k = stroke(t).k; expect(Math.abs(k - was)).toBeLessThan(0.08); was = k }
+  })
+  it('a look that lost its glass to a talk is given back to the next finger', () => {
+    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(src).toContain('steerFrame(lookHeld() ? null'); expect(src).toContain('{ if (lookHeld()) return; lookPtr.current =')
   })
 })

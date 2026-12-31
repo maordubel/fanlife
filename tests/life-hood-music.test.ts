@@ -1,5 +1,8 @@
+import {existsSync, readFileSync} from 'node:fs'
+import {appleEngine} from '@/components/clubs/life/sound'
+import {MUSIC_STEPS} from '@/lib/life/hood/save'
 import {describe, expect, it} from 'vitest'
-import {direct, left, moodOf, musicMoment, musicPlace, pick, resumeAt, MUSIC_BUS, MUSIC_TRACKS, RESUME_S, type MusicIn} from '@/lib/life/hood/music'
+import {direct, left, moodOf, musicMoment, musicPlace, pick, resumeAt, MUSIC_BUS, musicGain, MUSIC_TRACKS, RESUME_S, type MusicIn} from '@/lib/life/hood/music'
 import {SFX, sfx, setSfxSink} from '@/lib/life/hood/sfx'
 
 const base: MusicIn = {place: 'street', town: 'tlv', clock: 11 * 60, dayIx: 2, matchday: false, mood: null, talking: false, film: false, crowd: 0, covered: false, volume: 1, quiet: false}
@@ -103,7 +106,16 @@ describe('LIFE sfx', () => {
 
   it('the score stays under the street (owner, 23.12.2026: the soundtrack is too strong)', () => {
     // a track is filed at about -20 LUFS, the street's day air sits at about -30: at the setting's own 0.8 the score is well below it
-    const lufs = -20 + 20 * Math.log10(MUSIC_BUS * 0.8)
+    const lufs = -20 + 20 * Math.log10(MUSIC_BUS * musicGain(MUSIC_STEPS.full))
     expect(lufs).toBeLessThan(-36); expect(lufs).toBeGreaterThan(-44)
+  })
+  it('low is plainly lower than full, none is none, and the step is heard as it is pressed (owner, 31.12.2026)', () => {
+    expect(20 * Math.log10(musicGain(MUSIC_STEPS.low) / musicGain(MUSIC_STEPS.full))).toBeLessThan(-8); expect(musicGain(MUSIC_STEPS.off)).toBe(0); expect(musicGain(MUSIC_STEPS.full)).toBeCloseTo(1)
+    expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toContain('soundRef.current?.musicVolume(settings.music) }, [settings.music])')
+  })
+  it('an iPhone is never given the file it plays past the volume', () => {
+    expect(appleEngine({userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', vendor: 'Apple Computer, Inc.'})).toBe(true); expect(appleEngine({userAgent: 'Mozilla/5.0 (Macintosh)', platform: 'MacIntel', maxTouchPoints: 5, vendor: ''})).toBe(true)
+    expect(appleEngine({userAgent: 'Mozilla/5.0 (Linux; Android 16) Chrome/140', vendor: 'Google Inc.'})).toBe(false)
+    for (const t of MUSIC_TRACKS) expect(existsSync(`public/life/music/${t}.m4a`), t).toBe(true)
   })
 })

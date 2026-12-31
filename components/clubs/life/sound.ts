@@ -8,7 +8,7 @@
  * the crowd ducks the score in music.ts. Every gain moves on a ramp, sound off fades the master before the context
  * sleeps, and on iOS any later tap wakes a context the system suspended (a call, the lock screen).
  */
-import {left, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
+import {left, musicGain, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
 import {mix, rampFor, RAMP, type Bus} from '@/lib/life/hood/soundMix'
 import {setVoiceOut, voiceStop as voiceStopAll, type VoiceOut} from './voicePipe'
 import {audible, recordedOf} from '@/lib/life/hood/soundScene'
@@ -22,10 +22,14 @@ const CHIRP: Record<string, number> = {
 }
 
 
-type Deck = {/** what it is heard through (a film's palms over his ears) */ low?: BiquadFilterNode | null; /** the level a film last asked for */ want?: number; el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
+type Deck = {/** hears what comes into the graph, before any gain (`heard`) */ ear?: AnalyserNode | null; /** the track's second the ear last heard something at */ heardAt?: number; /** its level, before the player's own volume moved it */ level?: number; /** what it is heard through (a film's palms over his ears) */ low?: BiquadFilterNode | null; /** the level a film last asked for */ want?: number; el: HTMLAudioElement; gain: GainNode | null; track: MusicTrack | null; stopAt: number}
 
 /** the old surface names (HoodHost before the floors) on the five floors of soundScene.ts */
 const SURFACE: Record<string, string> = {floor: 'tile', street: 'asphalt', terrace: 'concrete'}
+
+/** Apple's own engine: every browser on an iPhone or an iPad, and Safari on a Mac */
+export const appleEngine = (n: {userAgent: string; vendor?: string; maxTouchPoints?: number; platform?: string} | undefined = typeof navigator === 'undefined' ? undefined : navigator): boolean =>
+  !!n && (/iP(hone|ad|od)/.test(n.userAgent) || (/Mac/.test(n.platform ?? n.userAgent) && (n.maxTouchPoints ?? 0) > 1) || /Apple/.test(n.vendor ?? ''))
 
 export class LifeSound implements VoiceOut {
   private ctx: AudioContext | null = null
@@ -449,7 +453,11 @@ export class LifeSound implements VoiceOut {
   private live: Deck | null = null
   private mem: MusicMemory = {}
   private missing = new Set<string>()
+  private deaf = false
   private musicExt(): 'webm' | 'm4a' {
+    // an iPhone says it plays webm, and then plays it past the graph: no gain, no filter and no bus reached it, so it stood at full
+    // whatever the settings said (owner, 31.12.2026). Apple's own engine is always given the m4a
+    if (this.deaf || appleEngine()) return 'm4a'
     try { return document.createElement('audio').canPlayType('audio/webm; codecs="opus"') ? 'webm' : 'm4a' } catch { return 'm4a' }
   }
   private noDeck = false
@@ -460,21 +468,45 @@ export class LifeSound implements VoiceOut {
     if (free) return free
     // streamed, never decoded whole: a media element through the music bus (falls back to the element's own volume)
     const el = new Audio(); el.loop = true; el.preload = 'none'; el.crossOrigin = 'anonymous'
-    let gain: GainNode | null = null, low: BiquadFilterNode | null = null
+    let gain: GainNode | null = null, low: BiquadFilterNode | null = null, ear: AnalyserNode | null = null
     try {
-      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; low = c.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 20000; src.connect(low).connect(gain).connect(this.busOf(c, 'music'))
+      const src = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0.0001; low = c.createBiquadFilter(); low.type = 'lowpass'; low.frequency.value = 20000; src.connect(low).connect(gain).connect(this.busOf(c, 'music')); ear = c.createAnalyser(); ear.fftSize = 256; src.connect(ear)
     } catch {
       // no graph for this element: only its own volume is left, and an iPhone puts that back to full a moment after it is set
       // (it even reads back as set): the score would play over everything. A story without a score is better; not asked again
       this.noDeck = true; return null
     }
-    const d: Deck = {el, gain, low, track: null, stopAt: 0}
+    const d: Deck = {el, gain, low, ear, track: null, stopAt: 0}
     el.addEventListener('error', () => { if (d.track) this.missing.add(d.track) })
     this.decks.push(d)
     return d
   }
+  /**
+   * Is what we hear what we hold? An element that plays past the graph cannot be turned down by it. When a deck runs on for
+   * three seconds and nothing of it comes into the graph, it is given the other file; if that one goes past it too, there is
+   * no score at all: a story without one is better than one nobody can turn down.
+   */
+  private heard(d: Deck) {
+    const c = this.ctx
+    if (!c || c.state !== 'running' || !d.ear || d.el.paused || !d.track || document.hidden) { d.heardAt = undefined; return }
+    const b = new Uint8Array(d.ear.fftSize); d.ear.getByteTimeDomainData(b)
+    const now = d.el.currentTime
+    if (d.heardAt === undefined || now < d.heardAt || b.some(v => Math.abs(v - 128) > 1)) { d.heardAt = now; return }
+    if (now - d.heardAt < 3) return
+    d.heardAt = undefined; d.el.pause()
+    if (this.musicExt() === 'm4a') { this.live = null; this.noDeck = true; this.decks.forEach(q => q.el.pause()); return }
+    this.deaf = true; d.el.src = `/life/music/${d.track}.m4a`; void d.el.play().catch(() => { /* the next tap */ })
+  }
+  /** the player's own volume, the moment he sets it: the game is resting behind the settings, and the director is not asked until it runs again */
+  private own = 0.8
+  musicVolume(v: number) {
+    const was = this.own; this.own = v
+    if (v <= 0) { this.music(null, 0, 0.25); return }
+    const d = this.live; if (d && was > 0 && was !== v) this.ramp(d, (d.level ?? 0) * musicGain(v) / musicGain(was), 0.25)
+  }
   private ramp(d: Deck, level: number, fade: number) {
     const c = this.ctx
+    d.level = level
     if (d.gain && c) { d.gain.gain.cancelScheduledValues(c.currentTime); d.gain.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, Math.max(0.05, fade / 3)) }
     else d.el.volume = Math.max(0, Math.min(1, level))
   }
@@ -488,8 +520,9 @@ export class LifeSound implements VoiceOut {
   music(track: MusicTrack | null, level: number, fade: number) {
     const c = this.ctx
     if (!c || !this.on) return
-    if (track && this.missing.has(track)) track = null
-    const cur = this.live
+    if (track && (this.missing.has(track) || this.own <= 0)) track = null
+    const cur = this.live; if (cur) this.heard(cur)
+    if (this.noDeck) return
     // (a film left while his palms were on his ears: the score is whole again the moment anybody else asks for it)
     if (cur?.low && this.ctx && !this.filming) cur.low.frequency.setTargetAtTime(20000, this.ctx.currentTime, 0.08)
     if (cur && cur.track === track) {
@@ -520,7 +553,8 @@ export class LifeSound implements VoiceOut {
   private filming = false
   private score(track: MusicTrack, level: number) { this.filming = true; this.music(track, level, 0.15); this.filming = false }
   filmMusic(track: MusicTrack, from: number, level: number, t: number, /** 0 is heard through two palms, 1 is all of it */ open = 1): number | null {
-    if (!this.ctx || !this.on || level <= 0.001 || this.missing.has(track)) return null
+    if (!this.ctx || !this.on || level <= 0.001 || this.own <= 0 || this.missing.has(track)) return null
+    if (this.live) this.heard(this.live)
     const fresh = this.live?.track !== track
     if (fresh) { this.mem = left(this.mem, track, performance.now() / 1000, from + t); this.score(track, level) }
     const d = this.live

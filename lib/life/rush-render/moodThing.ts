@@ -4,6 +4,7 @@
  * bottle are the product's own models (public/life/products), asked for when the hours begin to go by and not before; the small
  * parts are painted here. Everything goes into the palms and to the lips as they are posed in this frame.
  */
+import {CAP_FROM} from './look/openBottle'
 import * as THREE from 'three'
 import {oneInk} from './look/oneInk'
 import type {MoodNow} from '@/lib/life/hood/mood'
@@ -18,7 +19,7 @@ export type MoodThing = {/** the models a mood cut needs: true once they are her
 /** the packet's own sizes (scripts/life/products/build.py → mavro): the one that stands out of the first row, and how the model sits on its pivot */
 const PACK = {x: 0.0074, z: 0.0201, top: 0.083, rest: 0.068, tall: 0.0765}
 /** the bottle's: where its cap begins, and its height */
-const CAP_FROM = 0.2145, LEAH_TOP = 0.1785
+const LEAH_TOP = 0.1785
 const CIG = 0.084
 
 export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; /** a red and a blue nobody wears here go into the club's one ink (rule life-own-products 7) */ ink: string | null}): MoodThing {

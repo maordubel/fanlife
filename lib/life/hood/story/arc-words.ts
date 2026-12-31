@@ -319,7 +319,7 @@ const EN = {
   'story.m.the-armchair.aftermath': 'The remote is still in his hand when he nods off. You watch the rest with the sound down.',
   'story.s.the-armchair.neighbour': '“Bring them round after. I’ll keep the biscuits out of reach.”', 'story.s.the-armchair.dad': '“Remote’s mine. It always was. Sit down.”',
   /* their-first */
-  'story.m.their-first.title': 'Their First',
+  'story.m.their-first.title': 'Their First', 'story.m.their-first.seat': '“Sit. It’s still your chair.”',
   'story.m.their-first.offer': '“Take the little one. Their first. And I’m coming, I’m not missing this.”',
   'story.m.their-first.again': '“Their first. Don’t make it a test.”', 'story.m.their-first.done': '“They’ll remember the shoulders. Not the match. The shoulders.”',
   'story.m.their-first.a.shoulders': 'On your shoulders, with Dad beside you', 'story.m.their-first.a.early-for-the-song': 'Early, so they learn the song', 'story.m.their-first.a.the-short-cut': 'The old short cut past the pitch',
@@ -347,7 +347,7 @@ const EN = {
   'story.m.their-saturday.aftermath': 'Mud to the knees. They don’t ask how your match ended. It takes you till dinner to remember you had one.', 'story.m.their-saturday.aftermath.radio': 'Mud to the knees. They don’t ask how your match ended. For once you don’t say.',
   'story.s.their-saturday.dad': '“I’ll go. I’ll stand in the cold for them. I did it for you.”', 'story.s.their-saturday.after': '“Same time next week. Bring the loud voice. Actually, don’t.”',
   /* the-empty-seat */
-  'story.m.the-empty-seat.title': 'The Empty Seat',
+  'story.m.the-empty-seat.title': 'The Empty Seat', 'story.m.the-empty-seat.seat': '“Sit with me a minute. You won’t be late.”',
   'story.m.the-empty-seat.offer': '“The steps have beaten me. I’ll listen from my chair. My seat is yours to fill, or to leave.”',
   'story.m.the-empty-seat.again': '“The seat. Who sits there today?”', 'story.m.the-empty-seat.done': '“You went for both of us. Now tell me.”',
   'story.m.the-empty-seat.a.leave-it-empty': 'Leave his seat empty', 'story.m.the-empty-seat.a.the-little-one': 'The little one sits there now', 'story.m.the-empty-seat.a.his-scarf': 'Take his scarf off the hook',

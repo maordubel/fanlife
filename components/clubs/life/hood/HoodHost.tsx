@@ -164,7 +164,7 @@ import {clockAfter, clockLabel, dayPart, FIRST_CLOCK, missionStart, wrapDay} fro
 import {GATES_FILL, groundFull, lastWhistle} from '@/lib/life/hood/groundDay'
 import {crewsNow} from '@/lib/life/hood/crews'
 import {cityAir, greenAt, roomKind, soundScene} from '@/lib/life/hood/soundScene'
-import {direct, moodOf, musicMoment, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
+import {direct, moodOf, musicGain, musicMoment, musicPlace, type MusicPlace} from '@/lib/life/hood/music'
 import {setSfxSink} from '@/lib/life/hood/sfx'
 import {townOfClub} from '@/lib/life/hood/bills'
 import {streetLine, type StreetWho} from '@/lib/life/hood/streetTalk'
@@ -215,7 +215,7 @@ import {DAY_HOLD, DAY_SEEN, daySeen, heldClock, NOON_HOLD, turnFor, turnTo, turn
 import {AFTER_YES, ROAD} from '@/lib/life/hood/story/hours'
 import {openSkyDue, openSkyFlag, twoFacesDue, twoFacesFlag} from '@/lib/life/hood/kept-shots'
 import {cutInto, dayCutPlace, DAY_CUT_SAYS, isDayCut, type DayCutId} from '@/lib/life/hood/day-cuts'
-import {AT_THE_TABLE, CALLED_OUT, chairKept, dayGoesOn, FIRST_DAY, folkNow, nextOfFirstDay, othersMeet, THE_PROMISE, toTheChair} from '@/lib/life/hood/story/first-day'
+import {AT_THE_TABLE, CALLED_OUT, chairKept, dadsScarf, dayGoesOn, FIRST_DAY, folkNow, nextOfFirstDay, othersMeet, tableLine, tableTalk, tableToday, toTheChair} from '@/lib/life/hood/story/first-day'
 import {isMood, moodDue, moodCutSeen, moodRoom, MOOD_DAY, WON_DAY, type MoodFilmId} from '@/lib/life/hood/mood'
 import {filmAbsent, filmSees, nobodyElse, turnHeld, BRIDGE_MAX, AGE_FILM, MATCH_FILMS, REST_WHISTLE, filmShots, bridgeLive, turnFilm, askYear, isDayTurn, isLater, BRIDGE_GAP, BRIDGE_NEXT, bridgeKept, bridgeNote, bridgeDue, bridgeHolds, bridgeYears, filmEnds, bridgeForAge, bridgeForDay, isMorningBridge, bridgeTitle, saysHour, bridgesAlive, dayIndex, filmAfter, filmCues, filmFrame, filmLength, filmLive, filmNightOf, filmWay, filmHasScore, filmSeen, filmWaiting, filmScoreAt, filmWith, isBridge, paperOfFilm, walkHomeOf, yearFilm, yearSeen, type BridgeAsk, type BridgeId, type FilmFrame, type FilmId, type FilmWorld} from '@/lib/life/hood/film'
 import {FILMS, type Film as FilmPlan, type FilmCam} from '@/lib/life/hood/film'
@@ -401,7 +401,9 @@ const stageLost = (c: HTMLCanvasElement): boolean => { try { return !!c.getConte
 export function HoodHost({club, build = null, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
-  const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
+  const lookPtr = useRef<{id: number; x: number; y: number; el?: HTMLElement}>({id: -1, x: 0, y: 0})
+  /** a thumb is on the look now: one whose glass was taken from under it is not (a talk opened over the drag, and nobody was told it had ended) */
+  const lookHeld = (): boolean => { const l = lookPtr.current; return l.id !== -1 && !!l.el?.isConnected && l.el.hasPointerCapture?.(l.id) !== false }
   const [canRestore,setCanRestore]=useState(false)
   const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && (club.id==='hapoel-tel-aviv' || club.id==='panathinaikos')
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
@@ -697,13 +699,15 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   soundOn.current = settings.sound; voicesOnRef.current = settings.voices !== false; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
-    { const s = takeSound(); if (s) { if (soundOn.current) soundRef.current = s; else s.close() } }
-    const wake = () => { if (!soundOn.current) return; if (!soundRef.current) soundRef.current = new LifeSound(); soundRef.current.wake() }
+    { const s = takeSound(); if (s) { if (soundOn.current) { soundRef.current = s; s.musicVolume(musicVol.current) } else s.close() } }
+    const wake = () => { if (!soundOn.current) return; if (!soundRef.current) { soundRef.current = new LifeSound(); soundRef.current.musicVolume(musicVol.current) } soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
     // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
     setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
     return () => { setSfxSink(null); window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake); soundRef.current?.close(); soundRef.current = null }
   }, [])
+  // (heard as he presses it: the game rests behind the settings, and nothing else would tell the score until he is back)
+  useEffect(() => { soundRef.current?.musicVolume(settings.music) }, [settings.music])
   // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
   const [gpuDown, setGpuDown] = useState(false)
   const builtOnce = useRef(false), [rebuilding, setRebuilding] = useState(false)
@@ -1059,7 +1063,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const canSit = useCallback((): boolean => { const run = runRef.current, seat = level.hood?.people.find(q => q.id === 'dad')?.seat, ps = playRef.current
     return !!run && !!seat && !ps.plan && chairKept(ps.state, ps.plan) && comesRef.current?.who !== 'dad' && hears(seat) }, [level, hears])
   /** is it the ticket that his father has for him next (before a great night the paper comes first, and he brings that over himself) */
-  const tellsOf = useRef<{of: unknown; yes: boolean} | null>(null), atChair = useCallback((pl: StoryPlay): boolean => { if (tellsOf.current?.of !== pl.state) tellsOf.current = {of: pl.state, yes: !!toTheChair(storyTalk(pl, 'dad', undefined, THE_PROMISE.id))}; return tellsOf.current.yes }, [])
+  const tellsOf = useRef<{of: unknown; yes: boolean} | null>(null), atChair = useCallback((pl: StoryPlay): boolean => { if (tellsOf.current?.of !== pl.state) { const p = tableToday(pl.state); tellsOf.current = {of: pl.state, yes: !!p && !!toTheChair(storyTalk(pl, 'dad', undefined, p.id))} }; return tellsOf.current.yes }, [])
   /** the talk as it is had there, or as it was */
   const seated = useCallback((t: TalkScript): TalkScript => { const s = t.who === 'dad' && canSit() ? toTheChair(t) : null; if (s) { atTable.current = true; offTable.current = 0 } return s ?? t }, [canSit])
   /** who has already been spoken with in this chapter: nobody calls him over to say what they have just settled */
@@ -1662,7 +1666,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (!room) { then(false); return }
     setPacketCard(card); setFilmTitle(null); run.sim.vx = 0; run.sim.vz = 0
     const won: Won = {thing: null, up: false, mood: 'warm', pals: 0, first: '', line: '', tall: heroBody(playRef.current.state.age).height, v: 0}
-    filmRef.current = {id: 'got-packet', t: 0, world: {won, hero: here, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: playRef.current.state.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues('got-packet'), frame: null}
+    filmRef.current = {id: 'got-packet', t: 0, world: {/* (from behind him to low over it is a cut: on its way round the lens went through the kiosk's counter, 31.12.2026) */ cutTo: true, won, hero: here, who: room.at, toward: room.toward, tall: window.innerWidth < window.innerHeight * 0.8, small: playRef.current.state.age < 12, still: reducedRef.current}, shot: -1, cues: reducedRef.current ? [] : filmCues('got-packet'), frame: null}
     leadRead.current = 0; afterFilm.current = () => then(true); startFilm()
   }, [level, startFilm])
   /** what came to him for the first time is shown once in its own place, when the street is quiet (guide-first.ts) */
@@ -1750,7 +1754,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
    */
   /** the pavement outside the door he lives behind, and a point up his street from it */
   const doorstep = (): {x: number; z: number; to: {x: number; z: number}} | null => {
-    const hv = homeVenue(playRef.current.state.flags), vp = hv ? level.hood?.venues?.[hv] : null, hm = level.hood?.home
+    // (a morning that is said at his father's table begins in his father's street, wherever he lives by then: out of his own flat the table was across the town and his father came all the way to him, 31.12.2026)
+    const hv = !playRef.current.plan && tableTalk(sceneAhead().fm?.id) ? null : homeVenue(playRef.current.state.flags), vp = hv ? level.hood?.venues?.[hv] : null, hm = level.hood?.home
     const byDad = !vp && hm ? stepSpot({door: hm.door, giver: level.hood?.people.find(q => q.id === 'dad') ?? {x: hm.door.x, z: hm.door.z - 6}, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hm, x, z) !== null}) : null
     const at = vp ? (level.hood?.city ? doorReturn(level, {door: vp.door, face: {x: 0, z: -vp.dir}}) : {x: vp.door.x, z: vp.door.z - vp.dir * 1.4})
       : byDad
@@ -2029,6 +2034,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         if (L) { L.sent = L.tl.events.length; L.filmed = true }
         const afterGoal = () => { cards(); if (L && tail.length) sayLive(L, tail, 'seen', 900) }
         const goal = first && L ? () => { goalScore.current = scoreOf(L, first); goalLine.current = lineOf(L, first, 'seen'); setPlay({...playRef.current, state: {...playRef.current.state, flags: {...playRef.current.state.flags, ...(playRef.current.state.flags[goalFlag(id)] ? {} : {[goalFlag(id)]: 'seen'})}}}); playFilm('the-goal', () => { afterGoal(); sayLive(L, [first], 'seen') }, id) } : afterGoal
+        // (the last word was said at home: he is out of the ground, and no whistle of it is heard after that; its films were his at the barrier, or never. The opening whistle stood after "not the match, the shoulders", seen from inside a wall, 31.12.2026)
+        const st1 = level.hood?.stand; if (st1 && !inStand(st1, run.sim.x, run.sim.z) && !atBarrier(st1, run.sim.x, run.sim.z) && !inTunnel(st1, run.sim.x, run.sim.z)) { cards(); if (L && rest.length) sayLive(L, rest, 'seen', 900); return }
         // (kick-off is played once: if reaching the barrier has just played it, the goal is next)
         if (heard || run.sim.t - kicked.current < 40) goal(); else { kicked.current = run.sim.t; playFilm('kick-off', goal, id) }
         return
@@ -2263,14 +2270,16 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     window.setTimeout(persist, 0)
     afterward()
   }, [go, persist, afterward, showBanner, w, playBridge, nights, openWorker, club.id, setPlay])
+  const promised = useRef(new Set<string>())
   const onGo = useCallback(() => { if (!talk) return; const s = advance(talk.script, talk.id)
     // the small thing he does himself at the last line: the picture of it is there before he is asked (moment-rows.ts)
     const n = s.node, mo = n?.choices?.length ? momentReply(n.choices[0]!.effect) : null, mm = mo ? missionById(n!.choices![0]!.effect!.split(':')[2]!) : null
     if (n && mm && filmCan()) { const script = talk.script; setTalk(null)
       seeTurn(mm, seen => { if (seen) turnOpen.current = true; setTalk({script: seen ? {...script, nodes: {...script.nodes, [n.id]: {...n, told: true}}} : script, id: n.id}); go({t: 'talk'}) }, momentFilm(mm.id)); return }
     // (called to the chair: what comes out of his father's pocket is looked at before a word is said of it)
-    const kept = n && atTable.current && n.line.startsWith(THE_PROMISE.offer) && filmCan() ? missionById(THE_PROMISE.id) : null
-    if (n && kept) { const script = talk.script; setTalk(null); seeTurn(kept, () => { turnStays.current = null; atTable.current = true; offTable.current = 0; setTalk({script, id: n.id}); go({t: 'talk'}) }, THE_PROMISE.film); return }
+    // (once: he said "not now", was called again nine seconds later, and the same picture played before the same question, 31.12.2026)
+    const told = n && atTable.current ? tableLine(n.line) : null, kept = told && !promised.current.has(told.id) && filmCan() ? missionById(told.id) : null
+    if (n && told && kept) { const script = talk.script; setTalk(null); seeTurn(kept, seen => { if (seen) promised.current.add(told.id); turnStays.current = null; atTable.current = true; offTable.current = 0; setTalk({script, id: n.id}); go({t: 'talk'}) }, told.film); return }
     if (n) setTalk({...talk, id: n.id}); else endTalk() }, [talk, endTalk, seeTurn, go])
   const handledTalk=useRef<typeof talk>(null)
   const onChoose = useCallback((i: number) => {
@@ -2419,7 +2428,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const gid = nextMissions(p.state)[0]?.mission.giver ?? 'dad', gv = level.hood?.people.find(q => q.id === gid) ?? level.hood?.people.find(q => q.id === 'dad')
       if (hp && r && wokeRef.current && gv) { const st = openSpot(club.id, (x, z) => openGround(level, x, z)) ?? stepSpot({door: hp.door, giver: gv, ok: (x, z) => openGround(level, x, z), inside: (x, z) => roomAt(hp, x, z) !== null}); r.sim.x = st.x; r.sim.z = st.z; r.sim.heading = st.heading; r.sim.vx = 0; r.sim.vz = 0 } }
     // a later chapter after he has moved out opens on the pavement outside his own flat, not his parents' door (rooms bible)
-    { const hv = chapterAt ? homeVenue(p.state.flags) : null, vp = hv ? level.hood?.venues?.[hv] : null, r = runRef.current
+    { const hv = chapterAt && !tableTalk(chapterAt) ? homeVenue(p.state.flags) : null, vp = hv ? level.hood?.venues?.[hv] : null, r = runRef.current
       if (vp && r) { const out = level.hood?.city ? doorReturn(level, {door: vp.door, face: {x: 0, z: -vp.dir}}) : {x: vp.door.x, z: vp.door.z - vp.dir * 1.4}; if (openGround(level, out.x, out.z)) { r.sim.x = out.x; r.sim.z = out.z; r.sim.heading = Math.atan2(0, -vp.dir); r.sim.vx = 0; r.sim.vz = 0 } } }
     // ACT ONE (owner, 17.12.2026: "wire it, I will give notes while I play"): a new life opens as the film of his first
     // morning, in his own flat and his own street, and hands him the stick on the pavement outside his door (film.ts)
@@ -2995,7 +3004,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       const raw = {x: (k.KeyD || edge.has('KeyD') || (!eyes && (k.ArrowRight || edge.has('ArrowRight'))) ? 1 : 0) - (k.KeyA || edge.has('KeyA') || (!eyes && (k.ArrowLeft || edge.has('ArrowLeft'))) ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || edge.has('KeyS') || k.ArrowDown || edge.has('ArrowDown') ? 1 : 0) - (k.KeyW || edge.has('KeyW') || k.ArrowUp || edge.has('ArrowUp') ? 1 : 0) + stick.current.y + gy}
       edge.clear()
       rawRef.current = raw
-      steerRef.current = steerFrame(lookPtr.current.id !== -1 ? null : steerRef.current, raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
+      steerRef.current = steerFrame(lookHeld() ? null : steerRef.current, raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
       // (through his eyes the stick is read against the look at every step, and a step to the side is a step to the side)
       if (eyes) steerRef.current = null
       const {x, z} = eyes && !rideNow.current.on ? eyesStep(raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI) : toWorld(raw, steerRef.current?.ref ?? stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
@@ -3133,7 +3142,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
               else { const moving = Math.hypot(run.sim.vx, run.sim.vz) > 0.4 || Math.hypot(rawRef.current.x, rawRef.current.y) > 0.15 || !!goRef.current; if (!moving) turnIdle.current += STEP; else turnIdle.current = 0 // (whoever walks is never cut)
                 idleRef.current = 0; if (turnIdle.current >= (fm && nextOfFirstDay(pl.state) === fm.id ? TURN.soon / 2 : TURN.still) /* (one day, one breath between its pieces) */) { playTurnRef.current(t, inR); acc = 0; break } } }
             // his father calls him from where he sits (story/first-day.ts): the chair, and then the dead radio. Nobody gets up and walks over for it
-            const kept = !!fm && fm.id === THE_PROMISE.id && !pl.plan && !wokeRef.current && atChair(pl) && canSit(), calls = kept || (!!fm && CALLED_OUT.has(fm.id) && nextOfFirstDay(pl.state) === fm.id)
+            const kept = !!fm && !!tableTalk(fm.id) && !pl.plan && !wokeRef.current && atChair(pl) && canSit(), calls = kept || (!!fm && CALLED_OUT.has(fm.id) && nextOfFirstDay(pl.state) === fm.id)
             const seat0 = calls ? level.hood?.people.find(q => q.id === 'dad')?.seat : null
             if (calls && free && !later && maybeCome(roamRef.current) /* (a boy who is off down the street is left to it: roam.ts) */ && (!seat0 || hears(seat0)) && idleRef.current > (cameRef.current.has(fm.id) ? COMES.rest : 0.5) /* (told “not now”: he calls again) */ && !pendingDone.current) {
               idleRef.current = 0; cameRef.current.add('first'); cameRef.current.add(fm.id); const pt = wokeRef.current ? feelRef.current.pending : null; if (wokeRef.current) firstMade()
@@ -3750,7 +3759,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         else fm.t += (filmRate.current === 1 ? Math.min(real, 0.1) : real) * filmRate.current
         // cut to music: the film's seconds are the track's own, so every cut falls on its beat; with the sound off or the file late it keeps its own time
         { const sc = filmScoreAt(fm.id, fm.t); if (!sc && filmHasScore(fm.id)) soundRef.current?.music(null, 0, 0.12)
-          if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * Math.min(1, musicVol.current / 0.8), fm.t, sc.open) ?? null; if (at !== null && !fm.wait?.on && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
+          if (sc) { const at = soundRef.current?.filmMusic(sc.track, sc.from, sc.level * 0.6 * Math.min(1, musicGain(musicVol.current)), fm.t, sc.open) ?? null; if (at !== null && !fm.wait?.on && Math.abs(at - fm.t) < 1.2) fm.t += Math.max(-real * 0.5, (at - fm.t) * Math.min(1, real * 6)) } }
         while (fm.cues.length && fm.cues[0]!.at <= fm.t) { const c = fm.cues.shift()!; cue(c.cue, c.seen) }
         const fr = filmFrame(fm.id, fm.t, fm.world, fm.shot)
         fr.wait = fm.wait ??= {on: false}
@@ -3811,7 +3820,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // a scarf he lost or gave away is never put back on him: a scene with no scarf to raise raises the flag (matchday-day.ts → heldProp)
         // (under a coat nothing goes up: the scarf stays where the story put it, lentCoat.ts)
         const coat = underCoat(playRef.current.plan), raised = coat ? null : raiseNow({scene: sc, hasScarf: has, lifted: up && r.lifted, chanting: !!chantRef.current && !chantRef.current.over, fullTime: matchEnd.current === 'full-time', arrived: up && !r.lifted})
-        return {scarf: (has && wearRef.current && !coat && !chairRef.current) || raised === 'scarf', raise: !!raised, carry: feelRef.current.ch?.c.kind === 'carry', smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc && !coat ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
+        const dads = dadsScarf(ps, playRef.current.plan, level.steps, sim.step, scr === 'dialogue' ? tn?.line : null)
+        return {scarf: (has && wearRef.current && !coat && !chairRef.current) || raised === 'scarf' || dads === 'worn', ...(dads ? {dads: true} : {}), raise: !!raised, carry: feelRef.current.ch?.c.kind === 'carry', smokes: smokes(ps) && !(level.hood?.home && roomAt(level.hood.home, sim.x, sim.z)) && !(level.hood?.yard && inYard(level.hood.yard, sim.x, sim.z)) && !atPlaceRef.current, surge: surgeNow(raised), hold: raised ?? (sc && !coat ? raiseNow({scene: sc, hasScarf: has, lifted: false, chanting: false, fullTime: false, arrived: true}) : null)} })(), street: playing ? streetNow() : null, amb: playing || scr === 'dialogue' ? a : null,
         talk: tn && feel && !stay && !onPhone(tn.line) ? (c => c && Math.hypot(c.x - sim.x, c.z - sim.z) < 3.2 /* one of the cast book's people is filmed on himself, when he stands there */ ? talkView(tk!.script.who, {...tn, who: c.id as PersonId}, feel, saidNow.current, typingRef.current, STORY_WORDS[tn.line] ?? HOOD_WORDS[tn.line]) : tk!.script.cast ? null /* and nobody else with his mouth shut is filmed under his name */ : !tk!.script.narration || besideHim(tn, sim, level.hood?.people, tk!.script.beside) ? talkView(tk!.script.who, tn, feel, saidNow.current, typingRef.current, STORY_WORDS[tn.line] ?? HOOD_WORDS[tn.line]) : null)(tk!.script.cast ? level.hood?.cast?.find(q => q.id === tk!.script.cast) : null) : null}}, live ? (isCrane(scr) && scr !== 'cutscene' && scr !== 'intro' ? Math.min(0.25, real * 2) : real) : 0)
       // the stand breathes with the ball: up as an attack nears a goal, a gasp when it comes to nothing (a goal has its own roar)
       { const cr = stage.crowd(), m = crowdBeat.current
@@ -3972,7 +3982,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const onStickUp = (e: React.PointerEvent<HTMLDivElement>) => { if (e.pointerId !== stick.current.id) return; tapEnd(e); stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; setStickAt(null) }
   // the other hand turns the view (owner, 19.12.2026: walk with one thumb, look at a shop window with the other): a drag
   // across the screen turns the lens round him (a full width is a little more than half a turn) and tips it up or down
-  const onLookDown = (e: React.PointerEvent<HTMLDivElement>) => { if (lookPtr.current.id !== -1) return; lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY}; tapAt.current = {x: e.clientX, y: e.clientY, t: e.timeStamp}; (e.target as HTMLElement).setPointerCapture?.(e.pointerId) }
+  // (a talk or a film took the glass from under his thumb, and the thumb's end was never told: every drag after it was a second finger's, and he could not look around again for the rest of the day, owner, 31.12.2026)
+  const onLookDown = (e: React.PointerEvent<HTMLDivElement>) => { if (lookHeld()) return; lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY, el: e.currentTarget}; tapAt.current = {x: e.clientX, y: e.clientY, t: e.timeStamp}; (e.target as HTMLElement).setPointerCapture?.(e.pointerId) }
   const onLookMove = (e: React.PointerEvent<HTMLDivElement>) => { const L = lookPtr.current; if (e.pointerId !== L.id) return
     const dx = e.clientX - L.x, dy = e.clientY - L.y; L.x = e.clientX; L.y = e.clientY
     if (eyesLive.current) { stageRef.current?.look(-dragOf(dx, window.innerWidth), -dragOf(dy, window.innerWidth)); return }

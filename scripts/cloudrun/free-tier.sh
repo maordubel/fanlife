@@ -13,8 +13,16 @@ BASE="$R-docker.pkg.dev/$P/$REPO"
 MAX_GB="${MAX_GB:-6}"
 USAGE_MAX="${USAGE_MAX:-80}"
 
+# an answer from Google, or its own words about why not: "error: 403" alone hid that the whole project was refused (31.12.2026)
+google() {
+  local out
+  if out=$(curl -sS --fail-with-body -H "Authorization: Bearer $(gcloud auth print-access-token)" "$@"); then printf '%s' "$out"; return 0; fi
+  echo "::error title=Google refused::$(jq -r '.error | "\(.status // "") \(.message // "")"' <<<"$out" 2>/dev/null | tr '\n' ' ' || true)" >&2
+  return 22
+}
+
 repository() {
-  curl -fsS -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+  google \
     "https://artifactregistry.googleapis.com/v1/projects/$P/locations/$R/repositories/$REPO"
 }
 
@@ -83,7 +91,7 @@ sizes() {
 
 # month to date by service: <metric> → {"fanlife": 1234, ...}
 month_of() {
-  curl -fsS -G -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
+  google -G "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
     --data-urlencode "filter=metric.type=\"run.googleapis.com/$1\"" \
     --data-urlencode "interval.startTime=$(date -u +%Y-%m-01T00:00:00Z)" --data-urlencode "interval.endTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     --data-urlencode 'aggregation.alignmentPeriod=86400s' --data-urlencode 'aggregation.perSeriesAligner=ALIGN_SUM' \
@@ -93,7 +101,7 @@ month_of() {
 
 # the last 48 hours of one metric, hour by hour: {"last24": n, "before24": n, "hours": [[hour, n], ...], "by": {service: n}}
 lately() {
-  curl -fsS -G -H "Authorization: Bearer $(gcloud auth print-access-token)" "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
+  google -G "https://monitoring.googleapis.com/v3/projects/$P/timeSeries" \
     --data-urlencode "filter=metric.type=\"run.googleapis.com/$1\"" \
     --data-urlencode "interval.startTime=$(date -u -d '48 hours ago' +%Y-%m-%dT%H:00:00Z)" --data-urlencode "interval.endTime=$(date -u +%Y-%m-%dT%H:00:00Z)" \
     --data-urlencode 'aggregation.alignmentPeriod=3600s' --data-urlencode 'aggregation.perSeriesAligner=ALIGN_SUM' \

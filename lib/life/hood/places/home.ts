@@ -32,6 +32,9 @@ export const ROOMS: readonly RoomId[] = ['hall', 'living', 'kitchen', 'room']
 /** the Israeli flat's baked Blender set (scripts/life/blender/rooms/home_set.py; look/home.ts loads it for these towns) */
 export const homeSetTown = (town: string | null | undefined) => READY.home && READY.homeSet && (town === 'tlv' || town === 'hfa' || town === 'ptk')
 
+/** how near a wall the middle of a body comes, m */
+export const GIRTH = 0.26
+
 /** `walk` is the pavement's outer edge (the facade stands on it, west of the street); `door` is the level's own; `set`:
  *  the flat is the baked set, whose own furniture beyond the plan's blocks (ids `set-*`, drawn by the set only) he
  *  cannot walk through either */
@@ -69,12 +72,16 @@ export function homePlan(door: {x: number; z: number}, walk: number, set = false
     ] : [
       // Dad's armchair behind the table, turned to the television, its little table by its arm: it stood in the doorway of the boy's room, and he walked through it (owner, 30.12.2026)
       t('armchair', X1 + 2.35, X1 + 3.15, dz + 1.95, dz + 2.75, 0.95), t('side-table', X1 + 3.25, X1 + 3.69, dz + 2.23, dz + 2.67, 0.57),
+      // the chairs, where look/home.ts draws them round the two tables and at his desk: nobody told the plan, and the dog stood in the kitchen's (owner, 31.12.2026)
+      ...([['a', 3.05, -0.9], ['b', 3.75, -0.9], ['c', 3.4, 0.8], ['d', 3.8, 5], ['e', 2.85, 5.8], ['f', 1.05, -4.05]] as const).map(([id, x, z]) => t('chair-' + id, X1 + x - 0.2, X1 + x + 0.2, dz + z - 0.2, dz + z + 0.2, 0.9)),
     ]),
   ]
   return {
     wallX: X0, door, rooms, ceiling: HOME.ceiling, y: HOME.y,
     // the threshold reaches out over the pavement's edge so the street's floor and the hall's are one floor
-    floor: [{x0: X0 - 0.2, x1: X0 + 0.9, z0: dz - 0.6, z1: dz + 0.6}, rooms.hall, rooms.living, rooms.kitchen, rooms.room],
+    // (and a body has a width: he stood with his middle on the wall's own line, half of him in the wall, and through his eyes the house had no wall and the street was in the kitchen, owner, 31.12.2026)
+    floor: [{x0: X0 - 0.4, x1: X0 + 0.9, z0: dz - 0.6, z1: dz + 0.6}, {x0: xh - 0.4, x1: X0 - GIRTH, z0: dz - 1.1 + GIRTH, z1: dz + 1.1 - GIRTH},
+      ...[rooms.living, rooms.kitchen, rooms.room].map(r => ({x0: r.x0 + GIRTH, x1: r.x1 - GIRTH, z0: r === rooms.room ? r.z0 + GIRTH : r.z0, z1: r === rooms.kitchen ? r.z1 - GIRTH : r.z1}))],
     things,
     // (he stands at the table's open end: its long sides have the chairs)
     spots: {table: {x: X1 + 4.75, z: dz - 0.05}, radio: {x: X1 + 1.1, z: dz + 1.9}, bed: {x: X1 + 2.6, z: dz - 5.6}, cupboard: {x: xh - 1.25, z: dz - 5.4}},

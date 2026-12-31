@@ -64,6 +64,8 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
   // (called to the chair with the very words of that first morning)
   'story.m.the-way-in.seat': [b('dad', 'day.2', {mood: 'warm', gesture: 'nod'})],
+  'story.m.the-empty-seat.seat': [b('dad', 'give.seat.1', {mood: 'warm', gesture: 'nod'}), b('hero', 'give.seat.2', {mood: 'neutral'}), b('dad', 'give.seat.3', {mood: 'smile'})],
+  'story.m.their-first.seat': [b('dad', 'three.seat.1', {mood: 'warm', gesture: 'nod'}), b('hero', 'three.seat.2', {mood: 'laugh'})],
   'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'nod', shot: 'two'})],
   'story.s.the-way-in.dad': [b('dad', 'road.1', {mood: 'warm', gesture: 'open'}), b('hero', 'road.2', {shot: 'close'}), b('dad', 'road.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'}), b('hero', 'road.4', {}), b('dad', 'road.5', {mood: 'neutral', gesture: 'point'}), b('dad', 'road.6', {as: 'shout', mood: 'laugh', gesture: 'cheer'})],
   'story.s.the-way-in.mate': [b('mate', 'cutway.1', {as: 'whisper', mood: 'smile', gesture: 'point'}), b('hero', 'cutway.2', {}), b('mate', 'cutway.3', {as: 'shout', mood: 'laugh', gesture: 'wave'})],
