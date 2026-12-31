@@ -7,6 +7,7 @@ the words, and do not record as approved what he has only not yet refused.
 
 **v2, draft, 31.12.2026: "Overall it is all right", with one note.** The full version still waits for his yes.
 "The narration needs work: the effect you made does not suit the voice, it needs more bass, let him talk a touch faster."
+Then: "The narrator is approved."
 Lesson: George is recorded dry and close at about 0.84, chest lifted, no hall, no exciter, music far under him.
 
 **v1, 30.12.2026: refused.**

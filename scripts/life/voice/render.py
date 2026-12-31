@@ -4,10 +4,10 @@ import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
 
-# the narrator is the studio's George, in the studio's own chain (rule life-narrator-george)
-sys.path.insert(0, 'scripts/football-stories')
-from studio.audio import NARRATOR_FX
-FX = {True: NARRATOR_FX, False: 'highpass=f=70,acompressor=threshold=-18dB:ratio=2.5'}
+# the narrator is the studio's George, dry, close and deep: no echo, no exciter (rule life-narrator-george)
+NARRATOR = ('aresample=48000,highpass=f=48,asubboost=dry=1:wet=.55:boost=2:decay=.25:feedback=.3:cutoff=115:slope=.5:delay=8,bass=g=5:f=135:w=.8,equalizer=f=360:t=q:w=1.2:g=-3,'
+            'equalizer=f=2600:t=q:w=1.2:g=1.5,deesser=i=0.35:m=0.5:f=0.5:s=o,treble=g=-1.5:f=7500,acompressor=threshold=-22dB:ratio=3:attack=8:release=140:makeup=2')
+FX = {True: NARRATOR, False: 'highpass=f=70,acompressor=threshold=-18dB:ratio=2.5'}
 
 lines = json.load(sys.stdin)
 pipes = {}
