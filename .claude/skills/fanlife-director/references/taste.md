@@ -5,13 +5,15 @@ the words, and do not record as approved what he has only not yet refused.
 
 ## Trailer 04, "We're in Europe" (LIFE, Athens)
 
-**v2: waiting for his verdict.** Do not quote its numbers as approved.
+**v2, draft, 31.12.2026: "Overall it is all right", with one note.** The full version still waits for his yes.
+"The narration needs work: the effect you made does not suit the voice, it needs more bass, let him talk a touch faster."
+Lesson: George is recorded dry and close at about 0.84, chest lifted, no hall, no exciter, music far under him.
 
 **v1, 30.12.2026: refused.**
 
 | He said | The lesson |
 |---|---|
-| "The narrator is terrible." | A voice pitched down by machine sounds like a machine. George, read slowly, untouched pitch. |
+| "The narrator is terrible." | A voice pitched down by machine sounds like a machine. George, with his pitch untouched. |
 | "The first shot must be more of a HOOK." | A handsome establishing shot is not a hook. |
 | "The answer should be 'We'll find a way', and do not reveal that it is a drum." | He protects the secret more than the joke. Check cards and props too. |
 | "The introduction cards should come now." | People are named as soon as we like them, not in the middle. |
