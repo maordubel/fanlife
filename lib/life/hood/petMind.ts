@@ -35,11 +35,29 @@ export const newDog = (p: HomePlan): DogState => ({...dogBed(p), face: Math.PI /
 export const newPets = (p: HomePlan): Pets => { const c = catSpot(p); return {dog: newDog(p), ball: {...ballHome(p), y: 0.06, held: false, fly: null}, cat: {x: c.x, z: c.z, face: 0.4, mode: 'asleep', up: 1, act: 'sofa', t: 0, awake: 0}} }
 
 const inside = (p: HomePlan, x: number, z: number) => Object.values(p.rooms).some(r => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1)
-const blocked = (p: HomePlan, x: number, z: number, m = 0.2) => p.things.some(t => t.h > 0.3 && x > t.x0 - m && x < t.x1 + m && z > t.z0 - m && z < t.z1 + m)
-export const free = (p: HomePlan, q: V, m = 0.2) => inside(p, q.x, q.z) && !blocked(p, q.x, q.z, m)
+type Box = {x0: number; x1: number; z0: number; z1: number}
+/** what stands on the floor for him: the plan's things over a hand high, and the chairs drawn round its tables (look/home.ts, home_set.py), which the plan does not name */
+const SOLID = new WeakMap<HomePlan, Box[]>()
+export function solids(p: HomePlan): Box[] {
+  let all = SOLID.get(p); if (all) return all
+  all = []
+  for (const t of p.things) { if (t.h <= 0.3) continue
+    const [w, e, n, s] = t.id === 'table' ? [0, 0, 0.55, 0.55] : t.id === 'kitchen-table' ? [0, 0.52, 0.52, 0.52] : t.id === 'desk' ? [0, 0.52, 0, 0] : [0, 0, 0, 0]
+    all.push({x0: t.x0 - w!, x1: t.x1 + e!, z0: t.z0 - n!, z1: t.z1 + s!}) }
+  SOLID.set(p, all); return all
+}
+export const free = (p: HomePlan, q: V, m: number = BODY.half) => inside(p, q.x, q.z) && !solids(p).some(t => q.x > t.x0 - m && q.x < t.x1 + m && q.z > t.z0 - m && q.z < t.z1 + m)
+/** his body on the floor: half his width, and how far his head and his haunches reach from his middle (owner, 31.12.2026: "he walks into the props": he was a point) */
+export const BODY = {half: 0.2, head: 0.42, tail: 0.3, skin: 0.05} as const
+/** he fits there, facing that way: his middle, his head and his haunches are all off the furniture and inside the rooms */
+export const fits = (p: HomePlan, q: V, face: number): boolean => { const s = Math.sin(face), c = Math.cos(face)
+  return free(p, q) && free(p, {x: q.x + s * BODY.head, z: q.z + c * BODY.head}, BODY.skin) && free(p, {x: q.x - s * BODY.tail, z: q.z - c * BODY.tail}, BODY.skin) }
+/** he turns only as far as his body has room to; from a place he does not fit in at all he may turn any way out */
+const facing = (p: HomePlan, q: V, from: number, to: number): number => fits(p, q, to) || !fits(p, q, from) ? to : from
 const far = (a: V, b: V) => Math.hypot(a.x - b.x, a.z - b.z)
 /** a free spot round a point, the asked side first */
 function beside(p: HomePlan, c: V, yaw: number, r: number): V {
+  for (const k of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, Math.PI]) { const q = {x: c.x + Math.sin(yaw + k) * r, z: c.z + Math.cos(yaw + k) * r}; if (free(p, q, 0.42)) return q }
   for (const k of [0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2, Math.PI]) { const q = {x: c.x + Math.sin(yaw + k) * r, z: c.z + Math.cos(yaw + k) * r}; if (free(p, q)) return q }
   return c
 }
@@ -68,7 +86,7 @@ export const asksForBall = (s: Pets): boolean => s.dog.act === 'wait'
 
 /** his own errands, in the order he does them: never the same twice running */
 const ERRANDS: readonly DogAct[] = ['offer', 'cat', 'offer', 'watch', 'rest', 'offer', 'cat', 'rest']
-const LONG: Partial<Record<DogAct, number>> = {greet: 4, near: 15, cat: 5, watch: 7, rest: 14, offer: 14, wait: 11, fetch: 9, bring: 9, stroked: 3.2}
+const LONG: Partial<Record<DogAct, number>> = {greet: 4, near: 15, cat: 9, watch: 7, rest: 14, offer: 14, wait: 11, fetch: 9, bring: 9, stroked: 3.2}
 
 export function petsStep(s: Pets, p: HomePlan, hero: HeroAt | null, dt: number): Pets {
   const here = !!hero && inside(p, hero.x, hero.z), d0 = s.dog, home = s.cat.up > 0.5
@@ -95,7 +113,7 @@ export function petsStep(s: Pets, p: HomePlan, hero: HeroAt | null, dt: number):
     else if (d.act === 'fetch' && (d.t > 9 || d.stuck > 2.5)) go('near')
     else if (d.act === 'near' && done && gap < 2.4) { const act = ERRANDS[d.turn % ERRANDS.length]!; d = {...d, turn: d.turn + 1}
       if (act === 'offer') go('offer', {x: ball.x, z: ball.z})
-      else if (act === 'cat') go('cat', home ? {x: p.rooms.living.x0 + 1.35, z: catSpot(p).z} : beside(p, s.cat, 1.2, 0.55))
+      else if (act === 'cat') go('cat', home ? {x: p.rooms.living.x0 + 1.5, z: catSpot(p).z} : beside(p, s.cat, 1.2, 0.55))
       else if (act === 'watch') go('watch', atDoor(p))
       else go('rest', dogBed(p)) }
     else if ((d.act === 'cat' || d.act === 'watch' || d.act === 'rest' || d.act === 'offer' || d.act === 'wait') && done) { if (ball.held) ball = {...ball, held: false, y: 0.06}; go('near') }
@@ -118,7 +136,7 @@ export function petsStep(s: Pets, p: HomePlan, hero: HeroAt | null, dt: number):
     case 'near': { // he picks a place by him once, at his side as the lens sees them, and keeps it; he gets up again only when he is left behind
       if (!d.to || far(d.to, h!) > 2.3) d = {...d, to: beside(p, h!, h!.view !== undefined ? h!.view + 0.9 : Math.atan2(d.x - h!.x, d.z - h!.z), 0.95)}
       goal = d.to; pace = far(d, h!) > 2.6 ? 2.6 : 1.5; look = h; rest = 'sit'; break }
-    case 'cat': goal = d.to; pace = 0.8; look = s.cat; break
+    case 'cat': goal = d.to; pace = 1; look = s.cat; break
     case 'watch': goal = d.to; look = p.door; rest = 'sit'; break
     case 'rest': goal = d.to; pace = 0.8; rest = 'lie'; break
     case 'offer': goal = {x: ball.x, z: ball.z}; stop = 0.36; pace = 1.5; break
@@ -130,63 +148,56 @@ export function petsStep(s: Pets, p: HomePlan, hero: HeroAt | null, dt: number):
   const moved = walk(d, p, goal, stop, pace, dt)
   d = {...d, ...moved.at, ph: d.ph + (moved.v > 0 ? dt * (moved.v / 0.9) : dt * 0.3), stuck: goal && !moved.there && moved.v < 0.05 ? d.stuck + dt : 0}
   d.mode = moved.v > 0 ? 'trot' : moved.there || !goal || d.stuck > 0.4 ? rest : d.mode === 'trot' ? 'stand' : d.mode
-  if (moved.v === 0 && look && d.mode !== 'lie') d.face = turn(d.face, Math.atan2(look.x - d.x, look.z - d.z), dt * 6)
+  if (moved.v === 0 && look && d.mode !== 'lie') d.face = facing(p, d, d.face, turn(d.face, Math.atan2(look.x - d.x, look.z - d.z), dt * 6))
   if (ball.held) ball = {...ball, x: d.x + Math.sin(d.face) * 0.36, z: d.z + Math.cos(d.face) * 0.36, y: 0.4}
 
   return {dog: d, ball, cat: catStep(s.cat, p, h, {nosy: d.act === 'cat' && d.mode !== 'trot' && far(d, s.cat) < 1.1, ball: !!ball.fly}, dt)}
 }
 
 const turn = (a: number, b: number, k: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k)
-/* his way through the house: the floor in small squares, spread out from where he is going, so a table with its chairs round it
- * is walked round and never a dead end (31.12.2026: when the chairs became solid he stood behind one and never came to the door) */
-const SQ = 0.15
-type Floor = {x0: number; z0: number; w: number; h: number; ok: Uint8Array; ways: Map<number, Int16Array>}
-const floors = new WeakMap<HomePlan, Floor>()
-function floorOf(p: HomePlan): Floor {
-  const had = floors.get(p); if (had) return had
-  const r = Object.values(p.rooms), x0 = Math.min(...r.map(q => q.x0)), z0 = Math.min(...r.map(q => q.z0))
-  const w = Math.ceil((Math.max(...r.map(q => q.x1)) - x0) / SQ), h = Math.ceil((Math.max(...r.map(q => q.z1)) - z0) / SQ), ok = new Uint8Array(w * h)
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) ok[j * w + i] = free(p, {x: x0 + (i + 0.5) * SQ, z: z0 + (j + 0.5) * SQ}) ? 1 : 0
-  const f: Floor = {x0, z0, w, h, ok, ways: new Map()}; floors.set(p, f); return f
+const CELL = 0.25
+type Field = {x0: number; z0: number; nx: number; nz: number; d: Float32Array}
+/** how far every spot of the flat is from a goal on foot, round the furniture; the last few goals are remembered */
+const FIELDS = new WeakMap<HomePlan, Map<string, Field>>()
+function field(p: HomePlan, goal: V): Field {
+  const R = Object.values(p.rooms), x0 = Math.min(...R.map(r => r.x0)), z0 = Math.min(...R.map(r => r.z0)), nx = Math.ceil((Math.max(...R.map(r => r.x1)) - x0) / CELL), nz = Math.ceil((Math.max(...R.map(r => r.z1)) - z0) / CELL)
+  const gi = Math.min(nx - 1, Math.max(0, Math.floor((goal.x - x0) / CELL))), gk = Math.min(nz - 1, Math.max(0, Math.floor((goal.z - z0) / CELL))), key = `${gi},${gk}`
+  const all = FIELDS.get(p) ?? new Map<string, Field>(); FIELDS.set(p, all)
+  const had = all.get(key); if (had) return had
+  const open = Uint8Array.from({length: nx * nz}, (_, n) => (free(p, {x: x0 + (n % nx + 0.5) * CELL, z: z0 + (Math.floor(n / nx) + 0.5) * CELL}, BODY.half + 0.06) ? 1 : 0))
+  const d = new Float32Array(nx * nz).fill(Infinity), q = [gk * nx + gi]; d[q[0]!] = 0
+  for (let h = 0; h < q.length; h++) { const n = q[h]!, i = n % nx, k = (n - i) / nx
+    for (const [di, dk] of ROUND) { const a = i + di, b = k + dk, m = b * nx + a; if (a < 0 || b < 0 || a >= nx || b >= nz || !open[m] || (di && dk && !(open[k * nx + a] && open[b * nx + i]))) continue
+      const v = d[n]! + (di && dk ? 1.4142 : 1); if (v < d[m]! - 1e-4) { d[m] = v; q.push(m) } } }
+  if (all.size > 12) all.delete(all.keys().next().value as string)
+  const f = {x0, z0, nx, nz, d}; all.set(key, f); return f
 }
-/** the open square nearest a point */
-function squareAt(f: Floor, q: V): number {
-  const ci = Math.floor((q.x - f.x0) / SQ), cj = Math.floor((q.z - f.z0) / SQ); let best = -1, bd = Infinity
-  for (let j = Math.max(0, cj - 4); j <= Math.min(f.h - 1, cj + 4); j++) for (let i = Math.max(0, ci - 4); i <= Math.min(f.w - 1, ci + 4); i++) { const d = (i - ci) ** 2 + (j - cj) ** 2; if (f.ok[j * f.w + i] && d < bd) { bd = d; best = j * f.w + i } }
-  return best
+const ROUND: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
+/** the next point on his way: the goal itself when nothing stands between, else a few steps down the field */
+function next(p: HomePlan, s: V, goal: V): V {
+  const n = Math.ceil(far(s, goal) / 0.12); let clear = true
+  for (let i = 1; i < n && clear; i++) clear = free(p, {x: s.x + (goal.x - s.x) * i / n, z: s.z + (goal.z - s.z) * i / n})
+  if (clear) return goal
+  const f = field(p, goal); let i = Math.min(f.nx - 1, Math.max(0, Math.floor((s.x - f.x0) / CELL))), k = Math.min(f.nz - 1, Math.max(0, Math.floor((s.z - f.z0) / CELL)))
+  for (let hop = 0; hop < 2; hop++) { let bi = i, bk = k, bd = f.d[k * f.nx + i]!
+    for (const [di, dk] of ROUND) { const a = i + di, b = k + dk; if (a < 0 || b < 0 || a >= f.nx || b >= f.nz) continue; const v = f.d[b * f.nx + a]!; if (v < bd) { bd = v; bi = a; bk = b } }
+    i = bi; k = bk }
+  return {x: f.x0 + (i + 0.5) * CELL, z: f.z0 + (k + 0.5) * CELL}
 }
-function wayTo(f: Floor, to: number): Int16Array {
-  const had = f.ways.get(to); if (had) return had
-  const d = new Int16Array(f.w * f.h).fill(-1), q = [to]; d[to] = 0
-  for (let n = 0; n < q.length; n++) { const c = q[n]!, i = c % f.w; for (const k of [i > 0 ? c - 1 : -1, i < f.w - 1 ? c + 1 : -1, c - f.w, c + f.w]) if (k >= 0 && k < d.length && f.ok[k] && d[k]! < 0) { d[k] = d[c]! + 1; q.push(k) } }
-  if (f.ways.size > 5) f.ways.clear()
-  f.ways.set(to, d); return d
-}
-const clear = (p: HomePlan, a: V, b: V) => { const n = Math.ceil(far(a, b) / 0.08); for (let i = 1; i <= n; i++) if (!free(p, {x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n})) return false; return true }
-/** where he heads now: the place itself when nothing stands between, else the furthest corner of his way that he can see */
-function toward(p: HomePlan, s: V, goal: V): V {
-  if (clear(p, s, goal)) return goal
-  const f = floorOf(p), from = squareAt(f, s), to = squareAt(f, goal); if (from < 0 || to < 0) return goal
-  const d = wayTo(f, to); if (d[from]! <= 0) return goal
-  let c = from, out: V | null = null
-  while (d[c]! > 0) {
-    const i = c % f.w, near = [i > 0 ? c - 1 : -1, i < f.w - 1 ? c + 1 : -1, c - f.w, c + f.w]; let n = -1
-    for (const k of near) if (k >= 0 && k < d.length && d[k]! === d[c]! - 1 && (n < 0 || Math.abs(k - c) !== 1)) n = k
-    if (n < 0) break
-    c = n; const q = {x: f.x0 + (c % f.w + 0.5) * SQ, z: f.z0 + (Math.floor(c / f.w) + 0.5) * SQ}
-    if (clear(p, s, q)) out = q; else if (out) break
-  }
-  return out ?? {x: f.x0 + (from % f.w + 0.5) * SQ, z: f.z0 + (Math.floor(from / f.w) + 0.5) * SQ}
-}
-/** one step on the floor, round the furniture; along whichever axis is open when he is brushed against it */
+/** one step on the floor: toward it, or round what stands in the way on the side that is open; his whole body has to fit */
 function walk(s: V & {face: number}, p: HomePlan, goal: V | null, stop: number, pace: number, dt: number): {at: V & {face: number}; v: number; there: boolean} {
   if (!goal) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
   const dist = far(s, goal)
   if (dist <= stop + 0.03) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
-  const via = toward(p, s, goal), dx = via.x - s.x, dz = via.z - s.z, leg = Math.max(1e-4, Math.hypot(dx, dz)), v = Math.min(pace, 0.35 + dist * 1.8), step = Math.min(via === goal ? dist - stop : leg, v * dt), nx = s.x + dx / leg * step, nz = s.z + dz / leg * step
-  const at = free(p, {x: nx, z: nz}) ? {x: nx, z: nz} : free(p, {x: s.x + Math.sign(dx) * step, z: s.z}) && Math.abs(dx) > 0.05 ? {x: s.x + Math.sign(dx) * step, z: s.z} : free(p, {x: s.x, z: s.z + Math.sign(dz) * step}) && Math.abs(dz) > 0.05 ? {x: s.x, z: s.z + Math.sign(dz) * step} : {x: s.x, z: s.z}
-  const real = Math.hypot(at.x - s.x, at.z - s.z) / Math.max(dt, 1e-4)
-  return {at: {...at, face: turn(s.face, real > 0.02 ? Math.atan2(at.x - s.x, at.z - s.z) : Math.atan2(dx, dz), dt * 8)}, v: real, there: false}
+  const v = Math.min(pace, 0.35 + dist * 1.8), step = Math.min(dist - stop, v * dt), via = next(p, s, goal), to = Math.atan2(via.x - s.x, via.z - s.z), was = fits(p, s, s.face)
+  // (straight on first, then a little to either side and further round, the side he already faces before the other)
+  const lean = Math.sin(s.face - to) >= 0 ? 1 : -1
+  for (const quick of was ? [false, true] : [false]) for (const k of [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4]) { const a = to + k * lean, q = {x: s.x + Math.sin(a) * step, z: s.z + Math.cos(a) * step}, face = quick ? s.face : turn(s.face, a, dt * 8)
+    // (in a tight place he steps as he stands, sideways or back, until he has room to turn; and a place he was put in and
+    // does not fit, a film's mark or a bed by the wall, is left by its middle)
+    if (was ? fits(p, q, face) : free(p, q)) return {at: {...q, face}, v: step / Math.max(dt, 1e-4), there: false} }
+  // no room to step: he turns toward it where he stands, if he can
+  return {at: {x: s.x, z: s.z, face: facing(p, s, s.face, turn(s.face, to, dt * 8))}, v: 0, there: false}
 }
 
 /** TUL: she keeps her own hours */

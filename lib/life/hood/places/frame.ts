@@ -138,3 +138,31 @@ export function keepAim(c: V3, chest: V3, fullC: V3, fullL: V3): V3 {
   const yaw = yawOf(c, chest) + dyaw, pitch = pitchOf(c, chest) + dp
   return {x: c.x + Math.sin(yaw) * Math.cos(pitch) * 10, y: c.y + Math.sin(pitch) * 10, z: c.z + Math.cos(yaw) * Math.cos(pitch) * 10}
 }
+
+/**
+ * THE LENS STAYS IN THE FLAT (owner, 31.12.2026: "I can see through walls, I am inside the home and I see outside"). Two ways a
+ * wall was opened, both closed here: the lens stood in it or past it (his head at a wall, a step ahead of his body; the arm
+ * easing in after a turn), or the near plane reached it (0.45 m, and more where furniture is cut).
+ */
+/** a point of the flat moved off its walls by `pad`: the lens of his own eyes. Doorways stay open; outside the flat it is left alone */
+export function offWalls(p: HomePlan, at: {x: number; z: number}, him: {x: number; z: number}, pad = 0.16, walls = flatWalls(p)): {x: number; z: number} {
+  const R = Object.values(p.rooms), x0 = Math.min(...R.map(r => r.x0)), z0 = Math.min(...R.map(r => r.z0)), z1 = Math.max(...R.map(r => r.z1))
+  if (him.x > p.wallX) return {x: at.x, z: at.z}
+  let x = Math.max(x0 + pad, at.x), z = Math.min(z1 - pad, Math.max(z0 + pad, at.z))
+  for (const w of walls) { // out through the face he stands on
+    if (!(x > w.x0 - pad && x < w.x1 + pad && z > w.z0 - pad && z < w.z1 + pad)) continue
+    const alongX = w.x1 - w.x0 > w.z1 - w.z0
+    if (alongX) z = him.z >= (w.z0 + w.z1) / 2 ? w.z1 + pad : w.z0 - pad; else x = him.x >= (w.x0 + w.x1) / 2 ? w.x1 + pad : w.x0 - pad
+  }
+  return {x, z}
+}
+/** how far the near plane may stand without opening a wall: the nearest wall the picture meets, measured along the view, across its whole width */
+export function nearInFlat(p: HomePlan, c: {x: number; z: number}, dir: {x: number; z: number}, halfWidth: number, want: number, walls = flatWalls(p)): number {
+  const yaw = Math.atan2(dir.x, dir.z); let near = want
+  for (let i = -4; i <= 4; i++) { const off = (halfWidth * i) / 4, a = yaw + off, dx = Math.sin(a), dz = Math.cos(a), k = Math.cos(off)
+    for (const w of walls) {
+      const tx0 = (w.x0 - c.x) / dx, tx1 = (w.x1 - c.x) / dx, tz0 = (w.z0 - c.z) / dz, tz1 = (w.z1 - c.z) / dz
+      const tin = Math.max(Math.min(tx0, tx1), Math.min(tz0, tz1)), tout = Math.min(Math.max(tx0, tx1), Math.max(tz0, tz1))
+      if (tin > 0 && tin <= tout) near = Math.min(near, tin * k * 0.85) } }
+  return Math.max(0.05, near)
+}

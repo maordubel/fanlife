@@ -12,7 +12,6 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {openLook} from '@/lib/life/hood/opening'
 import {GIRTH, homePlan, radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
 import {free as dogMay, newPets, petsStep} from '@/lib/life/hood/petMind'
-import {openBottle} from '@/lib/life/rush-render/look/openBottle'
 import {stroke} from '@/lib/life/rush-render/look/peeling'
 import * as THREE from 'three'
 import {startHood} from '@/lib/life/hood/run'
@@ -132,13 +131,7 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     for (let t = 0; t < 120; t += 0.05) { s = petsStep(s, p, {...by[Math.floor(t / 40)]!, view: t}, 0.05); if (s.dog.mode !== 'lie') for (const c of chairs) expect(s.dog.x > c.x0 && s.dog.x < c.x1 && s.dog.z > c.z0 && s.dog.z < c.z1, `${c.id} at ${t.toFixed(1)}`).toBe(false) }
     expect(dogMay(p, {x: (chairs[3]!.x0 + chairs[3]!.x1) / 2, z: (chairs[3]!.z0 + chairs[3]!.z1) / 2})).toBe(false)
   })
-  it('a bottle on a table is open, its cap beside it; and what she peels is in her hands', () => {
-    const g = new THREE.CylinderGeometry(0.03, 0.03, 0.2325, 12, 12).translate(0, 0.11625, 0), m = new THREE.Mesh(g, new THREE.MeshStandardMaterial()), root = new THREE.Group(); root.add(m); openBottle(root, x => x)
-    const P = m.geometry.getAttribute('position'); let top = 0, beside = 0; for (let i = 0; i < P.count; i++) { if (P.getX(i) < 0.031) top = Math.max(top, P.getY(i)); else beside = Math.max(beside, P.getY(i)) }
-    expect(top).toBeLessThan(0.2151); expect(beside).toBeGreaterThan(0); expect(beside).toBeLessThan(0.03)
+  it('what she peels is in her hands', () => {
     let was = stroke(0).k; for (let t = 0; t < 6; t += 1 / 30) { const k = stroke(t).k; expect(Math.abs(k - was)).toBeLessThan(0.08); was = k }
-  })
-  it('a look that lost its glass to a talk is given back to the next finger', () => {
-    const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8'); expect(src).toContain('steerFrame(lookHeld() ? null'); expect(src).toContain('{ if (lookHeld()) return; lookPtr.current =')
   })
 })

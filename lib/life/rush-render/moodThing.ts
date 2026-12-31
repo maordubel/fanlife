@@ -4,13 +4,15 @@
  * bottle are the product's own models (public/life/products), asked for when the hours begin to go by and not before; the small
  * parts are painted here. Everything goes into the palms and to the lips as they are posed in this frame.
  */
-import {CAP_FROM} from './look/openBottle'
 import * as THREE from 'three'
 import {oneInk} from './look/oneInk'
 import type {MoodNow} from '@/lib/life/hood/mood'
 import {productProp} from '@/lib/life/products'
 import {paintedParts} from './human/print'
 import {loadProp} from './look/props'
+
+/** where a SUNNY's cap begins, over its foot (public/life/products/sunny-bottle.glb) */
+const CAP_FROM = 0.2145
 
 export type MoodGrip = (side: 'l' | 'r' | 'tr' | 'm', at: THREE.Vector3, axis: THREE.Vector3) => boolean
 export type MoodThing = {/** the models a mood cut needs: true once they are here (or are not to be had) */ ready(of: MoodNow['of']): boolean

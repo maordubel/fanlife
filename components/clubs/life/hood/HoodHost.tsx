@@ -45,7 +45,7 @@ import {QUIET as WON_QUIET, WON, WON_COUNT, wonAfter, wonFilm, wonRoom, saidOnly
 import type {PersonId, PlaceId} from '@/lib/life/hood/types'
 import {accentFor, brandAccent, hotFor, inkFor, cleanName, initialShell, isCrane, isFull, reduce, type Shell, type ShellEvent} from '@/lib/life/hood/shell'
 import {advance, choose, feelOf, nodeOf, talkScript, type TalkChoice, type TalkNode, type TalkScript} from '@/lib/life/hood/talk'
-import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, say as sayInStreet, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
+import {AIM, THREE_FLAG, ballAim, ballYours, hoodAmbient, oneBall, say as sayInStreet, stepAmbient, type AmbState} from '@/lib/life/hood/ambient'
 import {callsNow} from '@/lib/life/hood/meet'
 import {bagOf} from '@/lib/life/hood/bag'
 import {hudTarget, metresTo, ringProgress, routeTo} from '@/lib/life/hood/district'
@@ -402,9 +402,7 @@ const stageLost = (c: HTMLCanvasElement): boolean => { try { return !!c.getConte
 export function HoodHost({club, build = null, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
-  const lookPtr = useRef<{id: number; x: number; y: number; el?: HTMLElement}>({id: -1, x: 0, y: 0})
-  /** a thumb is on the look now: one whose glass was taken from under it is not (a talk opened over the drag, and nobody was told it had ended) */
-  const lookHeld = (): boolean => { const l = lookPtr.current; return l.id !== -1 && !!l.el?.isConnected && l.el.hasPointerCapture?.(l.id) !== false }
+  const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
   const [canRestore,setCanRestore]=useState(false)
   const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && (club.id==='hapoel-tel-aviv' || club.id==='panathinaikos')
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
@@ -810,7 +808,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     const to = next.screen, was = shellRef.current.screen
     if (soundOn.current && to !== was) soundRef.current?.play(to === 'pause' || to === 'map' || to === 'bag' || to === 'settings' || to === 'help' ? 'open' : to === 'story' ? 'page' : to === 'dialogue' ? 'click' : to === 'playing' && (was === 'pause' || was === 'map' || was === 'bag') ? 'close' : to === 'jobdone' ? 'reveal' : '')
     shellRef.current = next
-    if (next.screen !== 'playing') { stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; act.current = false; pgHold.current = false; keys.current = {}; pendingMove.current.clear(); stickPaint.current = false; sprintRef.current = false; setSprintOn(false); setStickAt(null) }
+    if (next.screen !== 'playing') { stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; lookPtr.current = {id: -1, x: 0, y: 0}; act.current = false; pgHold.current = false; keys.current = {}; pendingMove.current.clear(); stickPaint.current = false; sprintRef.current = false; setSprintOn(false); setStickAt(null) }
     setShell(next)
   }, [])
   /** the cloud copy, pushed behind the browser's (never waited for); a refused push keeps the life that has lived further */
@@ -3013,10 +3011,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       if (turnL !== turnR) stageRef.current?.look((turnL ? 1 : -1) * EYES.keys * STEP, 0)
       // up on the stick is away from the lens (steer.ts): the frame is taken when he pushes and held while he holds
       const edge = pendingMove.current
+      if (lookPtr.current.id !== -1) stageRef.current?.look(0, 0) // (a finger resting on the view holds it: nothing turns it back under him)
       const raw = {x: (k.KeyD || edge.has('KeyD') || (!eyes && (k.ArrowRight || edge.has('ArrowRight'))) ? 1 : 0) - (k.KeyA || edge.has('KeyA') || (!eyes && (k.ArrowLeft || edge.has('ArrowLeft'))) ? 1 : 0) + stick.current.x + gx, y: (k.KeyS || edge.has('KeyS') || k.ArrowDown || edge.has('ArrowDown') ? 1 : 0) - (k.KeyW || edge.has('KeyW') || k.ArrowUp || edge.has('ArrowUp') ? 1 : 0) + stick.current.y + gy}
       edge.clear()
       rawRef.current = raw
-      steerRef.current = steerFrame(lookHeld() ? null : steerRef.current, raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
+      steerRef.current = steerFrame(lookPtr.current.id !== -1 ? null : steerRef.current, raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
       // (through his eyes the stick is read against the look at every step, and a step to the side is a step to the side)
       if (eyes) steerRef.current = null
       const {x, z} = eyes && !rideNow.current.on ? eyesStep(raw, stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI) : toWorld(raw, steerRef.current?.ref ?? stageRef.current?.steerYaw(runRef.current?.sim.heading ?? Math.PI) ?? Math.PI)
@@ -3228,6 +3227,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
             if (at && shutSaid.current !== at) { cue('click'); showBanner('minor', w(at === INK_ROOM ? 'hood.ink.shut' : 'hood.home.shut'), w(at === INK_ROOM ? 'hood.ink.shut.sub' : 'hood.home.shut.sub', {n: String(INK_FROM)})) }
             shutSaid.current = at }
           if (cr && driving) { run.sim.x = cr.car.x; run.sim.z = cr.car.z; run.sim.heading = cr.car.heading; run.sim.vx = Math.sin(cr.car.heading) * cr.car.v; run.sim.vz = Math.cos(cr.car.heading) * cr.car.v }
+          // one ball in the street (ambient.ts → oneBall)
+          if (ambRef.current) { const am = ambRef.current, th = threshRef.current, loose = th && th !== 'due' ? thresholdBall(th, performance.now() / 1000) : null, pal = run.level.hood?.people.find(q => q.id === 'mate') ?? null
+            const own = oneBall({kids: am.ball ? {x: am.ball.homeX, z: am.ball.z0} : null, loose, friend: pal ?? {x: 1e6, z: 1e6}}); am.lost = !own.kids; am.friendRests = !own.friend }
           if (shellRef.current.screen === 'playing' && ambRef.current && !firstRef.current /* the first steps are his father's: the street lets him get there */) for (const ae of stepAmbient(ambRef.current, run.sim, input.act, STEP)) {
             // three at the wall (ambient.ts): each shot is heard, and the three are counted on the glass; his best is kept
             if (ae.k === 'notice') { const am = ambRef.current, sp = am.spots.find(x => x.id === ae.spot), ctx = streetNow()
@@ -3994,8 +3996,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const onStickUp = (e: React.PointerEvent<HTMLDivElement>) => { if (e.pointerId !== stick.current.id) return; tapEnd(e); stick.current = {id: -1, ox: 0, oy: 0, x: 0, y: 0}; setStickAt(null) }
   // the other hand turns the view (owner, 19.12.2026: walk with one thumb, look at a shop window with the other): a drag
   // across the screen turns the lens round him (a full width is a little more than half a turn) and tips it up or down
-  // (a talk or a film took the glass from under his thumb, and the thumb's end was never told: every drag after it was a second finger's, and he could not look around again for the rest of the day, owner, 31.12.2026)
-  const onLookDown = (e: React.PointerEvent<HTMLDivElement>) => { if (lookHeld()) return; lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY, el: e.currentTarget}; tapAt.current = {x: e.clientX, y: e.clientY, t: e.timeStamp}; (e.target as HTMLElement).setPointerCapture?.(e.pointerId) }
+  const onLookDown = (e: React.PointerEvent<HTMLDivElement>) => { /* (a new finger always takes it over: a talk that opened under the last one took its lifting away, and the look was dead from then on, 31.12.2026) */ lookPtr.current = {id: e.pointerId, x: e.clientX, y: e.clientY}; tapAt.current = {x: e.clientX, y: e.clientY, t: e.timeStamp}; (e.target as HTMLElement).setPointerCapture?.(e.pointerId) }
   const onLookMove = (e: React.PointerEvent<HTMLDivElement>) => { const L = lookPtr.current; if (e.pointerId !== L.id) return
     const dx = e.clientX - L.x, dy = e.clientY - L.y; L.x = e.clientX; L.y = e.clientY
     if (eyesLive.current) { stageRef.current?.look(-dragOf(dx, window.innerWidth), -dragOf(dy, window.innerWidth)); return }

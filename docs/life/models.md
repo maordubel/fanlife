@@ -204,7 +204,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `products/leah-crate` | crate, bottles, soft drink, kiosk, bench, carry, LEAH | 1978– | every club | 2272 | 111 | 0.4 · 0.2 · 0.3 | products |
 | `products/lucky-box` | shirt, box, gift, superstition, LUCKY | 1978– | every club | 12 | 10 | 0.26 · 0.34 · 0.04 | products |
 | `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, district, hallBowl +1 |
-| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl +2 |
+| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl +1 |
 | `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
@@ -267,7 +267,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/hydrant` | hydrant | any | every club | 2914 | 498 | 0.87 · 0.8 · 0.32 | **not named in code** |
 | `props/jug` | jug | any | every club | 2100 | 114 | 0.27 · 0.21 · 0.17 | partizan-belgrade, local, home |
 | `props/kettle` | kettle | any | every club | 5432 | 287 | 0.32 · 0.3 · 0.25 | panes, patch, home |
-| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | look-rows, fixtures, home +7 |
+| `props/kitchen-table` | kitchen, table | any | every club | 600 | 185 | 2.41 · 0.96 · 1.14 | look-rows, petMind, fixtures +8 |
 | `props/ladder` | ladder, painting, banner | any | every club | 2099 | 273 | 0.96 · 1.33 · 0.5 | keepArt, venueDress, hapoel-tel-aviv +7 |
 | `props/laptop` | laptop | 2003– | every club | 2701 | 248 | 0.65 · 0.54 · 0.49 | keepArt, thingWords, home +3 |
 | `props/lemon` | lemon | any | every club | 1600 | 207 | 0.07 · 0.1 · 0.07 | home |
