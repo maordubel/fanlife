@@ -76,9 +76,9 @@ describe('a computer opens like a phone does', () => {
   })
   it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
     expect(s).toMatch(/if \(picCap && warmOn && !warming && !resting\) lastLook\(\)\n\s+\{ const a = performance\.now\(\); composer\.render\(\)/)
-    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (who && (who === hero || (lastIn.get(who) ?? -9) >= looks - 1)) { lastIn.set(who, looks); sent += w;') /* (who is in the picture, never in parts: hair and eyes without a face) */
+    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (who && (who === hero || who.parent === hero || (lastIn.get(who) ?? -9) >= looks - 1)) { lastIn.set(who, looks); sent += w;') /* (who is in the picture, never in parts: hair and eyes without a face) */
     // (and who comes into it comes whole, so much a picture: a cut to another street brought 17.8 MB of people and shops in one frame, 31.12.2026)
-    expect(f).toContain('if (sent && sent + c.w > TOGETHER) { left = true; who.traverse(stepOut); continue }'); expect(f).toContain('let sent = frameSent'); expect(s).toContain('bytes: quiet ? PORTION.bytes : TOGETHER')
+    expect(f).toContain('if (c.w && sent && sent + c.w > TOGETHER) { left = true; who.traverse(stepOut); continue }'); expect(f).toContain('let sent = frameSent'); expect(s).toContain('bytes: quiet ? PORTION.bytes : TOGETHER'); expect(s).toContain('for (const o of mayWait(wait, troupe?.roots() ?? [])) stepOut(o)')
     // (and the picture that ends a laying is one as well)
     expect(s).toMatch(/i < 8 && lastLook\(\); i\+\+\) \{ stepBack\(\); await pause\(\)/)
   })

@@ -66,7 +66,7 @@ import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendA
 import {asked, CARD, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {programGate} from './look/programs'
 import {BODIES, BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
-import {coldKeeper, type Cold} from './look/cold'
+import {coldKeeper, mayWait, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {deskCard, noteSlowCard} from './look/card'
@@ -3449,7 +3449,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       for (const t of due) sendSeen(t)
     }
     const quiet = picCap && warmOn && !warming && !resting && !view.film && !view.arena
-    if (cold && warmOn && !warmBusy && !resting) { const wait = cold.frame(performance.now() / 1000, picCap && !warming ? {bytes: quiet ? PORTION.bytes : TOGETHER /* (a film too: what the lens showed right after a laying went up at once, however much it was. The night's film sent 17.8 MB so, 31.12.2026) */, of: t => (uploaded.has(t) ? 0 : stream.due(t))} : undefined); for (const o of wait) stepOut(o) }
+    if (cold && warmOn && !warmBusy && !resting) { const wait = cold.frame(performance.now() / 1000, picCap && !warming ? {bytes: quiet ? PORTION.bytes : TOGETHER /* (a film too: what the lens showed right after a laying went up at once, however much it was. The night's film sent 17.8 MB so, 31.12.2026) */, of: t => (uploaded.has(t) ? 0 : stream.due(t))} : undefined); for (const o of mayWait(wait, troupe?.roots() ?? [])) stepOut(o) }
     if (warmOn && !resting) { const now = performance.now() / 1000; if (!cold && now > planAt) { planAt = now + 1; stream.plan(now) } stream.step(now) }
     if (gate && warmOn && !warming && !resting && performance.now() >= calmTill) gate.frame()
     if (quiet) newcomers(); else { cutPeople(); if (picCap && warmOn && troupe) for (const r of troupe.roots()) if (r.visible && r.parent) admitted.add(r) }
@@ -3775,10 +3775,10 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (somebody who is in the picture already is never taken out of it in parts: his coat came in its near cut and for one picture his hair and his eyes stood in the air, 30.12.2026. His goes up first, and the walls wait)
       // (that is for who was in the last picture. When the night's film cut to another street everybody in it was new at once, and all they wore was 17.8 MB in one frame: they come whole, so many a picture, the nearest first. The gate, 31.12.2026)
       const who = bodyOf(m)
-      if (who && (who === hero || (lastIn.get(who) ?? -9) >= looks - 1)) { lastIn.set(who, looks); sent += w; for (const t of [...lookOwn]) sendSeen(t); return }
+      if (who && (who === hero || who.parent === hero || (lastIn.get(who) ?? -9) >= looks - 1)) { lastIn.set(who, looks); sent += w; for (const t of [...lookOwn]) sendSeen(t); return }
       if (who) { let c = coming.get(who); if (!c) coming.set(who, c = {w: 0, far: who.getWorldPosition(comeV).distanceToSquared(cam.position), ts: []}); c.w += w; c.ts.push(...lookOwn); return }
       owing.push({m, w, ts: [...lookOwn]}) })
-    for (const [who, c] of [...coming].sort((a, b) => a[1].far - b[1].far)) { if (sent && sent + c.w > TOGETHER) { left = true; who.traverse(stepOut); continue } sent += c.w; for (const t of c.ts) if (!onCard(t)) sendSeen(t) }
+    for (const [who, c] of [...coming].sort((a, b) => a[1].far - b[1].far)) { if (c.w && sent && sent + c.w > TOGETHER) { left = true; who.traverse(stepOut); continue } sent += c.w; for (const t of c.ts) if (!onCard(t)) sendSeen(t) }
     // (and who has nothing to bring is in the picture too)
     for (const r of troupe?.roots() ?? []) if (r.visible && r.parent && r.layers.mask) { r.getWorldPosition(lookB.center); lookB.center.y += 0.9; if (lookF.intersectsSphere(lookB)) lastIn.set(r, looks) }
     for (const {m, ts} of owing) { let w = 0; for (const t of ts) if (!onCard(t)) w += stream.due(t) // (two walls may share one: what the first has just sent is owed no more)
