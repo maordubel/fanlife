@@ -4,13 +4,16 @@
  * The catalogue is shown to the owner in the admin's LIFE desk (SECRET_CATALOGUE), never in public help.
  * Lines are copy keys (lib/life/hood/words.ts, `hood.signal.*`).
  */
+import {CLUB_GATES} from '../cinema/gate'
+import {LIFE_NEXT} from '../pilots'
+
 export const sites=['home.kitchen.01','home.living-room.04','home.living-room.05','kiosk.counter.01'] as const
 export type Site=typeof sites[number]
 /** the years a site's device stands in the home (the video recorder only from 1980 to 2006) */
 const ERA:Record<Site,[number,number]>={'home.kitchen.01':[1900,2100],'home.living-room.04':[1900,2100],'home.living-room.05':[1980,2006],'kiosk.counter.01':[1900,2100]}
 export const siteOpen=(site:Site,year:number|null)=>year===null||(year>=ERA[site][0]&&year<=ERA[site][1])
 export const siteKind=(site:Site):'radio'|'phone'|'video'=>site===sites[1]?'phone':site===sites[2]?'video':'radio'
-export const SECRET_CLUBS=['hapoel-tel-aviv','panathinaikos'] as const
+export const SECRET_CLUBS=['hapoel-tel-aviv','panathinaikos',...LIFE_NEXT] as const
 
 export function nearby(spots:readonly {id:string;x:number;z:number}[],x:number,z:number,year:number|null=null){
   let site:Site|null=null,d=1.65
@@ -31,7 +34,7 @@ export const SECRET_CATALOGUE:readonly Row[]=[
   {code:'FIFTHCOFFEE',sites:[sites[3]],fx:{line:'hood.signal.fifthcoffee',seconds:6,look:'contrast(1.13) saturate(1.24)',sound:'pickup'}},
   {code:'TIMEFLIES',sites:[sites[0],sites[3]],fx:{line:'hood.signal.timeflies',seconds:15,look:'sepia(.32) brightness(.85)',sound:'click'}},
   {code:'ULTRAS',sites:[sites[0],sites[3]],fx:{line:'hood.signal.ultras',seconds:4,look:'',sound:'crowd-claps'}},
-  {code:club=>club==='hapoel-tel-aviv'?'GATE5':'GATE13',sites:[sites[0],sites[3]],fx:{line:'hood.signal.ultras',seconds:4,look:'',sound:'crowd-claps'}},
+  {code:club=>'GATE'+(CLUB_GATES[club]?.ultras??'5'),sites:[sites[0],sites[3]],fx:{line:'hood.signal.ultras',seconds:4,look:'',sound:'crowd-claps'}},
 ]
 export const codeOf=(r:Row,club:string)=>typeof r.code==='string'?r.code:r.code(club)
 

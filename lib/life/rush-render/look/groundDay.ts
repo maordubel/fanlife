@@ -40,6 +40,8 @@ export type GroundDayCtx = {
 const CLOTH: Record<string, {main: string; second: string; snack: 'seeds' | 'koulouri'; van: string; vanStripe: string}> = {
   'hapoel-tel-aviv': {main: '#c8102e', second: '#f3efe6', snack: 'seeds', van: '#eef0f2', vanStripe: '#1f4fa8'},
   panathinaikos: {main: '#0b6b3a', second: '#f3efe6', snack: 'koulouri', van: '#1d2b4a', vanStripe: '#e9ecef'},
+  'aek-athens': {main: '#f2b705', second: '#15130f', snack: 'koulouri', van: '#1d2b4a', vanStripe: '#e9ecef'},
+  olympiacos: {main: '#c8102e', second: '#f3efe6', snack: 'koulouri', van: '#1d2b4a', vanStripe: '#e9ecef'},
 }
 
 /** a club's matchday cloth (its scarf's two colours), or none */

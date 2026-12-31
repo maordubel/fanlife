@@ -43,6 +43,10 @@ export const GROUND_SIDES: Readonly<Record<string, {family?: number; ultras?: nu
     source: 'he.wikipedia אצטדיון בלומפילד, gate table (gates 13/1/2 west, 4/5, 7/8 east, 10/11; blocks numbered round the ground); maccabi-tlv.co.il stadium information (West: gates 1, 2/13; East: gates 7/8; South: sections 10 and 11). Gates 4/5 at the north end because sections 10 and 11 are on the southern side and west and east are sourced.'},
   panathinaikos: {family: 180, ultras: 270, confidence: 'high',
     source: 'the ground\'s own plan (Wikimedia Commons, Leoforos_Stadium_map): gates 13 and 14 on the west curve, 9 to 11 by Tsocha street, 2 to 4 on Alexandras avenue; el.wikipedia Στάδιο Απόστολος Νικολαΐδης. That his family sits by Tsocha street is the game\'s own choice (docs/life/leoforos-reference.md)'},
+  // docs/life/athens-rivals-reference.md: the Skepasti is the south end; that his family sits in the east stand is the game's own choice
+  'aek-athens': {family: 90, ultras: 180, confidence: 'medium', source: 'contra.gr, the opening of the Skepasti (the south end); docs/life/athens-rivals-reference.md'},
+  // Gate 7 is the north end (el.wikipedia Στάδιο Γεώργιος Καραϊσκάκης); his family under the boxes, in the west
+  olympiacos: {family: 270, ultras: 0, confidence: 'high', source: 'el.wikipedia Στάδιο Γεώργιος Καραϊσκάκης (Gate 7 the north end, the boxes in the west); docs/life/athens-rivals-reference.md'},
 }
 
 /** a compass bearing in the district's frame (`District.turn`, degrees): the unit way it points in the game's x, z */

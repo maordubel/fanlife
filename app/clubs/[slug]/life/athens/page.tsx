@@ -9,7 +9,9 @@ import {clubLife} from '@/lib/clubs/life/pack'
 import {loadClub, resolveClubId} from '@/lib/clubs/resolver'
 import {isOwner} from '@/lib/features-server'
 import {readQuarter} from '@/lib/life/hood/district/load'
-import {stopById} from '@/lib/life/hood/quarter/metro'
+import {ownStop, stopById} from '@/lib/life/hood/quarter/metro'
+import {athensCity} from '@/lib/life/hood/district/pilot'
+import {isPilot} from '@/lib/life/hood/pilots'
 import {trackBorn} from '@/lib/life/hood/story/tracks'
 import {LIFE_SOON_PATH} from '@/lib/life/lock/paths'
 import {adminSession} from '@/lib/master/admin'
@@ -23,14 +25,14 @@ export const metadata: Metadata = {title: en.metaTitle, robots: {index: false, f
 
 /**
  * Athens, a quarter on foot (rule life-athens-map), reached by the metro from his own street's map. A page of its own, behind
- * the same doors as the game: only Panathinaikos walks Athens until the other clubs of the city open.
+ * the same doors as the game: only a pilot of the city walks it (Panathinaikos until the others open).
  * `?to=<stop>&from=<stop>`; on a build that allows test stands, also `&year=1995&quality=lite|high`.
  */
 export default async function Page({params, searchParams}: {params: {slug: string}; searchParams: Record<string, string | undefined>}) {
   if (!(await lifeOpen())) redirect(LIFE_SOON_PATH)
   const stop = stopById(searchParams.to), home = `/clubs/${encodeURIComponent(params.slug)}/life?launch=1`
-  if (params.slug !== 'panathinaikos') redirect('/life')
-  if (!stop || stop.quarter === 'ampelokipoi') redirect(home)
+  if (!isPilot(params.slug) || !athensCity(params.slug)) redirect('/life')
+  if (!stop || stop.quarter === 'ampelokipoi' || stop.quarter === stopById(ownStop(params.slug))?.quarter) redirect(home)
   const preview = evaluationMode(), owner = isOwner(), id = resolveClubId(headers().get('host'), params.slug, preview)
   if (!id) notFound()
   const [state, club, district] = await Promise.all([readState(), loadClub(id), readQuarter(stop.quarter)]), control = state.clubs.find(c => c.id === id)

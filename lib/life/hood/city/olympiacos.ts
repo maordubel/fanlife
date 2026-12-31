@@ -4,8 +4,8 @@ import {osm, pack, wiki} from './src'
 
 export const OLYMPIACOS: CityProfile = {
   club: 'olympiacos', city: 'piraeus', district: 'neo-faliro',
-  // Nikaia (Kokkinia), the refugee quarter up the hill from the port; from it the ground lies south-east, down by the bay
-  home: {id: 'nikaia', at: [37.9667, 23.6500], basis: 'design', confidence: 2, sources: [wiki('Nikaia,_Greece'), osm]},
+  // the refugee streets of Neo Faliro west of the ground (Madytou, Lampsakou, Aidiniou): a childhood is a few streets (nearHome.ts), and Nikaia, where he first lived, is over two kilometres up the hill
+  home: {id: 'neo-faliro', at: [37.94528, 23.65880], basis: 'design', confidence: 2, sources: [wiki('Neo_Faliro'), osm]},
   grounds: [
     {id: 'neo-faliro-velodrome', to: 1963, at: [37.94611, 23.66444], axis: null, shape: 'track', stands: [], confidence: 3, sources: [wiki('Karaiskakis_Stadium')]},
     // two grounds on one site: the open one of 1964, east to west with a track round the grass, and the covered one of 2004, turned the other way (docs/life/athens-rivals-reference.md)

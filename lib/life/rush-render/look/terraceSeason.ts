@@ -119,7 +119,7 @@ export function terraceSeason(c: StandCtx) {
   const fg=texture.getContext('2d')!
   fg.fillStyle=red;fg.fillRect(0,0,512,320);fg.fillStyle=ivory
   fg.fillRect(0,47,512,23);fg.fillRect(0,250,512,23)
-  fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
+  fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='aek-athens'?'ΑΕΚ':c.pilotClub==='olympiacos'?'ΟΣΦΠ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
   const cloth=still(keep(new T.CanvasTexture(texture)));cloth.colorSpace=T.SRGBColorSpace
   const flagMat=keep(new T.MeshStandardMaterial({map:cloth,side:T.DoubleSide,roughness:.9,emissive:red,emissiveIntensity:.07}))
   const textiles=[flagMat]

@@ -10,6 +10,7 @@
 import * as THREE from 'three'
 import type {District} from '@/lib/life/hood/district/build'
 import type {Rect} from '@/lib/life/rush/level'
+import {isSheet, layClub} from '@/lib/life/hood/district/clubQuarter'
 import {centred} from '@/lib/life/hood/district/level'
 import {districtGates} from '@/lib/life/hood/district/standGates'
 import {behindFront, prepareFronts} from '@/lib/life/hood/district/footprints'
@@ -97,7 +98,7 @@ let renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Perspective
 
 window.__bench = {
   async run(o) {
-    const raw = await (await fetch(`/life/city/${o.club}.json`)).json() as District
+    const read = async (n: string) => await (await fetch(`/life/city/${n}.json`)).json() as District, own = await read(o.club), raw = isSheet(own) ? layClub(own, await read(`athens/${(own as {quarter: string}).quarter}`)) : own
     const d = centred(raw)
     const lots: Rect[] = d.rooms.map(r => ({x0: r.at.x - 6, x1: r.at.x + 6, z0: r.at.z - 6, z1: r.at.z + 6}))
     const home = o.club === 'hapoel-tel-aviv' ? {wallX: 27.4, doorZ: 0.7, x0: 17.9, z0: -6.5, z1: 7.9} : o.club === 'panathinaikos' ? {wallX: -6.3, doorZ: -23.8, x0: -15.8, z0: -31, z1: -16.6} : undefined

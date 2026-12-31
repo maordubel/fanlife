@@ -10,7 +10,7 @@
  * - No trunk stands inside a room's lot or a building, nor within LOT_MARGIN metres of either; none on the walk to the
  *   ground's gate, none before the stands' street gates.
  */
-import {athensCity, isQuarter, pilotTown} from './pilot'
+import {athensCity, pilotTown, quarterOf} from './pilot'
 import {atSea} from './sea'
 import {approach, carriageway} from './carriageway'
 import {kerbside, onRoad} from './footprints'
@@ -66,7 +66,7 @@ const wcell = (v: number) => Math.floor(v / 10)
 function wallIndex(d: District) {
   let m = walls.get(d.buildings); if (m) return m
   m = new Map()
-  for (const {p} of isQuarter(d.club) && d.groundShape?.length ? [...d.buildings ?? [], {p: d.groundShape}] : d.buildings ?? []) {
+  for (const {p} of quarterOf(d) && d.groundShape?.length ? [...d.buildings ?? [], {p: d.groundShape}] : d.buildings ?? []) {
     if (p.length < 3) continue
     const xs = p.map(q => q.x), zs = p.map(q => q.z)
     for (let i = wcell(Math.min(...xs) - LOT_MARGIN); i <= wcell(Math.max(...xs) + LOT_MARGIN); i++) for (let j = wcell(Math.min(...zs) - LOT_MARGIN); j <= wcell(Math.max(...zs) + LOT_MARGIN); j++) {
@@ -134,8 +134,8 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
   const doors = d.rooms.map(r => r.door).filter(Boolean)
   // nor through the roof of a bus shelter (3.5 m by 1.7)
   const stops = d.bus?.shelters ?? []
-  const clear = (x: number, z: number) => !stops.some(q => q && Math.hypot(q.x - x, q.z - z) < 2.2) && !nearLot(lots, x, z) && !nearBuilding(d, x, z) && !doors.some(q => Math.hypot(q.x - x, q.z - z) < DOOR_CLEAR)
-  const surveyed = !!d.trees?.length && town === 'tlv'
+  const clear = (x: number, z: number) => !stops.some(q => q && Math.hypot(q.x - x, q.z - z) < 2.2) && !nearLot(lots, x, z) && !nearBuilding(d, x, z) && !doors.some(q => Math.hypot(q.x - x, q.z - z) < DOOR_CLEAR) && !(onMap && endGates.some(g => { const o = -((x - g.x) * Math.sin(g.ry) + (z - g.z) * Math.cos(g.ry)), s = Math.abs((x - g.x) * Math.cos(g.ry) - (z - g.z) * Math.sin(g.ry)); return Math.hypot(x - g.x, z - g.z) < 11 || (o > 0 && o < 34 && s < 7) /* (and the look up to it) */ }))
+  const onMap = !!quarterOf(d), surveyed = !!d.trees?.length && town === 'tlv'
   // trees by the kerb: a boulevard's double row and its median, the town's own tree on every other street
   if (!surveyed) for (const s of d.streets) {
     if (s.kind === 'promenade' || s.road <= 0) continue
@@ -164,7 +164,7 @@ export function streetTrees(d: District, lots: readonly Rect[], town: StreetTown
     if (t0.r < 2.4 && u < 0.3) { out.push({x: at.x, z: at.z, kind: 'palm', k: 8 + u * 10, r: t0.r, u}); continue }
     out.push({x: at.x, z: at.z, kind: 'tree', k: Math.max(0.7, Math.min(1.7, t0.r / 3.2)), r: t0.r, u})
   }
-  if (isQuarter(d.club)) out.push(...greenTrees(d, (x, z) => clear(x, z) && !onRoad(d, x, z)))
+  if (quarterOf(d)) out.push(...greenTrees(d, (x, z) => clear(x, z) && !onRoad(d, x, z)))
   if (!byKey) { byKey = new Map(); made.set(d, byKey) }
   byKey.set(key, out)
   return out

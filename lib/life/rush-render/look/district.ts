@@ -10,7 +10,7 @@ import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
 import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {createHartov, type Hartov} from './hartov'
-import {athensCity, isQuarter, pilotTown} from '@/lib/life/hood/district/pilot'
+import {athensCity, isQuarter, pilotTown, quarterOf} from '@/lib/life/hood/district/pilot'
 import type {QuarterId} from '@/lib/life/hood/district/quarters'
 import {mouthParts, paintSign, paintStairs} from './metroMouth'
 import {groundFrame, rivalOutside} from './rivalOutside'
@@ -39,6 +39,7 @@ import {outsidePlace} from '@/lib/life/hood/bloomfield/outside'
 import {dressOldOutside} from './bloomfieldOld'
 import {CLUB_GATES} from '@/lib/life/hood/cinema/gate'
 import {groundDay, clothOf} from './groundDay'
+import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import {housePaper, paperQuads, pin} from './housePrint'
 import {bent, hangOutdoor, outdoorPaper, outdoorQuads, upright, type Hung} from './outdoorPrint'
 import {boardAds, roofAds, streetAds} from '@/lib/life/outdoorAds'
@@ -224,7 +225,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (x.year != null) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => standsIn(b, x.year!))}}
   // the blocks a real scan stands in place of (look/scans.ts): out of the drawn district only, the sim keeps their walls
   { const gone = scanHidden(x.district.club); if (gone.size) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => !gone.has(b.id))}} }
-  if (isQuarter(x.district.club)) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => b.id !== GROUND_BLOCK)}}
+  if (quarterOf(x.district)) x = {...x, district: {...x.district, buildings: x.district.buildings.filter(b => b.id !== GROUND_BLOCK)}}
   const {district: d, keep} = x
   const G = new THREE.Group(); G.name = 'district'; G.userData.pilotSurfaces = pilotTown(d.club); x.scene.add(G)
   // the real cars and the real street things (fleet.ts, things.ts): the dressers below hand them their places
@@ -658,7 +659,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   if (matchdayG) G.add(matchdayG)
   const day = {on: false}, stalls = ((matchdayG?.userData.stalls ?? []) as Spot[])
   if (matchdayG && stalls.length) void things.stand('scarves', stalls.map(q => ({...q, when: day})), matchdayG.children.filter(o => /^matchday-scarves/.test(o.name)))
-  if (matchdayG) void fleet.guard((x.year ?? 1995) >= 2010 ? 'suv-15' : 'vw-bus', (matchdayG.userData.vans ?? []) as {x: number; z: number; ry: number}[], d.club === 'panathinaikos' ? '#33466e' : '#eef0f2', day, matchdayG.children.filter(o => /^matchday-police-(van|stripe|glass|wheels|light)$/.test(o.name)))
+  if (matchdayG) void fleet.guard((x.year ?? 1995) >= 2010 ? 'suv-15' : 'vw-bus', (matchdayG.userData.vans ?? []) as {x: number; z: number; ry: number}[], athensCity(d.club) ? '#33466e' : '#eef0f2', day, matchdayG.children.filter(o => /^matchday-police-(van|stripe|glass|wheels|light)$/.test(o.name)))
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, due, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
@@ -1003,7 +1004,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     }
   }
   // Athens' squares have their benches under the trees of the rim, looking in (a square's furniture is ours: the map names the square)
-  if (isQuarter(d.club)) { const trees = streetTrees(d, x.lots, x.town); for (const q of squareRim(d, 9, 4.6, 8.5)) {
+  if (quarterOf(d)) { const trees = streetTrees(d, x.lots, x.town); for (const q of squareRim(d, 9, 4.6, 8.5)) {
     if (roadAt(d, q.x, q.z) || nearBuilding(d, q.x, q.z, 1.2) || d.rooms.some(r => Math.hypot(r.door.x - q.x, r.door.z - q.z) < 4) || (d.mouths ?? []).some(m => Math.hypot(m.x - q.x, m.z - q.z) < 5) || benches.some(b => Math.hypot(b.x - q.x, b.z - q.z) < 6) || trees.some(t => Math.hypot(t.x - q.x, t.z - q.z) < 1.1)) continue
     benches.push({x: q.x, y: 0.45, z: q.z, ry: q.ry + Math.PI / 2}); sits.push({x: q.x, z: q.z, ry: q.ry}) } }
   // Existing promenade seats had no supports. Reuse the same box and material.
@@ -1095,13 +1096,16 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     for (const q of p.signs) for (const f of [1, -1]) { const c = Math.cos(q.ry) * f, sn = Math.sin(q.ry) * f, k = pos.length / 3; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) { pos.push(q.x + u * q.sx / 2 * c + sn * q.sz / 2, q.y + v * q.sy / 2, q.z - u * q.sx / 2 * sn + c * q.sz / 2); uv.push((u + 1) / 2, 1 - (q.i + (1 - v) / 2) / n) } idx.push(k, k + 1, k + 2, k, k + 2, k + 3) }
     const names = new THREE.Mesh(keep(geo(pos, uv, idx)), keep(new THREE.MeshStandardMaterial({map: sheet, emissiveMap: sheet, emissive: '#ffffff', emissiveIntensity: x.night ? 0.55 : 0.12, roughness: 0.6}))); names.name = 'district-metro-signs'; G.add(names)
   }
-  if (isQuarter(d.club) && gs && gs.length > 3) {
+  /** the ground of the quarter he lives in, or only walks through: one drawing of it, by the year */ const onMap = quarterOf(d)
+  if (onMap && gs && gs.length > 3) {
     // AEK's and Olympiacos' grounds from the street, by the year (rivalOutside.ts)
-    const m = rivalOutside(d.club.slice(7) as QuarterId, x.year ?? 1995, gs, d.turn, h => x.banned(h) ? '#8a8f99' : h), g = geo(m.pos, m.uv, m.idx); g.setAttribute('color', new THREE.Float32BufferAttribute(m.col, 3))
-    const shell = new THREE.Mesh(keep(g), keep(new THREE.MeshStandardMaterial({vertexColors: true, map: x.facadeTex ?? null, roughness: 0.92, side: THREE.DoubleSide}))); shell.name = 'district-rival-ground'; shell.castShadow = !lite; shell.receiveShadow = true; G.add(shell)
+    const hisGates = isQuarter(d.club) ? null : districtGates(d)
+    const m = rivalOutside(onMap, x.year ?? 1995, gs, d.turn, h => x.banned(h) ? '#8a8f99' : h, hisGates ? [hisGates.family, hisGates.ultras] : []), g = geo(m.pos, m.uv, m.idx); g.setAttribute('color', new THREE.Float32BufferAttribute(m.col, 3))
+    const shell = new THREE.Mesh(keep(g), keep(new THREE.MeshStandardMaterial({color: new THREE.Color(1.3, 1.3, 1.3), vertexColors: true, map: castWall(keep), roughness: 0.92, side: THREE.DoubleSide}))); shell.name = 'district-rival-ground'; shell.castShadow = !lite; shell.receiveShadow = true; G.add(shell)
     if (m.masts.length) { batch(G, keep, new THREE.CylinderGeometry(0.35, 0.7, 1, 6), std('#c9c6bf', {metalness: 0.5, roughness: 0.5}), m.masts.map(q => ({x: q.x, y: q.h / 2, z: q.z, sx: 0.8, sy: q.h, sz: 0.8})), !lite, 'district-ground-masts')
       const c = groundFrame(gs).c; batch(G, keep, box.clone(), glow('#f4f6ff', x.night ? 2.4 : 0.9), m.masts.map(q => ({x: q.x, y: q.h + 0.5, z: q.z, ry: Math.atan2(c.x - q.x, c.z - q.z), sx: 4, sy: 2.4, sz: 0.5})), false, 'district-ground-floodlights') }
-  } else if (gs && gs.length > 3) {
+  }
+  if (!isQuarter(d.club) && gs && gs.length > 3) {
     const pilot = pilotTown(d.club)
     const door = pilot ? d.rooms.find(r=>r.id==='ground')?.door : undefined
     // the stands' own gates where they really are on the street (rules life-stand-gates, life-gate-numbers): the ultras' end
@@ -1135,16 +1139,16 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
           if(!lite)for(let k=-5;k<=5;k++)fittings.push({x:x+k*.45,y:1.93,z:z+1.07,sx:.048,sy:2.8,sz:.085})
         }
       }
-      batch(envelope,keep,box.clone(),std(newFace?'#8a8e90':'#92352d'),fittings,false,'district-gate-metalwork')
+      batch(envelope,keep,box.clone(),std(onMap?'#3a3a3c':newFace?'#8a8e90':'#92352d'),fittings,false,'district-gate-metalwork')
       batch(envelope,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa'),concrete,!lite,'district-gate-canopies')
       batch(envelope,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-gate-strips')
     }
     // each street gate, built in its own frame (local +z walks in) and turned to the wall it stands at: two piers, the lintel
     // with its lit band and the club's gate number (CLUB_GATES, data with its source), a canopy over the turnstiles, the bars
     // of four turnstiles, railings either side. Where the gate is the playable door, its turnstiles are the door's own.
-    const ath=d.club==='panathinaikos', numbers=CLUB_GATES[d.club]
+    const ath=d.club==='panathinaikos', own=onMap?clothOf(d.club)?.main:undefined, numbers=CLUB_GATES[d.club]
     // (Leoforos's fourteen stand in its own model, look/leoforosOutside.ts)
-    const iron:Put[]=[], stone:Put[]=[], lit:Put[]=[], plates:{g:StandGate;n:string}[]=[]
+    const iron:Put[]=[], stone:Put[]=[], lit:Put[]=[], plates:{g:StandGate;n:string}[]=[], names:StandGate[]=[]
     const local=(g:StandGate,p:Put):Put=>{ const c=Math.cos(g.ry), sn=Math.sin(g.ry); return {...p,x:g.x+p.x*c+p.z*sn,z:g.z-p.x*sn+p.z*c,ry:g.ry+(p.ry??0)} }
     if(!leoforos)for(const g0 of streetGates){
       const isDoor=!!door && Math.hypot(g0.x-door.x,g0.z-door.z)<8
@@ -1158,17 +1162,23 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
         if(!isDoor)for(let k=0;k<4;k++)iron.push(local(g,{x:side*(5.2+k*1.6),y:.6,z:1.2,sx:.05,sy:1.2,sz:.05}),local(g,{x:side*(5.2+k*1.6),y:1.15,z:1.2,sx:1.6,sy:.05,sz:.05}))
       }
       stone.push(local(g,{x:0,y:6.4,z:2.6,sx:8.8,sy:1.2,sz:1.4}),local(g,{x:0,y:4.2,z:1.4,sx:7,sy:.18,sz:2.6}))
-      lit.push(local(g,{x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05}),local(g,{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34}))
+      if(own){
+        // the iron leaves of his own ground, the club's colour across them at a man's chest, and its name over the way in
+        for(const s of [-1,1])iron.push(local(g,{x:s*1.62,y:1.75,z:2.86,sx:3.1,sy:3.5,sz:.1}))
+        names.push(g)
+      }
+      else lit.push(local(g,{x:0,y:6.4,z:1.88,sx:6.2,sy:.34,sz:.05}))
+      lit.push(local(g,{x:0,y:4.08,z:1,sx:5,sy:.05,sz:.34}))
       if(!isDoor)for(let t=-1.5;t<=1.5;t+=1){ iron.push(local(g,{x:t*1.5,y:.55,z:2.9,sx:.08,sy:1.1,sz:.08})); for(const a of [0,1,2])iron.push(local(g,{x:t*1.5+.32,y:.62+a*.18,z:2.9,sx:.62,sy:.04,sz:.04,ry:a*.5})) }
     }
     if(streetGates.length && !leoforos){
       const gate=new THREE.Group(); gate.name='district-street-gates'
       batch(gate,keep,box.clone(),std(newFace?'#ededea':'#b8b5aa',{map:x.cityTex?.('concrete',1,1)??null}),stone,!lite,'district-street-gate-stone')
-      batch(gate,keep,box.clone(),std(ath?'#20533d':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-street-gate-iron')
+      batch(gate,keep,box.clone(),std(ath?'#20533d':own?'#3a3a3c':newFace?'#8a8e90':'#92352d',{metalness:.35,roughness:.5}),iron,false,'district-street-gate-iron')
       if(!era?.closed)batch(gate,keep,box.clone(),glow('#f7ead5',x.night?1.65:.72),lit,false,'district-street-gate-strips')
       // the gate's number on its lintel, the way the ground signs it (one atlas, one draw for every plate)
       if(plates.length){
-        const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':'#9a2c24'; c.font=headFont(46); c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
+        const tex=canvas(64*plates.length,64,c=>{ plates.forEach((p,i)=>{ c.fillStyle='#f2efe8'; c.fillRect(i*64,0,64,64); c.fillStyle=ath?'#1f6a3c':own&&d.club==='aek-athens'?'#15130f':'#9a2c24'; c.font=headFont(46); c.textAlign='center'; c.textBaseline='middle'; c.fillText(p.n,i*64+32,35) }) },keep)
         const pos:number[]=[],uv:number[]=[],idx:number[]=[]
         // on the face of the pier at his right as he walks up (local −x is the street's right; u runs right to left in local x)
         plates.forEach((p,i)=>{ const k=pos.length/3, c=Math.cos(p.g.ry), sn=Math.sin(p.g.ry), w=.5, mx=-3.8
@@ -1176,6 +1186,16 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
           uv.push(i/plates.length,0,(i+1)/plates.length,0,(i+1)/plates.length,1,i/plates.length,1); idx.push(k,k+2,k+1,k,k+3,k+2) })
         const plate=new THREE.Mesh(keep(geo(pos,uv,idx)),keep(new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide})))
         plate.name='district-gate-numbers'; gate.add(plate)
+      }
+      if(names.length&&own){
+        const cloth=clothOf(d.club)!, main=x.banned(cloth.main)?'#8a8f99':cloth.main, tex=canvas(512,128,c=>{ c.fillStyle=main; c.fillRect(0,0,512,128); c.fillStyle=cloth.second; c.fillRect(0,6,512,5); c.fillRect(0,117,512,5); c.font=headFont(78); c.textAlign='center'; c.textBaseline='middle'; c.fillText(venueSigns(d.club).club??'',256,68,470)
+          c.globalAlpha=.16; c.fillStyle='#2b2118'; for(let i=0;i<26;i++)c.fillRect((i*197)%512,(i*53)%128,2+i%5,8+(i*7)%30); c.globalAlpha=1 },keep), band:Put[]=[], pos:number[]=[],uv:number[]=[],idx:number[]=[]
+        // (read from the street: u runs right to left in the gate's own x)
+        for(const g of names){ const k=pos.length/3,c=Math.cos(g.ry),sn=Math.sin(g.ry),lz=1.87
+          for(const [lx,ly] of [[3.3,5.72],[-3.3,5.72],[-3.3,7.08],[3.3,7.08]] as const)pos.push(g.x+lx*c+lz*sn,ly,g.z-lx*sn+lz*c)
+          uv.push(0,0,1,0,1,1,0,1); idx.push(k,k+2,k+1,k,k+3,k+2); for(const s of [-1,1])band.push(local(g,{x:s*1.62,y:1.55,z:2.79,sx:3.1,sy:.34,sz:.04})) }
+        const sign=new THREE.Mesh(keep(geo(pos,uv,idx)),keep(new THREE.MeshStandardMaterial({map:tex,roughness:.7,side:THREE.DoubleSide,emissiveMap:tex,emissive:'#ffffff',emissiveIntensity:x.night?.35:.06}))); sign.name='district-gate-names'; gate.add(sign)
+        batch(gate,keep,box.clone(),std(main,{roughness:.6}),band,false,'district-gate-band')
       }
       envelope.add(gate)
     }
@@ -1241,7 +1261,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
       const wall = new THREE.Mesh(keep(geo(wp, wu, wi)), keep(new THREE.MeshStandardMaterial({color: '#e2ddd2', map: x.cityTex?.('concrete', 1, 1) ?? null, roughness: 0.95, side: THREE.DoubleSide})))
       wall.name = 'district-ground-wall'; wall.receiveShadow = true; envelope.add(wall)
       void kitSurface(wall.material, 'leoforos-wall', {lite, keep, repeat: 4 / 12})
-    } else {
+    } else if (!onMap) {
       // the raking pillars of the stand over the pavement, the underside of the terrace, the red crowd barriers
       const pil: Put[] = [], bar: Put[] = []
       for (const q of every(closed, 6.5, 0)) {
@@ -1322,7 +1342,7 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
     // the floodlights by the ground's era (groundEra.ts): the old ground's four masts at the corners of the pitch's own frame;
     // after the rebuild, no masts, the lights carried on the two massive steel trusses over the long sides
     const masts: Put[] = [], heads: Put[] = []
-    const nMasts = era ? era.masts : 4, nTrusses = era?.trusses ?? 0
+    const nMasts = onMap ? 0 /* (its own drawing has them) */ : era ? era.masts : 4, nTrusses = era?.trusses ?? 0
     if (gates) {
       const {centre: c, axis: u, length: Lg, width: Wg} = gates, v = {x: -u.z, z: u.x}
       // a mast stands at the bowl's own corner, never in the road beside it (the pitch is real size, the streets are not)
@@ -1353,6 +1373,19 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   }
 }
 
+
+/** painted concrete six metres a side, near white, for a wall whose own colour is in its corners: the marks of the boards it was cast
+ *  in, their bolt holes, and what fifty winters of rain left under the joints */
+function castWall(keep: DistrictCtx['keep']): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+  let s = 7919; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+  const t = canvas(256, 256, g => { g.fillStyle = '#f3f0ea'; g.fillRect(0, 0, 256, 256)
+    for (let i = 0; i < 12; i++) { const y = i * 21.33; g.fillStyle = `rgba(110,100,86,${0.03 + r() * 0.07})`; g.fillRect(0, y, 256, 21.4); g.fillStyle = 'rgba(70,62,52,.2)'; g.fillRect(0, y, 256, 1) }
+    g.fillStyle = 'rgba(60,54,46,.34)'; g.fillRect(0, 0, 1.5, 256); g.fillRect(128, 0, 1, 256); for (const x of [32, 96, 160, 224]) for (const y of [43, 128, 213]) { g.beginPath(); g.arc(x, y, 1.6, 0, 6.3); g.fill() }
+    for (let i = 0; i < 34; i++) { const x = r() * 256, y = Math.floor(r() * 3) * 85, h = 26 + r() * 90, q = g.createLinearGradient(0, y, 0, y + h); q.addColorStop(0, `rgba(74,66,54,${0.1 + r() * 0.14})`); q.addColorStop(1, 'rgba(74,66,54,0)'); g.fillStyle = q; g.fillRect(x, y, 2 + r() * 9, h) }
+    for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(255,253,248,${0.25 + r() * 0.3})`; g.fillRect(r() * 220, r() * 220, 12 + r() * 34, 8 + r() * 18) } }, keep)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t
+}
 
 /** a crown's leaves as cut-out sprays round its core (town.ts' leaf edges, here per instance), `fruit` dots for the orange trees */
 function leafy(x: DistrictCtx, G: THREE.Group, list: Put[], r: number, hue: [string, string], name: string, fruit?: string) {

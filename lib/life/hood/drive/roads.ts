@@ -11,7 +11,7 @@
  */
 import type {Level} from '@/lib/life/rush/level'
 import {doorBay, homeAt, wallsOf} from '@/lib/life/hood/district/clear'
-import {isPilot} from '@/lib/life/hood/pilots'
+import {hasStreet} from '@/lib/life/hood/pilots'
 
 export type Side = 'left' | 'right'
 export type Axis = 'x' | 'z'
@@ -59,7 +59,7 @@ export function roadsOf(level: Level, clubId: string | null | undefined): Roads 
   for (let z = main.to - 8; z > main.from + 8; z -= 14) if (clearOf(z)) bays.push({x: kerbX, z, axis: 'z', len: 5.2})
   const door = level.hood?.door
   // in the real district the car waits at the real kerb nearest the door, never in a house (hood/district/clear.ts)
-  const city = level.hood?.city?.district, real = city && door && isPilot(city.club) ? doorBay(city, wallsOf(city, level.hood!.city!.lots, homeAt(level.hood!.home)), door) : null
+  const city = level.hood?.city?.district, real = city && door && hasStreet(city.club) ? doorBay(city, wallsOf(city, level.hood!.city!.lots, homeAt(level.hood!.home)), door) : null
   if (real) bays.unshift({x: real.x, z: real.z, axis: 'z', len: 5.2, home: true, ry: real.ry})
   else if (door) { const z = Math.min(main.to - 3, door.z); bays.unshift({x: -(main.half - 1.1), z, axis: 'z', len: 5.2, home: true}) }
   return {side, roads, lanes, junctions, bays}

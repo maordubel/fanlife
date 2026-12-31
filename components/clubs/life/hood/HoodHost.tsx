@@ -1,5 +1,6 @@
 'use client'
 import {failWhy, fetched} from '@/lib/life/hood/fetched'
+import {hasStreet} from '@/lib/life/hood/pilots'
 import {facesReady} from '@/lib/life/type'
 import {streetIndex} from '@/lib/life/hood/district/streetIndex'
 import {StreetSignal} from './StreetSignal'
@@ -403,7 +404,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const takeRef=useRef<HoodSave|null>(null)
   const lookPtr = useRef<{id: number; x: number; y: number}>({id: -1, x: 0, y: 0})
   const [canRestore,setCanRestore]=useState(false)
-  const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && (club.id==='hapoel-tel-aviv' || club.id==='panathinaikos')
+  const discoverCity = process.env.NEXT_PUBLIC_LIFE_DIRECTION !== 'off' && !!district && hasStreet(club.id)
   // the street with every story plan laid in once (story/play.ts): the picture is built once, the story moves through it
   const sl = useMemo(() => storyLevel(district ? cityLevel(hoodLevel(club, seed), district, seed) : hoodLevel(club, seed)), [club, seed, district])
   // the city's bus (lib/life/hood/district/bus.ts): the stop he stands at, and the ride he is on
@@ -2495,7 +2496,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   /** the real gates read against the playable door (district/standGates.ts `doorGates`): Bloomfield's door is Gate 5, so
    *  Gate 7 on the east is the other way in from the street. Both feed the night's route lock (`enterRoute`), once a night. */
   const gates = useMemo(() => { const d = sl.level.hood?.city?.district, sp = sl.level.hood?.stand
-    const g = d && (d.club === 'hapoel-tel-aviv' || d.club === 'panathinaikos') ? doorGates(groundGates(d), d.rooms.find(r => r.id === 'ground')?.door ?? null) : {door: null, other: null}
+    const g = d && hasStreet(d.club) ? doorGates(groundGates(d), d.rooms.find(r => r.id === 'ground')?.door ?? null) : {door: null, other: null}
     const o = g.other && !(sp && inStand(sp, g.other.gate.x, g.other.gate.z)) ? {stand: g.other.stand, x: g.other.gate.x, z: g.other.gate.z} : null
     return {door: g.door, extra: o} }, [sl])
   const extraGate = gates.extra

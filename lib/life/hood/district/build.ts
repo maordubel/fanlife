@@ -77,6 +77,7 @@ export type District = {
   /** a harbour's water in its own outlines (sea.ts): drawn in place of the strips pushed out from `coast` */
   sea?: {water: V[][]; islands: V[][]}
   /** the stations' mouths on the pavement (hood/quarter/level.ts): the stairs he comes up and goes down by; `ry` is the way out of them */
+  /** the quarter of Athens' one map it is laid on (clubQuarter.ts) */ quarter?: string
   /** a quarter's paved squares, by their outlines (scripts/life/city/athens.ts) */
   squares?: {id: number; name: string | null; p: V[]}[]
   mouths?: {id: string; name: string; lines: number[]; x: number; z: number; ry: number; /** no room for stairs on this pavement: the sign alone */ sign?: true}[]

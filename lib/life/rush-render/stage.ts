@@ -41,6 +41,7 @@ import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour, clubCloth} from './colour'
 import {dressCity} from './city'
 import {READY} from '../hood/ready'
+import {rivalGround} from '../hood/rivals/ground'
 import {oldBloomfield} from '../hood/bloomfield/era'
 import {mountGate} from './look/gateExterior'
 import {MAST, floodMast, type FloodMast} from './look/floodMast'
@@ -640,7 +641,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // (old Bloomfield and Leoforos have their own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
+      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || !!rivalGround(level.hood?.city?.district.club) || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)

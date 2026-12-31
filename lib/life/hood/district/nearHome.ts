@@ -14,6 +14,8 @@ type Near = Partial<Record<RoomId, {x: number; z: number; /** the mapped place t
 export const NEAR_HOME: Readonly<Record<string, Near>> = {
   'hapoel-tel-aviv': {kiosk: {x: 18, z: -30}, corner: {x: 15, z: -14}, pitch: {x: -18, z: 117, osm: true}},
   panathinaikos: {kiosk: {x: 20, z: -2}, corner: {x: 17, z: -14}, pitch: {x: 7, z: 36}, school: {x: 60, z: -30}},
+  'aek-athens': {kiosk: {x: -13.2, z: -28.2}, corner: {x: -2.2, z: -19.6}, pitch: {x: 53, z: 10}, school: {x: -28, z: -53}},
+  olympiacos: {kiosk: {x: 17.4, z: 15.9}, corner: {x: 5.6, z: 14.4}, pitch: {x: 0.6, z: -27}, school: {x: 47.8, z: -1}},
 }
 /** the longest walk from his door to each of them, metres (held by tests/life-near-home.test.ts) */
 export const NEAR_MAX: Readonly<Partial<Record<RoomId, number>>> = {kiosk: 60, corner: 35, pitch: 130, school: 180}

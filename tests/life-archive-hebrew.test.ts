@@ -39,11 +39,12 @@ it('writes a date, a scoreline and a row of the archive in his language, and lea
 }, 60_000)
 
 // (28.12.2026: the whole end shouted “Evangelos Vlachos!” in Latin letters on a Greek screen, under a ticket that said “Panathinaikos v Honvéd”)
-for (const club of ['hapoel-tel-aviv', 'panathinaikos']) it(`${club}: everybody who scores in a night of the life, everybody it is played against and the competition's line are written in both languages`, async () => {
+for (const club of ['hapoel-tel-aviv', 'panathinaikos', 'aek-athens', 'olympiacos']) it(`${club}: everybody who scores in a night of the life, everybody it is played against and the competition's line are written in both languages`, async () => {
   const d = (await loadClub(club))!.data, born = lifeBorn(club), n = Object.values(lifeNights(rushView(d), club, born, LIFE_TIMELINE[club]?.chapterNights).all), men = new Set<string>(), said = new Set<string>()
   for (const r of [...n, ...greatRowsOf(lifeThings(d, born).great).map(g => g.night)]) { said.add(r.hint); if (!r.match) continue; said.add(r.match.home); said.add(r.match.away); for (const s of r.match.detail?.scorers ?? []) men.add(s.name) }
   expect(men.size).toBeGreaterThan(10)
-  for (const lang of ['he', 'el'] as const) { setScreenLang(lang, await loadLang(lang))
+  // (AEK and Olympiacos have their Greek first, 31.12.2026: their Hebrew comes with their story)
+  for (const lang of (club === 'hapoel-tel-aviv' || club === 'panathinaikos' ? ['he', 'el'] : ['el']) as ('he' | 'el')[]) { setScreenLang(lang, await loadLang(lang))
     const latin = (x: string) => /[A-Za-zÀ-ž]{2,}/.test(x.replace(/Sky Sports|ynet/g, ''))
     expect([...men].filter(x => latin(manShown(x))), lang).toEqual([]); expect([...said].filter(x => latin(clubShown(x))), lang).toEqual([]) }
 }, 180_000)
