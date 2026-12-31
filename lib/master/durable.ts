@@ -73,7 +73,18 @@ function soften<T>(name: string, run: () => Promise<T>, empty: T, soft: boolean 
     return empty
   })
 }
+/** What the owner changes for every visitor. Jobs, orders and heartbeats save all day and change no public page. */
+const PUBLIC_FILE = /^(control\.json|players\/|desk-packs\/|research-desk\/|promo)/
+/** Vercel keeps the public pages (next.config.mjs, tag `page`): a change in the desk makes each one render again behind its next visitor. */
+async function agePages(name: string) {
+  if (!process.env.VERCEL || !PUBLIC_FILE.test(name)) return
+  try {
+    const ctx = (globalThis as Record<symbol, { get?: () => { purge?: { invalidateByTag?: (tag: string | string[]) => Promise<void> } } } | undefined>)[Symbol.for('@vercel/request-context')]
+    await ctx?.get?.().purge?.invalidateByTag?.('page')
+  } catch { /* the page is an hour old at most */ }
+}
 async function dropShared(name: string) {
+  await agePages(name)
   try {
     const { revalidateTag } = await import('next/cache')
     revalidateTag(sharedTag(name)); revalidateTag(sharedListTag(name))

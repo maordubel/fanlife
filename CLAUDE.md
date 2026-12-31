@@ -1,6 +1,6 @@
 # FAN LIFE — working notes for Claude
 
-FAN LIFE is the supporter hub of the FAN LIFE universe: a multi-club football history product (archive, thirteen gates, LIFE, Legends Manager, Royal Rumble, Away Days, the terrace) at `fanlife.dubelteam.com`. Next.js 14, TypeScript, Tailwind tokens, Supabase (Football Master), Cloud Run, GitHub Actions. The audience is football supporters aged 15 to 55, with fathers and sons at the centre: the club passing from one generation to the next, so every surface has to work for a teenager on a phone.
+FAN LIFE is the supporter hub of the FAN LIFE universe: a multi-club football history product (archive, thirteen gates, LIFE, Legends Manager, Royal Rumble, Away Days, the terrace) at `fanlife.dubelteam.com`. Next.js 14, TypeScript, Tailwind tokens, Supabase (Football Master), Vercel Hobby, GitHub Actions. The audience is football supporters aged 15 to 55, with fathers and sons at the centre: the club passing from one generation to the next, so every surface has to work for a teenager on a phone.
 
 What governs what:
 
@@ -105,7 +105,7 @@ npm run qa:sweep            # routes x widths: overflow, console errors, yellow 
 npm run ingest:dry          # stage and report, no database
 ```
 
-CI runs all of these on every branch; `main` goes to Cloud Run four times a day, or at once with `gh workflow run deploy-cloudrun.yml --ref main` (rule cloud-free-tier). A workflow-token push starts no CI, so an automated merge runs the suite itself first.
+CI runs all of these on every branch; Vercel builds `main` once in six hours at most, or at once when the commit's message holds `[deploy]` (rule vercel-free-tier). A workflow-token push starts no CI, so an automated merge runs the suite itself first.
 
 ## Skills that apply
 

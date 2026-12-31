@@ -6,9 +6,8 @@ name: Deploy · other apps on Cloud Run
 # deploy/static/server.mjs with deploy/static/sites/<app>.json (what their vercel.json did). The Cloudflare Worker (deploy/space/worker.js) sends
 # <name>.dubelteam.com to the service <name>. Every hour it redeploys an app whose main branch moved. No server secret is passed here.
 
+# Only by hand since 31.12.2026: Google blocked the billing account and the sites went back to Vercel (rule vercel-free-tier).
 on:
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       app:

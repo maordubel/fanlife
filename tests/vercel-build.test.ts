@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 // @ts-expect-error — a plain .mjs script, imported for its decision function
-import { decide } from '../scripts/vercel/should-build.mjs'
+import { decide, rests } from '../scripts/vercel/should-build.mjs'
 
 /**
  * Vercel's Ignored Build Step (22.9.2026): a commit is skipped ONLY when every file in it is
@@ -12,6 +12,34 @@ import { decide } from '../scripts/vercel/should-build.mjs'
  * should have shipped is worse, so every doubt builds.
  */
 const ROOT = join(__dirname, '..')
+
+describe('Vercel stays on its free plan (31.12.2026, rule vercel-free-tier)', () => {
+  it('only main is deployed', () => {
+    const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as { git: { deploymentEnabled: Record<string, boolean> } }
+    expect(config.git.deploymentEnabled).toEqual({ main: true, '*': false, '**': false })
+  })
+
+  it('the site goes up once in six hours at most; [deploy] and a silent site go up at once', () => {
+    const now = Date.parse('2026-12-31T12:00:00Z'), young = { builtAt: '2026-12-31T10:00:00Z' }
+    expect(rests(young, 'a change', now)).toBe(true)
+    expect(rests(young, 'a change [deploy]', now)).toBe(false)
+    expect(rests({ builtAt: '2026-12-31T05:00:00Z' }, 'a change', now)).toBe(false)
+    expect(rests(null, 'a change', now)).toBe(false)
+  })
+
+  it('public pages are kept by the CDN; the desk, the APIs, LIFE and the visitor\'s own pages never are', async () => {
+    // @ts-expect-error — a plain .mjs config
+    const { PAGE_KEPT, RECORD_KEPT } = await import('../next.config.mjs')
+    const { pathToRegexp } = (await import('node:module')).createRequire(join(ROOT, 'package.json'))('next/dist/compiled/path-to-regexp')
+    const page = pathToRegexp(PAGE_KEPT) as RegExp, record = pathToRegexp(RECORD_KEPT) as RegExp
+    for (const p of ['/', '/clubs/celtic', '/market', '/market/item/3', '/memory', '/clubs/celtic/memory']) expect(page.test(p), p).toBe(true)
+    for (const p of ['/api/version', '/master/admin', '/life', '/clubs/celtic/life', '/clubs/celtic/life/athens', '/me', '/me/file', '/auth/callback', '/book/order/2', '/sitemap.xml', '/studio-cancel']) {
+      expect(page.test(p), p).toBe(false)
+      expect(record.test(p), p).toBe(false)
+    }
+    for (const p of ['/archive', '/clubs/al-ahly/kit-archive', '/clubs/celtic/memory']) expect(record.test(p), p).toBe(true)
+  })
+})
 
 describe('should-build — the Ignored Build Step', () => {
   it('is wired in vercel.json', () => {
