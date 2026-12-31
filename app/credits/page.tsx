@@ -29,7 +29,7 @@ import copy from '@/messages/en.credits.json'
  * faces, the shirt photographs, every playable club's research sources). A source appears
  * here the day its first fact does, and leaves with it.
  *
- * The list renders complete on the server — readable without JavaScript and by a crawler —
+ * Each club's own sources are one step in, at `/credits/<club>`. The list renders complete on the server — readable without JavaScript and by a crawler —
  * and `CreditsSearch` only hides what does not match. Phone: one column, the search box
  * sticky under the masthead. Desktop: the weekly's back-pages spread (`.wkh-src`), the
  * search in the sticky side column and the shelves two-up. `/sources` redirects here
@@ -422,7 +422,10 @@ function ShirtsShelf({ rows }: { rows: ShirtPublisher[] }) {
   )
 }
 
-/** Every playable club's research sources: the weekly's cabinet of drawers, one fold per club. */
+/**
+ * Every playable club's research sources: the weekly's cabinet of drawers, one fold per club with its publishers. The drawer's
+ * sources, link by link, are `/credits/<club>`: with all 21 clubs in it this page was 22 MB (31.12.2026, rule vercel-free-tier).
+ */
 function ClubCabinet({ clubs }: { clubs: ClubShelf[] }) {
   return (
     <section id="club-archives" className={`${css.shelf} ${css.wide}`} aria-labelledby="club-archives-h" data-credit-section="" data-credits-group="clubs">
@@ -442,52 +445,29 @@ function ClubCabinet({ clubs }: { clubs: ClubShelf[] }) {
                 <small className="wk-k">{fill(copy.clubsSum, { n: club.count, p: club.publishers.length })}</small>
               </span>
             </summary>
-            <ul className="wkh-pubs">
-              {club.publishers.map((publisher) => (
-                <li key={publisher.title}>
-                  <h3 className="wkh-pub" dir="auto">
-                    <bdi>{publisher.title}</bdi> <small className="wk-k">· {publisher.rows.length}</small>
-                  </h3>
-                  <ClubRows rows={publisher.rows.slice(0, SHELF_FIRST)} club={club.name} publisher={publisher.title} />
-                  {publisher.rows.length > SHELF_FIRST && (
-                    <details className="wkh-src-more">
-                      <summary className="min-h-tap">{fill(copy.clubsMore, { n: publisher.rows.length })}</summary>
-                      <ClubRows rows={publisher.rows.slice(SHELF_FIRST)} club={club.name} publisher={publisher.title} />
-                    </details>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <div className={css.drawer}>
+              <ul className="wkh-src-rows">
+                {club.publishers.map((publisher) => (
+                  <li key={publisher.title} dir="auto" data-credit-q={q(publisher.title, club.name, ...new Set(publisher.rows.map((row) => row.host)))} data-credit-entry="">
+                    <span className="wkh-src-plain">
+                      <span className="t">
+                        <bdi>{publisher.title}</bdi>
+                      </span>
+                      <span className="wk-k wk-muted">{publisher.rows.length}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className={css.legalActions}>
+                <a className={css.btn} href={`/credits/${club.id}`}>
+                  {fill(copy.clubsMore, { n: club.count })}
+                </a>
+              </p>
+            </div>
           </details>
         ))}
       </div>
     </section>
-  )
-}
-
-function ClubRows({ rows, club, publisher }: { rows: ClubShelf['publishers'][number]['rows']; club: string; publisher: string }) {
-  return (
-    <ul className="wkh-src-rows">
-      {rows.map((row) => (
-        <li key={row.id} dir="auto" data-credit-q={q(row.title, row.host, publisher, club)} data-credit-entry="">
-          {row.url ? (
-            <a href={row.url} {...ext}>
-              <span className="t">
-                <bdi>{row.title}</bdi>
-              </span>
-              <span className="wk-k wk-muted">{row.host} ↗</span>
-            </a>
-          ) : (
-            <span className="wkh-src-plain">
-              <span className="t">
-                <bdi>{row.title}</bdi>
-              </span>
-              <span className="wk-k wk-muted">{copy.noLink}</span>
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
   )
 }
 

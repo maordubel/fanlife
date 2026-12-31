@@ -162,19 +162,27 @@ export async function clubShelves(): Promise<ClubShelf[]> {
     .filter((club) => !!club)
     .map((club) => club!.data)
     .sort((a, b) => a.identity.name.localeCompare(b.identity.name))
-  return clubs.map((club) => {
-    const byPublisher = new Map<string, ClubSource[]>()
-    for (const source of club.sources) {
-      const url = address(source.url)
-      const rows = byPublisher.get(source.publisher) ?? []
-      rows.push({ id: source.id, title: source.title, url, host: hostOf(url) })
-      byPublisher.set(source.publisher, rows)
-    }
-    const publishers = [...byPublisher]
-      .map(([title, rows]) => ({ title, rows }))
-      .sort((a, b) => b.rows.length - a.rows.length || a.title.localeCompare(b.title))
-    return { id: club.identity.id, name: club.identity.name, count: club.sources.length, publishers }
-  })
+  return clubs.map(shelfOf)
+}
+
+/** One club's drawer, or null when it is not a playable club. */
+export async function clubShelf(id: string): Promise<ClubShelf | null> {
+  const club = (CORE_CLUB_IDS as readonly string[]).includes(id) ? await loadClub(id) : null
+  return club && shelfOf(club.data)
+}
+
+function shelfOf(club: NonNullable<Awaited<ReturnType<typeof loadClub>>>['data']): ClubShelf {
+  const byPublisher = new Map<string, ClubSource[]>()
+  for (const source of club.sources) {
+    const url = address(source.url)
+    const rows = byPublisher.get(source.publisher) ?? []
+    rows.push({ id: source.id, title: source.title, url, host: hostOf(url) })
+    byPublisher.set(source.publisher, rows)
+  }
+  const publishers = [...byPublisher]
+    .map(([title, rows]) => ({ title, rows }))
+    .sort((a, b) => b.rows.length - a.rows.length || a.title.localeCompare(b.title))
+  return { id: club.identity.id, name: club.identity.name, count: club.sources.length, publishers }
 }
 
 /** One map source of LIFE's real districts (rule life-city-method): read from each `public/life/city/<club>.json`. */
