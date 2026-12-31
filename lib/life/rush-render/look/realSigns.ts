@@ -41,7 +41,7 @@ export function signShape(s: RealSign, wall: Pick<SignWall, 'L'>, rise = 1): THR
     const face = (z: number, k = 1): void => g.quad([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], p.cell, k)
     if (p.kind === 'board') { g.box(x0 - 0.04, x1 + 0.04, y0 - 0.04, y1 + 0.04, 0, 0.2, edge); face(0.21) }
     // letters of iron and glass: their depth is themselves again, darker, behind
-    else if (p.kind === 'letters') { for (const [z, k] of [[0.1, 0.42], [0.15, 0.5], [0.2, 0.58]] as const) face(z, k); face(0.25) }
+    else if (p.kind === 'letters') { const deep = h < 0.8 ? h * 0.06 : Math.min(0.25, h * 0.2); for (const [z, k] of [[0.4, 0.42], [0.6, 0.5], [0.8, 0.58]] as const) face(deep * z, k); face(deep) } // (small letters stand nearer the wall: at a full depth the H of the hotel's read as an M)
     else if (p.kind === 'awning') {
       // the cloth from the wall down over the pavement, its scalloped edge hanging from the rail; seen from under as well
       const out = 1.45, drop = h * 0.62, hang = h * 0.17, cut = 0.17, a = y1 - drop
@@ -65,17 +65,19 @@ export const riseOf = (h: number): number => h / (storeysOf(h) * STOREY)
 export type RealSigns = {update(eye: V): void; setEvening(lit: number): void}
 export function createRealSigns(x: {parent: THREE.Group; d: District; /** the story's year now */ year: () => number; lite: boolean; keep: Keep; send?: (t: THREE.Texture[]) => Promise<void>}): RealSigns | null {
   const list = REAL_SIGNS.flatMap(s => { const w = signWall(x.d, s); return w ? [{s, w, at: {x: (w.l.x + w.r.x) / 2, z: (w.l.z + w.r.z) / 2}}] : [] }); if (!list.length) return null
-  const reach = x.lite ? SIGNS_REACH.lite : SIGNS_REACH.desk, up: {s: RealSign; at: V; m: THREE.Mesh}[] = []; let asked = false, gone = false, lit = 0, mat: THREE.MeshStandardMaterial | null = null
+  const reach = x.lite ? SIGNS_REACH.lite : SIGNS_REACH.desk, up: {s: RealSign; at: V; m: THREE.Mesh}[] = []; let asked = false, tries = 0, gone = false, lit = 0, mat: THREE.MeshStandardMaterial | null = null
   x.keep({dispose() { gone = true }}); const glow = () => { if (mat) mat.emissiveIntensity = 0.62 * lit }
   async function load() {
     const t = await new THREE.TextureLoader().loadAsync(`${DIR}signs${x.lite ? '-m' : ''}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = x.lite ? 4 : 8
     if (gone) { t.dispose(); return } x.keep(t); await x.send?.([t]); if (gone) return
     mat = x.keep(new THREE.MeshStandardMaterial({map: t, alphaTest: 0.5, vertexColors: true, roughness: 0.7, metalness: 0, emissive: '#fff1dd', emissiveMap: t})); glow()
+    // the glow keeps the light and dark of the shape: letters' backs and a board's edges do not shine like its face
+    mat.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vColor;') }; mat.customProgramCacheKey = () => 'real-signs'
     for (const {s, w, at} of list) { const m = new THREE.Mesh(x.keep(signShape(s, w, riseOf(x.d.buildings.find(b => b.id === s.building)!.h))), mat); m.name = `real-sign:${s.id}`; m.position.set(at.x, 0, at.z); m.rotation.y = Math.atan2(w.nx, w.nz); m.castShadow = !x.lite; m.receiveShadow = true; m.visible = false; x.parent.add(m); up.push({s, at, m}) }
   }
   return {
     update(eye) {
-      if (!asked && list.some(q => Math.hypot(eye.x - q.at.x, eye.z - q.at.z) < reach)) { asked = true; void load().catch(() => { asked = false }) }
+      if (!asked && list.some(q => Math.hypot(eye.x - q.at.x, eye.z - q.at.z) < reach)) { asked = true; void load().catch(() => { if (gone || ++tries > 3) return; setTimeout(() => { asked = false }, 4000 * tries) }) } // (asked again three times, later each time)
       const y = x.year(); for (const q of up) q.m.visible = signUp(q.s, y) && Math.hypot(eye.x - q.at.x, eye.z - q.at.z) < reach
     },
     setEvening(l) { lit = Math.max(0, Math.min(1, l)); glow() },

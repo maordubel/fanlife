@@ -26,9 +26,9 @@ def kissed(g, x, y, k, fill):
     up = [(-1, 0), (-.62, -.34), (-.26, -.52), (0, -.36), (.26, -.52), (.62, -.34), (1, 0), (.5, -.05), (0, .02), (-.5, -.05)]; lo = [(-1, .03), (-.5, .08), (0, .13), (.5, .08), (1, .03), (.66, .4), (.3, .58), (0, .62), (-.3, .58), (-.66, .4)]
     for p in (up, lo): g.polygon([(x + a * k, y + b * k) for a, b in p], fill=fill)
 
-# the French Kiss, Sheerit Israel 31: the name and what it baked are known, the look of its board is ours
+# the French Kiss, Sheerit Israel 31: the name and that it was a bakery are known, the look of its board is ours
 im, g = cell('kiss', 0, 0, 1024, 224, CREAM); g.rectangle((0, 0, 1024, 16), fill='#23407a'); g.rectangle((0, 208, 1024, 224), fill=RED)
-L = Image.new('RGBA', im.size, (0, 0, 0, 0)); word(ImageDraw.Draw(L), 'הנשיקה הצרפתית', 600, 138, 'frank', 110, RED, 2); im.alpha_composite(lean(L, .1)); kissed(g, 104, 108, 66, RED); word(g, 'מאפייה · בורקס · פיצה', 600, 192, 'heb5', 36, '#23407a', 3); put('kiss', im)
+L = Image.new('RGBA', im.size, (0, 0, 0, 0)); word(ImageDraw.Draw(L), 'הנשיקה הצרפתית', 600, 138, 'frank', 110, RED, 2); im.alpha_composite(lean(L, .1)); kissed(g, 104, 108, 66, RED); word(g, 'מאפייה', 600, 192, 'heb5', 36, '#23407a', 3); put('kiss', im)
 im, g = cell('kissBlade', 0, 1536, 256, 256); g.ellipse((3, 3, 253, 253), fill=RED); g.ellipse((14, 14, 242, 242), fill=CREAM); kissed(g, 128, 96, 62, RED); word(g, 'מאפייה', 128, 192, 'frank', 58, '#23407a'); put('kissBlade', im)
 
 # Home Center: the firm's own mark, the thick house of the first word and the thin second one, its blue roof

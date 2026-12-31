@@ -2,6 +2,7 @@ import {readFileSync, statSync} from 'node:fs'
 import sharp from 'sharp'
 import {describe, expect, it} from 'vitest'
 import world from '@/club-packs/hapoel-tel-aviv/world.json'
+import {HAPOEL_TA} from '@/lib/life/hood/story/tracks/hapoel-tel-aviv'
 import {isYellow} from '@/lib/isYellow'
 import {standsIn, type District} from '@/lib/life/hood/district/build'
 import {inWall} from '@/lib/life/hood/district/clear'
@@ -45,10 +46,14 @@ describe('LIFE · the real city\'s signs (rule life-real-signs)', () => {
   })
   it('come and go with their years', () => {
     const kiss = (world as {rituals?: unknown[]} & Record<string, unknown>), line = JSON.stringify(kiss); expect(line).toContain('"id":"hapoel-tel-aviv-meetup-french-kiss"'); const until = /meetup-french-kiss".*?"untilYear":(\d+)/.exec(line)![1]; expect(by('french-kiss').until).toBe(Number(until))
-    expect([1985, 1998, 1999, 2015, 2016].map(y => (['french-kiss-depot', 'french-kiss'] as const).filter(id => signUp(by(id), y)))).toEqual([['french-kiss-depot'], ['french-kiss-depot'], ['french-kiss'], ['french-kiss'], []])
+    // the street is drawn once, in his ninth year, and stays: whatever year that is, the bakery hangs on the house that is drawn, to its last year
+    for (const drawn of [1983, 1987, 1998, 1999, 2010]) { const street = {...d, buildings: d.buildings.filter(b => standsIn(b, drawn))}, up = (y: number) => REAL_SIGNS.filter(q => signUp(q, y) && signWall(street, q)).map(q => q.id)
+      expect(up(2015).filter(id => id.startsWith('french-kiss')), String(drawn)).toHaveLength(1); expect(up(2016).some(id => id.startsWith('french-kiss'))).toBe(false); if (drawn >= 1987) expect(up(2005), String(drawn)).toEqual(expect.arrayContaining(['home-center', 'home-center-corner'])) }
+    // he of the game was born in 1978: not one sign is lost to his street but the bakery's later house
+    { const built = HAPOEL_TA.born + 9, street = {...d, buildings: d.buildings.filter(b => standsIn(b, built))}; expect(REAL_SIGNS.filter(q => !signWall(street, q)).map(q => q.id)).toEqual(['french-kiss']) }
     // the bakery stays at its corner when its house changes, and each of its signs hangs on the house of its years
     { const w = signWall(d, by('french-kiss-depot'))!, t = by('french-kiss-depot').parts[0]!.t!, q = mid('french-kiss'); expect(Math.hypot(w.l.x + (w.r.x - w.l.x) * t - q.x, w.l.z + (w.r.z - w.l.z) * t - q.z)).toBeLessThan(3) }
-    for (const s of REAL_SIGNS) { const b = d.buildings.find(q => q.id === s.building)!; for (let y = 1960; y < 2032; y++) if (b.real && signUp(s, y)) expect(standsIn(b, y), `${s.id} ${y}`).toBe(true) }; expect([1986, 1987].map(y => signUp(by('mugrabi'), y))).toEqual([true, false]); expect([2010, 2011].map(y => signUp(by('photo-house'), y))).toEqual([true, false])
+    expect([1986, 1987].map(y => signUp(by('mugrabi'), y))).toEqual([true, false]); expect([2010, 2011].map(y => signUp(by('photo-house'), y))).toEqual([true, false])
     // one wall never carries two names in one year
     for (let y = 1960; y < 2032; y++) { const on = REAL_SIGNS.filter(s => signUp(s, y)).map(s => `${s.building}:${s.wall.x}`); expect(new Set(on).size, String(y)).toBe(on.length) }
     expect(REAL_SIGNS.filter(s => s.building === 31676).map(s => signUp(s, 1997))).toEqual([true, false])

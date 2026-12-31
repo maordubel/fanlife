@@ -34,7 +34,10 @@ export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'f
   /** the last year it stood */ to?: number; /** its roof where it is known: tiles, corrugated sheet, or flat */ roof?: 'tile' | 'sheet' | 'flat'
   /** one of the streets drawn exactly as they stood (`Precinct`): no block stands in for what is not there yet, or any more */ real?: true}
 /** does the building stand in the story's year? Elsewhere in the city a low block stays before its year (its street would have a hole); in a precinct the hole is the truth */
-export const standsIn = (b: Pick<DBuilding, 'y' | 'to' | 'h' | 'real'>, year: number) => b.real ? (!b.y || b.y <= year) && (!b.to || year <= b.to) : !b.y || b.y <= year || b.h < 21
+/** The street is drawn once, as it stood in his ninth year, and stays so all his life: the house of the Home Center by the ground (1990)
+ *  stands three years early for a boy of 1978, or the place he meets his friends at would never be there at all */
+const SOONER: Readonly<Record<number, number>> = {8114: 1987}
+export const standsIn = (b: Pick<DBuilding, 'y' | 'to' | 'h' | 'real'> & {id?: number}, year: number) => b.real ? (!b.y || (SOONER[b.id ?? 0] ?? b.y) <= year) && (!b.to || year <= b.to) : !b.y || b.y <= year || b.h < 21
 /** streets drawn exactly as they stood: every footprint where it is and as long as it is, none made up (OSM metres; `ring`: the ground's own way round, already in the game's metres) */
 /** opens a court into a footprint from its longest wall: it starts `from` metres along that wall (from its small-x end), `wide` along it, `deep` in */
 export function openCourt(p: readonly V[], o: {from: number; wide: number; deep: number}): V[] {
