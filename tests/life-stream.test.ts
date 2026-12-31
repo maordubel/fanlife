@@ -102,6 +102,6 @@ describe('LIFE · every picture on the card is as large as it is seen (rule life
   })
   it('each device has its ceiling, a phone that fell a lower one', () => {
     expect(ceilingFor(true, false)).toBe(CARD.phone); expect(ceilingFor(true, false, 8)).toBe(CARD.phone); expect(ceilingFor(true, false, 2)).toBe(CARD.tight); expect(ceilingFor(true, true, 8)).toBe(CARD.tight)
-    expect(ceilingFor(false, false)).toBe(CARD.desk); expect(ceilingFor(false, false, 4)).toBe(CARD.deskSmall); expect(ceilingFor(false, false, 8)).toBe(CARD.desk)
+    expect(ceilingFor(false, false)).toBe(CARD.desk); expect(ceilingFor(false, false, 4)).toBe(CARD.deskSmall); expect(ceilingFor(false, false, 8)).toBe(CARD.desk); expect(ceilingFor(false, false, 8, true)).toBe(CARD.deskShared); expect(CARD.deskShared).toBeGreaterThan(CARD.phone)
   })
 })

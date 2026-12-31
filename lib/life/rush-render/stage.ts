@@ -3696,7 +3696,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const picCap = pictureCap(phone, gpuHurt())
   const onCard = (t: THREE.Texture) => !!(renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture
   /** each picture on the card as large as it is seen, and all of them under one ceiling (look/stream.ts) */
-  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory), phone ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
+  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory, !phone && onSmallDesk()), phone ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
   /** the pictures of a street that has only just come up stay lower for a while, and nothing else is made beside its first pictures (look/calm.ts) */
   let calmTill = 0, rising = 0
   const riseIn = (ms: number, calm: number) => { if (!picCap) return; calmTill = performance.now() + calm; const my = ++rising; setTimeout(() => { if (my === rising && restRun >= 0) stream.ease(Infinity) }, ms) }

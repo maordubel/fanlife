@@ -92,3 +92,12 @@ describe('what is not looked at weighs nothing', () => {
     const s = readFileSync('lib/life/rush-render/look/cityKit.ts', 'utf8'); expect(s).toContain('plan.length = 0; for (const s of stood) if (s.state < 0) { s.puts = NONE'); expect(s).toContain('s.puts = s.again()')
   })
 })
+
+describe('LIFE · a computer with its card inside the processor is kept like a phone', () => {
+  it('builds only what is about to be seen, and its loading never waits for the town', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s).toMatch(/const gate = \(phone \|\| onSmallDesk\(\)\) && level\.hood \? programGate\(/)
+    expect(s).toMatch(/if \(deskHood && gate\) \{[^\n]*await firstPrograms\([^\n]*> DESK_COMPILE_MS\) \}\s+else if \(deskHood\) void joinLater\(/)
+    expect(s).toMatch(/ceilingFor\(phone, gpuHurt\(\), [^\n]*!phone && onSmallDesk\(\)\)/)
+  })
+})

@@ -18,5 +18,6 @@
 10. The gate counts the programs the card holds (`life-phone-limits.mjs` `built`). The limit only goes down.
 11. **His picture in a glass is a picture too**: whatever draws the street outside its own frame (`heroPhoto`) passes `lastLook` first. It sends him alone: a round of the whole street made for one picture sent 34 MB in that frame. His rooms are a case of the gate (`panathinaikos-rooms`: the phone was closed on opening the wardrobe, 30.12.2026).
 12. **A part of the game that did not arrive is asked for again** (`hood/fetched.ts`), three times over six seconds, before he is shown an error; and a failure is reported by its name (`failWhy`).
+13. **A computer whose card sits inside its processor is kept like a phone** (`onSmallDesk`): it builds only what is about to be seen, and its pictures stop at `CARD.deskShared`, the farthest giving first. It has no memory of its own (Intel UHD 600, 31.12.2026: over a minute to open, 206 programs, 405 MB, 5 pictures a second).
 
 Held by `tests/life-fetched.test.ts`, `tests/life-only-what-is-due.test.ts` and `npm run life:phone-gate`. Goes with `life-opens-everywhere` and `life-card-in-portions`.
