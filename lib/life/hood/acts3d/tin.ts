@@ -198,11 +198,11 @@ export const tinStars = (s: TinS): Stars => capped(s, (s.phase !== 'end' || !s.t
 export const filled = (s: Pick<TinS, 'rows' | 'row' | 'n'>): {n: number; of: number} => ({n: s.rows.slice(0, s.row).reduce((a, b) => a + b, 0) + s.n, of: s.rows.reduce((a, b) => a + b, 0)})
 
 /* ─── the picture ─── */
-/** from the other side of the counter: his whole face over the tin, and the row in front of him. Something fell out: it is seen near, and then the lens goes back for the two who look at it */
+/** from the other side of the counter: his whole face over the tin, and the row in front of him. Something fell out: it is seen near, and then the lens goes back for the two who look at it, as it does when all is poured (he comes closer then, and nobody so near the lens is drawn) */
 export function tinCam(s: Pick<TinS, 'v' | 'phase'> & {pt?: number}, aspect: number): ArenaCam {
-  const tall = aspect < 1, f = s.v === 'fund', find = s.phase === 'find' && (s.pt ?? 0) > 0.8
+  const tall = aspect < 1, f = s.v === 'fund', find = s.phase === 'end' || (s.phase === 'find' && (s.pt ?? 0) > 0.8)
   if (f) return tall ? {at: p3(-0.23, 2.02, 2.0), look: p3(-0.23, 1.03, 0.1), fov: 56, rate: 5} : {at: p3(-0.27, 1.95, 2.0), look: p3(-0.27, 1.16, 0.15), fov: 46, rate: 5}
-  return tall ? (find ? {at: p3(-0.45, 1.85, 2.5), look: p3(-0.45, 1.12, 0.2), fov: 62, rate: 5} : {at: p3(-0.09, 1.94, 1.27), look: p3(-0.09, 1.05, 0.3), fov: 57, rate: 5}) : {at: p3(-0.3, 1.88, 1.85), look: p3(-0.3, 1.2, 0.25), fov: 44, rate: 5}
+  return tall ? (find ? {at: p3(-0.45, 1.85, 2.5), look: p3(-0.45, 1.12, 0.2), fov: 62, rate: 5} : {at: p3(-0.09, 1.94, 1.27), look: p3(-0.09, 1.06, 0.3), fov: 57, rate: 5}) : {at: p3(-0.3, 1.88, 1.85), look: p3(-0.3, 1.2, 0.25), fov: 44, rate: 5}
 }
 /** where a coin is, how flat it lies, and how far it has turned */
 export function coinAt(s: Pick<TinS, 't' | 'v'>, c: Coin): {at: L3; lie: number; turn: number} {
@@ -279,12 +279,12 @@ function entry(s: TinS): FilmShot[] {
   ]
 }
 function exit(s: TinS, h: L3, good: boolean): FilmShot[] {
-  const tall = s.aspect < 1, w = s.phase === 'end' ? endOf(s) : good ? 'exact' : 'near', f = s.v === 'fund', y = h.y + (f ? 1.3 : 1.05), mid = h.u - (f ? 0.28 : tall ? 0.35 : 0.4), b = tall && !f ? 0.35 : 0 // (upright the lens stands back for the two of them)
+  const tall = s.aspect < 1, w = s.phase === 'end' ? endOf(s) : good ? 'exact' : 'near', f = s.v === 'fund', y = h.y + (f ? 1.3 : 1.05), mid = h.u - (f ? 0.28 : tall ? 0.41 : 0.4), b = tall && !f ? 0.35 : 0 // (upright the lens stands back for the two of them)
   // exact: straight at him, and what is his now. Near: from the side of the tin. A heap: all of it, and the two of them. Short: down the row to the circle under his finger
   return w === 'exact' ? [shot(6, [p3(mid + 0.1, y + 0.3, 2.5 + b), p3(mid, y - 0.05, 0.1), tall ? 58 : 38], [p3(mid + 0.06, y + 0.26, 2.3 + b), p3(mid, y - 0.03, 0.1), tall ? 58 : 38])]
-    : w === 'near' ? [shot(6, [p3(mid + 0.6, y + 0.2, 2.3 + b), p3(mid + 0.02, y - 0.04, 0.12), tall ? 58 : 38], [p3(mid + 0.52, y + 0.18, 2.15 + b), p3(mid + 0.02, y - 0.02, 0.12), tall ? 58 : 38])]
-      : w === 'heap' ? [shot(6, [p3(mid, y + 0.42, 2.2 + b), p3(mid, y - 0.18, 0.2), tall ? 60 : 40], [p3(mid, y + 0.62, 2.55 + b), p3(mid, y - 0.2, 0.2), tall ? 60 : 40])]
-        : [shot(6, [p3(mid - 0.35, y + 0.3, 2.3 + b), p3(mid + 0.02, y - 0.08, 0.12), tall ? 58 : 38], [p3(mid - 0.42, y + 0.28, 2.15 + b), p3(mid + 0.02, y - 0.06, 0.12), tall ? 58 : 38])]
+    : w === 'near' ? [shot(6, [p3(mid + 0.6, y + 0.2, 2.3 + b), p3(mid + 0.02, y - 0.04, 0.12), tall ? 60 : 38], [p3(mid + 0.52, y + 0.18, 2.15 + b), p3(mid + 0.02, y - 0.02, 0.12), tall ? 60 : 38])]
+      : w === 'heap' ? [shot(6, [p3(mid, y + 0.42, 2.2 + b), p3(mid, y - 0.1, 0.2), tall ? 60 : 40], [p3(mid, y + 0.62, 2.55 + b), p3(mid, y - 0.16, 0.2), tall ? 60 : 40])]
+        : [shot(6, [p3(mid - 0.35, y + 0.3, 2.3 + b), p3(mid + 0.02, y + 0.02, 0.12), tall ? 60 : 40], [p3(mid - 0.42, y + 0.28, 2.2 + b), p3(mid + 0.02, y + 0.04, 0.12), tall ? 60 : 40])]
 }
 
 const K = 'story.act3d.tin', A = 'story.act.coin-count'
@@ -293,16 +293,16 @@ const WORDS: PlugWords = {
   [`${A}.cut.1`]: 'An old tin, full of coins', [`${A}.cut.2`]: 'Every circle wants one', [`${A}.cut.3`]: 'And not one more',
   [`${A}.cut.1.batteries`]: 'Dad’s radio went quiet', [`${A}.cut.2.batteries`]: 'You brought the tin', [`${A}.cut.3.batteries`]: 'A row for each battery',
   [`${A}.cut.1.one`]: 'You still owe him one', [`${A}.cut.2.one`]: 'The tin is full', [`${A}.cut.3.one`]: 'He wants one. Only one',
-  [`${A}.cut.1.window`]: 'The new shirt is six', [`${A}.cut.2.window`]: 'This is all you have', [`${A}.cut.3.window`]: 'Six circles. Is it enough?',
+  [`${A}.cut.1.window`]: 'The shirt in the window', [`${A}.cut.2.window`]: 'This is all you have', [`${A}.cut.3.window`]: 'Six circles. Is it enough?',
   [`${A}.story.exact`]: 'Every circle full, and not a coin more.',
-  [`${A}.story.near`]: 'Somebody came along for the walk. He went back in, laughing.',
+  [`${A}.story.near`]: 'One too many came along for the walk. Back in the tin it went, and you both laughed.',
   [`${A}.story.heap`]: 'Coins everywhere. You were both laughing too hard to count.',
   [`${A}.story.short`]: 'It’s short. Now you know exactly how much is missing.',
   'story.act3d.do.coin-count': 'Fill the circles. Not a coin more', 'story.act3d.do.coin-count.one': 'Tip out one coin. Only one', 'story.act3d.do.coin-count.window': 'Lay down every coin you have',
   'story.act3d.how.tin': 'Slide right to tip the tin. Slide back to stop.',
-  'story.act3d.tap.tin': 'One coin for me',
+  'story.act3d.tap.tin': 'Tip one out for me',
   'story.act3d.score.tin': 'circles',
-  'story.act3d.stat.tin': 'Circles filled: {n} of {of}', 'story.act3d.stat.tin.over': 'Came along for the walk: {n}', 'story.act3d.stat.tin.flat': 'Lay down by themselves: {n} of {of}',
+  'story.act3d.stat.tin': 'Circles filled: {n} of {of}', 'story.act3d.stat.tin.over': 'Coins over: {n}', 'story.act3d.stat.tin.flat': 'Lay down by themselves: {n} of {of}',
   [`${K}.goal.fill`]: 'Fill every circle', [`${K}.goal.stop`]: 'Now stop', [`${K}.goal.stuck`]: 'Hold it over', [`${K}.goal.one`]: 'One coin. Only one', [`${K}.goal.flat`]: 'Lay them down gently', [`${K}.goal.wait`]: 'Look what came out', [`${K}.goal.end`]: 'Look up',
   [`${K}.hint`]: 'The further you slide, the faster they come.',
   [`${K}.ctl.tip`]: 'Tip', [`${K}.ctl.more`]: 'Faster',
@@ -322,7 +322,7 @@ const WORDS: PlugWords = {
   [`${K}.say.find.marble`]: '“A marble. That’s worth more.”',
   [`${K}.say.find.cap`]: '“A bottle cap. It wanted to be money.”',
   [`${K}.say.find.whistle`]: '“A whistle. So you’re the referee.”',
-  [`${K}.say.find.wrapper`]: '“Only the wrapper. Who ate the sweet?”',
+  [`${K}.say.find.wrapper`]: '“Only the wrapper. Who ate the rest?”',
   [`${K}.say.end.exact`]: '“Not a coin more. Who taught you?”',
   [`${K}.say.end.near`]: '“One came along for the walk.”',
   [`${K}.say.end.heap`]: '“You bought the whole counter!”', [`${K}.say.end.heap.fund`]: '“I said pour, not flood!”',
@@ -335,7 +335,7 @@ function say(s: TinS): {key: string; who: string} | null { if (!s.said || s.t < 
 
 export const TIN_PLUG = plug<TinS>({
   id: TIN_ID, kind: 'tin', home: 'kiosk', family: 'hands', calm: true, track: 'cobblestones-and-saltwater', demo: 1e9, words: WORDS, cancel,
-  guide: ['Tip it', 'Slide right to tip the tin. Slide back to stop.', 'The further you slide, the faster the coins come, and they don’t stop by themselves. A coin that leans over the edge can still be taken back. Stop when the last circle is full.'],
+  guide: ['Tip it', 'Slide right to tip the tin. Slide back to stop.', 'The further you slide, the faster they come, and they don’t stop by themselves. A coin that leans out can still go back in. Stop when the last circle is full.'],
   controls: [{id: 'tip', label: `${K}.ctl.tip`, hold: true, keys: ['ArrowRight', ' ', 'Enter']}, {id: 'more', label: `${K}.ctl.more`, hold: true, keys: ['ArrowUp', 'd']}],
   shows: s => s.phase === 'pour', press, value: (s, id) => (s.btn === id && s.phase === 'pour' ? clamp(s.p) : null),
   cue: (s, L) => {

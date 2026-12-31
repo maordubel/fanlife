@@ -20,7 +20,7 @@ import type {ActCue} from '../acts/acts'
 import type {SfxName} from '../sfx'
 import type {FilmShot} from './film'
 import {plug, type PlugWords} from './plug'
-import {capped, clamp, lerp, resultOf, seeded, type Act3dState, type ArenaActor, type ArenaCam, type L3, type Stars, type Touch3} from './types'
+import {burst, capped, clamp, lerp, resultOf, seeded, type Act3dState, type ArenaActor, type ArenaCam, type L3, type Stars, type Touch3} from './types'
 
 export const STACK_ID = 'crate-shift'
 /** `grown` is what it is when nobody says otherwise: a man, his mate and a wall */
@@ -72,7 +72,8 @@ export const helperOf = (s: Pick<StackS, 'v'>): 'mate' | 'kiosk' => (s.v === 'gr
 const fetches = (s: Pick<StackS, 'v'>, k: number) => s.v === 'his' || (turns(s) && k > 2)
 /** the last one of the boy of twelve goes down on the pavement */
 const onSeat = (s: Pick<StackS, 'v' | 'k' | 'n'>) => s.v === 'seat' && s.k === s.n - 1
-const glassIn = (s: Pick<StackS, 'v' | 'n'>, k: number) => s.v === 'empties' || k >= s.n - 2
+/** (the one he is going to sit on is a closed one) */
+const glassIn = (s: Pick<StackS, 'v' | 'n'>, k: number) => s.v === 'empties' || (s.v === 'seat' ? k === s.n - 2 : k >= s.n - 2)
 
 /* ─── the tower ─── */
 export const topOf = (s: Pick<StackS, 'xs' | 'v' | 'k' | 'n'>): number => (onSeat(s) ? CRATE.h : s.xs.length * CRATE.h)
@@ -133,12 +134,14 @@ function land(s: StackS): ActCue[] {
   const top = topOf(s), bang = s.down && !s.auto && s.hit > STACK.bang; let e = swingOf(s); if (bang) e += STACK.bangs * swingV(s)
   if (s.auto === 2 && s.autoT >= STACK.patience) e = clamp(e, -STACK.kind, STACK.kind)
   s.y = top; s.vy = 0; const ev: ActCue[] = []
-  if (bang) { s.shiver = 0; s.run = 0; if (s.k >= 2) s.bangs++; ev.push('bounce'); say1(s, 'bang') }
+  if (bang) { s.shiver = 0; s.run = 0; if (s.k >= 2) s.bangs++; ev.push('bounce'); say1(s, 'bang'); burst(s, 'dust', p3(baseX(s), top, TOWER.v - CRATE.d / 2), 10) }
   if (Math.abs(e) > sitsOf(s)) { go(s, 'back'); s.backs++; s.auto = 0; s.tire = 1; s.low = 0; if (!bang) say1(s, 'back'); return bang ? ev : ['stamp-miss'] }
   const good = !bang && Math.abs(e) <= flushOf(s), x = baseX(s) + (good ? 0 : e), was = Math.abs(leanOf(s)) > STACK.leans
   s.sets.push({x, true: good}); s.last = good ? 'true' : 'off'; if (onSeat(s)) s.seat = x; else s.xs.push(x)
   const leans = Math.abs(leanOf(s)) > STACK.leans; go(s, 'sit'); s.auto = 0
   if (s.v === 'empties') ev.push('coins')
+  // (one that sat true says so along the line he was looking at)
+  if (good) for (const q of [-1, 1]) burst(s, 'chalk', p3(x + (q * CRATE.w) / 2, top, TOWER.v - CRATE.d / 2), 6)
   if (good) { s.run++; ev.push('stamp', 'click'); if (s.run % 3 === 0) ev.push('whistle'); if (trues(s) === 1) say1(s, 'flush') } else { s.run = 0; if (!bang) { ev.push('mat'); if (s.sets.filter(q => !q.true).length === 1) say1(s, 'off') } }
   if (leans && !was) say1(s, 'lean', 2.4); if (turns(s) && s.xs.length === 7 && !leans) say1(s, 'high')
   return ev

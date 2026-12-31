@@ -136,7 +136,7 @@ function moments(v: TinWay, see: (s: TinS, at: string) => void, every = 6, level
       if (how === 'careful') { if (want && !s.down) touch(s, 'down', 0.3); if (s.down) touch(s, want || full < 10 ? 'move' : 'up', 0.4) } else if (how === 'wild') { if (!s.down) touch(s, 'down', 0.2); touch(s, 'move', 0.8) } else if (how === 'help' && i % 60 === 0) D.tap(s as never)
       step(s); if (i++ % every === 0) see(s, `${v} ${how} ${level} ${s.phase} ${s.t.toFixed(1)}`) } }
 }
-const BODY: Readonly<Record<TinWay, readonly number[]>> = {batteries: [1.16], one: [1.27], window: [1.33], fund: [1.42, 1.76]}
+const BODY: Readonly<Record<TinWay, readonly number[]>> = {batteries: [1.16, 1.27], one: [1.27], window: [1.33], fund: [1.42, 1.76]}
 /** the lens to somebody, as the engine asks it: the upper part of him, a head's room beyond the near plane (rush-render/lens.ts) */
 const away = (c: ArenaCam, a: L3, tall: number) => { let m = 9; for (let i = 0; i <= 10; i++) { const y = a.y + tall * (0.62 + 0.038 * i); m = Math.min(m, Math.hypot(c.at.u - a.u, c.at.y - y, c.at.v - a.v)) } return m }
 
@@ -220,7 +220,7 @@ describe('the picture and the words of it', () => {
     for (const f of ['lib/life/rush-render/acts/tin.ts', 'lib/life/hood/acts3d/tin.ts']) for (const [hex] of readFileSync(f, 'utf8').matchAll(/#[0-9a-f]{6}\b/gi)) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, top = Math.max(r, g, b), d = top - Math.min(r, g, b), h = d ? 60 * (top === r ? ((g - b) / d + 6) % 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4) : 0; expect(h >= 38 && h <= 70 && d / top > 0.35 && top > 0.35, `${f} ${hex}`).toBe(false) }
   })
   it('its words: every line there is, short enough to be said and to be read, in English quotes of its own', () => {
-    const W = P.words, said = Object.entries(W).filter(([k]) => k.includes('.say.')); expect(P.guide[2].length).toBeLessThanOrEqual(215)
+    const W = P.words, said = Object.entries(W).filter(([k]) => k.includes('.say.')); expect(P.guide[2].length).toBeLessThanOrEqual(170)
     for (const [k, l] of said) { expect(l.split(/\s+/).length, k).toBeLessThanOrEqual(8); expect(l.length, k).toBeLessThanOrEqual(46); expect(l, k).toMatch(/^“.*”$/) } for (const [k, l] of Object.entries(W)) { expect(l, k).not.toMatch(/—|–/); if (/\.cut\./.test(k)) expect(l.length, k).toBeLessThanOrEqual(28) }
     // whatever a moment asks for, it is there: what is said, the goal, the hint, the number at the end, and the line of the finger
     for (const v of WAYS) moments(v, s => { const l = D.say!(s as never), w = D.words(s as never); for (const k of [...(l ? [l.key] : []), w.goal, w.hint, P.stat(s as never).key]) expect(W[k], k).toBeTruthy(); P.cue(s as never, k => { expect(W[`story.act.cue.${k}`], k).toBeTruthy(); return k }) }); for (const v of WAYS) { const s = make(v); wait(s, 0.6); expect(D.say!(s as never)!.key).toContain(`${v}.start`) }

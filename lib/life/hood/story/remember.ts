@@ -342,6 +342,10 @@ export const AFTER: readonly {mission: string; when: (s: S) => boolean; key: str
   {mission: 'lead-the-way', when: is('act:colours:lit', 'few'), key: 'story.mem.colours.few'},
   // the line of a small pitch (acts3d/ear.ts): a year on, going home from another match, the one who looked says what was there
   ...(['both', 'all', 'level', 'most', 'some', 'few'] as const).map(k => ({mission: 'count-them-back', when: is('act:ear:watched', k), key: `story.mem.ear.${k}`})),
+  // his childhood's own work (acts3d/{wash,stack,tin}.ts): the neighbour two years after the car, the kiosk man when he is fifteen
+  ...(['mirror', 'rubs', 'striped'] as const).map(k => ({mission: 'the-window', when: is('act:since-new:end', k), key: `story.mem.since-new.${k}`})),
+  ...(['stands', 'held'] as const).map(k => ({mission: 'too-dear', when: is('act:tower:end', k), key: `story.mem.tower.${k}`})),
+  ...(['exact', 'heap'] as const).map(k => ({mission: 'too-dear', when: is('act:tin:end', k), key: `story.mem.tin.${k}`})),
   ...PAYOFF_AFTER,
 ]
 const kindOf = (key: string): 'child' | 'mum' | 'memory' => key.startsWith('story.child.') ? 'child' : key.startsWith('story.mum.') ? 'mum' : 'memory'

@@ -29,8 +29,8 @@ export const LANES: readonly number[] = Array.from({length: DOOR.n}, (_, i) => D
 export const ROWS = 37, BOTTLES = 7, ROW_H = (DOOR.y1 - DOOR.y0) / ROWS
 /** the door's own skin: upright paint, and the glass over it that leans in */
 export const skinV = (y: number): number => DOOR.v + Math.max(0, y - DOOR.belt) * DOOR.lean
-export const WASH = {/** seconds over the roof, and metres a second down the door */ cross: [0.8, 0.7, 0.62, 0.55], fall: [0.55, 0.65, 0.75, 0.85],
-  /** how far ahead of the edge and how far behind it still shines, how much of a stripe has to, and how many stripes for all the stars */ early: [0.08, 0.06, 0.05, 0.04], late: [0.26, 0.22, 0.18, 0.15], need: [0.7, 0.75, 0.8, 0.85], three: [4, 4, 5, 5],
+export const WASH = {/** seconds over the roof, and metres a second down the door */ cross: [0.8, 0.7, 0.62, 0.55], fall: [0.55, 0.62, 0.68, 0.76],
+  /** how far ahead of the edge and how far behind it still shines, how much of a stripe has to, and how many stripes for all the stars */ early: [0.08, 0.06, 0.05, 0.04], late: [0.28, 0.27, 0.26, 0.22], need: [0.7, 0.75, 0.8, 0.85], three: [4, 4, 5, 5],
   /** the cloth over the finger, its pace, by the button, and how near the top the bottle begins to tip */ over: 0.3, pace: 2, climb: 0.9, tip: 0.15, /** ahead of the water it goes heavier (the first levels) */ heavy: 0.7,
   /** after the strip it drops faster; round the handle slower; how long the second pour is waited for */ after: 1.4, round: 0.42, again: 0.5, /** the drops have dried */ dry: 0.9, /** enough of them to be looked in */ enough: 3} as const
 export const REST = 7, LOOK_S = 8
