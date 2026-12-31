@@ -22,6 +22,7 @@ import {HOME_RADIO, loadHomeSet, type ShopSet} from './shopSet'
 import {ballsFor} from './balls'
 import {housePaper, lay, pin, pinUp} from './housePrint'
 import {paintedParts} from '../human/print'
+import {LOAF} from '../handThing'
 import {CUTTINGS, OVER_DESK} from '@/lib/life/paperwork'
 
 export type HomeCtx = {
@@ -382,8 +383,14 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     else { const q = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.9, 0.54)), keep(std('#ffffff', {map: keep(wallArt('line-up', club, second, 3)), roughness: 0.75}))); q.position.set(x, y + 1.72, L.z0 + 0.135); scene.add(q); hang(q) } }
   // the kitchen: two cups and the bread on the table, the kettle on the stove, the calendar by the back door, a tea towel
   { const kt = p.things.find(b => b.id === 'kitchen-table')!, st = p.things.find(b => b.id === 'stove')!
-    for (const [dx, dz] of [[0.3, 0.3], [0.85, 0.6]] as const) put(cream, {x0: kt.x0 + dx, x1: kt.x0 + dx + 0.08, z0: kt.z0 + dz, z1: kt.z0 + dz + 0.08}, y + kt.h, y + kt.h + 0.09)
-    put(wood('#b98a55'), {x0: kt.x0 + 0.5, x1: kt.x0 + 0.78, z0: kt.z0 + 0.12, z1: kt.z0 + 0.26}, y + kt.h, y + kt.h + 0.1)
+    // two enamel mugs, tea in one, and the half loaf that is left, on its board (they were three plain boxes: seen in play 31.12.2026)
+    { const paint = keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55})), top = y + kt.h + 0.01, mug = (dx: number, dz: number, turn: number, tea: boolean): [THREE.BufferGeometry, string][] => ([
+        [new THREE.LatheGeometry([[0.001, 0.003], [0.034, 0.003], [0.037, 0.008], [0.0385, 0.08], [0.0355, 0.08], [0.034, 0.012], [0.001, 0.012]].map(([r, h]) => new THREE.Vector2(r, h)), 22), '#efe9dc'],
+        [new THREE.TorusGeometry(0.0372, 0.0022, 6, 22).rotateX(Math.PI / 2).translate(0, 0.081, 0), club], [new THREE.TorusGeometry(0.023, 0.0045, 7, 14, Math.PI).rotateZ(-Math.PI / 2).translate(0.037, 0.044, 0), '#efe9dc'],
+        ...(tea ? [[new THREE.CircleGeometry(0.0352, 20).rotateX(-Math.PI / 2).translate(0, 0.064, 0), '#7a3f1c'] as [THREE.BufferGeometry, string]] : [])] as [THREE.BufferGeometry, string][]).map(([g, c]) => [g.rotateY(turn).translate(kt.x0 + dx, top, kt.z0 + dz), c])
+      const set = new THREE.Mesh(keep(paintedParts([...mug(0.34, 0.34, 0.7, true), ...mug(0.89, 0.64, 2.6, false), [new RoundedBoxGeometry(0.31, 0.018, 0.19, 2, 0.008).rotateY(0.14).translate(kt.x0 + 0.64, top + 0.009, kt.z0 + 0.19), '#a9794a']])), paint)
+      const loaf = new THREE.Mesh(keep(LOAF.geo()), keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: LOAF.rough}))); loaf.name = 'half-loaf'; loaf.position.set(kt.x0 + 0.65, top + 0.045, kt.z0 + 0.19); loaf.rotation.y = 0.3
+      for (const m of [set, loaf]) { m.castShadow = !c.lite; m.receiveShadow = true; scene.add(m) } }
     { const m0 = mark(); put(keep(std('#9aa0a6', {roughness: 0.35, metalness: 0.6})), {x0: st.x0 + 0.2, x1: st.x0 + 0.42, z0: st.z0 + 0.3, z1: st.z0 + 0.52}, y + st.h, y + st.h + 0.2)
       swap(m0, 'kettle', {x: st.x0 + 0.31, y: y + st.h, z: st.z0 + 0.41, face: 'x+', turn: 0.5, h: 0.27}) }
     // the flowered jug of water on the table, as in every kitchen of the series

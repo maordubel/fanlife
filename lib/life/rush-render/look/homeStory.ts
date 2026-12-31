@@ -10,7 +10,7 @@
  *    the ashtray; the floor lamp that makes the evening's pool of light; the blanket Mum crocheted over the sofa's arm;
  *    a bowl of oranges; plants in the two light corners;
  *  · the kitchen: the boy's shirt and socks drying on the rack by the window (in the club's colours, washed after the
- *    match), the drawings on the fridge door, the bread under its cloth, the basil on the sill;
+ *    match), the drawings on the fridge door, the bread bin, the basil on the sill;
  *  · his room, by his age: the toy box and a table-football board on the floor when small; the boots, the kit bag and
  *    the cassette player as a teenager; a desk lamp and books as a young man; always the club's rug by the bed.
  * No words, no logos, no faces; the club's colour only on what the boy owns; never yellow.
@@ -27,6 +27,8 @@ import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {fridgeNotes} from '@/lib/life/paperwork'
 import {lay, pin, pinUp, type Pinned} from './housePrint'
 import {shoe} from './hallHooks'
+import {paintedParts} from '../human/print'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 export type StoryCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean; age: number
@@ -191,10 +193,10 @@ export function dressStory(c: StoryCtx): {lights: THREE.PointLight[]; pieces: st
       if (dk && age >= 7) read.push(lay('m-line', 'x+', dk.x0 + 0.36, y + dk.h + 0.012, dk.z0 + 0.26, 0.3, 0.14), lay('m-chips', 'x+', dk.x0 + 0.34, y + dk.h + 0.016, dk.z0 + 0.42, 0.3, -0.2))
       if (t2) read.push(lay('d-sport', 'z+', (t2.x0 + t2.x1) / 2 + 0.34, y + t2.h + 0.014, (t2.z0 + t2.z1) / 2 + 0.16, 0.4, 0.16))
       if (read.length) { const m = () => pinUp(read, paper, 'house-reading', keep), d = m(); c.scene.add(d); pieces.push('house-reading'); c.baked?.(() => { d.removeFromParent(); return [m()] }) } }
-    // the bread under its cloth and the basil on the counter
+    // the enamel bread bin and the basil on the counter (it was a brown box with a white one on it)
     const ct = thing('counter')
-    if (ct) { put(mat('#c08a52', {roughness: 0.9}), {x0: ct.x1 - 0.5, x1: ct.x1 - 0.22, z0: ct.z0 + 0.1, z1: ct.z0 + 0.34}, y + ct.h, y + ct.h + 0.1)
-      put(mat('#e8e0cc', {roughness: 1}), {x0: ct.x1 - 0.52, x1: ct.x1 - 0.2, z0: ct.z0 + 0.08, z1: ct.z0 + 0.36}, y + ct.h + 0.1, y + ct.h + 0.12)
+    if (ct) { const bin = new THREE.Mesh(keep(paintedParts([[new RoundedBoxGeometry(0.33, 0.14, 0.25, 3, 0.022).translate(0, 0.07, 0), '#e8e0cc'], [new RoundedBoxGeometry(0.345, 0.05, 0.265, 3, 0.02).translate(0, 0.155, 0), club], [new THREE.SphereGeometry(0.018, 12, 8).translate(0, 0.19, 0), '#2b2622']])), keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.4})))
+      bin.name = 'bread-bin'; bin.position.set(ct.x1 - 0.36, y + ct.h, ct.z0 + 0.22); bin.castShadow = !lite; c.scene.add(bin)
       const g0 = mark()
       add(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 10), mat('#9c5a3c'), ct.x1 - 0.7, y + ct.h + 0.05, ct.z0 + 0.22)
       add(new THREE.IcosahedronGeometry(0.08, 0), mat('#4f8a3c', {flatShading: true}), ct.x1 - 0.7, y + ct.h + 0.16, ct.z0 + 0.22)

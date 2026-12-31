@@ -204,7 +204,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `products/leah-crate` | crate, bottles, soft drink, kiosk, bench, carry, LEAH | 1978– | every club | 2272 | 111 | 0.4 · 0.2 · 0.3 | products |
 | `products/lucky-box` | shirt, box, gift, superstition, LUCKY | 1978– | every club | 12 | 10 | 0.26 · 0.34 · 0.04 | products |
 | `products/mavro-pack` | cigarettes, pack, kiosk, adults only, MAVRO | 1978– | every club | 318 | 26 | 0.06 · 0.08 · 0.05 | products, district, hallBowl +1 |
-| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl +1 |
+| `products/sunny-bottle` | bottle, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 396 | 19 | 0.06 · 0.23 · 0.06 | products, district, hallBowl +2 |
 | `products/sunny-crate` | crate, bottles, beer, kiosk, bar, adults only, SUNNY | 1978– | every club | 1408 | 80 | 0.4 · 0.24 · 0.3 | products |
 | `props/a-board` | a, board, kiosk, obstacle, pavement | any | every club | 1926 | 315 | 0.92 · 1.51 · 0.76 | venueDress |
 | `props/aircon` | aircon | any | every club | 1230 | 354 | 1.8 · 0.59 · 0.37 | venueDress, district |
@@ -220,7 +220,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | engine, films, venueDress +3 |
 | `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +15 |
-| `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
+| `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory, peeling |
 | `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +55 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | venueDress, canon, hapoel-tel-aviv +1 |
 | `props/cabinet-painted` | cabinet, painted | any | every club | 966 | 220 | 1 · 2.57 · 0.73 | venueDress |
@@ -315,7 +315,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/stapler` | stapler | any | every club | 1634 | 252 | 0.21 · 0.1 · 0.05 | venue |
 | `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venueDress, venue |
 | `props/steel-shelves` | steel, shelves | any | every club | 4348 | 212 | 10.97 · 21.41 · 5.02 | venueDress |
-| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | panes, town |
+| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | table-turns, triumph, panes +2 |
 | `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | fixtures, home, venueDress +5 |
 | `props/street-lamp` | street, lamp | any | every club | 3795 | 197 | 0.7 · 3.87 · 0.39 | panes |
 | `props/street-lamp-2` | street, lamp | any | every club | 3189 | 205 | 0.38 · 1.67 · 0.81 | **not named in code** |

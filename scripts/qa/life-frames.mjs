@@ -30,7 +30,9 @@ import {chromium} from 'playwright'
 
 const KEY = 'qa-owner-key-1234567890', port = '3217', base = `http://localhost:${port}`
 const out = process.env.QA_OUT || '/tmp/life-frames'; mkdirSync(out, {recursive: true})
-const list = JSON.parse(readFileSync(new URL('./life-frames.json', import.meta.url), 'utf8')).frames
+// QA_SHARD=2/6: every sixth frame from the second (the workflow deals the list out to several machines)
+const [part, parts] = (process.env.QA_SHARD || '1/1').split('/').map(Number)
+const list = JSON.parse(readFileSync(new URL('./life-frames.json', import.meta.url), 'utf8')).frames.filter((_, i) => i % parts === part - 1)
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 // what a frame needs of the site's own data (the shop's public products): scripts/qa/life-frames-data, copied, never written to
 const dataDir = mkdtempSync(path.join(tmpdir(), 'fanlife-f-')), seed = new URL('./life-frames-data', import.meta.url)
@@ -171,7 +173,7 @@ try {
   const queue = [...list]
   await Promise.all([0, 1].map(async () => { for (let f; (f = queue.shift());) await film(f) }))
 } catch (e) { rep.push({fatal: String(e).slice(0, 400)}) } finally {
-  writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1))
+  writeFileSync(path.join(out, parts > 1 ? `report-${part}.json` : 'report.json'), JSON.stringify(rep, null, 1))
   await browser?.close(); server.kill('SIGTERM')
   process.exitCode = rep.length && rep.every(r => !r.fatal) ? 0 : 1
 }
