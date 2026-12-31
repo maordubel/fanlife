@@ -76,6 +76,11 @@ function run(root = path.join('.next', 'server')) {
     for (const f of [entry, ...t.files.map((f) => path.resolve(dir, f))]) for (const d of held.get(f) ?? []) more.add(path.relative(dir, d).split(path.sep).join('/'))
     if (more.size) writeFileSync(trace, JSON.stringify({...t, files: [...new Set([...t.files, ...more])]}))
   }
+  // a club page without its ready-made packs compiles the club from its sources on every wake: 13 s of processor instead of one (31.12.2026)
+  const club = path.join(root, 'app', 'clubs', '[slug]', 'page.js.nft.json')
+  const carried = JSON.parse(readFileSync(club, 'utf8')).files
+  for (const file of ['content/compiled/manifest.json', 'content/compiled/celtic.json.gz', 'content/compiled/waves/celtic.json.gz'])
+    if (!carried.some((f) => f.endsWith(file))) throw new Error(`slim-server: the club page does not carry ${file} (next.config.mjs, outputFileTracing)`)
   const mb = (n) => `${Math.round(n / 1e6)} MB`
   console.log(`slim-server: ${files} files, ${mb(before)} to ${mb(after)}; ${stored.size} data files, ${mb([...stored.values()].reduce((a, b) => a + b, 0))}`)
 }

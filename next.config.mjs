@@ -51,7 +51,8 @@ const nextConfig = {
     // Vercel: 250 MB a function and 12 functions on the free plan (rule vercel-free-tier). The packs travel gzipped, and sharp's
     // Alpine copy never runs there; a kit drawing (120 MB of them) is asked of the site itself. Every route has the project's one time limit (300 s): a limit of its own is a function of its own.
     outputFileTracingExcludes: {
-      '/**': ['./content/compiled/*.json', ...(onVercel ? ['./node_modules/@img/*linuxmusl*/**', './public/club-kits/*/svg/*.svg'] : [])],
+      // an exclusion matches anywhere in the path ('*.json' also drops '*.json.gz') and beats every inclusion: never name content/compiled here
+      ...(onVercel ? {'/**': ['./node_modules/@img/*linuxmusl*/**', './public/club-kits/*/svg/*.svg']} : {}),
       // every file of the daily waves is in content/compiled/waves; only the control room reads the folder itself
       '!/{master,api/master}/**': ['./research-data/daily-waves/**'],
     },

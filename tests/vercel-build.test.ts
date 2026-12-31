@@ -47,6 +47,8 @@ describe('Vercel stays on its free plan (31.12.2026, rule vercel-free-tier)', ()
   it('no page carries the club packs as text', () => {
     const config = readFileSync(join(ROOT, 'next.config.mjs'), 'utf8')
     expect(config).toContain("'./content/compiled/**/*.gz'")
+    // an exclusion of '*.json' also drops '*.json.gz' and the manifest: every club was compiled again on every wake (31.12.2026)
+    expect(config.slice(config.indexOf('outputFileTracingExcludes:'), config.indexOf('outputFileTracingIncludes:'))).not.toContain("'./content/compiled")
     expect(config).not.toMatch(/Includes: \{[\s\S]*'\.\/content\/compiled\/\*\.json'/)
   })
 
