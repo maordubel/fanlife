@@ -63,7 +63,8 @@ import {laneMarks} from '@/lib/life/hood/district/laneMarks'
 import {seatProp, type StreetSeats} from '@/lib/life/hood/district/streetSeats'
 import {dressScans, scanHidden} from './scans'
 import {cityGround, createCityKit, type CityKit} from './cityKit'
-import {fitsKit, workshopFront, type FrontWall, type Put as KitPut} from './cityFronts'
+import {RAISED, raisedBases, raisedFront, standBack} from './standBack'
+import {fitsKit, STOREY, workshopFront, type FrontWall, type Put as KitPut} from './cityFronts'
 import {FACADE_REPEAT, ROOF_UV, eraAirCon, facadeKit, facadeOffset, facadeUnits, kitHash, kitModel, kitSurface, splitRate} from './groundKit'
 
 type V = {x: number; z: number}
@@ -409,6 +410,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       }
       return nearest
     }
+    const raised: FrontWall[] = []
     const draw = (b: DBuilding, home?: NonNullable<DistrictCtx['home']>) => {
       let p = home ? b.p : open(b.p); if (p.length < 3) return
       if (areaOf(p) < 0) p = [...p].reverse()
@@ -429,7 +431,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       const [du, dv] = facadeOffset(b.id)
       // walls: each edge as a plinth band and the wall above it
       const shed = !!b.real && b.roof !== 'flat' && (!!b.roof || b.levels === 1 && bh % 3 !== 0) // a pitched roof: nothing stands on it
-      let run = 0; const fronts: FrontWall[] = [], dressed = !!cityKit && b.kind !== 'civic'
+      let run = 0, over: V[] | null = null; const fronts: FrontWall[] = [], dressed = !!cityKit && b.kind !== 'civic'
       for (let i = 0; i < p.length; i++) {
         const a = p[i]!, e = p[(i + 1) % p.length]!, L = Math.hypot(e.x - a.x, e.z - a.z); if (L < 0.05) continue
         if (court && b.id === WORKS.building && courtDraws(court, a, e)) { run += L; continue }
@@ -438,7 +440,9 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
           // a side with a yard outside it has balconies too
           const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : {})})
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : st && b.ret ? {green: true} : {})})
+          // flats half under the pavement: the homes start a flight of steps up, over a base of its own
+          if (st && b.semi && !home) { const w = fronts[fronts.length - 1]!; w.y0 = RAISED; w.h = h - RAISED; w.own = raisedFront(L); raised.push(w) }
           run += L; continue
         }
         for (const [y0, y1, cc] of [[0, Math.min(3, h), plinth], [Math.min(3, h), h, tint]] as const) {
@@ -479,10 +483,14 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
         run += L
       }
       if (fronts.length) {
+        // the retiré: the top storey, back from the street (its own walls and roof; from the pavement across, the plants are all there is of it)
+        const face = b.ret ? fronts.filter(w => !w.side).sort((m, n) => n.L - m.L)[0] : undefined, up = face ? standBack(p, face, b.ret!) : null
+        over = up; if (up) up.forEach((a, i) => { const e = up[(i + 1) % up.length]!, L = Math.hypot(e.x - a.x, e.z - a.z); if (!fitsKit({L, h: STOREY})) return
+          const turn = inside(up, {x: (a.x + e.x) / 2 + (e.z - a.z) / L * 0.2, z: (a.z + e.z) / 2 - (e.x - a.x) / L * 0.2}) ? -1 : 1; fronts.push({id: (b.id % 100003) * 8 + 60 + i, a, e, nx: (e.z - a.z) / L * turn, nz: -(e.x - a.x) / L * turn, L, h: STOREY, y0: h, main: false, side: true}) })
         // the front first: its colours are the house's
         fronts.sort((m, n) => Number(!!m.side) - Number(!!n.side) || n.L - m.L)
-        const xs = p.map(q => q.x), zs = p.map(q => q.z), f = fronts[0]!
-        cityKit!.house(fronts, shed ? null : {id: b.id % 100003, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2, ry: Math.atan2(f.nx, f.nz)}, home && {manner: x.town === 'ath' ? 'marble' : 'rails', wall: '#efe1c4', paint: '#4c6b58', wear: 0.4}, home && {x0: home.x0 - 0.5, x1: home.wallX + 0.05, z0: home.z0, z1: home.z1})
+        const xs = (up ?? p).map(q => q.x), zs = (up ?? p).map(q => q.z), f = fronts[0]!
+        cityKit!.house(fronts, shed ? null : {id: b.id % 100003, x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2, h: up ? h + STOREY : h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2, ry: Math.atan2(f.nx, f.nz)}, home && {manner: x.town === 'ath' ? 'marble' : 'rails', wall: '#efe1c4', paint: '#4c6b58', wear: 0.4}, home && {x0: home.x0 - 0.5, x1: home.wallX + 0.05, z0: home.z0, z1: home.z1})
       }
       // the roof (and what stands on it)
       if (!dressed) { const xs = p.map(q => q.x), zs = p.map(q => q.z); roofs.push({c: {x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2}, h, r: Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)) / 2}) }
@@ -491,6 +499,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       // the roof reads one texel of the plain patch every facade tile keeps (never a slice of the wall's pipes or bands)
       for (const q of p) { pos.push(q.x, h, q.z); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(roof.r, roof.g, roof.b) }
       for (const t of tri) idx.push(k + t[0]!, k + t[1]!, k + t[2]!)
+      if (over) { const o = pos.length / 3; for (const q of over) { pos.push(q.x, h + STOREY, q.z); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(roof.r, roof.g, roof.b) } for (const t of THREE.ShapeUtils.triangulateShape(over.map(q => new THREE.Vector2(q.x, q.z)), [])) idx.push(o + t[0]!, o + t[1]!, o + t[2]!) }
       if (shed) sheds.push({p, h, id: bh, tile: b.roof === 'tile' || !b.roof && bh % 7 === 1})
     }
     // nearest the way first: windows (capped) go where he walks
@@ -506,6 +515,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
       for (const [px, pz] of [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] as const) { pos.push(px, s.h, pz); uv.push(ROOF_UV[0], ROOF_UV[1]); col.push(tone.r, tone.g, tone.b) }
       idx.push(k, k + 2, k + 1, k, k + 3, k + 2)
     }
+    if (raised.length) G.add(raisedBases(raised, keep, !x.lite))
     if (sheds.length) G.add(shedRoofs(sheds, keep, x.lite))
     const material = keep(new THREE.MeshStandardMaterial({map: x.facadeTex, vertexColors: true, roughness: 0.95, side: THREE.DoubleSide}))
     // Blender's facade kit (look/groundKit.ts): the town's wall, baked with its slab bands, pipes, patches and the rain's

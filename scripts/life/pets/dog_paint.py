@@ -6,7 +6,7 @@ from common import *
 import paint as pt
 from dog_shape import TAIL
 
-GINGER, DEEP, LIGHT = srgb('#a25a2f'), srgb('#74391d'), srgb('#c79a68')
+GINGER, DEEP, LIGHT = srgb('#a1683d'), srgb('#7b4a2b'), srgb('#c6a077')
 WHITE, CREAM, SKIN = srgb('#eeebe4'), srgb('#ded3c2'), srgb('#d8b2a4')
 FRECK, TICK, BLACK, NOSE = srgb('#b98254'), srgb('#6a625d'), srgb('#1d1a1a'), srgb('#2b2b2e')
 
@@ -56,7 +56,7 @@ def main(src, out, size, folder):
     brown = soft(patch, .0045); ear = np.maximum(smooth(.632, .642, z + (ax - .06) * .5) * (ax > .050) * (y > -.40), smooth(.600, .610, z) * smooth(.062, .067, ax + (z - .60) * .2) * (y > -.375)); brown = np.maximum(brown, ear)
     white = np.where(head > .5, 1 - brown, white)
     # ── colour of the brown: deeper on the back, lighter on the flank and behind the thigh
-    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .62 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#c08a55'), .55 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
+    up = smooth(.36, .50, z) * (1 - hd); b = mix(np.tile(GINGER, (len(P), 1)), DEEP, .62 * up * smooth(.0, .8, nz) + .25 * (big - .3)); b = mix(b, LIGHT, .45 * smooth(.35, .75, fbm(P, 6, 5)) * (1 - up) + .30 * smooth(.3, .9, ny) * (z > .2)); b = mix(b, srgb('#bd9063'), .55 * smooth(.47, .37, z) * smooth(-.24, -.02, y) * (1 - tl))
     top = cap & (dr > .93) & (da > .7) & (da < 2.6); b = np.where(cap[:, None], mix(b, b[top].mean(0) if top.any() else DEEP, .92 * smooth(.05, .78, dc[:, 2])), b)  # the lying thigh runs into the back without a step
     b = mix(b, DEEP, .45 * bump(-.400, .022, y) * bump(.612, .020, z) * hd); b = b * (1 + (streak - .5) * .11)[:, None]
     w = mix(np.tile(WHITE, (len(P), 1)), CREAM, .55 * smooth(.45, .8, fbm(P, 14, 6)) + .2 * (z < .1)); w = w * (1 + (streak - .5) * .09)[:, None]
@@ -70,7 +70,7 @@ def main(src, out, size, folder):
     f1 = np.maximum(spots(.0118, .60, 41, .12, .40), .8 * spots(.0072, .55, 42, .15, .36)) * (.35 + .65 * wide); f2 = spots(.021, .30, 43, .10, .30)
     amt = where * np.maximum(f1 * .78, f2 * .88) + (1 - where) * np.maximum(hleg * smooth(.03, .06, z) * (1 - smooth(.15, .22, z)), 0) * f1 * .45
     low = head * (1 - brown) * (y > -.40) * (z < .60); amt = np.maximum(amt, low * .75 * np.maximum(f1, .7 * spots(.011, .45, 44)))
-    w = mix(w, mix(np.tile(FRECK, (len(P), 1)), srgb('#8d6a52'), smooth(.4, .7, fbm(P, 20, 8))), np.clip(amt, 0, 1) * (.50 + .45 * smooth(.3, .7, grain)))
+    w = mix(w, mix(np.tile(FRECK, (len(P), 1)), srgb('#8d6a52'), smooth(.4, .7, fbm(P, 20, 8))), np.clip(amt * 1.25, 0, 1) * (.50 + .45 * smooth(.3, .7, grain)))
     # ticks on the blaze and the muzzle: fine, grey, closer together towards the nose and the lips
     low_l = K['lips'][~K['up']]; dlow = np.min(np.linalg.norm(P[:, None, :] - low_l[None], axis=2), axis=1); lips = K['lips'][K['up']]; dl = np.min(np.linalg.norm(P[:, None, :] - lips[None], axis=2), axis=1) if len(P) < 4e6 else np.ones(len(P))
     mz = head * (1 - brown); near = np.clip(smooth(-.435, -.485, y) * .75 + (1 - smooth(.004, .022, dl)) * .8, 0, 1)

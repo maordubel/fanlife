@@ -80,17 +80,10 @@ export const VENUE_DRESS: Readonly<Record<string, readonly Dress[]>> = {
     on('boombox', 0.32, 3.45, 'l', {y: 0.96, w: 0.44}), on('bench', 0.28, 1.5, 'l', {w: 1.3, d: 0.38, h: 0.6, solid: [1.3, 0.38]}), on('mirror', 5.6, 4.5, 'r', {h: 1.5, solid: [0.5, 0.3]}), on('trash-can', 1.95, 4.68, 'b', {h: 0.44, solid: [0.3, 0.3]}), on('plant', 0.4, 0.5, 'l', {h: 1.0, solid: [0.4, 0.4]}),
     pic('frame-fancy', 0.05, 1.5, 'l', 1.5, 0.5), pic('frame-hanging', 0.05, 2.4, 'l', 1.45, 0.45), pic('frame-hanging', 5.75, 2.9, 'r', 1.5, 0.45), on('hanging-lamp', 2.9, 3.1, 'm', {y: 2.35, h: 0.75, hung: true}),
   ],
-  'flat_average/Living room': [
-    pic('wall-shelf', 4.25, 4.52, 'b', 1.6, 0.32), pic('postcards', 0.05, 0.95, 'l', 1.95, 0.4),
-    on('tv-wood', 5.02, 1.0, 'r', {w: 0.9, h: 0.8, solid: [0.95, 0.5]}), on('coffee-table', 2.5, 1.9, 'm', {w: 0.75, d: 0.45, h: 0.42, solid: [0.75, 0.45], tint: '#86604c', tintK: 1}), on('bookshelf', 0.26, 0.95, 'l', {w: 0.95, d: 0.36, h: 1.8, solid: [1.0, 0.4]}), on('armchair', 3.9, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8], tint: '#4a6272', tintK: 0.4}),
-    on('plant', 5.12, 2.85, 'r', {h: 1.1, solid: [0.4, 0.4]}), on('vase', 2.5, 1.9, 'm', {y: 0.42, h: 0.24}), pic('frame-fancy', 5.35, 2.2, 'r', 1.45, 0.45), pic('frame-hanging', 0.05, 2.0, 'l', 1.45, 0.45), on('ceiling-lamp', 2.7, 2.3, 'm', {y: 2.75, h: 0.4, hung: true}),
-  ],
+  // (the two living rooms furnished as homes stand by their own plan: venue.ts FITTED, picture in look/ownFlat.ts)
+  'flat_average/Living room': [on('plant', 3.85, 4.38, 'b', {h: 0.9})],
   'flat_average/Bedroom': [pic('wall-shelf', 0.07, 1.0, 'l', 1.6, 0.3), on('box', 3.85, 1.7, 'r', {h: 0.3, solid: [0.4, 0.36]}), on('nightstand', 3.32, 3.45, 'b', {w: 0.5, h: 0.55, solid: [0.5, 0.45]}), on('alarm-clock', 3.32, 3.45, 'b', {y: 0.55, h: 0.14}), on('drawers', 3.85, 0.9, 'r', {w: 0.9, d: 0.48, h: 0.85, solid: [0.9, 0.5]}), pic('mirror', 4.15, 1.0, 'r', 1.0, 0.8), on('hanging-lamp', 2.1, 1.9, 'm', {y: 2.4, h: 0.7, hung: true})],
-  'flat_luxury/Living room': [
-    on('nightstand-classic', 2.72, 4.88, 'b', {w: 0.46, h: 0.56, solid: [0.46, 0.42]}), on('desk-lamp', 2.72, 4.88, 'b', {y: 0.56, h: 0.42}), on('lounge-chair', 1.45, 0.7, 'f', {w: 0.8, solid: [0.8, 0.8]}), on('planter', 6.6, 4.75, 'b', {w: 0.5, solid: [0.55, 0.55]}), on('mirror', 6.8, 3.65, 'r', {h: 1.6, solid: [0.5, 0.3]}),
-    on('modern-coffee-table', 2.0, 1.9, 'm', {w: 1.0, h: 0.36, solid: [1.0, 0.6]}), on('modern-armchair', 0.65, 1.5, 'l', {w: 0.8, solid: [0.8, 0.8]}), on('vase-tall', 6.65, 3.0, 'r', {h: 0.8, solid: [0.3, 0.3]}), on('plant', 0.42, 0.55, 'l', {h: 1.3, solid: [0.4, 0.4]}), on('shelf-plain', 6.8, 1.0, 'r', {w: 1.1, h: 1.7, solid: [1.1, 0.36]}),
-    on('vase-ceramic', 2.0, 1.9, 'm', {y: 0.37, h: 0.24}), pic('frame-fancy', 0.05, 2.6, 'l', 1.4, 0.7), pic('frame-fancy', 6.95, 2.2, 'r', 1.4, 0.7), on('hanging-lamp', 3.5, 2.4, 'm', {y: 2.35, h: 0.75, hung: true}),
-  ],
+  'flat_luxury/Living room': [on('bottles', 1.9, 0.3, 'f', {y: 0.98, w: 0.5})],
   'flat_luxury/Kitchen': [on('stove', 0.36, 2.9, 'l', {w: 0.6, h: 0.9, solid: [0.62, 0.62]}), on('microwave', 4.25, 0.6, 'r', {y: 0.9, w: 0.48}), on('cabinet-painted', 4.28, 0.6, 'r', {w: 0.9, d: 0.48, h: 0.9, solid: [0.95, 0.5], tint: '#d8d4cc', tintK: 0.7}), pic('wall-shelf', 0.07, 1.6, 'l', 1.6, 0.3), on('hanging-lamp', 2.3, 1.9, 'm', {y: 2.4, h: 0.7, hung: true})],
   'flat_luxury/Bedroom': [on('nightstand-classic', 1.1, 3.9, 'b', {w: 0.5, h: 0.6, solid: [0.5, 0.45]}), on('desk-lamp', 1.1, 3.9, 'b', {y: 0.6, h: 0.4}), on('ottoman', 2.4, 1.2, 'm', {w: 0.7, solid: [0.7, 0.5]}), on('drawers', 4.45, 0.95, 'r', {w: 1.0, d: 0.5, h: 0.85, solid: [1.0, 0.5]}), pic('frame-fancy', 0.05, 1.4, 'l', 1.45, 0.6), on('ceiling-lamp', 2.4, 2.0, 'm', {y: 2.75, h: 0.4, hung: true})],
 }

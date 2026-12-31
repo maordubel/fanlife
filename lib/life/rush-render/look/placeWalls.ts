@@ -22,9 +22,9 @@ export const ROOM: Readonly<Record<Exclude<VenueId, 'park'>, Room>> = {
   business: {wall: '#8f9ba5', low: '#6b757e', trim: '#39434c', light: '#eef4f8'},
   training: {wall: '#eceeea', low: '#3f7150', trim: '#2c4a38', light: '#f3f8f6'},
   flat_cheap: {wall: '#b9ae96', low: '#6d7f76', trim: '#453a30', light: '#ffd2a6'},
-  flat_average: {wall: '#cfdcdf', low: '#f1efe8', trim: '#7d8f96', light: '#ffe8d2'},
+  flat_average: {wall: '#ece8de', low: '#e2ddd1', trim: '#b9ab86', light: '#ffe8d2'},
   tattoo: {wall: '#dcd5c8', low: '#23373b', trim: '#15171a', light: '#ffe9d6'},
-  flat_luxury: {wall: '#cfccc7', low: '#b9b5af', trim: '#2a2d30', light: '#fff3ea'},
+  flat_luxury: {wall: '#efece5', low: '#e6e1d7', trim: '#e9e5dc', light: '#fff3ea'},
 }
 const {w: W, h: H} = STRIP, full = {u: 0, v: 0, w: W, h: H}
 const rail = (g: G, c: string, v: number, h: number) => { fill(g, c, 0, v, W, h); fill(g, mix(c, '#ffffff', 0.25), 0, v + h * 0.78, W, h * 0.22); fill(g, 'rgba(0,0,0,.28)', 0, v - 0.02, W, 0.02) }
@@ -58,19 +58,18 @@ const PAINT: Readonly<Record<keyof typeof ROOM, Paint>> = {
   flat_cheap: (g, i, r) => { plaster(g, full, '#c4b9a2', r, 2.2, true); plaster(g, {u: 0, v: 0, w: W, h: 1.42}, '#6d7f76', r, 1.6, true); poly(g, '#6d7f76', [[0, 1.4], ...Array.from({length: 13}, (_, k) => [k * W / 12, 1.42 + (k % 12 ? (r() - 0.5) * 0.04 : 0)] as const), [W, 1.4]])
     for (const [u, v, s] of [[0.9, 2.78, 0.42], [1.02, 2.72, 0.3]] as const) { g.globalAlpha = 0.22; poly(g, '#7a5a38', Array.from({length: 18}, (_, k) => [u + Math.cos(k / 18 * 6.28) * s * (0.8 + r() * 0.35), v + Math.sin(k / 18 * 6.28) * s * 0.75 * (0.8 + r() * 0.35)] as const)) } g.globalAlpha = 0.5; for (const [u, v, w, h] of [[1.75, 1.75, 0.42, 0.56], [2.35, 1.95, 0.3, 0.4]] as const) { fill(g, '#d6cdb9', u, v, w, h); disc(g, '#4a3f36', u + w / 2, v + h + 0.04, 0.012) } g.globalAlpha = 0.6; line(g, '#5a4e42', 0.009, [[2.1, H], [2.16, 2.9], [2.07, 2.72], [2.19, 2.55], [2.14, 2.38]]); g.globalAlpha = 1
     for (const [u, v, s] of [[0.4, 0.85, 0.17], [2.5, 0.5, 0.22]] as const) { poly(g, '#d3c9b6', Array.from({length: 12}, (_, k) => [u + Math.cos(k / 12 * 6.28) * s * (0.6 + r() * 0.5), v + Math.sin(k / 12 * 6.28) * s * (0.6 + r() * 0.5)] as const)) } rail(g, '#5c4c3e', 0, 0.11); void i },
-  // the flat on the square: a quiet stripe, white to the hip, nothing to apologise for
-  flat_average: (g, i, r) => { fill(g, i.gr ? '#e8d6c9' : '#d3dfe1', 0, 0, W, H); for (let k = 0; k < 20; k++) { fill(g, i.gr ? '#dcc3b3' : '#bccdd1', k * 0.15, 0, 0.055, H); fill(g, '#f3f1ea', k * 0.15 + 0.095, 0, 0.012, H) } fill(g, '#f1efe8', 0, 0, W, 0.85); for (let k = 0; k < 20; k++) fill(g, '#d6d3ca', k * 0.15, 0.12, 0.01, 0.73); rail(g, '#ffffff', 0.85, 0.055); rail(g, '#ffffff', 0, 0.12); rail(g, '#f3f1ea', 3.02, 0.06); void r },
+  // the flat on the square: white plaster that has been painted over since the fifties, and a tile at its foot
+  flat_average: (g, i, r) => { plaster(g, full, '#ece8de', r, 0.7, true); g.globalAlpha = 0.5; for (let k = 0; k < 5; k++) { const u = 0.3 + r() * 2.3, v = 1.8 + r() * 1.1; line(g, '#c9c2b3', 0.006, [[u, v], [u + 0.1 + r() * 0.12, v - 0.1], [u + 0.14 + r() * 0.2, v - 0.26]]) } g.globalAlpha = 1; rail(g, '#a98468', 0, 0.09); void i },
   // the tattoo room: deep green tiles to the shoulder that wipe clean, pale plaster over them, sheets of drawings hung off a rail
   tattoo: (g, i, r) => { plaster(g, full, '#dcd5c8', r, 0.9, true); courses(g, {u: 0, v: 0, w: W, h: 1.35}, '#23373b', '#101c1f', 0.15, 0.075, 0.006, r, {vary: 0.14, shine: 0.45}); rail(g, '#15171a', 1.35, 0.06); fill(g, i.p, 0, 1.41, W, 0.02); rail(g, '#15171a', 0, 0.1); fill(g, '#15171a', 0, 2.92, W, 0.03)
     for (let k = 0; k < 7; k++) { const u = 0.08 + k * 0.42, v = 2.42 - (k % 3) * 0.05; fill(g, '#1c232b', u + 0.14, v + 0.42, 0.012, 2.93 - v - 0.42); fill(g, '#f3eee2', u, v, 0.29, 0.42); const c = k % 2 ? i.p : '#1c232b'; if (k % 3 === 0) { disc(g, c, u + 0.145, v + 0.24, 0.085); disc(g, '#f3eee2', u + 0.145, v + 0.24, 0.05) } else if (k % 3 === 1) poly(g, c, [[u + 0.145, v + 0.08], [u + 0.25, v + 0.27], [u + 0.2, v + 0.34], [u + 0.145, v + 0.29], [u + 0.09, v + 0.34], [u + 0.04, v + 0.27]]); else for (let j = 0; j < 4; j++) fill(g, j % 2 ? i.p : '#1c232b', u + 0.05, v + 0.1 + j * 0.06, 0.19, 0.06) } },
-  // the new flat: cast concrete in big plates, a run of oak, a line of light where the ceiling floats
-  flat_luxury: (g, i, r) => { plaster(g, full, '#cfccc7', r, 0.9, true); for (const u of [0, 1.05]) line(g, '#9c9893', 0.012, [[u, 0], [u, H]]); line(g, '#9c9893', 0.012, [[0, 1.6], [2.1, 1.6]]); for (const [u, v] of [[0.14, 0.25], [0.91, 0.25], [0.14, 1.45], [0.91, 1.45], [1.19, 0.25], [1.96, 0.25], [1.19, 1.45], [1.96, 1.45], [0.14, 2.95], [0.91, 2.95], [1.19, 2.95], [1.96, 2.95]] as const) disc(g, '#8f8b86', u, v, 0.017)
-    fill(g, '#2f221a', 2.1, 0, 0.9, H); for (let k = 0; k < 12; k++) { fill(g, '#946c4d', 2.115 + k * 0.074, 0, 0.05, H); fill(g, '#b38761', 2.115 + k * 0.074, 0, 0.012, H) } const l = g.createLinearGradient(0, H, 0, H - 0.6); l.addColorStop(0, 'rgba(255,240,228,.75)'); l.addColorStop(1, 'rgba(255,240,228,0)'); fill(g, l, 0, H - 0.6, W, 0.6); fill(g, '#2a2d30', 0, 0, W, 0.05); void i },
+  // the flat across town: white from the ceiling's plaster down to a dark red skirting
+  flat_luxury: (g, i, r) => { plaster(g, full, '#efece5', r, 0.8, true); rail(g, '#46352c', 0, 0.13); void i },
 }
 export function paintWall(g: G, id: string, ink: Ink): void { const p = PAINT[id as keyof typeof PAINT]; if (!p) return; g.save(); p(g, ink, roll([...id].reduce((s, c) => s + c.charCodeAt(0), 31))); g.restore() }
 
 /** a floor with a pattern of its own, one square of it `FLOOR[id].m` metres wide (the rest keep their photographed floors, roomKit.ts) */
-export const FLOOR: Readonly<Partial<Record<VenueId, {m: number}>>> = {cafe: {m: 0.8}, ticket: {m: 0.6}, adult_home: {m: 0.8}, flat_cheap: {m: 1.2}}
+export const FLOOR: Readonly<Partial<Record<VenueId, {m: number}>>> = {cafe: {m: 0.8}, ticket: {m: 0.6}, adult_home: {m: 0.8}, flat_cheap: {m: 1.2}, flat_average: {m: 1.6}, flat_luxury: {m: 1.2728}}
 export function paintFloor(g: G, id: string, ink: Ink): void {
   const m = FLOOR[id as VenueId]?.m, r = roll(id.length * 17); if (!m) return
   const wear = () => { for (let k = 0; k < 90; k++) { g.globalAlpha = 0.05; disc(g, r() < 0.5 ? '#000000' : '#ffffff', m * (0.1 + r() * 0.8), m * (0.1 + r() * 0.8), m * 0.08 * r()) } g.globalAlpha = 1 }
@@ -78,6 +77,12 @@ export function paintFloor(g: G, id: string, ink: Ink): void {
   else if (id === 'ticket') { const q = m / 6; for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) { fill(g, '#8d8a83', a * q, b * q, q, q); fill(g, mix(a % 3 === 1 && b % 3 === 1 ? '#3f6d69' : '#d8d3c7', r() < 0.5 ? '#000000' : '#ffffff', r() * 0.07), a * q + 0.002, b * q + 0.002, q - 0.004, q - 0.004) } }
   // the cement tile of the old houses: a star in every four, terracotta and the sea
   else if (id === 'adult_home') { const q = m / 4, A = '#a4573f', B = ink.gr ? '#4e7280' : '#5d7f78', C = '#e9dfce'; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { g.save(); g.translate((a + 0.5) * q, (b + 0.5) * q); g.scale(a % 2 ? -q / 2 : q / 2, b % 2 ? -q / 2 : q / 2); fill(g, C, -1, -1, 2, 2); poly(g, B, [[1, 1], [0.1, 1], [0.45, 0.45], [1, 0.1]]); poly(g, A, [[-1, -1], [0, -1], [-0.35, -0.35], [-1, 0]]); g.strokeStyle = B; g.lineWidth = 0.09; g.beginPath(); g.arc(-1, -1, 1.45, 0, Math.PI / 2); g.stroke(); disc(g, A, 0.62, -0.62, 0.17); disc(g, A, -0.62, 0.62, 0.17); g.restore(); g.strokeStyle = '#8c8377'; g.lineWidth = 0.003; g.strokeRect(a * q, b * q, q, q) } }
+  // tiles the colour of honey bread, a different oven every row: ground stone in them, dark joints
+  else if (id === 'flat_average') { const q = m / 8; fill(g, '#7a5836', 0, 0, m, m); for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) { const c = mix(['#b57f4c', '#a97344', '#b98257', '#a26c3f'][Math.floor(r() * 4)]!, r() < 0.5 ? '#000000' : '#ffffff', r() * 0.07), u = a * q + 0.003, v = b * q + 0.003, s = q - 0.006; fill(g, c, u, v, s, s); for (let k = 0; k < 46; k++) fill(g, ['#8a5a34', '#d3a878', '#6f4a2f', '#c49a78'][k % 4]!, u + r() * (s - 0.012), v + r() * (s - 0.012), 0.004 + r() * 0.009, 0.004 + r() * 0.007) } }
+  // herringbone, stained the red-brown of old waxed oak: blocks of 45 by 9, laid at half a right angle, and the tile closes on itself
+  else if (id === 'flat_luxury') { const B = 0.09, n = 5, tone = ['#5f3423', '#6a3b28', '#552e20', '#733f2b', '#633625']; fill(g, '#361a12', 0, 0, m, m); g.save(); g.beginPath(); g.rect(0, 0, m, m); g.clip(); g.rotate(-Math.PI / 4)
+    const block = (x: number, y: number, w: number, h: number, k: number) => { const t = 0.0022; fill(g, tone[k % 5]!, x * B + t, y * B + t, w * B - 2 * t, h * B - 2 * t); g.globalAlpha = 0.2; for (let e = 1; e < 6; e++) { const c = (e * 3 + k) % 4 ? '#2c130c' : '#a8684a'; if (w > h) fill(g, c, x * B + t, (y + e / 6) * B, w * B - 2 * t, 0.003); else fill(g, c, (x + e / 6) * B, y * B + t, 0.003, h * B - 2 * t) } g.globalAlpha = 1 }
+    for (let j = -4; j <= 4; j++) for (let k = -24; k <= 24; k++) { const a = ((k % 10) + 10) % 10, b = ((j % 2) + 2) % 2, seed = (a * 7 + b * 13 + a * a * 3) % 25; block(k + j * n, k - j * n, n, 1, seed); block(k + j * n + n, k - j * n + 1 - n, 1, n, seed * 3 + 2) } g.restore() }
   // lino, printed to look like something better, worn through where the last ten people stood
   else { const q = m / 6; for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) { fill(g, (a + b) % 2 ? '#8b6a50' : '#7b5b44', a * q, b * q, q, q); for (let k = 0; k < 5; k++) { g.globalAlpha = 0.2; if ((a + b) % 2) fill(g, '#4e382a', a * q, b * q + (k + 0.5) * q / 5, q, 0.004); else fill(g, '#4e382a', a * q + (k + 0.5) * q / 5, b * q, 0.004, q) } g.globalAlpha = 1 } }
   wear()

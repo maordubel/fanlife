@@ -28,7 +28,9 @@ export type StreetClass = 'primary' | 'secondary' | 'tertiary' | 'residential' |
 export type StreetKind = 'promenade' | 'boulevard' | 'street'
 export type DStreet = {id: number; name: string | null; cls: StreetClass; kind: StreetKind; /** carriageway width, metres */ road: number; /** pavement each side */ walk: number; oneway: boolean; p: V[]}
 /** where a building comes from: OpenStreetMap, Overture's ML footprints, or a stand-in in a street wall; and how its height was found */
-export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'; src?: 'osm' | 'ml' | 'fill' | 'gis'; hm?: 'source' | 'floors' | 'fallback' | 'survey'; /** the year it was built, where the city's register gives it (not drawn in a story year before) */ y?: number
+/** how far over the pavement the first homes stand where flats are half under it (`DBuilding.semi`), metres */
+export const RAISED = 1.5
+export type DBuilding = {id: number; p: V[]; h: number; levels: number; kind: 'flat' | 'shop' | 'civic' | 'industrial' | 'fill'; src?: 'osm' | 'ml' | 'fill' | 'gis'; hm?: 'source' | 'floors' | 'fallback' | 'survey'; /** the year it was built, where the city's register gives it (not drawn in a story year before) */ y?: number; /** Athens' retiré: over `h` one more storey stands this many metres back from the street, behind a planted edge */ ret?: number; /** flats half under the pavement: their windows sit in the plinth */ semi?: true
   /** the last year it stood */ to?: number; /** its roof where it is known: tiles, corrugated sheet, or flat */ roof?: 'tile' | 'sheet' | 'flat'
   /** one of the streets drawn exactly as they stood (`Precinct`): no block stands in for what is not there yet, or any more */ real?: true}
 /** does the building stand in the story's year? Elsewhere in the city a low block stays before its year (its street would have a hole); in a precinct the hole is the truth */
