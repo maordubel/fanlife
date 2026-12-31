@@ -9,9 +9,9 @@ import {isMother} from './looks'
 export type Who = 'narrator' | 'dad' | 'mum' | 'mate' | 'kiosk' | 'neighbour' | 'man' | 'woman' | 'boy'
 /** each character's voice: the recorded voice it is rendered with, and the device-speech fallback's profile */
 export const VOICES: Readonly<Record<Who, {kokoro: string; female: boolean; pitch: number; rate: number}>> = {
-  // the narrator is the grown man telling his own life: Daniel (owner's choice, 15.12.2026)
-  narrator: {kokoro: 'bm_daniel', female: false, pitch: 0.9, rate: 0.92},
-  dad: {kokoro: 'bm_george', female: false, pitch: 0.8, rate: 0.95},
+  // the narrator is the grown man telling his own life: George, the studio's narrator (owner, 31.12.2026; rule life-narrator-george)
+  narrator: {kokoro: 'bm_george', female: false, pitch: 0.9, rate: 0.92},
+  dad: {kokoro: 'bm_daniel', female: false, pitch: 0.8, rate: 0.95},
   mum: {kokoro: 'bf_emma', female: true, pitch: 1.05, rate: 1.0},
   mate: {kokoro: 'am_puck', female: false, pitch: 1.2, rate: 1.1},
   kiosk: {kokoro: 'bm_lewis', female: false, pitch: 0.7, rate: 0.9},

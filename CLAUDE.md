@@ -109,7 +109,7 @@ CI runs all of these on every branch; `main` goes to Cloud Run four times a day,
 
 ## Skills that apply
 
-`dubel-universe` and `ecosystem-sync` first. Then by task: `fanlife-spec-to-merged-pr`, `fanlife-research-wave`, `fanlife-club-pack-authoring`, `life-rush-mission-authoring`, `football-data`, `supabase-server-authority`, `frontend-standards`, `brand-concept`, `responsive-qa`, `measure-before-you-fix`, `dubel-credit`. Check the installed skills before starting any task: one of them usually covers it.
+`dubel-universe` and `ecosystem-sync` first. Then by task: `fanlife-director` (every film, trailer and Short), `fanlife-spec-to-merged-pr`, `fanlife-research-wave`, `fanlife-club-pack-authoring`, `life-rush-mission-authoring`, `football-data`, `supabase-server-authority`, `frontend-standards`, `brand-concept`, `responsive-qa`, `measure-before-you-fix`, `dubel-credit`. Check the installed skills before starting any task: one of them usually covers it.
 
 ## When this file and the code disagree
 

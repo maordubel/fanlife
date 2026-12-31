@@ -8337,6 +8337,7 @@
    "source": "https://polyhaven.com/a/painted_wooden_table",
    "usedIn": [
     "lib/life/hood/look-rows.ts",
+    "lib/life/hood/petMind.ts",
     "lib/life/hood/places/fixtures.ts",
     "lib/life/hood/places/home.ts",
     "lib/life/hood/speech/where.ts",

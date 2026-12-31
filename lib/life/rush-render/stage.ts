@@ -91,7 +91,7 @@ import {schoolRoomAt, type SchoolRoom} from '@/lib/life/hood/places/school'
 import {crewHere, type Crew} from '@/lib/life/hood/crews'
 import {lensYaw, type LensYaw} from '@/lib/life/hood/steer'
 import {roomAt, seesInFlat, type RoomId} from '@/lib/life/hood/places/home'
-import {armInFlat, chaseRig, flatWalls, mixRig, roomRig} from '@/lib/life/hood/places/frame'
+import {armInFlat, chaseRig, flatWalls, mixRig, nearInFlat, offWalls, roomRig} from '@/lib/life/hood/places/frame'
 import {hangAt, hangOver, overBus, roofsNear, type Hang} from '../hood/cinema/drone'
 import {pitchBodies, warmUpMen} from './look/pitchBodies'
 import {pitchAt, pitchPlay} from '@/lib/life/hood/pitchPlay'
@@ -2953,7 +2953,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // against the picture, so a lens that turned with a side step walked him into the wall beside the stairs)
       if (upWay && mv !== null) mv = Math.cos(mv) < 0.25 ? Math.PI : 0
       // set down somewhere else (a door, a bus, a scene): the lens is behind him there, not where it last looked
-      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) { lens = {yaw: heading, at: 0}; freeYaw = null }
+      let setDown = false // (and it is there at once: gliding after him it crossed the houses between)
+      if (lens && Math.hypot(sim.x - lensAt.x, sim.z - lensAt.z) > 6) { lens = {yaw: heading, at: 0}; freeYaw = null; setDown = true }
       // the opening lands behind his back (film.ts → landing): the street's lens takes over from there, never from where it looked before the film
       if (view.film?.street && view.film.id === 'opening' && lensFam === 'film') { lens = {yaw: sim.heading, at: 0}; freeYaw = null }
       // (and it is left alone for the first seconds he has the stick: nobody's ball turns it away from the open street)
@@ -2977,7 +2978,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const led = lens !== unled // a call or the match turns the picture already: nothing else pulls at it
       // in a narrow room the lens slides round him to the nearest angle with room behind it (a hall, a corner), slowly,
       // the way a lens finds its place in a corridor; it never turns toward a thing, only away from a wall
-      if (hmIn && lens && lookAge > 0.8) { if (!flatWallList) flatWallList = flatWalls(hmIn)
+      if (hmIn && lens && !userLook) { if (!flatWallList) flatWallList = flatWalls(hmIn)
         const chestY = hero.position.y + (child ? 0.9 : 1.3), armAt = (yw: number) => { const f2 = Math.sin(yw), z2 = Math.cos(yw); return armInFlat(hmIn, {x: sim.x, y: chestY, z: sim.z}, {x: sim.x - f2 * rig.back, y: chestY, z: sim.z - z2 * rig.back}, flatWallList!).k }
         if (armAt(lens.yaw) < 0.7) { let best = lens.yaw, bk = armAt(lens.yaw)
           for (const d of [0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4, 1.75, -1.75, 2.1, -2.1, 2.45, -2.45, Math.PI]) { const k2 = armAt(lens.yaw + d); if (k2 > bk + 0.15) { bk = k2; best = lens.yaw + d } if (bk > 0.85) break }
@@ -2987,7 +2988,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const target = tmp.set(sim.x - fx * (back + drop * 6) - fz * side + jx, floorY + Math.max(child ? 0.55 : 0.8, high - lookPitch * 0.9) + jy + breath + drop * drop * 10, sim.z - fz * (back + drop * 6) + fx * side)
       // the first street step after a film: the rig stands at once in its own place, so the handover below knows where it is going
       const handed = lensFam === 'film'
-      camPos.lerp(target, handed ? 1 : followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
+      camPos.lerp(target, handed || setDown ? 1 : followCity ? 1 - Math.exp(-7 * dt) : Math.min(dt * 3.5, 1))
       // the lens never goes into a facade: on the main street it stays inside the pavements (a crossing lets it out)
       if (!realCity && !homeRoom && dusk && level.hood && Math.abs(sim.x) <= level.walk && !level.crossings.some(c => Math.abs(camPos.z - c) < 8)) camPos.x = THREE.MathUtils.clamp(camPos.x, -(level.walk - 0.8), level.walk - 0.8)
       // a lamp post is never between the lens and the boy: if one stands on that line (they are every 16 m along the
@@ -3003,7 +3004,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       // the flat's short arm: against its walls the lens comes in along its own line (fast in, slow out) and stays under its ceiling
       if (hmIn) { if (!flatWallList) flatWallList = flatWalls(hmIn)
         const A = armInFlat(hmIn, chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z), cam.position, flatWallList)
-        armK += (A.k - armK) * Math.min(1, dt * (A.k < armK ? 12 : 3))
+        // (in at once: a lens still on its way in stood in the wall, and the street was in the picture; out it eases)
+        armK = A.k < armK ? A.k : armK + (A.k - armK) * Math.min(1, dt * 3)
         // (the closer the wall brings it, the higher it rises: over his shoulder, then over his head, as a lens does in a corridor)
         cam.position.set(chest.x + (cam.position.x - chest.x) * armK, Math.min(hmIn.y + hmIn.ceiling - 0.25, cam.position.y + (1 - armK) * 0.9), chest.z + (cam.position.z - chest.z) * armK) }
       else armK = 1
@@ -3023,7 +3025,10 @@ export function createStage(o: {/** the whole street is too much for this comput
             rayCaster.far = Infinity } } }
       // nothing solid between the lens and him: a stall, a tree, a parked car, a wall. The lens comes in along its own
       // line to just this side of the thing (fast in, slow out) and lifts a little as it comes
-      if (level.hood) {
+      // (in the flat the arm above is the whole answer: the house's upper floors over its ceiling read as an awning over the
+      // lens, and pulled it in a second time, onto the top of his head)
+      if (hmIn) { pullWant = 1; pull = 1; freeYaw = null; offHome(cam.position, sim, dt) }
+      else if (level.hood) {
         chest.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z)
         occT += dt
         if (occT > 0.07) { occT = 0
@@ -3091,13 +3096,15 @@ export function createStage(o: {/** the whole street is too much for this comput
           cam.position.x += watchX * wk; rigLook.x += watchX * wk } }
       // (with the arm well in, the lens looks at him, not past him: his head and shoulders stay in the picture)
       if (hmIn && armK < 0.999) { const kk = THREE.MathUtils.clamp((armK - 0.6) / 0.4, 0, 1), my = hero.position.y + (child ? 1.05 : 1.52) + 0.12; rigLook.set(sim.x + (rigLook.x - sim.x) * kk, my + (rigLook.y - my) * kk, sim.z + (rigLook.z - sim.z) * kk) }
-      camLook.lerp(rigLook, handed ? 1 : followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
+      camLook.lerp(rigLook, handed || setDown ? 1 : followCity ? 1 - Math.exp(-11 * dt) : Math.min(dt * 6, 1)); cam.lookAt(camLook)
       const fov = view.intro > 0 ? 48 + Math.min(sp, 10) * 1.2 : rig.fov + (sim.ride || sim.sprinting ? Math.min(sp, 9) * 0.4 : 0); cam.fov += (fov - cam.fov) * (handed ? 1 : Math.min(dt * 4, 1))
       // THROUGH HIS EYES (hood/eyes.ts): the same rooms, the same doors, the lens in his own head. The street's lens stays behind
       // the look, so coming out of his eyes the picture is already where he was looking
       if (view.cam === 'eyes') {
         if (!eyes.on) eyes.open(lensFam === 'film' || lensFam === '' ? heading : lens?.yaw ?? heading)
-        eyes.step(dtReal, view.side ?? 0, sp, sim.sprinting, reduced); eyes.lens(cam, eyeAt()); lens = {yaw: eyes.yaw, at: 0}; lookPitch = 0; camLook.copy(rigLook)
+        eyes.step(dtReal, view.side ?? 0, sp, sim.sprinting, reduced); eyes.lens(cam, eyeAt())
+        if (hmIn) { const q = offWalls(hmIn, cam.position, sim, undefined, flatWallList ??= flatWalls(hmIn)); cam.position.x = q.x; cam.position.z = q.z }
+        lens = {yaw: eyes.yaw, at: 0}; lookPitch = 0; camLook.copy(rigLook)
       } else eyes.close()
     }
     // ONE camera (owner, 6.12.2026: "one consistent camera in every space, no jumpy changes"): a change of lens family
@@ -3294,6 +3301,12 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     if (shopping && !view.film) { shopping.tick(sim.x, sim.z); shopping.follow(hero, (hero.userData as FigureData).J?.wristR, child); if (shopping.lens(cam, hero, child, dtReal, reduced)) { shopLens = true } else shopLens = false } else shopLens = false
     if (portraitQA) aimPortrait(portraitQA)
+    // THE LAST WORD ON WHERE THE LENS STANDS IN THE FLAT: whatever moved it here (the arm, a glide out of a film, the way out of his
+    // eyes, a sway), it is on his side of every wall, or the street is seen from the kitchen (owner, 31.12.2026)
+    { const hm = level.hood?.home
+      if (hm && view.cam === 'chase' && !(view.film && !view.film.street) && !view.arena && !view.brief && !view.ending && !view.hood?.talk && !portraitQA && !shopLens && roomAt(hm, sim.x, sim.z)) {
+        const A = armInFlat(hm, tmp3.set(sim.x, hero.position.y + (child ? 0.9 : 1.3), sim.z), cam.position, flatWallList ??= flatWalls(hm))
+        if (A.k < 0.98) { cam.position.x = A.x; cam.position.z = A.z } } }
     // over his shoulder in the street, whatever stands within arm's reach of the lens (a post, a bike, an awning's edge) is not in the picture
     // an act has its own lens: the street's and the home's cuts would take him, the bus and the ball out of the picture
     // (a film that keeps the street's lens has the street's cuts too: its print of the street is the picture he plays in)
@@ -3327,6 +3340,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (orbT < orbSpan && !ownLens && !view.arena && !portraitQA) near = Math.min(near, Math.max(0.06, Math.hypot(cam.position.x - hero.position.x, cam.position.z - hero.position.z) * 0.32))
       // (between his shoulder and his eyes the lens passes through the back of him: nothing of him is cut on the way)
       if (eyesOff < 1e8) near = THREE.MathUtils.clamp((eyesOff - 0.35) * 0.45, 0.05, 1.6)
+      // no wall of the flat is ever cut open by it
+      if (hmF && !ownLens && !portraitQA && !view.arena && cam.position.x < hmF.wallX && roomAt(hmF, cam.position.x, cam.position.z) && roomAt(hmF, sim.x, sim.z)) { cam.getWorldDirection(viewDir)
+        near = nearInFlat(hmF, cam.position, viewDir, Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect), near, flatWallList ??= flatWalls(hmF)) }
       if (cam.near !== near) cam.near = near }
     // a conversation on an upright phone: the picture rides up so the two faces sit in the top third, clear of the talk
     // panel that fills the foot of the screen (owner, 18.12.2026: Dad was hidden behind the boy's head and the panel)
