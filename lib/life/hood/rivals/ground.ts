@@ -33,7 +33,9 @@ export const rivalGround = (club: string | null | undefined): RivalId | null => 
 /** does it stand, as modelled, in that year */
 export const rivalStands = (id: RivalId, year: number): boolean => year >= RIVALS[id].from && year <= RIVALS[id].to && !(modelOf(id) === 'oaka' && year === 2003)
 export const rivalRows = (id: RivalId, view: MeasuredView, year: number, lite: boolean): Stretch[] =>
-  measuredRows(RIVALS[id].own, RIVALS[id].rows, view, {lite, seated: year >= RIVALS[id].seats, visitors: null, seed: year, width: RIVALS[id].piece})
+  measuredRows(RIVALS[id].own, RIVALS[id].rows, view, {lite, seated: year >= RIVALS[id].seats, visitors: null, seed: year, width: RIVALS[id].piece}).filter(s => !(modelOf(id) === 'oaka' && overHead(s)))
+/** the first rows of the Olympic Stadium's upper tier, over his own end: its ceiling is left out where he stands (it hung across the far side), so their feet would hang in the air before him */
+const overHead = (s: Stretch): boolean => Math.abs(s.x) < OAKA.own.half + 6 && s.y > 3 && s.z > -3 && s.z < 5.5
 
 /** the days each stood as modelled and was that club's home. AEK's was closed for works for two seasons. The seasons at the
  *  Olympic Stadium are taken whole, first of July to end of June: a night moved there for once, a derby or a European one, is not in them */

@@ -6,36 +6,36 @@
   "meshopt"
  ],
  "brands": "no real one: the boards are blank here; the game hangs its own invented products on them (lib/life/outdoorAds.ts)",
- "triangles": 170260,
- "bytes": 3396564,
+ "triangles": 170228,
+ "bytes": 3390060,
  "files": [
   {
    "file": "inside-terrace.glb",
-   "bytes": 1075140,
-   "sha256": "5306acf320f534b287c379dd5a591515da9aeb84975ed1a835db370b45e64b81",
-   "triangles": 54628,
+   "bytes": 1072748,
+   "sha256": "19025088fbb71f2d6bc80a805023e19ddf16c8f976141aceb890b91456cb3986",
+   "triangles": 54612,
    "nodes": {
-    "bowl.trim": 40130,
-    "east.trim": 1822,
+    "bowl.trim": 39240,
+    "east.trim": 2090,
     "far.trim": 864,
     "masts.lamp": 320,
     "masts.trim": 1824,
     "own-family.trim": 2976,
     "own-ultras.trim": 3028,
     "screens.trim": 56,
-    "south.trim": 1786,
-    "west.trim": 1822
+    "south.trim": 2124,
+    "west.trim": 2090
    }
   },
   {
    "file": "inside-seats.glb",
-   "bytes": 1882504,
-   "sha256": "eabd3f934eac792efcc7a19dd211ef4ec2fa92e3db94b29c01d30b41e7f828ac",
-   "triangles": 91664,
+   "bytes": 1878392,
+   "sha256": "b3f2c69cad450319731fa7bd8514378dc7abf929f01444d90e95b3fa45c5734e",
+   "triangles": 91648,
    "nodes": {
-    "bowl.trim": 40130,
+    "bowl.trim": 39240,
     "bowl-mix.trim": 20904,
-    "east.trim": 1822,
+    "east.trim": 2090,
     "east-mix.trim": 1020,
     "far.trim": 864,
     "own-family.trim": 2976,
@@ -45,10 +45,10 @@
     "roof.lamp": 492,
     "roof.trim": 6924,
     "screens.trim": 56,
-    "south.trim": 1786,
+    "south.trim": 2124,
     "south-mix.trim": 1020,
     "trusses.trim": 2496,
-    "west.trim": 1822,
+    "west.trim": 2090,
     "west-mix.trim": 1020
    }
   },

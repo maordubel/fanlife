@@ -3200,9 +3200,9 @@
    "file": "/life/oaka/inside-seats.glb",
    "phone": null,
    "far": null,
-   "kb": 1838,
+   "kb": 1834,
    "phoneKb": null,
-   "tris": 91664,
+   "tris": 91648,
    "farTris": null,
    "draws": 17,
    "size": [
@@ -3236,9 +3236,9 @@
    "file": "/life/oaka/inside-terrace.glb",
    "phone": null,
    "far": null,
-   "kb": 1050,
+   "kb": 1048,
    "phoneKb": null,
-   "tris": 54628,
+   "tris": 54612,
    "farTris": null,
    "draws": 10,
    "size": [

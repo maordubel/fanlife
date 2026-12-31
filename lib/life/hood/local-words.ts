@@ -23,6 +23,7 @@ export const LOCAL_WORDS: Readonly<Record<string, string>> = {
   'local.stadium.leoforos': 'Leoforos',
   'local.stadium.nikos-goumas': 'Nikos Goumas',
   'local.stadium.agia-sophia': 'Agia Sophia',
+  'local.stadium.the-olympic-stadium': 'the Olympic Stadium',
   'local.district.the-neighbourhood': 'the neighbourhood',
   'local.district.the-old-moshava': 'the old moshava',
   'local.district.the-old-medina': 'the old medina',

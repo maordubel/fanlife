@@ -17,9 +17,9 @@ def oval(r, step):
     return out
 
 
-def mine(p):
+def mine(p, more=.6):
     """the zone of a place between the tiers: his own end's walkway runs through it there, so it goes with that stand"""
-    return 'south' if p[2] > 60 and abs(p[0]) < HALF + .6 else ('west' if p[0] < 0 else 'east') if abs(p[0]) > 90 and abs(p[2]) < HALF + .6 else 'bowl'
+    return 'south' if p[2] > 60 and abs(p[0]) < HALF + more else ('west' if p[0] < 0 else 'east') if abs(p[0]) > 90 and abs(p[2]) < HALF + more else 'bowl'
 
 
 def between(M):
@@ -28,13 +28,14 @@ def between(M):
     for i in range(n):
         (a, o), (b, w) = P[i], P[(i + 1) % n]; q = lambda d, y: (a + o * d + UP * y, b + w * d + UP * y); m = (a + b) / 2 + o * 18; M.layer = f'{mine(m)}.con'; f, k = q(13.6, y0), q(27.6, y0); M.quad(*f, k[1], k[0], 'pave', OLD, UP)
         if open_(m): continue
-        t = q(27.6, yb); M.quad(*k, t[1], t[0], 'wall', SHADE, -o); M.layer = 'bowl.con'; c = q(13.4, yf); e = q(27.6, yb); M.quad(*c, e[1], e[0], 'soffit', tuple(min(1, v * 1.25) for v in PALE), -UP, nor=(tuple(-o * .5 + UP * .8),) * 4)
-        if i % 2 == 0 and mine(m) == 'bowl': M.bar(c[0] + o * .5 - UP * .35, e[0] - UP * .35, .75, tuple(v * .86 for v in PALE), 'soffit', .8)
+        t = q(27.6, yb); M.quad(*k, t[1], t[0], 'wall', SHADE, -o); M.layer = f'{mine(m, 6)}.con'; c = q(13.4, yf); e = q(27.6, yb); M.quad(*c, e[1], e[0], 'soffit', tuple(min(1, v * 1.25) for v in PALE), -UP, nor=(tuple(-o * .5 + UP * .8),) * 4)
+        # (over his own end the ceiling goes with that stand: seen from the rail it hung across the whole far side, 31.12.2026)
+        if i % 2 == 0 and mine(m, 6) == 'bowl': M.bar(c[0] + o * .5 - UP * .35, e[0] - UP * .35, .75, tuple(v * .86 for v in PALE), 'soffit', .8)
         if i % 2 == 0 and mine(m) == 'bowl': M.bar(a + o * 21 + UP * y0, a + o * 21 + UP * 11.9, .7, tuple(v * .8 for v in PALE), 'paint', .7)
-    M.layer = 'bowl.fence'                                                                          # the rail on the upper tier's front
-    for i in range(n):
-        (a, o), (b, w) = P[i], P[(i + 1) % n]
-        if open_((a + b) / 2 + o * 18): continue
+    for i in range(n):                                                                              # the rail on the upper tier's front
+        (a, o), (b, w) = P[i], P[(i + 1) % n]; m = (a + b) / 2 + o * 18
+        if open_(m): continue
+        M.layer = f'{mine(m, 6)}.fence'
         a, b = a + o * 13.45, b + w * 13.45; [M.bar(a + UP * y, b + UP * y, .06, STEEL) for y in (10.0, 10.45)]; M.bar(a + UP * 9.5, a + UP * 10.45, .06, STEEL)
 
 
