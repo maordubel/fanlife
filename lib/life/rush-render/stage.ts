@@ -3458,7 +3458,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (aloneFig) { const f = aloneFig; aloneFig = null; f.traverse(stepOut); if (troupe) for (const r of troupe.roots()) if (r.parent === f) r.traverse(stepOut) }
     // between a film and the talk after it there is a frame that belongs to neither: the lens stood in the wall of the house, and Dad was gone from the room. The last picture stays until the next one is ready (seam.ts)
     if (seam.keep({film: !!view.film || !!view.arena, talk: !!vt, face: !!talkFace, dt: dtReal})) { /* the glass keeps what it shows */ } else {
-      onCardTime.begin(); if (picCap && warmOn && !warming && !resting) lastLook()
+      onCardTime.begin()
+      if (picCap && warmOn && !warming && !resting) lastLook()
       { const a = performance.now(); composer.render(); const b = performance.now(); onCardTime.end(); drawMs += (b - a - drawMs) * 0.05; if (paceAt && b - paceAt < 20_000 && !document.hidden) paceMs += (b - paceAt - paceMs) * (paceMs ? 0.05 : 1); paceAt = b; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     }
     stepBack()
