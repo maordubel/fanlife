@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three'
 import {cellOf, REAL_SIGNS, signUp, signWall, type RealSign, type SignCell, type SignWall} from '@/lib/life/hood/district/realSigns'
+import {STOREY, storeysOf} from './cityFronts'
 import type {District} from '@/lib/life/hood/district/build'
 
 type V = {x: number; z: number}
@@ -31,11 +32,12 @@ class Sheet {
   done(): THREE.BufferGeometry { const g = new THREE.BufferGeometry(); for (const [n, a, k] of [['position', this.pos, 3], ['normal', this.nor, 3], ['uv', this.uv, 2], ['color', this.col, 3]] as const) g.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); g.setIndex(this.idx); return g }
 }
 
-/** a sign's shape, in its wall's own metres: x along the wall from its middle to the right, y up, z out to the street */
-export function signShape(s: RealSign, wall: Pick<SignWall, 'L'>): THREE.BufferGeometry {
-  const g = new Sheet()
+/** a sign's shape, in its wall's own metres: x along the wall from its middle to the right, y up, z out to the street. `rise`: how much
+ *  the kit stretched the house's storeys (cityFronts.ts), so a board stays over the shop window it was measured on */
+export function signShape(s: RealSign, wall: Pick<SignWall, 'L'>, rise = 1): THREE.BufferGeometry {
+  const g = new Sheet(); if (s.fascia) g.box(-wall.L / 2 + 0.06, wall.L / 2 - 0.06, 2.5 * rise, 3.07 * rise, 0, 0.15, s.fascia)
   for (const p of s.parts) {
-    const c = cellOf(p.cell), h = p.w * c.h / c.w, x = ((p.t ?? 0.5) - 0.5) * wall.L, x0 = x - p.w / 2, x1 = x + p.w / 2, y0 = p.y - h / 2, y1 = p.y + h / 2, edge = p.edge ?? 'iron'
+    const c = cellOf(p.cell), h = p.w * c.h / c.w, x = ((p.t ?? 0.5) - 0.5) * wall.L, x0 = x - p.w / 2, x1 = x + p.w / 2, mid = p.y * rise, y0 = mid - h / 2, y1 = mid + h / 2, edge = p.edge ?? 'iron'
     const face = (z: number, k = 1): void => g.quad([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], p.cell, k)
     if (p.kind === 'board') { g.box(x0 - 0.04, x1 + 0.04, y0 - 0.04, y1 + 0.04, 0, 0.2, edge); face(0.21) }
     // letters of iron and glass: their depth is themselves again, darker, behind
@@ -52,11 +54,13 @@ export function signShape(s: RealSign, wall: Pick<SignWall, 'L'>): THREE.BufferG
       // the blade: both its faces to whoever walks along the wall, on two irons
       const z0 = 0.3, z1 = z0 + p.w; g.quad([[x + 0.05, y0, z1], [x + 0.05, y0, z0], [x + 0.05, y1, z0], [x + 0.05, y1, z1]], p.cell); g.quad([[x - 0.05, y0, z0], [x - 0.05, y0, z1], [x - 0.05, y1, z1], [x - 0.05, y1, z0]], p.cell)
       g.quad([[x - 0.02, y0, z1], [x - 0.02, y0, z0], [x - 0.02, y1, z0], [x - 0.02, y1, z1]], p.cell, 0.4); g.quad([[x + 0.02, y0, z0], [x + 0.02, y0, z1], [x + 0.02, y1, z1], [x + 0.02, y1, z0]], p.cell, 0.4)
-      for (const y of [p.y - h * 0.22, p.y + h * 0.22]) g.box(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 0, z0 + 0.12, 'iron')
+      for (const y of [mid - h * 0.22, mid + h * 0.22]) g.box(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 0, z0 + 0.12, 'iron')
     }
   }
   return g.done()
 }
+
+export const riseOf = (h: number): number => h / (storeysOf(h) * STOREY)
 
 export type RealSigns = {update(eye: V): void; setEvening(lit: number): void}
 export function createRealSigns(x: {parent: THREE.Group; d: District; /** the story's year now */ year: () => number; lite: boolean; keep: Keep; send?: (t: THREE.Texture[]) => Promise<void>}): RealSigns | null {
@@ -67,7 +71,7 @@ export function createRealSigns(x: {parent: THREE.Group; d: District; /** the st
     const t = await new THREE.TextureLoader().loadAsync(`${DIR}signs${x.lite ? '-m' : ''}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = x.lite ? 4 : 8
     if (gone) { t.dispose(); return } x.keep(t); await x.send?.([t]); if (gone) return
     mat = x.keep(new THREE.MeshStandardMaterial({map: t, alphaTest: 0.5, vertexColors: true, roughness: 0.7, metalness: 0, emissive: '#fff1dd', emissiveMap: t})); glow()
-    for (const {s, w, at} of list) { const m = new THREE.Mesh(x.keep(signShape(s, w)), mat); m.name = `real-sign:${s.id}`; m.position.set(at.x, 0, at.z); m.rotation.y = Math.atan2(w.nx, w.nz); m.castShadow = !x.lite; m.receiveShadow = true; m.visible = false; x.parent.add(m); up.push({s, at, m}) }
+    for (const {s, w, at} of list) { const m = new THREE.Mesh(x.keep(signShape(s, w, riseOf(x.d.buildings.find(b => b.id === s.building)!.h))), mat); m.name = `real-sign:${s.id}`; m.position.set(at.x, 0, at.z); m.rotation.y = Math.atan2(w.nx, w.nz); m.castShadow = !x.lite; m.receiveShadow = true; m.visible = false; x.parent.add(m); up.push({s, at, m}) }
   }
   return {
     update(eye) {
