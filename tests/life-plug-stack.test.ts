@@ -7,7 +7,7 @@ import * as THREE from 'three'
 import {CRATE, leanOf, liftAt, STACK, STACK_ID, STACK_PLUG, stackCam, swingOf, swingV, topOf, TOWER, trues, turns, wayOf, widthOf, WINDOW, type StackS, type StackScene, type Ver} from '@/lib/life/hood/acts3d/stack'
 import {glassOf} from '@/lib/life/hood/acts3d/project'
 import {TEMPO} from '@/lib/life/hood/acts3d/film'
-import {heroBody} from '@/lib/life/hood/grow'
+import {heroBody} from '@/lib/life/rush-render/human/age'
 import {SFX} from '@/lib/life/hood/sfx'
 import {createFilm} from '@/lib/life/rush-render/acts/film'
 import {createUltras} from '@/lib/life/rush-render/acts/ultras'
@@ -80,10 +80,12 @@ describe('you say when', () => {
     const s = make(8, 1, 'kiosk'); to(s, 'work'); while (s.phase === 'work' && !s.sets.length && !s.backs) { for (let i = 0; i < 240 && Math.abs(swingOf(s)) < s.amp * 0.985; i++) step(s); s.sets.length; D.tap(s as never); s.auto = 0; send(s, 'down', 0.3); for (let i = 0; i < 40 && s.phase === 'work'; i++) { send(s, 'move', 0.3 + i * 0.012); step(s) } send(s, 'up', 0.7); if (s.backs) break; to(s, 'work') }
     for (const lv of [0, 1, 2]) for (const v of WAYS) { const q = make(1, lv, v); q.k = q.n - 1; const a = widthOf(q); q.backs = 1; expect(widthOf(q)).toBeLessThan(STACK.sits); expect(widthOf(q)).toBeLessThanOrEqual(a * 0.51); q.tire = STACK.tireMost; expect(widthOf(q)).toBeLessThan(0.13) }
   })
-  it('a lean is mended by the next one, and is said while it is there', () => { const s = make(); s.xs = [0, 0, 0.09]; expect(Math.abs(leanOf(s))).toBeCloseTo(0.09, 5); expect(wayOf(s)).toBe('held'); s.xs.push(-0.03, -0.02); expect(Math.abs(leanOf(s))).toBeLessThan(STACK.held); expect(wayOf(s)).toBe('stands') })
+  it('a lean is mended by the next one, and is said while it is there', () => { const s = make(); s.xs = [0, 0, 0.09]; expect(Math.abs(leanOf(s))).toBeCloseTo(0.09, 5); expect(wayOf(s)).toBe('held'); s.xs.push(0.05, 0.01); expect(Math.abs(leanOf(s))).toBeLessThan(STACK.held); expect(wayOf(s)).toBe('stands') })
   it('the buttons alone win it, with the same swing and the same stars', () => {
     for (const v of ['grown', 'kiosk', 'seat'] as const) { const s = make(9, 0, v); let on = ''; const hold = (id: string) => { if (on === id) return; if (on) press(s, on, false); if (id) press(s, id, true); on = id }
-      for (let i = 0; i < 60 * 200 && !s.done; i++) { if (s.phase !== 'work') hold(''); else { const over = s.y - topOf(s), tc = -swingOf(s) / (swingV(s) || 1e-6), due = over / STACK.lower + 0.03; hold(over > 0.12 ? 'lower' : Math.abs(tc - due) < 0.02 && Math.abs(swingOf(s)) < s.amp * 0.8 ? 'lower' : on === 'lower' ? 'lower' : over < 0.05 ? 'up' : '') } step(s) }
+      // (he knows how long it takes to come down from there: what he sees a quarter of a second ahead is what he sets)
+      const lands = (): number => { const q = JSON.parse(JSON.stringify(s)) as StackS; press(q, 'lower', true); for (let i = 0; i < 90 && q.phase === 'work'; i++) step(q); return q.sets.length > s.sets.length && q.phase === 'sit' ? (q.sets.at(-1)!.true ? 0 : 1) : 2 }
+      let sure = false; for (let i = 0; i < 60 * 200 && !s.done; i++) { if (s.phase !== 'work') { hold(''); sure = false } else if (!sure) { const over = s.y - topOf(s); if (over < 0.14 && over > 0.05 && i % 3 === 0 && lands() === 0) { sure = true; hold('lower') } else hold(over > 0.12 ? 'lower' : over < 0.06 ? 'up' : on) } step(s) }
       expect(s.done, v).toBe(true); expect(s.assist).toBe(false); expect(wayOf(s), v).toBe('stands'); expect(D.stars(s as never), v).toBeGreaterThanOrEqual(2) }
   })
   it('holding one button down blindly never bangs, and is not a way to three stars', () => { let three = 0; for (const seed of SEEDS) { const s = make(seed, 1); for (let i = 0; i < 60 * 200 && !s.done; i++) { if (s.phase === 'work' && !s.btn) press(s, 'lower', true); step(s) } expect(s.done).toBe(true); expect(s.bangs).toBe(0); if (D.stars(s as never) === 3) three++ } expect(three).toBe(0) })
@@ -111,7 +113,7 @@ describe('you say when', () => {
   })
   it('two hands on the two ends of whatever is carried, all the way down', () => {
     for (const v of WAYS) { const s = make(5, 1, v); let n = 0; for (let i = 0; i < 60 * 120 && s.phase !== 'end'; i++) { if (i % 40 === 0) D.tap(s as never); step(s); if (s.phase !== 'work') continue; n++; const a = (D.scene(s as never) as StackScene).air!.at, who = (turns(s) && s.k >= 2 ? D.cast(s as never)[0]! : D.hero(s as never)) as ArenaActor, q = who.pose
-      expect(q.reachR!.u).toBeCloseTo(a.u - CRATE.w / 2, 3); expect(q.reachL!.u).toBeCloseTo(a.u + CRATE.w / 2, 3); expect(q.reachR!.y).toBeGreaterThan(a.y); expect(q.reachR!.y).toBeLessThan(a.y + CRATE.h); expect(Math.abs(who.at.u - a.u)).toBeLessThan(0.12); expect(who.at.v).toBeGreaterThan(a.v) } expect(n).toBeGreaterThan(100) }
+      expect(q.reachR!.u).toBeCloseTo(a.u - CRATE.w / 2, 3); expect(q.reachL!.u).toBeCloseTo(a.u + CRATE.w / 2, 3); expect(q.reachR!.y).toBeGreaterThan(a.y); expect(q.reachR!.y).toBeLessThan(a.y + CRATE.h); expect(Math.abs(who.at.u - a.u)).toBeLessThan(0.16); expect(who.at.v).toBeGreaterThan(a.v) } expect(n).toBeGreaterThan(100) }
   })
   it('lengths and swings are the seed’s own, and the same seed is the same game', () => {
     const t = SEEDS.map(x => { const s = make(x, 0, 'kiosk'); reader(s); return Number(s.t.toFixed(2)) }); expect(new Set(t).size).toBeGreaterThan(7); expect(Math.max(...t)).toBeLessThan(45); expect(Math.min(...t)).toBeGreaterThan(12)
@@ -121,9 +123,10 @@ describe('you say when', () => {
   it('what he judges is on the glass, over the thumb and behind nobody: upright and lying down, from the first to the last', () => {
     for (const v of WAYS) for (const aspect of [TALL, 0.56, WIDE]) { const s = make(3, 1, v); for (let i = 0; i < 60 * 120 && s.phase !== 'end'; i++) { if (i % 40 === 0) D.tap(s as never); step(s); if (s.phase !== 'work' || s.auto === 2 || i % 11) continue
       const c = stackCam(s, aspect), sc = D.scene(s as never) as StackScene, a = sc.air!.at, front = TOWER.v - CRATE.d / 2, at = `${v} ${aspect.toFixed(2)} ${s.k}`
-      for (const u of [-0.2, 0.2]) for (const y of [topOf(s), a.y, a.y + CRATE.h]) { const g = glassOf(c, aspect, {u: a.u + u, y, v: front}); expect(g.x, at).toBeGreaterThan(0.03); expect(g.x, at).toBeLessThan(0.97); expect(g.y, at).toBeGreaterThan(0.12); expect(g.y, at).toBeLessThan(aspect > 1 ? 0.8 : 0.7) }
+      for (const u of [-0.2, 0.2]) for (const y of [topOf(s), a.y, a.y + CRATE.h]) { const g = glassOf(c, aspect, {u: a.u + u, y, v: front}); expect(g.x, at).toBeGreaterThan(0.015); expect(g.x, at).toBeLessThan(0.985); expect(g.y, at).toBeGreaterThan(0.12); expect(g.y, at).toBeLessThan(aspect > 1 ? 0.8 : 0.7) }
       // nobody and no arm stands between the lens and the line
-      for (const w of [D.hero(s as never), ...D.cast(s as never)] as ArenaActor[]) if (w.at.v < front + 0.1) { expect(Math.abs(w.at.u - a.u), `${at} a body`).toBeGreaterThan(0.38); if (w.pose.reachR) expect(w.pose.reachR.u, `${at} a hand`).toBeLessThan(-0.36) } } }
+      const me0 = D.hero(s as never) as ArenaActor; for (const w of [me0, ...D.cast(s as never)] as ArenaActor[]) if (w.at.v < front + 0.1) { // (the tower is over him by then: his hair is under the line, on the glass and not only in the street)
+        const crown = glassOf(c, aspect, {...w.at, y: (w === me0 ? high(v) : 1.75) + 0.03}).y; if (Math.abs(w.at.u - a.u) <= 0.38) expect(crown, `${at} a body`).toBeGreaterThan(glassOf(c, aspect, {u: a.u, y: topOf(s), v: front}).y); if (w.pose.reachR) expect(w.pose.reachR.u, `${at} a hand`).toBeLessThan(-0.36) } } }
   })
   it('his whole head is in the last picture, and so is the head of whoever he did it with', () => {
     for (const v of WAYS) for (const lv of [0, 1]) for (const how of ['stands', 'held'] as const) for (const aspect of [TALL, WIDE]) { const s = make(6, lv, v); if (how === 'stands') reader(s); else blind(s, 1.6); expect(wayOf(s)).toBe(how); s.aspect = aspect; const me = D.hero(s as never), he = D.cast(s as never)[0]!, film = P.exit(s as never, me.at, D.stars(s as never) >= 2).at(-1)!

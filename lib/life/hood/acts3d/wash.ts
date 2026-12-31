@@ -30,7 +30,7 @@ export const ROWS = 37, BOTTLES = 7, ROW_H = (DOOR.y1 - DOOR.y0) / ROWS
 /** the door's own skin: upright paint, and the glass over it that leans in */
 export const skinV = (y: number): number => DOOR.v + Math.max(0, y - DOOR.belt) * DOOR.lean
 export const WASH = {/** seconds over the roof, and metres a second down the door */ cross: [0.8, 0.7, 0.62, 0.55], fall: [0.55, 0.62, 0.68, 0.76],
-  /** how far ahead of the edge and how far behind it still shines, how much of a stripe has to, and how many stripes for all the stars */ early: [0.08, 0.06, 0.05, 0.04], late: [0.28, 0.27, 0.26, 0.22], need: [0.7, 0.75, 0.8, 0.85], three: [4, 4, 5, 5],
+  /** how far ahead of the edge and how far behind it still shines, how much of a stripe has to, and how many stripes for all the stars */ early: [0.08, 0.06, 0.05, 0.04], late: [0.33, 0.27, 0.26, 0.22], need: [0.7, 0.75, 0.8, 0.85], three: [4, 4, 5, 5],
   /** the cloth over the finger, its pace, by the button, and how near the top the bottle begins to tip */ over: 0.3, pace: 2, climb: 0.9, tip: 0.15, /** ahead of the water it goes heavier (the first levels) */ heavy: 0.7,
   /** after the strip it drops faster; round the handle slower; how long the second pour is waited for */ after: 1.4, round: 0.42, again: 0.5, /** the drops have dried */ dry: 0.9, /** enough of them to be looked in */ enough: 3} as const
 export const REST = 7, LOOK_S = 8
@@ -45,12 +45,12 @@ export type Pour = {t: number; wait: number; roof: number; y: number; /** what i
 type Phase = 'wash' | 'walk' | 'look' | 'end'
 export type WashEnd = 'mirror' | 'rubs' | 'striped'
 export type WashS = Act3dState & {kind: 'wash'; aspect: number; phase: Phase; pt: number; still: boolean; /** which way the car stands: its handle is on that side */ nose: 1 | -1
-  stripes: Stripe[]; cur: number; cloth: {u: number; y: number}; want: number; down: boolean; /** the button: 1 up, −1 down */ btn: -1 | 0 | 1; auto: boolean; touched: boolean; up: number; pour: Pour | null; pours: number
+  stripes: Stripe[]; cur: number; cloth: {u: number; y: number}; want: number; down: boolean; /** the button: 1 up, −1 down */ btn: -1 | 0 | 1; auto: boolean; touched: boolean; up: number; /** foam on its way down from where he began, rows */ drip: number; pour: Pour | null; pours: number
   /** the bottles on the roof (0 full, 1 empty on its side, 2 in his hand), the one his hand is on, his hand, how far it is tipped, and himself */ row: number[]; next: number; mh: L3; tip: number; nu: number
   bu: number; idle: number; over: number; flash: {i: number; at: number} | null; said: {key: string; t: number; for: number} | null; quiet: Record<string, number>
-  /** the last joke: how far everything stands along the door, rubs, where his head is (−1 … 1), how near he leans, and the finger on a face */ du: number; rub: number; rubs: number; sway: number; near: number; pend: number | null; off: {u: number; y: number}; last: {u: number; y: number} | null; pointed: number | null; how: WashEnd | null; /** a hole rubbed in a door that did not come clean anywhere: it counts for nothing */ hole: number | null; seed0: number}
+  /** the last joke: how far everything stands along the door, rubs, where his head is (−1 … 1), how near he leans, and the finger on a face */ du: number; rub: number; rubs: number; sway: number; near: number; pend: number | null; off: {u: number; y: number}; /** when he last rubbed: the cloth lies on the spot then, and under it otherwise, or nobody would see that it stayed */ rubT: number; last: {u: number; y: number} | null; pointed: number | null; how: WashEnd | null; /** a hole rubbed in a door that did not come clean anywhere: it counts for nothing */ hole: number | null; seed0: number}
 export type WashScene = {k: 'wash'; phase: Phase; pt: number; nose: 1 | -1; stripes: readonly Stripe[]; cur: number; cloth: L3; /** whose hand it is in, or on the door under his */ clothIn: 'door' | 'hero' | 'neighbour'; water: Pour | null; heap: number; row: readonly number[]; next: number; hand: L3; tip: number; flash: {i: number; k: number} | null; hole: {i: number; k: number} | null
-  stool: L3 | null; /** foam on his face: on it, on his finger, or gone */ fleck: 'face' | 'finger' | null; face: L3; faces: {boy: number; man: number}; hint: L3 | null; how: WashEnd | null; still: boolean; done: boolean; seed: number}
+  stool: L3 | null; /** foam on his face: on it, on his finger, or gone */ fleck: 'face' | 'finger' | null; face: L3; faces: {boy: number; man: number}; hint: L3 | null; how: WashEnd | null; /** how far everything stands along the door in the last joke, and the bottles so far */ du: number; pours: number; still: boolean; done: boolean; seed: number}
 
 const p3 = (u: number, y: number, v: number): L3 => ({u, y, v}), smooth = (k: number) => { const x = clamp(k); return x * x * (3 - 2 * x) }, near = (a: number, b: number, d: number) => a + clamp(b - a, -d, d), mix = (a: L3, b: L3, k: number): L3 => p3(lerp(a.u, b.u, k), lerp(a.y, b.y, k), lerp(a.v, b.v, k))
 const lv = <T,>(l: readonly T[], n: number): T => l[Math.min(l.length - 1, Math.max(0, n))]!
@@ -64,8 +64,8 @@ const TOP = DOOR.y1, LOW = DOOR.y0 + 0.02
 function start(o: {act: WashS['act']; seed: number; level: number; still?: boolean}): WashS {
   const r = seeded(o.seed * 53 + 11); r(); const nose = r() < 0.5 ? 1 : -1, handle = nose > 0 ? [0, 1] : [3, 4], other = nose > 0 ? [3, 4] : [0, 1], two = other[Math.floor(r() * 2)]!
   const stripes = LANES.map((_, i): Stripe => ({kind: handle.includes(i) ? 'handle' : i === two ? 'two' : 'plain', soap: Array<number>(ROWS).fill(0), ok: Array<number>(ROWS).fill(0), res: null, stand: 0.25 + 0.25 * r(), stop: 0.66 + 0.12 * r(), rate: 0.86 + 0.24 * r()}))
-  return {act: o.act, kind: 'wash', t: 0, done: false, lv: o.level, limit: 1e9, assist: false, fx: [], seed: o.seed, seed0: Math.floor(r() * 1e6), aspect: 0.46, phase: 'wash', pt: 0, still: !!o.still, nose, stripes, cur: 2, cloth: {u: LANES[2]!, y: 0.72}, want: 0.72, down: false, btn: 0, auto: false, touched: false, up: 0, pour: null, pours: 0,
-    row: Array<number>(BOTTLES).fill(0), next: 3, mh: p3(bottleU(3), ROOF.y + 0.14, ROOF.row), tip: 0, nu: bottleU(3) + 0.15, bu: standBy(2), idle: 0, over: 0, flash: null, said: {key: 'hi', t: 0.3, for: 3}, quiet: {}, du: 0, rub: 0, rubs: 0, sway: -1, near: 0, pend: null, off: {u: 0, y: 0}, last: null, pointed: null, how: null, hole: null}
+  return {act: o.act, kind: 'wash', t: 0, done: false, lv: o.level, limit: 1e9, assist: false, fx: [], seed: o.seed, seed0: Math.floor(r() * 1e6), aspect: 0.46, phase: 'wash', pt: 0, still: !!o.still, nose, stripes, cur: 2, cloth: {u: LANES[2]!, y: 0.72}, want: 0.72, down: false, btn: 0, auto: false, touched: false, up: 0, drip: 0, pour: null, pours: 0,
+    row: Array<number>(BOTTLES).fill(0), next: 3, mh: p3(bottleU(3), ROOF.y + 0.14, ROOF.row), tip: 0, nu: bottleU(3) + 0.15, bu: standBy(2), idle: 0, over: 0, flash: null, said: {key: 'hi', t: 0.3, for: 3}, quiet: {}, du: 0, rub: 0, rubs: 0, sway: -1, near: 0, pend: null, off: {u: 0, y: 0}, rubT: -9, last: null, pointed: null, how: null, hole: null}
 }
 /** he stands beside the stripe and never before it: to its left on the right half of the door, to its right on the left one */
 const standBy = (i: number): number => LANES[i]! + (i < 2 ? 0.3 : -0.3)
@@ -77,7 +77,7 @@ export function paceOf(s: WashS): number { const p = s.pour!; return lv(WASH.fal
 /** the bottle is tipped: it is spent, and the water is on its way */
 function pour(s: WashS): ActCue[] {
   const i = s.next; if (s.row[i] !== 0) return []
-  s.row[i] = 2; s.pours++; s.idle = 0
+  s.row[i] = 2; s.pours++; s.idle = 0; { const x = s.stripes[s.cur]!; x.soap = x.soap.map((q, j) => (rowY(j) > TOP - WASH.tip ? 1 : q)) }
   // (on the last stripe of a hard one he tips it, looks at the boy, and only then pours: it is seen in the bottle)
   s.pour = {t: 0, wait: s.lv >= 2 && shine(s) === DOOR.n - 1 ? 0.35 : 0, roof: 0, y: ROOF.y - 0.02, on: null, left: 0, of: 1, past: {belt: false, two: false}, foot: 0, judged: false}; return ['dip']
 }
@@ -103,7 +103,7 @@ function passes(s: WashS, a: number, b: number): ActCue[] {
   }
   if (b >= a) return ev
   // each row is what it is the moment the cloth goes over it, once
-  const from = p!.judged ? a : a + 0.075, to = b <= DOOR.y0 + 0.036 ? DOOR.y0 - 1 : b; p!.judged = true
+  const from = p!.judged ? a : a > TOP - WASH.tip - 0.02 ? 9 : a + 0.075, to = b <= DOOR.y0 + 0.036 ? DOOR.y0 - 1 : b; p!.judged = true
   for (let i = ROWS - 1; i >= 0; i--) { const y = rowY(i); if (y > from || y <= to || x.ok[i]) continue
     const gap = Math.min(y, a) - p!.y; x.ok[i] = !x.soap[i] || gap < -lv(WASH.early, s.lv) ? 2 : gap <= lv(WASH.late, s.lv) ? 1 : 3
     if (x.ok[i] === 2 && y < TOP - 0.1) say1(s, 'early', 2, 6); if (x.ok[i] === 3) say1(s, 'late', 2, 6) }
@@ -154,7 +154,7 @@ function lookInput(s: WashS, i: Touch3): ActCue[] {
 }
 /** a rub: the spot stays, and he moves his head to see it better */
 function rubbed(s: WashS, d: number): ActCue[] {
-  const n = Math.floor(s.rub / 0.24); s.rub += Math.min(d, 0.12); if (Math.floor(s.rub / 0.24) === n || s.pointed !== null) return []
+  const n = Math.floor(s.rub / 0.24); if (d > 0.002) s.rubT = s.pt; s.rub += Math.min(d, 0.12); if (Math.floor(s.rub / 0.24) === n || s.pointed !== null) return []
   s.rubs++; s.auto = false; if (s.rubs === 2) say1(s, 'stays', 2.6); return [s.rubs % 2 ? 'squeak' : 'squeak-low']
 }
 function point(s: WashS): ActCue[] { if (s.phase !== 'look' || s.pointed !== null) return []; s.pointed = s.pt; s.pend = null; s.down = false; s.btn = 0; s.auto = false; s.touched = true; say1(s, 'me', 2.2); return ['flick'] }
@@ -191,14 +191,16 @@ function washes(s: WashS, dt: number, ev: ActCue[]): void {
   const p = s.pour, falls = !!p && p.roof >= 1, x = s.stripes[s.cur]!
   s.cloth.u = near(s.cloth.u, lane, dt * 1.9); const there = Math.abs(s.cloth.u - lane) < 0.03
   let aim = s.down ? s.want : y0, pace: number = WASH.pace
-  if (s.btn) { aim = s.btn > 0 ? TOP : LOW; pace = s.btn > 0 ? WASH.climb : p ? paceOf(s) * 1.1 : WASH.climb }
+  if (s.btn) { aim = s.btn < 0 ? LOW : p || ready(x) || y0 <= LOW + 0.05 || s.up > 0 || (!x.res && x.soap.some(q => q)) ? TOP : LOW; pace = s.btn > 0 ? WASH.climb : p ? paceOf(s) * 1.1 : WASH.climb }
   else if (s.auto) { const soaped = ready(x); aim = falls ? Math.min(TOP, p!.y + 0.1) : p || soaped || y0 <= LOW + 0.05 || s.up > 0 ? TOP : LOW; pace = falls || aim === LOW ? WASH.pace : WASH.climb; if (there && !falls && y0 <= LOW + 0.05) s.up = 1e-3 }
   // ahead of the water the cloth is full of foam and goes heavily
   if (falls && s.lv <= 1 && aim < y0 && y0 < p!.y) pace *= WASH.heavy
   if (there || x.res === 'shine') s.cloth.y = near(y0, aim, pace * dt)
   if (there && s.cloth.y !== y0) { ev.push(...passes(s, y0, s.cloth.y)); s.idle = 0 }
+  // whoever begins in the middle has it whole all the same: foam runs down a door by itself
+  if (!s.pour && !x.res) { const low = x.soap.indexOf(1); s.drip = low > 0 ? s.drip + (dt * 0.35) / ROW_H : 0; if (s.drip >= 1) { s.drip -= 1; x.soap[low - 1] = 1 } }
   // the bottle tips while the cloth is on its last hand's width: at the top the water is there
-  if (!s.pour && there && !x.res && s.cloth.y >= TOP - WASH.tip && (s.cloth.y > y0 || s.cloth.y > TOP - 0.03)) { if (ready(x)) ev.push(...pour(s)); else if (s.cloth.y > TOP - 0.03 && s.cloth.y === y0) say1(s, 'soap', 2.4, 6) }
+  if (!s.pour && there && !x.res && s.cloth.y >= TOP - WASH.tip && (s.cloth.y > y0 || s.cloth.y > TOP - 0.03)) { if (ready(x)) ev.push(...pour(s)); else if (s.cloth.y > TOP - 0.03 && s.cloth.y === y0 && !x.soap.some(q => q)) say1(s, 'soap', 2.4, 6) }
   if (s.pour && (x.ok.every(k => k) || s.pour.foot > WASH.dry)) ev.push(...dries(s))
   // the two of them go along with it
   s.bu = near(s.bu, standBy(s.cur), dt * 1.5)
@@ -216,13 +218,13 @@ function comes(s: WashS): void {
   if (good.length >= WASH.enough) { const g = good.reduce((a, b) => { const k = (i: number) => (has(i - 1) ? 1 : 0) + (has(i + 1) ? 1 : 0) - Math.abs(i - 1.6) * 0.3; return k(b) > k(a) ? b : a }); s.du = LANES[g]! - SPOT_U; s.how = null }
   // (he sits so that his face falls on the edge of the good stripe: half of him is in it)
   else { const g = good[0] ?? 2; if (!good.length) s.hole = g; s.du = LANES[g]! + DOOR.w / 2 - SPOT_U; s.how = 'striped' }
-  s.cloth = {...spotAt(s)}; s.near = s.how ? 0.4 : 0
+  s.rubT = -9; { const q = spotAt(s); s.cloth = {u: q.u, y: q.y - 0.15} }; s.near = s.how ? 0.4 : 0
 }
 function looks(s: WashS, dt: number, ev: ActCue[]): void {
   if (s.btn || s.auto) { s.off = {u: 0.04 * Math.sin(s.pt * 9), y: 0.03 * Math.cos(s.pt * 9)}; ev.push(...rubbed(s, dt * 0.55)) }
   if (s.pend !== null && (s.pend += dt) > 0.14) ev.push(...point(s))
   const side = s.rubs % 2 ? 1 : -1; s.sway = near(s.sway, side, dt * 4.5); s.near = near(s.near, s.rubs >= 2 && s.pointed === null ? 1 : 0, dt * 2)
-  { const q = spotAt(s), k = Math.min(1, dt * 12); s.cloth = {u: lerp(s.cloth.u, q.u + s.off.u, k), y: lerp(s.cloth.y, q.y + s.off.y, k)} }
+  { const q = spotAt(s), k = Math.min(1, dt * 12); s.cloth = {u: lerp(s.cloth.u, q.u + s.off.u, k), y: lerp(s.cloth.y, q.y + (s.pt - s.rubT < 0.4 ? s.off.y : -0.15), k)} }
   if (s.pointed !== null) { if (s.pt - s.pointed > 1.9) finish(s, 'mirror') } else if (s.pt > LOOK_S && s.pend === null) finish(s, 'rubs')
 }
 const finish = (s: WashS, how: WashEnd) => { s.how = how; s.said = null; to(s, 'end') }
@@ -235,16 +237,16 @@ export const washStars = (s: WashS): Stars => { const n = shine(s); return cappe
 export const washCam = (aspect: number): ArenaCam => (aspect < 1 ? {at: p3(0, 1.95, -2.05), look: p3(0, 1.02, DOOR.v), fov: 60, rate: 6} : {at: p3(0.12, 1.86, -2.35), look: p3(0, 0.9, 0.6), fov: 42, rate: 6})
 /** where the two of them are when they look in the door (before `du`), and where on it his face is then, seen from there */
 export const BOY0 = p3(-0.4, 0, 0.1), MAN0 = p3(0.5, 0, -0.1), LENS0 = p3(-2.1, 0.5, -0.7)
-const FACE0 = p3(0.42, 1.12, 0.02), cross = (l: L3, f: L3): L3 => { const k = (DOOR.v - l.v) / (2 * DOOR.v - f.v - l.v); return p3(lerp(l.u, f.u, k), lerp(l.y, f.y, k), DOOR.v) }
+const FACE0 = p3(0.342, 1.1, 0.1), cross = (l: L3, f: L3): L3 => { const k = (DOOR.v - l.v) / (2 * DOOR.v - f.v - l.v); return p3(lerp(l.u, f.u, k), lerp(l.y, f.y, k), DOOR.v) }
 const SPOT_U = cross(LENS0, FACE0).u
-export function lookCam(s: Pick<WashS, 'du' | 'near' | 'aspect'>): ArenaCam { const k = 0.14 * smooth(s.near); return s.aspect < 1 ? {at: p3(LENS0.u + s.du + k, LENS0.y + 0.2 * k, LENS0.v + 0.3 * k), look: p3(-0.16 + s.du, 0.86, 0.2), fov: 56, rate: 1000} : {at: p3(LENS0.u + s.du + k, LENS0.y + 0.1, LENS0.v), look: p3(-0.16 + s.du, 0.86, 0.2), fov: 36, rate: 1000} }
+export function lookCam(s: Pick<WashS, 'du' | 'near' | 'aspect'>): ArenaCam { const k = 0.14 * smooth(s.near); return s.aspect < 1 ? {at: p3(LENS0.u + s.du + k, LENS0.y + 0.2 * k, LENS0.v + 0.3 * k), look: p3(-0.16 + s.du, 0.86, 0.3), fov: 60, rate: 1000} : {at: p3(LENS0.u + s.du + k, LENS0.y + 0.1, LENS0.v), look: p3(-0.16 + s.du, 0.86, 0.2), fov: 36, rate: 1000} }
 export const camOf = (s: Pick<WashS, 'phase' | 'du' | 'near' | 'aspect'>, aspect = s.aspect): ArenaCam => (s.phase === 'wash' ? washCam(aspect) : lookCam({...s, aspect}))
 /** the man on his stool: he shifts on it to see the spot better, and leans in when it will not go */
 function sits(s: WashS): {at: L3; face: number; lean: number; lookY: number} {
   const k = s.sway * 0.06; return {at: p3(MAN0.u + s.du + 0.7 * k, 0, MAN0.v + 0.7 * k), face: 0.35 + 0.1 * s.near, lean: 0.16 + 0.2 * smooth(s.near), lookY: 0.6}
 }
-/** the middle of his face there */
-export function manFace(s: WashS): L3 { const q = sits(s), d = 0.04 + 0.45 * q.lean; return p3(q.at.u - Math.sin(q.face) * d - 0.03, 1.165 - 0.22 * q.lean, q.at.v + Math.cos(q.face) * d) }
+/** the middle of his face there (measured on the body that plays him) */
+export function manFace(s: WashS): L3 { const q = sits(s); return p3(q.at.u - 0.11 - 0.3 * q.lean, 1.156 - 0.35 * q.lean, q.at.v + 0.16 + 0.25 * q.lean) }
 /** the spot as it is seen in the door from here: it goes where his head goes */
 export function spotAt(s: WashS): {u: number; y: number} { const q = cross(lookCam({...s, near: 0}).at, manFace({...s, near: 0})); return {u: q.u, y: Math.min(q.y, 0.97)} }
 /** which of his hands is on the cloth */
@@ -310,7 +312,7 @@ function ghost(s: WashS): L3 | null {
 const scene = (s: WashS): WashScene => {
   const p = s.pour, t = s.pt, m = s.how === 'mirror' && s.phase === 'end'
   return {k: 'wash', phase: s.phase, pt: t, nose: s.nose, stripes: s.stripes, cur: s.cur, cloth: clothAt(s), clothIn: s.phase === 'end' ? (s.how === 'rubs' ? (t > 0.5 ? 'neighbour' : 'hero') : t > 0.7 ? 'hero' : 'door') : 'door', water: p, heap: p && p.roof >= 1 ? smooth((p.y - s.cloth.y) / 0.16) : 0, row: s.row, next: s.next, hand: s.mh, tip: s.tip, flash: s.flash && s.t - s.flash.at < 0.7 ? {i: s.flash.i, k: (s.t - s.flash.at) / 0.35} : null,
-    hole: s.hole === null ? null : {i: s.hole, k: s.phase === 'walk' ? smooth(t / 1.2) : 1}, stool: stoolAt(s), fleck: s.phase === 'wash' ? null : m && t > 1.7 ? null : m && t > 0.95 ? 'finger' : 'face', face: manFace(s), faces: s.phase === 'wash' ? {boy: shine(s) >= 3 ? 0.8 : 0, man: 0} : {boy: 1, man: smooth((t - (s.phase === 'walk' ? WALK.in : -1)) / 0.4)}, hint: ghost(s), how: s.how, still: s.still, done: s.done, seed: s.seed0}
+    hole: s.hole === null ? null : {i: s.hole, k: s.phase === 'walk' ? smooth(t / 1.2) : 1}, stool: stoolAt(s), fleck: s.phase === 'wash' ? null : m && t > 1.7 ? null : m && t > 0.95 ? 'finger' : 'face', face: manFace(s), faces: s.phase === 'wash' ? {boy: shine(s) >= 3 ? 0.8 : 0, man: 0} : {boy: 1, man: smooth((t - (s.phase === 'walk' ? WALK.in : -1)) / 0.4)}, hint: ghost(s), how: s.how, du: s.du, pours: s.pours, still: s.still, done: s.done, seed: s.seed0}
 }
 
 /* ─── its film ─── */
@@ -329,9 +331,9 @@ function entry(s: WashS): FilmShot[] {
 function exit(s: WashS, h: L3): FilmShot[] {
   const tall = s.aspect < 1, d = s.du, c = lookCam({...s, near: 0})
   // MIRROR: a little nearer to the two of them and the face in the door. RUBS: from higher, over the work, the boy's back to it. STRIPED: from far enough for all of the stripes, and in
-  return s.how === 'rubs' ? [shot(6, [p3(d - 1.5, 1.42, -1.75), p3(d + 0.06, 0.92, 0.14), tall ? 54 : 34], [p3(d - 1.36, 1.38, -1.56), p3(d + 0.06, 0.94, 0.14), tall ? 53 : 33])]
+  return s.how === 'rubs' ? [shot(6, [p3(d - 1.55, 1.42, -1.8), p3(d - 0.14, 0.92, 0.14), tall ? 56 : 34], [p3(d - 1.47, 1.4, -1.68), p3(d - 0.14, 0.93, 0.14), tall ? 56 : 33])]
     : s.how === 'striped' ? [shot(6, [p3(d - 1.9, 1.05, -2.3), p3(d + 0.02, 0.8, 0.2), tall ? 54 : 34], [p3(d - 1.95, 0.72, -1.25), p3(d - 0.06, 0.86, 0.2), tall ? 55 : 35])]
-      : [shot(6, [c.at, c.look, c.fov], [p3(lerp(c.at.u, h.u, 0.1), c.at.y + 0.04, c.at.v + 0.06), p3(d - 0.12, 0.92, 0.18), c.fov])]
+      : [shot(6, [c.at, c.look, c.fov], [p3(lerp(c.at.u, h.u, 0.1), c.at.y + 0.04, c.at.v + 0.06), p3(d - 0.13, 0.9, 0.27), c.fov])]
 }
 
 const K = 'story.act3d.wash'

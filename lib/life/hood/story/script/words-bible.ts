@@ -44,7 +44,7 @@ export const BIBLE_ACT_WORDS: Record<string, string> = {
     goal: {flow: 'To the steps, side by side'}, hint: {flow: '“Slower. I want to see it.”'},
     bark: {'bump': '“Sorry, sorry. Big crowd.”', 'dad': '“Hang on. Don’t lose me.”'},
     story: {'side-by-side': 'You climbed the last steps together.', apart: 'You lost each other a moment in the crowd. You met again at the rail.'}}),
-  ...act('crate-shift', {tap: 'Gently does it', meter: 'Crates down',
+  ...act('crate-shift', {title: 'Crate On Crate', tap: 'Gently does it', meter: 'Crates down',
     scene: 'A pile of crates, and a tower that has to go up straight.', do: 'Empty the van on the beat',
     goal: {stack: 'Glass left, cans right, on the beat', pay: 'Hold out your hand'},
     hint: {stack: '“Not like a counter-attack. Steady.”', pay: '“Count with me.”'},

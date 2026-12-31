@@ -43,7 +43,7 @@ export const STACK = {base: 2, /** how many go up, by level (the last row is not
   /** the help stops this far over the tower, and after so long it sets no worse than this */ close: 0.03, patience: 5, kind: 0.05,
   /** arms that hold it low this long begin to shake: so much a second, up to so much */ tired: 4, tire: 0.08, tireMost: 1.35, /** the empties are lighter */ light: 1.15, quick: 0.2,
   /** the lean: over this it has to be held at the end; under this it is straight; from here somebody says he has it */ held: 0.085, true: 0.045, leans: 0.07, /** how it is drawn: radians a metre, and the most */ tilt: 0.61, tiltMost: 0.061,
-  show: 2.3, give: 0.55, fetch: 0.8, far: 1.1, seat: 1.2, back: 0.4, sit: 0.32, steady: 0.75, turn: 2.1, radio: 1.6, end: 2.8, endSeat: 3.4, /** nobody touched it for so long: a line */ idle: 7} as const
+  show: 2.3, give: 0.55, fetch: 1, far: 1.35, /** this much of it he is on his way to the pile */ goes: 0.42, seat: 1.2, back: 0.4, sit: 0.32, steady: 0.75, turn: 2.1, radio: 1.6, end: 2.8, endSeat: 3.4, /** nobody touched it for so long: a line */ idle: 7} as const
 
 type Set1 = {x: number; true: boolean}
 export type StackS = Act3dState & {kind: 'stack'; aspect: number; v: Ver; phase: Phase; pt: number; still: boolean
@@ -119,6 +119,8 @@ function give(s: StackS): void {
   go(s, 'give'); s.gt = 0; swingNew(s); s.r = topOf(s) - STACK.base * CRATE.h; if (onSeat(s)) s.r = 0.35; if (s.k >= 2) s.back = true
 }
 function swingNew(s: StackS): void { const r = seeded(s.seed * 53 + s.k * 101 + 9); r(); s.ph = r() * Math.PI * 2; s.c = 0; s.amp = 0; s.backs = 0; s.tire = 1; s.low = 0; s.lag = s.k === s.n - 1 ? period(s) * STACK.slow : 0; s.y = waitY(s); s.vy = 0; s.to = s.was = s.y }
+/** how far the crate itself has come: one he fetches waits on the pile till he is behind it */
+const held1 = (s: StackS): number => { const k = s.pt / giveFor(s); return fetches(s, s.k) ? clamp((k - STACK.goes) / (1 - STACK.goes)) : k }
 const giveFor = (s: StackS): number => (onSeat(s) ? STACK.seat : fetches(s, s.k) ? (s.k >= s.n - 2 ? STACK.far : STACK.fetch) : STACK.give)
 /** it waits over the tower, and the thumb that is on the glass begins from where it is */
 function work(s: StackS): void { go(s, 'work'); s.y = s.to = s.was = s.ya = waitY(s); s.vy = 0; s.pa = s.py; s.thumb = s.hit = 0; s.free = 0; s.idle = 0; s.autoT = 0 }
@@ -143,7 +145,7 @@ function land(s: StackS): ActCue[] {
   // (one that sat true says so along the line he was looking at)
   if (good) for (const q of [-1, 1]) burst(s, 'chalk', p3(x + (q * CRATE.w) / 2, top, TOWER.v - CRATE.d / 2), 6)
   if (good) { s.run++; ev.push('stamp', 'click'); if (s.run % 3 === 0) ev.push('whistle'); if (trues(s) === 1) say1(s, 'flush') } else { s.run = 0; if (!bang) { ev.push('mat'); if (s.sets.filter(q => !q.true).length === 1) say1(s, 'off') } }
-  if (leans && !was) say1(s, 'lean', 2.4); if (turns(s) && s.xs.length === 7 && !leans) say1(s, 'high')
+  if (leans && !was && !bang) say1(s, 'lean', 2.4); if (turns(s) && s.xs.length === 7 && !leans) say1(s, 'high')
   return ev
 }
 
@@ -234,7 +236,7 @@ export function airOf1(s: StackS): L3 | null {
   if (s.phase === 'work' || s.phase === 'back') return overAt(s, s.y)
   if (s.phase === 'turn') return turnAt(s)
   if (s.phase !== 'give') return null
-  const k = s.pt / giveFor(s), over = overAt(s, waitY(s)); if (onSeat(s)) return bend(s.from, p3(0.02, 1.12, 1.18), over, smooth(k))
+  const k = held1(s), over = overAt(s, waitY(s)); if (onSeat(s)) return bend(s.from, p3(0.02, 1.12, 1.18), over, smooth(k))
   // (up first, and across when it is over the pile)
   const c = mix(s.from, over, smooth(k)); return p3(c.u, lerp(s.from.y, over.y, smooth(k * 1.35)), c.v)
 }
@@ -283,6 +285,8 @@ function palm(s: StackS): L3 {
 }
 /** the face he makes at how the last one sat */
 const face1 = (s: StackS): ArenaActor['pose']['mood'] => (s.phase === 'sit' ? (s.last === 'true' ? 'smile' : 'worried') : s.phase === 'back' ? 'worried' : 'neutral')
+/** where whoever lifts stood when he let go of the last one */
+const stood = (s: StackS): number => (s.sets.length ? bodyU(downAt(s).u) : 0)
 /** whoever lifts this one: from the pile to over the tower, down, and his hands off it */
 function lifts(s: StackS, small: boolean): Body {
   const a = airOf1(s)
@@ -290,9 +294,9 @@ function lifts(s: StackS, small: boolean): Body {
   if (!a) return stands(at(0, TOWER.v + BEHIND))
   if (s.phase === 'give') { const k = s.pt / giveFor(s)
     // (off the pile by himself: he is behind it before his hands are on it)
-    if (fetches(s, s.k)) return carries(a, small, {speed: k < 0.9 ? 1 : 0})
-    const u = onSeat(s) ? bodyU(a.u) - 0.1 * (1 - k) : lerp(0, bodyU(a.u), k), v = onSeat(s) ? a.v + BEHIND : TOWER.v + BEHIND, on = k > 0.36
-    return on ? carries(a, small, {u, v, dv: -0.05, speed: onSeat(s) ? 1 : 0}) : stands({...at(onSeat(s) ? lerp(0, u, k / 0.36) : 0, onSeat(s) ? lerp(TOWER.v + BEHIND, v, k / 0.36) : v), speed: onSeat(s) ? 1 : 0}, {lookY: OUT + 0.45, mood: 'smile'}) }
+    if (fetches(s, s.k)) { const g = clamp(k / STACK.goes), q = smooth(g); return g < 1 ? {at: p3(lerp(stood(s), bodyU(a.u), q), 0, lerp(TOWER.v, a.v, q) + BEHIND), face: OUT, pose: {speed: 1, mood: 'neutral', crouch: bent(a.y, small) * smooth(g * 2 - 1), lookY: OUT - 0.35 * (1 - g), lookDown: 0.2 * g}} : carries(a, small, {speed: k < 0.9 ? 1 : 0}) }
+    const u = onSeat(s) ? bodyU(a.u) - 0.1 * (1 - k) : lerp(stood(s), bodyU(a.u), k), v = onSeat(s) ? a.v + BEHIND : TOWER.v + BEHIND, on = k > 0.36
+    return on ? carries(a, small, {u, v, dv: -0.05, speed: onSeat(s) ? 1 : 0}) : stands({...at(onSeat(s) ? lerp(stood(s), u, k / 0.36) : u, onSeat(s) ? lerp(TOWER.v + BEHIND, v, k / 0.36) : v), speed: onSeat(s) ? 1 : 0}, {lookY: OUT + 0.45, mood: 'smile'}) }
   return carries(a, small, {mood: face1(s)})
 }
 /** whoever hands them over: his hands on it until the other has it, then the next one off the pile; he is never empty for long */
@@ -311,7 +315,7 @@ function says(s: StackS, p = at(SIDE.u, SIDE.v, ASIDE)): Body { return stands(p,
 /** the change of hands: his face goes behind the crate, then all of him; the man has it, and he comes round */
 function changeOver(s: StackS): {boy: Body; man: Body} {
   const t = s.pt, c = turnAt(s), L = CRATE.w / 2, y = c.y + GRIP_Y
-  const b = walk([[0, 0, 0.8, OUT], [TURN.takes - 0.12, 0, 0.8, OUT], [TURN.his, -0.36, 0.86, OUT], [1.72, -0.68, 0.72, OUT + 0.6], [STACK.turn - 0.04, SIDE.u, SIDE.v, ASIDE]], t)
+  const b = walk([[0, stood(s), 0.8, OUT], [0.3, 0, 0.8, OUT], [TURN.takes - 0.12, 0, 0.8, OUT], [TURN.his, -0.36, 0.86, OUT], [1.72, -0.68, 0.72, OUT + 0.6], [STACK.turn - 0.04, SIDE.u, SIDE.v, ASIDE]], t)
   const boy = stands(b, {mood: t < TURN.up ? 'neutral' : t < TURN.free ? 'surprised' : 'smile', grip: 0.5, lookDown: t < TURN.got ? 0.1 : 0, ...(t > 0.16 && t < TURN.free ? {reachR: p3(c.u - L, y, c.v - 0.03)} : t > 1.9 ? {flat: 'r' as const, reachR: palm(s)} : {}), ...(t > 0.16 && t < TURN.takes + 0.1 ? {reachL: p3(c.u + L, y, c.v - 0.03)} : {})})
   const m = walk([[0, BY.u, BY.v, OUT], [0.3, BY.u, BY.v, OUT], [TURN.takes + 0.06, 0.28, 0.86, OUT], [TURN.free - 0.1, 0.26, 0.82, OUT], [1.75, bodyU(c.u), TOWER.v + BEHIND, OUT]], t)
   const man = stands(m, {mood: t > 0.7 ? 'laugh' : 'smile', grip: 0.5, ...(t < 0.24 ? {reachR: p3(c.u - L, y, c.v + 0.06), reachL: p3(c.u + L, y, c.v + 0.06)} : t > TURN.takes + 0.02 ? {reachL: p3(c.u + L, y, c.v + 0.05), ...(t > TURN.free - 0.06 ? {reachR: p3(c.u - L, y, c.v + 0.05)} : {})} : {})}); return {boy, man}
@@ -320,15 +324,16 @@ function changeOver(s: StackS): {boy: Body; man: Body} {
 /** the last picture: he lets go of it, or he cannot */
 function ends(s: StackS): {hero: Body; other: Body} {
   const w = wayOf(s), t = s.pt, his = s.v === 'his', q = his ? -1 : 1, top = s.xs.length * CRATE.h, y = Math.min(1.26, top - 0.12), x = leanX(s, s.xs[s.xs.length - 1]!, y), open = w === 'stands' ? smooth((t - 1.15) / 0.3) : 0
-  const from: Leg[] = his ? [[0, SIDE.u, SIDE.v, ASIDE]] : turns(s) ? [[0, 0, 0.8, OUT], [0.32, 0.42, 0.82, OUT - 0.5]] : [[0, BY.u, BY.v, OUT], [0.3, 0.5, 0.9, OUT - 0.8]]
-  const o = walk([...from, [0.75, 0.43 * q, 0.45, OUT - q * Math.PI / 2], [1.15, 0.43 * q, 0.45, OUT - q * Math.PI / 2], [1.5, (w === 'stands' ? 0.52 : 0.43) * q, w === 'stands' ? 0.4 : 0.45, w === 'stands' ? OUT - q * 0.5 : OUT - q * (Math.PI / 2 - 0.12)]], t), on = t > 0.62
+  const from: Leg[] = his ? [[0, SIDE.u, SIDE.v, ASIDE]] : turns(s) ? [[0, stood(s), 0.8, OUT], [0.32, 0.42, 0.82, OUT - 0.5]] : [[0, BY.u, BY.v, OUT], [0.3, 0.5, 0.9, OUT - 0.8]]
+  // (one that leans away from him is held from half a step nearer)
+  const by = 0.43 * q + clamp(x * 0.6, -0.09, 0.09), o = walk([...from, [0.75, by, 0.45, OUT - q * Math.PI / 2], [1.15, by, 0.45, OUT - q * Math.PI / 2], [1.5, w === 'stands' ? 0.52 * q : by, w === 'stands' ? 0.4 : 0.45, w === 'stands' ? OUT - q * 0.5 : OUT - q * (Math.PI / 2 - 0.12)]], t), on = t > 0.62
   // both arms round it at first, whoever it is; then the hands go up and away from it, and nothing moves. Or they stay
-  const near1 = (v: number) => (w === 'held' ? p3(x - 0.04 * q, y, v) : mix(p3(x + 0.16 * q, y, v), p3(o.u + (v < TOWER.v ? 0.32 : -0.2) * q, 1.36, 0.14), open)), lens = near1(TOWER.v - 0.17), back = w === 'held' ? near1(TOWER.v + 0.17) : near1(TOWER.v + 0.17)
+  const near1 = (v: number) => (w === 'held' ? p3(q * Math.max((x - 0.04 * q) * q, o.u * q - 0.4), y, v) : mix(p3(x + 0.16 * q, y, v), p3(o.u + (v < TOWER.v ? 0.32 : -0.2) * q, 1.36, 0.14), open)), lens = near1(TOWER.v - 0.17), back = w === 'held' ? near1(TOWER.v + 0.17) : near1(TOWER.v + 0.17)
   const other = stands(o, {mood: w === 'held' ? (t > 1 ? 'laugh' : 'worried') : open > 0.5 ? 'proud' : 'neutral', lookY: OUT - q * (w === 'held' ? 0.62 : 0.3), lookDown: w === 'held' ? 0.06 : -0.05, ...(on ? {grip: open > 0 ? 0 : 0.35, ...(q > 0 ? {reachL: lens, reachR: back} : {reachR: lens, reachL: back})} : {})})
   const glad = {mood: w === 'held' ? 'laugh' as const : t > 1.5 ? 'proud' as const : 'neutral' as const, lookDown: -0.04}
   if (s.v === 'seat') { const p = seated(s), r = w === 'held' ? radioAt(s) : null, c = Math.cos(p.face) * 0.1, d = Math.sin(p.face) * 0.1
     return {other, hero: {at: p3(p.u, 0.05 * p.k, p.v), face: p.face, pose: {speed: p.speed, mood: p.k > 0 ? (w === 'held' ? 'laugh' : 'smile') : 'neutral', ...(p.k > 0.02 ? {sit: true, lookDown: 0.04} : {}), ...(r && t > 0.42 ? {grip: 0.5, reachR: p3(r.u + c, r.y, r.v + d), reachL: p3(r.u - c, r.y, r.v - d)} : {})}}} }
-  const h = turns(s) ? walk([[0, SIDE.u, SIDE.v, ASIDE], [0.5, SIDE.u, SIDE.v, ASIDE], [1.05, -0.56, 0.18, OUT + 0.3]], t) : walk([[0, 0, 0.8, OUT], [0.5, -0.56 * q, 0.78, OUT], [1.05, -0.56 * q, 0.18, OUT + 0.3 * q]], t)
+  const h = turns(s) ? walk([[0, SIDE.u, SIDE.v, ASIDE], [0.5, SIDE.u, SIDE.v, ASIDE], [1.05, -0.56, 0.18, OUT + 0.3]], t) : walk([[0, stood(s), 0.8, OUT], [0.5, -0.56 * q, 0.78, OUT], [1.05, -0.56 * q, 0.18, OUT + 0.3 * q]], t)
   return {other, hero: stands(h, glad)}
 }
 
@@ -342,7 +347,7 @@ function people(s: StackS): {hero: Body; other: Body} {
     return {other, hero: stands(walk([[0, WAIT, 0.6, ASIDE], [1.35, WAIT, 0.6, ASIDE], [2.2, 0, 0.8, OUT]], t), {mood: t < SHOWN ? 'neutral' : 'smile', lookDown: 0.12})} }
   if (s.phase === 'turn') { const {boy, man} = changeOver(s); return {hero: boy, other: man} }
   if (turns(s) && s.k >= 2) return {hero: says(s), other: lifts(s, false)}
-  if (s.phase === 'radio') { const r = radioAt(s)!, t = s.pt, on = t > 0.3 && t < SET_DOWN + 0.06, u = t < 0.42 ? lerp(0, -0.45, smooth(t / 0.38)) : bodyU(r.u), v = TOWER.v + BEHIND
+  if (s.phase === 'radio') { const r = radioAt(s)!, t = s.pt, on = t > 0.3 && t < SET_DOWN + 0.06, u = t < 0.42 ? lerp(stood(s), -0.45, smooth(t / 0.38)) : bodyU(r.u), v = TOWER.v + BEHIND
     return {other: hands(s), hero: {at: p3(u, 0, v), face: OUT, pose: {speed: t < 0.38 || (t > 0.7 && on) ? 0.8 : 0, mood: 'smile', crouch: on || t < 0.4 ? bent(r.y - 0.1, true) * smooth(t / 0.3) : 0, lookDown: 0.1, ...(on ? {grip: 0.5, reachR: p3(r.u - 0.1, r.y, r.v), reachL: p3(r.u + 0.1, r.y, r.v)} : {})}}} }
   return {hero: lifts(s, child(s)), other: hands(s)}
 }
@@ -374,10 +379,9 @@ function entry(s: StackS): FilmShot[] {
 }
 function exit(s: StackS, h: L3, good: boolean): FilmShot[] {
   const tall = s.aspect < 1, q = Math.sign(h.u || -1), w = good ? wayOf(s) : 'held'
-  // it stands: him first, all of it beside him, and the lens draws back to see how high. It is held: near, and lower, from the other side, on the two of them
-  if (s.v === 'seat') return w === 'stands' ? [shot(6, [p3(h.u - 0.35, 1.0, -1.75), p3(h.u + 0.12, 0.95, 0.35), tall ? 48 : 34], [p3(h.u - 0.2, 1.08, -2.05), p3(h.u + 0.18, 0.98, 0.35), tall ? 50 : 36])] : [shot(6, [p3(h.u + 0.85, 1.15, -2.1), p3(h.u + 0.42, 1.02, 0.35), tall ? 56 : 38], [p3(h.u + 0.7, 1.12, -1.9), p3(h.u + 0.42, 1.04, 0.35), tall ? 56 : 38])]
-  return w === 'stands' ? [shot(6, [p3(h.u + 0.1 * q, 1.12, -1.75), p3(h.u - 0.2 * q, 1.16, 0.35), tall ? 50 : 35], [p3(h.u + 0.2 * q, 1.02, -2.25), p3(h.u - 0.24 * q, 1.24, 0.35), tall ? 54 : 38])]
-    : [shot(6, [p3(-0.75 * q, 1.2, -2.05), p3(0.03 * q, 1.12, 0.35), tall ? 58 : 38], [p3(-0.55 * q, 1.22, -1.85), p3(0.03 * q, 1.16, 0.35), tall ? 58 : 38])]
+  // it stands: him, all of it and whoever helped, and the lens draws back to see how high. It is held: from the other side, nearer and nearer, on the two of them
+  return w === 'stands' ? [shot(6, [p3(0.3 * q, 1.02, -2.4), p3(0.02 * q, 1.16, 0.35), tall ? 61 : 36], [p3(0.08 * q, 1.12, -2.85), p3(0, 1.2, 0.35), tall ? 58 : 38])]
+    : [shot(6, [p3(-0.62 * q, 1.3, -2.75), p3(0, 1.08, 0.35), tall ? 60 : 38], [p3(-0.42 * q, 1.24, -2.35), p3(0, 1.12, 0.35), tall ? 62 : 38])]
 }
 
 const K = 'story.act3d.stack', A = `story.act.${STACK_ID}`

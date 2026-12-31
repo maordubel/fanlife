@@ -3,7 +3,7 @@
  * asked for: the kiosk from the pavement, with the shirt he is working for in its window, and for everybody else a yard's wall
  * and its roller door. What is looked at is one line: the foot of the crate in the air over the edge of the one that stands.
  * So the crates are wall on wall, one print, and the dark one throws on the tower comes together as it comes down.
- * The crate is our own (Leah); its bottles are most of its weight, and are drawn only where somebody sees into it.
+ * The crate is our own (Leah); its bottles are most of its weight, and are drawn only on the tower and in the air.
  */
 import * as THREE from 'three'
 import {CRATE, PILE, TOWER, WINDOW, type StackScene} from '@/lib/life/hood/acts3d/stack'
@@ -53,7 +53,7 @@ export function drawStack(o: PictureKit): ActPicture {
       ...[0, 1, 2, 3, 4].map(i => { const u = P.u0 + 0.12 + i * 0.165, h = 0.07 + 0.05 * wob(i + 4); return slab(u - 0.05, u + 0.05, P.y0, P.y0 + h, F + 0.26, F + 0.35, WARES[(i * 4 + 1) % WARES.length]!, 'label') })), film.paint, 'kiosk-wood', kiosk)
     // the cloth over both of them, in the club's own colour and the chalk's; it shades nothing he has to see
     const n = 12, u0 = -1.42, w = 3.48 / n, run = 0.72, drop = 0.26, tilt = Math.atan2(drop, run)
-    const awning = mk(built(...Array.from({length: n}, (_, i) => { const c = say(i % 2 ? o.chalk : o.strong, 'awning', 'day'), u = u0 + (i + 0.5) * w; return [part(new THREE.BoxGeometry(w, 0.008, Math.hypot(run, drop)).rotateX(-tilt).translate(-u, 2.72 - drop / 2, F - run / 2), c, 'awning'), part(new THREE.BoxGeometry(w - 0.012, 0.13, 0.008).translate(-u, 2.72 - drop - 0.06, F - run), c, 'awning')] }).flat(), ...[u0 + 0.02, u0 + 3.46].map(u => part(new THREE.CylinderGeometry(0.011, 0.011, 0.78, 7).rotateX(Math.PI / 2 - 0.42).translate(-u, 2.3, F - 0.35), say('#767d84', 'steel', 'day'), 'steel'))), film.paint, 'awning', kiosk); awning.castShadow = false
+    const awning = mk(built(...Array.from({length: n}, (_, i) => { const c = say(i % 2 ? o.chalk : o.strong, 'awning', 'day'), u = u0 + (i + 0.5) * w; return [part(new THREE.BoxGeometry(w, 0.008, Math.hypot(run, drop)).rotateX(-tilt).translate(-u, 2.72 - drop / 2, F - run / 2), c, 'awning'), part(new THREE.BoxGeometry(w - 0.012, 0.13, 0.008).translate(-u, 2.72 - drop - 0.06, F - run), c, 'awning')] }).flat(), ...[u0 + 0.02, u0 + 3.46].map(u => part(new THREE.CylinderGeometry(0.011, 0.011, 0.78, 7).rotateX(Math.PI / 2 + 0.42).translate(-u, 2.3, F - 0.35), say('#767d84', 'steel', 'day'), 'steel'))), film.paint, 'awning', kiosk); awning.castShadow = false
     // what it is all for: on a hanger, its arms down, and nobody's name on it yet
     const s = new THREE.Shape(); s.moveTo(-0.085, 0.31); s.quadraticCurveTo(0, 0.225, 0.085, 0.31); s.lineTo(0.2, 0.265); s.quadraticCurveTo(0.27, 0.2, 0.335, 0.02); s.lineTo(0.225, -0.02); s.lineTo(0.195, 0.09); s.quadraticCurveTo(0.185, -0.1, 0.2, -0.32); s.quadraticCurveTo(0, -0.345, -0.2, -0.32); s.quadraticCurveTo(-0.185, -0.1, -0.195, 0.09); s.lineTo(-0.225, -0.02); s.lineTo(-0.335, 0.02); s.quadraticCurveTo(-0.27, 0.2, -0.2, 0.265); s.closePath()
     const own = say(o.strong, 'cloth', 'day'), trim = say(o.chalk, 'cloth', 'day'), cuff = (k: number) => part(new THREE.BoxGeometry(0.122, 0.03, 0.036).rotateZ(k * 0.35).translate(k * 0.281, 0.006, 0), trim, 'cloth')
@@ -83,7 +83,7 @@ export function drawStack(o: PictureKit): ActPicture {
   // what is in the closed ones: a box, taped; and what is in the open ones, until our bottles are in
   const load = inst(built(part(new THREE.BoxGeometry(C.w - 0.036, 0.15, C.d - 0.036).translate(0, 0.118, 0), say('#a5745c', 'paper', 'day'), 'paper'), part(new THREE.BoxGeometry(C.w - 0.034, 0.002, 0.046).translate(0, 0.194, 0), say('#c3bcb2', 'paper', 'day'), 'paper')), film.paint, 14, 'load', G)
   const necks = built(...Array.from({length: 24}, (_, i) => part(new THREE.CylinderGeometry(0.009, 0.026, 0.19, 7).translate((i % 6 - 2.5) * 0.06, 0.107, (Math.floor(i / 6) - 1.5) * 0.066), say('#6b4636', 'glass', 'day'), 'glass')))
-  const bottles = inst(necks, film.paint, 4, 'bottles', G)
+  const bottles = inst(necks, film.paint, 3, 'bottles', G), far = inst(built(...Array.from({length: 24}, (_, i) => part(new THREE.CylinderGeometry(0.009, 0.026, 0.19, 5, 1, true).translate((i % 6 - 2.5) * 0.06, 0.107, (Math.floor(i / 6) - 1.5) * 0.066), say('#6b4636', 'glass', 'day'), 'glass'))), film.paint, 4, 'on-the-pile', G)
   const under = shades(3, G, 'under'), feet = shades(8, G, 'feet')
   let radio: THREE.Mesh | null = null
   const wireless = (): THREE.Mesh => { if (radio) return radio; const paper = typeof document === 'undefined' ? null : keep(radioPrint()); radio = mk(keep(transistor()), keep(new THREE.MeshStandardMaterial({map: paper, vertexColors: true, roughness: 0.55})), 'his-radio', G); radio.castShadow = true; return radio }
@@ -102,18 +102,18 @@ export function drawStack(o: PictureKit): ActPicture {
   function draw(f: ArenaFrame): void {
     const s = f.scene as StackScene; if (s.k !== 'stack') return; const home = s.v !== 'grown'
     if (home && !kioskIn) { kioskIn = true; openKiosk() } if (!home && !yardIn) { yardIn = true; openYard() }
-    kiosk.visible = home; yard.visible = !home; if (roll) roll.visible = s.v === 'his'; clear(crates, load, bottles, under, feet)
+    kiosk.visible = home; yard.visible = !home; if (roll) roll.visible = s.v === 'his'; clear(crates, load, bottles, far, under, feet)
     // one that was set down hard goes through all of them once, more at the top
     const shake = s.still || s.shiver > 0.5 ? 0 : Math.sin(s.shiver * 44) * 0.007 * (1 - s.shiver / 0.5)
     /** one crate: what is in it is shown when it is seen into (`open`), and the last ones stand a neck out of it */
-    const one = (at: L3, i: number, w: {roll?: number; yaw?: number; glass: boolean; open: boolean; proud?: boolean}) => { const yaw = w.yaw ?? 0, r = w.roll ?? 0
-      more(crates, at, 1, yaw, r); if (!w.open) return; if (w.glass) more(bottles, w.proud ? {...at, y: at.y + GLASS_UP} : at, 1, yaw + (i % 2 ? Math.PI : 0), r); else more(load, at, 1, yaw, r) }
+    const one = (at: L3, i: number, w: {roll?: number; yaw?: number; glass: boolean; open: boolean; proud?: boolean; far?: boolean}) => { const yaw = w.yaw ?? 0, r = w.roll ?? 0
+      more(crates, at, 1, yaw, r); if (!w.open) return; if (w.glass) more(w.far ? far : bottles, w.proud ? {...at, y: at.y + GLASS_UP} : at, 1, yaw + (i % 2 ? Math.PI : 0), r); else more(load, at, 1, yaw, r) }
     const n = s.tower.length
     s.tower.forEach((c, i) => one({...c.at, u: c.at.u + shake * ((i + 1) / n)}, i, {roll: s.tilt, glass: c.glass, open: i === n - 1, proud: s.v !== 'seat' && s.set === s.n}))
     if (s.air) one(s.air.at, 1, {roll: s.air.roll, glass: s.air.glass, open: true, proud: s.air.glass && s.air.last})
     if (s.held) one(s.held.at, 2, {glass: s.held.glass, open: true, proud: s.held.glass && s.held.last})
     // (the pile is from the top down, the ones with glass beside the closed ones)
-    s.pile.forEach((c, i) => { const over = s.pile.some(q => q !== c && Math.abs(q.at.u - c.at.u) < 0.05 && q.at.y > c.at.y); one(c.at, i, {yaw: (wob(s.seed + Math.round(c.at.y * 40) + (c.at.u > PILE.u + 0.1 ? 9 : 0)) - 0.5) * 0.09, glass: c.glass, open: !over}) })
+    s.pile.forEach((c, i) => { const over = s.pile.some(q => q !== c && Math.abs(q.at.u - c.at.u) < 0.05 && q.at.y > c.at.y); one(c.at, i, {yaw: (wob(s.seed + Math.round(c.at.y * 40) + (c.at.u > PILE.u + 0.1 ? 9 : 0)) - 0.5) * 0.09, glass: c.glass, open: !over, far: true}) })
     s.seat.forEach((at, i) => one(at, i, {yaw: i ? 0 : 0.03, glass: false, open: i === s.seat.length - 1}))
     /* the dark one crate throws on the one under it: apart while it is out, one while it is over it */
     if (s.air && s.near < 0.4) { const seat = s.v === 'seat' && s.set === s.n - 1, to = seat ? s.seat[0]! : s.tower[n - 1]!.at, top = to.y + C.h, d = s.air.at.u - to.u, w = C.w - Math.abs(d), k = 1 - Math.min(1, s.near / 0.4); if (w > 0.06) more(under, {u: to.u + d / 2, y: top + 0.004, v: TOWER.v}, [w * (0.62 + 0.36 * k), 1, C.d * (0.5 + 0.45 * k)], 0, s.tilt) }
@@ -121,7 +121,7 @@ export function drawStack(o: PictureKit): ActPicture {
     const foot = (u: number, v: number, k = 1) => more(feet, {u, y: 0.009, v}, [0.62 * k, 1, 0.52 * k])
     foot(s.tower[0]!.at.u, TOWER.v); if (s.pile.some(c => c.at.u < PILE.u + 0.1)) foot(PILE.u, PILE.v); { const g = s.pile.find(c => c.at.u > PILE.u + 0.1); if (g) foot(g.at.u, g.at.v) } if (s.seat[0]) foot(s.seat[0].u, s.seat[0].v)
     for (const a of [f.hero, ...f.cast]) more(feet, {u: a.at.u, y: 0.008, v: a.at.v}, [0.62, 1, 0.5])
-    sent(crates, load, bottles, under, feet)
+    sent(crates, load, bottles, far, under, feet)
   }
   return {group: G, need: ask, come: async () => { ask(); await asked }, draw}
 }
