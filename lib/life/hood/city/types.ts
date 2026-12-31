@@ -25,7 +25,7 @@ export type Years = {from?: number; to?: number}
 
 /** the shapes a landmark is drawn in, on the map and on the street's horizon (`glyphs.ts`), the same drawing for both */
 export const GLYPHS = [
-  'acropolis', 'hill', 'chapelHill', 'crossHill', 'mountain', 'clock', 'belltower', 'spire', 'minaret', 'mosque', 'archBridge',
+  'acropolis', 'hill', 'chapelHill', 'townHill', 'crossHill', 'mountain', 'clock', 'belltower', 'spire', 'minaret', 'mosque', 'archBridge',
   'suspension', 'cranes', 'hammerhead', 'ferry', 'fortress', 'tower', 'towers', 'tvtower', 'bunker', 'lighthouse', 'dome',
   'archRoof', 'market', 'necropolis', 'walledTown', 'pyramids', 'concertHall', 'groves', 'palace', 'shrine', 'promenade',
 ] as const

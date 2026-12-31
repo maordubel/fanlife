@@ -1918,7 +1918,8 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
     }
     switch (m.glyph) {
       case 'ferry': case 'cranes': case 'dome': case 'archRoof': horizonShape(m, D); break
-      case 'chapelHill': if (m.height < 150) { townHill(m, D); break } // Lycabettus: pine on its skirts, bare rock at the crown, St George's white chapel on the summit
+      case 'townHill': townHill(m, D); break
+      case 'chapelHill': // Lycabettus: pine on its skirts, bare rock at the crown, St George's white chapel on the summit
         hill(430, m.height, '#4a5d43', '#8f8a7c', 0.6)
         add(new THREE.BoxGeometry(14, 9, 9), x.keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#f4f1ea').lerp(haze, 0.25), fog: false})), m.height + 4)
         add(new THREE.SphereGeometry(3, 10, 6), x.keep(new THREE.MeshBasicMaterial({color: new THREE.Color(x.night ? '#ffe7c2' : '#f4f1ea').multiplyScalar(x.night ? 2 : 1), fog: false, toneMapped: !x.night})), m.height + 11)

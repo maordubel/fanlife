@@ -27,6 +27,18 @@ function band(tone: Tone, line: Pt[], t: number): Part {
 }
 const curve = (x0: number, x1: number, f: (x: number) => number, n = 12): Pt[] => Array.from({length: n + 1}, (_, i) => { const x = x0 + (x1 - x0) * i / n; return [x, f(x)] as Pt })
 
+/** a hill that is a neighbourhood (Kastella): flats in terraces up its side, trees between them, a white chapel on the top */
+function townHill(): Part[] {
+  const side = (x: number) => 15 * Math.cos(Math.min(1, Math.abs(x) / 41) * Math.PI / 2) ** 1.25, own = (n: number) => { const v = Math.sin(n * 91.7 + 13.3) * 43758.5453; return v - Math.floor(v) }
+  const out: Part[] = [P('green', [-42, 0], ...curve(-41, 41, side, 20), [42, 0])]
+  // from the back of the hill to its foot: each row covers the feet of the one above it
+  for (let row = 5; row >= 0; row--) { const y = row * 2.45, half = 41 * (1 - (y / 15.6) ** 1.5) - 1
+    for (let x = -half + own(row) * 2, i = 0; x < half - 2; i++) { const n = row * 40 + i, w = 3 + own(n) * 2.2, h = 2.5 + own(n + 7) * 1.5, tone: Tone = (['light', 'sand', 'light', 'mass', 'sand'] as const)[Math.floor(own(n + 3) * 5)]!
+      if (own(n + 5) > 0.1) { out.push(R(tone, x, x + w, y, y + h)); for (let f = 1; f * 0.95 < h - 0.3; f++) out.push(R('dark', x + 0.35, x + w - 0.35, y + f * 0.95 - 0.2, y + f * 0.95 + 0.12)) }
+      x += w + (own(n + 11) < 0.3 ? 1.1 : 0.12) } }
+  return [...out, R('lit', -1.8, 1.8, 14.6, 17.4), P('roof', [-2.1, 17.4], [2.1, 17.4], [0, 18.6]), R('lit', 2, 3, 14.6, 19.4)]
+}
+
 function base(g: Glyph): Part[] {
   switch (g) {
     case 'acropolis': return [
@@ -34,6 +46,7 @@ function base(g: Glyph): Part[] {
       R('lit', -13, 11, 13, 14.6), ...Array.from({length: 9}, (_, i) => R('lit', -12 + i * 2.6, -10.9 + i * 2.6, 14.6, 20)), R('lit', -13, 11, 20, 21.6), P('lit', [-13, 21.6], [11, 21.6], [-1, 24.2])]
     case 'hill': return [P('hill', [-40, 0], [-28, 8], [-12, 15], [4, 16], [20, 11], [34, 4], [42, 0])]
     case 'chapelHill': return [P('hill', [-26, 0], [-14, 10], [-5, 24], [0, 27], [6, 23], [14, 10], [26, 0]), R('lit', -2, 2, 25, 30), P('dark', [-2.4, 30], [2.4, 30], [0, 31.6])]
+    case 'townHill': return townHill()
     case 'crossHill': return [P('hill', [-40, 0], [-22, 12], [-6, 19], [8, 20], [24, 12], [40, 0]), R('lit', 3, 4.4, 19.5, 32), R('lit', 0.4, 7, 27, 28.4)]
     case 'mountain': return [P('far', [-70, 0], [-48, 14], [-34, 10], [-18, 24], [-4, 18], [10, 28], [26, 16], [44, 20], [70, 0])]
     case 'clock': return [R('light', -2.6, 2.6, 0, 18), R('dark', -3.4, 3.4, 18, 19), R('light', -2.2, 2.2, 19, 24), R('lit', -1.3, 1.3, 20.4, 22.8), P('dark', [-2.7, 24], [2.7, 24], [0, 26.8])]

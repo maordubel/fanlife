@@ -27,7 +27,7 @@ export const OLYMPIACOS: CityProfile = {
     {id: 'piraeus-cranes', glyph: 'cranes', at: [37.9520, 23.5900], height: 70, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Port_of_Piraeus'), osm]},
     {id: 'peace-friendship', glyph: 'dome', at: [37.9425, 23.6620], height: 30, horizon: true, looks: [{to: 1983, state: 'gone'}, {from: 1984, to: 1984, state: 'rising'}, {from: 1985, state: 'standing'}], confidence: 3, sources: [wiki('Peace_and_Friendship_Stadium')]},
     {id: 'acropolis', glyph: 'acropolis', at: [37.9715, 23.7257], height: 150, horizon: true, lit: true, looks: [{state: 'standing'}], confidence: 3, sources: [wiki('Acropolis_of_Athens')]},
-    {id: 'profitis-ilias-kastella', glyph: 'chapelHill', at: [37.9380, 23.6510], height: 85, horizon: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Kastella')]},
+    {id: 'profitis-ilias-kastella', glyph: 'townHill', at: [37.9380, 23.6510], height: 85, horizon: true, looks: [{state: 'standing'}], confidence: 2, sources: [wiki('Kastella')]},
   ],
   sound: {bed: 'sea', calls: [{kind: 'horn'}, {kind: 'gulls'}, {kind: 'tram', from: 2004}]},
   streets: [],
