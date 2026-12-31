@@ -189,7 +189,8 @@ async function run(browser, cookies, {name, club, lose, turns, plays, desk, fres
     // back with every picture it draws, and in software a picture takes two seconds (136 MB at the 2nd, 111 at the 10th)
     if (lose && lose !== 'stroke') await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__lost && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500})
     // a computer stood still on the opening film: the film has to run, and the street after it has to be reached by itself
-    if (desk) await p.waitForFunction(() => window.__hoodShell?.screen === 'playing', null, {timeout: 240000, polling: 500})
+    // (his father speaks to him as soon as he stands there: the first day since 31.12.2026, and a quick loading finds him in that talk already)
+    if (desk) await p.waitForFunction(() => ['playing', 'dialogue'].includes(window.__hoodShell?.screen), null, {timeout: 240000, polling: 500})
     if (stop) for (let i = 1; i <= 8; i++) { const n = await p.evaluate(a => { window.__quarter.turn(a); return window.__frames.length }, i * Math.PI / 4); await p.waitForFunction(k => window.__frames.length >= k + 3, n, {timeout: 60000, polling: 200}) }
     if (lose === 'twice') { await p.waitForFunction(() => window.__again, null, {timeout: 240000, polling: 200}); await p.waitForFunction(n => window.__frames.filter(f => f.t > window.__again && f.draws > n).length >= 12, drawn, {timeout: 240000, polling: 500}) }
     if (dog) await strokes(p, drawn, lose)

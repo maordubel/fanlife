@@ -25,6 +25,7 @@ export type GateDeps = {
   /** sends a portion of its pictures, and says how many bytes went; 0: they are all up */ pictures?(m: THREE.Material): number
   /** it may be drawn from now on */ ready?(m: THREE.Material): void
   /** the next frame */ frame?(): Promise<void>
+  /** how many are asked for together behind the loading: a computer builds several side by side */ many?: number
   now?: () => number
 }
 export type Gate = {
@@ -98,7 +99,7 @@ export function programGate(d: GateDeps): Gate {
     look,
     async first(stop, breath, onK) {
       look(); const list = next(0), mine = run; busy = true
-      try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), 4, false)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
+      try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), d.many ?? 4, false)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
     },
     frame() {
       if (busy) return

@@ -30,4 +30,4 @@ export function judge(r, limits = LIMITS) {
 
 /** The same for a computer on High (29.12.2026: it had never been opened by any check, and it sent 182 programs in one breath: the
  *  opening film stood still for minutes). A computer may hold more; what one frame hands over is held just as short. Only go down */
-export const DESK = {...LIMITS, programs: 16, shapes: 12e6, pictures: 45e6, draws: 2200, held: 380, /* a computer builds its whole street, by the handful */ built: Infinity}
+export const DESK = {...LIMITS, programs: 16, shapes: 12e6, pictures: 45e6, draws: 2200, held: 380, /* the gate's computer has no card of its own, and builds what is about to be seen: 170, and 280 before (31.12.2026) */ built: 200}

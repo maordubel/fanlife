@@ -27,14 +27,19 @@ const REACH = 0.45, GAP = 1.05, EDGE = 0.5
 
 const inside = (q: Obstacle, x: number, z: number, m = 0) => x > q.x0 - m && x < q.x1 + m && z > q.z0 - m && z < q.z1 + m
 /** the table he stands at and faces, square to its side: his hands come down on its top */
-function tableAt(solid: readonly Obstacle[], x: number, z: number): {face: number; x: number; z: number; h: number} | null {
-  for (const o of solid) {
-    if (!o.h || o.h < 0.68 || o.h > 1.02 || Math.min(o.x1 - o.x0, o.z1 - o.z0) < 0.45) continue
+function tableAt(tables: readonly Obstacle[], x: number, z: number): {face: number; x: number; z: number; h: number} | null {
+  for (const o of tables) {
+    if (!inside(o, x, z, REACH + 0.04) || !o.h) continue
     for (const face of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const p = {x: x + Math.sin(face) * REACH, z: z + Math.cos(face) * REACH}, side = {x: Math.cos(face) * 0.2, z: -Math.sin(face) * 0.2}
       if (inside(o, p.x + side.x, p.z + side.z, 0.04) && inside(o, p.x - side.x, p.z - side.z, 0.04)) return {face, ...p, h: o.h} }
   }
   return null
 }
+/** what is as high and as wide as a table */
+const isTable = (o: Obstacle): boolean => !!o.h && o.h >= 0.68 && o.h <= 1.02 && Math.min(o.x1 - o.x0, o.z1 - o.z0) >= 0.45
+/** what stands in these rectangles or within `m` of them: a town has thousands of things, and a place a few dozen. Asked once a
+ *  place (a hundred people asked every thing at every step of the floor: four seconds of every loading, 31.12.2026) */
+const about = <T extends Obstacle>(list: readonly T[], zone: readonly Rect[], m: number): T[] => list.filter(o => zone.some(q => o.x1 > q.x0 - m && o.x0 < q.x1 + m && o.z1 > q.z0 - m && o.z0 < q.z1 + m))
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h }
 
 /** the candidate points of a zone: a lattice inside its rectangles, off its edges, deterministic */
@@ -46,22 +51,24 @@ function lattice(zone: readonly Rect[], step = 0.4): {x: number; z: number}[] {
 
 export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] {
   const taken: {x: number; z: number; from: number; to: number}[] = []
-  const out: CastSpot[] = []
+  const out: CastSpot[] = [], places = new Map<CastPlace, {solid: Obstacle[]; tables: Obstacle[]; keepOut: CastAreas['keepOut']}>()
   for (const c of cast) {
     const zone = a.zone[c.at]
     if (!zone?.length) continue
+    let here = places.get(c.at)
+    if (!here) { const solid = about(a.solid, zone, 1); places.set(c.at, here = {solid, tables: solid.filter(isTable), keepOut: a.keepOut.filter(k => zone.some(q => k.x > q.x0 - k.r && k.x < q.x1 + k.r && k.z > q.z0 - k.r && k.z < q.z1 + k.r))}) }
     // a person keeps his own spot for life: start from his own point in the lattice, walk on until one is free of things,
     // of the way in, and of everybody. A full room (its furniture stands since 23.12.2026) shares a corner between people of
     // different decades first, then lets them stand a little closer; nobody of the book is left out of his place
     let spot: {x: number; z: number} | null = null
-    for (const pass of [...(ON_TABLE.has(c.motion) ? [{step: 0.1, near: 1, shared: false, table: true}] : []), {step: 0.4, near: 1, shared: false}, {step: 0.2, near: 0.8, shared: false}, {step: 0.4, near: 1, shared: true}, {step: 0.2, near: 0.7, shared: true}]) {
+    for (const pass of [...(ON_TABLE.has(c.motion) && here.tables.length ? [{step: 0.1, near: 1, shared: false, table: true}] : []), {step: 0.4, near: 1, shared: false}, {step: 0.2, near: 0.8, shared: false}, {step: 0.4, near: 1, shared: true}, {step: 0.2, near: 0.7, shared: true}]) {
       const pts = lattice(zone, pass.step); if (!pts.length) continue
       const start = hash(c.id) % pts.length
       for (let i = 0; i < pts.length && !spot; i++) {
         const p = pts[(start + i * 7) % pts.length]!
-        if ('table' in pass && !tableAt(a.solid, p.x, p.z)) continue
-        if (a.solid.some(o => inside(o, p.x, p.z, 0.38 * pass.near))) continue
-        if (a.keepOut.some(k => Math.hypot(k.x - p.x, k.z - p.z) < k.r * pass.near)) continue
+        if ('table' in pass && !tableAt(here.tables, p.x, p.z)) continue
+        if (here.solid.some(o => inside(o, p.x, p.z, 0.38 * pass.near))) continue
+        if (here.keepOut.some(k => Math.hypot(k.x - p.x, k.z - p.z) < k.r * pass.near)) continue
         if (taken.some(t => (!pass.shared || (t.from <= c.to && c.from <= t.to)) && Math.hypot(t.x - p.x, t.z - p.z) < GAP * pass.near)) continue
         spot = p
       }
@@ -74,7 +81,7 @@ export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] 
       .sort((p, q) => Math.hypot((p.x0 + p.x1) / 2 - spot!.x, (p.z0 + p.z1) / 2 - spot!.z) - Math.hypot((q.x0 + q.x1) / 2 - spot!.x, (q.z0 + q.z1) / 2 - spot!.z))[0]
     const z0 = zone[0]!, tx = near ? (near.x0 + near.x1) / 2 : (z0.x0 + z0.x1) / 2, tz = near ? (near.z0 + near.z1) / 2 : (z0.z0 + z0.z1) / 2
     // his hands work only on a table that stands there: a hand that writes in the air is a fault. Without one they are empty, as on his sheet (streetWear.ts → emptyHands)
-    const table = ON_TABLE.has(c.motion) ? tableAt(a.solid, spot.x, spot.z) : null
+    const table = ON_TABLE.has(c.motion) ? tableAt(here.tables, spot.x, spot.z) : null
     const face = table?.face ?? Math.atan2(tx - spot.x, tz - spot.z)
     const work = table && {x: table.x, z: table.z, y: (a.y[c.at] ?? 0) + table.h + 0.04, kind: c.motion}
     out.push({id: c.id, x: spot.x, z: spot.z, face, work})
