@@ -257,7 +257,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | venueDress, panes |
 | `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | venueDress, district |
 | `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
-| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, hallArt, shop +21 |
+| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, clubQuarter, hallArt +22 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | venueDress, home, venue |
 | `props/frame-hanging` | frame, hanging | any | every club | 1602 | 295 | 0.75 · 0.5 · 0.03 | venueDress, venue |
 | `props/frame-standing` | frame, standing | any | every club | 1600 | 224 | 0.1 · 0.27 · 0.22 | **not named in code** |

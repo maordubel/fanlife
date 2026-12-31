@@ -8014,6 +8014,7 @@
    "source": "https://polyhaven.com/a/hanging_picture_frame_01",
    "usedIn": [
     "components/clubs/life/hood/HoodHost.tsx",
+    "lib/life/hood/district/clubQuarter.ts",
     "lib/life/hood/map/hallArt.ts",
     "lib/life/hood/places/shop.ts",
     "lib/life/hood/places/shopSet.ts",

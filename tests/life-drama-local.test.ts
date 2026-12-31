@@ -68,7 +68,7 @@ describe('the drama layer’s local words', () => {
     expect(localVars('hapoel-petah-tikva', {country: 'Israel', year: yr(2005)}).stadium).toBe('the municipal ground')
     expect(localVars('panathinaikos', {country: 'Greece', year: yr(1990)}).transport).toBe('the bus')
     expect(localVars('panathinaikos', {country: 'Greece', year: yr(2005)}).walk).toBe('the walk along Alexandras Avenue')
-    expect(localVars('olympiacos', {year: yr(2000)}).district).toBe('Nikaia')
+    expect(localVars('olympiacos', {year: yr(2000)}).district).toBe('Neo Faliro') // (his home stands by the ground: city/olympiacos.ts)
   })
   it('every value names its source', () => {
     for (const club of CLUBS) for (const [k, s] of Object.entries(localSources(club))) expect(s, `${club} ${k}`).toMatch(/\S/)
