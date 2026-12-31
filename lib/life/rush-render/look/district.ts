@@ -11,7 +11,7 @@ import {kioskDog} from './kioskDog'
 import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {createHartov, type Hartov} from './hartov'
 import {createRealSigns} from './realSigns'
-import {signFront} from '@/lib/life/hood/district/realSigns'
+import {lifeYear, signFront} from '@/lib/life/hood/district/realSigns'
 import {athensCity, isQuarter, pilotTown} from '@/lib/life/hood/district/pilot'
 import type {QuarterId} from '@/lib/life/hood/district/quarters'
 import {mouthParts, paintSign, paintStairs} from './metroMouth'
@@ -378,7 +378,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
   const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures}) : null
   /** the real city's own signs, each on its wall: rule life-real-signs */
-  const boards = createRealSigns({parent: G, d, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures})
+  const boards = createRealSigns({parent: G, d, year: () => lifeYear(yearOf(x)), lite: x.lite, keep, send: x.sendPictures})
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []

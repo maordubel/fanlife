@@ -7,8 +7,10 @@ import {isYellow} from '@/lib/isYellow'
 import {standsIn, type District} from '@/lib/life/hood/district/build'
 import {inWall} from '@/lib/life/hood/district/clear'
 import {centred} from '@/lib/life/hood/district/level'
-import {cellOf, REAL_SIGNS, signFront, signUp, signWall} from '@/lib/life/hood/district/realSigns'
+import {cellOf, lifeYear, REAL_SIGNS, signFront, signUp, signWall} from '@/lib/life/hood/district/realSigns'
 import CELLS from '@/lib/life/hood/district/signCells.json'
+import {yearOf} from '@/lib/life/hood/things'
+import {hoodLevel} from '@/lib/life/hood/level'
 import {sightAt, sightsOf} from '@/lib/life/hood/district/sights'
 import {baysOf, frontPieces} from '@/lib/life/rush-render/look/cityFronts'
 import {riseOf, signShape} from '@/lib/life/rush-render/look/realSigns'
@@ -49,6 +51,8 @@ describe('LIFE · the real city\'s signs (rule life-real-signs)', () => {
     // the street is drawn once, in his ninth year, and stays: whatever year that is, the bakery hangs on the house that is drawn, to its last year
     for (const drawn of [1983, 1987, 1998, 1999, 2010]) { const street = {...d, buildings: d.buildings.filter(b => standsIn(b, drawn))}, up = (y: number) => REAL_SIGNS.filter(q => signUp(q, y) && signWall(street, q)).map(q => q.id)
       expect(up(2015).filter(id => id.startsWith('french-kiss')), String(drawn)).toHaveLength(1); expect(up(2016).some(id => id.startsWith('french-kiss'))).toBe(false); if (drawn >= 1987) expect(up(2005), String(drawn)).toEqual(expect.arrayContaining(['home-center', 'home-center-corner'])) }
+    // the street counts two years behind his life: at 37 (2015) the bakery is there, at 38 (2016) it is not
+    { const at = (age: number) => { const l = hoodLevel({id: d.club, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: HAPOEL_TA.born} as never, 1).hood!.year!; return lifeYear(l + age - 11) }; expect(at(37)).toBe(yearOf(HAPOEL_TA.born, 37)); expect([37, 38].map(a => signUp(by('french-kiss-depot'), at(a)))).toEqual([true, false]) }
     // he of the game was born in 1978: not one sign is lost to his street but the bakery's later house
     { const built = HAPOEL_TA.born + 9, street = {...d, buildings: d.buildings.filter(b => standsIn(b, built))}; expect(REAL_SIGNS.filter(q => !signWall(street, q)).map(q => q.id)).toEqual(['french-kiss']) }
     // the bakery stays at its corner when its house changes, and each of its signs hangs on the house of its years

@@ -61,6 +61,9 @@ export const REAL_SIGNS: readonly RealSign[] = [
     source: 'the same house (OpenStreetMap); its board in Burger Ranch (4077971249).jpg, Wikimedia Commons, 2009', front: {plan: 'KWWWK', ground: ['s_cafe', 's_records', 's_cafe', 's_barber', 's_cafe'], wall: '#e9e2d2', wear: 0.25}, fascia: 'iron', parts: [{cell: 'aroma', kind: 'board', w: 5.6, y: 3.05, edge: 'iron'}]},
 ]
 
+/** the year of his life from the street's own: the street counts two years behind it (level.ts: born + 9 when he is eleven), and a sign
+ *  that came down in 2015 stood there until 2017 */
+export const lifeYear = (street: number): number => street + 2
 /** is the sign up in that year */
 export const signUp = (s: Pick<RealSign, 'from' | 'until'>, year: number): boolean => year >= (s.from ?? -Infinity) && year <= (s.until ?? Infinity)
 export const cellOf = (n: SignCell): {x: number; y: number; w: number; h: number; size: number} => { const [x, y, w, h] = CELLS.cells[n] as [number, number, number, number]; return {x, y, w, h, size: CELLS.size} }
