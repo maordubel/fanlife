@@ -65,3 +65,7 @@ describe.each(LIFE_NEXT)('%s on the one map', club => {
   it('waits: it has a street to stand on and is not opened to a player', () => { expect(hasStreet(club)).toBe(true); expect(isPilot(club)).toBe(false) })
 })
 it('the three clubs of the city are on it', () => { expect([...ATHENS_CLUBS].sort()).toEqual(['aek-athens', 'olympiacos', 'panathinaikos']); for (const c of ATHENS_CLUBS) expect(existsSync(`public/life/city/${c}.json`)).toBe(true) })
+it('draws every landmark on a club’s horizon as itself, never as the plain tower a missing shape falls back to', () => {
+  const src = readFileSync('lib/life/rush-render/look/district.ts', 'utf8'), part = src.slice(src.indexOf('const SKY_REACH'), src.indexOf('const AWNINGS'))
+  for (const c of [...ATHENS_CLUBS, 'hapoel-tel-aviv']) for (const m of (JSON.parse(readFileSync(`public/life/city/${c}.json`, 'utf8')) as District).skyline ?? []) expect(part, `${c}: ${m.id}`).toContain(`case '${m.glyph}'`)
+})

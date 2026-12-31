@@ -1870,8 +1870,55 @@ function dressSkyline(x: DistrictCtx, G: THREE.Group, d: District) {
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals()
       add(g, x.keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, fog: false})), -h * 0.1)
     }
+    /** many boxes as one thing, each in its own colour, hazed by its distance */
+    const boxes = (list: readonly [string, number, number, number, number, number, number, number?][], dist: number) => { const k = Math.min(0.78, dist / 5200 + 0.1), c = new THREE.Color()
+      return mergeGeometries(list.map(([hex, w, h, l, px, py, pz, ry]) => { const g = new THREE.BoxGeometry(w, h, l); if (ry) g.rotateY(ry); g.translate(px, py, pz); c.set(hex).lerp(haze, k); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({length: 24}, () => [c.r, c.g, c.b]).flat(), 3)); return g }))! }
+    // (what is far is lit by the air between: its shaded side is pale, never a dark cut-out)
+    const farAir = {emissive: haze.clone(), emissiveIntensity: 0.34}, farPaint = () => x.keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, fog: false, ...farAir}))
+    /** a hill that is a neighbourhood: blocks of flats in terraces up to a white chapel (Kastella over the small harbours) */
+    const townHill = (hl: {height: number}, dist: number) => {
+      const h = hl.height, R = 330, own = (n: number) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) }
+      hill(R, h, '#8b8a72', '#a59f8c', 0.2)
+      const list: [string, number, number, number, number, number, number, number?][] = [], hues = ['#e8e2d4', '#ddd3c0', '#e9e6df', '#d8c4ad', '#cfd2cf', '#e3d9cb']
+      let n = 1
+      for (const [f, up] of [[0.96, 0], [0.82, 0.1], [0.69, 0.22], [0.56, 0.36], [0.43, 0.52], [0.31, 0.67], [0.2, 0.8]] as const) { const count = Math.round(f * R * 2 * Math.PI / 34)
+        for (let i = 0; i < count; i++) { n++; if (own(n) < 0.12) continue
+          const a = (i + own(n + 900) * 0.5) / count * Math.PI * 2, rr = R * f * (0.96 + own(n + 400) * 0.06), tall = 13 + own(n + 77) * 11, wide = 17 + own(n + 31) * 12
+          list.push([hues[n % hues.length]!, wide, tall, 14, Math.cos(a) * rr, h * (up - 0.1) + tall / 2 - 2, Math.sin(a) * rr, Math.PI / 2 - a])
+          // its floors: two dark lines of balconies
+          for (const q of [0.38, 0.7]) list.push(['#9b968a', wide * 0.92, 1.5, 14.6, Math.cos(a) * rr, h * (up - 0.1) + tall * q, Math.sin(a) * rr, Math.PI / 2 - a]) } }
+      list.push(['#f6f4ee', 14, 9, 9, 0, h * 0.9 + 4, 0], ['#f6f4ee', 3, 15, 3, 9, h * 0.9 + 6, 0])
+      add(boxes(list, dist), farPaint())
+    }
+    /** what stands at the water: the ships in port, the container cranes, the hall of Peace and Friendship */
+    const horizonShape = (m: {glyph: string; height: number}, dist: number) => {
+      const h = m.height
+      if (m.glyph === 'dome') { // a wide bowl of concrete leaning out, its roof sagging to the middle between two high ends
+        const g = new THREE.LatheGeometry([[50, 0], [62, 0.86 * h], [62, h], [0, 0.72 * h]].map(([u, v]) => new THREE.Vector2(u!, v!)), 28), a = g.attributes.position as THREE.BufferAttribute
+        for (let i = 0; i < a.count; i++) if (a.getY(i) > h * 0.5) a.setY(i, a.getY(i) + h * 0.24 * (a.getX(i) / 62) ** 2)
+        g.computeVertexNormals(); add(g, mat('#c3beb2', dist, {side: THREE.DoubleSide, ...farAir})); return }
+      if (m.glyph === 'archRoof') { // the Olympic Stadium since 2004: two white arches side by side, a leaf of glass hung from each, over the old bowl
+        const white = mat('#eef0ef', dist, farAir), glass = mat('#b9ccd6', dist, {side: THREE.DoubleSide, ...farAir})
+        const bowl = new THREE.CylinderGeometry(150, 128, 26, 36, 1, true); bowl.scale(1, 1, 0.78); add(bowl, mat('#bdb9ae', dist, {side: THREE.DoubleSide, ...farAir}), 13)
+        for (const z of [-66, 66]) { const pts = Array.from({length: 25}, (_, i) => { const u = i / 12 - 1; return new THREE.Vector3(u * 152, h * (1 - u * u), z) })
+          add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 2.2, 5), white)
+          const leaf = new THREE.PlaneGeometry(206, 62, 20, 4), a = leaf.attributes.position as THREE.BufferAttribute; leaf.rotateX(-Math.PI / 2)
+          for (let i = 0; i < a.count; i++) { const u = a.getX(i) / 103, v = a.getZ(i) / 31; a.setY(i, h * (0.62 - 0.12 * u * u) - 5 * v * v); a.setZ(i, a.getZ(i) * (1 - 0.7 * u * u) + z) }
+          leaf.computeVertexNormals(); add(leaf, glass)
+          for (let i = -4; i <= 4; i++) { const u = i / 5.2, top = h * (1 - u * u), low = h * (0.62 - 0.12 * u * u); add(new THREE.BoxGeometry(0.7, Math.max(1, top - low), 0.7), white, (top + low) / 2).position.set(u * 152, (top + low) / 2, z) } }
+        T.rotation.y = 0.5; return }
+      const list: [string, number, number, number, number, number, number, number?][] = []
+      if (m.glyph === 'cranes') for (let i = 0; i < 6; i++) { const px = (i - 2.5) * 74, up = i % 3 === 1 // a boom raised, a boom out over the ship
+        for (const q of [-11, 11]) for (const z of [-9, 9]) list.push(['#3f6d93', 2.4, h * 0.62, 2.4, px + q, h * 0.31, z])
+        list.push(['#3f6d93', 26, 4, 22, px, h * 0.62, 0], ['#a9482f', 3, h * 0.36, 3, px, h * 0.8, -4], up ? ['#a9482f', 3, h * 0.6, 3, px, h * 0.93, 12] : ['#a9482f', 3, 3, 78, px, h * 0.66, 20], ['#e4e2da', 9, 6, 8, px, h * 0.7, -10])
+        list.push([['#8a4a38', '#4b6f7d', '#6f7a5c'][i % 3]!, 60, 9 + (i % 3) * 4, 16, px + 6, 5, 44]) }
+      else for (let i = 0; i < 3; i++) { const px = (i - 1) * 118, z = i * 26
+        list.push(['#27507f', 96, 6, 16, px, 3, z], ['#eceae3', 98, 5, 16, px + 1, 8.5, z], ['#eceae3', 74, 8, 15, px - 6, 15, z], ['#59636b', 72, 1.6, 15.4, px - 6, 14, z], ['#eceae3', 16, 5, 15, px + 22, 21, z], ['#27507f', 8, 11, 6, px - 22, 24, z], ['#eceae3', 0.8, h - 20, 0.8, px + 22, h * 0.5 + 10, z]) }
+      add(boxes(list, dist), farPaint())
+    }
     switch (m.glyph) {
-      case 'chapelHill': // Lycabettus: pine on its skirts, bare rock at the crown, St George's white chapel on the summit
+      case 'ferry': case 'cranes': case 'dome': case 'archRoof': horizonShape(m, D); break
+      case 'chapelHill': if (m.height < 150) { townHill(m, D); break } // Lycabettus: pine on its skirts, bare rock at the crown, St George's white chapel on the summit
         hill(430, m.height, '#4a5d43', '#8f8a7c', 0.6)
         add(new THREE.BoxGeometry(14, 9, 9), x.keep(new THREE.MeshBasicMaterial({color: new THREE.Color('#f4f1ea').lerp(haze, 0.25), fog: false})), m.height + 4)
         add(new THREE.SphereGeometry(3, 10, 6), x.keep(new THREE.MeshBasicMaterial({color: new THREE.Color(x.night ? '#ffe7c2' : '#f4f1ea').multiplyScalar(x.night ? 2 : 1), fog: false, toneMapped: !x.night})), m.height + 11)

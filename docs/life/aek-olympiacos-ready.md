@@ -32,6 +32,10 @@ Twenty-four places of his life stand at real doors, all reached on foot. Files a
 
 The opening film stands them before their own ground. The wardrobe's pictures in the club's colours (`scripts/life/closet-shots.mjs tiles`) are not made for them yet, and there is no far city beyond the quarter (`wide.ts`).
 
+The horizon is each club's own: AEK sees the Acropolis, Lycabettus, Parnitha and, from 2004, the two arches of OAKA; Olympiacos sees the ferries and the cranes of the port, the Acropolis and Kastella, the hill that is a neighbourhood.
+
+Piraeus on foot has its boats (`lib/life/hood/district/moor.ts`, `look/boats.ts`): ferries of our own line in the port, wooden and sailing boats in Pasalimani and Mikrolimano. A berth is only where the map has free water and a street beside it. Both streets are in the phone gate (`aek-street`, `olympiacos-street`), held to the limits of the open clubs.
+
 ## Missing
 
 1. **The road to an away night.** He still goes in by his own ground's gate and comes up in theirs. The cut on the way (rule life-three-away-grounds) is not built. Where visitors stood at Nikos Goumas is not known: the north curve is the game's choice. At Karaiskakis the south end is an inference.
