@@ -398,6 +398,10 @@ const FLOOR_USES: ReadonlySet<ShopUse> = new Set(['window', 'display', 'table', 
 /** the picture on this canvas was taken by the browser and is not back */
 const stageLost = (c: HTMLCanvasElement): boolean => { try { return !!c.getContext('webgl2')?.isContextLost() } catch { return false } }
 
+/** a loading that takes longer than this offers a way out (31.12.2026: a street stood at 99% for minutes and only a reload helped) */
+const STUCK_MS = 75_000
+/** the most the loading waits for his own dressed body before the street is built without it */
+const HIMSELF_MS = 6_000
 export function HoodHost({club, build = null, entry: launchChoice, rehearsal, owner = false, district = null, mark = null, seed = 1, time = 'dusk', clockAt, quality, reduced = false, probe, start = 'title', people = 'human', chapterAt}: HoodHostProps) {
   if(rehearsal){chapterAt=rehearsal;start='play'}
   const takeRef=useRef<HoodSave|null>(null)
@@ -516,7 +520,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   // his HUD layout (hud.ts): thumb side, text size, how thick the glass is; the glass and the knock's length are read every frame
   const [hudPrefs, setHudPrefs] = useState<HudPrefs>(DEFAULT_HUD), hudPrefsRef = useRef<HudPrefs>(DEFAULT_HUD), knockOf = useRef(0), nearNow = useRef(false), underRef = useRef<number | null>(null), underK = useRef<(number | null)[]>([null, null, null])
   const [osReduced, setOsReduced] = useState(false), [touch, setTouch] = useState(false), [coarse, setCoarse] = useState(false)
-  const [bootK, setBootK] = useState(0), [leftAge, setLeftAge] = useState<number | null>(null), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number; /** what the card waited for (arrivals.ts) */ settle?: SettleReport | null} | null>(null)
+  const [stuck, setStuck] = useState(false), [bootK, setBootK] = useState(0), [leftAge, setLeftAge] = useState<number | null>(null), bootT0 = useRef(typeof performance !== 'undefined' ? performance.now() : 0), warmRep = useRef<{textures: number; programs: number; ms: number; boot: number; at: number; /** what the card waited for (arrivals.ts) */ settle?: SettleReport | null} | null>(null)
   const [cam, setCam] = useState<'chase' | 'eyes'>('chase'), [error, setError] = useState(false), [ready, setReady] = useState(false), [bootGone, setBootGone] = useState(false), [opening, setOpening] = useState(false), openAt = useRef<number | null>(null), lastOpen = useRef<number | null>(null)
   const [sprintOn, setSprintOn] = useState(false), [ghost, setGhost] = useState(true), [stickAt, setStickAt] = useState<{x: number; y: number; dx: number; dy: number} | null>(null)
   const [jobState, setJobState] = useState<HoodRun['job']>('idle'), [objIx, setObjIx] = useState(-1)
@@ -1221,10 +1225,12 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   useEffect(() => {
     const c = canvasRef.current
     if (!c) return
-    const lost = (e: Event) => { e.preventDefault(); { const s = stageRef.current?.stats(); boxRef.current?.step('context lost', {hidden: document.hidden, phase: s?.phase, programs: s?.programs, mb: s?.card?.mb, textures: s?.textures, geometries: s?.geometries, scale: s?.scale}) } /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
+    /** what he was in the middle of: a game, a job, a film, and what he was holding down */
+    const doing = () => ({screen: shellRef.current.screen, act: arenaRef.current?.act ?? null, film: filmRef.current?.id ?? null, held: Object.keys(keys.current).filter(k => keys.current[k]).slice(0, 6), touch: stick.current.id >= 0, loading: coming.current})
+    const lost = (e: Event) => { e.preventDefault(); { const s = stageRef.current?.stats(); boxRef.current?.step('context lost', {hidden: document.hidden, focus: document.hasFocus(), ...doing(), phase: s?.phase, programs: s?.programs, mb: s?.card?.mb, textures: s?.textures, geometries: s?.geometries, scale: s?.scale}) } /* a phone takes the picture from every page it puts aside: only one that falls under his eyes says it was too much */ if (!document.hidden && performance.now() - shownAt.current > 3000) { noteGpuHurt(); fell(storeRef.current, tabRef.current) } persist(true); if (shellRef.current.screen === 'playing') go({t: 'open', to: 'pause'}); showBanner('minor', w('hood.gl.lost')); wait() }
     // a picture that does not come back in a few seconds of his looking at it: the page opens anew (comeBack.ts), never a still one for ever
     let late = 0
-    const wait = () => { window.clearTimeout(late); if (!document.hidden) late = window.setTimeout(() => { if (document.hidden) return; boxRef.current?.step('not given back'); setSorry('lost') }, LOST_MS) }
+    const wait = () => { window.clearTimeout(late); if (!document.hidden) late = window.setTimeout(() => { if (document.hidden) return; boxRef.current?.step('not given back'); if (owner && !rehearsal) sendBox(boxReport(club.id, 'the picture was taken and not given back', readBox(storeRef.current), {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]})); setSorry('lost') }, LOST_MS) }
     const seen = () => { if (stageLost(c)) wait() }
     /* given back in the middle of play: the loading card, until the street is laid again (it was a bare, still street for as long as that took) */
     const back = () => { window.clearTimeout(late); if (sorryRef.current === 'lost') setSorry(null)
@@ -1233,7 +1239,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       void home.then(() => { if (my !== backs.current) return; coming.current = false; setRebuilding(false); boxRef.current?.step('street up'); redrawRef.current?.(); showBanner('minor', w('hood.gl.back')) }) }
     c.addEventListener('webglcontextlost', lost); c.addEventListener('webglcontextrestored', back); document.addEventListener('visibilitychange', seen)
     return () => { window.clearTimeout(late); document.removeEventListener('visibilitychange', seen); c.removeEventListener('webglcontextlost', lost); c.removeEventListener('webglcontextrestored', back) }
-  }, [ready, persist, go, showBanner, w, canvasKey, setSorry])
+  }, [ready, persist, go, showBanner, w, canvasKey, setSorry, club.id, owner, rehearsal])
   // the browser's back (keymap.ts → backStep): the top panel closes, then the game pauses, then (from the pause) he leaves
   const holdHistory = useCallback(() => { try { if (!(history.state as {lifeHood?: boolean} | null)?.lifeHood) history.pushState({...(history.state ?? {}), lifeHood: true}, '') } catch { /* a frame that refuses history: the buttons still work */ } }, [])
   useEffect(() => { if (holdsBack(shell.screen)) holdHistory() }, [shell.screen, holdHistory])
@@ -2827,6 +2833,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     }
     // a street that is still not open after a minute says so by itself: a computer that never opened left no trace, because a page
     // the player closes is not a page that was killed (29.12.2026)
+    setStuck(false); const wayOut = window.setTimeout(() => { if (alive && !document.hidden) setStuck(true) }, STUCK_MS)
     const slow = window.setTimeout(() => { if (alive && !document.hidden && !warmRep.current) { box('still opening', held()); if (owner && !rehearsal) sendBox(boxReport(club.id, 'still opening after a minute', readBox(storeRef.current), {ua: navigator.userAgent, dpr: devicePixelRatio, viewport: [innerWidth, innerHeight]})) } }, 60_000)
     seen(); const beat = window.setInterval(() => { if (!document.hidden) { seen(); howItRan(); try { boxRef.current?.beat('beat', held()) } catch { /* the next one */ } } }, BEAT_MS)
     document.addEventListener('visibilitychange', shown); window.addEventListener('pagehide', left); window.addEventListener('pageshow', shown)
@@ -2835,7 +2842,9 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     setLeftAge(sv && launchChoice?.go !== 'new' ? sv.story?.state.age ?? null : null)
     const again = {told: (n: number, e: unknown) => box('asked again', {n, why: failWhy(e).slice(0, 160)}), still: () => alive}
     const humans = people === 'classic' ? Promise.resolve(false) : fetched(() => import('@/lib/life/rush-render/human/kit'), again).then(k => k.preloadHumans(lightStreet(qualityEff), heroBody(openAge).cast)).catch(() => false).then(ok => { if (alive) setBootK(k => Math.max(k, 0.35)); return ok })
-    Promise.all([fetched(() => import('@/lib/life/rush-render/stage'), again).then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans, facesReady()]).then(async ([{createStage}, ok]) => {
+    // (his own dressed body is read before the street is built, not after everything that stands in it: human/heroLook.ts)
+    const himself = people === 'classic' || !level.hood ? Promise.resolve() : Promise.race([humans.then(async ok => { if (!ok) return; const [k, l] = await Promise.all([import('@/lib/life/rush-render/human/kit'), import('@/lib/life/rush-render/human/heroLook')]), row = l.heroRow(await k.lookIndex(), {club: spec.skin, year: level.hood?.year ?? null, age: openAge}); if (row) await k.loadLook(row, true) }).catch(() => undefined), new Promise<void>(r => window.setTimeout(r, HIMSELF_MS))])
+    Promise.all([fetched(() => import('@/lib/life/rush-render/stage'), again).then(m => { if (alive) setBootK(k => Math.max(k, 0.2)); return m }), humans, facesReady(), himself]).then(async ([{createStage}, ok]) => {
       if (!alive) return
       box('people', {ok}); setBootK(0.4)
       // Let the browser paint the loading status before synchronous scene assembly.
@@ -2860,11 +2869,11 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // the bar keeps moving while the card waits for his look (up to HERO_CAP_MS): never still for seconds
         const creep = window.setInterval(() => { if (alive) setBootK(k => Math.min(0.618, k + 0.003)) }, 200)
         const settled = (st.settle ? st.settle().then(r => { settle = r }, () => undefined) : Promise.resolve()).finally(() => window.clearInterval(creep))
-        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }, firstStand()) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms}); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) }
+        settled.then(() => { box('settled'); return alive ? st.warm(k => { if (alive) setBootK(0.62 + 0.38 * k) }, firstStand()) : Promise.reject(new Error('gone')) }).then(r => { if (!alive) return; box('warm', {textures: r.textures, programs: r.programs, ms: r.ms, steps: r.steps, late: settle?.late}); warmRep.current = {...r, settle, boot: Math.round(performance.now() - bootT0.current), at: Math.round(performance.now() - t0)}; setBootK(1); setReady(true); setRebuilding(false) }, () => { if (alive) { setReady(true); setRebuilding(false) } }) } catch (e) { /* (said aloud on the QA stand: a street that cannot be drawn is a bug to read, not a card to shrug at) */ if (probe) console.error('life:stage', e); failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) }
     }).catch(e => { if (alive) { failRef.current?.(e); (sorryRef.current = 'err', setError(true)); setRebuilding(false) } })
     const onResize = () => stageRef.current?.resize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight)
     window.addEventListener('resize', onResize)
-    return () => { alive = false; window.clearTimeout(slow); window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
+    return () => { alive = false; window.clearTimeout(slow); window.clearTimeout(wayOut); window.clearInterval(beat); document.removeEventListener('visibilitychange', shown); window.removeEventListener('pagehide', left); window.removeEventListener('pageshow', shown); left(); window.removeEventListener('resize', onResize); stageRef.current?.dispose(); stageRef.current = null }
   }, [level, spec, club.skin, qualityEff, reducedStage, people, probe, prefsOn])
   // the player's body follows the story's age: a boy, a teenager, a man (time passing is seen, not only told)
   const age = play.state.age
@@ -4706,7 +4715,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
       {/* THE WAY TO THE LIGHT: one picture from the first frame of the loading to the first of the film */}
       {(() => { const step = rebuilding || screen === 'boot' ? 'boot' as const : screen === 'title' && (!launchChoice || sorry) ? 'title' as const : screen === 'name' ? 'name' as const : null
         return <Walk on={!!step} dir={langDir(langEff)} step={step ?? 'boot'} era={screen === 'name' ? 'child' : walkEra(!shell.hasSave ? leftAge : bootGone ? play.state.age : leftAge ?? play.state.age)} k={bootK} still={reducedEff}>
-          {step === 'boot' && !sorry && <Boot w={w} k={bootK} words={langGen > 0} />}
+          {step === 'boot' && !sorry && <Boot w={w} k={bootK} words={langGen > 0} stuck={stuck} onAgain={() => window.location.reload()} onLeave={() => window.location.replace('/life')} />}
           {step === 'title' && <Title w={w} mark={mark} crest={club.things?.crest ?? null} club={clubShown(club.skin.name)} clubHref={clubHref} hasSave={shell.hasSave} saveName={savedName} saveAge={shell.hasSave ? play.state.age : null} onContinue={doContinue} onNew={() => go({t: 'new'})} onSettings={() => go({t: 'open', to: 'settings'})} cloud={cloud} onCloud={() => setCloudOpen(true)} install={<InstallButton app="life" tone="life" className={css.lgBtn} labels={lifeInstall(w)} />} />}
           {step === 'name' && <NameEntry w={w} crest={club.things?.crest ?? null} clean={cleanName} onGo={startNew} onBack={() => go({t: 'esc'})} />}
         </Walk> })()}

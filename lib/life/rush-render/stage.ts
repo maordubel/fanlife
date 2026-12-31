@@ -65,7 +65,7 @@ import {createStills} from './stills'
 import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, CARD, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {programGate} from './look/programs'
-import {BODIES, BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
+import {BODIES, BREATH, breathe, layIn, DESK_PORTION, PORTION, ROUND, STANDS_MS} from './look/layIn'
 import {coldKeeper, mayWait, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {bothSidesAtOnce, canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
@@ -122,6 +122,7 @@ import {venueSigns} from '../hood/places/venueSigns'
 import {storyLook} from './human/storyLook'
 import {CAST_WEAR, castWear} from './human/castWear'
 import {loadLook, lookIndex, type LookRow} from './human/kit'
+import {heroRow} from './human/heroLook'
 import {isMother, lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
@@ -302,7 +303,7 @@ export type Stage = {
   textures(): string[]
   dispose(): void
 }
-export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
+export type WarmReport = {/** what each part of a computer's loading took, in ms */ steps?: Record<string, number>; scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
 export type StageStats = {/** how often the picture stood still for something new since it opened, ms in all, the longest */ stood?: {n: number; ms: number; worst: number; by?: Record<string, number>; breaths?: number}; /** pictures that came more than a third of a second late while he played, the worst, and how many programs were built with it */ late?: {n: number; worst: number; at: string}; /** where the loading is */ phase?: string; /** pictures and shapes on the card that are followed, and pictures put down (look/cold.ts) */ cold?: {held: number; cold: number; ms: number}; /** megabytes of pictures on the card, what the place asks for, how much it was asked to give up (0: nothing), and the large copies the page holds (look/stream.ts) */ card?: {mb: number; want: number; less: number; owed: number; store: number}; /** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** ms from one picture to the next, the long ones too, and how long the card itself works on one (look/cardTime.ts; null: the browser does not say) */ pace?: number; cardMs?: number | null; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
@@ -366,7 +367,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
   const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
-  const phone = onPhone(), lite = lightStreet(quality, phone || onSmallDesk())
+  const phone = onPhone(), small = !phone && onSmallDesk(), lite = lightStreet(quality, phone || onSmallDesk())
   lampsInOneLoop(); lightFaces()
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
@@ -3611,17 +3612,11 @@ export function createStage(o: {/** the whole street is too much for this comput
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
   const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
-  const GROWN_FACE = 25
-  const heroLook = (lookRows: LookRow[], age: number) =>
-    inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age}))
   const dressHero = () => {
     if(!troupe || !level.hood || !lookRows.length)return
     const age = heroAge
     // Keep the head, hair and silhouette while swapping the shirt material.
-    // From twenty-five he is the man of his own sheet in every year: the year chooses what he wears, never his face (rule life-drive-sheets-bind).
-    const grown=age>=GROWN_FACE ? lookRows.find(r=>r.id==='hta-pogi-adult') : undefined
-    const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
-    troupe.wear(hero,grown ?? heroLook(options, age))
+    troupe.wear(hero, heroRow(lookRows, {club: spec.skin, year: typeof level.hood.year === 'number' ? level.hood.year : null, age}))
   }
   // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
   let othersDue = false
@@ -3715,7 +3710,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const picCap = pictureCap(phone, gpuHurt())
   const onCard = (t: THREE.Texture) => !!(renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture
   /** each picture on the card as large as it is seen, and all of them under one ceiling (look/stream.ts) */
-  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory, !phone && onSmallDesk()), phone ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
+  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory, !phone && onSmallDesk()), phone || small ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
   /** the pictures of a street that has only just come up stay lower for a while, and nothing else is made beside its first pictures (look/calm.ts) */
   let calmTill = 0, rising = 0
   const riseIn = (ms: number, calm: number) => { if (!picCap) return; calmTill = performance.now() + calm; const my = ++rising; setTimeout(() => { if (my === rising && restRun >= 0) stream.ease(Infinity) }, ms) }
@@ -3735,11 +3730,11 @@ export function createStage(o: {/** the whole street is too much for this comput
     try { const sent = stream.put(t); if (picCap && onCard(t)) putDown(t); return sent } catch { return true /* drawn on first use instead */ }
   }
   /** what nobody has looked at for a while leaves the card, and comes back before it is seen (look/cold.ts) */
-  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { const w = stream.due(t); if (upload(t)) frameSent += w }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) { uploaded.delete(m); upWhole.delete(m) } }}) : null
+  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone && !small, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { const w = stream.due(t); if (upload(t)) frameSent += w }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) { uploaded.delete(m); upWhole.delete(m) } }}) : null
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   /** a phone's card is given its work in portions: the next one waits until it has finished the last (look/layIn.ts) */
   const pause = () => (stops.breaths++, picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
-  const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame, pictures: picCap ? {of: m => { const ts: THREE.Texture[] = []; texOf(m, ts); return ts }, due: t => (onCard(t) ? 0 : stream.due(t)), put: t => upload(t)} : undefined}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
+  const lay = layIn({portion: phone ? PORTION : DESK_PORTION, renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame, pictures: picCap ? {of: m => { const ts: THREE.Texture[] = []; texOf(m, ts); return ts }, due: t => (onCard(t) ? 0 : stream.due(t)), put: t => upload(t)} : undefined}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
   let laidOnce = false, laidTick = 0, /** when the last laying ended (ms) */ laidEnd = -1e9, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
   /** what people wear, a portion a frame */
   const sendWorn = async (stop: () => boolean): Promise<void> => { let sent = 0; while (wornDue.length) { if (stop()) return; const w = stream.due(wornDue[0]!); if (sent && sent + w > PORTION.bytes) { await pause(); sent = 0; continue } sent += w; putCrowd(1) } }
@@ -3846,7 +3841,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** longer than the longest wait of look/calm.ts and the laying after it: the loading card never goes over a card that is away */
   const AWAY_CAP = 150_000
   let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
-  { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { const r = noteFall(shelf(), Date.now(), stream.bytes()); stream.hold(Math.min(ceilingFor(phone, true), r.room ?? Infinity)); stream.ease(LOADING); cold?.tighten(); composer.plain?.() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
+  { const taken = () => { if (restRun < 0) return; emptied = true; /* a weak computer learns from it as a phone does: its card is the computer's own memory (it was taken in the middle of a scarf, 31.12.2026) */ if ((picCap || small) && !document.hidden) { const r = noteFall(shelf(), Date.now(), stream.bytes()); stream.hold(Math.min(ceilingFor(phone, true, undefined, small), r.room ?? Infinity)); stream.ease(LOADING); cold?.tighten(); composer.plain?.() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
     // (the last one back opens the loading, not an earlier one that was cut off; and a card that comes home while the street is being laid was empty until now)
     let backs = 0
     const again = () => { if (restRun < 0) return; emptied = true; forgetCard(); const mine = ++backs, done = () => { if (mine !== backs || lostRest) return; away = null; home() }; if (resting && !lightRest && !lostRest && layRun !== restRun) { done(); return } lightRest = lostRest = false; resting = true; const run = layRun = ++restRun; void hush(run).then(() => comeBack(run)).then(() => { if (run === restRun) riseIn(RISE_MS * 2, 8_000) }).finally(done) }
@@ -4080,11 +4075,19 @@ export function createStage(o: {/** the whole street is too much for this comput
       detail?.scan(); detail?.again(); farAt.set(1e9, 0, 0); for (let i = 0; first && i < 16 && restRun >= 0; i++) { aim(0.1); await nextFrame() }
       phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 * k), () => restRun < 0)
     }
-    let sliceStart = scanEnd, batch = 0
-    for (let i = 0; i < uniq.length && !away; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.((onHand ? 0.5 : 0) + (onHand ? 0.3 : 0.5) * (i + 1) / uniq.length); phase = `pictures ${i}/${uniq.length}`; await pause(); batch = 0; sliceStart = performance.now() } }
+    // a weak computer opens on what he is about to see, as a phone does: the programs of his first picture, then the pictures those things
+    // wear, and the town comes while he plays (look/programs.ts sends a thing's pictures before it shows it). The pictures of the whole town
+    // used to go up before the first program: 24 seconds on the owner's laptop, and the street in front of him was built last (31.12.2026)
+    const firstOnly = small && !!level.hood && !!gate && !!first
+    if (firstOnly) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.45 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS)
+      const own: THREE.Texture[] = []; scene.traverseVisible(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat && !inPerson(o)) for (const m of Array.isArray(mat) ? mat : [mat]) if (!gate.waits(m)) texOf(m, own) })
+      const now = new Set(own); uniq.splice(0, uniq.length, ...uniq.filter(t => now.has(t))) }
+    const picsAt = performance.now(), from = onHand ? 0.5 : firstOnly ? 0.45 : 0, part = onHand ? 0.3 : firstOnly ? 0.3 : 0.5
+    let sliceStart = picsAt, batch = 0
+    for (let i = 0; i < uniq.length && !away; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(from + part * (i + 1) / uniq.length); phase = `pictures ${i}/${uniq.length}`; await pause(); batch = 0; sliceStart = performance.now() } }
     await sharpen(null); storeFor('play')
     const uploadEnd = performance.now()
-    onProgress?.(onHand ? 0.8 : 0.5)
+    onProgress?.(from + part)
     // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
     const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
     // on a phone the hour's own lamps only, a few things at a time: the whole street sent to the compiler twice in one breath,
@@ -4121,14 +4124,16 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // a computer too gets them by the handful, and its loading ends when what is round him is ready: the whole town in one breath,
     // with the wait given up after six seconds, left the opening film standing on it for minutes (29.12.2026)
-    const deskHood = !onHand && !!level.hood
-    if (deskHood && gate) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 + 0.48 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS) }
-    else if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.48 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
+    const deskHood = !onHand && !!level.hood; let shapesAt = 0, wornAt = 0
+    if (firstOnly) { /* they are built */ }
+    else if (deskHood && gate) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 + 0.25 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS) }
+    else if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.25 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
     // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
     // up inside the first frame of the film, and it stood still
-    if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; detail?.scan(); aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
+    if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; phase = 'shapes'; detail?.scan(); aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.75 + 0.15 * k)); shapesAt = performance.now()
       // (and what the people in it wear: sixteen pictures of a megapixel each went up inside that first frame)
-      if (!stop()) { meetCrowd(true); await sendWorn(stop) }
+      phase = 'worn'; if (!stop()) { meetCrowd(true); await sendWorn(stop) }
+      phase = 'first picture'; onProgress?.(0.93); wornAt = performance.now()
       if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
     const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
@@ -4142,7 +4147,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // from here a look waits for a moment nobody sees (human/swap.ts)
     troupe?.unseen(false)
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
-    return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
+    return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), ...(shapesAt && wornAt ? {steps: {programs: Math.round(firstOnly ? picsAt - scanEnd : 0), pictures: Math.round(uploadEnd - picsAt), shapes: Math.round(shapesAt - uploadEnd), worn: Math.round(wornAt - shapesAt), picture: Math.round(performance.now() - wornAt)}} : {}), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
   const footV = new THREE.Vector3()
   const peopleProbe = (r = 30): ReturnType<Stage['people']> => {
