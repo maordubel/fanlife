@@ -391,7 +391,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
 | `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +2 |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
-| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +4 |
+| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +5 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +9 |
 | `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1318 | 39 | 10.7 · 0.19 · 12.55 | arena, set, dressOutfit +1 |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 26 | 0.22 · 0.66 · 0.66 | matchday, set |
