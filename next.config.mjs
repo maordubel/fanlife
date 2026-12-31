@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 /** Research files the control room reads with fs; the admin page and its API must ship the same dataset. */
 export const RESEARCH_FILES = ['./research-data/**/*', './research-profiles/**/*', './research-staging/**/*', './research-reports/*.json']
 
@@ -13,11 +14,14 @@ const kept = (s) => [{ key: 'Vercel-CDN-Cache-Control', value: `public, max-age=
 /** Pages of the record change with a deployment, which starts a new cache anyway. */
 export const RECORD_KEPT = '/:at(archive|credits|back-pages|player|players|season|match|timeline|clubs/[^/]+/(?:archive|history|kit-archive|kits|memory|timeline|meetings|goal|lineup|xi))/:rest*'
 const onVercel = !!process.env.VERCEL
+const REFUSED = JSON.parse(readFileSync(new URL('./lib/seo/refused-robots.json', import.meta.url), 'utf8'))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // FAN LEAGUE became LEGENDS MANAGER (owner, 12.10.2026); its test careers were cleared, so every old link lands at the new door
-  async redirects() { return [{ source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/master/admin/director', destination: '/master/admin?section=life&view=director', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
+  // Robots that send no visitors are answered by the address book, before any code runs. Cloudflare stops them on fanlife.dubelteam.com, but
+  // the clubs' own addresses go straight to Vercel: Meta's trainer read AEK's shop there, every filter of it (31.12.2026).
+  async redirects() { return [{ source: '/:path((?!robots\\.txt$).*)', has: [{ type: 'header', key: 'user-agent', value: `.*(?:${REFUSED.join('|')}).*` }], destination: '/robots.txt', permanent: false }, { source: '/all-football/fan-league/:path*', destination: '/all-football/legends', permanent: false }, { source: '/all-football/fan-league', destination: '/all-football/legends', permanent: false }, { source: '/master/stories', destination: '/master/admin?section=studio', permanent: false }, { source: '/master/admin/director', destination: '/master/admin?section=life&view=director', permanent: false }, { source: '/sources', destination: '/credits', permanent: true }] },
   // Static art is large and names are not versioned: a day in the browser, a week stale-while-revalidate (a replaced file shows within a day).
   async headers() {
     const art = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
