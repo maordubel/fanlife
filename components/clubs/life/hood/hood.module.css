@@ -252,8 +252,10 @@
 .lgFilm { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .lgBars[data-film='true'] i { block-size: 11vh; }
 /* a rendered clip (ClipFilm.tsx): the whole phone is its cinema */
-.lgClip { z-index: 7; pointer-events: auto; display: grid; place-items: center; background: var(--life-scene-black); }
+.lgClip { z-index: 74; pointer-events: auto; display: grid; place-items: center; background: var(--life-scene-black); }
 .lgClip video { inline-size: 100%; block-size: 100%; object-fit: contain; }
+/* (upright, the picture is 4:5 in the middle: its words lie on the dark under it) */
+@media (max-aspect-ratio: 13/20) { .lgClip .lgFilmLine { inset-block: calc(50% + 62.5vw + 12px) auto; } }
 /* THE ONE STRIP: whatever is said over the picture, by whoever says it (the owner: read in one second on a phone). The
    film's line, the narrator, a story moment and the two titles lie on the same dark, at the same size */
 .lgFilmLine, .lgNarr, .lgCineText, .lgBridgeTitle, .lgChapter, .lgStamp { border-radius: var(--r-2); background: var(--strip); color: var(--lg-cream); }

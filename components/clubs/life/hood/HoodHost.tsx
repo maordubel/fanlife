@@ -1694,7 +1694,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   const clipFirst = (then: () => void) => {
     const h = clipHere.current; if (!h || clipRef.current || shellRef.current.screen !== 'playing') { then(); return }
     go({t: 'film'}); if ((shellRef.current.screen as string) !== 'film') { then(); return }
-    clipRef.current = {id: h.id, then}; filmFrom.current = performance.now(); setClip(h); soundRef.current?.duck(true)
+    clipRef.current = {id: h.id, then}; filmFrom.current = performance.now(); setClip(h); setCap(null); cinemaRef.current?.hush(); soundRef.current?.duck(true)
     const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [clipSeenFlag(h.id)]: true}}}); window.setTimeout(persist, 0)
   }
   const clipFirstRef = useRef(clipFirst); clipFirstRef.current = clipFirst
@@ -4707,7 +4707,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         actions={<><CardBtn quiet onClick={() => { const f = cloudFork; setCloudFork(null); cloudRev.current = f.rev; cloudHold.current = false; persist(true) }} life="hood-fork-here">{w('hood.fork.here')}</CardBtn><CardBtn primary onClick={() => { const f = cloudFork; setCloudFork(null); if (writeSave(storeRef.current, club.id, {...f.save, rev: f.rev})) window.location.reload() }} life="hood-fork-there">{w('hood.fork.there')}</CardBtn></>}>
         <p>{w('hood.fork.sub', {here: String(play.state.age), there: String(cloudFork.save.story?.state.age ?? '?')})}</p></LgCard>}
       {leave && <LeaveCard w={w} leave={leave} onStay={() => setLeave(null)} />}
-      {settings.captions !== false && cap && capShowing(cap, performance.now() / 1000) && <SoundCap film={screen === 'film'} low={screen === 'film' && !!filmTitle?.paper} key={cap.key + cap.at} text={w(cap.key as HoodKey)} onGone={() => setCap(null)} />}
+      {settings.captions !== false && cap && capShowing(cap, performance.now() / 1000) && !clip && <SoundCap film={screen === 'film'} low={screen === 'film' && !!filmTitle?.paper} key={cap.key + cap.at} text={w(cap.key as HoodKey)} onGone={() => setCap(null)} />}
       {settings.perf && ready && screen !== 'pause' && screen !== 'settings' && screen !== 'help' && <PerfMeter w={w} stats={() => stageRef.current?.stats()} bootMs={warmRep.current?.boot ?? null} />}
       <Indicators w={w} items={rebuilding || screen === 'boot' ? [] : inds} thing={keepIs} stamp={stamp} name={who => isMother(who) ? hoodWord('hood.who.mum') : namesRef.current[who as PersonId] ?? ((CAST_WHO as readonly string[]).includes(who) ? castName(club.id, who as CastWho, packNamesOf(club), hoodWord) : null) ?? hoodWord(`hood.who.${who}`)} />
       {playAct && screen === 'playing' && !world && <ActCard key={playAct} photos={(asks, fine) => stageRef.current?.stills(asks, fine) ?? []} w={w} act={playAct} seed={(club.id.length * 7919 + play.state.week * 31 + play.state.age) >>> 0} mode={play.plan?.endsWith('/shoot') ? 'shoot' : 'pass'} v={qaV.current ?? actVariant(play.plan?.split('/')[0], playAct) ?? wayActVariant(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct)} level={actLevel(play.state.flags)} reduced={reducedEff} stage={wayStage(missionById(play.plan?.split('/')[0] ?? ''), play.plan?.split('/')[1], playAct, club.id, streetYear)} onDone={actDone} />}
