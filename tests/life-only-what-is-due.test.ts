@@ -131,4 +131,9 @@ describe('LIFE · a report says who was slow', () => {
     const leaf = new THREE.MeshStandardMaterial({transparent: true, side: THREE.DoubleSide}), wall = new THREE.MeshStandardMaterial({side: THREE.DoubleSide}); bothSidesAtOnce(leaf); bothSidesAtOnce(wall)
     expect(leaf.forceSinglePass).toBe(true); expect(wall.forceSinglePass).toBe(false)
   })
+  it('a cloth is "all up" only until one of its pictures leaves the card, whoever put it down', () => {
+    const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+    expect(s.match(/upWhole\.add\(/g)).toHaveLength(1); expect(s).toMatch(/const allUp = [^\n]*upWhole\.add\(x\)[^\n]*addEventListener\('dispose', leftCard\)/)
+    expect(s).toMatch(/for \(const t of wearers\.keys\(\)\) t\.removeEventListener\('dispose', leftCard\)/)
+  })
 })

@@ -3744,11 +3744,18 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** the pictures this very lens shows and the card does not hold. The street's round (look/cold.ts) goes over it a part at a time: on a slow
    *  computer it had not come to them yet. Asked every frame, so a cloth that is all up is looked at once, until something of it is put down */
   let upWhole = new WeakSet<THREE.Material>(), /** what the card would not take is not asked again and again: the picture never waits for it */ refused = new WeakSet<THREE.Texture>()
+  /** and the picture itself says when it leaves the card, whoever put it down. The round's own list of who wears what was behind: the floor of a home stood as
+   *  "all up" with its three pictures gone, and they went up on first use, 12.6 MB beside all the rest of that frame (17.8, the gate, 31.12.2026) */
+  const wearers = new Map<THREE.Texture, Set<THREE.Material>>()
+  const leftCard = (e: {target: unknown}) => { const t = e.target as THREE.Texture; t.removeEventListener('dispose', leftCard); for (const x of wearers.get(t) ?? []) upWhole.delete(x); wearers.delete(t) }
+  const allUp = (x: THREE.Material): void => { upWhole.add(x); const own: THREE.Texture[] = []; texOf(x, own); for (const t of own) { let w = wearers.get(t); if (!w) { wearers.set(t, w = new Set()); t.addEventListener('dispose', leftCard) } w.add(x) } }
+  // (pictures are shared from one street to the next: none of them keeps this one)
+  keep({dispose: () => { for (const t of wearers.keys()) t.removeEventListener('dispose', leftCard); wearers.clear() }})
   const sendSeen = (t: THREE.Texture): boolean => { const w = whole(t); uploaded.delete(t); const up = upload(t); if (w && !onCard(t)) refused.add(t); return up }
   const lensOwes = (): THREE.Texture[] => { const f = new THREE.Frustum(), ts = new Set<THREE.Texture>(); cam.updateMatrixWorld(); f.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse))
     scene.traverseVisible(o => { const m = o as THREE.Mesh; if (!m.material || !m.geometry) return
       const all = Array.isArray(m.material) ? m.material : [m.material]; if (all.every(x => upWhole.has(x)) || !m.layers.test(cam.layers) || m.frustumCulled && !f.intersectsObject(m)) return
-      let owes = false; for (const x of all) { const own: THREE.Texture[] = []; texOf(x, own); const off = own.filter(t => !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture); if (off.length) { owes = true; for (const t of off) ts.add(t) } else upWhole.add(x) }
+      let owes = false; for (const x of all) { const own: THREE.Texture[] = []; texOf(x, own); const off = own.filter(t => !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture); if (off.length) { owes = true; for (const t of off) ts.add(t) } else allUp(x) }
       if (owes) cold?.want(m) })
     return [...ts] }
   /** a phone's last look before a picture: no thing in it is drawn on first use, wherever it came from. What the card does not hold goes up
@@ -3771,7 +3778,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       for (const x of all) if (x.visible && !(upWhole.has(x) && lookMap.get(x) === (x as THREE.MeshStandardMaterial).map)) { known = false; texOf(x, lookOwn) }
       if (known) return
       let n = 0; for (const t of lookOwn) { const im = t.image as {width?: number; data?: unknown} | null | undefined; if (im && (im.width || im.data) && !onCard(t) && !refused.has(t) && !(t as THREE.Texture & {isRenderTargetTexture?: boolean}).isRenderTargetTexture) lookOwn[n++] = t }
-      lookOwn.length = n; if (!n) { for (const x of all) if (x.visible && whole1(x)) { upWhole.add(x); lookMap.set(x, (x as THREE.MeshStandardMaterial).map) } return }
+      lookOwn.length = n; if (!n) { for (const x of all) if (x.visible && whole1(x)) { allUp(x); lookMap.set(x, (x as THREE.MeshStandardMaterial).map) } return }
       if (m.frustumCulled && !lookF.intersectsObject(m)) return
       cold?.want(m); let w = 0; for (const t of lookOwn) w += stream.due(t)
       // (somebody who is in the picture already is never taken out of it in parts: his coat came in its near cut and for one picture his hair and his eyes stood in the air, 30.12.2026. His goes up first, and the walls wait)
