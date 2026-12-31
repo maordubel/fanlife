@@ -1450,10 +1450,21 @@ export function createStage(o: {/** the whole street is too much for this comput
   const scarfInHand = (thing: import('../hood/film').FilmFrame['thing'] | undefined): boolean => { let q = thing ?? null; while (q && q.id !== 'scarf') q = q.also ?? null; return heldScarf = !!q && (heldScarf || !q.at || Math.hypot(q.at.x - hero.position.x, q.at.z - hero.position.z) < 0.62) }
   const besideHim = () => besideAt(mountK) * bikeSize()
   const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: Math.max(pedals.push, 0.45 * fastK), on: mountK, stand: fastK})
+  /** the bicycle stands there whole before his leg goes over it: the first time, it was still being built, and he climbed on nothing
+   *  (31.12.2026). He waits beside it: a second and a half of the game's own time, or the twenty pictures its programs take to come two at a
+   *  time on a phone that draws slowly (look/programs.ts), whichever is longer. Once he sets off he waits for nothing */
+  let bikeWaited = 0, bikeLooks = 0
+  const bikeComes = (moves: boolean, dt: number): boolean => {
+    if (!bicycle) { bicycle = wheels(false, skin.p); scene.add(bicycle) }
+    bikeWaited += dt; bikeLooks++; const ok = scene.userData.settled as Settled | undefined; let whole = true
+    if (ok) bicycle.traverse(o => { const m = (o as THREE.Mesh).material; if (m && !([] as THREE.Material[]).concat(m).every(ok)) whole = false })
+    return !whole && !moves && (bikeWaited < 1.5 || bikeLooks < 20) }
   const mountTick = (sim: {ride?: 'bike' | 'scooter'; speed: number; sprinting: boolean}, dt: number, h: number, snap: boolean) => {
     const on = sim.ride === 'bike'
     if (on && !riding && mountK === 0) { const s = snap ? 0 : BESIDE * bikeSize(); bikeOff.x = -Math.cos(h) * s; bikeOff.z = Math.sin(h) * s }
-    riding = on; mountK = snap ? (on ? 1 : 0) : Math.max(0, Math.min(1, mountK + (on ? dt / MOUNT.on : -dt / MOUNT.off)))
+    riding = on; if (!on) bikeWaited = bikeLooks = 0
+    if (on && mountK === 0 && !snap && bikeComes(sim.speed > 0.4, dt)) return
+    mountK = snap ? (on ? 1 : 0) : Math.max(0, Math.min(1, mountK + (on ? dt / MOUNT.on : -dt / MOUNT.off)))
     if (sim.ride === 'scooter') mountK = 0 // straight onto the scooter: no leg over a bicycle that is not there
     fastK += ((on && sim.sprinting && sim.speed > 5 && mountK === 1 ? 1 : 0) - fastK) * Math.min(1, dt * 5)
     if (mountK === 1 || mountK === 0) { const k = Math.exp(-dt * Math.min(3, sim.speed * 0.9)); bikeOff.x *= k; bikeOff.z *= k }
@@ -2581,7 +2592,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (busRide || famDriving) { bikeOff.x = 0; bikeOff.z = 0; if (wasOn > 0) parked = !!bicycle }
       else if (sim.ride === 'scooter') { parked = false; bikeOff.x = 0; bikeOff.z = 0 }
       else if (wasOn > 0 && mountK === 0) { const s = BESIDE * bikeSize(); parked = !!bicycle; bikeOff.x += Math.cos(hero.rotation.y) * s; bikeOff.z -= Math.sin(hero.rotation.y) * s }
-      const aside = mountK > 0 ? besideHim() : 0
+      const aside = mountK > 0 || riding ? besideHim() : 0
       hero.position.set(sim.x + bikeOff.x + Math.cos(hero.rotation.y) * aside, hero.position.y, sim.z + bikeOff.z - Math.sin(hero.rotation.y) * aside)
       // he turns the way he goes at a body's pace (the head gets there first, `pose`); in a conversation he turns to whoever he is talking to
       if (!level.hood || view.ending || view.brief) hero.rotation.y = heading
@@ -3358,7 +3369,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const want = sim.ride && dt > 0 ? Math.max(-0.32, Math.min(0.32, -(dh / dt) * sim.speed * 0.06)) : 0; lean += (want - lean) * Math.min(1, dt * 6) }
     if (scooter) scooter.visible=false
     if ((sim.ride || mountK > 0) && hero.visible && !famDriving && !busRide && !view.film && !view.arena && !talkDir && !view.ending) {
-      const bike = sim.ride !== 'scooter' && mountK > 0, vehicle = bike ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
+      const bike = sim.ride !== 'scooter', vehicle = bike ? (bicycle ??= wheels(false, skin.p)) : (scooter ??= wheels(true, skin.p))
       if (!vehicle.parent) scene.add(vehicle)
       vehicle.visible=true
       if (bike) parked = false
