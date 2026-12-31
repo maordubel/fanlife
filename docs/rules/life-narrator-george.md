@@ -6,6 +6,6 @@ Owner: *"use the same narrator we have in our YouTube studio, and let us build h
   `studio/audio.py → NARRATOR_FX` (docs/fanlife/54, "The narrator"). A trailer line is read slower (speed 0.68–0.78), never
   pitched down: the first cut of trailer 04 stretched another voice lower and the owner refused it.
 - The characters keep voices of their own; George never speaks for one of them.
-- In the game the recorded narrator is still Daniel (`lib/life/hood/voice.ts`, owner's choice of 15.12.2026). This decision
-  replaces it: new narrator lines are recorded with George, and the recorded set moves over in one pass, never half and half.
+- In the game he replaces Daniel (`lib/life/hood/voice.ts`, 15.12.2026): all the recorded lines were made again with him in
+  one pass, so nobody hears two narrators. The father's recorded voice, when he gets one, is Daniel.
 - A published film with him in it carries the platform's synthetic-voice disclosure.
