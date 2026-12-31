@@ -21,9 +21,15 @@ const nextConfig = {
   // Static art is large and names are not versioned: a day in the browser, a week stale-while-revalidate (a replaced file shows within a day).
   async headers() {
     const art = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
+    // LIFE's first game is tens of MB: a phone keeps it a month and asks behind the game whether a file changed (a 304, no download);
+    // an address that carries its own version (?v=) never changes at all
+    const game = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=2592000' }]
+    const versioned = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
     const fonts = [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=604800' }]
     return [
-      ...['life', 'kits', 'brand', 'legends', 'away', 'kit-archive', 'highlights', 'art', 'club-kits', 'crests', 'video', 'uss'].map((d) => ({ source: `/${d}/:path*`, headers: art })),
+      { source: '/life/(.*\\.(?:json|webp|png|jpg|glb|bin|mp3|m4a|ogg|wav|ktx2|mp4|webm|woff2|svg|js|wasm))', headers: game },
+      { source: '/life/:path*', has: [{ type: 'query', key: 'v' }], headers: versioned },
+      ...['kits', 'brand', 'legends', 'away', 'kit-archive', 'highlights', 'art', 'club-kits', 'crests', 'video', 'uss'].map((d) => ({ source: `/${d}/:path*`, headers: art })),
       { source: '/fonts/:path*', headers: fonts },
       ...(onVercel ? [{ source: PAGE_KEPT, headers: kept(3600) }, { source: RECORD_KEPT, headers: kept(86400) }] : []),
     ]
@@ -42,6 +48,13 @@ const nextConfig = {
     // the control room reads research files at runtime (fs, not imports): ship them with the routes that read them.
     // Keys are picomatch globs matched against the route id, so the catch-all's brackets MUST be escaped —
     // an unescaped '[...action]' is a character class and matched nothing (audit F03, 7.10.2026).
+    // Vercel: 250 MB a function and 12 functions on the free plan (rule vercel-free-tier). The packs travel gzipped, and sharp's
+    // Alpine copy never runs there; a kit drawing (120 MB of them) is asked of the site itself. Every route has the project's one time limit (300 s): a limit of its own is a function of its own.
+    outputFileTracingExcludes: {
+      '/**': ['./content/compiled/*.json', ...(onVercel ? ['./node_modules/@img/*linuxmusl*/**', './public/club-kits/*/svg/*.svg'] : [])],
+      // every file of the daily waves is in content/compiled/waves; only the control room reads the folder itself
+      '!/{master,api/master}/**': ['./research-data/daily-waves/**'],
+    },
     outputFileTracingIncludes: {
       // the social plan's tick draws the kit picture with the vendored renderer (scripts/marketing/kit) and sharp
       '/api/marketing/tick': ['./scripts/marketing/kit/**', './scripts/marketing/meta-publish.mjs', './scripts/marketing/x-publish.mjs', './scripts/football-stories/channel/*/thumbnail*.jpg', './ecosystem/crests/**', './club-packs/*/identity.json', './public/crests/*.png', './public/club-kits/*/svg/**', './content/manual/kit-photos.json', './content/generated/kit-master.json', './public/kits/*.webp', './node_modules/sharp/**', './node_modules/@img/**', './node_modules/detect-libc/**', './node_modules/semver/**', './node_modules/qrcode/**', './node_modules/dijkstrajs/**', './node_modules/pngjs/**'],
@@ -56,7 +69,7 @@ const nextConfig = {
       '/api/insight': EVALUATION_FILES,
       // pre-compiled club packs (lib/clubs/precompiled.ts): every route that may load a club reads them with fs
       // …and a club with no repository pack is compiled from its staged files (lib/research/staged, research desk 10.11.2026)
-      '/**': ['./content/compiled/*.json', './research-staging/*/wave-*.json', './research-staging/*/ingest.json', './research-data/daily-waves/*.json'],
+      '/**': ['./content/compiled/manifest.json', './content/compiled/**/*.gz', './research-staging/*/wave-*.json', './research-staging/*/ingest.json'],
       // the studio's catalog of what a film can be about (lib/stories/catalog.ts reads it with fs)
       '/api/master/stories/**': ['./content/generated/stories/*.json', './content/generated/stories-recommended.json', './scripts/football-stories/comic/classified_manifest.json', './scripts/football-stories/comic/episodes/*.json'],
     },

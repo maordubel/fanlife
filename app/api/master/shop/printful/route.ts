@@ -9,7 +9,6 @@ import {SUBJECT_IDS} from '@/lib/shop/subjects'
 import {pfClient,pfToken,readPf,savePfToken,updatePf} from '@/lib/shop/printful/store'
 import {forgetPublicShop,readShop} from '@/lib/shop/store'
 export const dynamic='force-dynamic'
-export const maxDuration=300
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 async function state(){
  const [doc,t,shop]=await Promise.all([readPf(),pfToken(),readShop()]),fav=new Set(shop.settings.promoters?.featured??[])

@@ -22,7 +22,6 @@ import {readShop} from '@/lib/shop/store'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 const KINDS={shirts:'My Shirt Collection',legends:'My Legends Manager Season',first:'My First Match',away:'I Was There'} as const
 type Kind=keyof typeof KINDS

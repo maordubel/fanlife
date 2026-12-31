@@ -1,10 +1,14 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
 // @ts-expect-error — a plain .mjs script, imported for its decision function
 import { decide, rests } from '../scripts/vercel/should-build.mjs'
+// @ts-expect-error — a plain .mjs script
+import { outOfCode } from '../scripts/vercel/slim-server.mjs'
+// @ts-expect-error — a plain .mjs script
+import { kept } from '../scripts/vercel/carry-static.mjs'
 
 /**
  * Vercel's Ignored Build Step (22.9.2026): a commit is skipped ONLY when every file in it is
@@ -17,6 +21,33 @@ describe('Vercel stays on its free plan (31.12.2026, rule vercel-free-tier)', ()
   it('only main is deployed', () => {
     const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')) as { git: { deploymentEnabled: Record<string, boolean> } }
     expect(config.git.deploymentEnabled).toEqual({ main: true, '*': false, '**': false })
+  })
+
+  it('no route has a time limit of its own: each one would be another of the 12 functions', () => {
+    const own = (readdirSync(join(ROOT, 'app'), { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f) && /export const maxDuration/.test(readFileSync(join(ROOT, 'app', f), 'utf8')))
+    expect(own).toEqual([])
+  })
+
+  it('large data leaves the code whole: every letter, quote and line break of it', () => {
+    const data = JSON.stringify({ name: "Ολυμπιακός 'הפועל' \"x\" `y` ${z} \\ \n", rows: Array.from({ length: 50 }, (_, i) => i) })
+    for (const lit of [JSON.stringify(data), `'${data.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`]) {
+      let text = ''
+      const code = outOfCode(`a=JSON.parse(${lit});b=JSON.parse('{"small":1}')`, (t: string) => { text = t; return '../data/x.json' }, 100)
+      expect(text).toBe(data)
+      expect(code).toBe(`a=JSON.parse(require("fs").readFileSync(__dirname+"/../data/x.json","utf8"));b=JSON.parse('{"small":1}')`)
+    }
+  })
+
+  it('a page left open finds its own files for three days, and no name leads out of the folder', () => {
+    const now = 1e12, day = 864e5
+    expect(kept({ builds: [{ at: now - 4 * day, files: ['a.js'] }, { at: now - day, files: ['chunks/b.js', '../../x', '/etc/x', 'chunks/app/clubs/[slug]/life/page-1.js', 3] }] }, now)).toEqual([{ at: now - day, files: ['chunks/b.js', 'chunks/app/clubs/[slug]/life/page-1.js'] }])
+    expect(kept(null, now)).toEqual([])
+  })
+
+  it('no page carries the club packs as text', () => {
+    const config = readFileSync(join(ROOT, 'next.config.mjs'), 'utf8')
+    expect(config).toContain("'./content/compiled/**/*.gz'")
+    expect(config).not.toMatch(/Includes: \{[\s\S]*'\.\/content\/compiled\/\*\.json'/)
   })
 
   it('the site goes up once in six hours at most; [deploy] and a silent site go up at once', () => {

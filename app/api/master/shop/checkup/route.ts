@@ -3,7 +3,6 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {shopCheckup} from '@/lib/shop/checkup'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 /** The shop's hourly check-up: the scheduler (Bearer CRON_SECRET, GitHub Actions) or the signed-in desk ("Check now"). */
 export async function POST(r:Request){

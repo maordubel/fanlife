@@ -8,7 +8,6 @@ import {readEbay,updateEbay,ebaySecret,saveEbaySecret,ebayClient} from '@/lib/sh
 import {ebayRun,listOwnItem,newOwnItem,postedOwn} from '@/lib/shop/ebay/run'
 import {CONDITIONS,MARKETPLACES,type Condition,type Maker,type Marketplace} from '@/lib/shop/ebay/types'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 const str=(v:unknown,max=200)=>typeof v==='string'?v.trim().slice(0,max):''
 const num=(v:unknown,lo:number,hi:number)=>{const n=Number(v);return Number.isFinite(n)&&n>=lo&&n<=hi?n:null}

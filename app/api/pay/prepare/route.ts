@@ -4,7 +4,6 @@ import {dropOld,makeFile,makeOwed} from '@/lib/pay/files'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 /**
  * POST /api/pay/prepare[?id=po_…] — the file maker's door (17.11.2026). With an id it makes that order's file if it is owed;
  * without one it makes every owed file (the minute cron, marketing:pay-files-make); with ?drop it lets files older than

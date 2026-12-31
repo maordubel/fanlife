@@ -3,7 +3,6 @@ import {cronAuthorized} from '@/lib/master/request'
 import {adminFromRequest} from '@/lib/master/admin'
 import {backupLines} from '@/lib/master/backup'
 export const dynamic='force-dynamic'
-export const maxDuration=60
 /** The scheduler (CRON_SECRET) or the signed-in owner. The workflow encrypts what it receives before storing it. */
 export async function GET(r:NextRequest){
  if(!cronAuthorized(r)&&!adminFromRequest(r))return NextResponse.json({error:'Unauthorized'},{status:401,headers:{'Cache-Control':'no-store'}})

@@ -7,7 +7,6 @@ import type {XIPrintSpec} from '@/lib/shop/personal/xi-poster'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 /**
  * GET /api/pay/file/<order>?t=<token> — the paid print file. It was made and stored before the buyer was told it is ready, so
  * this is a five-minute signed link to the stored bytes: the download starts at once. An order fulfilled before the store
