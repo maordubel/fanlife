@@ -131,9 +131,10 @@ describe('should-build — the Ignored Build Step', () => {
   })
 
   it('turns away robots that send no visitors before any code runs, and keeps search and link previews (31.12.2026)', async () => {
+    // @ts-expect-error the settings file is plain JavaScript and carries no types
     const config = (await import('../next.config.mjs')).default as { redirects: () => Promise<{ destination: string; has?: { key: string; value: string }[] }[]> }
     const rule = (await config.redirects()).find((r) => r.destination === '/robots.txt')!
-    const refused = (ua: string) => new RegExp(`^${rule.has![0].value}$`).test(ua)
+    const refused = (ua: string) => new RegExp(`^${rule.has![0]!.value}$`).test(ua)
     expect(refused('Mozilla/5.0 Chrome/159.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs))')).toBe(true)
     for (const ua of ['facebookexternalhit/1.1', 'Mozilla/5.0 (compatible; Googlebot/2.1)', 'Mozilla/5.0 (compatible; bingbot/2.0)', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1', 'Vercelbot', 'node']) expect(refused(ua), ua).toBe(false)
   })
