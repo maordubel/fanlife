@@ -52,8 +52,8 @@ it('getting on is one movement: he starts beside it, is over the saddle before h
 })
 it('his leg goes over a bicycle that is there: he waits beside it while it is built, never for long, and never when he sets off', () => {
   const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-  expect(stage).toMatch(/if \(on && mountK === 0 && !snap && bikeComes\(sim\.speed > 0\.4\)\) return\n\s+mountK = snap/)
-  expect(stage).toMatch(/return !whole && !moves && performance\.now\(\) - bikeAsked < 1500/)
+  expect(stage).toMatch(/if \(on && mountK === 0 && !snap && bikeComes\(sim\.speed > 0\.4, dt\)\) return\n\s+mountK = snap/)
+  expect(stage).toMatch(/return !whole && !moves && \(bikeWaited < 1\.5 \|\| bikeLooks < 20\)/)
   // it is drawn beside him while he waits, and no scooter stands in for it
   expect(stage).toContain("const bike = sim.ride !== 'scooter', vehicle = bike ? (bicycle ??=")
 })

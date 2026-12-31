@@ -1442,18 +1442,19 @@ export function createStage(o: {/** the whole street is too much for this comput
   const besideHim = () => besideAt(mountK) * bikeSize()
   const onBike = () => ({crank: pedals.crank, size: bikeSize(), push: Math.max(pedals.push, 0.45 * fastK), on: mountK, stand: fastK})
   /** the bicycle stands there whole before his leg goes over it: the first time, it was still being built, and he climbed on nothing
-   *  (31.12.2026). He waits beside it for it, a second and a half at the most, and not at all once he sets off */
-  let bikeAsked = 0
-  const bikeComes = (moves: boolean): boolean => {
+   *  (31.12.2026). He waits beside it: a second and a half of the game's own time, or the twenty pictures its programs take to come two at a
+   *  time on a phone that draws slowly (look/programs.ts), whichever is longer. Once he sets off he waits for nothing */
+  let bikeWaited = 0, bikeLooks = 0
+  const bikeComes = (moves: boolean, dt: number): boolean => {
     if (!bicycle) { bicycle = wheels(false, skin.p); scene.add(bicycle) }
-    bikeAsked ||= performance.now(); const ok = scene.userData.settled as Settled | undefined; let whole = true
+    bikeWaited += dt; bikeLooks++; const ok = scene.userData.settled as Settled | undefined; let whole = true
     if (ok) bicycle.traverse(o => { const m = (o as THREE.Mesh).material; if (m && !([] as THREE.Material[]).concat(m).every(ok)) whole = false })
-    return !whole && !moves && performance.now() - bikeAsked < 1500 }
+    return !whole && !moves && (bikeWaited < 1.5 || bikeLooks < 20) }
   const mountTick = (sim: {ride?: 'bike' | 'scooter'; speed: number; sprinting: boolean}, dt: number, h: number, snap: boolean) => {
     const on = sim.ride === 'bike'
     if (on && !riding && mountK === 0) { const s = snap ? 0 : BESIDE * bikeSize(); bikeOff.x = -Math.cos(h) * s; bikeOff.z = Math.sin(h) * s }
-    riding = on; if (!on) bikeAsked = 0
-    if (on && mountK === 0 && !snap && bikeComes(sim.speed > 0.4)) return
+    riding = on; if (!on) bikeWaited = bikeLooks = 0
+    if (on && mountK === 0 && !snap && bikeComes(sim.speed > 0.4, dt)) return
     mountK = snap ? (on ? 1 : 0) : Math.max(0, Math.min(1, mountK + (on ? dt / MOUNT.on : -dt / MOUNT.off)))
     if (sim.ride === 'scooter') mountK = 0 // straight onto the scooter: no leg over a bicycle that is not there
     fastK += ((on && sim.sprinting && sim.speed > 5 && mountK === 1 ? 1 : 0) - fastK) * Math.min(1, dt * 5)
