@@ -40,7 +40,7 @@ describe('LIFE · the real city\'s signs (rule life-real-signs)', () => {
   })
   it('have their own plain front under them: no balcony, no awning of the kit before the letters', () => {
     for (const s of REAL_SIGNS) { const w = signWall(d, s)!, f = signFront(d, d.buildings.find(b => b.id === s.building)!, w.l, w.r)!; expect(f, s.id).toBeTruthy(); expect(f.plan).toHaveLength(baysOf(w.L)); expect(f.ground).toHaveLength(baysOf(w.L)); expect(f.plan).toMatch(/^[WKNS]+$/)
-      const put = frontPieces({id: 1, a: w.l, e: w.r, nx: w.nx, nz: w.nz, L: w.L, h: d.buildings.find(b => b.id === s.building)!.h, main: true, open: true, own: f}, {town: 'tlv', year: 2010}); expect(put.some(p => /bal|round|box|enc|d_ac/.test(p.m)), s.id).toBe(false) }
+      const put = frontPieces({id: 1, a: w.l, e: w.r, nx: w.nx, nz: w.nz, L: w.L, h: d.buildings.find(b => b.id === s.building)!.h, main: true, open: true, own: f}, {town: 'tlv', year: 2026}); expect(put.some(p => /bal|round|box|enc|d_ac/.test(p.m)), s.id).toBe(false) }
     expect(signFront({club: 'panathinaikos'}, d.buildings.find(b => b.id === 8269)!, signWall(d, by('french-kiss'))!.l, signWall(d, by('french-kiss'))!.r)).toBeNull()
   })
   it('come and go with their years', () => {
