@@ -4,8 +4,11 @@
  */
 import {PLUGS} from './plugs'
 
+/** what each game that brings itself says: the newest word on its act, over anything an older card of the same id said */
+export const PLUG_WORDS: Record<string, string> = Object.assign({}, ...PLUGS.map(p => p.words))
+
 export const ACTS3D_WORDS: Record<string, string> = {
-  ...Object.assign({}, ...PLUGS.map(p => p.words)) as Record<string, string>,
+  ...PLUG_WORDS,
   // the run without a bus (run.ts): race you to the corner, and leaving
   'story.act.four-journeys.title.street': 'Race you',
   'story.act.last-bus.title.street': 'Race you',

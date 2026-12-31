@@ -26,6 +26,7 @@ import {SCENE_WORDS} from './tracks/scenes'
 import {CANON_WORDS} from './canon'
 import {MATCHDAY_WORDS} from './matchday-card'
 import {SCRIPT_WORDS} from './script/words'
+import {PLUG_WORDS} from '../acts3d/words'
 import {LATE_WORDS} from './script/words-late'
 import {MODULE_WORDS} from './script/words-modules'
 import {FOUND_WORDS} from './script/words-found'
@@ -237,7 +238,7 @@ export type StoryKey = keyof typeof EN
 /** childhood's words and the rest of the life's (`arc-words.ts`), one table */
 /** the dramas' things in the Box (story/drama): the restoration's keeps and THE WORKER's own */
 const DRAMA_KEEP_WORDS: Record<string, string> = Object.fromEntries(Object.entries(DRAMA_KEEPS).map(([k, v]) => [`story.keep.${k}`, v]))
-export const STORY_WORDS: Record<string, string> = {...CALL_WORDS, ...LEAD_WORDS, ...MATCH_WORDS, ...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...NIGHT_WORDS, ...PAYOFF_WORDS, ...MATCHDAY_DAY_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...CANON_WORDS, ...SCENE_WORDS, ...MATCHDAY_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...GIVER_WORDS, ...HALF_SCARF_WORDS, ...GROWN_NIGHTS_WORDS, ...LIVES_NIGHTS_WORDS, ...EN}
+export const STORY_WORDS: Record<string, string> = {...CALL_WORDS, ...LEAD_WORDS, ...MATCH_WORDS, ...DRAMA_KEEP_WORDS, ...NARRATOR_WORDS, ...ENTRY_WORDS, ...ARC_WORDS, ...FEEL_WORDS, ...HEIST_WORDS, ...NIGHT_WORDS, ...PAYOFF_WORDS, ...MATCHDAY_DAY_WORDS, ...STREET_STORY_WORDS, ...TRACK_WORDS, ...CANON_WORDS, ...SCENE_WORDS, ...MATCHDAY_WORDS, ...SCRIPT_WORDS, ...LATE_WORDS, ...MODULE_WORDS, ...FOUND_WORDS, ...PATH_WORDS, ...GROWN_WORDS, ...GIVER_WORDS, ...HALF_SCARF_WORDS, ...GROWN_NIGHTS_WORDS, ...LIVES_NIGHTS_WORDS, ...EN, ...PLUG_WORDS}
 
 /** words that arrive while playing (a player's signed things: story/drama/players.ts) */
 export const addStoryWords = (w: Record<string, string>): void => { Object.assign(STORY_WORDS, w) }

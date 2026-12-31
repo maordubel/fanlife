@@ -68,7 +68,10 @@ export const IN_FULL_AT: Readonly<Record<string, {act: ActId; v?: string} & ({sa
   'first-noise/kiosk-first': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'radio-check/batteries': {act: 'coin-count', get: 'kiosk', v: 'batteries'}, 'pay-back/coin': {act: 'coin-count', go: 'kiosk', v: 'one'},
   // (acts3d/{drawer,packet,free}.ts) four coins out of the kitchen drawer; three things in Dad's, in their order; three packets nobody has looked into; and a scarf that holds a place
   'the-window/pay': {act: 'drawer-pull', say: 'story.s.the-window.pay', v: 'pay'}, 'the-box/his-first': {act: 'drawer-pull', say: 'story.s.the-box.dad-first', v: 'box'},
-  'missing-square/packets': {act: 'packet-open', say: 'story.s.missing-square.kiosk', v: 'packets'}, 'her-seat/ahead': {act: FREE_ID as unknown as ActId, go: 'ground', v: 'hers'},
+  'missing-square/packets': {act: 'packet-open', say: 'story.s.missing-square.kiosk', v: 'packets'},
+  // (acts3d/{post,ring,lines}.ts) the short cut to kick-off is the game itself and lets him out at the pitch; everybody in the yard wants what somebody else has; and the little one asks whether you can see
+  'the-way-in/short-cut': {act: 'platform-run', say: 'story.s.the-way-in.mate', v: 'kickoff'}, 'missing-square/swap': {act: 'sticker-triangle', say: 'story.s.missing-square.mate', v: 'album'}, 'lead-the-way/the-pitch': {act: 'four-sightlines', go: 'pitch', v: 'little'},
+  'her-seat/ahead': {act: FREE_ID as unknown as ActId, go: 'ground', v: 'hers'},
   'md18-way-out/pace': {act: DADS_HAND, say: 'story.s.md18-way-out.pace'}, 'm22-dads-pace/walk': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'}, 'm22-dads-pace/wait': {act: DADS_HAND, say: 'story.s.m22-dads-pace.walk', v: 'old'},
   'loyal-taxi/pool-it': {act: ONE_TAXI, say: 'story.s.loyal-taxi.pool'}, 'md23-defend/track': {act: HOLD_RESULT, say: 'story.s.md23-defend.track'},
   'their-first/shoulders': {act: ON_SHOULDERS, say: 'story.s.their-first.dad'}, 'dads-last-away/drive-him': {act: DRIVE_DAD, say: 'story.s.dads-last-away.drive'}, 'the-coach/the-list': {act: BUS_LIST, say: 'story.s.the-coach.mate'},

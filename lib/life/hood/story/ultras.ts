@@ -57,7 +57,7 @@ export const ULTRAS: Readonly<Record<UltraJob, Job>> = {
   // and the day itself: his own drawing, a card in every hand (acts3d/mosaic.ts)
   display: {act: MOSAIC_RAISE, ages: [14, 60], who: 'mate', ways: ['display-second-half', 'hta-two-gates', 'pao-first-look', 'md14-three-rows', 'm19-ghost-hall']},
   // hands and people (wave 4): the pack in the yard, and the same two at a table's edge years later (acts3d/swap.ts)
-  swap: {act: SWAP_WALL, v: 'yard', ages: [6, 14], who: 'mate', ways: ['missing-square/swap', 'missing-square/play-for-it', 'monday-colours/badges', 'm04-last-square/flick', 'm04-last-square/audit', 'kit-albums']},
+  swap: {act: SWAP_WALL, v: 'yard', ages: [6, 14], who: 'mate', ways: ['missing-square/play-for-it', 'monday-colours/badges', 'm04-last-square/flick', 'm04-last-square/audit', 'kit-albums']},
   bar: {act: SWAP_WALL, v: 'cafe', ages: [18, 60], who: 'mate', ways: ['f14-evening', 'm13-one-chair', 'f20-picture', 'fen-side-a']},
   // the stall outside the ground pays the road, and Rafi's till is a trust (acts3d/stall.ts)
   cup: {act: STALL_SHIFT, v: 'cup', ages: [13, 60], who: 'mate', ways: ['first-away/pack-the-bag', 'hta-cup-stall/hand-it-over', 'hta-cup-stall/close-it', 'the-bucket/the-bucket', 'the-bucket/the-meeting', 'travel-last-rider/the-fund']},
