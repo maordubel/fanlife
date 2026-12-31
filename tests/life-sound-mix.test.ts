@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {readFileSync, readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {direct, pick, GREEK_TRACKS, MUSIC_TRACKS, MUSIC_UNUSED, MUSIC_BUS, type MusicIn, type MusicPlace, type MusicMood, type MusicMoment} from '@/lib/life/hood/music'
-import {DUCK, mix, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
+import {CEILING, DUCK, held, KNEE, lastStop, lastStopCurve, loudest, mix, TOP, VOICE_LEVEL, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
 import {audible, FLOORS, floorOf, greenAt, recordedOf, recordingsWanted, roomKind, ROOM_TONE, soundScene, type RoomKind} from '@/lib/life/hood/soundScene'
 import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
 
@@ -77,6 +77,37 @@ describe('LIFE mix: buses and ducking', () => {
     expect(mix({on: true, voice: false, cinema: false, quiet: true}).master).toBeLessThan(1)
     expect(rampFor(1, 0.3)).toBe(RAMP.attack); expect(rampFor(0.3, 1)).toBe(RAMP.release)
     for (const t of Object.values(RAMP)) expect(t).toBeGreaterThan(0.03) // never a jump: no click
+  })
+})
+
+describe('LIFE sound: all of it can be silenced, and nothing startles (owner, 31.12.2026)', () => {
+  const src = (p: string) => readFileSync(join(process.cwd(), p), 'utf8')
+  it('the mute reaches what already sounds: the settings switch the whole sound off at once, voices too', () => {
+    const host = src('components/clubs/life/hood/HoodHost.tsx')
+    expect(host).toMatch(/useEffect\(\(\) => \{ soundRef\.current\?\.set\(settings\.sound\); if \(!settings\.sound\) hushVoices\(\) \}, \[settings\.sound\]\)/)
+    expect(src('components/clubs/life/hood/Screens.tsx')).toContain('data-life="hood-set-mute"')
+    expect(src('components/clubs/life/soundPrime.ts')).toMatch(/readSettings\(browserStore\(\)\)\.sound\) return/)
+  })
+  it('one way out: no sound of the game has an output of its own, and the last thing before the speaker is the stop', () => {
+    const walk = (d: string): string[] => readdirSync(join(process.cwd(), d), {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : /\.tsx?$/.test(e.name) ? [join(d, e.name)] : [])
+    const makers = ['components/clubs/life', 'lib/life/hood', 'lib/life/rush-render', 'lib/life/rush'].flatMap(walk).filter(f => /AudioContext\b/.test(src(f)))
+    expect(makers).toEqual(['components/clubs/life/sound.ts'])
+    const outs = src(makers[0]!).split('\n').filter(l => l.includes('connect(c.destination)'))
+    // (the second is iOS's one silent sample)
+    expect(outs).toHaveLength(2); expect(outs[0]).toContain('this.master.connect(last).connect(c.destination)'); expect(outs[1]).toContain('createBuffer(1, 1,')
+  })
+  it('the stop is straight where the game plays and never passes its top, whatever sounds together', () => {
+    for (const x of [0, 0.1, -0.3, KNEE]) expect(lastStop(x)).toBe(x)
+    for (const x of [0.6, 0.9, 1, 4, 40]) { expect(lastStop(x)).toBeLessThanOrEqual(TOP); expect(lastStop(-x)).toBeCloseTo(-lastStop(x)) }
+    const c = lastStopCurve(); expect(Math.max(...c)).toBeLessThanOrEqual(TOP); for (let i = 1; i < c.length; i++) expect(c[i]!).toBeGreaterThanOrEqual(c[i - 1]!)
+  })
+  it('a recording is measured at its loudest and held under its ceiling; a quiet one is left as asked', () => {
+    const rate = 1000, d = new Float32Array(1000); for (let i = 400; i < 500; i++) d[i] = i % 2 ? 0.8 : -0.8
+    expect(loudest(d, rate)).toBeCloseTo(0.8, 1)
+    expect(held(0.5, 0.8, CEILING.cue) * 0.8).toBeCloseTo(CEILING.cue); expect(held(0.1, 0.05, CEILING.cue)).toBe(0.1); expect(held(0.4, 0, CEILING.cue)).toBe(0.4)
+    // the words are over everything, and the ground's great moments over a door or a phone
+    const voice = VOICE_LEVEL * Math.pow(10, -16.4 / 20)
+    expect(CEILING.crowd).toBeLessThan(voice * 1.02); expect(CEILING.cue).toBeLessThan(CEILING.crowd); expect(CEILING.bed).toBeLessThan(CEILING.cue)
   })
 })
 

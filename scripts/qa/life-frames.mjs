@@ -152,6 +152,10 @@ try {
       if (f.free !== false && !f.play && !f.talk) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       // a film that opened by itself (an arrival) is on his face, not on the place: let it end, then film
       for (let k = 0, on = 0; live && k < 90 && on < 2; k++) { on = await ev(() => window.__hoodShell?.screen === 'playing') ? on + 1 : 0; if (on < 2) { if (!on) { await page.keyboard.press('Escape'); await ev(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /skip|continue|got it|resume|later|close/i.test(b.textContent || ''))?.click()) } await sleep(on ? 2500 : 1200) } }
+      // the software renderer is seconds behind: until everything that is owed has arrived and the lens stands by him, the canvas still
+      // holds the picture from before he was set down (31.12.2026: six of eleven were of the front door). Then one picture is thrown away
+      const settled = () => ev(() => { const g = window.__hoodGl?.(), s = window.__hood.sim; return !!g && !g.warming && !['laying', 'shapes'].includes(g.phase) && Math.hypot(g.lens.x - s.x, g.lens.z - s.z) < 9 })
+      if (live) { for (let k = 0, calm = 0; k < 120 && calm < 3; k++) { calm = await settled() ? calm + 1 : 0; await sleep(2000) } await stand(); await sleep(4000); await page.screenshot({timeout: 300000}); await sleep(3000) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }

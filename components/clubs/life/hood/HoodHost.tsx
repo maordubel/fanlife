@@ -351,6 +351,7 @@ import {boardsFor} from '@/lib/life/hood/boards'
 import {DOOR_SCARF, MUM_LINE, doorScarfThere, tuneAt, tunePress, tuneStart, tuneZone, tunedFlag, type Tune} from '@/lib/life/hood/tune'
 import {nextMissions} from '@/lib/life/hood/story'
 import {LifeSound} from '../sound'
+import {voiceStop as hushVoices} from '../voicePipe'
 import {takeSound} from '../soundPrime'
 import css from './hood.module.css'
 import {InstallButton, type InstallLabels} from '@/components/pwa/Install'
@@ -699,8 +700,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   soundOn.current = settings.sound; voicesOnRef.current = settings.voices !== false; musicVol.current = settings.music; capOn.current = settings.captions !== false; bindsRef.current = settings.keys ?? {}
   useEffect(() => {
     // synthesised cues only (sound.ts); browsers refuse audio nobody asked for, so the first gesture wakes it
-    { const s = takeSound(); if (s) { if (soundOn.current) { soundRef.current = s; s.musicVolume(musicVol.current) } else s.close() } }
-    const wake = () => { if (!soundOn.current) return; if (!soundRef.current) { soundRef.current = new LifeSound(); soundRef.current.musicVolume(musicVol.current) } soundRef.current.wake() }
+    { const s = takeSound(); if (s) { if (soundOn.current) { soundRef.current = s; s.set(true); s.musicVolume(musicVol.current) } else s.close() } }
+    const wake = () => { if (!soundOn.current) return; if (!soundRef.current) { soundRef.current = new LifeSound(); soundRef.current.set(true); soundRef.current.musicVolume(musicVol.current) } soundRef.current.wake() }
     window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true})
     // the one door for every other sound in the game (sfx.ts): the story's stamps, popups and indicators call it by name
     setSfxSink(name => { if (soundOn.current) soundRef.current?.play(name) })
@@ -708,6 +709,8 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
   }, [])
   // (heard as he presses it: the game rests behind the settings, and nothing else would tell the score until he is back)
   useEffect(() => { soundRef.current?.musicVolume(settings.music) }, [settings.music])
+  // the mute is the whole game's, at once: what already sounds stops too (31.12.2026: only new sounds obeyed it, and the street and the score played on)
+  useEffect(() => { soundRef.current?.set(settings.sound); if (!settings.sound) hushVoices() }, [settings.sound])
   // a device whose GPU could not build the full street drops to the light one for this visit (on a new canvas: never the card)
   const [gpuDown, setGpuDown] = useState(false)
   const builtOnce = useRef(false), [rebuilding, setRebuilding] = useState(false)

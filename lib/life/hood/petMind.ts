@@ -137,12 +137,53 @@ export function petsStep(s: Pets, p: HomePlan, hero: HeroAt | null, dt: number):
 }
 
 const turn = (a: number, b: number, k: number) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * Math.min(1, k)
-/** one step on the floor: round the furniture along whichever axis is open, else he waits a moment and finds his way */
+/* his way through the house: the floor in small squares, spread out from where he is going, so a table with its chairs round it
+ * is walked round and never a dead end (31.12.2026: when the chairs became solid he stood behind one and never came to the door) */
+const SQ = 0.15
+type Floor = {x0: number; z0: number; w: number; h: number; ok: Uint8Array; ways: Map<number, Int16Array>}
+const floors = new WeakMap<HomePlan, Floor>()
+function floorOf(p: HomePlan): Floor {
+  const had = floors.get(p); if (had) return had
+  const r = Object.values(p.rooms), x0 = Math.min(...r.map(q => q.x0)), z0 = Math.min(...r.map(q => q.z0))
+  const w = Math.ceil((Math.max(...r.map(q => q.x1)) - x0) / SQ), h = Math.ceil((Math.max(...r.map(q => q.z1)) - z0) / SQ), ok = new Uint8Array(w * h)
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) ok[j * w + i] = free(p, {x: x0 + (i + 0.5) * SQ, z: z0 + (j + 0.5) * SQ}) ? 1 : 0
+  const f: Floor = {x0, z0, w, h, ok, ways: new Map()}; floors.set(p, f); return f
+}
+/** the open square nearest a point */
+function squareAt(f: Floor, q: V): number {
+  const ci = Math.floor((q.x - f.x0) / SQ), cj = Math.floor((q.z - f.z0) / SQ); let best = -1, bd = Infinity
+  for (let j = Math.max(0, cj - 4); j <= Math.min(f.h - 1, cj + 4); j++) for (let i = Math.max(0, ci - 4); i <= Math.min(f.w - 1, ci + 4); i++) { const d = (i - ci) ** 2 + (j - cj) ** 2; if (f.ok[j * f.w + i] && d < bd) { bd = d; best = j * f.w + i } }
+  return best
+}
+function wayTo(f: Floor, to: number): Int16Array {
+  const had = f.ways.get(to); if (had) return had
+  const d = new Int16Array(f.w * f.h).fill(-1), q = [to]; d[to] = 0
+  for (let n = 0; n < q.length; n++) { const c = q[n]!, i = c % f.w; for (const k of [i > 0 ? c - 1 : -1, i < f.w - 1 ? c + 1 : -1, c - f.w, c + f.w]) if (k >= 0 && k < d.length && f.ok[k] && d[k]! < 0) { d[k] = d[c]! + 1; q.push(k) } }
+  if (f.ways.size > 5) f.ways.clear()
+  f.ways.set(to, d); return d
+}
+const clear = (p: HomePlan, a: V, b: V) => { const n = Math.ceil(far(a, b) / 0.08); for (let i = 1; i <= n; i++) if (!free(p, {x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n})) return false; return true }
+/** where he heads now: the place itself when nothing stands between, else the furthest corner of his way that he can see */
+function toward(p: HomePlan, s: V, goal: V): V {
+  if (clear(p, s, goal)) return goal
+  const f = floorOf(p), from = squareAt(f, s), to = squareAt(f, goal); if (from < 0 || to < 0) return goal
+  const d = wayTo(f, to); if (d[from]! <= 0) return goal
+  let c = from, out: V | null = null
+  while (d[c]! > 0) {
+    const i = c % f.w, near = [i > 0 ? c - 1 : -1, i < f.w - 1 ? c + 1 : -1, c - f.w, c + f.w]; let n = -1
+    for (const k of near) if (k >= 0 && k < d.length && d[k]! === d[c]! - 1 && (n < 0 || Math.abs(k - c) !== 1)) n = k
+    if (n < 0) break
+    c = n; const q = {x: f.x0 + (c % f.w + 0.5) * SQ, z: f.z0 + (Math.floor(c / f.w) + 0.5) * SQ}
+    if (clear(p, s, q)) out = q; else if (out) break
+  }
+  return out ?? {x: f.x0 + (from % f.w + 0.5) * SQ, z: f.z0 + (Math.floor(from / f.w) + 0.5) * SQ}
+}
+/** one step on the floor, round the furniture; along whichever axis is open when he is brushed against it */
 function walk(s: V & {face: number}, p: HomePlan, goal: V | null, stop: number, pace: number, dt: number): {at: V & {face: number}; v: number; there: boolean} {
   if (!goal) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
-  const dx = goal.x - s.x, dz = goal.z - s.z, dist = Math.hypot(dx, dz)
+  const dist = far(s, goal)
   if (dist <= stop + 0.03) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
-  const v = Math.min(pace, 0.35 + dist * 1.8), step = Math.min(dist - stop, v * dt), nx = s.x + dx / dist * step, nz = s.z + dz / dist * step
+  const via = toward(p, s, goal), dx = via.x - s.x, dz = via.z - s.z, leg = Math.max(1e-4, Math.hypot(dx, dz)), v = Math.min(pace, 0.35 + dist * 1.8), step = Math.min(via === goal ? dist - stop : leg, v * dt), nx = s.x + dx / leg * step, nz = s.z + dz / leg * step
   const at = free(p, {x: nx, z: nz}) ? {x: nx, z: nz} : free(p, {x: s.x + Math.sign(dx) * step, z: s.z}) && Math.abs(dx) > 0.05 ? {x: s.x + Math.sign(dx) * step, z: s.z} : free(p, {x: s.x, z: s.z + Math.sign(dz) * step}) && Math.abs(dz) > 0.05 ? {x: s.x, z: s.z + Math.sign(dz) * step} : {x: s.x, z: s.z}
   const real = Math.hypot(at.x - s.x, at.z - s.z) / Math.max(dt, 1e-4)
   return {at: {...at, face: turn(s.face, real > 0.02 ? Math.atan2(at.x - s.x, at.z - s.z) : Math.atan2(dx, dz), dt * 8)}, v: real, there: false}

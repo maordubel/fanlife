@@ -9,7 +9,7 @@
  * sleeps, and on iOS any later tap wakes a context the system suspended (a call, the lock screen).
  */
 import {left, musicGain, resumeAt, type MusicMemory, type MusicTrack} from '@/lib/life/hood/music'
-import {mix, rampFor, RAMP, type Bus} from '@/lib/life/hood/soundMix'
+import {CEILING, held, lastStopCurve, loudest, mix, rampFor, RAMP, type Bus} from '@/lib/life/hood/soundMix'
 import {setVoiceOut, voiceStop as voiceStopAll, type VoiceOut} from './voicePipe'
 import {audible, recordedOf} from '@/lib/life/hood/soundScene'
 
@@ -40,7 +40,7 @@ export class LifeSound implements VoiceOut {
   private voiceOn = false
   private cinemaOn = false
   private graph(c: AudioContext) {
-    if (!this.master) { this.master = c.createGain(); this.master.gain.value = this.on ? 1 : 0.0001; this.master.connect(c.destination); this.gains.master = this.on ? 1 : 0 }
+    if (!this.master) { this.master = c.createGain(); this.master.gain.value = this.on ? 1 : 0.0001; const last = c.createWaveShaper(); last.curve = lastStopCurve(); this.master.connect(last).connect(c.destination); this.gains.master = this.on ? 1 : 0 }
     for (const b of ['music', 'amb', 'sfx', 'voice'] as const) if (!this.buses[b]) { const g = c.createGain(); g.gain.value = 1; g.connect(this.master); this.buses[b] = g }
   }
   private busOf(c: AudioContext, b: Bus): AudioNode { this.graph(c); return this.buses[b]! }
@@ -71,8 +71,8 @@ export class LifeSound implements VoiceOut {
     const c = this.ctx
     if (!c) return
     if (on) { this.offAt = 0; void c.resume().then(() => this.applyMix(), () => this.applyMix()); return }
-    // off: the master fades (no click), then the score's elements pause and the context sleeps
-    this.applyMix()
+    // off is everything: the voice stops in its word, the master fades (no click), then the score's elements pause and the context sleeps
+    voiceStopAll(); this.applyMix()
     const at = this.offAt = performance.now()
     window.setTimeout(() => { if (this.offAt !== at || this.on) return; voiceStopAll(); this.decks.forEach(d => d.el.pause()); void this.ctx?.suspend() }, RAMP.off * 4000)
   }
@@ -148,7 +148,7 @@ export class LifeSound implements VoiceOut {
     o.frequency.setValueAtTime(freq, t)
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + len)
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(gain, t + 0.012)
+    g.gain.exponentialRampToValueAtTime(Math.min(gain, CEILING.tone), t + 0.012)
     g.gain.exponentialRampToValueAtTime(0.0001, t + len)
     o.connect(g).connect(this.bus(c))
     o.start(t)
@@ -166,7 +166,7 @@ export class LifeSound implements VoiceOut {
     f.frequency.setValueAtTime(from, t)
     f.frequency.exponentialRampToValueAtTime(to, t + len)
     g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.25, len / 3))
+    g.gain.exponentialRampToValueAtTime(Math.min(gain, CEILING.hiss), t + Math.min(0.25, len / 3))
     g.gain.exponentialRampToValueAtTime(0.0001, t + len)
     s.connect(f).connect(g).connect(this.bus(c))
     s.start(t)
@@ -175,6 +175,8 @@ export class LifeSound implements VoiceOut {
 
   /** Real recordings (public/life/sfx) lead; the synthesised cue below is the fallback while one loads, or if it never does. */
   private bufs = new Map<string, AudioBuffer | null>()
+  /** how loud each recording is at its loudest, measured when it arrives (soundMix.ts → loudest) */
+  private loud = new Map<string, number>()
   private surface = 'asphalt'
   /** the owner's own recordings (sfx manifest); empty until it arrives */
   private recorded: ReadonlySet<string> = new Set()
@@ -187,7 +189,7 @@ export class LifeSound implements VoiceOut {
     this.bufs.set(name, null)
     const c = this.ctx
     if (c && typeof fetch === 'function') {
-      fetch(`/life/sfx/${name}.${this.ext()}`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('sfx')))).then(b => c.decodeAudioData(b)).then(buf => { this.bufs.set(name, buf) }).catch(() => { /* synth stays */ })
+      fetch(`/life/sfx/${name}.${this.ext()}`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('sfx')))).then(b => c.decodeAudioData(b)).then(buf => { this.loud.set(name, loudest(buf.getChannelData(0), buf.sampleRate)); this.bufs.set(name, buf) }).catch(() => { /* synth stays */ })
     }
     return null
   }
@@ -195,7 +197,10 @@ export class LifeSound implements VoiceOut {
     const c = this.ctx, b = this.load(name)
     if (!c || !this.on || !b) return false
     const s = c.createBufferSource(), g = c.createGain()
-    s.buffer = b; s.playbackRate.value = rate; g.gain.value = gain
+    s.buffer = b; s.playbackRate.value = rate; 
+    const crowd = /^c(rowd|hant)-/.test(name), at = c.currentTime + delay
+    // (a crowd rises, it is never switched on: three tenths of a second to its level)
+    g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(held(gain, this.loud.get(name) ?? 0, crowd ? CEILING.crowd : CEILING.cue), at + (crowd ? 0.3 : 0.004))
     s.connect(g).connect(this.bus(c))
     s.start(c.currentTime + delay)
     return true
@@ -290,6 +295,7 @@ export class LifeSound implements VoiceOut {
     const c = this.ctx
     this.ambWant = name
     if (!c || !this.on) return
+    if (name) level = held(level, this.loud.get(name) ?? 0, CEILING.bed)
     if (this.amb && this.amb.name === name) { this.amb.gain.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 0.8); return }
     if (this.amb) {
       const old = this.amb; this.amb = null
@@ -317,6 +323,7 @@ export class LifeSound implements VoiceOut {
     const c = this.ctx
     this.loopWant.set(id, name)
     if (!c || !this.on) return
+    if (name) level = held(level, this.loud.get(name) ?? 0, /^c(rowd|hant)-/.test(name) ? CEILING.crowd : CEILING.bed)
     const cur = this.loops.get(id)
     if (cur && cur.name === name) { cur.gain.gain.setTargetAtTime(Math.max(0.0001, level), c.currentTime, 0.6); return }
     if (cur) {
