@@ -68,8 +68,9 @@ import {programGate} from './look/programs'
 import {BODIES, BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
 import {coldKeeper, mayWait, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
-import {canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
+import {bothSidesAtOnce, canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
 import {deskCard, noteSlowCard} from './look/card'
+import {cardTime} from './look/cardTime'
 import {LOADING, noteFall, quietFor, readRoom, RISE_MS, shelf} from './look/calm'
 import {deskCityLadder, gpuHurt, phoneCityLadder, sharpGovernor} from './look/sharp'
 import {eraGrade} from '@/lib/life/hood/era'
@@ -302,7 +303,7 @@ export type Stage = {
   dispose(): void
 }
 export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
-export type StageStats = {/** how often the picture stood still for something new since it opened, ms in all, the longest */ stood?: {n: number; ms: number; worst: number}; /** pictures that came more than a third of a second late while he played, the worst, and how many programs were built with it */ late?: {n: number; worst: number; at: string}; /** where the loading is */ phase?: string; /** pictures and shapes on the card that are followed, and pictures put down (look/cold.ts) */ cold?: {held: number; cold: number; ms: number}; /** megabytes of pictures on the card, what the place asks for, how much it was asked to give up (0: nothing), and the large copies the page holds (look/stream.ts) */ card?: {mb: number; want: number; less: number; owed: number; store: number}; /** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
+export type StageStats = {/** how often the picture stood still for something new since it opened, ms in all, the longest */ stood?: {n: number; ms: number; worst: number}; /** pictures that came more than a third of a second late while he played, the worst, and how many programs were built with it */ late?: {n: number; worst: number; at: string}; /** where the loading is */ phase?: string; /** pictures and shapes on the card that are followed, and pictures put down (look/cold.ts) */ cold?: {held: number; cold: number; ms: number}; /** megabytes of pictures on the card, what the place asks for, how much it was asked to give up (0: nothing), and the large copies the page holds (look/stream.ts) */ card?: {mb: number; want: number; less: number; owed: number; store: number}; /** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** ms from one picture to the next, the long ones too, and how long the card itself works on one (look/cardTime.ts; null: the browser does not say) */ pace?: number; cardMs?: number | null; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
 const std = (color: THREE.ColorRepresentation, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...o})
@@ -1711,7 +1712,8 @@ export function createStage(o: {/** the whole street is too much for this comput
   }
   let fxTier = 0, shadowTick = 0, /** when the effects last changed, and how long they stay off before they are tried again (frames) */ fxAt = -900, fxRest = 200
   /** what a frame costs the processor before it is drawn, and what handing it to the card costs (the owner's report says which) */
-  let cpuMs = 0, drawMs = 0, updAt = 0
+  let cpuMs = 0, drawMs = 0, updAt = 0, /** ms from one picture to the next as they came, the long ones too (the governor's own leaves those out) */ paceMs = 0, paceAt = 0
+  const onCardTime = cardTime(renderer.getContext() as WebGL2RenderingContext)
   const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
@@ -3456,8 +3458,8 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (aloneFig) { const f = aloneFig; aloneFig = null; f.traverse(stepOut); if (troupe) for (const r of troupe.roots()) if (r.parent === f) r.traverse(stepOut) }
     // between a film and the talk after it there is a frame that belongs to neither: the lens stood in the wall of the house, and Dad was gone from the room. The last picture stays until the next one is ready (seam.ts)
     if (seam.keep({film: !!view.film || !!view.arena, talk: !!vt, face: !!talkFace, dt: dtReal})) { /* the glass keeps what it shows */ } else {
-      if (picCap && warmOn && !warming && !resting) lastLook()
-      { const a = performance.now(); composer.render(); const b = performance.now(); drawMs += (b - a - drawMs) * 0.05; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
+      onCardTime.begin(); if (picCap && warmOn && !warming && !resting) lastLook()
+      { const a = performance.now(); composer.render(); const b = performance.now(); onCardTime.end(); drawMs += (b - a - drawMs) * 0.05; if (paceAt && b - paceAt < 20_000 && !document.hidden) paceMs += (b - paceAt - paceMs) * (paceMs ? 0.05 : 1); paceAt = b; if (updAt) cpuMs += (a - updAt - cpuMs) * 0.05 }
     }
     stepBack()
     if (quiet) { const at = performance.now(), gap = Math.round(at - late.last), n = renderer.info.programs?.length ?? 0; if (late.last && gap > 350 && gap < 20_000 && !document.hidden) { late.n++; if (gap > late.worst) { late.worst = gap; late.at = `${Math.round(cam.position.x)},${Math.round(cam.position.z)} draw ${Math.round(drawMs)} programs +${n - lateProgs}` } } late.last = at; lateProgs = n } else late.last = 0
@@ -3923,6 +3925,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const compileSafe = (obj: THREE.Object3D, c: THREE.Camera, target?: THREE.Scene, capMs = 6000): Promise<void> => {
     let mats: Set<THREE.Material>
     if (smooth) plainCutouts(obj, covered)
+    obj.traverse(o => { for (const m of ([] as THREE.Material[]).concat((o as THREE.Mesh).material ?? [])) bothSidesAtOnce(m) })
     // compiled against the composer's own target: the frame draws through RenderPass into it (no tone mapping, linear),
     // so a compile against the screen (ACES, sRGB) keys a different program and the frame would build its own after all
     const prevTarget = renderer.getRenderTarget()
@@ -4132,7 +4135,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     return {n, skinned: sk, looks: looks.size, idles, feet}
   }
-  const stats = (): StageStats => ({stood: {...stops}, late: {n: late.n, worst: late.worst, at: late.at}, phase, failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, cold: cold?.count(), card: (c => ({...c, mb: c.mb + opening.mb()}))(stream.stats()), dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, smooth, held: {hurt: gpuHurt(), can: canSm, top: sharp ? sharp.max : dprMax}, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
+  const stats = (): StageStats => ({stood: {...stops}, late: {n: late.n, worst: late.worst, at: late.at}, phase, failed: failed.slice(), lateWarm, warming: warmBusy, programs: (renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}).programs?.length ?? 0, calls: lastCalls, triangles: lastTris, ms: Math.round(govMs * 10) / 10, fps: Math.round(1000 / Math.max(1, govMs)), scale: sharp ? SCALES[gov]! * dprMax : SCALES[gov]!, mirror: mirrorN, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, cold: cold?.count(), card: (c => ({...c, mb: c.mb + opening.mb()}))(stream.stats()), dry: !!day?.dry, wet: day ? Math.round(day.light.wet * 100) / 100 : undefined, cpu: Math.round(cpuMs * 10) / 10, draw: Math.round(drawMs * 10) / 10, pace: Math.round(paceMs), cardMs: onCardTime.ms(), smooth, held: {hurt: gpuHurt(), can: canSm, top: sharp ? sharp.max : dprMax}, lens: {x: +cam.position.x.toFixed(2), y: +cam.position.y.toFixed(2), z: +cam.position.z.toFixed(2), near: +cam.near.toFixed(2), fov: +cam.fov.toFixed(1), arm: +armK.toFixed(2)}})
   /** the match the ground watches, this frame: how near a goal the ball is, for the stand's sound (HoodHost) */
   let crowdNow: {danger: number; since: number | null; phase: string} | null = null
   const pickAt = (nx: number, ny: number) => {

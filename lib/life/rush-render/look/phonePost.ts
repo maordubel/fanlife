@@ -73,3 +73,8 @@ export function plainCutouts(root: THREE.Object3D, done: WeakSet<object>): void 
     }
   })
 }
+
+/** Something see-through with two sides is drawn twice by three, its back and then its front, and both times the whole program is
+ *  looked up anew, in every picture (31.12.2026: a balcony's leaves, the shoes, the light on a wall; five programs more). Leaves,
+ *  cloth and light on a wall look the same drawn once */
+export function bothSidesAtOnce(m: THREE.Material): void { if (m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass) m.forceSinglePass = true }

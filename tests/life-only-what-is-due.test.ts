@@ -6,6 +6,8 @@ import {PROGRAMS, programGate} from '@/lib/life/rush-render/look/programs'
 import {WAKE, wakeOf} from '@/lib/life/rush-render/look/props'
 import {frontPieces} from '@/lib/life/rush-render/look/cityFronts'
 import {castSpots} from '@/lib/life/hood/castPlace'
+import {cardTime, EVERY} from '@/lib/life/rush-render/look/cardTime'
+import {bothSidesAtOnce} from '@/lib/life/rush-render/look/phonePost'
 import {half, packShapes, whole} from '@/lib/life/rush-render/look/morphCard'
 
 /** rule life-only-what-is-due (owner, 30.12.2026: "one solution, strong and stable"; "characters load only when they are due") */
@@ -113,5 +115,20 @@ describe('LIFE · where the people of a town stand is found by looking at what i
     const near = at([table]), all = at([table, ...seen])
     expect(all).toEqual(near); expect(near.some(s => s.work)).toBe(true)
     expect(read / far.length).toBeLessThan(400) // (it was thousands for each)
+  })
+})
+
+describe('LIFE · a report says who was slow', () => {
+  const gl = (over: Record<string, unknown> = {}) => ({QUERY_RESULT_AVAILABLE: 1, QUERY_RESULT: 2, getExtension: () => ({}), isContextLost: () => false, getParameter: () => false, createQuery: vi.fn(() => ({})), beginQuery: vi.fn(), endQuery: vi.fn(), deleteQuery: vi.fn(), getQueryParameter: (_: unknown, k: number) => (k === 1 ? true : 180e6), ...over}) as unknown as WebGL2RenderingContext
+  it('one picture in thirty is timed on the card, never two at once', () => {
+    const g = gl(), t = cardTime(g); for (let i = 0; i <= EVERY; i++) { t.begin(); t.end() }
+    expect(g.createQuery).toHaveBeenCalledTimes(2); expect(t.ms()).toBe(180)
+    const w = gl({getQueryParameter: () => false}), late = cardTime(w); for (let i = 0; i < EVERY * 5; i++) { late.begin(); late.end() }
+    expect(w.createQuery).toHaveBeenCalledTimes(1); expect(late.ms()).toBeNull()
+  })
+  it('a browser that does not say is not asked', () => { const g = gl({getExtension: () => null}), t = cardTime(g); t.begin(); t.end(); expect(g.createQuery).not.toHaveBeenCalled(); expect(t.ms()).toBeNull() })
+  it('what is see-through and has two sides is drawn once', () => {
+    const leaf = new THREE.MeshStandardMaterial({transparent: true, side: THREE.DoubleSide}), wall = new THREE.MeshStandardMaterial({side: THREE.DoubleSide}); bothSidesAtOnce(leaf); bothSidesAtOnce(wall)
+    expect(leaf.forceSinglePass).toBe(true); expect(wall.forceSinglePass).toBe(false)
   })
 })
