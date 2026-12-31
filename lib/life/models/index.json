@@ -3182,8 +3182,18 @@
   {
    "id": "oaka/inside-seats",
    "kind": "ground",
-   "tags": [],
-   "from": null,
+   "tags": [
+    "stadium",
+    "stand",
+    "seats",
+    "roof",
+    "arch",
+    "track",
+    "pitch",
+    "matchday",
+    "away"
+   ],
+   "from": 2004,
    "to": null,
    "town": null,
    "club": null,
@@ -3209,9 +3219,18 @@
   {
    "id": "oaka/inside-terrace",
    "kind": "ground",
-   "tags": [],
-   "from": null,
-   "to": null,
+   "tags": [
+    "stadium",
+    "stand",
+    "terrace",
+    "track",
+    "concrete",
+    "pitch",
+    "matchday",
+    "away"
+   ],
+   "from": 1982,
+   "to": 2002,
    "town": null,
    "club": null,
    "file": "/life/oaka/inside-terrace.glb",
@@ -3236,8 +3255,15 @@
   {
    "id": "oaka/outside-seats",
    "kind": "ground",
-   "tags": [],
-   "from": null,
+   "tags": [
+    "stadium",
+    "outside",
+    "plaza",
+    "roof",
+    "arch",
+    "glass"
+   ],
+   "from": 2004,
    "to": null,
    "town": null,
    "club": null,
@@ -3260,9 +3286,15 @@
   {
    "id": "oaka/outside-terrace",
    "kind": "ground",
-   "tags": [],
-   "from": null,
-   "to": null,
+   "tags": [
+    "stadium",
+    "outside",
+    "plaza",
+    "concrete",
+    "mast"
+   ],
+   "from": 1982,
+   "to": 2002,
    "town": null,
    "club": null,
    "file": "/life/oaka/outside-terrace.glb",
