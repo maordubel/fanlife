@@ -15,7 +15,7 @@ const CLUBS: Readonly<Record<string, QuarterId>> = {'aek-athens': 'nea-filadelfe
 type V = {x: number; z: number}
 const wall = (p: readonly V[], q: V) => nearestOn([...p, p[0]!], q).d
 
-const paved = (id: number, p: V[], walk: number): District['streets'][number] => ({id, name: null, cls: 'pedestrian', kind: 'lane', road: 0, walk, oneway: false, p})
+const paved = (id: number, p: V[], walk: number): District['streets'][number] => ({id, name: null, cls: 'pedestrian', kind: 'street', road: 0, walk, oneway: false, p})
 /** the short footpaths, stairs and crossings his way takes between two streets, which the quarter's file leaves out (the map has them: the walk was found on it) */
 function links(d: District, route: readonly V[]): District['streets'] {
   const on = (q: V) => d.streets.some(k => nearestOn(k.p, q).d < 1.2), out: V[][] = []; let run: V[] = []
