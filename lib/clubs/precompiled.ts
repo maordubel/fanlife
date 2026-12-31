@@ -75,3 +75,17 @@ export function readPackedWave(id: string): string | null {
     return null
   }
 }
+
+/** Which gates every club can play, as the build worked it out (lib/home/club-gates.ts), with what the answer depends on. */
+export type BuiltGates = {revision: number; desk: Record<string, string>; gates: Record<string, Record<string, {state: string; playable: boolean}> | null>}
+export const BUILT_GATES = 'club-gates.json.gz'
+export async function readBuiltGates(): Promise<BuiltGates | null> {
+  if (!precompiledEnabled()) return null
+  try {
+    const m = await readManifest()
+    const r = JSON.parse((await unzip(await readFile(path.join(COMPILED_DIR, BUILT_GATES)))).toString('utf8')) as BuiltGates & {stamp?: string}
+    return m && r.stamp === m.stamp && r.gates && r.desk ? r : null
+  } catch {
+    return null
+  }
+}
