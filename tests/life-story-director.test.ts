@@ -5,6 +5,7 @@
  * every branch converges and every life reaches the Box, the week walks to matchday, every word a mission prints
  * exists, the words carry no date, score or club, and a mission becomes the hood's own job shape.
  */
+import {dayGoesOn, FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {isCore, isOfAYear} from '@/lib/life/hood/story/order'
 import {leadOf, prepId} from '@/lib/life/hood/story/heist'
 import {describe, expect, it} from 'vitest'
@@ -50,11 +51,11 @@ function liveCore(s: StoryState): StoryState {
   for (let g = 0; g < 40; g++) { const o = nextMissions(s).find(x => isCore(x.mission.id) || isOfAYear(x.mission.id) && x.mission.age === s.age && (ahead(s)[0]?.age ?? 0) > s.age); if (!o) return s; s = resolve(accept(s, o.mission.id, o.approaches[0]!.id)).state }
   return s
 }
-/** a new life past its first morning (the radio and the wall), on the matchday of the first match */
+/** a new life past its first day and the wall (the first day is one story: first-day.ts) */
 function opened(): StoryState {
-  let s = liveCore(newLife())
-  while (waits(s) > 0) s = endDay(s).state
-  return s
+  let s = newLife()
+  for (const id of FIRST_DAY) s = resolve(accept(s, id, nextMissions(s)[0]!.approaches[0]!.id)).state
+  return resolve(accept(s, 'open-wall', nextMissions(s).find(o => o.mission.id === 'open-wall')!.approaches[0]!.id)).state
 }
 
 describe('the story graph', () => {
@@ -106,14 +107,14 @@ describe('the story graph', () => {
 })
 
 describe('a life', () => {
-  it('opens on the first morning (the radio, the wall), then the first match on the radio; a chapter that waits for matchday leaves the week\'s work in front of him', () => {
+  it('opens on the day of a match (one ticket, the errand, the street that empties, the radio), then the wall, then the small things of that year; a chapter that waits for matchday leaves the week\'s work in front of him', () => {
     let s = newLife()
     // order.ts: OPEN.02 comes before anything else; no main chapter until the morning is lived
     expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
-    expect(nextMissions(s).slice(0, 2).map(o => o.mission.id)).toEqual(['open-radio', 'open-wall'])
+    // his first day is one story (first-day.ts): nothing else is in front of him until its evening is lived, and it is one date
+    for (const id of FIRST_DAY) { expect(nextMissions(s).map(o => o.mission.id), id).toEqual([id]); const day = [s.week, s.day]; s = resolve(accept(s, id, nextMissions(s)[0]!.approaches[0]!.id)).state; if (dayGoesOn(id)) expect([s.week, s.day], id).toEqual(day) }
+    expect(nextMissions(s)[0]!.mission.id).toBe('open-wall')
     s = opened()
-    expect(nextMissions(s).filter(o => o.why === 'main').map(o => o.mission.id)).toEqual(['first-noise'])
-    s = resolve(accept(s, 'first-noise', 'kiosk-first'), 'run').state
     // (order.ts, rule 5: the year does not turn before its own small things are lived, in the order they are written)
     expect(s.age).toBe(6); expect(s.keeps).toContain('scarf'); expect(nextMissions(s).filter(o => o.why === 'main')).toEqual([])
     const six = ['half-a-loaf', 'm01-frequency', 'm02-left-foot']
@@ -146,7 +147,7 @@ describe('a life', () => {
   it('forks and converges: either side of the fork closes the other and both lead to the same next chapter', () => {
     const upTo = (pick: string, how: string) => {
       let s = opened()
-      for (const [id, a] of [['first-noise', 'scarf-first'], ['six-short', 'bottles']] as const) s = liveCore(resolve(accept(s, id, a)).state)
+      s = liveCore(s); s = liveCore(resolve(accept(s, 'six-short', 'bottles')).state)
       while (waits(s) > 0) s = endDay(s).state
       const lead = prepId('the-way-in', leadOf('the-way-in'))
       s = resolve(accept(s, lead, nextMissions(s).find(o => o.mission.id === lead)!.approaches[0]!.id)).state
@@ -164,16 +165,21 @@ describe('a life', () => {
   })
 
   it('never lets an accepted mission strand him, and refuses what was not offered', () => {
-    const s = opened()
+    const s = liveCore(opened())
     expect(() => accept(s, 'the-box', 'gather')).toThrow(/STORY_NOT_OFFERED/)
-    expect(() => accept(s, 'first-noise', 'nope')).toThrow(/STORY_APPROACH/)
-    const open = accept(s, 'first-noise', 'next-door')
+    expect(() => accept(s, 'six-short', 'nope')).toThrow(/STORY_APPROACH/)
+    const open = accept(s, 'six-short', 'crates')
     expect(() => accept(open, 'old-photo', 'look')).toThrow(/STORY_OPEN/)
     expect(walkAway(open)).toEqual(s)
     // an answer nobody wrote takes the first choice: the mission still ends
     const out = resolve(open, 'not-a-choice')
-    expect(out.state.open).toBeNull(); expect(out.state.flags['story:met:first-noise']).toBe('run')
-    expect(out.events.some(e => e.k === 'bridge')).toBe(false); expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch']))
+    expect(out.state.open).toBeNull(); expect(out.state.flags['story:met:six-short']).toBe('dad')
+    expect(out.events.map(e => e.k)).toEqual(expect.arrayContaining(['kept', 'aftermath', 'watch']))
+  })
+
+  it('a small chapter in the middle of a year ends without a new year opening', () => {
+    const s = opened(), out = resolve(accept(s, 'half-a-loaf', 'the-yards'), 'not-a-choice')
+    expect(out.state.age).toBe(6); expect(out.events.some(e => e.k === 'bridge')).toBe(false); expect(out.events.map(e => e.k)).toContain('aftermath')
   })
 
   it.each(CORE_CLUB_IDS.map(id => [id]))('%s: twenty seeded random lives always have a mission in front of them and always reach the Box', id => {

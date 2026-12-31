@@ -57,7 +57,7 @@ export function homePlan(door: {x: number; z: number}, walk: number, set = false
     ...(set ? [
       // the living room: the table's four chairs, the armchair behind the table turned to the TV (off his room's doorway: owner, 30.12.2026), the side table in the hall's corner, the bookcase on his room's wall
       t('set-chairs-a', X1 + 2.72, X1 + 4.08, dz - 0.9, dz - 0.6, 0.9), t('set-chairs-b', X1 + 2.72, X1 + 4.08, dz + 0.5, dz + 0.8, 0.9),
-      t('set-armchair', X1 + 2.35, X1 + 3.15, dz + 1.55, dz + 2.35, 0.95), t('set-side-table', X1 + 6.21, X1 + 6.63, dz - 2.9, dz - 2.48, 1.1),
+      t('set-armchair', X1 + 2.35, X1 + 3.15, dz + 1.95, dz + 2.75, 0.95), t('set-side-table', X1 + 6.21, X1 + 6.63, dz - 2.9, dz - 2.48, 1.1),
       t('set-bookcase', X1 + 2.6, X1 + 3.4, dz - 2.9, dz - 2.6, 1.9),
       // the kitchen: the kredenz, the stool and the basket on the long wall
       t('set-kredenz', X1 + 1.58, X1 + 3.02, dz + 6.13, dz + 6.6, 1.8), t('set-k-corner', X1 + 3.38, X1 + 4.3, dz + 6.08, dz + 6.6, 0.45),
@@ -66,7 +66,10 @@ export function homePlan(door: {x: number; z: number}, walk: number, set = false
       // his room: the bookcase, the pouf, the desk chair, the chair with his clothes
       t('set-bookcase-room', xh - 0.32, xh, dz - 4.8, dz - 3.9, 1.5), t('set-pouf', X1 + 2.5, X1 + 3.0, dz - 4.55, dz - 4.05, 0.4),
       t('set-desk-chair', X1 + 0.86, X1 + 1.28, dz - 4.26, dz - 3.84, 0.9), t('set-clothes-chair', X1 + 0.24, X1 + 0.66, dz - 3.51, dz - 3.09, 0.9),
-    ] : []),
+    ] : [
+      // Dad's armchair behind the table, turned to the television, its little table by its arm: it stood in the doorway of the boy's room, and he walked through it (owner, 30.12.2026)
+      t('armchair', X1 + 2.35, X1 + 3.15, dz + 1.95, dz + 2.75, 0.95), t('side-table', X1 + 3.25, X1 + 3.69, dz + 2.23, dz + 2.67, 0.57),
+    ]),
   ]
   return {
     wallX: X0, door, rooms, ceiling: HOME.ceiling, y: HOME.y,

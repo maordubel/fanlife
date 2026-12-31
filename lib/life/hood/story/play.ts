@@ -217,8 +217,8 @@ export const holdAfter = (act: {k: string} | null | undefined, hold: string | nu
  * the approaches (two always open) and "Not now"; more than one offer: a short menu first. Dad also lets him call it a day
  * while the chapter waits for matchday. During a mission its giver can be told to leave it for now. Every talk can be left.
  */
-export function storyTalk(play: StoryPlay, who: PersonId, here: HereNow = () => false): TalkScript {
-  const base = storyTalkPlain(play, who, here)
+export function storyTalk(play: StoryPlay, who: PersonId, here: HereNow = () => false, /** what he has walked over about: said first ("Got a minute?" and a list, from a father who has just crossed the street to him, was a menu with a moustache, 30.12.2026) */ about?: string): TalkScript {
+  const base = storyTalkPlain(play, who, here, about)
   // the table is sat at and the night is ahead: at home, the table person says it in one line, and the table opens (TableCard)
   const night = play.plan ? null : tableOpenFor(play.state, ahead(play.state))
   if (!night || who !== tableWho(missionById(night)?.age ?? play.state.age) || base.nodes[base.start]?.line === 'story.heist.table') return base
@@ -245,7 +245,7 @@ export function reminderKey(s: Pick<StoryState, 'flags' | 'keeps'>, id: string):
   return words <= 2 && ask.startsWith('“') ? remembered(s, offer) : again
 }
 
-function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScript {
+function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow, about?: string): TalkScript {
   const later: TalkNode = {id: 'later', who, line: 'story.talk.later.line', next: null}
   // a big night ahead (heist.ts): the word in the street first, then the kitchen table's three questions
   const hb = play.plan ? null : heistBeat(play.state, ahead(play.state), who)
@@ -285,7 +285,7 @@ function storyTalkPlain(play: StoryPlay, who: PersonId, here: HereNow): TalkScri
   // a shared chapter of the screenplay is a chapter too (story/order.ts): when he has exactly one to give, the talk opens on it
   // (the first morning: one walk, one talk, one yes, never "Got a minute?")
   const cores = mine.filter(o => isCore(o.mission.id))
-  const main = mine.find(o => isMonday(o.mission)) ?? mine.find(o => o.why === 'main') ?? (cores.length === 1 ? cores[0] : undefined)
+  const main = mine.find(o => isMonday(o.mission)) ?? mine.find(o => o.why === 'main') ?? mine.find(o => o.mission.id === about) ?? (cores.length === 1 ? cores[0] : undefined)
   if (main) { const n = nodes[`m:${main.mission.id}`]!; nodes[n.id] = {...n, choices: [...n.choices!.slice(0, -1), {key: 'story.talk.other', to: 'menu'}, LATER]}; return {who, start: n.id, nodes} }
   return {who, start: 'menu', nodes}
 }

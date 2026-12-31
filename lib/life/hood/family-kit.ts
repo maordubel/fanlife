@@ -21,7 +21,7 @@ export type Crowd = readonly [kind: 'man' | 'pal' | 'boy' | 'girl' | 'mix' | 'ki
 export type Act = 'say' | 'quiet' | 'go' | 'run' | 'with' | 'give' | 'take' | 'shoulder' | 'shake' | 'kneel' | 'up' | 'keep' | 'hide' | 'work' | 'write' | 'phone' | 'call' | 'look' | 'laugh' | 'stand' | 'shrug' | 'wave' | 'away' | 'drop' | 'ear' | /** what he has, held to their ear */ 'ear-to' | 'show' | 'point'
 /** an answer: the act, how the other one takes it, and what is in the hand for it when it is not what was there */
 export type Reply = Act | readonly [Act, FilmMood?, FilmThing['id']?]
-export type Row = {/** the one it is about (null: he is alone with it) */ who: string | null; at: Place; does: Doing; /** … and then */ then?: Doing; lens: Lens; /** his face, before and after */ his?: readonly [FilmMood, FilmMood]; /** theirs */ mood?: readonly [FilmMood, FilmMood]; hero?: Doing; /** a thing, and who has it (`x`: it lies between them) */ thing?: readonly [FilmThing['id'], 'h' | 'o' | 'x']; crowd?: Crowd; cue?: string; roar?: number; flood?: boolean; replies: Readonly<Record<string, Reply>>}
+export type Row = {/** the one it is about (null: he is alone with it) */ who: string | null; at: Place; does: Doing; /** … and then */ then?: Doing; lens: Lens; /** his face, before and after */ his?: readonly [FilmMood, FilmMood]; /** theirs */ mood?: readonly [FilmMood, FilmMood]; hero?: Doing; /** a thing, and who has it (`x`: it lies between them) */ thing?: readonly [FilmThing['id'], 'h' | 'o' | 'x']; crowd?: Crowd; cue?: string; roar?: number; flood?: boolean; /** it is held out past him, to this one, who takes it */ past?: string; replies: Readonly<Record<string, Reply>>}
 
 const CLOTH: ReadonlySet<string> = new Set(['scarf', 'flag', 'banner', 'loot', 'shout', 'shout-odd', 'kit'])
 /** how tall each of them is, beside a hero of this height */
@@ -74,8 +74,16 @@ const LANE: readonly (readonly [number, number])[] = [[1.75, -1.05], [2.0, 1.15]
 const nth = (c: Crowd, i: number): string => c[0] === 'kid' || c[0] === 'steward' ? c[0] : c[0] === 'mix' ? [`man:${3 + (((i / 3) | 0) % 3)}`, `girl:${(i / 3) | 0}`, `pal:${(i / 3) | 0}`][i % 3]! : `${c[0]}:${c[0] === 'man' ? (i + 3) % 6 : i}`
 /** as many as he asks for, each somebody else, and none of them the one it is about */
 const kinds = (c: Crowd, but: string | null): string[] => [...new Set(Array.from({length: c[1] + 3}, (_, i) => nth(c, i)))].filter(w => w !== but).slice(0, c[1])
+/** the one it is really for: a step behind the hand that gives it, and in the picture with it */
+const PAST = (g: Geo): V => spot(g, 1.95, -0.75)
+const swung = (K: number): number => ease((K - 0.44) / 0.28)
+function taker(row: Row, g: Geo, K: number): More[] {
+  if (!row.past) return []
+  const who = row.past, p = PAST(g), m = main(row, g, K), h = heightOf(who, g), f = faceTo(p, m.p), t = heldAt('offer', m.p, m.f, heightOf(row.who!, g), K), q = ease((K - 0.7) / 0.2)
+  return [{who, ...p, face: f, pose: {mood: K > 0.6 ? 'surprised' : 'smile', look: K > 0.5 ? t : at3(m.p, 1.6), ...(q > 0 ? {handR: near3(rest(p, f, h, 1), t, q, t), grip: 0.7 * q} : {})}}]
+}
 function people(row: Row, g: Geo, K: number, sec: number): More[] {
-  const c = row.crowd; if (!c) return []
+  const c = row.crowd; if (!c) return taker(row, g, K)
   const slots = row.at === 'comes' || row.at === 'far' || row.at === 'goes' ? LANE : FREE, d = c[2], ahead = Math.atan2(g.d.x, g.d.z), him = at3(g.H, 0.92 * tallOf(g))
   return kinds(c, row.who).map((who, i) => { const [d1, a0] = slots[i % slots.length]!, d0 = d1 + (row.at === 'beside' ? 1.2 : 0), h = heightOf(who, g), slow = 1 - 0.1 * (i % 3)
     const go = d === 'leave' ? 0.24 * sec * slow : d === 'come' ? -0.55 * ease(K / 0.7) * slow : 0, along = d === 'pass' ? 0.2 * sec * slow : 0, p = spot(g, d0 + go, a0 + along), at = main(row, g, K).p
@@ -93,7 +101,7 @@ function main(row: Row, g: Geo, K: number): {p: V; f: number; v: number} {
   if (row.at === 'goes') { const k = ease((K - 0.3) / 0.7), p = spot(g, mix(d1, 2.7, k), mix(0.05, -0.1, k)), f = faceTo(p, g.H); return {p, f: turned(f, ahead, ease((K - 0.18) / 0.2)), v: K > 0.32 ? 0.9 : 0} }
   if (row.at === 'far') { const p = spot(g, 3.1, 0.1); return {p, f: faceTo(p, g.H), v: 0} }
   if (row.at === 'beside') { const p = spot(g, 0.16, small ? -0.62 : -0.74); return {p, f: ahead + 0.25, v: 0} }
-  const p = spot(g, d1, 0.05); return {p, f: faceTo(p, g.H), v: 0}
+  const p = spot(g, d1, 0.05), f = faceTo(p, g.H); return {p, f: row.past ? turned(f, faceTo(p, PAST(g)), swung(K)) : f, v: 0}
 }
 const AWAY: ReadonlySet<Doing> = new Set(['back', 'away'])
 type Pic = {hero: FilmActor; other: FilmActor; more: More[]; cam: FilmCam; thing: FilmThing | null; /** where the thing is, for whoever takes it from there */ at: P3 | null; holder: 'h' | 'o' | 'x' | null}
@@ -259,4 +267,4 @@ export function turnOf(row: Row, lines: readonly string[], whole: boolean, /** a
 }
 export const answersOf = (row: Row, lines: number): Record<string, Shot> => Object.fromEntries(Object.entries(row.replies).map(([id, r]) => [id, answer(row, r, lengthFor(Math.max(2, lines)))]))
 /** how far ahead of him it needs ground, metres */
-export const roomOf = (row: Row): number => Math.max(row.at === 'comes' ? 3.3 : row.at === 'far' ? 3.1 : row.at === 'goes' ? 2.7 : 1.3, row.crowd ? row.crowd[1] > 2 ? 3.2 : 2.3 : 0)
+export const roomOf = (row: Row): number => Math.max(row.at === 'comes' ? 3.3 : row.at === 'far' ? 3.1 : row.at === 'goes' ? 2.7 : 1.3, row.crowd ? row.crowd[1] > 2 ? 3.2 : 2.3 : 0, row.past ? 2.3 : 0)

@@ -19,6 +19,7 @@ import type {TalkScript} from '../../talk'
 import type {PersonId, PlaceId} from '../../types'
 import type {HoodClub} from '../../level'
 import {closingOwed} from '../closing'
+import {nextOfFirstDay} from '../first-day'
 import {applyEffects, missionById, nextMissions, nextOfMorning} from '../director'
 import {storyTalk, type Beat, type StoryDelta, type StoryLevel, type StoryPlay} from '../play'
 import {witnessOf} from '../miss'
@@ -203,12 +204,10 @@ export function feelFinish(fs: FeelState, o: Ctx): {play: StoryPlay; notes: Feel
   return {play: {...o.play, state: applyEffects(o.play.state, fx).state}, notes, slip: out.slip}
 }
 
-/** the matchday chapters that are lived by the radio at home (a day that only begins at the family table ends in the stand, whichever way he takes) */
-const BY_THE_RADIO: ReadonlySet<string> = new Set(['first-noise'])
 /** a night he only heard: by the radio at home or in the street */
 export function heardIt(m: Pick<Mission, 'id' | 'approaches'>, flags: StoryPlay['state']['flags']): boolean {
   const way = m.approaches.find(a => a.id === flags[`story:how:${m.id}`])
-  return BY_THE_RADIO.has(m.id) || !!way?.stays || witnessOf(flags, m.id) === 'heard-outside'
+  return !!way?.stays || witnessOf(flags, m.id) === 'heard-outside'
 }
 
 export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in goes on, and so does his day in it (next-up.ts) */ stays?: boolean; cards: Beat[]; mission: Mission; delta: StoryDelta; events: StoryEvent[]; night: ArchiveRef | null; /** the night a back-in-time scene goes back to (matchday-day.ts → BACK_IN_TIME), when the archive holds it */ back?: ArchiveRef | null}): {play: StoryPlay; cards: Beat[]; notes: FeelNote[]; talk: TalkScript | null} {
@@ -235,7 +234,7 @@ export function feelAfterCards(fs: FeelState, o: Ctx & {/** the match he is in g
   // the next thing is offered at the high: whoever has it calls him over (a chapter first; he can always say not now)
   const offers = nextMissions(play.state), next = offers.find(x => x.why === 'main') ?? offers[0]
   let talk: TalkScript | null = null
-  if (next) { talk = storyTalk(play, next.mission.giver); if (!o.stays && !morning) notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
+  if (next) { talk = storyTalk(play, next.mission.giver, undefined, next.mission.id); if (!o.stays && !morning && !nextOfFirstDay(play.state) /* (they are at one table: he is not called over by the man who sits across it, 30.12.2026) */) notes.push(note('voice', 'feel.call', {vars: {who: next.mission.giver}, show: 'minor'})) }
   return {play, cards, notes, talk}
 }
 
@@ -252,7 +251,7 @@ export function feelHud(fs: FeelState, run: HoodRun): FeelHud {
     const d = Math.min(Infinity, ...spots.map(f => { const q = run.level.searches[f.i]!; return Math.hypot(q.x - run.sim.x, q.z - run.sim.z) }))
     find = !spots.length ? null : d < 2.5 ? 'hot' : d < 9 ? 'warm' : 'cold'
   }
-  return {clock, promises: ch.promise.map(p => ({who: p.who, left: Math.max(0, p.by - ch.t), kept: p.kept})), watch: c.kind === 'sneak' && !ch.seen, carry: c.kind === 'carry', find}
+  return {clock, promises: ch.promise.map(p => ({who: p.who, left: Math.max(0, p.by - ch.t), kept: p.kept})), watch: c.kind === 'sneak' && !ch.seen, /* (said once something is in his hands: 30.12.2026, "you are carrying" over two empty ones) */ carry: c.kind === 'carry' && run.level.pickups.some((p, i) => p.step !== null && run.sim.got[i]), find}
 }
 
 /** the sim-seconds a mission's clock allows (for the harness and the tests) */

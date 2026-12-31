@@ -12,6 +12,8 @@ import type {Row} from './family-kit'
 export type EndRow = Omit<Row, 'replies'> & {told?: true}
 export const END_ROWS: Readonly<Record<string, EndRow>> = {
   /* childhood */
+  'one-ticket': {told: true, who: 'dad', at: 'near', does: 'hold', then: 'pocket', lens: 'face', his: ['worried', 'neutral'], mood: ['worried', 'neutral'], cue: 'swell'},
+  'the-street-empties': {told: true, who: 'dad', at: 'beside', does: 'look', then: 'look', lens: 'over', his: ['worried', 'warm'], mood: ['neutral', 'warm'], crowd: ['mix', 4, 'leave'], cue: 'murmur'},
   'open-radio': {who: 'dad', at: 'near', does: 'say', then: 'ear', lens: 'face', his: ['smile', 'proud'], mood: ['smile', 'warm'], hero: 'up', thing: ['aerial', 'h']},
   'open-wall': {who: 'mate', at: 'near', does: 'say', then: 'point', lens: 'out', his: ['smile', 'laugh'], mood: ['smile', 'laugh'], thing: ['ball', 'h'], crowd: ['boy', 3, 'main'], cue: 'swell'},
   'half-a-loaf': {told: true, who: 'dad', at: 'near', does: 'hold', then: 'lamp', lens: 'over', his: ['neutral', 'laugh'], mood: ['neutral', 'smile'], thing: ['slice', 'o']},

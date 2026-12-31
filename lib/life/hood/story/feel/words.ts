@@ -53,9 +53,9 @@ export const FEEL_WORDS: Record<string, string> = {
   'feel.bus.take': 'Jump on ({money})', 'feel.bus.run': 'Run it', 'feel.bus.ride': 'Three stops. Scarves out of every window.',
 
   /* the inner voice: childhood */
-  'feel.v.first-noise.accept': 'Kick-off soon and the radio’s dead. This is the most important job in the world.',
-  'feel.v.first-noise.clean': 'It crackles, and then a roar comes out of it. I didn’t know a box could do that.',
-  'feel.v.first-noise.slip': 'We missed the start. Dad didn’t mind. I minded.',
+  'feel.v.first-noise.accept': 'Two batteries and a scarf. This is the most important job in the world.',
+  'feel.v.first-noise.clean': 'It smelled of him. I didn’t know a scarf could do that.',
+  'feel.v.first-noise.slip': 'I came back late. Dad didn’t mind. I minded.',
   'feel.v.six-short.accept': 'Six short for the shirt. Six! I can do six.',
   'feel.v.six-short.clean': 'It’s too big. It’s perfect.',
   'feel.v.six-short.slip': 'Not the way I planned it. Still mine.',
@@ -94,10 +94,11 @@ export const FEEL_WORDS: Record<string, string> = {
 
   /* callbacks: lines that remember */
   'feel.cb.dads-shirt': 'Dad’s old shirt. It still smells of his wardrobe.',
-  'feel.cb.radio-next-door': 'Last time I heard it through her wall. Today I hear it for real.',
+  'feel.cb.radio-next-door': 'Last time it ran on next door’s batteries. Today I hear it for real.',
   'feel.cb.half-ticket': 'Half a ticket in the Box. The other half is somewhere in that crowd.',
   'feel.cb.square-empty': 'The album still has its empty square. I like it like that.',
   'feel.cb.square-full': 'The album’s full. I still check it every night.',
+  'feel.cb.saved-seat': '“Come here. I’ve saved you a seat.” Dad’s voice. Only this time it’s mine.',
   'feel.cb.song': 'I know the song now. Every word, even the rude ones.',
   'feel.cb.seen': 'Last time somebody saw me running. Not today.',
   'feel.cb.secret-window': 'The window. Dad still doesn’t know. I think.',

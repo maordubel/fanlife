@@ -10,7 +10,7 @@ import {still} from './painted'
 import * as THREE from 'three'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Rect} from '@/lib/life/hood/places/lens'
-import type {CourtPlan} from '@/lib/life/hood/places/court'
+import {COURT_FLOOR, type CourtPlan} from '@/lib/life/hood/places/court'
 import type {OutdoorAd} from '@/lib/life/outdoorAds'
 import {hangOutdoor, upright, type Hung} from './outdoorPrint'
 
@@ -40,7 +40,7 @@ export function dressCourt(c: CourtCtx): {lights: THREE.PointLight[]; parked: {x
   const box = keep(new THREE.BoxGeometry(1, 1, 1))
 
   /* the ground: one painted picture, the asphalt with its wear, patches and cracks, the old hoop lines gone pale and the game's lines over them */
-  const W = L.x1 - L.x0, D = L.z1 - L.z0 + 0.1, y = 0.062
+  const W = L.x1 - L.x0, D = L.z1 - L.z0 + 0.1, y = COURT_FLOOR
   { const map = still(keep(new THREE.CanvasTexture(groundPicture(p, c.lite ? 48 : 80, club, rnd)))); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = c.lite ? 4 : 8
     const side = keep(std('#4b4e55', {roughness: 0.96})), top = keep(std('#ffffff', {map, roughness: 0.95}))
     const slab = new THREE.Mesh(box, side); slab.scale.set(W, 0.12, D); slab.position.set((L.x0 + L.x1) / 2, 0, (L.z0 + L.z1) / 2 - 0.05); scene.add(slab)

@@ -9,6 +9,8 @@
  */
 import type {Rect} from './lens'
 
+/** how high its asphalt lies over the street (m): what is drawn and what people stand on are one number */
+export const COURT_FLOOR = 0.062
 export type CourtPlan = {
   /** everything the court stands on: no other building is drawn inside it */ lot: Rect
   /** where he may walk: the asphalt, up to the side street's own edge */ floor: Rect

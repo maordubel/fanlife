@@ -55,13 +55,13 @@ describe('the entry · the first scene', () => {
     expect(filmLive('opening')).toBe(true)
   })
 
-  it('a seeded new life gets its first goal in the first scene: Dad, at home, a short walk from where he wakes', () => {
+  it('a seeded new life gets its first goal in the first scene: his father, at the table by his own door, and the chair that was kept for him', () => {
     const level = hoodLevel({id: 'x', skin: {strings: {}}, cast: {}, born: 1978} as never, 7), home = level.hood!.home!
     for (const c of CLUBS) {
       const s = startAt(c), goal = firstGoal(nextMissions(s))!
       expect(goal, String(c)).toBeTruthy()
-      expect(goal.mission, String(c)).toBe('open-radio'); expect(goal.giver).toBe('dad'); expect(goal.place).toBe('home')
-      // nothing else is the first goal: no main chapter is offered before the morning is lived
+      expect(goal.mission, String(c)).toBe('one-ticket'); expect(goal.giver).toBe('dad'); expect(goal.place).toBe('home')
+      // nothing else is the first goal: no main chapter is offered before the first day is lived
       expect(nextMissions(s).filter(o => o.why === 'main'), String(c)).toEqual([])
     }
     // the walk to him is short: from where he wakes to Dad on his step at a walking pace is inside twelve seconds
@@ -69,13 +69,13 @@ describe('the entry · the first scene', () => {
     expect(Math.hypot(dad.x - w.x, dad.z - w.z)).toBeLessThan(12 * 2.2)
   })
 
-  it('in a new life Dad\'s first talk is the first morning\'s offer itself, with its ways: one walk, one talk, one yes', () => {
+  it('in a new life his father\'s first talk is the first day\'s offer itself, with its ways: one walk, one talk, one yes', () => {
     for (const c of CLUBS) {
       const t = storyTalk(newPlay(startAt(c)), 'dad')
-      expect(t.start, String(c)).toBe('m:open-radio')
+      expect(t.start, String(c)).toBe('m:one-ticket')
       const n = t.nodes[t.start]!
-      expect(n.line).toBe('story.m.open-radio.offer')
-      expect(n.choices!.filter(x => x.effect?.startsWith('story:accept:open-radio:')).length).toBeGreaterThanOrEqual(2)
+      expect(n.line).toBe('story.m.one-ticket.offer')
+      expect(n.choices!.filter(x => x.effect?.startsWith('story:accept:one-ticket:')).length).toBeGreaterThanOrEqual(2)
     }
   })
 

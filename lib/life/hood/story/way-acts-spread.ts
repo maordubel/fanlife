@@ -112,7 +112,6 @@ export const SPREAD: Readonly<Record<string, ActId>> = {
   'oly-dont-throw/old-ticket': 'drawer-pull',
   'oly-hands-up/home': 'radio-dial',
   'open-wall/watch': 'four-sightlines',
-  'organiser-shift/ask-her': 'ticket-desk',
   'own-seat/with-the-crew': 'terrace-echo',
   'pao-first-look/steady': 'dads-pace',
   'pao-same-coat/by-train': 'four-journeys',

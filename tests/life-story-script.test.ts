@@ -4,6 +4,7 @@
  * complication, the last word, one last step, a fail kind; words for every key; promise and ownership flags that the
  * indicators say; every path converges; no date or score anywhere (a date reaches the story only through the archive).
  */
+import {FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {describe, expect, it} from 'vitest'
 import {CHAPTERS, SCRIPT_MISSIONS, BIOS, BIO_MISSIONS, actAfterSay, biosOf, leaningsOf, opensOf, bioMissionId, ACTS} from '@/lib/life/hood/story/script'
 import {SCRIPT_WORDS} from '@/lib/life/hood/story/script/words'
@@ -63,9 +64,9 @@ describe('the shared chapters', () => {
   })
 
   it('opens for every life, every club, in order: the drawer only after the wall, the next only after the one before', () => {
-    const life = newLife()
+    expect(nextMissions(newLife()).map(o => o.mission.id)).toEqual(['one-ticket'])
+    const life = {...newLife(), done: [...FIRST_DAY], flags: Object.fromEntries(FIRST_DAY.map(id => [`story:done:${id}`, true]))}
     expect(nextMissions(life).some(o => o.mission.id === 'open-wall')).toBe(true)
-    expect(nextMissions(life).some(o => o.mission.id === 'open-radio')).toBe(true)
     expect(nextMissions(life).some(o => o.mission.id === 'f01-drawer')).toBe(false)
     // first among the small jobs
     const sides = nextMissions(life).filter(o => o.why === 'side')
@@ -107,7 +108,7 @@ describe('the shared chapters', () => {
         s = resolve(s, m.complication?.choices[rnd(m.complication.choices.length)]!.id).state
       }
       expect(s.done, `seed ${seed}`).toContain('f12-face')
-      for (const c of CHAPTERS.filter(c => c.id !== 'open-radio')) expect(s.done, `${seed} ${c.id}`).toContain(c.id)
+      for (const c of CHAPTERS) expect(s.done, `${seed} ${c.id}`).toContain(c.id)
     }
   })
 

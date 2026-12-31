@@ -45,7 +45,7 @@ describe('LIFE · a year is lived before it turns (rule life-a-year-is-lived)', 
   })
   it('the paper says "you heard it" only of a night he did not go to', () => {
     const went = (id: string, how: string) => !heardIt(missionById(id)!, {[`story:how:${id}`]: how})
-    expect(went('first-noise', 'kiosk-first')).toBe(false); for (const a of missionById('sunday-table')!.approaches) expect(went('sunday-table', a.id), a.id).toBe(true) // (three stubs, one row, whichever way)
+    expect(went('no-ticket', 'radio')).toBe(false); for (const a of missionById('sunday-table')!.approaches) expect(went('sunday-table', a.id), a.id).toBe(true) // (three stubs, one row, whichever way)
     for (const m of MISSIONS.filter(x => x.kind === 'main' && x.day === 'matchday')) for (const a of m.approaches) if (!a.stays && a.steps.some(s => s.do === 'reach' && s.at === 'ground')) expect(went(m.id, a.id), `${m.id}/${a.id}`).toBe(true)
   })
   it('no film is offered before what it tells has happened', () => {

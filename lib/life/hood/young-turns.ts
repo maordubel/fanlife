@@ -8,10 +8,10 @@ import type {Film, FilmActor, FilmPose, Geo, Shot, V} from './film'
 import {ballAt, eye, hand, spot, turned} from './team-turns'
 import {add, at3, ease, faceTo, flow, mix, tallOf} from './triumph'
 
-export type YoungTurnId = 'turn-bank' | 'turn-coats' | 'turn-laugh' | 'turn-box' | 'turn-hatful' | 'turn-size' | 'turn-lost'
-export const YOUNG_TURN_IDS: readonly YoungTurnId[] = ['turn-bank', 'turn-coats', 'turn-laugh', 'turn-box', 'turn-hatful', 'turn-size', 'turn-lost']
+export type YoungTurnId = 'turn-bank' | 'turn-coats' | 'turn-laugh' | 'turn-box' | 'turn-hatful' | 'turn-size' | 'turn-lost' | 'turn-away'
+export const YOUNG_TURN_IDS: readonly YoungTurnId[] = ['turn-bank', 'turn-coats', 'turn-laugh', 'turn-box', 'turn-hatful', 'turn-size', 'turn-lost', 'turn-away']
 /** how far ahead of him each needs ground (metres) */
-export const YOUNG_ROOM: Readonly<Record<YoungTurnId, number>> = {'turn-bank': 1.7, 'turn-coats': 3.6, 'turn-laugh': 2.4, 'turn-box': 1.4, 'turn-hatful': 3.2, 'turn-size': 1.7, 'turn-lost': 4.2}
+export const YOUNG_ROOM: Readonly<Record<YoungTurnId, number>> = {'turn-bank': 1.7, 'turn-coats': 3.6, 'turn-laugh': 2.4, 'turn-box': 1.4, 'turn-hatful': 3.2, 'turn-size': 1.7, 'turn-lost': 4.2, 'turn-away': 2.2}
 type More = FilmActor & {who: string}
 const NOBODY = (g: Geo): FilmActor => ({...g.K, face: 0, pose: {}})
 
@@ -112,8 +112,28 @@ const LOST: readonly Shot[] = [
   {dur: 2.4, glide: true, open: true, caption: 'sp.lost.turn.2', at: (k, g) => { const s = 2.4 + k * 2.4, e = ease(k / 0.85), T = tallOf(g), a = eye(g, 1.5, 0.4, 1.12, spot(g, 2, -0.2), 1.05, 60), p = spot(g, 0.95, 1.2), l = spot(g, 0.02, 0), sw = 0.9 * Math.sin(k * 5.2); return {cam: {x: mix(a.x, p.x, e), y: mix(a.y, 0.98 * T, e), z: mix(a.z, p.z, e), lx: mix(a.lx, l.x, ease(k / 0.5)), ly: mix(a.ly, 0.84 * T, e), lz: mix(a.lz, l.z, ease(k / 0.5)), fov: g.tall ? mix(60, 56, e) : mix(45, 41, e)}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z) + 0.5 * sw, pose: {mood: 'worried', look: at3(spot(g, 2, -1.8 * sw), 1.45)}}, other: goes(g, s), more: rushes(g, s)} }},
   {dur: 2.2, glide: true, open: true, caption: 'sp.lost.turn.3', at: (k, g) => { const s = 4.8 + k * 2.2, e = ease(k), T = tallOf(g), a = spot(g, 0.95, 1.2), p = spot(g, -1.75, 0.75), l = spot(g, mix(0.02, 1.4, ease((k - 0.42) / 0.58)), 0.1 * e); return {cam: {x: mix(a.x, p.x, e) + g.a.x * 0.7 * Math.sin(Math.PI * e), y: mix(0.98, 1.3, e) * T, z: mix(a.z, p.z, e) + g.a.z * 0.7 * Math.sin(Math.PI * e), lx: l.x, ly: mix(0.84, 0.74, e) * T, lz: l.z, fov: g.tall ? mix(56, 60, e) : mix(41, 45, e)}, hero: {...g.H, face: Math.atan2(g.d.x, g.d.z) - 0.2, pose: {mood: 'worried', lookDown: 0, look: at3(spot(g, 3, -0.6), 1.3)}}, other: goes(g, s), more: rushes(g, s)} }},
 ]
+/* ── one ticket, and a hand that goes past him with it (the-street-empties; story/first-day.ts) ── */
+export const GIVES = (g: Geo): V => spot(g, 1.3, -0.3)
+export const TAKES = (g: Geo): V => spot(g, 1.62, 0.72)
+/** the ticket: `out` 0 in Dad's pocket … 1 held out over the boy's head height; `past` 0 toward the boy … 1 at the neighbour's hand; `kept` 1 is at the neighbour's own chest */
+export const ticketGoes = (g: Geo, out: number, past = 0, kept = 0) => { const D = GIVES(g), N = TAKES(g), pocket = hand(D, faceTo(D, g.H), 0.17, 0.17, 0.86), his = at3(add(D, dirTo(D, g.H), 0.46), 1.16), mid = at3(add(D, dirTo(D, N), 0.5), 1.2), own = at3(add(N, dirTo(N, D), 0.26), 1.2)
+  const p = (a: typeof his, b: typeof his, e: number, arc = 0) => ({x: mix(a.x, b.x, e), y: mix(a.y, b.y, e) + arc * Math.sin(Math.PI * e), z: mix(a.z, b.z, e)}); return p(p(p(pocket, his, out, 0.06), mid, past, 0.05), own, kept) }
+const dirTo = (a: V, b: V): V => { const x = b.x - a.x, z = b.z - a.z, l = Math.hypot(x, z) || 1; return {x: x / l, z: z / l} }
+export const gives = (g: Geo, out: number, past: number, pose: FilmPose = {}): FilmActor => { const D = GIVES(g), T = ticketGoes(g, out, past); return {...D, face: turned(faceTo(D, g.H), faceTo(D, TAKES(g)), 0.75 * past), pose: {mood: 'neutral', look: out > 0.4 ? T : at3(g.H, 0.95 * tallOf(g)), handR: T, grip: 0.8, bend: 0.1 * out * (1 - past), ...pose}} }
+export const takes = (g: Geo, reach: number, kept: number, pose: FilmPose = {}): More => { const N = TAKES(g), D = GIVES(g), T = ticketGoes(g, 1, 1, kept), f = turned(faceTo(N, g.H), faceTo(N, D), 0.8), rest = hand(N, f, 0.16, 0.24, 0.84); return {who: 'neighbour', ...N, face: f, pose: {mood: 'surprised', look: reach > 0.3 ? T : at3(D, 1.55), handR: at3({x: mix(rest.x, T.x, reach), z: mix(rest.z, T.z, reach)}, mix(rest.y, T.y, reach)), grip: 0.7 * reach, ...pose}} }
+const awayCam = (g: Geo, e: number) => { const l = spot(g, 1.35, mix(0.04, 0.2, e)); return eye(g, mix(1.35, 1.6, e), mix(0.78, 0.74, e), mix(1.12, 1.16, e), l, mix(1.16, 1.2, e), 60) }
+const AWAY: readonly Shot[] = [
+  // it comes out of his pocket and toward the boy, who is sure of it
+  {dur: 2.8, glide: true, cue: 'page', caption: 'sp.empty.turn.1', at: (k, g) => { const out = ease((k - 0.12) / 0.55)
+    return {thing: {id: 'ticket', up: 0, at: ticketGoes(g, out)}, cam: awayCam(g, 0.2 * ease(k)), hero: {...g.H, face: faceTo(g.H, GIVES(g)), pose: {mood: out > 0.6 ? 'surprised' : 'neutral', joy: 0.5 * out, look: out > 0.4 ? ticketGoes(g, out) : at3(GIVES(g), 1.6)}}, other: gives(g, out, 0), more: [takes(g, 0, 0, {mood: 'warm'})]} }},
+  // and goes on, past him
+  {dur: 2.9, glide: true, caption: 'sp.empty.turn.2', at: (k, g) => { const past = ease((k - 0.08) / 0.36), reach = ease((k - 0.3) / 0.22), kept = ease((k - 0.62) / 0.24), let_ = kept > 0.02, T = ticketGoes(g, 1, past, kept), D = GIVES(g), h = hand(D, faceTo(D, g.H), 0.16, 0.26, 0.84), e = ease((k - 0.64) / 0.26), m = ticketGoes(g, 1, 1)
+    return {thing: {id: 'ticket', up: 0, at: T}, cam: awayCam(g, mix(0.2, 1, ease(k / 0.7))), hero: {...g.H, face: turned(faceTo(g.H, D), faceTo(g.H, TAKES(g)), 0.5 * past * (1 - e)), pose: {mood: 'surprised', look: let_ ? at3(D, 1.6) : T}}, other: {...gives(g, 1, past, let_ ? {mood: 'warm', look: at3(g.H, 0.95 * tallOf(g)), handR: {x: mix(m.x, h.x, e), y: mix(m.y, h.y, e), z: mix(m.z, h.z, e)}, grip: 0.3} : {}), face: turned(faceTo(D, g.H), faceTo(D, TAKES(g)), 0.75 * past * (1 - e))}, more: [takes(g, reach, kept)]} }},
+]
+
 export const YOUNG_SHOTS: Readonly<Record<YoungTurnId, Film>> = {
   'turn-bank': {with: 'kiosk', after: null, shots: flow(BANK)}, 'turn-coats': {with: null, after: null, shots: flow(COATS)}, 'turn-laugh': {with: null, after: null, shots: flow(LAUGH)},
   'turn-box': {with: 'mate', after: null, shots: flow(BOX)}, 'turn-hatful': {with: null, after: null, shots: flow(HATFUL)},
   'turn-size': {with: 'kiosk', after: null, shots: flow(SIZE)}, 'turn-lost': {with: 'dad', after: null, shots: flow(LOST)},
+  'turn-away': {with: 'dad', after: null, shots: flow(AWAY)},
 }

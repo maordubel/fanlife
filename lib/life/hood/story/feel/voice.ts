@@ -44,6 +44,8 @@ export const CALLBACKS: readonly {mission: string; when: (s: StoryState) => bool
   {mission: 'the-box', when: s => s.flags['story:square'] === 'empty', key: 'feel.cb.square-empty'},
   {mission: 'the-box', when: s => s.flags['story:square'] === 'full', key: 'feel.cb.square-full'},
   {mission: 'the-box', when: s => !!s.flags['story:owes-kiosk'], key: 'feel.cb.owes'},
+  // the first line of his life, said by him this time (rule life-the-day-leads-to-the-game: every match day leaves one thing behind)
+  {mission: 'their-first', when: s => s.done.includes('one-ticket') || !!s.flags['story:done:one-ticket'], key: 'feel.cb.saved-seat'},
   // every club station's answer is heard as he takes the next one; the last is carried onto the away day with Dad
   ...TRACK_CALLBACKS,
   // the Hapoel canon stations: the last station's route, said back as he takes the next (canon.ts); after Pilot C's

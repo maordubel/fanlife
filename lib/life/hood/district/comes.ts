@@ -8,9 +8,9 @@
  * on it or he is too far away to see it. One time per thing they have to say: a "later" is respected, and nobody nags.
  */
 import {openGround} from '../../rush/sim'
-import {homeWays, roomAt} from '@/lib/life/hood/places/home'
+import {roomAt} from '@/lib/life/hood/places/home'
 import {inVenue} from '../places/venue'
-import {wayTo} from '../steer'
+import {flatStep} from './flatWay'
 import type {Level} from '../../rush/level'
 import {carry, carryTo, type Carrier} from '../companion'
 import {besideSeat, TABLE, tableOf} from './dadTable'
@@ -19,7 +19,7 @@ import type {HoodRun} from '../run'
 type P = {x: number; z: number}
 /** `pace` a person's own walk (m/s); `near` where a talk begins; `far` past this they set off from round the corner; `give` how long they try */
 export const COMES = {pace: 1.75, hurry: 3.4, near: 1.9, far: 26, round: 13, give: 26, seen: 34, rest: 9, clear: 7, lost: 4} as const
-export type Comes = {run: HoodRun; who: string; actor: Carrier; x: number; z: number; leg: 'to' | 'with' | 'home'; t: number; stuck: number; side: 1 | -1; /** from across town: the corner they came round, and go back round (their own spot is streets away, past houses) */ corner?: P}
+export type Comes = {run: HoodRun; who: string; actor: Carrier; x: number; z: number; leg: 'to' | 'with' | 'home'; t: number; stuck: number; side: 1 | -1; /** from across town: the corner they came round, and go back round (their own spot is streets away, past houses) */ corner?: P; /** he runs the whole way: it cannot wait */ quick?: true}
 
 const ground = (level: Level, x: number, z: number) => openGround(level, x, z)
 
@@ -31,9 +31,9 @@ export function walled(level: Level, a: P, b: P): boolean {
   return false
 }
 /** one stride toward a point, round whatever stands in the way (the smallest turn that is open ground) */
-export function stride(open: (x: number, z: number) => boolean, at: P, to: P, len: number, side: 1 | -1 = 1): P | null {
+export function stride(open: (x: number, z: number) => boolean, at: P, to: P, len: number, side: 1 | -1 = 1, /** how far ahead the ground must be open; a way already found on the floor of the flat needs no looking ahead */ ahead = 0.7): P | null {
   const d = Math.hypot(to.x - at.x, to.z - at.z); if (d < 1e-6 || len <= 0) return {...at}
-  const go = Math.min(len, d), a = Math.atan2(to.x - at.x, to.z - at.z), look = Math.max(go, 0.7)
+  const go = Math.min(len, d), a = Math.atan2(to.x - at.x, to.z - at.z), look = Math.max(go, ahead)
   for (const turn of [0, 0.35, -0.35, 0.75, -0.75, 1.2, -1.2, 1.65, -1.65]) {
     const b = a + turn * side, ux = Math.sin(b), uz = Math.cos(b)
     if (open(at.x + ux * go, at.z + uz * go) && (d < look || open(at.x + ux * look, at.z + uz * look))) return {x: at.x + ux * go, z: at.z + uz * go}
@@ -42,10 +42,10 @@ export function stride(open: (x: number, z: number) => boolean, at: P, to: P, le
 }
 
 /** does the walk from there really end in front of him: the same strides, walked ahead of time (at the pitch, behind the café and by the station a way that looked open ran into a rail, and nobody ever came; 27.12.2026) */
-export function arrives(open: (x: number, z: number) => boolean, from: P, me: P, wall: (a: P, b: P) => boolean = () => false): boolean {
+export function arrives(open: (x: number, z: number) => boolean, from: P, me: P, wall: (a: P, b: P) => boolean = () => false, /** the doorway his way goes through first, room by room */ via: ((at: P) => P) | null = null): boolean {
   let at = from, side: 1 | -1 = 1, still = 0; const far = Math.hypot(me.x - from.x, me.z - from.z)
-  for (let i = 0; i < Math.ceil(far * 2.2 / 0.4) + 8; i++) { if (Math.hypot(me.x - at.x, me.z - at.z) <= COMES.near && !wall(at, me)) return true
-    const s = stride(open, at, me, 0.4, side); if (s) { at = s; still = 0 } else { side = side === 1 ? -1 : 1; if (++still > 2) return false } }
+  for (let i = 0; i < Math.ceil(far * (via ? 8 : 2.2) / 0.4) + (via ? 16 : 8); i++) { if (Math.hypot(me.x - at.x, me.z - at.z) <= COMES.near && !wall(at, me)) return true
+    const s = stride(open, at, via ? via(at) : me, via ? 0.2 : 0.4, side, via ? 0 : 0.7); if (s) { at = s; still = 0 } else { side = side === 1 ? -1 : 1; if (++still > 2) return false } }
   return Math.hypot(me.x - at.x, me.z - at.z) <= COMES.near && !wall(at, me)
 }
 
@@ -78,7 +78,8 @@ export function setOff(run: HoodRun, who: string, tries = 0): Comes | null {
   // (whoever is in the flat while he is out in the street is behind a wall: she comes out round the corner, as if from the stairs)
   const flat = level.hood!.home, indoors = !!flat && !!roomAt(flat, p.x, p.z) && !roomAt(flat, sim.x, sim.z)
   // (whoever sits at a table gets up beside his chair first: his own way is read by the step itself)
-  const seated = !!level.hood!.people.find(q => q.id === who)?.seat, near = gap <= COMES.far && !indoors && (seated || arrives(open, p, sim, wall))
+  const seated = !!level.hood!.people.find(q => q.id === who)?.seat, both = !!flat && !!roomAt(flat, p.x, p.z) && !indoors /* (both at home: she comes round the counter by its opening. The straight line to him ran into it, so she stood three metres off and never came, 30.12.2026) */
+  const near = gap <= COMES.far && !indoors && (seated || arrives(open, p, sim, wall, both ? at => flatStep(flat, open, at, sim) ?? sim : null))
   const from = near ? {x: p.x, z: p.z} : gap > COMES.round || indoors ? roundTheCorner(open, sim, tries, wall) : null; if (!from) return null
   const actor = bodyOf(level, who); if (!actor) return null
   p.from = {x: p.x, z: p.z}; carryTo(actor, from.x, from.z)
@@ -105,8 +106,8 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   const tb = seat ? tableOf(seat) : null, off = (x: number, z: number) => (tb ? Math.hypot(x - tb.x, z - tb.z) : Infinity), rising = off(c.x, c.z) < TABLE.round
   const open = (x: number, z: number) => ground(level, x, z) && (rising || off(x, z) >= TABLE.round)
   // (in and out of the flat is by its door, and from one room to another by the doorway)
-  const flat = level.hood?.home ?? null, door = (to: P): P => (flat && (roomAt(flat, c.x, c.z) || roomAt(flat, to.x, to.z)) ? wayTo({walk: Infinity, crossings: [], sideW: 0, rooms: homeWays(flat)}, c, to) : to)
-  const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : door(to))
+  const flat = level.hood?.home ?? null, door = (to: P): P => (flat && (roomAt(flat, c.x, c.z) || roomAt(flat, to.x, to.z)) ? flatStep(flat, (x, z) => ground(level, x, z), c, to) ?? to : to)
+  const via = (to: P): P => (seat && rising ? besideSeat(seat, to) : door(to)), look = flat && roomAt(flat, c.x, c.z) ? 0 : 0.7
   if (c.run !== run) { // a fresh street (the yes itself lays one): the same person, where he stands, on their way home
     const actor = bodyOf(level, c.who); if (!actor) return {c: null, here: false}
     const p: {from?: P} = level.hood!.people.find(q => q.id === c.who) ?? castSpotOf(level, c.who)!; if (p.from) actor.home = {...p.from}; else p.from = {...actor.home}
@@ -119,13 +120,13 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
     const wall = gap <= COMES.near + 0.1 && walled(level, c, sim)
     if (gap <= COMES.near && !wall) return {c: put({...c, leg: 'with', t: 0}), here: true}
     if (t > COMES.give || c.stuck > 2.5) return {c: put({...c, leg: 'home', t: 0, stuck: 0}), here: false}
-    const s = stride(open, c, via(sim), Math.min(wall ? gap : gap - COMES.near + 0.05, (gap > 9 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
+    const s = stride(open, c, via(sim), Math.min(wall ? gap : gap - COMES.near + 0.05, (gap > (c.quick ? 3.2 : 9) || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side, look)
     return {c: put(s ? {...c, ...s, t, stuck: 0} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}
   }
   if (c.leg === 'with') {
     if (stay) {
       if (gap <= COMES.near + 0.6) return {c: put({...c, t: 0}), here: false}
-      const s = stride(open, c, via(sim), Math.min(gap - COMES.near, (gap > 6 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side)
+      const s = stride(open, c, via(sim), Math.min(gap - COMES.near, (gap > 6 || sim.speed > 3 ? COMES.hurry : COMES.pace) * dt), c.side, look)
       return {c: put(s ? {...c, ...s, t: 0} : {...c, t: 0, side: c.side === 1 ? -1 : 1}), here: false}
     }
     return {c: put(t > 1.2 ? {...c, leg: 'home', t: 0, stuck: 0} : {...c, t}), here: false}
@@ -135,7 +136,7 @@ export function comesStep(c: Comes, run: HoodRun, dt: number, stay: boolean): {c
   if (left < (c.corner ? 0.6 : 0.15) || (gap > COMES.seen && away > COMES.seen) || (c.corner && gap > COMES.round + 3) || c.stuck > COMES.lost) return {c: letGo(c), here: false}
   // back to his chair the way he left it: to its side, and down
   const by = seat && !rising ? besideSeat(seat, c) : null
-  const to = door(by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h), out = to !== h && to !== by, s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, to, Math.min(left, COMES.pace * dt), c.side)
+  const to = door(by && Math.hypot(by.x - c.x, by.z - c.z) >= 0.3 ? by : h), out = to !== h && to !== by, s = stride(by && Math.hypot(by.x - c.x, by.z - c.z) < 0.3 ? (x, z) => ground(level, x, z) : open, c, to, Math.min(left, COMES.pace * dt), c.side, look)
   // (a step that brings them no nearer is no step: they are turning on the spot)
   const nearer = !!s && (out ? Math.hypot(to.x - s.x, to.z - s.z) < Math.hypot(to.x - c.x, to.z - c.z) - COMES.pace * dt * 0.1 : Math.hypot(h.x - s.x, h.z - s.z) < left - COMES.pace * dt * 0.1)
   return {c: put(s ? {...c, ...s, t, stuck: nearer ? Math.max(0, c.stuck - dt) : c.stuck + dt} : {...c, t, stuck: c.stuck + dt, side: c.side === 1 ? -1 : 1}), here: false}

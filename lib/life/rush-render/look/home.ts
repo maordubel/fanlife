@@ -12,13 +12,13 @@ import {doorScarfAt, LIES, type HomePlan, type Rect} from '@/lib/life/hood/place
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 import {interiorKit} from '@/lib/life/hood/places/interior'
 import {FURNITURE, surfaceMaterial} from './surfaces'
-import {dressInterior} from './homeDetail'
+import {dressInterior, familyRadio} from './homeDetail'
 import {dressStory} from './homeStory'
 import {placeProp, type Face, type PropId, type PropPlace} from './props'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {flatOf, grainBox, loadRoomKit, stainWood, type RoomKit} from './roomKit'
 import {wallArt} from './wallArt'
-import {loadHomeSet, type ShopSet} from './shopSet'
+import {HOME_RADIO, loadHomeSet, type ShopSet} from './shopSet'
 import {ballsFor} from './balls'
 import {housePaper, lay, pin, pinUp} from './housePrint'
 import {paintedParts} from '../human/print'
@@ -42,6 +42,8 @@ const WOOD: Record<string, string> = {table: '#7a5234', 'kitchen-table': '#8a6a4
 export const CUT_WALL = 0.95
 
 
+/** while he is small there is one radio in the house, the one the whole first day is about */
+export const oneRadioAt = (age: number, year: number) => age < 9 && year <= 1996
 export function dressHome(c: HomeCtx): {lights: THREE.PointLight[]; /** the scarf caught in his door: hidden once he has pulled it free */ doorScarf: THREE.Object3D
   /** the one lens is filming: the ceiling off, the walls on its side (street and kitchen) cut down, what hangs on them away */ cut(on: boolean, instant?: boolean): void
   /** the flat is drawn (he is in it or near its door) */ show(on: boolean): void
@@ -209,6 +211,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   const darkM0 = keep(std('#2a2622', {roughness: 0.7}))
   for (const b of p.things) {
     if (b.id.startsWith('set-')) continue // the baked set draws its own furniture
+    if (b.id === 'armchair' || b.id === 'side-table') continue // (homeStory.ts draws them where they stand)
     const m = furn(b.id, b.id === 'bed' || b.id === 'table' ? kit.wood : (WOOD[b.id] ?? kit.wood))
     if (b.id === 'tv') { // the set of the decade: a cabinet set, a CRT on a stand, a bigger CRT, a flat screen
       const tv = look.flat.tv, top = y + b.h, cx = (b.x0 + b.x1) / 2, zb = b.z0 + 0.05
@@ -453,7 +456,9 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
 
   // the decade and the town in the rooms: windows and shutters, the dado and the kitchen's tiles, the radio, the phone,
   // the lamp, the heater, the album and the tapes (`homeDetail.ts`)
-  kitTakes.push(...dressInterior({scene, plan: p, kit, std, keep, lite: c.lite, put, hang, cutWall, all}).kitTakes)
+  // (while he is small there is one radio in this house, the one the whole first day is about: a cassette player beside it asked why anybody ran for batteries, 30.12.2026)
+  const small = oneRadioAt(c.age ?? 10, kit.year) && kit.radio === 'radio-cassette'
+  kitTakes.push(...dressInterior({scene, plan: p, kit: small ? {...kit, radio: 'radio-transistor'} : kit, std, keep, lite: c.lite, put, hang, cutWall, all}).kitTakes)
   // and the family who lives in them: Dad's chair, Mum's blanket, the boy's things by his age (`homeStory.ts`)
   const inSet: (() => THREE.Object3D[])[] = []
   const story = dressStory({scene, plan: p, kit, std, keep, lite: c.lite, put, age: c.age ?? 10, club, second, paper: sheet, baked: f => { inSet.push(f) }})
@@ -489,7 +494,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
   /* the Tel Aviv flat as ONE baked Blender set (look/shopSet.ts loadHomeSet; scripts/life/blender/rooms/home_set.py,
      THE WORKER's plates living, bedroom90 and kitchen): walls, ceiling, windows, furniture and dressing whole, in the
      flat kit's frame. It takes the place of the drawn walls, ceiling and furniture; the kit below is its fallback. */
-  const setP: Promise<boolean> = asset !== 'flat-il' || !READY.homeSet || typeof window === 'undefined' ? Promise.resolve(false) : loadHomeSet(c.lite).then(k => {
+  const setP: Promise<boolean> = asset !== 'flat-il' || !READY.homeSet || typeof window === 'undefined' ? Promise.resolve(false) : loadHomeSet(c.lite, undefined, oneRadioAt(c.age ?? 10, kit.year)).then(k => {
     if (!k || gone) { k?.dispose(); return false }
     // everything the code drew in the flat before the set came (the kit, the room's dressing, the bicycle, the rails) goes
     // dark: the set is the whole flat; only the lamps and the scarf caught in his door stay
@@ -505,6 +510,7 @@ void main() {`).replace('#include <map_fragment>', `#include <map_fragment>
     away.length = 0; low.length = 0
     for (const o of before) if (!(o as THREE.Light).isLight && o !== doorScarf && o.name !== 'his-posters') o.visible = false
     for (const f of inSet) scene.add(...f())
+    if (oneRadioAt(c.age ?? 10, kit.year)) { const m = familyRadio(keep, !c.lite); m.position.set(p.wallX + HOME_RADIO.x, y + HOME_RADIO.y + m.position.y, p.door.z + HOME_RADIO.z); m.rotation.y = 0.16; scene.add(m) }
     return true
   }, () => false)
   const realP: Promise<boolean> = !asset || typeof window === 'undefined' ? Promise.resolve(false) : setP.then(done => done || loadRoomKit(asset, c.lite, {

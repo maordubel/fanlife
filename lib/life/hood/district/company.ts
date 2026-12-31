@@ -76,3 +76,18 @@ export function stayBeside(c:Beside|null,run:HoodRun,who:string|null,dt:number,s
 }
 /** nobody beside him any more (a fresh run, a load, a quit): the person goes home */
 export function leaveBeside(c:Beside|null){ if(c){ carryHome(c.actor); markBeside(c.run,c.who,false) } }
+
+/** nobody is spoken to from inside his apron: nearer than this to whoever speaks, he takes the half step back (the street's
+ *  open ground only, straight back first and then to one side). Null when he stands well, or has nowhere to go (30.12.2026) */
+export const ARM = 0.95
+export function halfStepBack(him: {x: number; z: number}, who: {x: number; z: number} | null | undefined, ok: (x: number, z: number) => boolean, most: number): {x: number; z: number} | null {
+  if (!who) return null
+  const dx = him.x - who.x, dz = him.z - who.z, d = Math.hypot(dx, dz); if (d >= ARM - 0.01) return null
+  const a0 = d > 0.02 ? Math.atan2(dx, dz) : 0
+  for (const a of [0, 0.6, -0.6, 1.2, -1.2]) {
+    const to = {x: who.x + Math.sin(a0 + a) * ARM, z: who.z + Math.cos(a0 + a) * ARM}; if (!ok(to.x, to.z)) continue
+    const go = Math.hypot(to.x - him.x, to.z - him.z), k = Math.min(1, most / go)
+    return {x: him.x + (to.x - him.x) * k, z: him.z + (to.z - him.z) * k}
+  }
+  return null
+}

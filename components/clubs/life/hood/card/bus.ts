@@ -45,12 +45,14 @@ export const cardBus = {
 
 export const useLane = () => useSyncExternalStore(cardBus.subscribe, cardBus.get, cardBus.get)
 
-/** a modal screen is up: the lane waits for it */
+const GAP_MS = 450
+/** a modal screen is up: the lane waits for it, and a moment longer */
 export function useHoldLane(on = true) {
   useEffect(() => {
     if (!on) return
     cardBus.hold(true)
-    return () => cardBus.hold(false)
+    // (one talk hands over to the next: what waited does not jump into the gap between them, 30.12.2026)
+    return () => { window.setTimeout(() => cardBus.hold(false), GAP_MS) }
   }, [on])
 }
 

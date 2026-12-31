@@ -66,7 +66,7 @@ export const firstGoal = (offers: readonly {mission: Pick<Mission, 'id' | 'giver
 /** how a chapter reaches him before anybody offers it: a voice, a note, the phone in the hall, the paper on the table */
 export type BridgeHow = 'dad' | 'mum' | 'mate' | 'note' | 'phone' | 'paper' | 'street' | 'radio' | 'home' | 'mobile'
 export const BRIDGES: Readonly<Record<string, BridgeHow>> = {
-  'open-radio': 'dad', 'open-wall': 'street', 'first-noise': 'radio', 'f01-drawer': 'dad', 'six-short': 'street', 'f02-colour': 'mum', 'the-way-in': 'note',
+  'one-ticket': 'dad', 'the-street-empties': 'home', 'open-radio': 'radio', 'open-wall': 'street', 'first-noise': 'dad', 'f01-drawer': 'dad', 'six-short': 'street', 'f02-colour': 'mum', 'the-way-in': 'note',
   'monday-colours': 'mate', 'the-window': 'street', 'f03-window': 'street', 'f04-round': 'dad', 'missing-square': 'mate', 'f05-after': 'mate', 'f06-envelope': 'street',
   'her-seat': 'phone', 'f07-holder': 'mate', 'lead-the-way': 'dad', 'the-banner': 'mate', 'no-ticket': 'paper', 'the-box': 'dad', 'the-wall': 'street', 'know-in-time': 'phone',
   'first-away': 'note', 'dads-hero': 'street', 'f08-table': 'street', 'too-dear': 'paper', 'the-end': 'mate', 'the-road': 'street', 'the-room': 'note', 'the-same-step': 'dad',

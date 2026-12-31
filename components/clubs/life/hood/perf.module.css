@@ -3,8 +3,8 @@
 .meter b { font-size: var(--fs-6); }
 .meter[data-ok='false'] b { color: var(--lg-deny, var(--life-scene-awning-cream)); }
 .meter button { min-block-size: 48px; margin-block-start: 4px; border: 1px solid currentColor; border-radius: var(--r-1); background: transparent; color: inherit; font: inherit; }
-/* a story sound as words: on a phone under the mission card, never across the hero; on a desk low in the middle */
-.cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-start: calc(var(--stack-b, 120px) + var(--lane-h, 0px) + 14px); margin-block: 0; padding: 6px 12px; border-radius: var(--r-2); font: var(--fw-body) var(--fs-4)/var(--lh-4) var(--lg-body); background: var(--strip); color: var(--lg-cream); pointer-events: none; text-align: center; }
+/* a story sound as words: on a phone low in the picture, over the line and the controls (higher up it was written across the face of whoever stood before him, 30.12.2026); on a desk low in the middle */
+.cap { position: fixed; inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: 80vw; inset-block-end: calc(11vh + 100px + var(--lg-safe-b, env(safe-area-inset-bottom))); margin-block: 0; padding: 6px 12px; border-radius: var(--r-2); font: var(--fw-body) var(--fs-4)/var(--lh-4) var(--lg-body); background: var(--strip); color: var(--lg-cream); pointer-events: none; text-align: center; }
 @media (min-width: 900px) { .cap { inset-block: auto calc(110px + env(safe-area-inset-bottom)); } }
 .cap[data-low] { inset-block: auto calc(14px + env(safe-area-inset-bottom)); }
 /* a film's lines are read low in the picture: off an upright phone its sounds are written at the top, level with Skip */

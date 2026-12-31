@@ -24,6 +24,8 @@ const LANGS: Record<string, Record<string, string>> = {en: SPEECH_WORDS, he: heS
 const beats = [...Object.values(STAGED).flat(), ...Object.values(ANSWERS).flatMap(a => a.reply ?? [])]
 const marks = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(' ')
 
+import {TURN_SHOTS} from '@/lib/life/hood/turns'
+
 describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   it('every beat fits a bubble in every language: eight words, two short lines', () => {
     for (const [lang, t] of Object.entries(LANGS)) for (const [k, v] of Object.entries(t)) expect(fits(v), `${lang} ${k}: ${v}`).toBe(true)
@@ -31,7 +33,8 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   })
   it('every beat has its words in English, Hebrew and Greek with the same names in them, and no words are left over', () => {
     // (an act with nothing said over it, `still`, has no words: handover.ts)
-    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...Object.values(ANSWERS).map(a => a.key)])
+    // (and a line said over a picture alone, table-turns.ts, is said by the film)
+    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...TURN_SHOTS['turn-pair'].shots.map(q => q.caption!), ...Object.values(ANSWERS).map(a => a.key)])
     expect([...used].filter(k => !(k in SPEECH_WORDS))).toEqual([]); expect(Object.keys(SPEECH_WORDS).filter(k => !used.has(k))).toEqual([])
     for (const k of Object.keys(SPEECH_WORDS)) for (const [l, t] of Object.entries(LANGS)) { expect(t[k], `${l} ${k}`).toBeTruthy(); expect(marks(t[k]!), `${l} ${k}`).toBe(marks(SPEECH_WORDS[k]!)); expect((t[k]!.match(/\*/g) ?? []).length % 2, `${l} ${k}`).toBe(0) }
   })
@@ -92,6 +95,10 @@ describe('LIFE · speech: the bubble', () => {
       expect(p.x).toBeGreaterThanOrEqual(12); expect(p.x + size.w).toBeLessThanOrEqual(378); expect(p.y).toBeGreaterThanOrEqual(40); expect(p.y + size.h).toBeLessThanOrEqual(804)
       expect(over(box, headRect(m)), `${i}`).toBe(false); expect(over(box, headRect(o)), `${i}`).toBe(false)
     }
+  })
+  it('a line on the edge of the picture stays where it is while it is being read, unless a face comes under it (31.12.2026)', () => {
+    const o = {mouth: null, size: {w: 200, h: 70}, view: {w: 390, h: 844}, safe: {t: 60, b: 40, l: 12, r: 12}, last: 'dock-l' as const}
+    expect(place({...o, heads: [], was: 80}).y).toBe(80); expect(place({...o, heads: [], was: null}).y).toBeGreaterThan(600); expect(place({...o, heads: [{x: 100, y: 110, r: 40}], was: 80}).y).not.toBe(80)
   })
   it('a voice with no mouth in the picture is docked to the edge it comes from', () => {
     const size = {w: 180, h: 70}, dad = place({mouth: null, size, view, safe, heads: []}), me = place({mouth: null, size, view, safe, heads: [], hero: true})

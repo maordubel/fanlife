@@ -79,7 +79,7 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
   // a line whose words went into the one before it, with nothing to answer: straight on
   useEffect(() => { if (!own.length && !choices.length && !done.current) { done.current = true; fn.current.onGo() } }, [own, choices.length])
 
-  const boxes = useRef<Record<string, {el: HTMLDivElement | null; tail: SVGSVGElement | null; slot: Slot | null; flip?: number}>>({}), [docks, setDocks] = useState<Readonly<Record<string, boolean>>>({}), docksNow = useRef(docks); docksNow.current = docks
+  const boxes = useRef<Record<string, {el: HTMLDivElement | null; tail: SVGSVGElement | null; slot: Slot | null; y?: number; flip?: number}>>({}), [docks, setDocks] = useState<Readonly<Record<string, boolean>>>({}), docksNow = useRef(docks); docksNow.current = docks
   const shown = onGlass(beats, ix).filter(k => !beats[k]!.still), run = answer ? 'a' : 'q'
   const passes = !reduced ? PASSES[node.line] : undefined, passTo = passes ? choices.findIndex(c => c.key === passes.to) : -1
   const passEl = useRef<HTMLDivElement>(null), pickRef = useRef(pick); pickRef.current = pick
@@ -113,8 +113,8 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
         const size = {w: bx.el.offsetWidth, h: bx.el.offsetHeight}
         if (q.as === 'chant') { const top = heads.length ? Math.min(...heads.map(m => headRect(m).y)) : view.h * 0.5, y = Math.round(Math.max(cs.t + 34, Math.min(view.h * 0.3, top - size.h - 120))); bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${y}px)`; taken.push({x: (view.w - size.w) / 2, y, ...size}); continue }
         if (q.as === 'aside') { bx.el.style.transform = `translate(${Math.round((view.w - size.w) / 2)}px, ${Math.round(view.h - safe.b - size.h)}px)`; taken.push({x: (view.w - size.w) / 2, y: view.h - safe.b - size.h, ...size}); continue }
-        const p = place({mouth: q.as === 'phone' ? null : mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
-        taken.push({x: p.x, y: p.y, ...size})
+        const p = place({mouth: q.as === 'phone' ? null : mouths[q.who] ?? null, size, view, safe, heads, bodies: mouths.hero ? [mouths.hero] : [], taken, last: bx.slot, was: bx.y, hero: q.who === 'hero', ...(q.as === 'thought' ? {gap: 34} : {})})
+        bx.y = p.y; taken.push({x: p.x, y: p.y, ...size})
         bx.el.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`
         // a voice is put on the edge (with its face) or taken off it only once it has settled there: a lens on its way in never flips it
         { const off = p.slot === 'dock-l' || p.slot === 'dock-r', id = run + k, is = docksNow.current[id], now = performance.now()

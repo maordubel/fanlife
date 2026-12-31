@@ -33,7 +33,7 @@ describe('LIFE · turns filmed from a row (family-rows.ts)', () => {
     for (const m of MOMENTS) { const id = momentFilm(m.mission)!; expect(id, m.mission).toBeTruthy(); expect(TURN_SHOTS[id].shots.every(s => s.caption === `story.moment.${m.mission}.ask`), m.mission).toBe(true); expect([...answersTo(id)].sort()).toEqual(m.ids.map(x => `${id}/${x}`).sort())
       for (const x of m.ids) { const f = momentReply(momentEffect(m.mission, x))!, c = filmFrame(f, 0.5, world(1.16), 0).caption; expect(c).toBe(`story.moment.${m.mission}.${x}.say`); expect(STORY_WORDS[c as keyof typeof STORY_WORDS], c!).toBeTruthy() } }
     // the radio really comes to his father's ear, and Dad is down on a knee for it
-    const e = filmFrame(momentReply('story:moment:first-noise:radio')!, 2.4, world(1.16), 0), dad = e.cast.find(q => q.who === 'dad')!
+    const e = filmFrame(momentReply('story:moment:open-radio:radio')!, 2.4, world(1.16), 0), dad = e.cast.find(q => q.who === 'dad')!
     expect(dad.pose.kneel).toBe(1); expect(Math.hypot(e.thing!.at!.x - dad.x, e.thing!.at!.z - dad.z)).toBeLessThan(0.25); expect(e.thing!.at!.y).toBeGreaterThan(0.9)
     expect(momentReply('story:answer:run')).toBeNull(); expect(momentFilm('the-wall')).toBeNull()
   })

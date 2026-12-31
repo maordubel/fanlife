@@ -10,6 +10,8 @@ import type {ArenaFrame} from '@/lib/life/hood/acts3d/types'
 import {CHAIR_Y, TABLE_Y, type AerialScene} from '@/lib/life/hood/acts3d/aerial'
 import {LOOK} from '@/lib/life/hood/acts/scenes/look'
 import {loadProp, placeProp} from '../look/props'
+import {transistor} from '../handThing'
+import {radioPrint} from '../human/print'
 import {GAIN, TOWN, toned, type Finish} from './film'
 import type {Grip} from './ultras'
 import type {ActPicture, PictureKit} from './plugs'
@@ -72,16 +74,16 @@ export function drawAerial(o: PictureKit): ActPicture {
 
   /* ─── the set ─── */
   const set = new THREE.Group(); set.position.copy(SET); set.rotation.y = 0.16; root.add(set)
-  const H = 0.215, WD = 0.36, D = 0.105
-  mk(built(box(WD, H, D, 0, H / 2 + 0.012, 0, '#6b4229', 'door'), box(WD - 0.024, H - 0.028, 0.012, 0, H / 2 + 0.012, D / 2 + 0.002, '#b8ad98', 'steel'), box(0.19, 0.13, 0.008, -0.066, H / 2 - 0.004, D / 2 + 0.008, '#2c2723', 'cloth'), ...Array.from({length: 7}, (_, i) => box(0.19, 0.006, 0.006, -0.066, 0.052 + i * 0.019, D / 2 + 0.014, '#8f8675', 'steel')),
-    ...[[0.09, 0.062, 0.03], [0.09, 0.128, 0.02], [0.146, 0.128, 0.014]].map(([x, y, r]) => shape(new THREE.CylinderGeometry(r!, r!, 0.026, 24).rotateX(Math.PI / 2), x!, y!, D / 2 + 0.018, '#2b2622', 'dark')), ...[[0.09, 0.062, 0.022]].map(([x, y, r]) => shape(new THREE.CylinderGeometry(r!, r!, 0.004, 24).rotateX(Math.PI / 2), x!, y!, D / 2 + 0.033, '#b8ad98', 'steel')),
-    box(0.012, 0.045, 0.02, -WD / 2 + 0.03, H + 0.03, 0, TOWN.steel, 'steel'), box(0.012, 0.045, 0.02, WD / 2 - 0.03, H + 0.03, 0, TOWN.steel, 'steel'), box(WD - 0.04, 0.014, 0.024, 0, H + 0.055, 0, '#3a2a20', 'dark'), ...[-0.15, 0.15].map(x => box(0.03, 0.012, 0.08, x, 0.006, 0, TOWN.dark, 'dark'))), film.paint, 'set', set)
-  // the long lit window with its numbers, and the needle that walks along it
-  const dial = lit(new THREE.PlaneGeometry(WD - 0.05, 0.034).translate(0, H - 0.024, D / 2 + 0.0095), '#e7b98c', 'dial', set); mk(built(...Array.from({length: 15}, (_, i) => box(0.0024, i % 5 ? 0.008 : 0.017, 0.002, -0.14 + i * 0.02, H - 0.03 + (i % 5 ? 0 : 0.004), D / 2 + 0.0105, '#3b2a20', 'dark'))), film.paint, 'marks', set)
-  const needle = mk(built(box(0.0042, 0.034, 0.004, 0, 0, 0, TOWN.red, 'red')), film.paint, 'needle', set), halo = glows(3, root, 'dial-light')
+  // (the family's own transistor, the one his father brings to the table and the boy carries in: the same body and the same face, a size up to be read from a chair's height)
+  const K = 1.7, H = 0.125 * K, D = 0.066 * K, own = keep(new THREE.MeshStandardMaterial({map: keep(radioPrint()), vertexColors: true, roughness: 0.55}))
+  const body = mk(keep(transistor(false)), own, 'set', set); body.scale.setScalar(K); body.position.y = H / 2 + 0.006
+  // its tall lit window with the scale down both sides, and the needle that walks along it
+  const WX = 0.0575 * K, WY = H / 2 + 0.006, WH = 0.09 * K, WW = 0.042 * K, dial = lit(new THREE.PlaneGeometry(WW, WH).translate(WX, WY, D / 2 + 0.002), '#e7b98c', 'dial', set)
+  mk(built(...Array.from({length: 17}, (_, i) => [-1, 1].map(k => box(i % 4 ? 0.009 : 0.018, 0.0022, 0.002, WX + k * (WW / 2 - (i % 4 ? 0.0065 : 0.011)), WY - WH * 0.44 + i * WH * 0.055, D / 2 + 0.003, '#3b2a20', 'dark'))).flat()), film.paint, 'marks', set)
+  const needle = mk(built(box(WW * 0.86, 0.0048, 0.004, 0, 0, 0, TOWN.red, 'red')), film.paint, 'needle', set), halo = glows(3, root, 'dial-light')
 
-  /* ─── the wire: a V of two rods in his fist, and the lead that hangs from it down to the set ─── */
-  const wand = new THREE.Group(); root.add(wand); mk(built(rod(0.013, 0.11, 0, -0.01, 0, '#2c2723', 'dark'), ...[-0.3, 0.3].flatMap(a => [shape(new THREE.CylinderGeometry(0.0034, 0.0046, 0.42, 8).translate(0, 0.21, 0).rotateZ(a), 0, 0.045, 0, TOWN.steel, 'steel'), shape(new THREE.SphereGeometry(0.0085, 10, 8), -Math.sin(a) * 0.42, 0.045 + Math.cos(a) * 0.42, 0, TOWN.steel, 'steel')])), film.paint, 'wand', wand)
+  /* ─── the wire: the aerial off the set in his fist (the one his father has just handed him), and the lead that hangs from it down to the set ─── */
+  const wand = new THREE.Group(); root.add(wand); mk(built(rod(0.009, 0.1, 0, -0.01, 0, '#2c2723', 'dark'), rod(0.0068, 0.2, 0, 0.13, 0, '#a8adb6', 'steel'), rod(0.0046, 0.18, 0, 0.32, 0, TOWN.steel, 'steel'), rod(0.0032, 0.16, 0, 0.49, 0, TOWN.steel, 'steel'), shape(new THREE.SphereGeometry(0.0085, 10, 8), 0, 0.575, 0, TOWN.steel, 'steel')), film.paint, 'wand', wand)
   const N = 14, lead = inst(built(shape(new THREE.CylinderGeometry(0.0048, 0.0048, 1, 6).translate(0, 0.5, 0), 0, 0, 0, '#2c2723', 'dark')), film.paint, N, 'lead', root)
   const waves = cues(6, root, 'waves'), out = cues(4, root, 'voice'), under = shades(4, root, 'feet')
   const mDim = film.guide({color: LOOK.night, depthTest: false, opacity: 0}), dim = mk(gPlane, mDim, 'dim', root); dim.renderOrder = 7; dim.scale.set(14, 9, 1); let dark = 0
@@ -104,7 +106,7 @@ export function drawAerial(o: PictureKit): ActPicture {
       const s = f.scene; if (s.k !== 'aerial') return
       const t = f.still ? 0 : f.t, over = s.phase === 'goal' || s.phase === 'street', rain = over ? 0 : 1 - s.sig, flick = f.still ? 1 : 1 - 0.16 * rain * (0.5 + 0.5 * Math.sin(t * 23) * Math.sin(t * 7.3))
       ;(dial.material as THREE.MeshBasicMaterial).color.set('#f0c294').multiplyScalar((0.42 + 0.72 * s.sig) * flick)
-      needle.position.set(-0.14 + 0.28 * s.dial + (f.still ? 0 : 0.004 * rain * Math.sin(t * 19)), H - 0.024, D / 2 + 0.013)
+      needle.position.set(WX, WY + WH * (0.42 - 0.84 * s.dial) + (f.still ? 0 : 0.004 * rain * Math.sin(t * 19)), D / 2 + 0.005)
       ;(homes.material as THREE.MeshBasicMaterial).color.set('#e0a273').multiplyScalar(s.phase === 'street' ? 1.25 + 0.25 * Math.sin(t * 9) : 1)
       place(s, a3.set(-s.hand.u, s.hand.y, s.hand.v).clone(), f.t, f.still)
       clear(beam, halo, waves, out, under)

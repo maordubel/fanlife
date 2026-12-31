@@ -1,15 +1,15 @@
 {
  "before": {
-  "object": 13,
-  "act": 346,
-  "model": 252,
-  "nothing": 1937
+  "object": 12,
+  "act": 349,
+  "model": 255,
+  "nothing": 1940
  },
  "now": {
-  "object": 2054,
-  "act": 37,
+  "object": 2060,
+  "act": 38,
   "model": 120,
-  "nothing": 337
+  "nothing": 338
  },
  "open": {
   "radio": 13,
@@ -21,7 +21,7 @@
   "ball": 10,
   "box": 13,
   "card": 10,
-  "list": 4,
+  "list": 5,
   "bag": 4,
   "banner": 8,
   "key": 3,
@@ -31,8 +31,8 @@
   "cup": 7,
   "drum": 9,
   "shoes": 2,
-  "two-tickets": 6,
   "note": 6,
+  "two-tickets": 6,
   "album": 4,
   "phone": 5,
   "half-ticket": 5,
@@ -57,12 +57,12 @@
   "cap": 6,
   "sheet": 2,
   "plate": 2,
+  "battery": 2,
   "letter": 3,
   "sign": 1,
   "postcard": 1,
   "packet": 1,
   "map": 1,
-  "battery": 2,
   "calendar": 1,
   "megaphone": 1,
   "sandwich": 1,

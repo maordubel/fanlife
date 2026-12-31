@@ -49,6 +49,9 @@ try {
     // (a miss says what was on the glass)
     check(club, 'reaches free play', await settle(), {on: await ev(() => ({screen: window.__hoodShell.screen, dialog: document.querySelector('[role="dialog"]')?.getAttribute('data-life') ?? null, buttons: [...document.querySelectorAll('button')].filter(b => b.offsetParent).slice(0, 8).map(b => b.getAttribute('data-life') ?? b.textContent)}))})
     await shot('0-start')
+    // (from here on he is put down all over the city: as one who strolls by his own hand, so that nobody calls him in the middle of it. His
+    // father had begun to speak, and the next checks were walked with him on his way to the kept chair, 31.12.2026)
+    await ev(() => window.__hoodRoam?.(0)); await settle()
     // helpers in the page: the district's footprints, the sim, a walk by the real keys
     await ev(() => {
       const H = window.__hood, d = H.level.hood.city.district
@@ -80,16 +83,21 @@ try {
     if (tree) { await walk(2500); const p = await ev(t => ({d: Math.hypot(window.__hood.sim.x - t.x, window.__hood.sim.z - t.z)}), tree); check(club, 'cannot walk through a tree', p && p.d > 0.3, {tree, ...p}) }
 
     // 4 · a sticker on the pavement is collected by walking over it
-    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]; window.__qa.put(p.x, p.z + 2.5, Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
+    const st = await ev(() => { const H = window.__hood, i = H.level.pickups.findIndex((p, k) => p.kind === 'sticker' && !H.sim.got[k]); if (i < 0) return null; const p = H.level.pickups[i]
+      // (from open ground with nothing between: 2.5 m south of the first one is the inside of the kiosk, and which way he was let out of it was chance, 30.12.2026)
+      const open = (x, z) => { const o = window.__hoodShell.open(x, z); return o === true || !!o && !('blocked' in o) }
+      const from = Array.from({length: 16}, (_, k) => k / 16 * Math.PI * 2).find(t => [2.5, 2, 1.5, 1, 0.5].every(r => open(p.x + Math.sin(t) * r, p.z + Math.cos(t) * r))) ?? 0
+      window.__qa.put(p.x + Math.sin(from) * 2.5, p.z + Math.cos(from) * 2.5, from + Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
     if (st) { await walk(1800); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
     else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
 
     // 5 · a car stops for him instead of driving through him
     // (one that drives, with road left before its next corner: cars turn into other streets, `lib/life/rush/traffic.ts`)
-    const car = await ev(() => { const H = window.__hood, go = H.level.cars.filter(c => c.path && c.v > 0), ahead = c => { const all = c.path.cum[c.path.cum.length - 1]; return all - (((c.p0 + c.v * (H.sim.t - (c.held || 0))) % all + all) % all) }
+    // (the street has a clock of its own: it goes on while he stands in a talk or a film, sim.ts → streetT, 30.12.2026)
+    const car = await ev(() => { const H = window.__hood, street = H.sim.t + (H.sim.stroll || 0), go = H.level.cars.filter(c => c.path && c.v > 0), ahead = c => { const all = c.path.cum[c.path.cum.length - 1]; return all - (((c.p0 + c.v * (street - (c.held || 0))) % all + all) % all) }
       const c = go.find(c => ahead(c) > 40) || go[0]; if (!c) return null; return {i: H.level.cars.indexOf(c)} })
     if (car) {
-      const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t
+      const r = await ev(async i => { const H = window.__hood, c = H.level.cars[i], t = H.sim.t + (H.sim.stroll || 0)
         const lp = c.path, total = lp.cum[lp.cum.length - 1], u = ((c.p0 + c.v * (t + 1.5 - (c.held || 0))) % total + total) % total
         let k = 1; while (k < lp.cum.length - 1 && lp.cum[k] < u) k++
         const a = lp.pts[k - 1], b = lp.pts[k], f = (u - lp.cum[k - 1]) / ((lp.cum[k] - lp.cum[k - 1]) || 1)
@@ -168,8 +176,9 @@ try {
     // 7 · the HUD: the job line and its way chip never overlap
     const hud = await ev(() => { const j = document.querySelector('[data-life="hood-job"] b'), wy = document.querySelector('[data-life="hood-job"] bdi')?.parentElement; if (!j || !wy) return null; const a = j.getBoundingClientRect(), b = wy.getBoundingClientRect(); const ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return {overlap: Math.round(ov), job: [a.left, a.right], way: [b.left, b.right]} })
     check(club, 'the job line and its way do not overlap', hud && hud.overlap === 0, hud)
-    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
-    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.w >= 60 && wayW.h <= 40)), wayW)
+    const wayW = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent, cut: wy.scrollWidth - wy.clientWidth} })
+    // (measured on the text itself: a short way, “117 m”, is whole in a chip of 57 px, and a long one was cut in one of 68, 30.12.2026)
+    check(club, 'the way chip reads in one line, never crushed', wayW && (wayW.empty || (wayW.cut <= 1 && wayW.h <= 40)), wayW)
     await page.setViewportSize({width: 1366, height: 768}); await sleep(1500)
     const wayD = await ev(() => { const wy = document.querySelector('[data-life="hood-job"] bdi'); if (!wy || !wy.textContent) return {empty: true}; const r = wy.parentElement.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height), text: wy.textContent} })
     await page.setViewportSize({width: 390, height: 844}); await sleep(1500)

@@ -27,6 +27,8 @@ export type CinemaHandle = {
   titled: () => number
   /** he opened a talk or a game himself under the act's title: the title and its voice give way */
   untitle: () => void
+  /** somebody is speaking: a chapter's name does not lie over his face, whichever came first */
+  spoken: () => void
   /** stop the voice at once: the film narrator (useVoice) is about to speak, and one voice speaks at a time */
   hush: () => void
 }
@@ -145,7 +147,13 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
     if (was) { voiceStop('line'); next() }
   }, [next])
 
-  useImperativeHandle(ref, () => ({push, beat, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; shown.current = null; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, settle, titled, untitle, hush: () => voiceStop('line')}), [push, beat, settle, titled, untitle, duck])
+  const spoken = useCallback(() => {
+    const name = (c: CinemaCut) => (c.k === 'take' || c.k === 'road' || c.k === 'chapter') && !thenOf.current.has(c.id)
+    q.current = q.current.filter(c => !name(c))
+    if (shown.current && name(shown.current)) next()
+  }, [next])
+
+  useImperativeHandle(ref, () => ({spoken, push, beat, clear: () => { q.current = []; thenOf.current.clear(); busy.current = false; shown.current = null; setMain(null); setVo(null); setHead(null); voiceStop('line'); duck(false) }, settle, titled, untitle, hush: () => voiceStop('line')}), [push, beat, settle, titled, untitle, duck])
 
   const style = (ms: number) => ({['--cn-ms' as string]: `${ms}ms`})
   const m = main?.cut
@@ -162,7 +170,7 @@ export const CinemaLayer = forwardRef<CinemaHandle, Props>(function CinemaLayer(
           <p className={css.cnChapter} style={style(main.ms)} data-life="cinema-chapter"><small>{w('cinema.chapter', {n: String(m.n)})}</small><i>{w('cinema.chapter.story')}</i><b>{w(`story.m.${m.mission}.title`)}</b></p>
         </div>
       )}
-      {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
+      {m?.k === 'act' && main && <div className={css.cnAct} data-family={m.family} data-dir={m.dir} style={style(main.ms)} data-life="cinema-act"><b>{w(`cinema.family.${m.family}.${m.dir}`)}</b></div>}
       {m?.k === 'take' && main && <p className={css.cnTake} style={style(main.ms)} data-life="cinema-take"><small>{m.kicker ?? w('cinema.take')}</small><b>{w(`story.m.${m.mission}.title`)}</b></p>}
       {m?.k === 'gate' && main && (() => { const gw = gateWords(m.phase, m.half, m.gate), gv = m.gate ? {gate: m.gate} : undefined, done = pressed === m.id
         return (

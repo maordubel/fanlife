@@ -19,7 +19,7 @@ export type Moment = {mission: string; /** the step's line the moment follows (t
 
 export const MOMENTS: readonly Moment[] = [
   // the radio through the wall: who hears it first, and from whom
-  {mission: 'first-noise', line: 'story.s.first-noise.dad', ids: ['radio', 'window'], echo: 'six-short'},
+  {mission: 'open-radio', line: 'story.s.open-radio.end', ids: ['radio', 'window'], echo: 'six-short'},
   // the first shirt: worn at once over everything, or carried home folded to be shown
   {mission: 'six-short', line: 'story.s.six-short.shirt', ids: ['wear', 'carry'], echo: 'the-way-in'},
 ]

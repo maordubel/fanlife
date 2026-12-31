@@ -20,6 +20,7 @@ import {PATH_WORDS} from '@/lib/life/hood/story/script/words-paths'
 import {BIOS, SCRIPT_MISSIONS, actAfterSay, type ActId} from '@/lib/life/hood/story/script'
 import {ACTS} from '@/lib/life/hood/story/script/types'
 import {STORY_WORDS} from '@/lib/life/hood/story/words'
+import {FIRST_DAY} from '@/lib/life/hood/story/first-day'
 import {accept, applyEffects, endDay, isFinished, MISSIONS, missionById, newLife, nextMissions, resolve, SPINE} from '@/lib/life/hood/story/director'
 import {withTrack} from '@/lib/life/hood/story/tracks'
 import {failOf} from '@/lib/life/hood/story/miss'
@@ -165,7 +166,7 @@ function live(seed: number, code: string | null, club: string | null, target?: s
     expect(offers.length, `seed ${seed} age ${s.age}: nothing offered`).toBeGreaterThan(0)
     const mains = offers.filter(o => o.why === 'main')
     // (a big night waits for its one prep, heist.ts → LEAD: a life that plays only the chapters plays that too; so are the small chapters a year is made of, order.ts → OF_A_YEAR)
-    const pick = offers.find(o => need.has(o.mission.id)) ?? offers.find(o => o.mission.shared) ?? offers.find(o => o.mission.id.startsWith('bio-') && leadsTo(o.mission.aftermath, w))
+    const pick = (offers.length === 1 && FIRST_DAY.includes(offers[0]!.mission.id) ? offers[0] : undefined) ?? offers.find(o => need.has(o.mission.id)) ?? offers.find(o => o.mission.shared) ?? offers.find(o => o.mission.id.startsWith('bio-') && leadsTo(o.mission.aftermath, w))
       ?? offers.find(o => byId.has(o.mission.id) && leadsTo(effectsOf(o.mission), w)) ?? mains.find(o => leadsTo(effectsOf(o.mission), w)) ?? mains[0] ?? offers.find(o => isLead(o.mission) || isStation(o.mission) || isOfAYear(o.mission.id)) ?? (code || target ? null : offers.find(o => o.why === 'side' && r() < 0.5))
     if (!pick) { s = endDay(s).state; continue }
     const m = pick.mission

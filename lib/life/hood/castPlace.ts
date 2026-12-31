@@ -81,3 +81,9 @@ export function castSpots(cast: readonly CastEntry[], a: CastAreas): CastSpot[] 
   }
   return out
 }
+
+/** the hands of somebody at work on a table: no further from his shoulder than he gets to by leaning a little */
+export function nearHand(o: {x: number; y: number; z: number}, shoulder: {x: number; y: number; z: number}, most: number): void {
+  const x = o.x - shoulder.x, y = o.y - shoulder.y, z = o.z - shoulder.z, k = most / Math.max(most, Math.hypot(x, y, z))
+  o.x = shoulder.x + x * k; o.y = shoulder.y + y * k; o.z = shoulder.z + z * k
+}

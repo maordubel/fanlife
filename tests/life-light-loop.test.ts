@@ -68,11 +68,17 @@ describe('a computer opens like a phone does', () => {
     const f = s.slice(s.indexOf('const newcomers ='), s.indexOf('const settled = new WeakSet')); expect(f).toContain('PORTION.bytes'); expect(f).toContain('wornPrograms(r) : compileSafe(r, cam, scene)'); expect(f).not.toContain('layNow')
     // whoever stepped out of a picture is back right after it
     // (the last one out is the first one back: stepped out twice, he gets his own layers again and not none)
-    expect(s).toMatch(/composer\.render\(\); const b[^\n]+\n\s+stepBack\(\)\n/); expect(s).toMatch(/stepBack = \(\) => \{ for \(let i = stepped\.length; i--;\)/)
+    expect(s).toMatch(/composer\.render\(\); const b[^\n]+\n(?:\s+\}\n)?\s+stepBack\(\)\n/); expect(s).toMatch(/stepBack = \(\) => \{ for \(let i = stepped\.length; i--;\)/)
+  })
+  it('a cut that falls while the street is being laid is cut to when it is back, never drifted to (31.12.2026)', () => {
+    expect(s).toContain('if (resting && view.film?.cut) cutOwed = `${view.film.id}:${view.film.shot}`')
+    expect(s).toMatch(/cutOwed === `\$\{view\.film\.id\}:\$\{view\.film\.shot\}`\) view = \{\.\.\.view, film: \{\.\.\.view\.film, cut: true\}\}/)
   })
   it('nothing is drawn on first use on a phone, wherever it came from: the last look sends a portion and the rest steps out (30.12.2026)', () => {
     expect(s).toMatch(/if \(picCap && warmOn && !warming && !resting\) lastLook\(\)\n\s+\{ const a = performance\.now\(\); composer\.render\(\)/)
-    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (sent && sent + w > PORTION.bytes) { left = true; stepOut(m); return }')
+    const f = s.slice(s.indexOf('const lastLook ='), s.indexOf('const DESK_BREATH')); expect(f).toContain('if (w && sent && sent + w > PORTION.bytes) { left = true; stepOut(m); continue }'); expect(f).toContain('if (who && (who === hero || who.parent === hero || (lastIn.get(who) ?? -9) >= looks - 1)) { lastIn.set(who, looks); sent += w;') /* (who is in the picture, never in parts: hair and eyes without a face) */
+    // (and who comes into it comes whole, so much a picture: a cut to another street brought 17.8 MB of people and shops in one frame, 31.12.2026)
+    expect(f).toContain('if (c.w && sent && sent + c.w > TOGETHER) { left = true; who.traverse(stepOut); continue }'); expect(f).toContain('let sent = frameSent'); expect(s).toContain('bytes: quiet ? PORTION.bytes : TOGETHER'); expect(s).toContain('for (const o of mayWait(wait, troupe?.roots() ?? [])) stepOut(o)')
     // (and the picture that ends a laying is one as well)
     expect(s).toMatch(/i < 8 && lastLook\(\); i\+\+\) \{ stepBack\(\); await pause\(\)/)
   })

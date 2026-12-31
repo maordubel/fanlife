@@ -13,6 +13,8 @@ import * as THREE from 'three'
 import type {HomePlan, Rect} from '@/lib/life/hood/places/home'
 import type {InteriorKit} from '@/lib/life/hood/places/interior'
 import {roomEnv, surfaceMaterial} from './surfaces'
+import {transistor} from '../handThing'
+import {radioPrint} from '../human/print'
 
 export type InteriorCtx = {
   scene: THREE.Group; plan: HomePlan; kit: InteriorKit; lite: boolean
@@ -30,6 +32,10 @@ export type InteriorBuilt = {pieces: string[]
    *  tiles and sink, the painted contact shadows (the bake has the real ones) and the skirting */
   kitTakes: THREE.Object3D[]}
 
+/** the family's radio where it stands at home: the one his father has at the table. Its aerial is out of it (it is what the boy holds up) */
+export function familyRadio(keep: <T extends {dispose(): void}>(o: T) => T, shadow: boolean): THREE.Mesh {
+  const m = new THREE.Mesh(keep(transistor(false)), keep(new THREE.MeshStandardMaterial({map: keep(radioPrint()), vertexColors: true, roughness: 0.55})))
+  m.name = 'home-radio'; m.scale.setScalar(1.45); m.position.y = 0.125 * 1.45 / 2; m.castShadow = shadow; return m }
 export function dressInterior(c: InteriorCtx): InteriorBuilt {
   const {plan: p, kit, std, keep, put, hang, cutWall, all, lite} = c
   const pieces: string[] = [], kitTakes: THREE.Object3D[] = []
@@ -136,10 +142,8 @@ export function dressInterior(c: InteriorCtx): InteriorBuilt {
       put(wd, {...fx(0.22), z0: zc - 0.2, z1: zc + 0.2}, top + 0.3, top + 0.36)
       put(mat('#b9a27c', {roughness: 1}), {x0: x0 + 0.24, x1: x0 + 0.245, z0: zc - 0.18, z1: zc + 0.06}, top + 0.08, top + 0.26)
       for (const dz of [0.1, 0.18]) turned(new THREE.CylinderGeometry(0.025, 0.025, 0.03, 12), cream, x0 + 0.255, top + 0.1, zc + dz, 0, Math.PI / 2)
-    } else if (kit.radio === 'radio-transistor') { // a small set in its leather case, a strap over it
-      put(mat('#5b3b2b', {roughness: 0.6}), {...fx(0.09), z0: zc - 0.15, z1: zc + 0.15}, top, top + 0.19)
-      put(chrome, {x0: x0 + 0.09, x1: x0 + 0.095, z0: zc - 0.12, z1: zc + 0.02}, top + 0.04, top + 0.15)
-      put(dark, {x0: x0 + 0.04, x1: x0 + 0.05, z0: zc - 0.14, z1: zc + 0.14}, top + 0.19, top + 0.23)
+    } else if (kit.radio === 'radio-transistor') { // the family's own: the one Dad has at his table, the boy carries and THE VOICE IN THE RAIN plays (handThing.ts)
+      const m = familyRadio(keep, !lite); m.position.set(x0 + 0.12, top + m.position.y, zc); m.rotation.y = Math.PI / 2 - 0.18; c.scene.add(m)
     } else if (kit.radio === 'radio-cassette') { // the cassette radio: two speakers in chrome rings, the deck between them, the lit dial over it, a handle and an aerial
       const face = x0 + 0.14, round = (r: number, h: number, m: Parameters<typeof turned>[1], x: number, yy: number, z: number) => turned(new THREE.CylinderGeometry(r, r, h, 28), m, x, yy, z, 0, Math.PI / 2)
       put(mat('#2c2d30', {roughness: 0.4}), {...fx(0.14), z0: zc - 0.27, z1: zc + 0.27}, top, top + 0.26)

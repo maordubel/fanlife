@@ -146,7 +146,7 @@ export type Human = {
   rig?: Rig | null; arms?: Arms; stance?: Stance; /** how he bends to what is further than his arm (toward.ts) */ toward?: Toward
   /** each sole on the ground under it (ground.ts), and the ground */ ground?: Ground; floor?: FloorAt
   /** whom he looks at (gaze.ts), himself as somebody to look at, and everybody there is */ look?: Look; self?: Face; faces?: readonly Face[]
-  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when he was made, seconds (swap.ts `fresh`) */ madeAt?: number; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
+  s: Live; /** the head bone's scale this body was given (`headScale`) */ headK?: number; skinned: boolean; /** when he was made, seconds (swap.ts `fresh`) */ madeAt?: number; /** when (seconds) he last changed between the skinned body and the stand-in */ tierAt?: number; /** since when he has been near the lens without his own body (DOLL_WAIT) */ dollAt?: number; dist: number; /** `dist` as the budget sees it (bodyOrder), and as the skinned tier does */ order?: number; tier?: number; /** he wears the far body now */ farOn?: boolean; tR: THREE.Vector3; tL: THREE.Vector3; scale: number; dead: boolean
 }
 export type Troupe = {
   make(cast: CastId, o: HumanOptions, fallback: () => THREE.Group): THREE.Group
@@ -300,6 +300,9 @@ export const DUE = {seen: 60, behind: 30, gone: 130, rest: 40, atOnce: 2} as con
 /** on a phone a person waiting for his skinned body wears the far body from here, metres: the jointed stand-in is a wooden
  *  doll, and it stood four steps from him at the gate on a matchday, where there are more people than bodies (23.12.2026) */
 export const DOLL_TO = 2
+/** near the lens nobody is a doll for the moments his own body needs (its file on the way, his place in the picture just given back by a cut): he is not there yet, and then he is himself.
+ *  A smooth head in Rafi's hat stood behind the boy in the first picture of the packet film (30.12.2026). One whose body never comes is the doll after that. */
+export const DOLL_WAIT = {near: 9, s: 5} as const
 /** where the order of dressing changes for a person of the story, metres (`bodyOrder`) */
 export const NAMED_AFTER = 12
 /** on a phone somebody of the story (Dad waiting down the street) wears his own body, in his own clothes, this many metres
@@ -721,6 +724,7 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
     h.carries = !!o.outfit?.pieces.some(p => IN_HAND.has(p.id)); h.drum = !!o.outfit?.pieces.some(p => p.id === 'drum')
     let own2: OwnShirt | null = null
     if (o.outfit) { try { const wk = `${portraitId}|${aid}|${own ?? ''}|${era}`, d = tailorOf.dress(model, wk, a.height, o.outfit, h.b.head, !!o.jersey); h.worn = d.worn; h.sewn = wk; if (d.shirt) own2 = {neck: !o.outfit.print && (o.outfit.top.cut === 'polo' || o.outfit.top.cut === 'shirt' || o.outfit.top.cut === 'check') ? 'polo' : 'crew', who: wk, outfit: o.outfit} } catch (e) { warnOnce('outfit', e) } }
+    try { tailorOf.shod(model, `${portraitId}|${aid}|${own ?? ''}|${era}`, a.height, o.outfit?.shoes ?? '#efe9dc', o.trim ?? o.scarf?.p ?? '#3d4a5e') } catch (e) { warnOnce('shoes', e) }
     if (own === 'cast:yosef') inkYosef(model, keep)
     layScarf(h, model)
     if (o.jersey || own2) dressJersey(h, a, model, portraitId, own2)
@@ -977,6 +981,8 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
       // its own bounds), so on a phone, where no shadow is cast, the troupe tests a body-sized sphere against the lens itself
       const lensCut = x.lite && !!cam
       if (lensCut) { cam!.updateMatrixWorld(); lensF.setFromProjectionMatrix(spv.multiplyMatrices(cam!.projectionMatrix, cam!.matrixWorldInverse)) }
+      // (through a talk's narrow lens a man over the road is as large as one at his elbow)
+      const narrow = cam instanceof THREE.PerspectiveCamera ? Math.min(2.2, Math.max(1, 0.53 / Math.tan(cam.fov * Math.PI / 360))) : 1
       for (const h of all) {
         let vis = true; for (let p: THREE.Object3D | null = h.root; p; p = p.parent) if (!p.visible) { vis = false; break }
         h.root.getWorldPosition(v1)
@@ -1017,6 +1023,10 @@ export function createTroupe(x: {/** the height of the ground at a point: each s
         if (h.prop && !on) h.prop.visible = false
         if (h.puff && !on) h.puff.visible = false
         const wasFar = h.farOn; h.farOn = false
+        if (!(on && h.model) && h.dist >= 0 && h.dist < 1e8 && (h.o.rank ?? 2) > 0 && (h.root.getWorldPosition(v1), v1.distanceTo(eye) < DOLL_WAIT.near * narrow)) {
+          h.dollAt ??= clockNow
+          if (clockNow - h.dollAt < DOLL_WAIT.s) { if (h.classic) h.classic.visible = false; if (h.merged) h.merged.visible = false; return }
+        } else h.dollAt = undefined
         // the far body: not the player, not who is spoken to once his own body is here, not somebody sitting; packed into the troupe's one draw
         if (!(on && h.model) && h.dist < 1e8 && (h.dist >= 0 || !h.model) && (h.o.rank ?? 2) > 0 && !h.root.userData.onPave && !lensHidden(h.root) && (h.root.getWorldPosition(v1), v1.distanceTo(eye) > (x.lite ? DOLL_TO + (wasFar ? -1 : 0) : farFrom))) {
           h.root.getWorldQuaternion(fq); fe.setFromQuaternion(fq, 'YXZ')

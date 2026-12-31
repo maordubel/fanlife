@@ -9,6 +9,7 @@
 import type {TalkScript} from '../talk'
 import type {Act, Beat, Prop} from './speech'
 import {FIRST, FIRST_ANSWERS} from './staged-first'
+import {OFFERS} from './staged-offers'
 import {LINES} from './staged-lines'
 
 export type Answer = {/** what he says, in his words */ key: string; /** something he does instead of saying it */ act?: Act; prop?: Prop; /** how he says it */ as?: Beat['as']; /** what comes back before it takes effect */ reply?: readonly Beat[]}
@@ -16,16 +17,32 @@ const b = (who: string, key: string, o: Partial<Beat> = {}): Beat => ({who, key:
 
 export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   ...LINES,
+  ...OFFERS,
   ...FIRST,
   /* ── the opening, at home: his bed, and a voice through the wall that gives him somewhere to be ── */
   'wk.bed|b1|l0': [b('hero', 'bed.1', {as: 'thought'}), b('hero', 'bed.2', {as: 'thought', cut: true}), b('dad', 'bed.3', {as: 'shout', over: true}), b('hero', 'bed.4', {as: 'thought'})],
-  /* the radio (OPEN.02): the match is on, the voice drowns, and Dad runs out of hands */
-  'story.m.open-radio.offer': [b('radio', 'radio.0', {as: 'radio'}), b('radio', 'radio.1', {as: 'radio', cut: true}), b('dad', 'radio.2', {as: 'shout', over: true, mood: 'worried', gesture: 'shrug'}), b('dad', 'radio.3', {mood: 'worried', gesture: 'open'}), b('dad', 'radio.4', {mood: 'smile', gesture: 'point'})],
+  /* his first day (story/first-day.ts). Morning, at his father's table: the chair kept for him, what today is, and one ticket */
+  'story.m.one-ticket.offer': [b('dad', 'day.1', {mood: 'laugh', gesture: 'open'}), b('dad', 'day.2', {mood: 'warm', gesture: 'nod'}), b('mum', 'day.mum', {over: true}), b('dad', 'day.heard', {as: 'shout', mood: 'laugh'}), b('dad', 'day.3', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.m.one-ticket.again': [b('dad', 'day.again', {mood: 'laugh', gesture: 'open'})],
+  'story.s.one-ticket.birthday': [b('dad', 'day.here', {mood: 'proud', gesture: 'nod'}), b('hero', 'day.birthday', {shot: 'close'}), b('dad', 'day.closer', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.s.one-ticket.going': [b('dad', 'day.here', {mood: 'proud', gesture: 'nod'}), b('hero', 'day.us', {as: 'whisper', shot: 'close'}), b('dad', 'day.closer', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.m.one-ticket.c': [b('n', 'day.turn.1', {as: 'aside'}), b('n', 'day.turn.2', {as: 'aside', shot: 'close'})],
+  // the promise: it is kept two years later, word for word ('story.m.the-way-in.offer')
+  'story.s.one-ticket.end': [b('dad', 'day.end.1', {mood: 'warm', gesture: 'nod'}), b('dad', 'day.end.2', {as: 'whisper', mood: 'warm'}), b('hero', 'day.end.3', {as: 'whisper', shot: 'close'}), b('dad', 'day.end.4', {as: 'whisper', mood: 'worried', gesture: 'nod', shot: 'two'})],
+  /* afternoon: the street goes to the match, and the ticket with it */
+  'story.m.the-street-empties.offer': [b('neighbour', 'empty.1', {as: 'shout', mood: 'laugh', gesture: 'wave'}), b('hero', 'empty.2', {}), b('neighbour', 'empty.3', {mood: 'warm', gesture: 'shrug'}), b('neighbour', 'empty.4', {as: 'shout', mood: 'laugh', gesture: 'point'})],
+  'story.m.the-street-empties.again': [b('neighbour', 'empty.again', {as: 'shout', mood: 'laugh', gesture: 'point'})],
+  'story.s.the-street-empties.go': [b('dad', 'empty.go.1', {mood: 'smile'}), b('hero', 'empty.go.2', {shot: 'close'}), b('dad', 'empty.go.3', {as: 'whisper', mood: 'worried', shot: 'two'})],
+  'story.s.the-street-empties.stay': [b('dad', 'empty.stay.1', {mood: 'surprised'}), b('hero', 'empty.stay.2', {as: 'whisper', shot: 'close'}), b('dad', 'empty.stay.3', {as: 'whisper', mood: 'warm', gesture: 'nod', shot: 'two'})],
+  'story.m.the-street-empties.c': [b('n', 'empty.turn.1', {as: 'aside'}), b('n', 'empty.turn.2', {as: 'aside', shot: 'close'})],
+  'story.s.the-street-empties.end': [b('dad', 'empty.end.1', {mood: 'neutral'}), b('hero', 'empty.end.2', {shot: 'close'}), b('dad', 'empty.end.3', {as: 'whisper', mood: 'warm', gesture: 'shoulder', shot: 'close'}), b('dad', 'empty.end.4', {mood: 'smile', gesture: 'nod', shot: 'two'})],
+  /* evening, the radio (OPEN.02): the best seat they have, the sides are called, the voice drowns, and Dad runs out of hands */
+  'story.m.open-radio.offer': [b('dad', 'radio.seat', {mood: 'warm', gesture: 'nod'}), b('radio', 'radio.0', {as: 'radio'}), b('hero', 'radio.us', {as: 'whisper', shot: 'close'}), b('dad', 'radio.loud', {mood: 'laugh', shot: 'two'}), b('radio', 'radio.1', {as: 'radio', cut: true}), b('dad', 'radio.2', {as: 'shout', over: true, mood: 'worried', gesture: 'shrug'}), b('dad', 'radio.3', {mood: 'worried', gesture: 'open'}), b('dad', 'radio.4', {mood: 'smile', gesture: 'point'})],
   'story.m.open-radio.again': [b('dad', 'radio.again', {as: 'shout', mood: 'laugh', gesture: 'point'})],
   'story.s.open-radio.aerial': [b('dad', 'aerial.1', {as: 'whisper', gesture: 'point', mood: 'neutral'}), b('hero', 'aerial.2', {shot: 'close'}), b('dad', 'aerial.3', {mood: 'smile', shot: 'two'})],
   'story.s.open-radio.sill': [b('dad', 'sill.1', {gesture: 'point', mood: 'warm'}), b('hero', 'sill.2', {}), b('dad', 'sill.3', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
   'story.m.open-radio.c': [b('radio', 'cable.1', {as: 'radio', cut: true}), b('dad', 'cable.2', {mood: 'warm', gesture: 'point'}), b('dad', 'cable.3', {mood: 'smile'})],
-  'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'close'})],
+  'story.s.open-radio.end': [b('dad', 'found.1', {as: 'whisper', mood: 'surprised', gesture: 'nod'}), b('dad', 'found.2', {mood: 'smile'}), b('hero', 'found.3', {shot: 'close'}), b('dad', 'found.4', {as: 'whisper', mood: 'proud', gesture: 'ruffle', shot: 'two'})],
 
   /* ── the night on the roof (chapter 5): one radio, one building, and the only one light enough to climb. In both lives; Dad comes home wet in the first ── */
   'story.m.hta-the-roof.offer': [b('radio', 'roof.1', {as: 'radio', cut: true}), b('them', 'roof.2', {as: 'shout', over: true, mood: 'worried', gesture: 'open'}), b('them', 'roof.3', {mood: 'worried', gesture: 'point'}), b('hero', 'roof.4', {shot: 'close'}), b('them', 'roof.5', {mood: 'worried', gesture: 'shrug'}), b('them', 'roof.6', {as: 'whisper', mood: 'smile', gesture: 'shoulder', shot: 'two'})],
@@ -45,7 +62,9 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
   'story.heist.table': [b('them', 'table.1', {mood: 'proud', gesture: 'give'}), {who: 'hero', text: '', as: 'thought', still: 1500}, b('hero', 'table.2', {as: 'whisper', mood: 'surprised'}), b('them', 'table.3', {mood: 'smile'})],
 
   /* ── with Dad, on the way to a match (S1E3): two tickets, a hand, a place to meet, and the song that is already on ── */
-  'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give', prop: 'ticket'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'shoulder', shot: 'two'})],
+  // (called to the chair with the very words of that first morning)
+  'story.m.the-way-in.seat': [b('dad', 'day.2', {mood: 'warm', gesture: 'nod'})],
+  'story.m.the-way-in.offer': [b('dad', 'two.1', {mood: 'smile', gesture: 'give'}), b('hero', 'two.2', {}), b('dad', 'two.3', {mood: 'smile', gesture: 'shrug'}), b('hero', 'two.4', {as: 'whisper', shot: 'close'}), b('dad', 'two.5', {mood: 'proud', gesture: 'nod', shot: 'two'})],
   'story.s.the-way-in.dad': [b('dad', 'road.1', {mood: 'warm', gesture: 'open'}), b('hero', 'road.2', {shot: 'close'}), b('dad', 'road.3', {mood: 'laugh', gesture: 'shoulder', shot: 'two'}), b('hero', 'road.4', {}), b('dad', 'road.5', {mood: 'neutral', gesture: 'point'}), b('dad', 'road.6', {as: 'shout', mood: 'laugh', gesture: 'cheer'})],
   'story.s.the-way-in.mate': [b('mate', 'cutway.1', {as: 'whisper', mood: 'smile', gesture: 'point'}), b('hero', 'cutway.2', {}), b('mate', 'cutway.3', {as: 'shout', mood: 'laugh', gesture: 'wave'})],
   'story.s.the-way-in.neighbour': [b('neighbour', 'early.1', {mood: 'warm', gesture: 'nod'}), b('hero', 'early.2', {}), b('neighbour', 'early.3', {mood: 'smile'}), b('neighbour', 'early.4', {as: 'whisper', mood: 'smile', gesture: 'shrug'})],
@@ -67,6 +86,14 @@ export const STAGED: Readonly<Record<string, readonly Beat[]>> = {
 
 export const ANSWERS: Readonly<Record<string, Answer>> = {
   ...FIRST_ANSWERS,
+  'story.m.one-ticket.a.birthday': {key: 'sp.day.a.birthday', reply: [b('dad', 'day.a.birthday.r', {as: 'whisper', mood: 'smile', gesture: 'nod'})]},
+  'story.m.one-ticket.a.going': {key: 'sp.day.a.going', reply: [b('dad', 'day.a.going.r', {mood: 'surprised', gesture: 'shrug'})]},
+  'story.m.one-ticket.c.whose': {key: 'sp.day.whose', reply: [b('dad', 'day.whose.r', {mood: 'worried'})]},
+  'story.m.one-ticket.c.knees': {key: 'sp.day.knees', reply: [b('dad', 'day.knees.r', {mood: 'laugh', gesture: 'nod'})]},
+  'story.m.the-street-empties.a.go': {key: 'sp.empty.a.go'},
+  'story.m.the-street-empties.a.stay': {key: 'sp.empty.a.stay', as: 'whisper'},
+  'story.m.the-street-empties.c.why': {key: 'sp.empty.why'},
+  'story.m.the-street-empties.c.a-goal': {key: 'sp.empty.goal', as: 'shout', reply: [b('neighbour', 'empty.goal.r', {as: 'shout', mood: 'laugh', gesture: 'wave'})]},
   'story.m.open-radio.a.aerial': {key: 'sp.radio.a.aerial', act: 'give', reply: [b('dad', 'radio.a.aerial.r', {mood: 'smile', gesture: 'give'})]},
   'story.m.open-radio.a.sill': {key: 'sp.radio.a.sill', reply: [b('dad', 'radio.a.sill.r', {mood: 'surprised', cut: true})]},
   'story.m.open-radio.c.higher': {key: 'sp.cable.higher', reply: [b('dad', 'cable.higher.r', {mood: 'proud'})]},

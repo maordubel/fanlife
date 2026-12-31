@@ -7,6 +7,6 @@
 import type {Row} from './family-kit'
 
 export const MOMENT_ROWS: Readonly<Record<string, Row>> = {
-  'first-noise': {who: 'dad', at: 'near', does: 'crouch', lens: 'into', his: ['surprised', 'smile'], mood: ['surprised', 'warm'], thing: ['radio', 'h'], replies: {radio: ['ear-to', 'laugh'], window: ['call', 'laugh']}},
+  'open-radio': {who: 'dad', at: 'near', does: 'crouch', lens: 'into', his: ['surprised', 'smile'], mood: ['surprised', 'warm'], thing: ['radio', 'h'], replies: {radio: ['ear-to', 'laugh'], window: ['call', 'laugh']}},
   'six-short': {who: 'kiosk', at: 'near', does: 'folded', then: 'say', lens: 'into', his: ['smile', 'smile'], mood: ['smile', 'warm'], thing: ['kit', 'h'], replies: {wear: ['up', 'laugh'], carry: ['keep', 'warm']}},
 }

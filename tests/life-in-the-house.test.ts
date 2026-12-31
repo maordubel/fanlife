@@ -3,12 +3,14 @@ import {describe, expect, it, vi} from 'vitest'
 vi.mock('server-only', () => ({}))
 import {bringTo, comesStep, COMES, letGo, setOff, type Comes} from '@/lib/life/hood/district/comes'
 import {byTheRadio, calledBack, goesIn, HOUSE, houseScene, OF_THE_FLAT, ownDoor, yesInside} from '@/lib/life/hood/district/indoors'
+import {nearHand} from '@/lib/life/hood/castPlace'
+import {oneRadioAt} from '@/lib/life/rush-render/look/home'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {atHome, isFamily} from '@/lib/life/hood/family-turns'
 import {filmSees, nobodyElse, saysHour, type FilmWorld} from '@/lib/life/hood/film'
 import {hoodLevel} from '@/lib/life/hood/level'
 import {openLook} from '@/lib/life/hood/opening'
-import {radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
+import {homePlan, radioIn, roomAt, roomToStand} from '@/lib/life/hood/places/home'
 import {startHood} from '@/lib/life/hood/run'
 import {MISSIONS} from '@/lib/life/hood/story/director'
 import {TURN_FILMS, TURN_HOME, turnRoom, type StreetTurnId} from '@/lib/life/hood/turns'
@@ -39,7 +41,8 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     expect(calledBack({id: 'open-radio', place: 'home', giver: 'dad'}, home, spot.hero, seat)).toBe(true); expect(calledBack({id: 'open-radio', place: 'home', giver: 'dad'}, home, seat, spot.at)).toBe(false)
     // (what he has done there is seen there: the lens of a win has its room beside the two of them)
     expect(wonRoom(spot.hero, spot.at, 0, open)).not.toBeNull()
-    const noise = {id: 'first-noise', place: 'home', giver: 'dad'}; expect(goesIn(noise, home, seat)).toBe(false); expect(goesIn(noise, home, seat, true)).toBe(true)
+    // what is brought to his father at the table is taken at the table
+    expect(goesIn({id: 'first-noise', place: 'home', giver: 'dad'}, home, seat)).toBe(false)
     const clear = (x: number, z: number) => open(x, z) && inside(x, z) && roomToStand(home, x, z)
     const near = [spot.hero, ...[1.2, 2.2, 3.2].flatMap(r => [0, 1, 2, 3, 4, 5, 6, 7].map(k => ({x: spot.hero.x + r * Math.cos(k * Math.PI / 4), z: spot.hero.z + r * Math.sin(k * Math.PI / 4)})))].filter(q => open(q.x, q.z) && inside(q.x, q.z))
     for (const m of scenes) { const film = TURN_FILMS[m.id] as StreetTurnId; expect(TURN_HOME.includes(film) || atHome(film, m.place), m.id).toBe(true)
@@ -63,6 +66,16 @@ describe('LIFE · a scene of the house goes on in the house', () => {
     for (; c && !here && t < COMES.give; t += 1 / 30) { const n = comesStep(c, run, 1 / 30, true); c = n.c; here = n.here; by = Math.min(by, Math.hypot(dad.x - home.door.x, dad.z - home.door.z)) }
     expect(here).toBe(true); expect(by).toBeLessThan(0.9); expect(roomAt(home, dad.x, dad.z)).toBe('living'); letGo(c)
   })
+  for (const id of ['hapoel-tel-aviv', 'panathinaikos']) it(`${id}: his mother at her counter comes round it to him, wherever he stands in the flat`, () => {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), home = L.hood!.home!, run = startHood(L), mum = L.hood!.cast!.find(q => q.id === 'rachel')!, from = {x: mum.x, z: mum.z}
+    expect(roomAt(home, from.x, from.z)).toBe('kitchen'); let tried = 0
+    for (const room of ['living', 'hall', 'room'] as const) { const q = home.rooms[room]; for (let x = q.x0 + 0.6; x < q.x1; x += 1.3) for (let z = q.z0 + 0.6; z < q.z1; z += 1.3) {
+      if (!openGround(L, x, z) || !roomToStand(home, x, z)) continue
+      tried++; run.sim.x = x; run.sim.z = z; let c = setOff(run, 'rachel'), here = false, t = 0; expect(c, `${room} ${x} ${z}`).not.toBeNull()
+      for (; c && !here && t < COMES.give; t += 1 / 30) { const n = comesStep(c, run, 1 / 30, true); c = n.c; here = n.here; expect(openGround(L, mum.x, mum.z)).toBe(true) }
+      expect(here, `${room} ${x} ${z}`).toBe(true); letGo(c) } }
+    expect(tried).toBeGreaterThan(8); expect(Math.hypot(mum.x - from.x, mum.z - from.z)).toBeLessThan(0.05)
+  }, 60000)
   it('it is his own people who come in, about a thing of the house; the street calls from outside', () => {
     for (const id of ['open-radio', 'm01-frequency', 'f01-drawer']) expect(ownDoor(scenes.find(m => m.id === id)), id).toBe(true)
     expect(ownDoor(MISSIONS.find(m => m.id === 'open-wall'))).toBe(false); expect(readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')).toContain('!pl.plan && ownDoor(fm)')
@@ -82,6 +95,20 @@ describe('LIFE · a scene of the house goes on in the house', () => {
   })
   it('it goes in when its game is over or its turn has come, and not for what is said of it later', () => {
     const src = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
-    expect(src).toContain('if (!film || isEnd(film)) intoHouse(m)'); expect(src).toContain('else if (m?.turnAfterGame) { intoHouseRef.current(m)'); expect(src).toContain('c.say === key) intoHouseRef.current(m, true)')
+    expect(src).toContain('if (!film || isEnd(film)) intoHouse(m)'); expect(src).toContain('else if (m?.turnAfterGame) { intoHouseRef.current(m)')
+  })
+  it('while he is small the house has one radio, and it is furnished for the age he is', () => {
+    expect(oneRadioAt(6, 1984)).toBe(true); expect(oneRadioAt(11, 1989)).toBe(false)
+    expect(readFileSync('lib/life/rush-render/stage.ts', 'utf8')).toContain('age: o.heroAge ?? spec.age, scene, plan: level.hood.home')
+  })
+  it('whoever works at a table does not lie on it: what she holds comes up to her hands', () => {
+    const o = {x: 0.05, y: 0.94, z: 0.45}, s = {x: 0.17, y: 1.48, z: 0}, was = Math.hypot(o.x - s.x, o.y - s.y, o.z - s.z); nearHand(o, s, 0.58)
+    expect(was).toBeGreaterThan(0.65); expect(Math.hypot(o.x - s.x, o.y - s.y, o.z - s.z)).toBeLessThan(0.581); expect(o.y).toBeGreaterThan(0.94)
+    const near = {x: 0.1, y: 1.2, z: 0.3}; nearHand(near, s, 0.58); expect(near).toEqual({x: 0.1, y: 1.2, z: 0.3})
+  })
+  it('nothing stands in the doorway of his room, and Dad\'s armchair is a thing he goes round (owner, 30.12.2026)', () => {
+    const p = homePlan({x: -20, z: 40}, 18), xh = p.rooms.living.x1, chair = p.things.find(t => t.id === 'armchair')!
+    for (const b of p.things.filter(t => !t.id.startsWith('wall'))) expect(b.x0 < xh - 1.1 && b.x1 > xh - 2.3 && b.z1 > p.door.z - 5.2 && b.z0 < p.door.z - 0.9, b.id).toBe(false)
+    expect(roomToStand(p, (chair.x0 + chair.x1) / 2, (chair.z0 + chair.z1) / 2)).toBe(false); expect(roomToStand(p, xh - 1.7, p.door.z - 2.2)).toBe(true); expect(roomToStand(p, xh - 0.3, p.door.z)).toBe(true)
   })
 })

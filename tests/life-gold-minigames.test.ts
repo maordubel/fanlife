@@ -208,7 +208,9 @@ describe('a game in every way (way-acts.ts)', () => {
       if (w) { expect(extraDef(w.act) ?? w.act, `${m.id}/${a.id}`).toBeTruthy(); expect(w.at).toBeGreaterThanOrEqual(0); expect(w.at).toBeLessThan(a.steps.length); count[w.act] = (count[w.act] ?? 0) + 1 }
       if (!own && !w && a.steps.length) plain.push(`${m.id}/${a.id}`)
     }
-    expect(plain).toEqual([])
+    // (two scenes of his first day are lived and not played: at his father's table, and the ticket that is given away. The game of that day is its evening: first-day.ts)
+    const {WRITTEN_LATER} = await import('@/lib/life/hood/story/first-day')
+    expect(plain.filter(k => !WRITTEN_LATER.includes(k.split('/')[0]!))).toEqual([])
     // the written life's chapters are chosen by hand, every one of them a real act (one game, or a hand's list way by way)
     for (const m of MISSIONS.filter(q => q.kind === 'main')) if (!m.id.endsWith('-wall') && m.id !== 'the-way-in') expect(CHAPTER_ACTS[m.id] ?? HAND_ACTS[m.id], m.id).toBeTruthy()
     // variety: no one game is more than a fifth of the ways

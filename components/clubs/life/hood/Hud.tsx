@@ -154,8 +154,8 @@ export function Hud(p: HudProps) {
           </div>
           {/* the one thing to do now; the notebook opens from it */}
           {p.onNotebook
-            ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={`${p.objective} · ${w('hood.note.open')}`} data-life="hood-notebook-door"><b key={p.objective}>{p.objective}</b>{steps}{!p.title && way}<Icon n="chevron" /></button>
-            : <div className={ui.job} data-free={p.free}><b key={p.objective}>{p.objective}</b>{steps}{!p.title && way}</div>}
+            ? <button type="button" className={ui.job + ' min-h-tap'} data-free={p.free} onClick={p.onNotebook} aria-label={`${p.objective} · ${w('hood.note.open')}`} data-life="hood-notebook-door"><b key={p.objective} data-long={p.objective.length > 14}>{p.objective}</b>{steps}{!p.title && way}<Icon n="chevron" /></button>
+            : <div className={ui.job} data-free={p.free}><b key={p.objective} data-long={p.objective.length > 14}>{p.objective}</b>{steps}{!p.title && way}</div>}
           {tick && (
             <div className={ui.tick} role="status" data-hot={!!p.feel!.clock?.hot} data-life="hood-tick">
               {p.feel!.clock && <b>{p.feel!.clock.late ? w('feel.clock.late') : w(p.feel!.clock.key, {left: mmss(p.feel!.clock.left)})}</b>}

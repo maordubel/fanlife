@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {isYellowHex} from '@/lib/isYellow'
 import {DECADES, lampTone} from '@/lib/life/rush-render/era'
 import {clockAfter, clockForMission, clockLabel, DAY_MINUTES, dayPart, DUSK_LIGHT, FIRST_CLOCK, isDark, lightAt, missionStart, wrapDay} from '@/lib/life/hood/daylight'
+import {missionById} from '@/lib/life/hood/story/director'
 import {castFace, parseFlow, pick, urlOf} from '@/lib/life/hood/flowRef'
 import {parseSave} from '@/lib/life/hood/save'
 import {brandAccent, CREAM, LIME} from '@/lib/life/hood/shell'
@@ -65,9 +66,9 @@ describe('LIFE · the day (lib/life/hood/daylight.ts)', () => {
     expect([0, 6, 9, 13, 16, 17.9, 19, 20, 22].map(h => dayPart(h * 60))).toEqual(['night', 'dawn', 'morning', 'midday', 'afternoon', 'sunset', 'dusk', 'evening', 'night'])
   })
   it('keeps one clock: it only runs forward, wraps at midnight and reads as HH:MM', () => {
-    expect(clockLabel(FIRST_CLOCK)).toBe('17:40')
-    // the first yes never jumps the hour
-    expect(clockForMission(FIRST_CLOCK, {day: 'any', place: 'home', kind: 'main'})).toBe(FIRST_CLOCK)
+    expect(clockLabel(FIRST_CLOCK)).toBe('09:00')
+    // the first yes never jumps the hour: he wakes a few minutes before his friend has the news (story/first-day.ts)
+    const first = clockForMission(FIRST_CLOCK, missionById('one-ticket')!); expect(first).toBeGreaterThanOrEqual(FIRST_CLOCK); expect(first - FIRST_CLOCK).toBeLessThanOrEqual(15)
     expect(clockAfter(H(23, 59), 3)).toBeCloseTo(1, 5)
     expect(clockAfter(H(10), -50)).toBe(H(10))
     expect(wrapDay(-1)).toBe(DAY_MINUTES - 1)

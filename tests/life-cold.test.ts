@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import {describe, expect, it} from 'vitest'
-import {COLD, MAN, coldKeeper, putDown} from '@/lib/life/rush-render/look/cold'
+import {COLD, MAN, coldKeeper, mayWait, putDown} from '@/lib/life/rush-render/look/cold'
 
 /** a street of walls, one every 100 m, each with its own picture */
 function street(n: number) {
@@ -49,6 +49,20 @@ describe('what the card puts down (rule life-phone-card)', () => {
     const s = street(6); (s.walls[5]!.material as THREE.MeshStandardMaterial).map = s.map(0)
     s.stand(0, 0, COLD.rest * 3)
     expect(s.card.has(s.map(0))).toBe(true)
+  })
+  it('when a cut brings more than one picture may take, walls wait for the next one, and never a face without its coat', () => {
+    for (const manFirst of [true, false]) for (const bytes of [1.5e6, 6e6]) {
+      const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), card = new Set<THREE.Texture>(), mat = () => new THREE.MeshStandardMaterial({map: new THREE.Texture()}); cam.position.set(0, 1, 0); cam.lookAt(0, 1, 50)
+      const man = new THREE.Group(); man.position.set(0, 0, 12); for (const n of ['hair', 'coat', 'face', 'body']) { const m = new THREE.SkinnedMesh(new THREE.BoxGeometry(1, 2, 1), mat()); m.name = n; m.frustumCulled = false; man.add(m) }
+      const walls = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), mat()); m.name = `wall ${i}`; m.position.set(i * 3 - 1.5, 0, 16); return m }), all = manFirst ? [man, ...walls] : [...walls, man]; scene.add(...all); scene.updateMatrixWorld(true)
+      scene.traverse(o => { const t = ((o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined)?.map; if (t) { card.add(t); t.addEventListener('dispose', () => card.delete(t)) } })
+      const k = coldKeeper({scene, cam, me: () => ({x: 0, z: 900}), pictures: (m, out) => { out.push((m as THREE.MeshStandardMaterial).map!) }, onCard: t => card.has(t), send: t => { card.add(t) }, forget: () => undefined})
+      // another street for a while: nothing of this one is drawn, and all of it is put down
+      for (const o of all) o.visible = false; cam.position.z = 900; cam.lookAt(0, 1, 950); for (let t = 0; t < COLD.rest * 3; t += 0.25) k.frame(t); expect(card.size).toBe(0)
+      for (const o of all) o.visible = true; cam.position.z = 0; cam.lookAt(0, 1, 50); const wait = k.frame(COLD.rest * 3 + 0.1, {bytes, of: () => (0.62e6 * 3)}), out = mayWait(wait, [man])
+      expect(wait.length, `${manFirst} ${bytes}`).toBeGreaterThan(0); expect(out.every(o => o.name.startsWith('wall')), `${manFirst} ${bytes}`).toBe(true); expect(out).toHaveLength(wait.filter(o => o.name.startsWith('wall')).length)
+    }
+    const alone = new THREE.Mesh(); expect(mayWait([alone], [])).toEqual([alone])
   })
   it('a person is asked for by where he stands, many of one thing by the nearest of them and its own width', () => {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 0.5, 0.1, 5000), got = new Map<THREE.Texture, {w: number; far: number; span: number}>(); cam.position.set(0, 0, 0); cam.lookAt(0, 0, 50)

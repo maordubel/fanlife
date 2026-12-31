@@ -25,15 +25,16 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.m.no-ticket.c': [b('n', 'stub.turn.1', {as: 'aside'}), b('n', 'stub.turn.2', {as: 'aside'})],
   'story.m.open-wall.c': [b('n', 'wall.turn.1', {as: 'aside'}), b('n', 'wall.turn.2', {as: 'aside'}), b('n', 'wall.turn.3', {as: 'aside', shot: 'close'})],
   // the hook: whose scarf is that
-  'story.s.open-wall.end': [b('mate', 'wall.end.1', {mood: 'laugh', gesture: 'shoulder'}), b('hero', 'wall.end.2', {shot: 'close', prop: 'scarf'}), b('mate', 'wall.end.3', {mood: 'worried', gesture: 'shrug', shot: 'two'}), b('mate', 'wall.end.4', {as: 'whisper', mood: 'smile'})],
+  'story.s.open-wall.end': [b('mate', 'wall.end.1', {mood: 'laugh', gesture: 'shoulder'}), b('hero', 'wall.end.2', {shot: 'close'}), b('mate', 'wall.end.3', {mood: 'proud', gesture: 'nod', shot: 'two'}), b('mate', 'wall.end.4', {as: 'whisper', mood: 'worried', gesture: 'point'})],
 
-  /* the first noise (S1E1): the radio dies at the worst minute there is */
-  'story.m.first-noise.offer': [b('dad', 'noise.1', {as: 'shout', mood: 'worried', gesture: 'shrug', prop: 'radio'}), b('hero', 'noise.2', {}), b('dad', 'noise.3', {mood: 'worried', gesture: 'point'}), b('dad', 'noise.4', {mood: 'smile', gesture: 'shoulder'})],
+  /* the first noise (S1E1), the middle of his first day: the radio is dead, and Dad does not go without his scarf */
+  'story.m.first-noise.offer': [b('dad', 'noise.1', {as: 'shout', mood: 'worried', gesture: 'shrug', prop: 'radio'}), b('hero', 'noise.2', {}), b('dad', 'noise.3', {mood: 'worried', gesture: 'nod'}), b('hero', 'noise.4', {as: 'whisper', shot: 'close'}), b('dad', 'noise.5', {mood: 'neutral', gesture: 'point', shot: 'two'}), b('dad', 'noise.6', {mood: 'warm', gesture: 'shoulder'})],
+  'story.s.first-noise.mate': [b('mate', 'noise.mate.1', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('hero', 'noise.mate.2', {}), b('mate', 'noise.mate.3', {mood: 'smile', gesture: 'give', prop: 'scarf'}), b('mate', 'noise.mate.4', {mood: 'proud', gesture: 'scarfOn'})],
   // the hook: something in the kiosk's window is his size
-  'story.s.first-noise.mate': [b('mate', 'noise.mate.1', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('hero', 'noise.mate.2', {}), b('mate', 'noise.mate.3', {mood: 'smile', gesture: 'give', prop: 'scarf'}), b('mate', 'noise.mate.4', {as: 'whisper', mood: 'smile', gesture: 'point'})],
-  'story.s.first-noise.neighbour': [b('neighbour', 'noise.next.1', {mood: 'proud', gesture: 'nod'}), b('hero', 'noise.next.2', {}), b('neighbour', 'noise.next.3', {mood: 'warm', gesture: 'open'}), b('neighbour', 'noise.next.4', {as: 'whisper', mood: 'smile', gesture: 'shrug'})],
+  'story.s.first-noise.kiosk': [b('kiosk', 'noise.kiosk.1', {mood: 'neutral', gesture: 'nod'}), b('kiosk', 'noise.kiosk.2', {as: 'whisper', mood: 'warm'}), b('hero', 'noise.kiosk.3', {shot: 'close'}), b('kiosk', 'noise.kiosk.4', {mood: 'laugh', gesture: 'wave', shot: 'two'})],
+  'story.s.first-noise.neighbour': [b('neighbour', 'noise.next.1', {mood: 'proud', gesture: 'nod'}), b('hero', 'noise.next.2', {}), b('neighbour', 'noise.next.3', {mood: 'smile', gesture: 'open'}), b('neighbour', 'noise.next.4', {mood: 'laugh', gesture: 'cheer'})],
   'story.m.first-noise.c': [b('n', 'noise.turn.1', {as: 'aside'}), b('n', 'noise.turn.2', {as: 'aside', shot: 'close'})],
-  'story.s.first-noise.dad': [b('dad', 'noise.dad.1', {mood: 'proud'}), b('hero', 'noise.dad.2', {shot: 'close'}), b('dad', 'noise.dad.3', {as: 'whisper', mood: 'warm', shot: 'two'}), b('dad', 'noise.dad.4', {as: 'whisper', mood: 'smile'})],
+  'story.s.first-noise.dad': [b('hero', 'noise.dad.1', {}), b('dad', 'noise.dad.2', {mood: 'warm'}), b('hero', 'noise.dad.3', {shot: 'close'}), b('dad', 'noise.dad.4', {as: 'whisper', mood: 'worried', gesture: 'nod', shot: 'two'})],
 
   /* the shirt in the window (S1E2): he has been caught counting */
   'story.m.six-short.offer': [b('kiosk', 'six.1', {mood: 'warm', gesture: 'point'}), b('hero', 'six.2', {shot: 'close'}), b('kiosk', 'six.3', {mood: 'neutral', gesture: 'open', shot: 'two', prop: 'coin'}), b('hero', 'six.4', {}), b('kiosk', 'six.5', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
@@ -42,6 +43,9 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
   'story.s.six-short.neighbour.paid': [b('neighbour', 'six.paid.1', {mood: 'surprised', gesture: 'open'}), b('hero', 'six.paid.2', {}), b('neighbour', 'six.paid.3', {mood: 'laugh', gesture: 'give', prop: 'coin'})],
   'story.m.six-short.c': [b('n', 'six.turn.1', {as: 'aside'}), b('n', 'six.turn.2', {as: 'aside', shot: 'close'})],
   // the hook: there is something in a drawer at home
+  // two small errands that were only told what to do: each opens on what is missing first (30.12.2026)
+  'story.m.old-photo.offer': [b('them', 'old-photo.offer.1', {mood: 'smile'}), b('hero', 'old-photo.offer.2', {}), b('them', 'old-photo.offer.3', {mood: 'warm', gesture: 'point'}), b('them', 'old-photo.offer.4', {as: 'whisper', mood: 'smile', gesture: 'nod', shot: 'two'})],
+  'story.m.lost-ball.offer': [b('them', 'lost-ball.offer.1', {mood: 'worried', gesture: 'open'}), b('hero', 'lost-ball.offer.2', {}), b('them', 'lost-ball.offer.3', {mood: 'neutral', gesture: 'point'}), b('them', 'lost-ball.offer.4', {mood: 'worried', shot: 'two'})],
   'story.s.six-short.shirt': [b('kiosk', 'six.shirt.1', {mood: 'proud'}), b('hero', 'six.shirt.2', {shot: 'close'}), b('kiosk', 'six.shirt.3', {mood: 'smile', gesture: 'ruffle', shot: 'two'}), b('kiosk', 'six.shirt.4', {as: 'whisper', mood: 'smile', gesture: 'nod'})],
 
   /* the drawer (F01): it will not open, and he will not say why he wants it to */
@@ -108,5 +112,5 @@ export const FIRST_ANSWERS: Readonly<Record<string, Answer>> = {
 
 /** what each meeting leaves open, and the chapter that answers it: the last word said → the first word of the next */
 export const HOOKS: Readonly<Record<string, string>> = {
-  'sp.wall.end.4': 'first-noise', 'sp.noise.mate.4': 'six-short', 'sp.six.shirt.4': 'f01-drawer', 'sp.drawer.end.3': 'f02-colour', 'sp.loaf.4': 'half-a-loaf',
+  'sp.wall.end.4': 'half-a-loaf', 'sp.noise.kiosk.4': 'six-short', 'sp.six.shirt.4': 'f01-drawer', 'sp.drawer.end.3': 'f02-colour', 'sp.loaf.4': 'half-a-loaf',
 }

@@ -23,7 +23,7 @@ import type {HandSide} from './handThing'
 import {placesLook, type PlacesLook} from '@/lib/life/hood/places/worker'
 
 /** a conversation as the picture plays it: who speaks, with what face and hands, and how long this line has been on */
-export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number; /** how hard the line just heard moved him (0 … 1) */ jolt?: number; /** a thing passing between the two of them: where his hands go (handThing.ts) */ hand?: HandSide | null; /** something passes between them in this talk: he stands off by the length of two arms */ giving?: boolean}
+export type TalkDir = {who: string; mood?: Mood; gesture?: Gesture | null; you?: Mood; shot?: 'two' | 'close'; beat?: 'scarf' | null; speak: number; tt: number; /** how hard the line just heard moved him (0 … 1) */ jolt?: number; /** a thing passing between the two of them: where his hands go (handThing.ts) */ hand?: HandSide | null; /** something passes between them in this talk: he stands off by the length of two arms */ giving?: boolean; /** it is said across his own table, the boy on the other chair: he stays on his */ seated?: boolean}
 export type HoodDress = {
   at(id: string): {x: number; z: number} | null
   /** returns where the face of whoever is being talked to is (for the camera), or null */
@@ -34,7 +34,7 @@ export type HoodDress = {
   readonly shut: boolean
   /** where a person of the street stands, for a bubble by his head (lib/life/hood/speech): his body, or null when he is not here */
   figure(who: string): THREE.Group | null
-  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D} | null
+  update(sim: Sim, view: {hood?: {job: 'idle' | 'active' | 'done'}}, t: number, dt: number, talk: TalkDir | null, amb: AmbState | null, child: boolean, hero?: THREE.Object3D, /** people a film is directing this frame (`View.film`): left alone here */ film?: ReadonlySet<string> | null): {x: number; y: number; z: number; fig?: THREE.Object3D; /** where he will stand for this talk, once he is there */ goes?: {x: number; z: number}} | null
 }
 export type HoodCtx = {
   /** whose town it is (its signs are in its own language) */ club?: string | null
@@ -140,7 +140,7 @@ export function dressHood(x: HoodCtx): HoodDress {
       let live: string | null = job === 'idle' ? j?.giver ?? null : null
       const st = job === 'active' ? level.steps[sim.step] : null
       if (st?.kind === 'talk') live = hood.people.find(p => Math.hypot(p.x - st.x, p.z - st.z) < 0.5)?.id ?? null
-      let faceAt: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null
+      let faceAt: {x: number; y: number; z: number; fig?: THREE.Object3D; /** where he will stand for this talk, once he is there */ goes?: {x: number; z: number}} | null = null
       held.visible = false; tails.forEach(m => { m.visible = false })
       for (const q of figs) {
         const {p, f} = q
@@ -150,7 +150,8 @@ export function dressHood(x: HoodCtx): HoodDress {
         // he comes a step nearer to whoever he is talking to (never the other way round: nobody moves the player)
         let wx = 0, wz = 0
         if (!talking) q.near = false
-        if (talking && d > 0.01) { const g0 = talk?.gesture; if (talk?.giving) q.near = false; else if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
+        const sat = !!talk?.seated && talking && !!p.seat && Math.hypot(p.x - p.seat.x, p.z - p.seat.z) < 0.25
+        if (talking && d > 0.01 && !sat) { const g0 = talk?.gesture; if (talk?.giving) q.near = false; else if (g0 === 'shoulder' || g0 === 'ruffle' || g0 === 'scarfOn' || g0 === 'give' || talk?.beat) q.near = true
           // an arm's length, unless his hands have work on the boy: any nearer and his eyes on a child read as eyes on his own hands
           const reach = talk?.giving ? 0.84 : small ? (q.near ? 0.72 : 1.0) : 0.92, go = d > 3.2 ? 0 : Math.max(0, Math.min(1.5, d - reach)) /* called from down the street he stays on his step: the lens is set on where he stands (stage.ts, farT) */; wx = (sim.x - p.x) / d * go; wz = (sim.z - p.z) / d * go
           // from his table he gets up and steps out beside his chair, on the boy's side of it, and only then towards him
@@ -166,7 +167,7 @@ export function dressHood(x: HoodCtx): HoodDress {
         f.position.set(p.x + q.ox, f.position.y, p.z + q.oz)   // his height is the ground's (stage.ts, `standOn`)
         const to = Math.atan2(sim.x - f.position.x, sim.z - f.position.z)
         if (talking && talk) {
-          turnTo(f, to, dt, 7, 5)
+          turnTo(f, sat ? p.seat!.face : to, dt, 7, 5)
           let g = talk.gesture ?? null, mood = talk.mood ?? 'warm'
           if (talk.beat === 'scarf') { const tt = talk.tt; g = tt < 4.3 ? 'scarfOn' : tt < 6.9 ? 'ruffle' : 'shoulder'; mood = tt < 4.3 ? 'proud' : tt < 7.3 ? 'laugh' : 'smile' }
           const nextStep = job === 'active' ? level.steps[sim.step] : null
@@ -175,7 +176,7 @@ export function dressHood(x: HoodCtx): HoodDress {
           // a skinned father with a skinned son: he goes down on one knee for the scarf, and his hands arrive where they are going
           const real = isSkinned(f) && isSkinned(hero) && mv < 0.3
           let reach: THREE.Vector3 | null = null, reachL: THREE.Vector3 | null = null, kneel = 0
-          const pass = mv < 0.3 ? talk.hand ?? null : null
+          const pass = mv < 0.3 || !talk.giving /* (what he holds for the whole of it is in his hands as he walks) */ ? talk.hand ?? null : null
           if (pass) { reach = pass.reach; reachL = pass.reachL; g = null }
           else if (real && hands && humanPoint(hero, 'neck', nk) && humanPoint(hero, 'shoulderL', sL) && humanPoint(hero, 'shoulderR', sR) && humanPoint(hero, 'crown', cr)) {
             // the boy faces him: the hand on dad's right lands on the shoulder at dad's right
@@ -198,8 +199,10 @@ export function dressHood(x: HoodCtx): HoodDress {
           // his eyes are on the boy's, wherever the boy's are
           let down = kneel ? 0 : small ? (hands ? 0.14 : 0.02) : 0
           if (real && humanPoint(hero, 'eyes', cr) && humanPoint(f, 'eyes', hd)) down = Math.max(-0.5, Math.min(0.62, Math.atan2(hd.y - cr.y, Math.max(0.3, Math.hypot(hd.x - cr.x, hd.z - cr.z))) - (kneel ? 0 : small ? (hands ? 0.25 : 0.12) : 0)))
-          pose(f, {speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), speak: talk.speak, bend: kneel ? 0 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0) + (pass ? 0.3 * pass.look : 0), gaze: !pass || pass.look < 0.5, reach, reachL, kneel, ...(pass ? {palm: true, pass: true, grip: pass.grip} : {})}, t, dt)
+          if (sat) { if (g !== 'nod') g = null; reach = reachL = null; kneel = 0 }
+          pose(f, {...(sat ? {sit: true} : {}), speed: mv, mood, lean: -0.06 * (talk.jolt ?? 0), gesture: mv > 0.3 ? null : g, gestureYaw: Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(py), Math.cos(py)))), ...(sat ? {lookY: lookAt(f, to, dt)} : {}), speak: talk.speak, bend: kneel ? 0 : sat ? 0.08 : small ? (hands ? 0.5 : 0.24) : 0, lookDown: down * (kneel ? 1 : 0.78) - 0.1 * (talk.jolt ?? 0) + (pass ? 0.3 * pass.look : 0), gaze: !pass || pass.look < 0.5, reach, reachL, kneel, ...(pass ? {palm: true, pass: true, grip: pass.grip} : {})}, t, dt)
           faceAt = humanPoint(f, 'head', hd) ? {x: hd.x, y: hd.y + 0.085, z: hd.z, fig: f} : {x: f.position.x, y: tall * (small ? 1.5 : 1.62), z: f.position.z, fig: f}
+          faceAt.goes = {x: p.x + wx, z: p.z + wz}
           if (talk.beat === 'scarf' && talk.tt > 0.2 && talk.tt < 1.75 && mv < 0.3) {
             const J = (f.userData as FigureData).J
             J.wristL!.getWorldPosition(wl); J.wristR!.getWorldPosition(wr)
@@ -224,7 +227,7 @@ export function dressHood(x: HoodCtx): HoodDress {
             if (!away && q.at.work(f, {d, calls: calls || !!hail, child}, t, dt)) continue
             q.at.idle(f, {home: p, away, child}) }
           pose(f, {speed: mv, mood: !nearHim ? 'neutral' : giver || job === 'done' && p.id === j?.giver ? (d < 7 ? 'smile' : 'warm') : 'warm',
-            gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r ? 'open' : hail || calls ? 'wave' : null,
+            gesture: mv > 0.3 ? null : giver && d < 14 && d > 3.4 ? ((t * 0.15) % 1 < 0.45 ? 'wave' : null) : giver && d <= 3.4 && d > p.r && p.id !== 'kiosk' /* (behind his counter he looks up from his coins: two open hands in a doorway asked for something) */ ? 'open' : hail || calls ? 'wave' : null,
             lookY: nh, gaze: nearHim && d < 9, lookDown: small && d < 4 ? 0.22 : 0, bend: small && giver && d < 3.2 ? 0.2 : 0, speak: calls ? 1 : 0}, t, dt)
         }
       }

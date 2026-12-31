@@ -10,6 +10,7 @@
  * small jobs by what the way holds. A way that already plays (an act on one of its lines, a skill in the street, the
  * wall) keeps what it has. One act a mission, as before (`act:<mission>`). Pure and data only.
  */
+import {WRITTEN_LATER} from './first-day'
 import type {Mission, StoryStep} from './types'
 import type {ActId} from './script/types'
 import {CHALLENGES} from './challenge/table'
@@ -261,6 +262,8 @@ const pickOf = <T>(list: readonly T[], key: string): T => { let h = 0; for (cons
 
 /** a way that already plays: an act on one of its lines, a skill in the street, or the wall */
 function alreadyPlays(m: Pick<Mission, 'id'>, approach: {id: string; steps: readonly StoryStep[]}): boolean {
+  // (the first day tells its morning and its afternoon, and nothing is played over them: only the errand between the two has a small game of the street, before the aerial, first-day.ts)
+  if (WRITTEN_LATER.includes(m.id)) return true
   if (isSprayWall(m.id)) return true
   if (CHALLENGES[`${m.id}/${approach.id}`]?.kind === 'play') return true
   return approach.steps.some(s => s.do === 'talk' && !!actAfterSay(s.say))

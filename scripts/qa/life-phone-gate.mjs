@@ -67,13 +67,21 @@ async function films(p, only) {
   // somebody may be talking to him (the first one is his father): he says "not now", the last answer of a talk, and is in the street again
   const notNow = () => p.evaluate(() => { if (Date.now() - (window.__no ?? 0) < 1500) return; const b = [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1); if (b) { window.__no = Date.now(); b.click() } })
   const sayOn = () => p.evaluate(() => { if (![...document.querySelectorAll('[data-foot] button')].some(x => x.getClientRects().length)) document.querySelector('[data-life="hood-talk"] button[data-face]')?.click() })
+  const began = await p.evaluate(() => window.__hoodPos()), STEPS = [[0, 0], [3, 0], [-3, 0], [0, -3], [6, -2], [-6, -2], [0, -6]]
   for (const [name, want, ask] of [['won', 'won-', () => window.__hoodWon('half-a-loaf')], ['packet', 'got-packet', () => window.__hoodFirst('packet')], ['shirt', 'got-shirt', () => window.__hoodWon('six-short')], ['mood', 'later-mavro', () => window.__hoodMood('later-mavro')], ['day', 'day-turn', null]]) { if (only && !only.includes(name)) continue
     // (a slow machine says a line slowly: what is said to him is tapped on, like anybody does, until there is something to answer)
     for (let n = 0; !(await free()); n++) { if (n > 600) throw new Error('he never got away from who speaks to him'); await notNow(); if (n % 5 === 4) await sayOn(); await p.waitForTimeout(400) }
     // (the day goes by over the street that already played the others: that is how it was when the page closed)
     // (a pane goes in a wall near him as the first of them is asked for: its glass and its frame are new to the card with the film)
     if (name === 'won') await p.evaluate(() => { window.__hoodShell?.smash?.() })
-    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (ask) await p.evaluate(ask); else void dayTurns(p).then(() => { day = 'over' }, e => { day = 'failed'; console.log(`        (day: ${String(e.message).slice(0, 160)})`) })
+    // (seen free and asked in the same breath: his father began to speak between the two, the film waited behind the talk, and "never opened" was written over a card that held, 31.12.2026)
+    const asked = async () => { let moved = 0; for (let n = 0; n < 600; n++) { const r = await p.evaluate(`window.__hoodShell?.screen === 'playing' && !window.__hoodFilmT?.() ? {said: (${ask})() ?? null} : null`); if (r) { if (r.said) return
+      // (he may be on the chair kept for him at his father's table, or against a wall: he walks to the open street and it is asked for again. The film is still played or the case fails, 31.12.2026)
+      const step = STEPS[moved++]; if (!step) { console.log(`        (${name}: there is no room for it anywhere he stood)`); return }
+      const at = await p.evaluate(() => window.__hoodPos?.()); console.log(`        (${name}: no room for it where he stands, ${at}: he walks on)`)
+      await p.evaluate(([x, z]) => window.__hoodStand(x, z, 0), [began[0] + step[0], began[1] + step[1]]); await p.waitForTimeout(1500); continue } await notNow(); if (n % 5 === 4) await sayOn(); await p.waitForTimeout(400) } throw new Error('he was never free for the film') }
+    if (ask) await asked()
+    const from = Date.now(); let jump = from, was = 0, last = null, moved = 0, seen = null, ended = false, mb = 0, textures = 0, day = ask ? null : 'on'; if (!ask) void dayTurns(p).then(() => { day = 'over' }, e => { day = 'failed'; console.log(`        (day: ${String(e.message).slice(0, 160)})`) })
     // (the day has its own two waits, for the night to come and for the film to move, and fails by them: a slow machine took 248 seconds over
     // it and a slower one was cut off at 300 in the middle of it, 29.12.2026)
     while (ask ? Date.now() - from < 300000 : day !== 'failed') { const f = await on(); if (f) { const [id, t] = f.split(' '); if (id.startsWith(want)) seen = id
@@ -122,13 +130,15 @@ async function strokes(p, drawn, lose) {
 /** his own rooms over the street that stands: the wardrobe draws him once more, from the front, for its glass (a phone was closed on that
  *  very step after three minutes of play, 30.12.2026). Opened and closed twice, with the bag, the album and the map between */
 async function rooms(p) {
+  const at = s => p.waitForFunction(q => window.__hoodShell?.screen === q, s, {timeout: 60000, polling: 200})
   for (const to of ['cupboard', 'bag', 'album', 'map', 'cupboard']) {
-    // (looked at and opened in one breath: between the two a talk of the street opened, the game rightly opens no room over a talk, and the
-    //  case waited a minute for a room nobody had asked for again. A slow machine, 31.12.2026)
-    for (let n = 0; !await p.evaluate(t => { const h = window.__hoodShell, s = h?.screen; if (s === t) return true
-      if (s === 'playing') h.go({t: 'open', to: t}); else if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(s)) h.go({t: 'back'}); else [...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1)?.click()
-      return false }, to); n++) { if (n > 200) throw new Error(`the ${to} never opened`); await p.waitForTimeout(400) }
-    await p.waitForTimeout(5000)
+    // (the street is his and the room is opened in the same breath: his father called him again between the two, 30.12.2026)
+    for (let n = 0; !(await p.evaluate(t => { const h = window.__hoodShell; if (h.screen === 'playing') { h.go({t: 'open', to: t}); return true }
+      if (['cupboard', 'bag', 'album', 'map', 'pause', 'notebook'].includes(h.screen)) h.go({t: 'back'})
+      // (a line still being said is tapped on, as a thumb does: a runner draws a picture in two seconds, and the answers come after the last word)
+      else ([...document.querySelectorAll('[data-foot] button')].filter(x => x.getClientRects().length).at(-1) ?? document.querySelector('[data-life="hood-talk"] > button[data-face]'))?.click()
+      return false }, to)); n++) { if (n > 200) throw new Error(`he never came back to the street before the ${to}`); await p.waitForTimeout(400) }
+    await at(to); await p.waitForTimeout(5000)
     if (to === 'cupboard') console.log(`        (the wardrobe: ${await p.evaluate(() => window.__hoodGl?.()?.card?.mb ?? 0)} MB held)`)
   }
 }

@@ -8,7 +8,7 @@ import type {Terrace} from './streetSeats'
 
 type V = {x: number; z: number}
 /** half the way between the two chairs; `door` keeps the way out of the house free; `reach` is how far from his spot it may stand */
-export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1} as const
+export const TABLE = {half: 0.62, door: 1.7, reach: 7, /** nobody who walks comes nearer its middle than this */ round: 1, /** as far as a father's voice carries over his street */ calls: 21} as const
 export type DadTable = {terrace: Terrace; dad: V & {face: number}; friend: V & {face: number}; watcher: (V & {face: number}) | null}
 
 /** the nearest free place to where he stood: both chairs, the table and a step round it on open pavement, clear of the door */
@@ -28,6 +28,26 @@ export function dadTable(o: {dad: V; door: V; ok: (x: number, z: number) => bool
   return null
 }
 
+/** the chair across the table from the one he sits on */
+export const acrossFrom = (seat: V & {face: number}): V & {face: number} => ({x: seat.x + 2 * TABLE.half * Math.sin(seat.face), z: seat.z + 2 * TABLE.half * Math.cos(seat.face), face: Math.atan2(-Math.sin(seat.face), -Math.cos(seat.face))})
+/** one step of his way to that chair (`n` metres): round the table, never over it, then in beside the chair and on to it */
+export function stepToChair(at: V, chair: V & {face: number}, n: number): V & {there: boolean} {
+  const c = tableOf(chair), by = besideSeat(chair, at), d0 = Math.hypot(chair.x - at.x, chair.z - at.z), to = d0 < 0.95 ? chair : by, d = Math.hypot(to.x - at.x, to.z - at.z)
+  if (d0 <= n) return {x: chair.x, z: chair.z, there: true}
+  let x = at.x + (to.x - at.x) / (d || 1) * Math.min(n, d), z = at.z + (to.z - at.z) / (d || 1) * Math.min(n, d)
+  if (to === by) { const r = Math.hypot(x - c.x, z - c.z), min = 0.98; if (r < min) { const ox = (x - c.x) / (r || 1), oz = (z - c.z) / (r || 1), s = (by.x - c.x) * oz - (by.z - c.z) * ox > 0 ? 1 : -1; x = c.x + ox * min + oz * s * n; z = c.z + oz * min - ox * s * n } }
+  return {x, z, there: false}
+}
+/** may he be walked to that chair from here: near enough to be called over, and nothing but open ground on the very steps he would take. Further
+ *  off, or with a house between, nobody calls: the way to his father is on his map, and he is called when he comes round the corner */
+export function calledOver(at: V, chair: V & {face: number}, open: (x: number, z: number) => boolean): boolean {
+  if (Math.hypot(chair.x - at.x, chair.z - at.z) > TABLE.calls) return false
+  // (the last two metres are the table's own: its chairs and its board are no ground, and he goes round them by `stepToChair`)
+  // (a body's width of it, not a line)
+  let q = {x: at.x, z: at.z, there: false}; const w = 0.14, clear = (x: number, z: number) => open(x, z) && open(x + w, z) && open(x - w, z) && open(x, z + w) && open(x, z - w)
+  for (let n = 0; n < 170 && !q.there; n++) { q = stepToChair(q, chair, 0.2); if (Math.hypot(chair.x - q.x, chair.z - q.z) < 1.9) return true; if (!clear(q.x, q.z)) return false }
+  return q.there
+}
 /** where he stands once he is up: beside his chair on the boy's side, then up to 1.5 m nearer him, never through the table */
 export function upFrom(seat: V & {face: number}, boy: V, reach: number, clear?: (x: number, z: number) => boolean): V {
   const at = besideSeat(seat, boy), d = Math.hypot(boy.x - at.x, boy.z - at.z)

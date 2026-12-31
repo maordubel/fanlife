@@ -35,6 +35,10 @@
 .cnAct[data-family='record'] b { font-size: var(--fs-9); letter-spacing: var(--ls-label); }
 .cnAct[data-family='record'] b::before { content: ''; display: inline-block; inline-size: .55em; block-size: .55em; margin-inline-end: .5em; border-radius: 50%; background: var(--lg-deny); animation: cnBlink .8s steps(2) infinite; }
 
+/* the word comes in low, under the count to three that stands in the middle; and on the way out the street's own line is back at the top, so the film edge is off */
+.cnAct[data-dir='in'] { place-content: end center; padding-block-end: 22vh; }
+.cnAct[data-family='record'][data-dir='out'] { border-inline: 0; background: none; }
+
 /* VO — the narrator, lower third, while he speaks */
 .cnVo { position: absolute; inset-inline: 0; inset-block-start: calc(62px + var(--lg-safe-t)); margin-inline: auto; inline-size: fit-content; max-inline-size: min(100% - 28px, 40rem); padding: 8px 14px; text-align: center; font: var(--fw-body) var(--fs-line)/var(--lh-4) var(--lg-body); text-wrap: balance; color: var(--lg-cream); background: var(--strip); border-radius: var(--r-2); animation: cnUp .5s var(--e-out) both, cnOut .4s ease-in calc(var(--cn-ms) - .4s) forwards; }
 .cnVo small { display: block; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }

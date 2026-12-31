@@ -1,12 +1,13 @@
 /**
  * LIFE · the hood — WHAT THEY WERE DOING BEFORE HE CAME (rule life-first-minutes; owner, 25.12.2026: "more life in the characters").
  * The mate chips a ball up and lets it drop, the neighbour sweeps the step, the man at the kiosk counts his coins. Each stops when the
- * boy is near (`MEET.stop`), keeps the thing by him while they talk, and puts it down when he walks away from it. Two small
+ * boy is near (`MEET.stop`), keeps the thing by him while they talk, and puts it down when he walks away from it. Three small
  * things of plain geometry: no file is loaded for them.
  */
 import * as THREE from 'three'
 import {BUSINESS, chip, MEET, sweep, type Business} from '@/lib/life/hood/meet'
 import {pose, type Pose} from './figure'
+import {humanGrip} from './human/human'
 
 type P3 = {x: number; y: number; z: number}
 type Keep = <T extends {dispose(): void}>(x: T) => T
@@ -28,6 +29,11 @@ export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball: () => T
     const shaft = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.013, 0.015, 1.25, 8).translate(0, 0.72, 0)), std('#a07a50')), head = new THREE.Mesh(keep(new THREE.BoxGeometry(0.34, 0.05, 0.07).translate(0, 0.115, 0)), std('#5b3a26')), hair = new THREE.Mesh(keep(new THREE.BoxGeometry(0.33, 0.1, 0.06).translate(0, 0.05, 0)), std('#b89a62'))
     shaft.castShadow = head.castShadow = true; g.add(shaft, head, hair)
   }
+  // the day's coins in his left palm, and the one he is counting off them (his hands were held out with nothing in them, 30.12.2026)
+  const one = kind === 'count' ? new THREE.Mesh(keep(new THREE.CylinderGeometry(0.0125, 0.0125, 0.0022, 14)), std('#c4a45c')) : null
+  if (one) { const pile = keep(new THREE.CylinderGeometry(0.0125, 0.0125, 0.0022, 14)), s1 = std('#b9bdc3'), s2 = one.material
+    for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(pile, i % 2 ? s1 : s2); m.position.set(0.004 * Math.sin(i * 2.1), 0.004 + 0.0024 * i, 0.004 * Math.cos(i * 1.7)); g.add(m) }
+    g.add(one) }
   if (g.children.length) scene.add(g)
   // from his own body to the street: x to his left, z ahead of him
   const at = (f: THREE.Object3D, x: number, y: number, z: number, o: THREE.Vector3) => { const c = Math.cos(f.rotation.y), s = Math.sin(f.rotation.y); return o.set(f.position.x + x * c + z * s, f.position.y + y, f.position.z - x * s + z * c) }
@@ -42,7 +48,9 @@ export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball: () => T
       else if (kind === 'sweep') { const s = sweep(t); g.visible = true; at(f, s.x, 0.01, s.z, foot); at(f, 0.05 - s.x * 0.25, 1.3, 0.2, top); shaftTo(f.rotation.y); been = true
         r.copy(foot).lerp(top, 0.62); l.copy(foot).lerp(top, 0.9); p.reach = r; p.reachL = l; p.grip = 1; p.bend = 0.12; p.lookDown = 0.42; p.lean = 0.04 }
       else { p.idle = 'count'; p.lookDown = 0.34 }
-      pose(f, p, t, dt); return true
+      pose(f, p, t, dt)
+      if (one) { g.visible = humanGrip(f, 'l', g.position, dir); if (g.visible) { g.quaternion.identity(); one.visible = humanGrip(f, 'r', one.position, dir); if (one.visible) one.position.sub(g.position) } }
+      return true
     },
     idle(f, o) {
       if (kind === 'count' || (kind === 'chip' && !o.child) || (!been && o.away)) { g.visible = false; return null }

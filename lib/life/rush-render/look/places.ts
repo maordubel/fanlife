@@ -17,6 +17,7 @@
  */
 import {still} from './painted'
 import * as THREE from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
 import type {Level} from '@/lib/life/rush/level'
@@ -39,6 +40,7 @@ type Part = [THREE.BufferGeometry, string]
 /** a box by its two corners (x0..x1, y0..y1, z0..z1) */
 const bx = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
 /** a box of size (w, h, d) turned about x by `ax` then placed at (x, y, z) */
+const soft = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 3, r)
 const tilted = (w: number, h: number, d: number, ax: number, x: number, y: number, z: number, az = 0) => new THREE.BoxGeometry(w, h, d).rotateX(ax).rotateZ(az).translate(x, y, z)
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void): THREE.CanvasTexture {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!)
@@ -77,8 +79,12 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
   for (const y of [0.95, 1.4, 1.85]) p.push([bx(-0.78, -0.5, y, y + 0.03, -1.15, 1.15), wood])
   p.push([bx(0.2, 0.36, 1.5, 1.72, -1.16, -1.1), '#22252a'])
   // the chest freezer by the door: the rounded pale one of the 80s, the white box with a band later
-  if (kit.freezer === 'freezer-round') { p.push([bx(-0.7, 0.4, 0, 0.78, -2.05, -1.42), '#b9ccd0'], [tilted(1.1, 0.1, 0.63, 0, -0.15, 0.83, -1.735), '#d4dfe0']) }
-  else { p.push([bx(-0.7, 0.4, 0, 0.82, -2.05, -1.42), '#eceae4'], [bx(-0.71, 0.41, 0.42, 0.56, -2.06, -1.41), ok(c.skin.p, '#6b6f78')], [bx(-0.7, 0.4, 0.82, 0.86, -2.05, -1.42), '#c9ccd0']) }
+  // (30.12.2026: it was a bare grey box, and the lens stands beside it in half the kiosk's scenes: enamel with round corners on a dark plinth, a rubber seam, two lids with their steel rims and a handle, and a stripe in the club's colour)
+  { const round = kit.freezer === 'freezer-round', enamel = round ? '#dfe6e2' : '#eef0ee', r = round ? 0.07 : 0.03
+    p.push([bx(-0.64, 0.34, 0, 0.1, -2.0, -1.47), '#33383c'], [soft(1.1, 0.62, 0.63, r).translate(-0.15, 0.4, -1.735), enamel], [soft(1.112, round ? 0.075 : 0.16, 0.642, 0.03).translate(-0.15, 0.5, -1.735), ok(c.skin.p, '#6b6f78')])
+    p.push([bx(-0.68, 0.38, 0.7, 0.735, -2.03, -1.44), '#2b2f33'], [soft(1.12, 0.09, 0.65, round ? 0.04 : 0.02).translate(-0.15, 0.775, -1.735), round ? '#c9d3d1' : '#d5d9da'])
+    for (const lx of [-0.42, 0.12]) p.push([bx(lx - 0.25, lx + 0.25, 0.818, 0.828, -2.0, -1.47), steel], [bx(lx - 0.225, lx + 0.225, 0.826, 0.834, -1.975, -1.495), '#9fb4bb'], [soft(0.16, 0.025, 0.03, 0.012).translate(lx, 0.848, -1.53), '#e9ecea'])
+  }
   // a stack of bottle crates and the newspaper rack on the other side
   // crates: slatted wood before the 80s, plastic after (the dark red and grey of the bottlers, never a brand)
   for (let k = 0; k < 3; k++) p.push([bx(-0.75, -0.2, k * 0.3, k * 0.3 + 0.28, 1.42, 1.92), kit.crate === 'crate-wood' ? (k % 2 ? '#8a6a48' : '#7a5a3c') : k % 2 ? '#4a4f56' : ok('#7a2e2a', '#5d5a56')])
@@ -87,9 +93,15 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
     for (let k = 0; k < 4; k++) p.push([tilted(0.06, 0.34, 0.54, 0, 0.36, 0.35 + k * 0.26, 1.75, -0.25), k % 2 ? cream : '#cfc8b8']) }
   // two chairs by the freezer for the men who sit there: wooden before the monobloc, the white plastic one after
   for (const [cz, yaw] of [[-2.75, 0.3], [-3.45, -0.5]] as const) { const cx = 0.15
-    if (kit.chair === 'chair-monobloc') p.push([bx(cx - 0.22, cx + 0.22, 0.42, 0.46, cz - 0.22, cz + 0.22).rotateY(0), '#eceae4'], [bx(cx - 0.22, cx - 0.18, 0.46, 0.86, cz - 0.22, cz + 0.22), '#eceae4'], [bx(cx - 0.2, cx + 0.2, 0, 0.42, cz - 0.2, cz + 0.2).scale(1, 1, 1), '#e2e0da'])
+    // (the monobloc as it is: a scooped seat on four splayed legs, a back of slats under its rail, two arms: 30.12.2026, it was two white blocks)
+    if (kit.chair === 'chair-monobloc') { const at = new THREE.Matrix4().makeRotationY(yaw).setPosition(cx, 0, cz), W = '#eceae4', dim = '#dcd9d1', put = (g2: THREE.BufferGeometry, c2 = W) => p.push([g2.applyMatrix4(at), c2])
+      put(soft(0.46, 0.035, 0.44, 0.015).translate(0, 0.43, 0)); put(bx(-0.2, 0.2, 0.36, 0.415, 0.185, 0.2), dim); put(bx(-0.2, 0.2, 0.36, 0.415, -0.2, -0.185), dim)
+      for (const lx of [-1, 1]) for (const lz of [-1, 1]) put(new THREE.CylinderGeometry(0.026, 0.019, 0.43, 6).rotateX(lz * -0.1).rotateZ(lx * 0.1).translate(lx * 0.205, 0.213, lz * 0.195), dim)
+      for (let q = 0; q < 5; q++) put(bx(-0.011, 0.011, 0, 0.36, -0.031, 0.031).rotateZ(0.16).translate(-0.215, 0.45, -0.152 + q * 0.076))
+      put(soft(0.035, 0.09, 0.42, 0.015).rotateZ(0.16).translate(-0.28, 0.83, 0))
+      for (const lz of [-1, 1]) { put(soft(0.42, 0.028, 0.055, 0.012).translate(-0.02, 0.64, lz * 0.235)); put(bx(-0.016, 0.016, 0.42, 0.63, -0.02, 0.02).translate(0.165, 0, lz * 0.23), dim) } }
     else p.push([bx(cx - 0.21, cx + 0.21, 0.42, 0.46, cz - 0.21, cz + 0.21), wood], [bx(cx - 0.21, cx - 0.17, 0.46, 0.9, cz - 0.21, cz + 0.21), wood], ...[[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].map(([dx, dz]) => [bx(cx + dx! - 0.02, cx + dx! + 0.02, 0, 0.42, cz + dz! - 0.02, cz + dz! + 0.02), wood] as Part))
-    void yaw }
+    }
   // the drinks fridge with its glass door (the frame; the lit door is in the glow mesh)
   if (kit.fridge) p.push([bx(-0.76, -0.2, 0, 1.95, 0.62, 1.16), '#e6e4df'])
   const shell = mesh(keep(painted(p)), keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.82})), 'kiosk-shell'); shell.userData.era = tags; g.add(shell)
@@ -144,7 +156,9 @@ export function dressKiosk(c: KioskCtx): THREE.Group {
     housePaper({town: c.skin.town, lite: c.lite ?? false, banned: c.banned, own: c.skin.p, keep}), 'kiosk-paper', keep)) }
   // the wall's marks of the years on the kiosk's side over the freezer: painted slogans in brush, sprayed tags, stencils (no letter you could read)
   { const gt = keep(canvasTex(256, 128, x => { x.clearRect(0, 0, 256, 128); const ink = [ok('#8a2a24', '#3b4250'), '#1d1f24', '#3b4a62', '#5a6b52'].filter(h => !c.banned(h))
-      if (kit.graffiti === 'graffiti-brush') { x.lineCap = 'round'; x.lineWidth = 11; x.strokeStyle = ink[0]!; x.globalAlpha = 0.75; for (let k = 0; k < 6; k++) { const bx0 = 18 + k * 36; x.beginPath(); x.moveTo(bx0, 40 + c.rnd() * 10); x.lineTo(bx0 + 10 + c.rnd() * 14, 44 + c.rnd() * 30); x.stroke() } x.lineWidth = 6; x.beginPath(); x.moveTo(14, 98); x.lineTo(236, 92); x.stroke() }
+      // what children chalked there: a heart, a ball, a goal with a number of strokes beside it (six slanted dashes read as nothing: 30.12.2026)
+      if (kit.graffiti === 'graffiti-brush') { x.lineCap = x.lineJoin = 'round'; x.lineWidth = 5; x.strokeStyle = '#f3ede0'; x.globalAlpha = 0.62; x.beginPath(); x.moveTo(52, 92); x.bezierCurveTo(4, 58, 30, 22, 52, 46); x.bezierCurveTo(74, 22, 100, 58, 52, 92); x.stroke()
+        x.beginPath(); x.arc(134, 82, 17, 0, Math.PI * 2); x.moveTo(121, 74); x.quadraticCurveTo(134, 86, 148, 74); x.moveTo(134, 81); x.lineTo(134, 98); x.stroke(); x.beginPath(); x.moveTo(176, 98); x.lineTo(176, 48); x.lineTo(240, 48); x.lineTo(240, 98); x.stroke(); x.lineWidth = 2; x.beginPath(); for (let k = 1; k < 6; k++) { x.moveTo(176 + k * 10.7, 50); x.lineTo(176 + k * 10.7, 94) } for (const y of [62, 75, 88]) { x.moveTo(178, y); x.lineTo(238, y) } x.stroke() }
       else if (kit.graffiti === 'graffiti-tag') { x.lineWidth = 4; x.globalAlpha = 0.85; for (let k = 0; k < 3; k++) { x.strokeStyle = ink[k % ink.length]!; x.beginPath(); let px = 20 + k * 70, py = 60 + k * 8; x.moveTo(px, py); for (let s2 = 0; s2 < 7; s2++) { px += 8 + c.rnd() * 6; py += (c.rnd() - 0.5) * 40; x.quadraticCurveTo(px - 10, py - 30 * c.rnd(), px, py) } x.stroke() } }
       else { x.globalAlpha = 0.7; x.fillStyle = '#2a2b2e'; for (let k = 0; k < 2; k++) { const cx = 70 + k * 110; x.beginPath(); for (let a = 0; a < 10; a++) { const r = a % 2 ? 14 : 34, t = a * Math.PI / 5; x.lineTo(cx + Math.cos(t) * r, 64 + Math.sin(t) * r) } x.fill() } } }))
     const gm = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.5, 0.75)), keep(new THREE.MeshStandardMaterial({map: gt, transparent: true, roughness: 0.9, depthWrite: false})))

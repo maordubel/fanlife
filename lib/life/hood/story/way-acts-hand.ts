@@ -44,6 +44,10 @@ const HAND: Readonly<Record<string, string>> = {
   'gang-after-loss/the-joke': 'terrace-echo three-yeses', 'the-new-gate-monday/own-it': 'three-yeses', 'the-end-monday/own-it': 'three-yeses keepsake-give', 'the-promise/both-halves': 'keepsake-give',
   // the cloth and the paper
   'stp-low-window/far-holder': 'banner-crew', 'stp-low-window/grips': 'banner-crew', 'r-abroad-s4/the-banner': 'tifo-mosaic cuff-roll',
+  // (what is played with the thing that was sent for: the cloth goes up)
+  'r-ter-s1/the-cloth': 'banner-crew', 'r-ter-s3/roll-it': 'banner-crew',
+  // (a meeting is won by the people in it; the cans are paid for: three scenes of one terrace, not three times one game)
+  'r-ter-s1/the-meeting': 'three-yeses', 'r-ter-s2/the-cans': 'coin-count',
   'r-ter-s2/ask-the-team': 'tifo-mosaic banner-crew', 'stp-ink-runs/skip-letter': 'tifo-mosaic chalk-goal', 'stp-black-card/fold': 'tifo-mosaic chalk-goal',
   'stp-black-card/cut': 'tifo-mosaic print-room', 'stp-next-hands/let-him': 'banner-crew ticket-desk', 
   'kit-dry-top/the-hamper': 'shirt-rescue drawer-pull', 'fanzine-letter/the-page': 'fanzine-deadline print-room', 'the-room/the-letter': 'fanzine-deadline print-room',
@@ -142,7 +146,7 @@ const HAND: Readonly<Record<string, string>> = {
   'm07-chalk/yard': 'penalty-wall street-football', 'm09-wind/run': 'concourse-walk platform-run', 'm15-espresso/pass-by': 'concourse-walk dads-pace',
   'm20-barrys-step/tub': 'keepsake-give three-yeses', 'm21-alexs-shift/swap': 'three-yeses phone-call', 'm23-eye-level/boots': 'four-sightlines find-my-people', 'm23-eye-level/kneel': 'four-sightlines',
   'musician-paid-set/the-credit': 'fanzine-deadline ticket-desk', 'night-four-ways/at-work': 'late-shift crate-shift', 'no-ticket-thing/flag': 'print-room tifo-mosaic', 'no-ticket-thing/radio': 'radio-dial',
-  'no-ticket/ask-dad': 'ticket-desk keepsake-give', 'old-photo/look': 'who-was-there', 'organiser-shift/ask-her': 'three-yeses ticket-desk', 'organiser-shift/the-rota': 'kit-detective three-yeses',
+  'no-ticket/ask-dad': 'ticket-desk keepsake-give', 'old-photo/look': 'who-was-there', 'organiser-shift/ask-her': 'ticket-desk three-yeses', 'organiser-shift/the-rota': 'three-yeses',
   'pao-other-side/alone-early': 'pocket-check four-journeys', 'pao-same-coat/by-train': 'platform-run four-journeys', 'pao-same-coat/strangers': 'spot-the-shirt find-my-people', 'pao-call-me/broadcast': 'radio-dial', 'pao-first-look/steady': 'concourse-walk dads-pace find-my-people', 'pao-first-to-see/rail': 'four-sightlines find-my-people', 'pao-first-to-see/rows': 'find-my-people concourse-walk',
   'pao-the-chair/turn': 'radio-dial spot-the-shirt', 'paying-back/the-crew-tin': 'coin-count keepsake-give', 'paying-back/the-next-kid': 'bus-fare coin-count',
   'player-no-bench/the-rail': 'spot-the-shirt four-sightlines', 'press-cropped/the-ticket': 'ticket-desk programme-hunt',

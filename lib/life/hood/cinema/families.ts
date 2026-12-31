@@ -27,11 +27,13 @@ const BY_ACT: Readonly<Record<string, Family>> = {
   // hands
   'drawer-pull': 'hands', 'packet-open': 'hands', 'cuff-roll': 'hands', 'keepsake-give': 'hands', 'shirt-rescue': 'hands', 'sticker-triangle': 'hands',
   'crest-kit': 'hands', 'banner-crew': 'hands', 'tifo-mosaic': 'hands', 'print-room': 'hands', 'cloth-roll': 'hands', 'mosaic-raise': 'hands', 'press-night': 'hands', cloth: 'hands', mosaic: 'hands', press: 'hands', 'one-taxi': 'hands', 'on-shoulders': 'hands', up: 'hands', 'bus-list': 'hands', bus: 'hands', cab: 'hands', 'stall-shift': 'hands', 'swap-wall': 'hands', 'shelter-shift': 'hands', stall: 'hands', swap: 'hands', paw: 'hands', 'chalk-goal': 'hands', carry: 'hands', rope: 'hands',
+  // (loading crates by hand: “Recording.” over a van full of bottles said nothing, 30.12.2026)
+  'late-shift': 'hands', 'crate-shift': 'hands',
   // voice
   'terrace-echo': 'voice', 'drum-tempo': 'voice', 'encore-beat': 'voice', 'march-walk': 'voice', 'derby-eve': 'voice', 'capo-lead': 'voice', capo: 'voice', march: 'voice', wake: 'voice', 'three-yeses': 'voice', chant: 'voice',
   // record
   'radio-dial': 'record', 'phone-call': 'record', 'touchline-mic': 'record', 'one-exposure': 'record', 'fanzine-deadline': 'record', 'leaflet-ledger': 'record',
-  'ticket-desk': 'record', 'late-shift': 'record', 'crate-shift': 'record', 'cup-table': 'record', 'guarantee-sign': 'record', exhibition: 'record',
+  'ticket-desk': 'record', 'cup-table': 'record', 'guarantee-sign': 'record', exhibition: 'record',
 }
 
 /** the family of an act; an act nobody has filed plays as a close-up (hands), the quietest cut */

@@ -125,7 +125,7 @@ export function packetRoom(hero: V, heading: number, stands: (x: number, z: numb
   for (const turn of [0, 0.7, -0.7, 1.4, -1.4, 2.4, -2.4, Math.PI]) {
     const d = {x: Math.sin(heading + turn), z: Math.cos(heading + turn)}, at = add(hero, d, PACKET_AT)
     if (!stands(at.x, at.z) || !stands(add(hero, d, 1.5).x, add(hero, d, 1.5).z)) continue
-    for (const s of [1, -1]) { const a = {x: -d.z * s, z: d.x * s}; if ([0.7, 1.4, 2].every(n => { const p = add(add(hero, d, 0.2), a, n); return stands(p.x, p.z) })) return {at, toward: add(hero, a, 10)} }
+    for (const s of [1, -1]) { const a = {x: -d.z * s, z: d.x * s}; if ([0.7, 1.4, 2].every(n => { const p = add(add(hero, d, 0.2), a, n); return stands(p.x, p.z) }) /* the first picture is taken from past the packet: from open ground, and with nothing between (30.12.2026: from behind the kiosk's counter) */ && [0.9, 1.3, 1.65, 2, 2.3].every(n => { const p = add(add(hero, d, n), a, 0.36 * Math.min(1, n / 1.65)); return stands(p.x, p.z) })) return {at, toward: add(hero, a, 10)} }
   }
   return null
 }

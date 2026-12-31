@@ -7,6 +7,12 @@
 import {isGroundLot} from '@/lib/life/hood/district/groundPlot'
 import {describe, expect, it} from 'vitest'
 import {readFileSync} from 'node:fs'
+import {cityLevel} from '@/lib/life/hood/district/level'
+import {hoodLevel} from '@/lib/life/hood/level'
+import {behindFront} from '@/lib/life/hood/district/footprints'
+import {startHood, stepHood} from '@/lib/life/hood/run'
+import {openGround} from '@/lib/life/rush/sim'
+import {inArea} from '@/lib/life/rush/level'
 import type {District} from '@/lib/life/hood/district/build'
 import {bandToRect, clearOfStreets, cutStreets, intoStreet, outward, settleRoom, streetBands} from '@/lib/life/hood/district/settle'
 
@@ -255,4 +261,21 @@ describe('a city car is solid all round (review 20.12.2026: its rear half was wa
     }
     expect(trials).toBeGreaterThan(10)
   })
+})
+
+// a boy with his back to a house, and somebody who comes to stand against him: he is not pushed through the wall (playtest, 31.12.2026: the street's own ground runs on under some houses, and a push asked only for ground)
+it('nobody pushes him through a wall', () => {
+  for (const id of ['panathinaikos', 'hapoel-tel-aviv']) {
+    const L = cityLevel(hoodLevel({id, skin: {} as never, cast: {}, given: {}, nights: {}, things: null, born: 1979} as never, 1), JSON.parse(readFileSync(`public/life/city/${id}.json`, 'utf8')) as never, 1), d = L.hood!.city!.district
+    let n = 0
+    for (const b of d.buildings) { 
+      for (let i = 0, j = b.p.length - 1; i < b.p.length && n < 40; j = i++) { const a = b.p[j]!, q = b.p[i]!, l = Math.hypot(q.x - a.x, q.z - a.z); if (l < 4) continue
+        for (const s of [1, -1]) { const nx = -(q.z - a.z) / l * s, nz = (q.x - a.x) / l * s, x = (a.x + q.x) / 2 + nx * 0.3, z = (a.z + q.z) / 2 + nz * 0.3
+          if (!openGround(L, x, z) || !openGround(L, x + nx * 0.5, z + nz * 0.5) || L.standers.some(p => Math.hypot(p.x - x, p.z - z) < 2)) continue
+          // (where the street's own ground runs on under the house: there a push was let through)
+          if (!inArea(L, x - nx * 0.45, z - nz * 0.45)) continue
+          n++; const run = startHood({...L, standers: [...L.standers, {x: x + nx * 0.1, z: z + nz * 0.1, face: 0, role: 'fan', look: L.standers[0]!.look}]}); run.sim.x = x; run.sim.z = z
+          for (let k = 0; k < 60; k++) { stepHood(run, {x: 0, z: 0, sprint: false, act: false}); expect(behindFront(d, run.sim.x, run.sim.z), `${id} ${x.toFixed(1)},${z.toFixed(1)} step ${k}`).toBe(false) } } } }
+    expect(n, id).toBeGreaterThan(1)
+  }
 })

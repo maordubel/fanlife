@@ -87,11 +87,20 @@ export type Field = {
   /** an act is staged here: nothing of this field stands where this says true (null: everything stands) */
   clear(gone: ((x: number, z: number) => boolean) | null): void
   update(cam: THREE.Camera, force?: boolean): void
+  /** he whom the lens follows: a thing between the two of them, right under the lens, is not drawn (a paper rack filled half the picture as he ran past the kiosk, 30.12.2026) */
+  him: {x: number; z: number} | null
   /** said once, when a thing of this kind is really on the picture (its material ready, not only its file arrived) */
   whenDrawn(kind: string, then: () => void): void
   /** what is on the lens now: item, level, distance (the plates and the lamps follow it) */
   readonly seen: readonly {item: Item; level: number; d: number}[]
   readonly tris: number
+}
+
+/** does it stand between the lens and him, nearer to the lens than he is, and across the line to him */
+export function underLens(eye: {x: number; z: number}, him: {x: number; z: number}, it: {x: number; z: number}, r: number): boolean {
+  const vx = him.x - eye.x, vz = him.z - eye.z, l = Math.hypot(vx, vz); if (l < 0.6) return false
+  const ux = vx / l, uz = vz / l, ox = it.x - eye.x, oz = it.z - eye.z, on = ox * ux + oz * uz
+  return on > -r && on < l - r - 0.35 && Math.abs(ox * uz - oz * ux) < r + 0.12
 }
 
 export function createField(o: FieldOptions, keep: Keep): Field {
@@ -101,7 +110,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), SIDE = new THREE.Vector3(1, 0, 0), DIVE = new THREE.Quaternion(), WHITE = new THREE.Color('#ffffff')
   const fr = new THREE.Frustum(), ball = new THREE.Sphere(), eye = new THREE.Vector3(), was = new THREE.Matrix4()
   group.userData.standing = () => still.flat()
-  let dirty = true, tris = 0, cleared: ((x: number, z: number) => boolean) | null = null
+  let him: {x: number; z: number} | null = null, dirty = true, tris = 0, cleared: ((x: number, z: number) => boolean) | null = null
   /** the instances of one kind at one level, grown when more are needed */
   function pool(key: string, g: THREE.BufferGeometry, m: THREE.Material, n: number, tint: boolean): THREE.InstancedMesh {
     const had = pools.get(key); if (had && had.instanceMatrix.count >= n) return had
@@ -129,6 +138,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
       const m = models.get(it.kind); if (!m || it.off || it.when?.on === false || cleared?.(it.x, it.z)) continue
       const d = Math.hypot(it.x - eye.x, it.z - eye.z), r = m.radius * (it.s ?? 1)
       if (d > far * (m.far ?? 1) + r) continue
+      if (him) { const w = Math.hypot(m.size.x, m.size.z) / 2 * (it.s ?? 1); if (d < 2 + w && underLens(eye, him, it, w)) continue }
       if (o.shade && d < 34) shade.push(it)
       ball.center.set(it.x, (it.y ?? 0) + m.size.y / 2, it.z); ball.radius = r
       if (d > r + 1 && !fr.intersectsSphere(ball)) continue
@@ -157,6 +167,7 @@ export function createField(o: FieldOptions, keep: Keep): Field {
     for (const im of pools.values()) { im.visible = im.count > 0; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true }
   }
   return {
+    get him() { return him }, set him(p) { him = p },
     clear: gone => { cleared = gone; dirty = true },
     whenDrawn(kind, then) { const had = waits.get(kind); waits.set(kind, had ? () => { had(); then() } : then) },
     group, moving, seen, get tris() { return tris },

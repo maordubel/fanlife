@@ -24,6 +24,13 @@ export function putDown<T>(seen: ReadonlyMap<T, number>, now: number, rest: numb
 
 /** how large a person is to his picture (m): his height, and room for a tall one */
 export const MAN = 2
+/** of what waits for the next picture, what may be left out of this one: a wall, a car. Never a mesh of somebody: cut out one by one he was
+ *  a coat and hair with no face for a picture (review, 31.12.2026). Whether he comes now or a picture later is asked of him whole (stage.ts → lastLook) */
+export function mayWait<T extends THREE.Object3D>(wait: readonly T[], people: readonly THREE.Object3D[]): T[] {
+  if (!wait.length || !people.length) return [...wait]
+  const men = new Set(people)
+  return wait.filter(o => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (men.has(p)) return false; return true })
+}
 /** a computer holds a wider circle, for longer */
 export const WIDE = {near: 170, door: 24, rest: 45} as const
 

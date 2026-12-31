@@ -20,8 +20,8 @@ export type EpisodeCue = {
   mission: string
   /** the hood's keep for the episode's keep */
   keep: string
-  /** the episode's own clock: what it races, and for how long */
-  clock: {reason: Reason; seconds: number}
+  /** the episode's own clock: what it races, and for how long (null: no clock hurries a child of six; the street that leaves for the match says how late it is, rule life-the-day-leads-to-the-game) */
+  clock: {reason: Reason; seconds: number} | null
   /** what the episode calls missing it (its fail flag's last word) */
   missed: 'late' | 'gone' | 'bell' | 'missed'
   /** the episode's opening film and paper, and the two papers it closes on (ids, for the art pass) */
@@ -32,7 +32,7 @@ export type EpisodeCue = {
 }
 
 export const SEASON_ONE: readonly EpisodeCue[] = [
-  {episode: 'S1E1', mission: 'first-noise', keep: 'scarf', clock: {reason: 'kickoff', seconds: 100}, missed: 'late', opens: ['e1-cold', 'e1-open'], closes: ['e1-mum', 'e1-dad'], next: 'S1E2'},
+  {episode: 'S1E1', mission: 'first-noise', keep: 'scarf', clock: null, missed: 'late', opens: ['e1-cold', 'e1-open'], closes: ['e1-mum', 'e1-dad'], next: 'S1E2'},
   {episode: 'S1E2', mission: 'six-short', keep: 'shirt', clock: {reason: 'kiosk-shuts', seconds: 210}, missed: 'gone', opens: ['e2-open'], closes: ['e2-ofir', 'e2-tal'], next: 'S1E3'},
   {episode: 'S1E3', mission: 'the-way-in', keep: 'ticket', clock: {reason: 'kickoff', seconds: 150}, missed: 'late', opens: ['e3-open'], closes: ['e3-dad', 'e3-mum'], next: 'S1E4'},
   {episode: 'S1E4', mission: 'missing-square', keep: 'album', clock: {reason: 'bell', seconds: 150}, missed: 'bell', opens: ['e4-open'], closes: ['e4-tal', 'e4-dudu'], next: 'S1E5'},

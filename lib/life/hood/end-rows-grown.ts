@@ -157,7 +157,7 @@ export const GROWN_ENDS = {
   'r-reg-s4': e('yosef', 'near', 'say', 'wave', 'out', 'sp/ws', null, ['mix', 4, 'pass']),
   'r-ter-s1': e('crowd-inbal', 'near', 'say', 'point', 'into', 'sp/ss', ['brush', 'h']),
   'r-ter-s2': e('asaf', 'near', 'say', 'laugh', 'face', 'ol/nl', ['brush', 'h']),
-  'r-ter-s3': e('asaf', 'near', 'say', 'up', 'out', 'pl/nl', ['flag', 'h'], ['pal', 4, 'main']),
+  'r-ter-s3': e('yevgeny', 'near', 'say', 'up', 'out', 'pl/nl', ['flag', 'h'], ['pal', 4, 'main']),
   'r-ter-s4': e('crowd-erez', 'near', 'say', 'look', 'out', 'ww/wp', null, ['boy', 4, 'work']),
   'r-ter-s5': e('uli', 'near', 'say', 'look', 'out', 'nn/nn', null, ['pal', 4, 'leave']),
   'r-way-s1': e('metuki', 'near', 'say', 'look', 'into', 'np/ns', ['papers', 'h'], ['pal', 3, 'pass']),
