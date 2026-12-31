@@ -5,12 +5,14 @@ import {existsSync, mkdirSync, openSync, readFileSync, statSync, writeFileSync, 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {bundle} from './bundle.mjs'
+import {cars} from './cars.mjs'
 import {SCENES as HANDS} from './scenes.mjs'
 const SCENES = {...HANDS, ...JSON.parse(readFileSync(new URL('./ride.json', import.meta.url), 'utf8'))}
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../../..'), pub = path.join(root, 'public')
 const [out, ...want] = process.argv.slice(2); if (!out) { console.error('usage: dump.mjs <out> [scene ...]'); process.exit(2) }
 const all = process.env.SCENES ? JSON.parse(readFileSync(process.env.SCENES, 'utf8')) : SCENES, names = want.length ? want : Object.keys(all)
+if (names.some(n => ['a1', 'p1', 'p2'].includes(n))) await cars(path.join(out, 'cars')) // the full kerb
 const js = await bundle()
 const MIME = {webp: 'image/webp', png: 'image/png', json: 'application/json', glb: 'model/gltf-binary', svg: 'image/svg+xml', wasm: 'application/wasm', js: 'text/javascript'}
 const server = createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html><meta charset=utf-8><body><script src=/page.js></script>') } if (u === '/page.js') { r.setHeader('content-type', MIME.js); return r.end(js) } const f = path.join(pub, path.normalize(u)); if (!f.startsWith(pub) || !existsSync(f) || !statSync(f).isFile()) { r.statusCode = 404; return r.end() } r.setHeader('content-type', MIME[f.split('.').pop()] ?? 'application/octet-stream'); r.end(readFileSync(f)) })

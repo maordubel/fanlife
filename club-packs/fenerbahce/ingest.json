@@ -1,10 +1,11 @@
 {
-  "names": [
-    "Fenerbahçe",
-    "Fenerbahce",
-    "Fenerbahçe SK",
-    "פנרבחצ׳ה"
-  ],
-  "country": "TUR",
-  "uefaTeamId": "52692"
+ "names": [
+  "Fenerbahçe",
+  "Fenerbahce",
+  "Fenerbahçe SK",
+  "פנרבחצ׳ה"
+ ],
+ "country": "TUR",
+ "uefaTeamId": "52692",
+ "scores365Id": 946
 }
