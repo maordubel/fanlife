@@ -4,9 +4,6 @@ name: Google Cloud · free tier check
 # A red run is mailed by GitHub (rule cloud-free-tier).
 # Only by hand since 31.12.2026: Google blocked the billing account and the sites went back to Vercel (rule vercel-free-tier).
 on:
-  push:
-    branches: ['claude/**']
-    paths: ['scripts/cloudrun/**', '.github/workflows/gcp-cost-check.yml']
   workflow_dispatch:
 
 permissions:
