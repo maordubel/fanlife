@@ -4,6 +4,8 @@ import {describe, expect, it} from 'vitest'
 import world from '@/club-packs/hapoel-tel-aviv/world.json'
 import {isYellow} from '@/lib/isYellow'
 import type {District} from '@/lib/life/hood/district/build'
+import {inWall} from '@/lib/life/hood/district/clear'
+import {centred} from '@/lib/life/hood/district/level'
 import {cellOf, REAL_SIGNS, signFront, signUp, signWall} from '@/lib/life/hood/district/realSigns'
 import CELLS from '@/lib/life/hood/district/signCells.json'
 import {sightAt, sightsOf} from '@/lib/life/hood/district/sights'
@@ -18,8 +20,14 @@ const toStreet = (name: string, q: {x: number; z: number}) => Math.min(...d.stre
 
 describe('LIFE · the real city\'s signs (rule life-real-signs)', () => {
   it('hang on real walls of the plan, on their own streets, and nowhere but in Tel Aviv', () => {
-    for (const s of REAL_SIGNS) { const w = signWall(d, s); expect(w, s.id).not.toBeNull(); expect(signWall({...d, club: 'panathinaikos'}, s)).toBeNull() }
+    for (const s of REAL_SIGNS) { const w = signWall(d, s); expect(w, s.id).not.toBeNull(); expect(signWall({...d, club: 'panathinaikos'}, s)).toBeNull()
+      // whoever stands before it sees it: no house within six metres of the sign
+      for (const o of [1.6, 3, 4.5, 6]) expect(inWall(d.buildings, {x: (w!.l.x + w!.r.x) / 2 + w!.nx * o, z: (w!.l.z + w!.r.z) / 2 + w!.nz * o, ry: 0, hw: 0.3, hl: 0.3}), `${s.id} ${o}`).toBe(false) }
     for (const [id, street, far] of [['french-kiss', 'Sheerit Israel', 9], ['home-center', 'Sderot Jerusalem', 8], ['home-center-corner', 'Sheerit Israel', 9], ['abouelafia', 'Yefet', 10], ['dr-shakshuka', 'Beit Eshel', 9], ['photo-house', 'Allenby', 10]] as const) expect(toStreet(street, mid(id)), id).toBeLessThan(far)
+  })
+  it('stay on their walls when the game moves the plan (level.ts puts the ground\'s door on x = 0)', () => {
+    const moved = centred(d), by = -d.rooms.find(r => r.id === 'ground')!.door.x; expect(by).toBeGreaterThan(20)
+    for (const s of REAL_SIGNS) { const w = signWall(d, s)!, m = signWall(moved, s); expect(m, s.id).not.toBeNull(); expect(m!.l.x - w.l.x).toBeCloseTo(by, 3); expect(m!.L).toBeCloseTo(w.L, 3); expect(signFront(moved, moved.buildings.find(b => b.id === s.building)!, m!.l, m!.r)).toEqual(s.front) }
   })
   it('fit their walls, above a head, and no two of one wall touch', () => {
     for (const s of REAL_SIGNS) { const w = signWall(d, s)!, h = d.buildings.find(b => b.id === s.building)!.h
@@ -28,15 +36,15 @@ describe('LIFE · the real city\'s signs (rule life-real-signs)', () => {
       expect(signShape(s, w).getAttribute('position').count).toBeGreaterThanOrEqual(16) }
   })
   it('have their own plain front under them: no balcony, no awning of the kit before the letters', () => {
-    for (const s of REAL_SIGNS) { const w = signWall(d, s)!, f = signFront(d.club, s.building, w.l, w.r)!; expect(f, s.id).toBeTruthy(); expect(f.plan).toHaveLength(baysOf(w.L)); expect(f.ground).toHaveLength(baysOf(w.L)); expect(f.plan).toMatch(/^[WKNS]+$/)
+    for (const s of REAL_SIGNS) { const w = signWall(d, s)!, f = signFront(d, d.buildings.find(b => b.id === s.building)!, w.l, w.r)!; expect(f, s.id).toBeTruthy(); expect(f.plan).toHaveLength(baysOf(w.L)); expect(f.ground).toHaveLength(baysOf(w.L)); expect(f.plan).toMatch(/^[WKNS]+$/)
       const put = frontPieces({id: 1, a: w.l, e: w.r, nx: w.nx, nz: w.nz, L: w.L, h: d.buildings.find(b => b.id === s.building)!.h, main: true, open: true, own: f}, {town: 'tlv', year: 1990}); expect(put.some(p => /bal|round|box|enc/.test(p.m)), s.id).toBe(false) }
-    expect(signFront('panathinaikos', 8269, {x: 0, z: 0}, {x: 1, z: 1})).toBeNull()
+    expect(signFront({club: 'panathinaikos'}, d.buildings.find(b => b.id === 8269)!, signWall(d, by('french-kiss'))!.l, signWall(d, by('french-kiss'))!.r)).toBeNull()
   })
   it('come and go with their years', () => {
     const kiss = (world as {rituals?: unknown[]} & Record<string, unknown>), line = JSON.stringify(kiss); expect(line).toContain('"id":"hapoel-tel-aviv-meetup-french-kiss"'); const until = /meetup-french-kiss".*?"untilYear":(\d+)/.exec(line)![1]; expect(by('french-kiss').until).toBe(Number(until))
     expect([1985, 2015, 2016].map(y => signUp(by('french-kiss'), y))).toEqual([true, true, false]); expect([1986, 1987].map(y => signUp(by('mugrabi'), y))).toEqual([true, false]); expect([2010, 2011].map(y => signUp(by('photo-house'), y))).toEqual([true, false])
     // one wall never carries two names in one year
-    for (let y = 1960; y < 2032; y++) { const on = REAL_SIGNS.filter(s => signUp(s, y)).map(s => `${s.building}:${s.near.x}`); expect(new Set(on).size, String(y)).toBe(on.length) }
+    for (let y = 1960; y < 2032; y++) { const on = REAL_SIGNS.filter(s => signUp(s, y)).map(s => `${s.building}:${s.wall.x}`); expect(new Set(on).size, String(y)).toBe(on.length) }
     expect(REAL_SIGNS.filter(s => s.building === 31676).map(s => signUp(s, 1997))).toEqual([true, false])
   })
   it('say where they come from, and own up where the look is ours', () => {

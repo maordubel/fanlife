@@ -444,7 +444,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
           // a side with a yard outside it has balconies too
           const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : signFront(d.club, b.id, a, e) ? {own: signFront(d.club, b.id, a, e)!, main: true, side: false, open: true} : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : st && b.ret ? {green: true} : {})})
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : signFront(d, b, a, e) ? {own: signFront(d, b, a, e)!, main: true, side: false, open: true} : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : st && b.ret ? {green: true} : {})})
           // flats half under the pavement: the homes start a flight of steps up, over a base of its own
           if (st && b.semi && !home) { const w = fronts[fronts.length - 1]!; w.y0 = RAISED; w.h = h - RAISED; w.own = raisedFront(L); raised.push(w) }
           run += L; continue
