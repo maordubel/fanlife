@@ -1,0 +1,6637 @@
+[
+ {
+  "name": "hartov-gate",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-63.2,z:-1718.5,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -63.2,
+   "z": -1718.5,
+   "heading": 3.141592653589793
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 115, 492/2844",
+   "failed": [],
+   "lateWarm": 203,
+   "warming": false,
+   "programs": 158,
+   "calls": 161,
+   "triangles": 301264,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 296,
+   "geometries": 203,
+   "cold": {
+    "held": 414,
+    "cold": 378,
+    "ms": 2.6
+   },
+   "card": {
+    "mb": 431,
+    "want": 433,
+    "less": 0,
+    "owed": 2,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 235.7,
+   "draw": 366.8,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -63.12,
+    "y": 1.95,
+    "z": -1715.5,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:0 BufferGeometry 14000t x2",
+     "tris": 28000,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x112",
+     "tris": 21056,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 14352,
+     "n": 55,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Group/Scene/kit_shirt BufferGeometry 11747t",
+     "tris": 11747,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Head BufferGeometry 8792t",
+     "tris": 8792,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Body BufferGeometry 7834t",
+     "tris": 7834,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/mother/Hair BufferGeometry 5352t",
+     "tris": 5352,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 4632,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x5",
+     "tris": 4495,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-office BufferGeometry 3972t",
+     "tris": 3972,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x38",
+     "tris": 2964,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/mother/Shoes BufferGeometry 2920t",
+     "tris": 2920,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x39",
+     "tris": 2184,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x22",
+     "tris": 2024,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Group/Scene/kit_collar BufferGeometry 1920t",
+     "tris": 1920,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:1 BufferGeometry 1900t x1",
+     "tris": 1900,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x3",
+     "tris": 1836,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/mother/Clothes/mother_Clothes BufferGeometry 1712t",
+     "tris": 1712,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1386,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x1",
+     "tris": 958,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 14352,
+     "n": 55,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 4632,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 112,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh BoxGeometry 12t x2",
+     "tris": 36,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x2",
+     "tris": 282,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1386,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x8",
+     "tris": 16,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x1",
+     "tris": 958,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x4",
+     "tris": 8,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:0 BufferGeometry 14000t x2",
+     "tris": 28000,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x5",
+     "tris": 4495,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:1 BufferGeometry 598t x1",
+     "tris": 598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:1 BufferGeometry 1900t x1",
+     "tris": 1900,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x3",
+     "tris": 1836,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x1",
+     "tris": 525,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x9",
+     "tris": 18,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-green BufferGeometry 122t",
+     "tris": 122,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-now BufferGeometry 664t",
+     "tris": 664,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-office BufferGeometry 3972t",
+     "tris": 3972,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-rail BufferGeometry 72t",
+     "tris": 72,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-sign BufferGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     120
+    ],
+    [
+     "Scene/district",
+     84
+    ],
+    [
+     "Group/Scene",
+     14
+    ],
+    [
+     "Scene/Group",
+     4
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/mother",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-passage",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-62.2,z:-1727.6,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -61.07120650130189,
+   "z": -1706.700330934332,
+   "heading": 0.05395768774810564
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 125, 648/2844",
+   "failed": [],
+   "lateWarm": 196,
+   "warming": false,
+   "programs": 194,
+   "calls": 274,
+   "triangles": 248529,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 302,
+   "geometries": 244,
+   "cold": {
+    "held": 440,
+    "cold": 373,
+    "ms": 5.3
+   },
+   "card": {
+    "mb": 422,
+    "want": 418,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 25.5,
+   "draw": 635.8,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -62.44,
+    "y": 1.96,
+    "z": -1709.46,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x120",
+     "tris": 22560,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 15132,
+     "n": 101,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 12960,
+     "n": 10,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 10548,
+     "n": 9,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x5",
+     "tris": 6720,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 3186t",
+     "tris": 3186,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x3",
+     "tris": 2880,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 2735t",
+     "tris": 2735,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x35",
+     "tris": 2730,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.solid BufferGeometry 2604t",
+     "tris": 2604,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x2",
+     "tris": 1916,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.clubp BufferGeometry 1872t",
+     "tris": 1872,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x27",
+     "tris": 1512,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x16",
+     "tris": 1472,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.clubs BufferGeometry 1316t",
+     "tris": 1316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus0-leaf BufferGeometry 628t x2",
+     "tris": 1256,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x13",
+     "tris": 1196,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1188,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 198t x6",
+     "tris": 1188,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x1",
+     "tris": 1034,
+     "n": 9,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_2 BufferGeometry 744t",
+     "tris": 744,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-copernicus-relief BufferGeometry 720t",
+     "tris": 720,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 635t",
+     "tris": 635,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 15132,
+     "n": 101,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 12960,
+     "n": 10,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 10548,
+     "n": 9,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh BoxGeometry 12t x1",
+     "tris": 132,
+     "n": 9,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x1",
+     "tris": 1034,
+     "n": 9,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh PlaneGeometry 2t",
+     "tris": 16,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 2t x1",
+     "tris": 12,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-town-fronts/Mesh PlaneGeometry 2t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-kiosk-paper BufferGeometry 16t x1",
+     "tris": 48,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 10,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bench BoxGeometry 12t x6",
+     "tris": 252,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-kiosk BufferGeometry 40t x2",
+     "tris": 120,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/Mesh BoxGeometry 12t",
+     "tris": 24,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1188,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x3",
+     "tris": 2880,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x5",
+     "tris": 6720,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x2",
+     "tris": 1916,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_planter1-kit BufferGeometry 12t x2",
+     "tris": 24,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_planter1-leaf BufferGeometry 6t x2",
+     "tris": 12,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_arch1-kit BufferGeometry 84t x1",
+     "tris": 84,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_arch1-leaf BufferGeometry 8t x1",
+     "tris": 8,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_wash1-kit BufferGeometry 52t x1",
+     "tris": 52,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_rug1-kit BufferGeometry 16t x1",
+     "tris": 16,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_vine1-leaf BufferGeometry 8t x2",
+     "tris": 16,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     176
+    ],
+    [
+     "Scene/district",
+     139
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/matchday-field",
+     2
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/tunnel-pictures",
+     1
+    ],
+    [
+     "Scene/tunnel-frames",
+     1
+    ],
+    [
+     "Scene/gate-leaves",
+     1
+    ],
+    [
+     "Scene/gate-iron",
+     1
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:club_store",
+     1
+    ],
+    [
+     "Scene/front:workshop",
+     1
+    ],
+    [
+     "Scene/front:ticket",
+     1
+    ],
+    [
+     "Scene/front:office",
+     1
+    ],
+    [
+     "Scene/front:media",
+     1
+    ],
+    [
+     "Scene/front:station",
+     1
+    ],
+    [
+     "Scene/front:business",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ],
+    [
+     "Scene/base.clubs",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-cats",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-65,z:-1735.8,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -64.5,
+   "z": -1735.8,
+   "heading": 3.141592653589793
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 125, 708/2844",
+   "failed": [],
+   "lateWarm": 208,
+   "warming": false,
+   "programs": 188,
+   "calls": 124,
+   "triangles": 210233,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 296,
+   "geometries": 201,
+   "cold": {
+    "held": 388,
+    "cold": 391,
+    "ms": 2
+   },
+   "card": {
+    "mb": 400,
+    "want": 400,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 326.6,
+   "draw": 760.8,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -61.73,
+    "y": 1.95,
+    "z": -1734.66,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x108",
+     "tris": 20304,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 8112,
+     "n": 35,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x5",
+     "tris": 4790,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x7",
+     "tris": 4284,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x4",
+     "tris": 3840,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 3504,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x40",
+     "tris": 3120,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x50",
+     "tris": 2800,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 2800,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x27",
+     "tris": 2484,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x1",
+     "tris": 1344,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1188,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:1 BufferGeometry 1100t x1",
+     "tris": 1100,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_par1-kit BufferGeometry 12t x68",
+     "tris": 816,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll1-kit BufferGeometry 36t x22",
+     "tris": 792,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_tank1-kit BufferGeometry 72t x11",
+     "tris": 792,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_2 BufferGeometry 744t",
+     "tris": 744,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_hut1-kit BufferGeometry 28t x26",
+     "tris": 728,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-copernicus-relief BufferGeometry 720t",
+     "tris": 720,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-now BufferGeometry 664t",
+     "tris": 664,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll21-kit BufferGeometry 36t x17",
+     "tris": 612,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-facade-units BoxGeometry 12t x49",
+     "tris": 588,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 8112,
+     "n": 35,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 118,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 3504,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1188,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x4",
+     "tris": 3840,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x5",
+     "tris": 4790,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x1",
+     "tris": 1344,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x1",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x1",
+     "tris": 525,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x9",
+     "tris": 18,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x7",
+     "tris": 4284,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:1 BufferGeometry 1100t x1",
+     "tris": 1100,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-green BufferGeometry 122t",
+     "tris": 122,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-now BufferGeometry 664t",
+     "tris": 664,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-rail BufferGeometry 72t",
+     "tris": 72,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll0-kit BufferGeometry 90t x1",
+     "tris": 90,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_ac0-kit BufferGeometry 66t x1",
+     "tris": 66,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door20-kit BufferGeometry 120t x1",
+     "tris": 120,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_ac1-kit BufferGeometry 10t x9",
+     "tris": 90,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_stair0-kit BufferGeometry 24t x2",
+     "tris": 48,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_climb1-leaf BufferGeometry 24t x2",
+     "tris": 48,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_bills1-kit BufferGeometry 6t x5",
+     "tris": 30,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     102
+    ],
+    [
+     "Scene/district",
+     79
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-court",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-60.6,z:-1733.6,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -59.73757741459437,
+   "z": -1712.179998849579,
+   "heading": 0.053009078611454395
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 125, 672/2844",
+   "failed": [],
+   "lateWarm": 202,
+   "warming": false,
+   "programs": 193,
+   "calls": 192,
+   "triangles": 280927,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 310,
+   "geometries": 223,
+   "cold": {
+    "held": 423,
+    "cold": 376,
+    "ms": 3.4
+   },
+   "card": {
+    "mb": 427,
+    "want": 424,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 20.8,
+   "draw": 390.3,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -62.76,
+    "y": 1.96,
+    "z": -1712.2,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 22693t",
+     "tris": 22693,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x120",
+     "tris": 22560,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.fixtures BufferGeometry 15064t",
+     "tris": 15064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14700,
+     "n": 65,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 5114t",
+     "tris": 5114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x36",
+     "tris": 2808,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x37",
+     "tris": 2072,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x21",
+     "tris": 1932,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x2",
+     "tris": 1916,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x14",
+     "tris": 1288,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 198t x6",
+     "tris": 1188,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.goods BufferGeometry 1067t",
+     "tris": 1067,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x2",
+     "tris": 1050,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_2 BufferGeometry 744t",
+     "tris": 744,
+     "n": 1,
+     "skinned": true
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14700,
+     "n": 65,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh BoxGeometry 12t x2",
+     "tris": 60,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x2",
+     "tris": 470,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 14,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bench BoxGeometry 12t x15",
+     "tris": 396,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 84,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x2",
+     "tris": 1916,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:1 BufferGeometry 598t x1",
+     "tris": 598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x2",
+     "tris": 1050,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x6",
+     "tris": 12,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x1",
+     "tris": 612,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_planter1-kit BufferGeometry 12t x1",
+     "tris": 12,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     133
+    ],
+    [
+     "Scene/district",
+     105
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/matchday-field",
+     1
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:fanlife_store",
+     1
+    ],
+    [
+     "Scene/front:training",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.shell",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.fixtures",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.goods",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-2008",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=1995",
+  "js": "({x:-60.6,z:-1735.5,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -60.6,
+   "z": -1735.5,
+   "heading": 3.141592653589793
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 116, 504/2815",
+   "failed": [],
+   "lateWarm": 215,
+   "warming": false,
+   "programs": 156,
+   "calls": 125,
+   "triangles": 237888,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 299,
+   "geometries": 207,
+   "cold": {
+    "held": 379,
+    "cold": 390,
+    "ms": 1.9
+   },
+   "card": {
+    "mb": 496,
+    "want": 494,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 27.3,
+   "draw": 376.2,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -57.85,
+    "y": 1.95,
+    "z": -1734.29,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26766t",
+     "tris": 26766,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x112",
+     "tris": 21056,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:0 BufferGeometry 13977t x1",
+     "tris": 13977,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x4",
+     "tris": 10396,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 8112,
+     "n": 35,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x7",
+     "tris": 4284,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-office BufferGeometry 3972t",
+     "tris": 3972,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:2 BufferGeometry 912t x4",
+     "tris": 3648,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 3504,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:punto-95:2 BufferGeometry 1728t x2",
+     "tris": 3456,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x41",
+     "tris": 3198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x51",
+     "tris": 2856,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 2800,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x28",
+     "tris": 2576,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x2",
+     "tris": 1798,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:1 BufferGeometry 1100t x1",
+     "tris": 1100,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 990,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-87:2 BufferGeometry 960t x1",
+     "tris": 960,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:peugeot-205:2 BufferGeometry 960t x1",
+     "tris": 960,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_tank1-kit BufferGeometry 72t x12",
+     "tris": 864,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_par1-kit BufferGeometry 12t x67",
+     "tris": 804,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll1-kit BufferGeometry 36t x22",
+     "tris": 792,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_hut1-kit BufferGeometry 28t x27",
+     "tris": 756,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 8112,
+     "n": 35,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 118,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 3504,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 990,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x4",
+     "tris": 8,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-87:2 BufferGeometry 960t x1",
+     "tris": 960,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:2 BufferGeometry 912t x4",
+     "tris": 3648,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:peugeot-205:2 BufferGeometry 960t x1",
+     "tris": 960,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:punto-95:2 BufferGeometry 1728t x2",
+     "tris": 3456,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:0 BufferGeometry 13977t x1",
+     "tris": 13977,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-98:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x2",
+     "tris": 1798,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x1",
+     "tris": 160,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x9",
+     "tris": 18,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x1",
+     "tris": 525,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:1 BufferGeometry 598t x1",
+     "tris": 598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x4",
+     "tris": 10396,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x7",
+     "tris": 4284,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:1 BufferGeometry 1100t x1",
+     "tris": 1100,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-office BufferGeometry 3972t",
+     "tris": 3972,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-rail BufferGeometry 72t",
+     "tris": 72,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-sign BufferGeometry 2t",
+     "tris": 2,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26766t",
+     "tris": 26766,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll0-kit BufferGeometry 90t x1",
+     "tris": 90,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_ac0-kit BufferGeometry 66t x1",
+     "tris": 66,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     99
+    ],
+    [
+     "Scene/district",
+     81
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-door",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-60.6,z:-1737.2,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -58.946171246056316,
+   "z": -1715.2821899688788,
+   "heading": 0.05245353415139431
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 114, 456/2844",
+   "failed": [],
+   "lateWarm": 204,
+   "warming": false,
+   "programs": 171,
+   "calls": 188,
+   "triangles": 279540,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 305,
+   "geometries": 223,
+   "cold": {
+    "held": 408,
+    "cold": 380,
+    "ms": 7.6
+   },
+   "card": {
+    "mb": 444,
+    "want": 441,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 67.6,
+   "draw": 230.6,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -61.95,
+    "y": 1.95,
+    "z": -1715.22,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 22693t",
+     "tris": 22693,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x119",
+     "tris": 22372,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.fixtures BufferGeometry 15064t",
+     "tris": 15064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14700,
+     "n": 65,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 5114t",
+     "tris": 5114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x36",
+     "tris": 2808,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x37",
+     "tris": 2072,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x21",
+     "tris": 1932,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x3",
+     "tris": 1575,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x14",
+     "tris": 1288,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 198t x6",
+     "tris": 1188,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.goods BufferGeometry 1067t",
+     "tris": 1067,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x1",
+     "tris": 958,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_2 BufferGeometry 744t",
+     "tris": 744,
+     "n": 1,
+     "skinned": true
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14700,
+     "n": 65,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh BoxGeometry 12t x2",
+     "tris": 60,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x2",
+     "tris": 470,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 14,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bench BoxGeometry 12t x15",
+     "tris": 396,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 84,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x4",
+     "tris": 8,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x1",
+     "tris": 958,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x2",
+     "tris": 5200,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:1 BufferGeometry 598t x1",
+     "tris": 598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x3",
+     "tris": 1575,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x8",
+     "tris": 16,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x1",
+     "tris": 612,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_planter1-kit BufferGeometry 12t x1",
+     "tris": 12,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_planter1-leaf BufferGeometry 6t x1",
+     "tris": 6,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     131
+    ],
+    [
+     "Scene/district",
+     103
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:fanlife_store",
+     1
+    ],
+    [
+     "Scene/front:training",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.shell",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.fixtures",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.goods",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-evening",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:40&born=2010",
+  "js": "({x:-61.6,z:-1732,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -60.787036549050114,
+   "z": -1716.8120020642916,
+   "heading": 0.05347567052768168
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 120, 516/2844",
+   "failed": [],
+   "lateWarm": 183,
+   "warming": false,
+   "programs": 181,
+   "calls": 177,
+   "triangles": 295095,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 279,
+   "geometries": 229,
+   "cold": {
+    "held": 418,
+    "cold": 377,
+    "ms": 4.5
+   },
+   "card": {
+    "mb": 381,
+    "want": 379,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": false,
+   "wet": 1.05,
+   "cpu": 237.5,
+   "draw": 579.2,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -63.79,
+    "y": 1.95,
+    "z": -1716.78,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "19:40"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 22693t",
+     "tris": 22693,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x116",
+     "tris": 21808,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.fixtures BufferGeometry 15064t",
+     "tris": 15064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/pitch-men BufferGeometry 647t x18",
+     "tris": 11646,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 11088,
+     "n": 55,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 5114t",
+     "tris": 5114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x39",
+     "tris": 3042,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x3",
+     "tris": 2874,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x39",
+     "tris": 2184,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x22",
+     "tris": 2024,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x3",
+     "tris": 1575,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x13",
+     "tris": 1196,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.goods BufferGeometry 1067t",
+     "tris": 1067,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 11088,
+     "n": 55,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 9156,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh BoxGeometry 12t x2",
+     "tris": 60,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bus-shelter BufferGeometry 94t x2",
+     "tris": 470,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 14,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-bench BoxGeometry 12t x15",
+     "tris": 396,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 84,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x75",
+     "tris": 2280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 80t x35",
+     "tris": 11280,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x2",
+     "tris": 2688,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x3",
+     "tris": 2874,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:1 BufferGeometry 2600t x1",
+     "tris": 2600,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x2",
+     "tris": 5198,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x2",
+     "tris": 320,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x3",
+     "tris": 2697,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:1 BufferGeometry 598t x1",
+     "tris": 598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x7",
+     "tris": 14,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:crates-empty:2 BufferGeometry 525t x3",
+     "tris": 1575,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tyres:2 BufferGeometry 612t x1",
+     "tris": 612,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-court BufferGeometry 4974t",
+     "tris": 4974,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     122
+    ],
+    [
+     "Scene/district",
+     97
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/matchday-field",
+     1
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/car-beams",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:fanlife_store",
+     1
+    ],
+    [
+     "Scene/front:training",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.shell",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.fixtures",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.goods",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "hartov-phone",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
+  "js": "({x:-61.4,z:-1733,heading:Math.PI})",
+  "wait": 15000,
+  "ui": false,
+  "screen": 2,
+  "canvas": [
+   663,
+   1434
+  ],
+  "at": {
+   "x": -61.22329530399844,
+   "z": -1729.689712935347,
+   "heading": 0.05332985942829952
+  },
+  "gl": {
+   "stood": {
+    "n": 1,
+    "ms": 33482,
+    "worst": 33482
+   },
+   "late": {
+    "n": 2,
+    "worst": 5962,
+    "at": "29,-5 draw 164 programs +0"
+   },
+   "phase": "laying",
+   "failed": [],
+   "lateWarm": 229,
+   "warming": false,
+   "programs": 123,
+   "calls": 202,
+   "triangles": 389444,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 1.7,
+   "mirror": 1,
+   "textures": 344,
+   "geometries": 306,
+   "cold": {
+    "held": 1490,
+    "cold": 307,
+    "ms": 0.6
+   },
+   "card": {
+    "mb": 107,
+    "want": 134,
+    "less": 12,
+    "owed": 94,
+    "store": 12
+   },
+   "dry": true,
+   "wet": 0.1,
+   "cpu": 279.7,
+   "draw": 138.7,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 1.7
+   },
+   "lens": {
+    "x": 29.59,
+    "y": 1.39,
+    "z": -22.62,
+    "near": 1.6,
+    "fov": 46,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "13:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x110",
+     "tris": 20680,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 11352,
+     "n": 40,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x9",
+     "tris": 8622,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 5952,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x4",
+     "tris": 5376,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x5",
+     "tris": 4800,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Group/light-body BufferGeometry 4055t",
+     "tris": 4055,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "street-dog/Scene/dog-rig/dog BufferGeometry 4000t",
+     "tris": 4000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1716t",
+     "tris": 3432,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 3186t",
+     "tris": 3186,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x40",
+     "tris": 3120,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tavli:1 BufferGeometry 2897t x1",
+     "tris": 2897,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x51",
+     "tris": 2856,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 2735t",
+     "tris": 2735,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2598t",
+     "tris": 2598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x28",
+     "tris": 2576,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2228t",
+     "tris": 2228,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1942t",
+     "tris": 1942,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 1854t",
+     "tris": 1854,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/worker-places/worker-places BufferGeometry 1692t",
+     "tris": 1692,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-buildings BufferGeometry 1566t",
+     "tris": 1566,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 1412t",
+     "tris": 1412,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1412t",
+     "tris": 1412,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-buildings BufferGeometry 1395t",
+     "tris": 1395,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t x0",
+     "tris": 11352,
+     "n": 40,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 74,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 5952,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/door-home/Mesh BoxGeometry 12t",
+     "tris": 48,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh PlaneGeometry 2t",
+     "tris": 6,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1716t",
+     "tris": 3432,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/worker-places/hall-outside-ussishkin/Mesh PlaneGeometry 2t",
+     "tris": 4,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:saloon-10:2 BufferGeometry 960t x5",
+     "tris": 4800,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:suv-15:2 BufferGeometry 1344t x4",
+     "tris": 5376,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:hatch-12:2 BufferGeometry 958t x9",
+     "tris": 8622,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:2 BufferGeometry 899t x1",
+     "tris": 899,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bin-old:2 BufferGeometry 160t x1",
+     "tris": 160,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x2",
+     "tris": 4,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:set-tavli:1 BufferGeometry 2897t x1",
+     "tris": 2897,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 1854t",
+     "tris": 1854,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2228t",
+     "tris": 2228,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 1412t",
+     "tris": 1412,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1412t",
+     "tris": 1412,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-pavement BufferGeometry 2598t",
+     "tris": 2598,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road BufferGeometry 1942t",
+     "tris": 1942,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 27302t",
+     "tris": 27302,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll0-kit BufferGeometry 90t x1",
+     "tris": 90,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_ac0-kit BufferGeometry 66t x1",
+     "tris": 66,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_ac1-kit BufferGeometry 10t x9",
+     "tris": 90,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_climb1-leaf BufferGeometry 24t x1",
+     "tris": 24,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-d_bills1-kit BufferGeometry 6t x3",
+     "tris": 18,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     111
+    ],
+    [
+     "Scene/district",
+     80
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "Scene/door-home",
+     5
+    ],
+    [
+     "Scene/worker-places",
+     4
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "worker-places/hall-outside-ussishkin",
+     2
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "street-dog/Scene",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:school",
+     1
+    ],
+    [
+     "Scene/Group",
+     1
+    ],
+    [
+     "Scene/court-cloth",
+     1
+    ],
+    [
+     "Scene/court-boards",
+     1
+    ],
+    [
+     "Scene/court-wall-boards",
+     1
+    ],
+    [
+     "Scene/court-boxes",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "ground-from-works",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+  "js": "({x:-77,z:-1719,heading:0.5})",
+  "wait": 9000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -74.88469177559199,
+   "z": -1692.8107342114733,
+   "heading": 0.0625277789030456
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 174, 1284/2823",
+   "failed": [],
+   "lateWarm": 214,
+   "warming": false,
+   "programs": 197,
+   "calls": 198,
+   "triangles": 252005,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 313,
+   "geometries": 214,
+   "cold": {
+    "held": 391,
+    "cold": 388,
+    "ms": 5.5
+   },
+   "card": {
+    "mb": 449,
+    "want": 447,
+    "less": 0,
+    "owed": 0,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.22,
+   "cpu": 136.8,
+   "draw": 209.7,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -75.14,
+    "y": 1.95,
+    "z": -1695.87,
+    "near": 1.6,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "16:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26064t",
+     "tris": 26064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x109",
+     "tris": 20492,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14184,
+     "n": 86,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 86t x35",
+     "tris": 12126,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/pitch-men BufferGeometry 647t x18",
+     "tris": 11646,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 10248,
+     "n": 10,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x71",
+     "tris": 10080,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x5",
+     "tris": 8640,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:beetle:2 BufferGeometry 1726t x4",
+     "tris": 6904,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 3186t",
+     "tris": 3186,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus0-leaf BufferGeometry 628t x5",
+     "tris": 3140,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:vw-bus:2 BufferGeometry 960t x3",
+     "tris": 2880,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/wide-city BufferGeometry 2735t",
+     "tris": 2735,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.solid BufferGeometry 2604t",
+     "tris": 2604,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x27",
+     "tris": 2106,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-07:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.clubp BufferGeometry 1872t",
+     "tris": 1872,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:pole:2 BufferGeometry 418t x4",
+     "tris": 1672,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x12",
+     "tris": 1584,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/base.clubs BufferGeometry 1316t",
+     "tris": 1316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x14",
+     "tris": 1288,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 198t x6",
+     "tris": 1188,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x15",
+     "tris": 840,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_2 BufferGeometry 744t",
+     "tris": 744,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-copernicus-relief BufferGeometry 720t",
+     "tris": 720,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14184,
+     "n": 86,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x0",
+     "tris": 0,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 10248,
+     "n": 10,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x71",
+     "tris": 10080,
+     "n": 8,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 0,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh PlaneGeometry 2t",
+     "tris": 10,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 0,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 12,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x0",
+     "tris": 0,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-town-front BufferGeometry 90t x3",
+     "tris": 360,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-town-front PlaneGeometry 2t x3",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 86t x35",
+     "tris": 12126,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 1584,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:beetle:2 BufferGeometry 1726t x4",
+     "tris": 6904,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-07:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x5",
+     "tris": 8640,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:vw-bus:2 BufferGeometry 960t x3",
+     "tris": 2880,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bus-stop-old:2 BufferGeometry 400t x1",
+     "tris": 400,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:pole:2 BufferGeometry 418t x4",
+     "tris": 1672,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x1",
+     "tris": 530,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-sea BufferGeometry 178t",
+     "tris": 178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26064t",
+     "tris": 26064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_blank1-kit BufferGeometry 2t x3",
+     "tris": 6,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x6",
+     "tris": 552,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll31-kit BufferGeometry 36t x5",
+     "tris": 180,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_stair1-kit BufferGeometry 24t x10",
+     "tris": 240,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_par1-kit BufferGeometry 12t x16",
+     "tris": 192,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-t_roll1-kit BufferGeometry 36t x13",
+     "tris": 468,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_bars1-kit BufferGeometry 42t x3",
+     "tris": 126,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_bars1-leaf BufferGeometry 2t x3",
+     "tris": 6,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_rail1-kit BufferGeometry 12t x11",
+     "tris": 132,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     158
+    ],
+    [
+     "Scene/district",
+     77
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/matchday-field",
+     1
+    ],
+    [
+     "Scene/tunnel-pictures",
+     1
+    ],
+    [
+     "Scene/gate-leaves",
+     1
+    ],
+    [
+     "Scene/gate-iron",
+     1
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:club_store",
+     1
+    ],
+    [
+     "Scene/front:workshop",
+     1
+    ],
+    [
+     "Scene/front:ticket",
+     1
+    ],
+    [
+     "Scene/sign:office",
+     1
+    ],
+    [
+     "Scene/front:office",
+     1
+    ],
+    [
+     "Scene/front:media",
+     1
+    ],
+    [
+     "Scene/front:station",
+     1
+    ],
+    [
+     "Scene/front:business",
+     1
+    ],
+    [
+     "Scene/city-horizon",
+     1
+    ],
+    [
+     "Scene/base.clubs",
+     1
+    ],
+    [
+     "Scene/shell.ceil",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ },
+ {
+  "name": "street-east",
+  "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
+  "js": "({x:-30,z:-1719,heading:Math.PI*0.5})",
+  "wait": 9000,
+  "ui": false,
+  "w": 1280,
+  "h": 720,
+  "canvas": [
+   896,
+   503
+  ],
+  "at": {
+   "x": -30,
+   "z": -1719,
+   "heading": 1.5707963267948966
+  },
+  "gl": {
+   "stood": {
+    "n": 0,
+    "ms": 0,
+    "worst": 0
+   },
+   "late": {
+    "n": 0,
+    "worst": 0,
+    "at": ""
+   },
+   "phase": "programs 62, 168/2823",
+   "failed": [],
+   "lateWarm": 218,
+   "warming": false,
+   "programs": 171,
+   "calls": 266,
+   "triangles": 361345,
+   "ms": 16.7,
+   "fps": 60,
+   "scale": 0.7,
+   "mirror": 1,
+   "textures": 324,
+   "geometries": 221,
+   "cold": {
+    "held": 444,
+    "cold": 361,
+    "ms": 12.1
+   },
+   "card": {
+    "mb": 478,
+    "want": 493,
+    "less": 0,
+    "owed": 9,
+    "store": 0
+   },
+   "dry": true,
+   "wet": 0.22,
+   "cpu": 19.1,
+   "draw": 513.4,
+   "smooth": true,
+   "held": {
+    "hurt": false,
+    "can": true,
+    "top": 0.7
+   },
+   "lens": {
+    "x": -31.06,
+    "y": -1.47,
+    "z": -1720.04,
+    "near": 0.48,
+    "fov": 56,
+    "arm": 1
+   },
+   "peopled": 0,
+   "clock": "16:30"
+  },
+  "profile": {
+   "tris": [
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:0 BufferGeometry 13000t x3",
+     "tris": 39000,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26064t",
+     "tris": 26064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_ficus1-leaf BufferGeometry 188t x135",
+     "tris": 25380,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 22693t",
+     "tris": 22693,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/shop-fanlife.fixtures BufferGeometry 15064t",
+     "tris": 15064,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Head BufferGeometry 14704t",
+     "tris": 14704,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14304,
+     "n": 88,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh IcosahedronGeometry 20t x701",
+     "tris": 14020,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 13440,
+     "n": 11,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 12204,
+     "n": 11,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 86t x35",
+     "tris": 12126,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/pitch-men BufferGeometry 647t x18",
+     "tris": 11646,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/wide-ground BufferGeometry 9467t",
+     "tris": 9467,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Body BufferGeometry 7999t",
+     "tris": 7999,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-lanes BufferGeometry 7976t",
+     "tris": 7976,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 7128,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Groom BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Wisps BufferGeometry 7000t",
+     "tris": 7000,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x3",
+     "tris": 5184,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:beetle:2 BufferGeometry 1726t x3",
+     "tris": 5178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/scan:jaffa-saray-square BufferGeometry 5114t",
+     "tris": 5114,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes BufferGeometry 3952t",
+     "tris": 3952,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Shoes BufferGeometry 3200t",
+     "tris": 3200,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_solar1-kit BufferGeometry 78t x36",
+     "tris": 2808,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/look-hta-pogi-6/Clothes/look-hta-pogi-6_Clothes_1 BufferGeometry 2801t",
+     "tris": 2801,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/base.solid BufferGeometry 2604t",
+     "tris": 2604,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-promenade BufferGeometry 2316t",
+     "tris": 2316,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-tree_young1-leaf BufferGeometry 92t x22",
+     "tris": 2024,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-07:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:vw-bus:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/base.clubp BufferGeometry 1872t",
+     "tris": 1872,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_door21-kit BufferGeometry 92t x18",
+     "tris": 1656,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/city-g_shutter1-kit BufferGeometry 56t x28",
+     "tris": 1568,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Group/Scene/look-hta-pogi-6/Eyes BufferGeometry 1400t",
+     "tris": 1400,
+     "n": 1,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/city-kit/city-r_wash1-kit BufferGeometry 132t x10",
+     "tris": 1320,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "calls": [
+    {
+     "name": "Scene/Mesh BoxGeometry 12t",
+     "tris": 14304,
+     "n": 88,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 40t x1",
+     "tris": 480,
+     "n": 14,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-road-dashes BoxGeometry 12t x216",
+     "tris": 12204,
+     "n": 11,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp CylinderGeometry 24t x51",
+     "tris": 13440,
+     "n": 11,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4054t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh BufferGeometry 4053t x0",
+     "tris": 0,
+     "n": 6,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CylinderGeometry 16t x1",
+     "tris": 48,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 20t x0",
+     "tris": 40,
+     "n": 5,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 40t x0",
+     "tris": 80,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh PlaneGeometry 2t",
+     "tris": 8,
+     "n": 4,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/Mesh PlaneGeometry 2t",
+     "tris": 20,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "district-hartov/court-cat/cat-rig/cat BufferGeometry 2779t",
+     "tris": 8337,
+     "n": 3,
+     "skinned": true
+    },
+    {
+     "name": "Scene/district/district-bench BoxGeometry 12t x21",
+     "tris": 504,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-oil PlaneGeometry 2t x34",
+     "tris": 122,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 72t x1",
+     "tris": 216,
+     "n": 3,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-shelter-ads BufferGeometry 4t x1",
+     "tris": 8,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-lamp BufferGeometry 86t x35",
+     "tris": 12126,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/matchday-field/Mesh BoxGeometry 12t",
+     "tris": 24,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/people-far BufferGeometry 198t x4",
+     "tris": 7128,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 60t x0",
+     "tris": 0,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh LatheGeometry 160t x0",
+     "tris": 160,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh TorusGeometry 42t x0",
+     "tris": 42,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh CapsuleGeometry 72t x1",
+     "tris": 144,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 16t x1",
+     "tris": 32,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/Mesh SphereGeometry 49t x1",
+     "tris": 49,
+     "n": 2,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:plates PlaneGeometry 2t x6",
+     "tris": 12,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-07:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:lada-05:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:beetle:2 BufferGeometry 1726t x3",
+     "tris": 5178,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:contact PlaneGeometry 2t x3",
+     "tris": 6,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:0 BufferGeometry 13000t x3",
+     "tris": 39000,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:corolla-80:2 BufferGeometry 1728t x3",
+     "tris": 5184,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/fleet/fleet:vw-bus:2 BufferGeometry 960t x2",
+     "tris": 1920,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:2 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:pole:2 BufferGeometry 418t x3",
+     "tris": 1254,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:contact PlaneGeometry 2t x5",
+     "tris": 10,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:bus-stop-old:2 BufferGeometry 400t x1",
+     "tris": 400,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:dumpster-open:1 BufferGeometry 899t x1",
+     "tris": 899,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scooter:1 BufferGeometry 2599t x1",
+     "tris": 2599,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:2 BufferGeometry 530t x2",
+     "tris": 1060,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/things/things:scarves:1 BufferGeometry 1300t x1",
+     "tris": 1300,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-park BufferGeometry 310t",
+     "tris": 310,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-beach BufferGeometry 118t",
+     "tris": 118,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/district-hartov/hartov-street BufferGeometry 748t x6",
+     "tris": 4488,
+     "n": 1,
+     "skinned": false
+    },
+    {
+     "name": "Scene/district/city-kit/district-buildings BufferGeometry 26064t",
+     "tris": 26064,
+     "n": 1,
+     "skinned": false
+    }
+   ],
+   "groups": [
+    [
+     "Scene/Mesh",
+     157
+    ],
+    [
+     "Scene/district",
+     101
+    ],
+    [
+     "Group/Scene",
+     7
+    ],
+    [
+     "district-hartov/court-cat",
+     3
+    ],
+    [
+     "Scene/matchday-field",
+     3
+    ],
+    [
+     "Scene/look-hta-pogi-6",
+     3
+    ],
+    [
+     "Scene/people-far",
+     2
+    ],
+    [
+     "Scene/tunnel-pictures",
+     1
+    ],
+    [
+     "Scene/tunnel-frames",
+     1
+    ],
+    [
+     "Scene/gate-leaves",
+     1
+    ],
+    [
+     "Scene/gate-iron",
+     1
+    ],
+    [
+     "Scene/stand-walkway",
+     1
+    ],
+    [
+     "Scene/stand-treads",
+     1
+    ],
+    [
+     "Scene/stand-nosing",
+     1
+    ],
+    [
+     "Scene/people-shadows",
+     1
+    ],
+    [
+     "Scene/street-life",
+     1
+    ],
+    [
+     "Scene/sign:club_store",
+     1
+    ],
+    [
+     "Scene/sign:fanlife_store",
+     1
+    ],
+    [
+     "Scene/front:workshop",
+     1
+    ],
+    [
+     "Scene/front:ticket",
+     1
+    ],
+    [
+     "Scene/front:media",
+     1
+    ],
+    [
+     "Scene/front:station",
+     1
+    ],
+    [
+     "Scene/front:business",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.shell",
+     1
+    ],
+    [
+     "Scene/shop-fanlife.fixtures",
+     1
+    ]
+   ]
+  },
+  "errors": []
+ }
+]
