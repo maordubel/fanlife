@@ -8,6 +8,7 @@ import {ogFonts} from '@/lib/og/fonts'
 import {XIPoster,SHEET,type Layout,type XIPrintSpec} from './xi-poster'
 import {SouvenirSheet,SOUVENIRS,kitsOf,type MapArt,type SouvenirSpec} from './souvenirs'
 import {drawMap} from './map'
+import {SITE_URL} from '@/lib/brand'
 
 let seal:Promise<string>|null=null
 let ext:Promise<{name:string;data:Buffer;weight:800|900;style:'normal'}[]>|null=null
