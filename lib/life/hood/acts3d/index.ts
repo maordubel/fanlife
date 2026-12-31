@@ -60,7 +60,9 @@ const DEFS: Readonly<Record<string, Act3dDef>> = {
   ...Object.fromEntries(PLUGS.map(p => [p.id, p.def])),
 }
 export const IN_WORLD: readonly ActId[] = Object.keys(DEFS) as ActId[]
-export const isInWorld = (id: string): id is ActId => id in DEFS
+/** one act id, two things: the brown envelope under the board is opened as a packet is, but nobody in it is a sticker. Those versions stay the card they were */
+const STAYS_A_CARD: Readonly<Record<string, readonly string[]>> = {'packet-open': ['envelope']}
+export const isInWorld = (id: string, v?: string): id is ActId => id in DEFS && !(v !== undefined && STAYS_A_CARD[id]?.includes(v))
 export const def3d = (id: string): Act3dDef => DEFS[id]!
 
 export function newAct3d(id: ActId, o: {seed: number; level?: number; mode?: string; v?: string; coast?: boolean; again?: boolean; times?: number; best?: number; still?: boolean}): Act3dState {
