@@ -3581,7 +3581,7 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
         // (the front door: a sound every time he goes through it, in or out)
         if (insideRef.current !== inside) cue('door')
         insideRef.current = inside }
-      if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key), thing: shownOnce(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
+      if (sights.length && fno % 10 === 5 && scr === 'playing' && !filmRef.current) { const sg = sightAt(sights, sim.x, sim.z, sightSeen.current, yearRef.current ?? undefined); if (sg) { sightSeen.current.add(sg.id); window.clearTimeout(timers.current.voice); setVoice({id: ++bannerId.current, text: w(sg.key), thing: shownOnce(sg.key)}); timers.current.voice = window.setTimeout(() => setVoice(null), OPEN.voiceMs) } }
       const snd = soundOn.current ? soundRef.current : null
       // through the gate on a matchday: the stub torn (the bar's clack is the bar's own, as he goes through it), and the ground opens up (matchday audit 18.12.2026: the turnstile was a box; a ticket is torn whether or not anybody hears it)
       if (fno % 20 === 0) { const inside = !!level.hood?.stand && throughGate(level.hood.stand, sim.x, sim.z)

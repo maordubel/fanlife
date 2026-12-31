@@ -10,6 +10,8 @@ import {bicycleGeometry} from './scooter'
 import {kioskDog} from './kioskDog'
 import {courtDraws, courtKit, worksCourt, worksKit, WORKS} from '@/lib/life/hood/district/hatehiya'
 import {createHartov, type Hartov} from './hartov'
+import {createRealSigns} from './realSigns'
+import {signFront} from '@/lib/life/hood/district/realSigns'
 import {athensCity, isQuarter, pilotTown} from '@/lib/life/hood/district/pilot'
 import type {QuarterId} from '@/lib/life/hood/district/quarters'
 import {mouthParts, paintSign, paintStairs} from './metroMouth'
@@ -375,6 +377,8 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   // the street; what stands here for them is the roof only. A civic block and the other towns keep the raised footprint
   /** the works opposite the ground: their own walls, their court and Har-Tov's door (rule life-hartov-front) */
   const court = worksCourt(d), hartov: Hartov | null = court ? createHartov({parent: G, court, h: d.buildings.find(b => b.id === WORKS.building)!.h, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures}) : null
+  /** the real city's own signs, each on its wall (rule life-real-signs) */
+  const signs = createRealSigns({parent: G, d, year: () => yearOf(x), lite: x.lite, keep, send: x.sendPictures})
   const cityKit: CityKit | null = localCity ? createCityKit({parent: G, lite: x.lite, town: x.town === 'ath' ? 'ath' : 'tlv', year: x.year ?? 1990, night: x.night, shadow: !x.lite || !!x.shade, keep, send: x.sendPictures, folk: x.folk}) : null
   const wins: {x: number; y: number; z: number; ry: number; lit: boolean; warm: boolean}[] = []
   const walls: Wall[] = [], roofs: {c: V; h: number; r: number}[] = [], picWalls: PicWall[] = []
@@ -440,7 +444,7 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
           const st = L > 3.2 ? streetAt({x: mx + nx * 3, z: mz + nz * 3}) : null
           // a side with a yard outside it has balconies too
           const yard = !st && L > 4 && [0.25, 0.5, 0.75].every(t => [1, 2.4].every(o => !behindFront(d, a.x + (e.x - a.x) * t + nx * o, a.z + (e.z - a.z) * t + nz * o)))
-          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : st && b.ret ? {green: true} : {})})
+          fronts.push({id: (b.id % 100003) * 8 + i, a, e, nx, nz, L, h, main: !!st && (st.cls === 'primary' || st.cls === 'secondary' || st.cls === 'tertiary' || st.kind !== 'street'), side: !st, open: !!st || yard, yard, ...(home ? homeWall(home, {x: mx, z: mz}, x.town) : signFront(d.club, b.id, a, e) ? {own: signFront(d.club, b.id, a, e)!, main: true, side: false, open: true} : b.kind === 'industrial' && b.real ? {own: workshopFront(b.id * 8 + i, L, h, !!st)} : st && b.ret ? {green: true} : {})})
           // flats half under the pavement: the homes start a flight of steps up, over a base of its own
           if (st && b.semi && !home) { const w = fronts[fronts.length - 1]!; w.y0 = RAISED; w.h = h - RAISED; w.own = raisedFront(L); raised.push(w) }
           run += L; continue
@@ -662,10 +666,11 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
   addSolids(simDistrict, [...SOLIDS, ...lamps.map(l => ({x: l.x, z: l.z, r: 0.1 + BODY_R}))]); SOLIDS = null; DISTRICT = null
   // the real street scans, a moment after the street opens (never waited for)
   const scans = dressScans({group: G, district: d, year: x.year, lite: x.lite, due, onSolid: list => addSolids(simDistrict, list.map(t => ({...t, r: t.r + BODY_R})))})
-  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); hartov?.update(eye); cityKit?.update(eye) }
+  const detail = cityDetail(G, x.lite), cull = (eye: V) => { detail(eye); hartov?.update(eye); signs?.update(eye); cityKit?.update(eye) }
   // the hills go dark with the hour, not with the kind of street it is (they stood navy blue at noon)
   if (relief) { const was = setEvening; relief(x.night ? 1 : 0); setEvening = lit => { was?.(lit); relief(lit) } }
   if (cityKit) { const was = setEvening; setEvening = lit => { was?.(lit); cityKit.setEvening(lit) } }
+  if (signs) { const was = setEvening; signs.setEvening(x.night ? 1 : 0); setEvening = lit => { was?.(lit); signs.setEvening(lit) } }
   if (hartov) { const was = setEvening, h = hartov; h.setEvening(x.night ? 1 : 0); setEvening = lit => { was?.(lit); h.setEvening(lit) } }
   return {courtTrees: !!(x.pieces && x.groves), fronts: kitFronts, group: G, lamps, fleet, things, view: cam => { fleet.update(cam); things.update(cam) }, setEvening, matchday: (on: boolean) => { day.on = on; if (matchdayG && matchdayG.visible !== on) matchdayG.visible = on
     if (matchdayG?.userData.overGate) { gatePlate ??= G.parent?.getObjectByName('gate-plate'); if (gatePlate) gatePlate.visible = !on } }, update: (t, ride, player, delta) => { (G.userData.oldGround as {update(): void} | undefined)?.update(); for (const m of seas) { const u = (m.material as THREE.Material).userData.time as {value: number} | undefined; if (u) u.value = t } bus?.(t, ride ?? null); const step = Math.min(.1, Math.max(0, delta ?? 1 / 60)); townFrame.tick?.(player ?? G.position, t, step); smiles(t, player, step); if (player) cull(player) }, cull, dispose() { G.userData.gone = true; scans.dispose(); x.scene.remove(G) }}

@@ -4340,6 +4340,23 @@
       "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
     },
     {
+      "key": "life-real-signs",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/city",
+      "match": [
+        "signs/signs.webp",
+        "signs/signs-m.webp"
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_15600_Abulafia_Bakery_in_Jaffa.JPG",
+      "sourceTitle": "Drawn by scripts/life/signs/paint.py in the house's own faces, after photographs on Wikimedia Commons and the firms' own marks, looked at and not copied (the source of each sign: lib/life/hood/district/realSigns.ts)",
+      "treatment": [
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "שלטים אמיתיים של תל אביב ויפו, מצוירים מחדש אצלנו באישור הבעלים (31.12.2026); אף תצלום אינו בתמונה."
+    },
+    {
       "key": "life-hartov",
       "kind": "backdrop",
       "origin": "maor-upload",

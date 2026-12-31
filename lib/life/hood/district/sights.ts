@@ -6,10 +6,11 @@
  */
 import type {District} from './build'
 import {inCourt, WORKS, worksCourt} from './hatehiya'
+import {REAL_SIGNS, signWall} from './realSigns'
 
 type V = {x: number; z: number}
-export type SightId = 'sea' | 'promenade' | 'clock' | 'lycabettus' | 'floodlights' | 'hartov'
-export type Sight = {id: SightId; at: V; r: number; key: string}
+export type SightId = 'sea' | 'promenade' | 'clock' | 'lycabettus' | 'floodlights' | 'hartov' | 'kiss'
+export type Sight = {id: SightId; at: V; r: number; key: string; /** the last year it is there */ until?: number}
 
 const segDist = (p: V[], q: V) => { let m = Infinity; for (let i = 0; i + 1 < p.length; i++) { const a = p[i]!, b = p[i + 1]!, dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((q.x - a.x) * dx + (q.z - a.z) * dz) / l2)); m = Math.min(m, Math.hypot(a.x + dx * t - q.x, a.z + dz * t - q.z)) } return m }
 /** the first point of the walk within `r` of a test, walking from home */
@@ -32,11 +33,14 @@ export function sightsOf(d: District): Sight[] {
   if (g) out.push({id: 'floodlights', at: g.door, r: 230, key: 'hood.sight.floodlights'})
   // the court of HaTehiya 14, before Har-Tov's door (rule life-hartov-front)
   const works = worksCourt(d); if (works) out.push({id: 'hartov', at: inCourt(works, WORKS.door, works.deep - 1.4), r: 9, key: 'hood.sight.hartov'})
+  // the bakery before the gates, while it was there (rule life-real-signs)
+  const kiss = REAL_SIGNS.find(s => s.id === 'french-kiss')!, wall = signWall(d, kiss)
+  if (wall) out.push({id: 'kiss', at: {x: (wall.l.x + wall.r.x) / 2 + wall.nx * 4, z: (wall.l.z + wall.r.z) / 2 + wall.nz * 4}, r: 9, key: 'hood.sight.kiss', until: kiss.until})
   return out
 }
 
 /** the sight he has just come to and not seen before, if any */
-export function sightAt(list: readonly Sight[], x: number, z: number, seen: ReadonlySet<SightId>): Sight | null {
-  for (const s of list) if (!seen.has(s.id) && Math.hypot(s.at.x - x, s.at.z - z) <= s.r) return s
+export function sightAt(list: readonly Sight[], x: number, z: number, seen: ReadonlySet<SightId>, year = 0): Sight | null {
+  for (const s of list) if (!seen.has(s.id) && year <= (s.until ?? year) && Math.hypot(s.at.x - x, s.at.z - z) <= s.r) return s
   return null
 }
