@@ -58,6 +58,7 @@ import {STUDIO} from './fleetCars'
 import {placeScenes} from './scenes'
 import {corners as footCorners, doorBay, HOME_SET, inWall, layStreet, wallsOf, type HomeAt, type Laid} from '@/lib/life/hood/district/clear'
 import {addSolids, type Solid, setGroundYear, behindFront, kerbFit, kerbside, onRoad as roadAt} from '@/lib/life/hood/district/footprints'
+import {bareGround} from '@/lib/life/hood/district/bareGround'
 import {kerbDraws, streetTrees, hatehiyaRow, HATEHIYA_ROW, nearBuilding, squareRim, trunkSolids} from '@/lib/life/hood/district/streetTrees'
 import {STREET_SOLIDS} from '@/lib/life/hood/district/streetSolids'
 import {laneMarks} from '@/lib/life/hood/district/laneMarks'
@@ -300,6 +301,13 @@ export function dressDistrict(x: DistrictCtx): DistrictDress {
     { const m = yard.material as THREE.MeshStandardMaterial; const t = x.town === 'ath' ? 3 : x.town === 'tlv' ? 3.2 : 2; m.map?.repeat.set((b.x1 - b.x0 + 400) / t, (b.z1 - b.z0 + 400) / t) }
     if (G.userData.pilotSurfaces) { const m = yard.material as THREE.MeshStandardMaterial; cityGround(m, 'pave', {lite: x.lite, unit: 1, times: [(b.x1 - b.x0 + 400) / 4, (b.z1 - b.z0 + 400) / 4], keep, tint: '#ffffff'}) }
     yard.position.set((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2); yard.receiveShadow = true; G.add(yard)
+    // past the last street and house of a quarter the ground is earth, not a square of flagstones (bareGround.ts)
+    if (quarterOf(d)) { const o = bareGround(d)
+      if (o.idx.length) { const g = new THREE.BufferGeometry(), n = o.open.length, uv = new Float32Array(n * 2), c = new Float32Array(n * 4), up = new Float32Array(n * 3)
+        for (let i = 0; i < n; i++) { uv[i * 2] = o.pos[i * 3]! / 9; uv[i * 2 + 1] = o.pos[i * 3 + 2]! / 9; up[i * 3 + 1] = 1; c[i * 4] = c[i * 4 + 1] = c[i * 4 + 2] = 1; c[i * 4 + 3] = o.open[i]! }
+        g.setAttribute('position', new THREE.Float32BufferAttribute(o.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(up, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 4)); g.setIndex(o.idx)
+        const earth = new THREE.Mesh(keep(g), keep(new THREE.MeshStandardMaterial({map: packedEarth(keep, x.lite), vertexColors: true, transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -0.5, polygonOffsetUnits: -1})))
+        earth.name = 'district-bare-ground'; earth.position.y = 0.008; earth.renderOrder = -1; earth.receiveShadow = true; G.add(earth) } }
   }
 
   /* the sea past the shore: the mapped coastline pushed out to the horizon, seaward (its right) */
@@ -1373,6 +1381,21 @@ function dressCharacter(x: DistrictCtx, G: THREE.Group, d: District, lamps: V[])
   }
 }
 
+
+/** nine metres of packed earth, ours: dust and grit, two old wheel tracks, stones, and the dry grass of an Attic summer */
+function packedEarth(keep: DistrictCtx['keep'], lite: boolean): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null
+  const N = lite ? 256 : 512, u = N / 256; let s = 4177; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647 }
+  const t = canvas(N, N, g => { g.fillStyle = '#857d6f'; g.fillRect(0, 0, N, N)
+    // every mark is laid nine times, so the tile has no seam
+    const all = (x: number, y: number, R: number, draw: (x: number, y: number) => void) => { for (const a of [-N, 0, N]) for (const b of [-N, 0, N]) if (x + a > -R && x + a < N + R && y + b > -R && y + b < N + R) draw(x + a, y + b) }
+    for (let i = 0; i < 60; i++) { const R = (16 + r() * 46) * u, c = r() < 0.5 ? '164,156,140' : '98,90,78', k = 0.1 + r() * 0.16; all(r() * N, r() * N, R, (x, y) => { const q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, `rgba(${c},${k})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2) }) }
+    for (const x of [84, 128]) for (let y = 0; y < 256; y += 3) { g.fillStyle = `rgba(92,85,74,${0.07 + r() * 0.1})`; g.fillRect((x + Math.sin(y / 256 * Math.PI * 2) * 5) * u, y * u, 12 * u, 3.4 * u) }
+    for (let i = 0; i < 1500; i++) { g.fillStyle = r() < 0.5 ? 'rgba(84,72,56,.3)' : 'rgba(178,170,154,.32)'; g.fillRect(r() * N, r() * N, (0.6 + r()) * u, (0.6 + r()) * u) }
+    for (let i = 0; i < 70; i++) { const R = (0.8 + r() * 1.7) * u, f = 0.6 + r() * 0.5; all(r() * N, r() * N, R + 2, (x, y) => { g.fillStyle = 'rgba(66,56,44,.4)'; g.beginPath(); g.ellipse(x + 0.5 * u, y + 0.6 * u, R, R * f, 0, 0, 6.3); g.fill(); g.fillStyle = '#9c9486'; g.beginPath(); g.ellipse(x, y, R, R * f, 0, 0, 6.3); g.fill() }) }
+    for (let i = 0; i < 26; i++) { const x = r() * N, y = r() * N; for (let k = 0; k < 16; k++) { const a = r() * 6.3, L = (3 + r() * 7) * u, c = r() < 0.6 ? 'rgba(122,122,88,.6)' : 'rgba(92,104,66,.6)'; all(x, y, 12 * u, (px, py) => { g.strokeStyle = c; g.lineWidth = 0.8 * u; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); g.stroke() }) } } }, keep)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t
+}
 
 /** painted concrete six metres a side, near white, for a wall whose own colour is in its corners: the marks of the boards it was cast
  *  in, their bolt holes, and what fifty winters of rain left under the joints */

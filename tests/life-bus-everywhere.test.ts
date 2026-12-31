@@ -6,6 +6,7 @@ import type {District} from '@/lib/life/hood/district/build'
 import {busLanes, laneAt, onRoad} from '@/lib/life/hood/district/footprints'
 import {BUS, busAt, cumOf, lineOf, passed, rideFrom, rideClock, rideTo, shelterOf} from '@/lib/life/hood/district/bus'
 import {WALK} from '@/lib/life/hood/district/busNet'
+import archiveEl from '@/lib/life/hood/i18n/archive.el.json'
 import {stopNames} from '@/lib/life/hood/i18n/archive'
 import {overBus, roofsNear} from '@/lib/life/hood/cinema/drone'
 import {sorted} from '@/components/clubs/life/hood/BusSheet'
@@ -29,7 +30,9 @@ for (const club of ['hapoel-tel-aviv', 'panathinaikos']) describe(`${club}: the 
       const p = passed(bus, i, j, w); expect(p[0]).toEqual({i, k: 0}); expect(p.at(-1)).toEqual({i: j, k: 1}) }
   })
   it('offers the stop nearest the place he is after', () => { const g = d.rooms.find(r => r.id === 'ground')!.door, to = rideFrom(bus, 0, g, cum).to; expect(Math.hypot(at[to]!.x - g.x, at[to]!.z - g.z)).toBeCloseTo(near(g), 5) })
-  it('names every stop, and no two alike', () => { const names = stopNames(bus.stops, 1997, (k, v) => k + (v?.n ?? '')); expect(names.every(Boolean)).toBe(true); expect(new Set(names).size).toBe(names.length); expect(names.some(n => /LRT/.test(n))).toBe(false); expect(names.some(n => /[Α-Ωα-ω]/.test(n))).toBe(false) })
+  it('names every stop, and no two alike', () => { const names = stopNames(bus.stops, 1997, (k, v) => k + (v?.n ?? '')); expect(names.every(Boolean)).toBe(true); expect(new Set(names).size).toBe(names.length); expect(names.some(n => /LRT/.test(n))).toBe(false); expect(names.some(n => /[Α-Ωα-ω]/.test(n))).toBe(false)
+    // and in Greek letters on a Greek screen: the map's own Greek, or the table's (31.12.2026)
+    for (const s of bus.stops) if (s.name && !/[Α-Ωα-ω]/.test(s.name)) expect((archiveEl as Record<string, string>)['arc.' + s.name], s.name).toMatch(/[Α-Ωα-ω]/) })
   it('drives inside its road, clear of the cars at the kerbs', () => { let out = 0, n = 0
     for (let i = 0; i < bus.stops.length; i += 4) { const w = lineOf(bus, i, (i + 5) % bus.stops.length), l = busLanes(d, w.line, w.cum); for (let u = 6; u < w.cum.at(-1)! - 6; u += 6) { const off = laneAt(l, u), p = busAt(w.line, w.cum, u), half = onRoad(d, p.x, p.z, 0)?.over ?? 0; n++; if (half > 1.5 && off + 1.25 > half + 0.2) out++; if (half > 3.6 && half < 5 && off + 1.25 > half - 1.7) out++ } }
     expect(out / n, `${out} of ${n}`).toBeLessThan(0.03) })

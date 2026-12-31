@@ -5,6 +5,7 @@ import {hoodLevel} from '@/lib/life/hood/level'
 import {routeTo} from '@/lib/life/hood/district'
 import {cityLevel} from '@/lib/life/hood/district/level'
 import {inPoly, type District} from '@/lib/life/hood/district/build'
+import {bareGround} from '@/lib/life/hood/district/bareGround'
 import {isSheet, laid, type ClubSheet} from '@/lib/life/hood/district/clubQuarter'
 import {ATHENS_CLUBS, quarterOf} from '@/lib/life/hood/district/pilot'
 import {districtGates, doorGates} from '@/lib/life/hood/district/standGates'
@@ -27,6 +28,12 @@ describe.each(LIFE_NEXT)('%s on the one map', club => {
     expect(isSheet(sheet)).toBe(true); expect(sheet.quarter).toBe(HOUSE[club]); expect(sheet).not.toHaveProperty('buildings'); expect(sheet).not.toHaveProperty('streets')
     expect(statSync(`public/life/city/${club}.json`).size).toBeLessThan(24_000)
     expect(quarterOf(d)).toBe(HOUSE[club]) // (what is drawn by the quarter is still drawn once the street is moved into the level)
+  })
+  it('is earth where the map has nothing, and paved wherever he walks: no street, square, house or gate stands on bare ground', () => {
+    const o = bareGround(d), n = o.open.length, bare = (x: number, z: number, r: number) => { let v = 0; for (let i = 0; i < n; i++) if (Math.hypot(o.pos[i * 3]! - x, o.pos[i * 3 + 2]! - z) < r) v = Math.max(v, o.open[i]!); return v }
+    expect(n).toBeGreaterThan(300); expect(n).toBeLessThan(26_000); expect(Math.max(...o.open)).toBeCloseTo(1, 5)
+    for (const q of d.route) expect(bare(q.x, q.z, 6), `${q.x},${q.z}`).toBeLessThan(0.05)
+    for (const r of d.rooms) expect(bare(r.door.x, r.door.z, 5), r.id).toBeLessThan(0.05)
   })
   it('lays the quarter down in true metres: nothing stretched, nothing turned over', () => {
     const {c, s} = sheet.frame; expect(c * c + s * s).toBeCloseTo(1, 6)

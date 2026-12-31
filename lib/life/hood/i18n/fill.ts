@@ -17,7 +17,7 @@ const CALLED: ReadonlySet<string> = new Set(['name', 'nick'])
 
 /** names that only look Greek at the end: they stay as they are. A new one is caught by tests/life-greek-names.test.ts */
 const FOREIGN: ReadonlySet<string> = new Set(('Κάρλος Ματίας Ανάς Λούκας Νίκλας Νικολάς Τόμας Ντάγκλας Ερνέστας Γιόνας Γκαγιάς Πινχάς Άμος Ρος Μίλος Ούρος Ιλιάς Χαντάς '
-  + 'Μάτος Παλάσιος Καμπέσας Νιάς Φίτος Λόμπος Γιαχμπάς Μπαντάς Ναχμίας Μπίμπας Σάντος Ράμος Μπεσίκτας Φερεντσβάρος Λάγιος Μπάλας Ντόμπος Μπάριος').split(' '))
+  + 'Μάτος Παλάσιος Καμπέσας Νιάς Φίτος Λόμπος Γιαχμπάς Μπαντάς Ναχμίας Μπίμπας Σάντος Ράμος Μπεσίκτας Φερεντσβάρος Λάγιος Μπάλας Ντόμπος Μπάριος Αρούνας Μπίμπρας Γιάνκος Κοντρέρας Ντίας Τζος').split(' '))
 
 /** called by name, -ος goes to -ο when the stress is next to it (Πέτρο, Γιώργο) and to -ε when it is further back (Άγγελε); these go against it */
 const CALLED_O: ReadonlySet<string> = new Set(['Στέλιος', 'Μένιος', 'Στέργιος'])
