@@ -51,6 +51,8 @@ export const CLUB_GATES: Readonly<Record<string, {family?: string; ultras?: stri
   'hapoel-tel-aviv': {family: '7', ultras: '5', source: 'THE WORKER screenplay (owner-approved, 19.12.2026)'},
   // Leoforos: Gate 13, the end of Panathinaikos's own ultras (owner confirmed, 19.12.2026). No family-stand number recorded.
   panathinaikos: {ultras: '13', source: 'owner (confirmed 19.12.2026)'},
+  olympiacos: {ultras: '7', source: 'el.wikipedia Στάδιο Γεώργιος Καραϊσκάκης (the north end)'},
+  'aek-athens': {ultras: '21', source: 'en.wikipedia Original 21 (the supporters of Gate 21, in the Skepasti)'},
 }
 /** which stand a phase goes through: the first time in, and Dad's, are the family stand; the lads' is the end */
 const STAND: Readonly<Record<GatePhase, 'family' | 'ultras'>> = {in: 'family', late: 'family', shut: 'family', clock: 'family', 'dad-side': 'family', 'friends-side': 'ultras'}

@@ -1,8 +1,8 @@
-import {describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {readFileSync, readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {direct, pick, GREEK_TRACKS, MUSIC_TRACKS, MUSIC_UNUSED, MUSIC_BUS, type MusicIn, type MusicPlace, type MusicMood, type MusicMoment} from '@/lib/life/hood/music'
-import {DUCK, mix, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
+import {CEILING, DUCK, held, KNEE, lastStop, lastStopCurve, loudest, mix, TOP, VOICE_LEVEL, rampFor, RAMP, VOICE_IDLE, VOICE_REPEAT_MS, VOICE_WAIT_MS, voiceAsk, voiceDone, voiceSpeaking} from '@/lib/life/hood/soundMix'
 import {audible, FLOORS, floorOf, greenAt, recordedOf, recordingsWanted, roomKind, ROOM_TONE, soundScene, type RoomKind} from '@/lib/life/hood/soundScene'
 import {LIFE_TOWNS} from '@/lib/life/flowArtSpec'
 
@@ -80,6 +80,37 @@ describe('LIFE mix: buses and ducking', () => {
   })
 })
 
+describe('LIFE sound: all of it can be silenced, and nothing startles (owner, 31.12.2026)', () => {
+  const src = (p: string) => readFileSync(join(process.cwd(), p), 'utf8')
+  it('the mute reaches what already sounds: the settings switch the whole sound off at once, voices too', () => {
+    const host = src('components/clubs/life/hood/HoodHost.tsx')
+    expect(host).toMatch(/useEffect\(\(\) => \{ soundRef\.current\?\.set\(settings\.sound\); if \(!settings\.sound\) hushVoices\(\) \}, \[settings\.sound\]\)/)
+    expect(src('components/clubs/life/hood/Screens.tsx')).toContain('data-life="hood-set-mute"')
+    expect(src('components/clubs/life/soundPrime.ts')).toMatch(/readSettings\(browserStore\(\)\)\.sound\) return/)
+  })
+  it('one way out: no sound of the game has an output of its own, and the last thing before the speaker is the stop', () => {
+    const walk = (d: string): string[] => readdirSync(join(process.cwd(), d), {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : /\.tsx?$/.test(e.name) ? [join(d, e.name)] : [])
+    const makers = ['components/clubs/life', 'lib/life/hood', 'lib/life/rush-render', 'lib/life/rush'].flatMap(walk).filter(f => /AudioContext\b/.test(src(f)))
+    expect(makers).toEqual(['components/clubs/life/sound.ts'])
+    const outs = src(makers[0]!).split('\n').filter(l => l.includes('connect(c.destination)'))
+    // (the second is iOS's one silent sample)
+    expect(outs).toHaveLength(2); expect(outs[0]).toContain('this.master.connect(last).connect(c.destination)'); expect(outs[1]).toContain('createBuffer(1, 1,')
+  })
+  it('the stop is straight where the game plays and never passes its top, whatever sounds together', () => {
+    for (const x of [0, 0.1, -0.3, KNEE]) expect(lastStop(x)).toBe(x)
+    for (const x of [0.6, 0.9, 1, 4, 40]) { expect(lastStop(x)).toBeLessThanOrEqual(TOP); expect(lastStop(-x)).toBeCloseTo(-lastStop(x)) }
+    const c = lastStopCurve(); expect(Math.max(...c)).toBeLessThanOrEqual(TOP); for (let i = 1; i < c.length; i++) expect(c[i]!).toBeGreaterThanOrEqual(c[i - 1]!)
+  })
+  it('a recording is measured at its loudest and held under its ceiling; a quiet one is left as asked', () => {
+    const rate = 1000, d = new Float32Array(1000); for (let i = 400; i < 500; i++) d[i] = i % 2 ? 0.8 : -0.8
+    expect(loudest(d, rate)).toBeCloseTo(0.8, 1)
+    expect(held(0.5, 0.8, CEILING.cue) * 0.8).toBeCloseTo(CEILING.cue); expect(held(0.1, 0.05, CEILING.cue)).toBe(0.1); expect(held(0.4, 0, CEILING.cue)).toBe(0.4)
+    // the words are over everything, and the ground's great moments over a door or a phone
+    const voice = VOICE_LEVEL * Math.pow(10, -16.4 / 20)
+    expect(CEILING.crowd).toBeLessThan(voice * 1.02); expect(CEILING.cue).toBeLessThan(CEILING.crowd); expect(CEILING.bed).toBeLessThan(CEILING.cue)
+  })
+})
+
 describe('LIFE voice: one at a time', () => {
   it('a higher voice cuts a lower one; a line waits behind the narrator; a bark is dropped', () => {
     let r = voiceAsk(VOICE_IDLE, {id: 'a', kind: 'line'}, 0); expect(r.do).toBe('play')
@@ -147,5 +178,45 @@ describe('LIFE room tone and footsteps per floor', () => {
     expect(stand.ground!.level).toBe(out.ground!.level); expect(stand.floor).toBe('concrete')
     // a conversation still pulls the room back
     expect(soundScene({clock: 12 * 60, toGround: 300, matchday: false, speed: 0, sprinting: false, covered: false, talking: true, room: 'kitchen'}).room!.level).toBeLessThan(kit.room!.level)
+  })
+})
+
+describe('LIFE score: the way in is judged once', () => {
+  type Ear = {heard(d: unknown): void; noDeck: boolean; deaf: boolean; ctx: unknown}
+  const rig = async (loud: () => boolean) => {
+    const {LifeSound} = await import('@/components/clubs/life/sound')
+    vi.stubGlobal('document', {hidden: false}); vi.stubGlobal('navigator', {userAgent: 'iPhone', vendor: 'Apple Computer, Inc.', maxTouchPoints: 5})
+    const s = Object.create(LifeSound.prototype) as Ear & {decks: unknown[]; live: unknown}
+    const el = {currentTime: 0, duration: 180, paused: false, src: '', pause() { this.paused = true }, play: async () => {}}
+    const d = {el, track: 'street-match-point', stopAt: 0, ear: {fftSize: 32, getByteTimeDomainData: (b: Uint8Array) => b.fill(loud() ? 160 : 128)}}
+    Object.assign(s, {ctx: {state: 'running'}, noDeck: false, deaf: true, proven: null, decks: [d], live: d})
+    return {s, el, d}
+  }
+  afterEach(() => { vi.unstubAllGlobals() })
+  it('a track that ends in a long quiet does not end the score', async () => {
+    let loud = true; const {s, el, d} = await rig(() => loud)
+    for (el.currentTime = 0; el.currentTime < 180; el.currentTime += 0.3) { loud = el.currentTime < 168; s.heard(d) }
+    expect(s.noDeck).toBe(false); expect(el.paused).toBe(false)
+  })
+  it('a life opened in the quiet end of a track waits for its first note', async () => {
+    const {s, el, d} = await rig(() => false)
+    for (el.currentTime = 172; el.currentTime < 180; el.currentTime += 0.3) s.heard(d)
+    expect(s.noDeck).toBe(false)
+  })
+  it('a track that never comes into the graph is stopped: nobody could turn it down', async () => {
+    const {s, el, d} = await rig(() => false)
+    for (el.currentTime = 0; el.currentTime < 6 && !s.noDeck; el.currentTime += 0.3) s.heard(d)
+    expect(s.noDeck).toBe(true); expect(el.paused).toBe(true)
+  })
+})
+
+describe('LIFE silence: everything, at the caf\u00e9\u2019s table too', () => {
+  it('a game opened inside LIFE reads LIFE\u2019s mute before every sound, and has no volume of its own', () => {
+    for (const f of ['components/clubs/rumble/shared.tsx', 'components/highlights/useMatchAudio.ts']) {
+      const code = readFileSync(join(process.cwd(), f), 'utf8'), makes = code.split('\n').filter(l => l.includes('new Audio('))
+      expect(makes.length).toBeGreaterThan(0); for (const l of makes) expect(l).toContain('hand(a)')
+      expect(code).toContain('seatHushed()'); expect(code).not.toMatch(/\.volume\s*=/)
+    }
+    expect(readFileSync(join(process.cwd(), 'components/clubs/life/hood/HoodHost.tsx'), 'utf8')).toContain("dataset.lifeSound = settings.sound ? 'on' : 'off'")
   })
 })

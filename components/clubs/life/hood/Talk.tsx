@@ -106,6 +106,8 @@ export function Talk({auto = false, narration = false, portrait, face, node, nam
       const safe = {t: cs.t, b: Math.max(cs.b, foot ? foot.offsetHeight + 14 + cs.b : cs.b + 18), l: 12, r: 12}
       const where = fn.current.at, who = [...new Set(['hero', node.who, ...onGlass(st.current.beats, st.current.ix).map(k => st.current.beats[k]!.who)])]
       const mouths = Object.fromEntries(who.map(k => [k, where?.(k) ?? null])), heads = Object.values(mouths).filter((m): m is Mouth => !!m && m.r > 5), taken: Rect[] = []
+      // (what passes between two hands is looked at like a face is: his friend's words lay over the scarf he was handing him, 31.12.2026)
+      { const hands = where?.('hands'); if (hands) heads.push(hands) }
       // the one speaking now is placed first; the voice he talks over makes room
       // (the stand's song has its own place up in the air: the voices are laid out round it, never on it)
       for (const k of [...onGlass(st.current.beats, st.current.ix)].reverse().sort((a, b) => Number(st.current.beats[b]!.as === 'chant') - Number(st.current.beats[a]!.as === 'chant'))) {

@@ -14,7 +14,6 @@ import {SUBJECT_IDS,isSubject} from '@/lib/shop/subjects'
 import {pictureById} from '@/lib/shop/library'
 import {designKey,isPersonal,madeInPrintify,shelfOf,KINDS,PLACES,SHADES,SIDES,SIZES,type Shelf,type AreaDesign,type ArtRef,type Kind,type ProductDesign,type ShopProduct} from '@/lib/shop/types'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const SHELVES:Shelf[]=['wall','wear','gear','home','kids','small']
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 /** catalogue choices from the desk: [{id,title}], at most 40, each a real catalogue number */

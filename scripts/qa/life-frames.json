@@ -1,93 +1,310 @@
 {
  "frames": [
   {
-   "name": "hartov-gate",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-63.2,z:-1718.5,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-passage",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-62.2,z:-1727.6,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-court",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-60.6,z:-1733.6,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-cats",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-65,z:-1735.8,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-door",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-60.6,z:-1737.2,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-2008",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=1995",
-   "js": "({x:-60.6,z:-1735.5,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-evening",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=19:40&born=2010",
-   "js": "({x:-61.6,z:-1732,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
-  },
-  {
-   "name": "hartov-phone",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=13:30&born=2010",
-   "js": "({x:-61.4,z:-1733,heading:Math.PI})",
-   "wait": 15000,
-   "ui": false,
-   "screen": 2
-  },
-  {
-   "name": "ground-from-works",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-77,z:-1719,heading:0.5})",
+   "name": "ta-kitchen",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:22.2,z:5.3,heading:-1.45})",
+   "lang": "he",
    "wait": 9000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
+   "screen": 2,
+   "ui": false
   },
   {
-   "name": "street-east",
-   "query": "club=hapoel-tel-aviv&city=1&quality=high&clock=16:30",
-   "js": "({x:-30,z:-1719,heading:Math.PI*0.5})",
+   "name": "ta-dad-table",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:31.8,z:1.4,heading:-1.6})",
+   "lang": "he",
    "wait": 9000,
-   "ui": false,
-   "w": 1280,
-   "h": 720
+   "screen": 2,
+   "ui": false
+  },
+  {
+   "name": "gr-kitchen",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:-11.6,z:-19.2,heading:-1.45})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 2,
+   "ui": false
+  },
+  {
+   "name": "gr-living",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:-11,z:-23.5,heading:-1.6})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 2,
+   "ui": false
+  },
+  {
+   "name": "r01",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:232.71,z:-426.72,heading:-3.03})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r02",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:228.64,z:-444.21,heading:-0.09})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r03",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:223.63,z:-410.19,heading:0.44})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r04",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:221.52,z:-384.92,heading:-0.37})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r05",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:234.31,z:-395.38,heading:-0.08})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r06",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:234.9,z:-386.33,heading:-0.11})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r07",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:30.1,z:-453.4,heading:0.43})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r08",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:30.73,z:-455.4,heading:0.41})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r09",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:8.1,z:-15.62,heading:-0.00})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r10",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:0.35,z:-510.78,heading:3.02})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r11",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:90.5,z:-333.85,heading:0.06})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r12",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:71.6,z:-359.55,heading:-2.64})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r14",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:-32.61,z:-1709.66,heading:1.79})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r15",
+   "query": "club=hapoel-tel-aviv&chapter=missing-square&quality=high",
+   "js": "({x:204.38,z:-1687.97,heading:-0.78})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r16",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:5.22,z:-14.85,heading:-2.89})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r18",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:5.33,z:-13.63,heading:0.62})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r19",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:38.74,z:-7.18,heading:-0.94})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r20",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:30.23,z:-3.13,heading:0.20})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r21",
+   "query": "club=panathinaikos&chapter=half-a-loaf&quality=high",
+   "js": "({x:9.25,z:-505.68,heading:-2.07})",
+   "lang": "el",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r22",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:23.39,z:249.77,heading:-1.58})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r23",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:40.63,z:251.65,heading:2.00})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r24",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:21.91,z:244.04,heading:-1.57})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r25",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:26.91,z:238.91,heading:1.82})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r26",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:2.37,z:76.84,heading:-2.74})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r27",
+   "query": "club=hapoel-tel-aviv&chapter=f02-colour&quality=high",
+   "js": "({x:-4.77,z:87.71,heading:0.00})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r28",
+   "query": "club=hapoel-tel-aviv&chapter=f02-colour&quality=high",
+   "js": "({x:-3.35,z:99.55,heading:-1.15})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r29",
+   "query": "club=hapoel-tel-aviv&chapter=f02-colour&quality=high",
+   "js": "({x:-8.21,z:94.48,heading:-2.59})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r30",
+   "query": "club=hapoel-tel-aviv&chapter=f02-colour&quality=high",
+   "js": "({x:-6.71,z:95.19,heading:0.68})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r32",
+   "query": "club=hapoel-tel-aviv&chapter=f02-colour&quality=high",
+   "js": "({x:8.9,z:-1648.76,heading:0.15})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
+  },
+  {
+   "name": "r34",
+   "query": "club=hapoel-tel-aviv&chapter=half-a-loaf&quality=high",
+   "js": "({x:22.58,z:0.89,heading:2.79})",
+   "lang": "he",
+   "wait": 9000,
+   "screen": 1,
+   "ui": false
   }
  ]
 }

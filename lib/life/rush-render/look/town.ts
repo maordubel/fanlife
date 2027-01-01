@@ -21,7 +21,6 @@ import {headFont} from '../../type'
 import * as THREE from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type {Level} from '@/lib/life/rush/level'
-import {readSettings, browserStore} from '@/lib/life/hood/save'
 import {decadeOf, ERA_DRESS, type Decade} from '../era'
 import {CLUB_TOWN} from '@/lib/life/flowArtSpec'
 import {townExtras, townRow, type ExtraKind, type TownRow} from './townTable'
@@ -1069,37 +1068,18 @@ export function dressTown(x: TownCtx, corner?: {at: {x: number; z: number}; made
       const wet = new THREE.Mesh(keep(new THREE.CircleGeometry(2.4, 18).rotateX(-Math.PI / 2)), std('#101216', {roughness: 0.03, metalness: 0.8, transparent: true, opacity: 0.6})); wet.position.set(cx, 0.03, cz + 0.6); root.add(wet)
       ticks.push(t => { man.rotation.z = Math.sin(t * 4) * 0.06; man.position.x = cx + 0.6 + Math.sin(t * 1.3) * 0.5 }) }
   }
-  // a moped passes down the street now and then, with its own two-stroke sound when sound is on
+  // a moped passes down the street now and then (silent: its made-up engine had an output of its own, which no setting reached; 31.12.2026)
   { const moped = painted([[new THREE.TorusGeometry(0.24, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.24, -0.55), '#141416'], [new THREE.TorusGeometry(0.24, 0.07, 6, 14).rotateY(Math.PI / 2).translate(0, 0.24, 0.55), '#141416'], [fb(0.32, 0.38, 0.9, 0, 0.5, 0.1), ok('#8a2e2a', '#4a5a6a')], [fb(0.34, 0.7, 0.1, 0, 0.7, -0.45), ok('#8a2e2a', '#4a5a6a')],
       [fb(0.14, 0.6, 0.14, -0.1, 0.85, 0.2), '#2c2f36'], [fb(0.14, 0.6, 0.14, 0.1, 0.85, 0.2), '#2c2f36'], [new THREE.CapsuleGeometry(0.17, 0.32, 4, 8).translate(0, 1.4, 0.1).rotateX(0.0), '#3a3f48'], [new THREE.SphereGeometry(0.15, 10, 8).translate(0, 1.85, 0.0), '#2a2c30'], [fb(0.6, 0.04, 0.04, 0, 1.15, -0.5), '#2a2b30']])
     const mesh = new THREE.Mesh(keep(moped), vc({roughness: 0.35, metalness: 0.3})); mesh.userData.era = streetKit(x.year).moped; root.add(mesh)
     const lampG = keep(new THREE.BufferGeometry()); lampG.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3))
     const lamp = new THREE.Points(lampG, keep(new THREE.PointsMaterial({map: glowTex, size: 2.4, color: C('#fff0e0').multiplyScalar(1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending}))); root.add(lamp)
     const L = zTop - (goalZ + 40), v = 9.5, lane = 3.9
-    let audio: {ctx: AudioContext; gain: GainNode; osc: OscillatorNode; lfo: OscillatorNode} | null = null, soundOk = false, checkAt = 0
-    const wake = () => {
-      if (audio || typeof window === 'undefined') return
-      try { if (!readSettings(browserStore()).sound) return
-        const Ctor = window.AudioContext ?? (window as unknown as {webkitAudioContext?: typeof AudioContext}).webkitAudioContext; if (!Ctor) return
-        const ctx = new Ctor(), osc = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), filt = ctx.createBiquadFilter(), gain = ctx.createGain()
-        osc.type = 'sawtooth'; osc.frequency.value = 95; lfo.type = 'square'; lfo.frequency.value = 31; lg.gain.value = 22; lfo.connect(lg).connect(osc.frequency)
-        filt.type = 'lowpass'; filt.frequency.value = 900; gain.gain.value = 0; osc.connect(filt).connect(gain).connect(ctx.destination); osc.start(); lfo.start()
-        audio = {ctx, gain, osc, lfo}; soundOk = true } catch { audio = null }
-    }
-    if (typeof window !== 'undefined') { window.addEventListener('pointerdown', wake, {once: true}); window.addEventListener('keydown', wake, {once: true}) }
-    let lastZ = 0
     ticks.push((t, dt, sim) => {
       const period = L / v + 14, u = (t + 5) % period, on = u < L / v, z = zTop - u * v
       mesh.visible = on; mesh.position.set(-lane, 0.02, z); mesh.rotation.set(0, 0, Math.sin(t * 1.7) * 0.04)
       ;(lampG.attributes.position as THREE.BufferAttribute).setXYZ(0, on ? -lane : 0, on ? 1.05 : -50, z - 0.7); lampG.attributes.position!.needsUpdate = true
-      if (audio) {
-        if (t > checkAt) { checkAt = t + 2; soundOk = readSettings(browserStore()).sound; if (!soundOk) void audio.ctx.suspend(); else void audio.ctx.resume() }
-        const d = Math.hypot(sim.x + lane, sim.z - z), g = on && soundOk ? Math.min(0.07, 0.6 / (1 + d * d * 0.05)) : 0, closing = (z - lastZ) / Math.max(dt, 1e-3) * Math.sign(sim.z - z)
-        audio.gain.gain.setTargetAtTime(g, audio.ctx.currentTime, 0.08); audio.osc.frequency.setTargetAtTime(95 * (1 + THREE.MathUtils.clamp(-closing / 340, -0.08, 0.08)), audio.ctx.currentTime, 0.1)
-      }
-      lastZ = z
     })
-    keepDispose(() => { if (typeof window !== 'undefined') { window.removeEventListener('pointerdown', wake); window.removeEventListener('keydown', wake) } try { audio?.osc.stop(); audio?.lfo.stop(); void audio?.ctx.close() } catch { /* already closed */ } audio = null })
   }
   function keepDispose(f: () => void) { keep({dispose: f}) }
 

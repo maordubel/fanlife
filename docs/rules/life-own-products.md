@@ -23,3 +23,6 @@ Owner, 25.12.2026: "בוא ניקח השראה מטרנטינו! בוא נבנה
    `look/outdoorPrint.ts` (the hanging: one draw a place). A sign painter's until 2000, a print shop's after. They hang on grounds' boards, poster
    pillars, bus shelters, roofs and a site's hoarding, and only where such a board really stands. No advertising place is left empty.
    In a town whose club is not Hapoel the sheet is printed in that club's one ink.
+10. **A bottle on a table is open, a bottle on display is closed** (owner, 31.12.2026). Whoever sits by it has opened it: the cap lies
+   beside it and the neck is a hole (`look/openBottle.ts`). On a counter, on a shelf and in a crate it has its cap on. Whoever drinks
+   drinks from an open one.

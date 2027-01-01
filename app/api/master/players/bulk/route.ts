@@ -1,7 +1,6 @@
 import {guard,json,fail} from '../_http'
 import {bulkPreview,bulkCommit,MAX_BYTES} from '@/lib/players/bulk'
 export const dynamic='force-dynamic'
-export const maxDuration=60
 /** POST {action:'preview'|'commit', csv, token?, idempotencyKey?, reason?, confirmQuota?, ownerException?} — owner session + same origin; a body over 1 MB is refused. */
 export async function POST(r:Request){
  const g=guard(r,true);if(g.error)return g.error

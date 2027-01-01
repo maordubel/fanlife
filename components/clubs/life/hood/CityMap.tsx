@@ -9,11 +9,11 @@
 import {langDir, screenLang} from '@/lib/life/hood/lang'
 import {useEffect, useMemo, useState} from 'react'
 import {cityOf, groundAt, landmarkState, type CityProfile, type LatLon} from '@/lib/life/hood/city'
-import {isPilot} from '@/lib/life/hood/pilots'
 import {PLAN} from '@/lib/life/hood/map/athens'
 import type {AthensId} from '@/lib/life/hood/district/quarters'
 import {loadAthens, type AthensRaw} from '@/lib/life/hood/map/athens'
-import {stopsIn} from '@/lib/life/hood/quarter/metro'
+import {ownStop, stopById, stopsIn} from '@/lib/life/hood/quarter/metro'
+import {athensCity} from '@/lib/life/hood/district/pilot'
 import {AthensPlan} from './AthensPlan'
 import css from './citymap.module.css'
 
@@ -36,19 +36,19 @@ export function cityNodes(p: CityProfile, year: number, w: W): Node[] {
 }
 
 export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose, onMetro, busy = false}: {w: W; club: string; year: number; /** down to the metro, to another quarter of the city (quarter/QuarterWalk.tsx) */ onMetro?: (stop: string, from: string) => void; /** in the middle of something: the train waits */ busy?: boolean; /** the away list is up (trip.ts): Travel opens U37 */ canTravel: boolean; onDistrict: () => void; onTravel: () => void; onClose: () => void}) {
-  const p = cityOf(club)
+  const p = cityOf(club), own = ownStop(club)
   // (on the plan of Athens the family's place is Home: its quarter already stands there by name)
-  const nodes = useMemo(() => (p ? cityNodes(p, year, w).map(n => n.id === 'home' && p.city === 'athens' && isPilot(club) ? {...n, name: w('hood.place.home')} : n) : []), [p, year, w, club])
+  const nodes = useMemo(() => (p ? cityNodes(p, year, w).map(n => n.id === 'home' && athensCity(club) ? {...n, name: w('hood.place.home')} : n) : []), [p, year, w, club])
   const [sel, setSel] = useState<string>('ground')
   const [quarter, setQuarter] = useState<AthensId | null>(null), [mark, setMark] = useState<string | null>(null), [ask, setAsk] = useState(0)
   const choose = (q: AthensId | null, m: string | null) => { setQuarter(q); setMark(m); setAsk(n => n + 1) }
   // the quarter's own station of that year: Omonia before Line 2, for the centre Thissio and Monastiraki before Syntagma
-  const [lines, setLines] = useState<AthensRaw | null>(null), wants = !!onMetro && isPilot(club) && p?.city === 'athens'
+  const [lines, setLines] = useState<AthensRaw | null>(null), wants = !!onMetro && athensCity(club)
   useEffect(() => { let on = true; if (wants) void loadAthens().then(m => { if (on && m) setLines(m) }); return () => { on = false } }, [wants])
-  const open = wants && lines && quarter && quarter !== 'ampelokipoi' && !mark ? stopsIn(lines, year).filter(s => s.quarter === quarter) : [], stop = open.find(s => s.id === 'syntagma') ?? open.find(s => s.id === 'monastiraki') ?? open[0]
+  const open = wants && lines && quarter && quarter !== 'ampelokipoi' && quarter !== stopById(own)?.quarter && !mark ? stopsIn(lines, year, own).filter(s => s.quarter === quarter) : [], stop = open.find(s => s.id === 'syntagma') ?? open.find(s => s.id === 'monastiraki') ?? open[0]
   if (!p) return null
   // Athens is drawn whole, quarter by quarter (rule life-athens-map); the other clubs of the city join after the pilots
-  const athens = p.city === 'athens' && isPilot(club)
+  const athens = athensCity(club)
   const o = p.home.at, pts = nodes.map(n => ({n, ...km(o, n.at)}))
   // the frame takes in the shore too, so a city by the sea shows its sea
   const g0 = km(o, groundAt(p, year).at), shores = p.water.flatMap(wa => wa.kind === 'sea' ? [{x: g0.x + Math.sin(wa.toward * Math.PI / 180) * (wa.shore + 0.5), y: g0.y + Math.cos(wa.toward * Math.PI / 180) * (wa.shore + 0.5)}] : [])
@@ -89,7 +89,7 @@ export function CityMap({w, club, year, canTravel, onDistrict, onTravel, onClose
           <div className={css.card} aria-live="polite">{athens && !mark ? <><b>{w(quarter ? `city.quarter.${quarter}` : 'city.town.athens')}</b><p>{w(quarter ? `city.quarter.${quarter}.line` : 'city.athens.line')}</p></> : <><b>{cur.name}</b><p>{cur.line}</p></>}</div>
           <ul className={athens ? css.list + ' ' + css.chips : css.list}>{athens && <li><button type="button" className="min-h-tap" aria-pressed={!mark && !quarter} onClick={() => choose(null, null)}>{w('city.athens.whole')}</button></li>}{athens && PLAN.map(q => <li key={q.id}><button type="button" className="min-h-tap" aria-pressed={!mark && q.id === quarter} onClick={() => choose(q.id, null)}>{w(`city.quarter.${q.id}`)}</button></li>)}{nodes.map(n => <li key={n.id}><button type="button" className="min-h-tap" data-kind={n.kind} aria-pressed={n.id === (athens ? mark : sel)} onClick={() => athens ? choose(quarter, n.id) : setSel(n.id)}>{n.name}</button></li>)}</ul>
           {stop && busy ? <p className={css.note}>{w('city.athens.go.busy')}</p> : !stop && !canTravel && <p className={css.note}>{w('hood.city.travel.none')}</p>}
-          {stop && <button type="button" className={css.btn + ' ' + css.main + ' ' + css.metro + ' min-h-tap'} data-life="city-metro" data-stop={stop.id} disabled={busy} onClick={() => onMetro?.(stop.id, 'ampelokipoi')}>{w('city.athens.go')}<small>{w(`city.stop.${stop.id}`)}</small></button>}
+          {stop && <button type="button" className={css.btn + ' ' + css.main + ' ' + css.metro + ' min-h-tap'} data-life="city-metro" data-stop={stop.id} disabled={busy} onClick={() => onMetro?.(stop.id, own)}>{w('city.athens.go')}<small>{w(`city.stop.${stop.id}`)}</small></button>}
           <div className={css.acts}>
             <button type="button" className={css.btn + ' min-h-tap'} data-life="hood-city-district" onClick={onDistrict}>{w('hood.city.btn.district')}</button>
             <button type="button" className={css.btn + ' ' + (stop ? '' : css.main) + ' min-h-tap'} data-life="hood-city-travel" disabled={!canTravel} onClick={onTravel}>{w('hood.city.btn.travel')}</button>

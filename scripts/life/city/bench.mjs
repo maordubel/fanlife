@@ -39,7 +39,7 @@ const gated = v => v.startsWith('route') || (frame && v.startsWith('gate-'))
 // the phone's frame budget for the walk (rule life-day-and-weight §5, 21.12.2026): every route view under both, per pass
 const BUDGET = {calls: Number(process.env.BENCH_MAX_CALLS || 500), triangles: Number(process.env.BENCH_MAX_TRIANGLES || 600000)}
 const at = (process.env.BENCH_AT || '').split(';').filter(Boolean).map(l => l.split(',').map(Number))
-const TOWN = {'hapoel-tel-aviv': 'tlv', panathinaikos: 'ath'}
+const TOWN = {'hapoel-tel-aviv': 'tlv', panathinaikos: 'ath', 'aek-athens': 'ath', olympiacos: 'ath'}
 const t0 = Date.now()
 mkdirSync(out, {recursive: true})
 
@@ -67,7 +67,7 @@ const browser = await chromium.launch({executablePath: process.env.BENCH_CHROME 
 const report = {commit: process.env.GITHUB_SHA || null, size: `${w}x${h}`, night, lite, frame, year, gl: 'swiftshader', clubs: {}}
 try {
   for (const club of clubs) {
-    const quarter = club.startsWith('athens/'), id = JSON.parse(readFileSync(path.join(root, 'club-packs', quarter ? 'panathinaikos' : club, 'identity.json'), 'utf8')) // (a quarter of Athens: BENCH_CLUBS=athens/piraeus)
+    const quarter = club.startsWith('athens/'), packed = path.join(root, 'club-packs', quarter ? 'panathinaikos' : club, 'identity.json'), id = existsSync(packed) ? JSON.parse(readFileSync(packed, 'utf8')) : {} /* (a club of the database: no colour is refused here) */ // (a quarter of Athens: BENCH_CLUBS=athens/piraeus)
     const policy = id.colorPolicy?.legacyRules ?? [], rivals = id.colorPolicy?.rivalForbiddenColors ?? id.rivalForbiddenColors ?? []
     const page = await browser.newPage({viewport: {width: w, height: h}})
     const errors = []; page.on('pageerror', e => errors.push(String(e).slice(0, 300))); page.on('console', m => { if (m.type() === 'error' && /shader|program|THREE/i.test(m.text())) errors.push(m.text().slice(0, 900)) })

@@ -13,7 +13,7 @@ type V = {x: number; z: number}
 const SEA_PAST = 120
 const WALKED = /^(primary|secondary|tertiary|residential|unclassified|living_street|pedestrian|footway|steps|path)(_link)?$/
 /** the shortest way on the real streets through the places, in order */
-function walkOf(osm: OsmExtract, through: V[]): V[] {
+export function walkOf(osm: OsmExtract, through: V[]): V[] {
   const pts: V[] = [], idx = new Map<string, number>(), adj: {to: number; w: number}[][] = []
   const node = (x: number, z: number) => { const k = x + ',' + z; let i = idx.get(k); if (i === undefined) { i = pts.length; idx.set(k, i); pts.push({x, z}); adj.push([]) } return i }
   for (const w of osm.ways) { const h = w.t.highway ?? ''; if (!WALKED.test(h) || w.t.tunnel === 'yes') continue
@@ -47,7 +47,8 @@ const KEPT: ReadonlySet<RoomId> = new Set<RoomId>(['kiosk', 'cafe', 'school', 'p
 /** a quarter's file: a district whose rooms are its real places, and where it stands on the map of Athens */
 export type QuarterFile = District & {quarter: QuarterId; places: {id: string; at: V}[]; /** paved squares and forecourts, walked from edge to edge */ squares: {id: number; name: string | null; p: V[]}[]; /** the frame: the shared origin and the turn (build.ts districtFrame) */ centre: readonly [number, number]}
 
-export function buildQuarter(id: QuarterId): QuarterFile {
+/** a quarter's extract as both its own walk and a club's life in it are built from (athens-clubs.ts): what is a street here, its old town, the footprints the map lacks */
+export function readQuarterMap(id: QuarterId) {
   const q = QUARTERS.find(x => x.id === id)!, osm = JSON.parse(readFileSync(`content/life/city/athens/${id}.osm.json`, 'utf8')) as OsmExtract
   const at = q.walk.map(p => toLocal(osm, p.at[0], p.at[1])), way = walkOf(osm, at), home = way[0]!, end = q.ground ? toLocal(osm, q.ground.at[0], q.ground.at[1]) : way[way.length - 1]!
   // the hill's stairs are streets here (Strefi, Neapoli): walked, never driven
@@ -56,6 +57,11 @@ export function buildQuarter(id: QuarterId): QuarterFile {
   osm.ways = osm.ways.filter(w => !(/^(motorway|trunk|primary|secondary|steps|footway)/.test(w.t.highway ?? '') && (w.t.tunnel === 'yes' || Number(w.t.layer) < 0))).map(w => stairs.has(w.id) ? {...w, t: {...w.t, highway: 'pedestrian'}} : w)
   const old = q.old?.ring.map(p => toLocal(osm, p[0], p[1]))
   const mp = `content/life/city/athens/${id}.ml.json`, ml = existsSync(mp) ? (JSON.parse(readFileSync(mp, 'utf8')) as {buildings: {p: [number, number][]; h: number | null; f: number | null}[]}).buildings : []
+  return {q, osm, at, way, home, end, stairs, old, ml}
+}
+
+export function buildQuarter(id: QuarterId): QuarterFile {
+  const {q, osm, at, way, home, end, stairs, old, ml} = readQuarterMap(id)
   const d = buildDistrict({osm, home, ground: end, route: way, squeeze: 1, fill: false, ml, usual: v => old && inPoly(old, v) ? q.old!.storeys : q.storeys})
   d.buildings = d.buildings.map(b => SEEN[b.id] ? {...b, ...SEEN[b.id]!, h: Math.round((SEEN[b.id]!.levels - (SEEN[b.id]!.ret ? 1 : 0)) * 31 + (SEEN[b.id]!.semi ? RAISED * 10 : 0)) / 10, hm: 'floors' as const} : b)
   const c = Math.cos(d.turn * Math.PI / 180), s = Math.sin(d.turn * Math.PI / 180), T = (v: V): V => ({x: Math.round(((v.x - home.x) * c + (v.z - home.z) * s) * 10) / 10, z: Math.round((-(v.x - home.x) * s + (v.z - home.z) * c) * 10) / 10})

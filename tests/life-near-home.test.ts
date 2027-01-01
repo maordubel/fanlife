@@ -13,9 +13,14 @@ import {signatureIdle, HOLDS} from '@/lib/life/hood/streetWear'
 import type {District} from '@/lib/life/hood/district/build'
 import {openGround, streetYawAt} from '@/lib/life/rush/sim'
 import {anchorInCity} from '@/lib/life/hood/acts3d'
+import {laid} from '@/lib/life/hood/district/clubQuarter'
 
-describe.each(['hapoel-tel-aviv', 'panathinaikos'])('%s: near his door', club => {
-  const raw = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District
+const file = (n: string) => JSON.parse(readFileSync(`public/life/city/${n}.json`, 'utf8')) as District
+const districtOf = (club: string) => laid(file(club), q => file(`athens/${q}`))
+const CLUBS = ['hapoel-tel-aviv', 'panathinaikos', 'aek-athens', 'olympiacos']
+
+describe.each(CLUBS)('%s: near his door', club => {
+  const raw = districtOf(club)
   const L = cityLevel(hoodLevel({id: club, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1976} as never, 1), raw, 1), h = L.hood!, d = h.city!.district
   const walk = (to: {x: number; z: number}) => { const p = routeTo(L, L.start, to); return p.slice(1).reduce((n, q, i) => n + Math.hypot(q.x - p[i]!.x, q.z - p[i]!.z), 0) }
   const who = (id: string) => h.people.find(p => p.id === id)!
@@ -55,8 +60,8 @@ it('and he is never stood upon the boy: right by the chair he comes to his feet 
   for (let a = 0; a < 24; a++) for (const r of [1.3, 1.6]) { const boy = {x: seat.x + Math.cos(a) * r, z: seat.z + Math.sin(a) * r}; if (Math.hypot(boy.x, boy.z) < 0.95) continue
     const q = upFrom(seat, boy, 0.84, () => true); expect(Math.hypot(q.x - boy.x, q.z - boy.z), `${a}/${r}`).toBeGreaterThan(0.7); expect(Math.hypot(q.x, q.z)).toBeGreaterThan(0.69) }
 })
-it.each(['hapoel-tel-aviv', 'panathinaikos'])('%s: he walks over to the boy round the table, and back to his chair', club => {
-  const raw = JSON.parse(readFileSync(`public/life/city/${club}.json`, 'utf8')) as District
+it.each(CLUBS)('%s: he walks over to the boy round the table, and back to his chair', club => {
+  const raw = districtOf(club)
   const run = startHood(cityLevel(hoodLevel({id: club, skin: {}, cast: {}, given: {}, nights: {}, things: null, born: 1976} as never, 1), raw, 1)), L = run.level
   const dad = L.hood!.people.find(p => p.id === 'dad')!, seat = {...dad.seat!}, table = tableOf(seat), friend = {x: 2 * table.x - seat.x, z: 2 * table.z - seat.z}
   let tried = 0

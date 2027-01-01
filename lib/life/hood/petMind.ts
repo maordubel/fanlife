@@ -187,7 +187,7 @@ function next(p: HomePlan, s: V, goal: V): V {
 /** one step on the floor: toward it, or round what stands in the way on the side that is open; his whole body has to fit */
 function walk(s: V & {face: number}, p: HomePlan, goal: V | null, stop: number, pace: number, dt: number): {at: V & {face: number}; v: number; there: boolean} {
   if (!goal) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
-  const dx = goal.x - s.x, dz = goal.z - s.z, dist = Math.hypot(dx, dz)
+  const dist = far(s, goal)
   if (dist <= stop + 0.03) return {at: {x: s.x, z: s.z, face: s.face}, v: 0, there: true}
   const v = Math.min(pace, 0.35 + dist * 1.8), step = Math.min(dist - stop, v * dt), via = next(p, s, goal), to = Math.atan2(via.x - s.x, via.z - s.z), was = fits(p, s, s.face)
   // (straight on first, then a little to either side and further round, the side he already faces before the other)

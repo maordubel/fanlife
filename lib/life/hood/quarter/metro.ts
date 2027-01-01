@@ -26,12 +26,15 @@ export const STOPS: readonly Stop[] = [
   {id: 'dimotiko-theatro', sign: 'ΔΗΜΟΤΙΚΟ ΘΕΑΤΡΟ', quarter: 'piraeus', at: {x: -7064, z: 4552}, on: [[3, 0]]},
   {id: 'ampelokipoi', sign: 'ΑΜΠΕΛΟΚΗΠΟΙ', quarter: 'ampelokipoi', at: {x: 2537, z: -321}, on: [[3, 14]]},
 ]
+/** the station of each club's own street: he goes down to the city's trains from there, and the train brings him back to it */
+export const OWN_STOP: Readonly<Record<string, string>> = {panathinaikos: 'ampelokipoi', 'aek-athens': 'perissos', olympiacos: 'faliro'}
+export const ownStop = (club: string | null | undefined): string => OWN_STOP[club ?? ''] ?? 'ampelokipoi'
 export const stopById = (id: string | null | undefined): Stop | undefined => STOPS.find(s => s.id === id)
 /** the year the first train stopped there */
 export const openedIn = (m: AthensRaw, s: Stop): number => Math.min(...s.on.map(([l, i]) => m.metro.find(q => q.line === l)!.stops[i]![2]))
 export const linesAt = (m: AthensRaw, s: Stop, year: number): LineNo[] => s.on.filter(([l, i]) => m.metro.find(q => q.line === l)!.stops[i]![2] <= year).map(([l]) => l)
 /** what he may choose that year: every stop open by then, and his own street, which had its stop on the pavement long before its station */
-export const stopsIn = (m: AthensRaw, year: number): Stop[] => STOPS.filter(s => s.id === 'ampelokipoi' || s.bus || openedIn(m, s) <= year)
+export const stopsIn = (m: AthensRaw, year: number, own = 'ampelokipoi'): Stop[] => STOPS.filter(s => s.id === own || s.bus || openedIn(m, s) <= year)
 
 /** two stops of two lines this near are one station */
 const CHANGE = 130

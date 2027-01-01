@@ -87,8 +87,9 @@ try {
       // (from open ground with nothing between: 2.5 m south of the first one is the inside of the kiosk, and which way he was let out of it was chance, 30.12.2026)
       const open = (x, z) => { const o = window.__hoodShell.open(x, z); return o === true || !!o && !('blocked' in o) }
       const from = Array.from({length: 16}, (_, k) => k / 16 * Math.PI * 2).find(t => [2.5, 2, 1.5, 1, 0.5].every(r => open(p.x + Math.sin(t) * r, p.z + Math.cos(t) * r))) ?? 0
-      window.__qa.put(p.x + Math.sin(from) * 2.5, p.z + Math.cos(from) * 2.5, from + Math.PI); return {i, x: p.x, z: p.z, step: p.step, inside: p.inside} })
-    if (st) { await walk(1800); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
+      return {i, x: p.x, z: p.z, step: p.step, inside: p.inside, fx: p.x + Math.sin(from) * 2.5, fz: p.z + Math.cos(from) * 2.5, h: from + Math.PI} })
+    // (put down and walked in one breath: on a slow machine a frame of the street ran between the two, his father called him, and he walked from somewhere else, 31.12.2026)
+    if (st) { await settle(); st.end = await ev(p => { const s = window.__hood.sim; window.__qa.put(p.fx, p.fz, p.h); window.__hoodShell.step(1.8, {x: Math.sin(p.h), z: Math.cos(p.h)}); return {x: s.x, z: s.z, screen: window.__hoodShell.screen} }, st); await sleep(1500); await settle(); const got = await ev(i => window.__hood.sim.got[i], st.i); check(club, 'collects a sticker', got, st); await shot('4-sticker') }
     else check(club, 'collects a sticker', false, {reason: 'no sticker in the level'})
 
     // 5 · a car stops for him instead of driving through him

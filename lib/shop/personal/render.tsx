@@ -8,6 +8,7 @@ import {ogFonts} from '@/lib/og/fonts'
 import {XIPoster,SHEET,type Layout,type XIPrintSpec} from './xi-poster'
 import {SouvenirSheet,SOUVENIRS,kitsOf,type MapArt,type SouvenirSpec} from './souvenirs'
 import {drawMap} from './map'
+import {SITE_URL} from '@/lib/brand'
 
 let seal:Promise<string>|null=null
 let ext:Promise<{name:string;data:Buffer;weight:800|900;style:'normal'}[]>|null=null
@@ -20,6 +21,11 @@ const sealUri=()=>seal??=readFile(join(process.cwd(),'public/brand/fanlife/seal-
 export const PRINT={w:3600,h:4800}
 
 const SAFE=/^[a-z0-9-]+$/
+/** The archive's file: from the disk, or from the site itself where the function travels without the 120 MB of drawings (Vercel, rule vercel-free-tier). */
+const drawing=(club:string,id:string)=>readFile(join(process.cwd(),'public/club-kits',club,'svg',`${id}.svg`),'utf8').catch(async e=>{
+ if((e as NodeJS.ErrnoException).code!=='ENOENT'||!process.env.VERCEL)throw e
+ const r=await fetch(`${SITE_URL}/club-kits/${club}/svg/${id}.svg`,{signal:AbortSignal.timeout(10_000)});if(!r.ok)throw new Error(`kit ${club}/${id}: ${r.status}`)
+ return r.text()})
 const kitCache=new Map<string,Promise<string|null>>()
 /**
  * One kit drawing ready for print: the crest picture and the sponsor's word come out (marks that are not ours to sell);
@@ -29,7 +35,7 @@ export function kitPrint(club:string,id:string):Promise<string|null>{
  if(!SAFE.test(club)||!SAFE.test(id))return Promise.resolve(null)
  const key=`${club}/${id}`
  let p=kitCache.get(key)
- if(!p){p=readFile(join(process.cwd(),'public/club-kits',club,'svg',`${id}.svg`),'utf8').then(s=>{
+ if(!p){p=drawing(club,id).then(s=>{
    const full=/viewBox="0 0 430 470"/.test(s),clean=s.replace(/<image\b[^>]*?(\/>|>[\s\S]*?<\/image>)/g,'').replace(/<text\b[\s\S]*?<\/text>/g,'')
     // one look across every club: the shirt alone (some drawings carry shorts and socks beside it) — the same frame for all
     .replace(/<svg\b[^>]*>/,t=>t.replace(/\s(width|height|viewBox)="[^"]*"/g,'').replace(/>$/,' viewBox="0 20 340 300">'))

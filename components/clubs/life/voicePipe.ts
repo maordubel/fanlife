@@ -6,7 +6,7 @@
  * through its voice bus, and while anyone speaks the music and the air duck under the words. Device speech (the
  * fallback when a line was never recorded) cannot be routed, but it still ducks the mix.
  */
-import {VOICE_IDLE, voiceAsk, voiceDone, type VoiceDecision, type VoiceKind, type VoiceState} from '@/lib/life/hood/soundMix'
+import {VOICE_LEVEL, VOICE_IDLE, voiceAsk, voiceDone, type VoiceDecision, type VoiceKind, type VoiceState} from '@/lib/life/hood/soundMix'
 
 export type VoiceOut = {
   /** route a voice element through the voice bus; returns how to unroute it, or null (the element then plays on its own) */
@@ -56,7 +56,7 @@ function start(job: VoiceJob) {
   try {
     if (job.url) {
       const el = new Audio(job.url); el.preload = 'auto'; el.volume = Math.max(0, Math.min(1, job.volume ?? 1))
-      const unroute = out?.routeVoice(el) ?? null
+      const unroute = out?.routeVoice(el) ?? null; if (!unroute) el.volume *= VOICE_LEVEL
       cur = {job, el, unroute, utter: null}
       el.addEventListener('ended', finish, {once: true}); el.addEventListener('error', finish, {once: true})
       out?.voiceSpeaking(true); job.onStart?.()

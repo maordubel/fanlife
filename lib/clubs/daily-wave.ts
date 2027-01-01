@@ -7,6 +7,7 @@ import {enClub} from '@/lib/trivia/names'
 import {canonClub} from '@/lib/trivia/club-names'
 import {compilePack} from './compiler'
 import {eligibleArchive} from './archive'
+import {readPackedWave} from './precompiled'
 import {eventGames,sharedReadiness} from './gate-data'
 import {timelineReadiness,type ClubData,type Diagnostic,type Entity,type Fact} from './contract'
 import type {RegistryClub} from '@/lib/master/registry'
@@ -20,7 +21,7 @@ const nameKey=(n:string)=>exactName(n.normalize('NFKD').replace(/\p{M}/gu,''))
 export const dailyWavePath=(clubId:string)=>join('research-data','daily-waves',clubId+'.json')
 export function readDailyWave(clubId:string):DailyWave|null {
  if(!/^[a-z][a-z0-9-]+$/.test(clubId))return null
- try{return JSON.parse(readFileSync(dailyWavePath(clubId),'utf8')) as DailyWave}
+ try{return JSON.parse(readPackedWave(clubId)??readFileSync(dailyWavePath(clubId),'utf8')) as DailyWave}
  catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e}
 }
 type ClubResult={data:ClubData;diagnostics:Diagnostic[]}

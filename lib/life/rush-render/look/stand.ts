@@ -14,6 +14,8 @@ import * as THREE from 'three'
 import {wallSkin} from './wallSkin'
 import {dressTunnel} from './tunnelDress'
 import {dressGate} from './gateHouse'
+import {rivalGround} from '@/lib/life/hood/rivals/ground'
+import {athensCity} from '@/lib/life/hood/district/pilot'
 import {venueSigns} from '@/lib/life/hood/places/venueSigns'
 import type {RivalId} from '@/lib/life/hood/rivals/ground'
 import type {VoxelSkin} from '@/lib/life/universal/skin'
@@ -61,7 +63,7 @@ export function dressStand(c: StandCtx): StandDress {
   const tl = p.wallZ - p.tunnel.z0
   // old Bloomfield's own face stands round the way in: there the tunnel is a concrete house of its own width under the raking
   // beams, not a forty-metre dark mass in front of the gates (phone frames, 23.12.2026)
-  const own = READY.stand && (c.pilotClub === 'panathinaikos' || (c.pilotClub === 'hapoel-tel-aviv' && !!oldBloomfield(c.calendar?.() ?? 1990))), side = own ? 0.7 : 20
+  const own = READY.stand && (c.pilotClub === 'panathinaikos' || !!rivalGround(c.pilotClub) || (c.pilotClub === 'hapoel-tel-aviv' && !!oldBloomfield(c.calendar?.() ?? 1990))), side = own ? 0.7 : 20
   const mass = own ? wallSkin(std, keep, lite, '#a39a8b') : dark
   // two heights, as the way inside: low over the concourse, high over the stairs and the landing (places/wayIn.ts)
   const low = WAY.foot + 1.1, wide = p.gate.w + side * 2 + 0.4
@@ -77,9 +79,9 @@ export function dressStand(c: StandCtx): StandDress {
   const way = dressWay({scene, plan: p, lite, model: READY.stand, club: c.pilotClub, awayAt: c.awayAt, colours: [shirts[0]!, shirts[1] ?? '#f3efe6'], std, keep})
   const wayNow = (year: number, eyeZ?: number, hero?: {z: number}) => way.update({year, heroZ: hero?.z ?? null, eyeZ: eyeZ ?? null, lit: c.lit?.() ?? 0, ultras: c.standView?.() === 'ultras'})
   // the pilots' tunnels are dressed: the club's name on one wall, its pictures on the other (look/tunnelDress.ts)
-  const hangs = READY.stand && venueSigns(c.pilotClub).club ? dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: c.pilotClub === 'panathinaikos' ? '/life/flow/life-stadium-panathinaikos-a-fl1-1024.webp' : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std}) : []
+  const hangs = READY.stand && venueSigns(c.pilotClub).club ? dressTunnel({scene, wallZ: p.wallZ, z0: p.tunnel.z0, halfW: p.gate.w / 2, ...(own ? {outer: side + 0.2} : {}), club: shirts[0]!, second: shirts[1] ?? '#f3efe6', paint: shirts[0]!, name: venueSigns(c.pilotClub).club!, ground: athensCity(c.pilotClub) ? `/life/flow/life-stadium-${c.pilotClub}-a-fl1-1024.webp` : own ? '/life/worker/tlv/bloomOldGates.webp' : '/life/worker/tlv/bloomNewSea.webp', keep, std}) : []
   // the mouth is a gate: its concrete frame, the barred light and the plate over it, its two iron leaves thrown open
-  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: c.pilotClub === 'panathinaikos' ? '#1f4a36' /* Leoforos's sheet doors are dark green (docs/life/leoforos-reference.md) */ : (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
+  if (own) dressGate({scene, wallZ: p.wallZ, halfW: p.gate.w / 2, plate: venueSigns(c.pilotClub).gate ?? '', paint: rivalGround(c.pilotClub) ? '#3a3a3c' /* its iron gates (look/rivalOutside.ts) */ : c.pilotClub === 'panathinaikos' ? '#1f4a36' /* Leoforos's sheet doors are dark green (docs/life/leoforos-reference.md) */ : (c.calendar?.() ?? 1990) >= 1990 ? '#8e1f1a' : '#a8472a', concrete: b => put(mass, b.sx, b.sy, b.sz, b.x, b.y, b.z), std, keep, lite})
 
   /* the walkway and its barrier */
   const ww = p.walkway.x1 - p.walkway.x0 + 16

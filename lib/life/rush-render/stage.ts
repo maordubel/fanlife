@@ -41,6 +41,7 @@ import type {MissionSpec} from '@/lib/life/rush/spec'
 import {bannedColour, clubCloth} from './colour'
 import {dressCity} from './city'
 import {READY} from '../hood/ready'
+import {rivalGround} from '../hood/rivals/ground'
 import {oldBloomfield} from '../hood/bloomfield/era'
 import {mountGate} from './look/gateExterior'
 import {MAST, floodMast, type FloodMast} from './look/floodMast'
@@ -65,7 +66,7 @@ import {createStills} from './stills'
 import {beaconNear, capFor, lightStreet, onPhone, onSmallDesk, pictureCap, sendAt, sendUnder} from './look/diet'
 import {asked, CARD, ceilingFor, pictureStream, storeFor} from './look/stream'
 import {programGate} from './look/programs'
-import {BODIES, BREATH, breathe, layIn, PORTION, ROUND, STANDS_MS} from './look/layIn'
+import {BODIES, BREATH, breathe, layIn, DESK_PORTION, PORTION, ROUND, STANDS_MS} from './look/layIn'
 import {coldKeeper, mayWait, type Cold} from './look/cold'
 import {fastRays} from './look/fastRay'
 import {bothSidesAtOnce, canSmooth, plainCutouts, createPhonePost, type PhonePost} from './look/phonePost'
@@ -122,6 +123,7 @@ import {venueSigns} from '../hood/places/venueSigns'
 import {storyLook} from './human/storyLook'
 import {CAST_WEAR, castWear} from './human/castWear'
 import {loadLook, lookIndex, type LookRow} from './human/kit'
+import {heroRow} from './human/heroLook'
 import {isMother, lookFor, ROLE_OF} from '@/lib/life/hood/looks'
 import {DECADES as ERA_DECADES, decadeOf as decadeOfYear} from './era'
 import {dressCrowd} from './look/crowd'
@@ -129,6 +131,7 @@ import {FAR_BODY, farBodies, type FarLook} from './human/farBody'
 import {dressFlow, type FlowDress} from './look/flowStreet'
 import {inkKey, type InkFacts, type InkMark, type InkPart} from '../hood/ink'
 import {createInk} from './look/ink'
+import {createPeeling, stroke, type Peeling} from './look/peeling'
 import {BESIDE, besideAt, castFor, createTroupe, humanGrip, humanOf, humanPoint, isDrawn, isSkinned, NEVER_WORN, neighbourBody, type HumanOptions, type Troupe} from './human/human'
 import {seedOf, signatureIdle, streetNext, type IdleKind, type StreetWear} from '@/lib/life/hood/streetWear'
 import {createStreetOutfits, type Worn} from './streetOutfits'
@@ -177,7 +180,7 @@ export type View = {/** the man and his dog on their round in a quarter of Athen
   /** where to walk now to get to what he is after (`steer.ts → wayTo`): the marks on the ground at his feet point there */ way?: {x: number; z: number} | null; /** the person who has the next thing for him, when nothing is open (guide.ts): a softer light over them */ giver?: {x: number; z: number} | null
   /** what is tattooed on him (hood/ink.ts) */ ink?: HoodInk | null
   /** he has the club's shirt (false: he is a boy in a plain top; the shirt going on is a moment, `hood/firsts.ts → got-shirt`) and the season's real shirt as a picture, for the film's prop */ shirt?: boolean; kit?: string | null; /** what is printed on a packet of stickers, and the face of the one he takes out of his first (hood/firsts.ts) */ got?: {name: string; card: string | null} | null; /** the season he wears (lib/life/hood/kitWear.ts): his body shows its colours and pattern */ wear?: import('../hood/kitWear').KitWear | null
-  /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean
+  /** the scarf is round his neck (the job is done and he wears it) */ scarf?: boolean; /** his friend has given it to him, and has it on no more (story/first-day.ts → dadsScarf) */ dads?: boolean
   /** he holds his thing up now, on a match scene (story/matchday-scenes.ts → raiseNow): the card, the song, full time, the arrival */ raise?: boolean
     /** the thing a match scene has him hold up (the scarf, a flag, the card), raised now or at our goal (rush-render/held.ts) */ hold?: Held | null
     /** what he has picked up is his to bring (a carrying challenge): it hangs from his hands until it is handed over */ carry?: boolean
@@ -302,7 +305,7 @@ export type Stage = {
   textures(): string[]
   dispose(): void
 }
-export type WarmReport = {scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
+export type WarmReport = {/** what each part of a computer's loading took, in ms */ steps?: Record<string, number>; scanMs?: number; uploadMs?: number; compileMs?: number; textures: number; programs: number; ms: number}
 export type StageStats = {/** how often the picture stood still for something new since it opened, ms in all, the longest */ stood?: {n: number; ms: number; worst: number; by?: Record<string, number>; breaths?: number}; /** pictures that came more than a third of a second late while he played, the worst, and how many programs were built with it */ late?: {n: number; worst: number; at: string}; /** where the loading is */ phase?: string; /** pictures and shapes on the card that are followed, and pictures put down (look/cold.ts) */ cold?: {held: number; cold: number; ms: number}; /** megabytes of pictures on the card, what the place asks for, how much it was asked to give up (0: nothing), and the large copies the page holds (look/stream.ts) */ card?: {mb: number; want: number; less: number; owed: number; store: number}; /** ms a frame: the street's own thinking, and handing it to the card */ cpu?: number; draw?: number; /** ms from one picture to the next, the long ones too, and how long the card itself works on one (look/cardTime.ts; null: the browser does not say) */ pace?: number; cardMs?: number | null; /** drawn into the smoothed target (look/phonePost.ts) */ smooth?: boolean; /** why it is as sharp as it is: its picture was lost before, the card can smooth, the sharpest it may go */ held?: {hurt: boolean; can: boolean; top: number}; /** rooms whose builder failed (the street stays playable; audit 18.12) */ failed?: {room: string; error: string}[]; /** QA: where the lens is, and the interior frame it is easing to (places/frame.ts) */ lens?: {x: number; y: number; z: number; near: number; fov: number; /** the spring arm's share indoors (1: the whole arm) */ arm: number}; /** objects compiled off the camera after boot (QA) */ lateWarm?: number; /** something new is still held off the camera (QA) */ warming?: boolean; /** shader programs built so far (a rise while he walks is a compile hitch) */ programs?: number; calls: number; triangles: number; ms: number; fps: number; scale: number; mirror: number; textures: number; geometries: number; /** the road is dry: no mirror pass */ dry?: boolean; wet?: number}
 
 const C = (hex: THREE.ColorRepresentation) => new THREE.Color(hex)
@@ -366,7 +369,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const homeLens = createHomeLens(pilotCity && level.hood?.home ? {wallX: level.hood.home.wallX, doorZ: level.hood.home.door.z, z0: level.hood.home.rooms.room.z0 - 0.6, z1: level.hood.home.rooms.kitchen.z1 + 0.6} : null)
   const offHome = (p: THREE.Vector3, sim: {x: number; z: number}, dt: number | null = null) => homeLens.keep(p, sim, dt, (thresholds?.probe().home ?? 0) > 0)
   const arrivals = createArrivals()
-  const phone = onPhone(), lite = lightStreet(quality, phone || onSmallDesk())
+  const phone = onPhone(), small = !phone && onSmallDesk(), lite = lightStreet(quality, phone || onSmallDesk())
   lampsInOneLoop(); lightFaces()
   const renderer = new THREE.WebGLRenderer({canvas, antialias: !lite && !realCity, powerPreference: 'high-performance'})
   // the sharpest the picture is ever drawn; the governor below draws it softer when frames run long (and back again)
@@ -641,7 +644,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // (old Bloomfield and Leoforos have their own measured face and gates, look/bloomfieldOld.ts: the plain portal stood behind it as a grey box)
     if (inside) {
-      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
+      if (!(READY.stand && (level.hood?.city?.district.club === 'panathinaikos' || !!rivalGround(level.hood?.city?.district.club) || (level.hood?.city?.district.club === 'hapoel-tel-aviv' && oldBloomfield(level.hood.year ?? 1990))))) mountGate(scene,inside,wallZ,box,keep,std,skin.t,pilotCity && !AWAY_GROUNDS.includes(spec.template) ? cityClub : undefined,lite)
       const matchField = new THREE.Group()
       matchField.name = 'matchday-field'
       scene.add(matchField)
@@ -1000,7 +1003,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const shoppers: {id: ShopId; p: Person; b: Browser; solid: {x: number; z: number; face: number} | null}[] = []
   let greetT = 0
   let clerkIs: {p: Person; at: 'till' | 'door'; was: Pick<Person, 'x' | 'z' | 'face' | 'work'>} | null = null
-  const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}
+  const foldR = {x: 0, y: 0, z: 0}, foldL = {x: 0, y: 0, z: 0}; let peeling: Peeling | null = null
   const firstWalker = people.length
   const standOf: (typeof level.standers)[number][] = []
   level.walkers.forEach((w, i) => people.push({x: w.x, z: w.z0, face: Math.PI, look: w.look, mode: 'walk', idx: i, react: 0, turn: Math.PI, bubbleAt: -9}))
@@ -1717,7 +1720,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const setFx = (n: number) => { fxTier = n; if (smaa) smaa.enabled = n === 0; if (bloom) bloom.enabled = n < 2; renderer.shadowMap.autoUpdate = n < 3; if (n < 3) renderer.shadowMap.needsUpdate = true }
 
   /* ───────────── the frame ───────────── */
-  let heroWas: {x: number; z: number} | null = null
+  let heroWas: {x: number; z: number} | null = null, /** where he was in the picture before this one, and how far he is from there in this */ drawnAt: THREE.Vector3 | null = null, leapt = 0
   let actFar = false, filmed = false, wasFilm = false
   const watchers: THREE.Group[] = []
   /** a person of the cast book in his own body, face, height and clothes (castWear.ts), the colours through the club's policy: the one who stands in the street, and the same one when a film asks for him */
@@ -1787,7 +1790,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   wayTex.colorSpace = THREE.SRGBColorSpace
   const wayArrow = new THREE.Mesh(keep(new THREE.PlaneGeometry(0.8, 1).rotateX(-Math.PI / 2).rotateY(Math.PI)), keep(new THREE.MeshBasicMaterial({map: wayTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false})))
   wayArrow.renderOrder = 3; wayArrow.visible = false; dayFix(wayArrow); scene.add(wayArrow); let wayTurn = 0, /** how far the thing he is after was at the last frame */ aimOff = Infinity
-  let pairK = 0, talkKey = '', talkT = 0, talkK = 0, leapT = 0, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
+  let pairK = 0, talkKey = '', talkT = 0, knotT = 0, /** 1: held out to him, 2: round his neck */ scarfWay = 0, scarfLeft = 0, talkK = 0, leapT = 0, filmAgo = 9, shotKey = '', warm = 0, beatK = 0, talkFov = 40, punchKey = '', punch = 0, talkLens: Lens | null = null, hitKey = '', hitT = 9, talkMed = false
   // a thing that passes from hand to hand while they talk (handThing.ts)
   const clubThing = {a: bannedColour(skin.p, skin) ? '#8a8f99' : skin.p, b: bannedColour(skin.s, skin) ? '#f3efe6' : skin.s}, front = (m: THREE.MeshStandardMaterial) => frontPage(m, {town: townOfClub(spec.skin, skin.town), lite, banned: h => bannedColour(h, skin), own: skin.p, keep}), snap = snapshots(keep), handPass = createHandPass({scene, keep, club: clubThing, front, snap}), shown = createShown({tongue: screenLang, ball: () => ballsFor(keep, lite).mesh(ballOf(streetYear(), 'street', 'yard')), scene, keep, club: clubThing, front, snap}), moodThing = createMood({scene, keep, ink: bannedColour('#d8232f', skin) ? skin.p : null}), hpN = new THREE.Vector3()
   // the light of a first time (hood/firsts.ts → glow): soft behind him, never yellow, and specks that rise through it
@@ -1809,7 +1812,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** the face of the cast book's person he is talking to (they are drawn with the street's people, not by hood.ts) */
   let castFace: {x: number; y: number; z: number; fig?: THREE.Object3D} | null = null
   let talkFace: {x: number; y: number; z: number; fig?: THREE.Object3D; goes?: {x: number; z: number}} | null = null, ambNow: AmbState | null = null
-  const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0)
+  const rayCaster = new THREE.Raycaster(), rayFrom = new THREE.Vector3(), rayDir = new THREE.Vector3(), up3 = new THREE.Vector3(0, 1, 0), down3 = new THREE.Vector3(0, -1, 0)
   function visibleBlocker(node: THREE.Object3D) {
     for (let p: THREE.Object3D | null = node; p; p = p.parent) {
       if (!p.visible || p === bicycle || p === scooter) return false
@@ -1928,7 +1931,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       const mat = wayArrow.material as THREE.MeshBasicMaterial; mat.opacity += ((show ? 0.92 : 0) - mat.opacity) * Math.min(1, dt * 7); wayArrow.visible = mat.opacity > 0.02
       if (show) { const a = Math.atan2(wy!.x - sim.x, wy!.z - sim.z), d = 2.7 + Math.max(0, Math.sin(t * 3)) * 0.22
         wayTurn += Math.atan2(Math.sin(a - wayTurn), Math.cos(a - wayTurn)) * Math.min(1, dt * 9)
-        wayArrow.position.set(sim.x + Math.sin(wayTurn) * d, hero.position.y + 0.06, sim.z + Math.cos(wayTurn) * d); wayArrow.rotation.y = wayTurn } }
+        // (seen from behind him it lay right behind his neck, and its two barbs stood out of his shoulders like paper wings all the way down the street, 31.12.2026: when the way runs away from the lens it lies beside him, on the same side always)
+        const ux = Math.sin(wayTurn), uz = Math.cos(wayTurn), lx = sim.x - cam.position.x, lz = sim.z - cam.position.z, off = 0.72 * THREE.MathUtils.smoothstep(Math.abs(ux * lx + uz * lz) / (Math.hypot(lx, lz) || 1), 0.55, 0.92)
+        wayArrow.position.set(sim.x + ux * d - uz * off, hero.position.y + 0.06, sim.z + uz * d + ux * off); wayArrow.rotation.y = wayTurn; wayArrow.scale.set(0.8, 1, 1.25) } }
     // a goal: the whole ground goes up while the goal's film is past its first shot, and comes down after it
     { // the crowd lives the match it watches: in the air at our goal (and at the goal's film), a breath held near a goal
       groundQuiet = view.hood?.groundFull === false
@@ -1958,12 +1963,20 @@ export function createStage(o: {/** the whole street is too much for this comput
       if (renderer.toneMappingExposure !== eyesSet) eyesBare = renderer.toneMappingExposure
       const k = eyesK > 0.004 ? 1 + EYES.open * eyesK : 1; eyesSet = eyesBare * k; renderer.toneMappingExposure = eyesSet; eyesSet = renderer.toneMappingExposure }
     if (vt) talkT += dt
+    // a scarf that is given goes round his neck: it leaves his friend's as it is held out, and is on him when the hands have laid it there
+    if (vt ? handPass.now?.thing === 'scarf' && handPass.gave === null : false) scarfWay = 1
+    // (the hands that lay it there set off when it is his: it is not taken out of the air)
+    if (vt?.gesture !== 'scarfOn') knotT = 0; else if (!scarfWay || (handPass.now?.own ?? 1) >= 1) knotT += dt
+    // (he brings it up to his own neck: it did not go from his fists to round his neck by itself)
+    { const k = reduced ? 0 : Math.max(0, Math.min(1, (knotT - 0.7) / 0.9)); handPass.raise(k * k * (3 - 2 * k)) }
+    if (scarfWay === 1 && knotT > (reduced ? 0 : 1.6)) { scarfWay = 2; handPass.done() }
+    if (vt) scarfLeft = 0; else if (scarfWay && (scarfLeft += dt) > 0.5) scarfWay = 0
     { const them = vt ? hoodDress?.figure(vt.who) ?? null : null
       const chest = (f: THREE.Object3D, or: number) => (humanPoint(f, 'neck', hpN) ? (hpN.y - f.position.y) * 0.77 : or)
       // (it starts when they stand at arm's length, and not from down the street)
       handPass.step(vt?.pass ?? null, !!vt, dt, them?.visible ? {x: them.position.x, z: them.position.z, chest: them.position.y + chest(them, 1.1)} : null, {x: hero.position.x, z: hero.position.z, chest: hero.position.y + chest(hero, child ? 0.82 : 1.1), ...(view.hood?.chair?.there ? {over: hero.position.y - CHILD_SEAT + 1.0} : {})}, !!reduced, !vt || !hoodDress || hoodDress.stands(vt.who)) }
     pairK += ((handPass.two ? 1 : 0) - pairK) * Math.min(1, dt * 5) // (both faces are sharp while something passes between them)
-    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: talkT, jolt: vt.mine ? start1 : 0, hand: handPass.hands('them'), giving: handPass.busy, seated: vt.who === 'dad' && !!view.hood?.chair} : null
+    const talkDir: TalkDir | null = vt ? {who: vt.who, mood: vt.mood, gesture: vt.gesture, you: vt.you, shot: vt.shot, beat: vt.beat, speak: vt.speak, tt: vt.beat ? talkT : knotT, jolt: vt.mine ? start1 : 0, hand: scarfWay && knotT > 0 ? null /* (it is out of their hands: his friend's lay it round him) */ : handPass.hands('them'), giving: handPass.busy, seated: vt.who === 'dad' && !!view.hood?.chair} : null
     t += dt
     const heading = sim.heading; stoodAt = sim
     if (view.film || view.arena || view.ending || view.cam !== 'eyes') eyes.close()
@@ -2010,7 +2023,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       for (const c of mates) { browseStep(pl, slots, c.b, sim, bodies, dt); c.p.x = c.b.x; c.p.z = c.b.z; c.p.face = c.b.face; c.p.v = c.b.v; if (c.solid) { c.solid.x = c.b.x; c.solid.z = c.b.z } } }
     const onStand = !!level.hood?.stand && inGround(level.hood.stand, sim.x, sim.z)
     amongThem = onStand || (!!level.hood?.stand && inTunnel(level.hood.stand, sim.x, sim.z))
-    castFace = null
+    castFace = null; peeling?.rest()
     for (let i = 0; i < people.length; i++) {
       const p = people[i]!
       // one of the cast book's people who has something for him leaves his spot and walks over (rule life-they-come-themselves): his own movement is his stride
@@ -2116,12 +2129,13 @@ export function createStage(o: {/** the whole street is too much for this comput
               else if (k === 'tune') { put(foldR, 0.06 + 0.025 * Math.cos(ph), 0.02 * Math.sin(ph), 0); put(foldL, -0.12, 0.08); bend = 0.18; lookDown = 0.35 }
               else if (k === 'read') { const sw = 0.015 * Math.sin(ph * 0.5); put(foldR, 0.15, sw, -0.1); put(foldL, -0.15, sw, -0.1); bend = 0; lookDown = 0.45 }
               else if (k === 'drum') { put(foldR, 0.12, 0.08 * Math.max(0, Math.sin(ph * 2.4))); put(foldL, -0.12, 0.08 * Math.max(0, Math.sin(ph * 2.4 + Math.PI))); bend = 0.2; lookDown = 0.35 }
-              else if (k === 'peel') { put(foldL, -0.02, 0); put(foldR, 0.05 * Math.cos(ph * 1.6), 0.05 * Math.sin(ph * 1.6)); bend = 0.1; lookDown = 0.5 }
+              else if (k === 'peel') { const s = stroke(t); put(foldL, -0.075, 0.1 + 0.006 * Math.sin(t * 1.7)); put(foldR, 0.055, 0.105 + (s.on ? 0 : 0.02 * Math.sin(s.k * Math.PI)), 0.03 - 0.05 * s.k * s.k * (3 - 2 * s.k)); bend = 0.1; lookDown = 0.5 } // (look/peeling.ts)
               else if (k === 'phone') { foldR.x = p.x + rx * 0.13 + fx * 0.04; foldR.y = w.y + 0.02 * Math.sin(ph * 0.4); foldR.z = p.z + rz * 0.13 + fz * 0.04; two = false; bend = 0; lookDown = 0.1 }
               else { put(foldR, 0.09, 0, -0.27); put(foldL, -0.09, 0, -0.27); bend = 0; lookDown = 0 } // camera: at the eye
               // (what he works at comes up to him: a kitchen table is lower and further than an arm, and she lay over it with her head on the board, 30.12.2026)
               if (two) for (const [o, side] of [[foldR, 1], [foldL, -1]] as const) nearHand(o, {x: p.x + rx * 0.17 * side, y: xf.position.y + 1.32, z: p.z + rz * 0.17 * side}, k === 'write' ? 0.66 : 0.58)
-              pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {})}, t, dt)
+              pose(xf, {speed: 0, mood: 'warm', bend, lookDown, reach: foldR, ...(two ? {reachL: foldL} : {}), ...(k === 'peel' ? {grip: 0.6} : {})}, t, dt)
+              if (k === 'peel') (peeling ??= createPeeling(scene, keep)).show({x: w.x, y: w.y - 0.04, z: w.z}, p.turn, stroke(t).turns, (d, at, ax) => humanGrip(xf!, d, at, ax))
             } else pose(xf, {speed: v, sit: p.sit && !p.away, mood: up ? 'laugh' : p.mode === 'rival' || bd === 'away' || bd === 'glare' ? 'neutral' : Math.abs(p.hy) > 0.15 ? 'smile' : chat2 ? 'laugh' : 'warm', lookY: up ? 0 : p.hy, gaze: !up && Math.abs(p.hy) > 0.1, speak: p.sit ? (up ? 1 : 0) : chat2 || up ? 1 : 0, gesture: p.sit ? null : up ? 'lift' : chat2 ? (i % 3 === 0 ? 'open' : i % 3 === 1 ? 'laugh' : null) : p.react > 0.8 && (bd ? bd === 'wave' : i % 3 === 0) ? 'lift' : null}, t, dt)
             if (isDrawn(xf)) continue
           }
@@ -2612,8 +2626,9 @@ export function createStage(o: {/** the whole street is too much for this comput
       else if (level.hood) {
         const hs = (hero.userData as FigureData).scarf
         scarfInHand(view.film?.thing)
-        const scarfOn = !!view.hood?.scarf && !heldScarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
+        const scarfOn = (!!view.hood?.scarf || scarfWay === 2) && !heldScarf && !(beat && talkT < 1.7) && handPass.gave !== 'scarf'
         hs?.forEach(o => { o.visible = scarfOn })
+        { const his = named.get('mate'), bare = !!view.hood?.dads || scarfWay > 0; if (his && (bare || his.userData.bare)) { his.userData.bare = bare; (his.userData as FigureData).scarf?.forEach(o => { if (!inFist.has(o)) o.visible = !bare }) } }
         if (shopAt) pose(hero, {speed: 0, mood: 'smile', lookDown: shopAt.lookDown, gaze: true, reach: shopAt.reach, reachL: shopAt.reachL}, t, dt)
         else if (talkDir) {
           const tt = talkT, you: Mood = beat ? (tt < 1.7 ? 'surprised' : tt < 4.3 ? 'smile' : tt < 7 ? 'laugh' : 'proud') : talkDir.you ?? 'warm'
@@ -2721,7 +2736,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     if (heroWas && Math.hypot(sim.x - heroWas.x, sim.z - heroWas.z) > 6) { troupe?.cut(); leapT = 1.2; const dx = camPos.x - heroWas.x, dz = camPos.z - heroWas.z, d = Math.hypot(dx, dz) || 1; camPos.set(sim.x + dx / d * 2.6, camPos.y, sim.z + dz / d * 2.6); camLook.set(sim.x, 1.2, sim.z)
       // (and the stand's own lens is let go with it: eased out, it kept the picture at the ground for a second after he was home, 28.12.2026)
       standK = watchK = watchX = 0 }
-    heroWas = {x: sim.x, z: sim.z}
+    heroWas = {x: sim.x, z: sim.z}; leapt = drawnAt ? Math.hypot(hero.position.x - drawnAt.x, hero.position.z - drawnAt.z) : 0; (drawnAt ??= new THREE.Vector3()).copy(hero.position)
     if (sim.hits > lastHits) { shake = reduced ? 0 : 0.5; flash = 0.3; lastHits = sim.hits }
     if (sim.caught > lastCaught) { flash = 0.5; lastCaught = sim.caught }
     shake = Math.max(0, shake - dt * 1.5)
@@ -2763,9 +2778,11 @@ export function createStage(o: {/** the whole street is too much for this comput
       // (a film that grows out of the game: its lens sets off from the picture he was playing in)
       // (out of a talk whose last picture looked the other way it is a clean cut: the lens swung over a bare pavement to find him, 30.12.2026)
       const awayCut = talkK > 0.4 && film.cut && film.glide && (tmp3.set(0, 0, -1).applyQuaternion(prevQ).add(prevPos), opensBehind(prevPos, tmp3, c, {x: c.lx, z: c.lz}) || throughHim(prevPos, c, hero.position))
-      filmCuts = awayCut || !film.glide
-      if (film.cut && film.glide && !awayCut && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
-      else if (film.cut) { camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
+      // (he is taken up from another spot: from where the lens stood he was simply gone, and Ofir held the scarf out to nobody, 31.12.2026: that is a cut)
+      const leaps = film.cut && leapt > 0.9
+      filmCuts = awayCut || leaps || !film.glide
+      if (film.cut && film.glide && !awayCut && !leaps && lensFam === 'street' && !hmF && Math.hypot(prevPos.x - hero.position.x, prevPos.z - hero.position.z) < 10 /* (from far away it is a cut) */) { camPos.copy(prevPos); { /* (it already looks as far as he stands: from there it turns round him, and he never leaves the picture) */ camLook.set(0, 0, -1).applyQuaternion(prevQ); const far = Math.max(1.6, Math.min(12, (hero.position.x - prevPos.x) * camLook.x + (hero.position.y + (child ? 0.9 : 1.3) - prevPos.y) * camLook.y + (hero.position.z - prevPos.z) * camLook.z)); camLook.multiplyScalar(far).add(prevPos) } cam.fov = prevFov }
+      else if (film.cut) { filmCuts = true /* (from far away, or in his flat: a talk's lens never drifts over the first picture of it) */; camPos.set(c.x, c.y, c.z); camLook.set(c.lx, c.ly, c.lz); cam.fov = c.fov; troupe?.cut() }
       else { camPos.lerp(tmp.set(c.x, c.y, c.z), Math.min(1, dt * 6)); camLook.lerp(tmp3.set(c.lx, c.ly, c.lz), Math.min(1, dt * 6)); cam.fov += (c.fov - cam.fov) * Math.min(1, dt * 5) }
       cam.position.copy(camPos); offHome(cam.position, sim, film.cut ? Infinity : dt); cam.lookAt(camLook)
       // a live scene (triumph.ts) is lit like a conversation: a soft key from the lens's side, so faces in a street's shade are never grey
@@ -2806,7 +2823,7 @@ export function createStage(o: {/** the whole street is too much for this comput
       const shotNow = c.rate >= 500, turned = shotNow !== filmed, here = {pos: plainP(c.pos), look: plainP(c.look), fov: c.fov}
       // between the film and the lens he plays through nothing is cut: the one goes on into the other (entry.ts → swing)
       if (turned && !af.still && landT !== 0 && camPos.distanceToSquared(c.pos) < 2500) { landT = null; swingOf = {t: 0, from: {pos: {...plainP(camPos)}, look: {...plainP(camLook)}, fov: cam.fov}} }
-      const cutTo = shotNow || filmed; filmed = shotNow
+      const cutTo = shotNow || filmed || leapt > 0.9 /* (he has been put in another spot for it: the lens is there with him, never left looking at where he was) */; filmed = shotNow
       if (landT !== null) { landT += af.hold?.on ? 0 : dt; if (landT >= WAY_IN.land) landT = null; else c.fov = landing(c.fov, landT) }
       if (swingOf && !af.hold?.on) { swingOf.t += dt; const v = swing(swingOf.from, here, plainP(hero.position), swingOf.t / WAY_IN.swing); camPos.set(v.pos.x, v.pos.y, v.pos.z); camLook.set(v.look.x, v.look.y, v.look.z); cam.fov = v.fov; wasFilm = shotNow; if (swingOf.t >= WAY_IN.swing) swingOf = null }
       else if (swingOf) { /* his place is still going up: the lens stays where it was */ }
@@ -3051,6 +3068,9 @@ export function createStage(o: {/** the whole street is too much for this comput
             rayCaster.near = 0
             pullWant = hit && wide ? Math.max(pilotCity ? .48 : 2.4, hit.distance - (pilotCity ? .62 : .4)) / len : 1 /* (a window's bars and its shutters stand out of the wall) */
             if (pilotCity && hit && wide) pull = Math.min(pull,pullWant)
+            // (over a stall's counter nothing stands between the two of them, and the counter lay across half the picture, 31.12.2026: with a thing right under it the lens comes in to where the ground is open)
+            if (pilotCity && !hit && !openGround(level, cam.position.x, cam.position.z)) { rayFrom.copy(cam.position); rayCaster.set(rayFrom, down3); rayCaster.near = 0; rayCaster.far = 1
+              if (rayCaster.intersectObjects(occluders!, false).some(kept)) { let q = 0.9; while (q > 0.4 && !openGround(level, chest.x + (cam.position.x - chest.x) * q, chest.z + (cam.position.z - chest.z) * q)) q -= 0.1; pullWant = q; pull = Math.min(pull, q) } }
             // a balcony slab or an awning over the lens: the underside would fill the picture, so the lens comes forward out from under it
             rayFrom.copy(cam.position); rayFrom.x += poleDodge; rayCaster.set(rayFrom, up3); rayCaster.near = 0; rayCaster.far = 2.4
             under = rayCaster.intersectObjects(occluders!, false).some(kept); if (under) pullWant = Math.min(pullWant, 0.5)
@@ -3150,6 +3170,8 @@ export function createStage(o: {/** the whole street is too much for this comput
       leapT = Math.max(0, leapT - dtReal)
       // (the talk's lens lets go over most of a second: over a film's first picture it was a flight across the table from the last face to it, however plainly that picture was cut to, 31.12.2026)
       if (view.film?.cut && filmCuts) talkK = 0
+      // (and out of a film at a table the next word is a cut to who says it: the way there was a flight past the boy's ear, 31.12.2026)
+      filmAgo = view.film ? 0 : filmAgo + dtReal; if (on && filmAgo < 1 && view.hood?.chair?.there) leapT = Math.max(leapT, 0.3)
       const talkWas = talkK
       talkK = reduced || (on === 1 && leapT > 0) || (on === 1 && (stood.get(hero)?.y ?? hero.position.y) > 0.5) || (window as unknown as {__talkStep?: object}).__talkStep /* a talk stepped by hand (the frames job) has no seconds to ease in */ ? on : talkK + (on - talkK) * Math.min(1, dtReal * (on ? 2.4 : 2.0))
       if (on && talkFace) {
@@ -3571,6 +3593,9 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** the body of one of the cast book's people, where he stands or walks */
   function castFig(who: string) { const i = people.findIndex(q => q.cast?.id === who); return i < 0 ? null : extras[i] ?? null }
   function voiceAt(who: string) {
+    // (not a voice: the place where a thing goes from hand to hand now, so no words are laid over it)
+    if (who === 'hands') { const q = handPass.two; if (!q) return null; vp.set(q.x, q.y, q.z); const at = project(q.x, q.y, q.z)
+      return at.visible ? {x: at.x, y: at.y, r: 0.2 * renderer.domElement.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * Math.max(0.3, vp.distanceTo(cam.position)))} : null }
     const f = who === 'hero' ? hero : hoodDress?.figure(who) ?? castFig(who); if (!f || !f.visible) return null
     if (!humanPoint(f, 'head', vp)) { const tall = (f.userData as {tall?: number}).tall ?? (f.scale.y || 1); f.getWorldPosition(vp); vp.y += who === 'hero' ? (child ? 1.1 : 1.5) : 1.5 * tall }
     const hm = level.hood?.home, hx = hero.position.x, hz = hero.position.z
@@ -3611,17 +3636,11 @@ export function createStage(o: {/** the whole street is too much for this comput
   const decadeNow = () => (level.hood && typeof level.hood.year === 'number' ? decadeOfYear(level.hood.year + (heroAge - 11)) : null)
   // a look of a LATER decade than the street's never dresses anybody (owner, 1.12.2026: nothing out of its decade); the plain body stands in
   const inDecade = <T extends {decade: string}>(row: T | null): T | null => { const d = decadeNow(); return row && d && ERA_DECADES.indexOf(row.decade as never) > ERA_DECADES.indexOf(d) ? null : row }
-  const GROWN_FACE = 25
-  const heroLook = (lookRows: LookRow[], age: number) =>
-    inDecade(lookFor(lookRows, {role: 'hero', club: spec.skin, decade: decadeNow(), age}))
   const dressHero = () => {
     if(!troupe || !level.hood || !lookRows.length)return
     const age = heroAge
     // Keep the head, hair and silhouette while swapping the shirt material.
-    // From twenty-five he is the man of his own sheet in every year: the year chooses what he wears, never his face (rule life-drive-sheets-bind).
-    const grown=age>=GROWN_FACE ? lookRows.find(r=>r.id==='hta-pogi-adult') : undefined
-    const options=lookRows.filter(r=>inDecade(r) && (age<19 || r.age>=18))
-    troupe.wear(hero,grown ?? heroLook(options, age))
+    troupe.wear(hero, heroRow(lookRows, {club: spec.skin, year: typeof level.hood.year === 'number' ? level.hood.year : null, age}))
   }
   // Dad first (the first voice), then the others, who wait until the player's and Dad's looks are in or the cap is past
   let othersDue = false
@@ -3715,7 +3734,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   const picCap = pictureCap(phone, gpuHurt())
   const onCard = (t: THREE.Texture) => !!(renderer.properties.get(t) as {__webglTexture?: unknown}).__webglTexture
   /** each picture on the card as large as it is seen, and all of them under one ceiling (look/stream.ts) */
-  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory, !phone && onSmallDesk()), phone ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
+  const stream = pictureStream({onCard, init: t => renderer.initTexture(t), initAt: (t, side) => sendAt(t, side, () => renderer.initTexture(t)), cap: t => capFor(t, picCap), ceiling: Math.min(ceilingFor(phone, gpuHurt(), (navigator as Navigator & {deviceMemory?: number}).deviceMemory, !phone && onSmallDesk()), phone || small ? readRoom(shelf(), Date.now()).room ?? Infinity : Infinity)})
   /** the pictures of a street that has only just come up stay lower for a while, and nothing else is made beside its first pictures (look/calm.ts) */
   let calmTill = 0, rising = 0
   const riseIn = (ms: number, calm: number) => { if (!picCap) return; calmTill = performance.now() + calm; const my = ++rising; setTimeout(() => { if (my === rising && restRun >= 0) stream.ease(Infinity) }, ms) }
@@ -3735,11 +3754,11 @@ export function createStage(o: {/** the whole street is too much for this comput
     try { const sent = stream.put(t); if (picCap && onCard(t)) putDown(t); return sent } catch { return true /* drawn on first use instead */ }
   }
   /** what nobody has looked at for a while leaves the card, and comes back before it is seen (look/cold.ts) */
-  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { const w = stream.due(t); if (upload(t)) frameSent += w }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) { uploaded.delete(m); upWhole.delete(m) } }}) : null
+  const cold: Cold | null = level.hood ? coldKeeper({tight: gpuHurt(), wide: !phone && !small, scene, cam, me: () => ({x: hero.position.x, z: hero.position.z}), pictures: texOf, onCard, send: t => { const w = stream.due(t); if (upload(t)) frameSent += w }, ask: (t, w, far, span) => stream.ask(t, asked(w, far, perM(), t.userData?.print ? span * 0.12 : span), far), round: now => stream.plan(now), forget: (t, by) => { uploaded.delete(t); stream.off(t); for (const m of by) { uploaded.delete(m); upWhole.delete(m) } }}) : null
   const nextFrame = () => new Promise<void>(r => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)))
   /** a phone's card is given its work in portions: the next one waits until it has finished the last (look/layIn.ts) */
   const pause = () => (stops.breaths++, picCap ? breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) : nextFrame())
-  const lay = layIn({renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame, pictures: picCap ? {of: m => { const ts: THREE.Texture[] = []; texOf(m, ts); return ts }, due: t => (onCard(t) ? 0 : stream.due(t)), put: t => upload(t)} : undefined}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
+  const lay = layIn({portion: phone ? PORTION : DESK_PORTION, renderer, scene, cam, target: () => composer.readBuffer, frame: nextFrame, pictures: picCap ? {of: m => { const ts: THREE.Texture[] = []; texOf(m, ts); return ts }, due: t => (onCard(t) ? 0 : stream.due(t)), put: t => upload(t)} : undefined}), laidAt = new THREE.Vector3(), laidTurn = new THREE.Quaternion()
   let laidOnce = false, laidTick = 0, /** when the last laying ended (ms) */ laidEnd = -1e9, warming = false, /** the lens is set where he will stand, and nothing is drawn */ aiming = false
   /** what people wear, a portion a frame */
   const sendWorn = async (stop: () => boolean): Promise<void> => { let sent = 0; while (wornDue.length) { if (stop()) return; const w = stream.due(wornDue[0]!); if (sent && sent + w > PORTION.bytes) { await pause(); sent = 0; continue } sent += w; putCrowd(1) } }
@@ -3846,7 +3865,7 @@ export function createStage(o: {/** the whole street is too much for this comput
   /** longer than the longest wait of look/calm.ts and the laying after it: the loading card never goes over a card that is away */
   const AWAY_CAP = 150_000
   let emptied = false, /** the card is away: nothing is drawn and nothing is sent until it is back and the street is laid again */ away: Promise<void> | null = null, home = () => {}
-  { const taken = () => { if (restRun < 0) return; emptied = true; if (picCap && !document.hidden) { const r = noteFall(shelf(), Date.now(), stream.bytes()); stream.hold(Math.min(ceilingFor(phone, true), r.room ?? Infinity)); stream.ease(LOADING); cold?.tighten(); composer.plain?.() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
+  { const taken = () => { if (restRun < 0) return; emptied = true; /* a weak computer learns from it as a phone does: its card is the computer's own memory (it was taken in the middle of a scarf, 31.12.2026) */ if ((picCap || small) && !document.hidden) { const r = noteFall(shelf(), Date.now(), stream.bytes()); stream.hold(Math.min(ceilingFor(phone, true, undefined, small), r.room ?? Infinity)); stream.ease(LOADING); cold?.tighten(); composer.plain?.() } if (!away) away = new Promise<void>(r => { home = r }); if (!resting || lightRest || layRun === restRun) { ++restRun; lightRest = false; resting = lostRest = true } }
     // (the last one back opens the loading, not an earlier one that was cut off; and a card that comes home while the street is being laid was empty until now)
     let backs = 0
     const again = () => { if (restRun < 0) return; emptied = true; forgetCard(); const mine = ++backs, done = () => { if (mine !== backs || lostRest) return; away = null; home() }; if (resting && !lightRest && !lostRest && layRun !== restRun) { done(); return } lightRest = lostRest = false; resting = true; const run = layRun = ++restRun; void hush(run).then(() => comeBack(run)).then(() => { if (run === restRun) riseIn(RISE_MS * 2, 8_000) }).finally(done) }
@@ -4080,11 +4099,19 @@ export function createStage(o: {/** the whole street is too much for this comput
       detail?.scan(); detail?.again(); farAt.set(1e9, 0, 0); for (let i = 0; first && i < 16 && restRun >= 0; i++) { aim(0.1); await nextFrame() }
       phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 * k), () => restRun < 0)
     }
-    let sliceStart = scanEnd, batch = 0
-    for (let i = 0; i < uniq.length && !away; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.((onHand ? 0.5 : 0) + (onHand ? 0.3 : 0.5) * (i + 1) / uniq.length); phase = `pictures ${i}/${uniq.length}`; await pause(); batch = 0; sliceStart = performance.now() } }
+    // a weak computer opens on what he is about to see, as a phone does: the programs of his first picture, then the pictures those things
+    // wear, and the town comes while he plays (look/programs.ts sends a thing's pictures before it shows it). The pictures of the whole town
+    // used to go up before the first program: 24 seconds on the owner's laptop, and the street in front of him was built last (31.12.2026)
+    const firstOnly = small && !!level.hood && !!gate && !!first
+    if (firstOnly) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.45 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS)
+      const own: THREE.Texture[] = []; scene.traverseVisible(o => { const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined; if (mat && !inPerson(o)) for (const m of Array.isArray(mat) ? mat : [mat]) if (!gate.waits(m)) texOf(m, own) })
+      const now = new Set(own); uniq.splice(0, uniq.length, ...uniq.filter(t => now.has(t))) }
+    const picsAt = performance.now(), from = onHand ? 0.5 : firstOnly ? 0.45 : 0, part = onHand ? 0.3 : firstOnly ? 0.3 : 0.5
+    let sliceStart = picsAt, batch = 0
+    for (let i = 0; i < uniq.length && !away; i++) { upload(uniq[i]!); if (++batch >= 12 || performance.now() - sliceStart >= 5) { onProgress?.(from + part * (i + 1) / uniq.length); phase = `pictures ${i}/${uniq.length}`; await pause(); batch = 0; sliceStart = performance.now() } }
     await sharpen(null); storeFor('play')
     const uploadEnd = performance.now()
-    onProgress?.(onHand ? 0.8 : 0.5)
+    onProgress?.(from + part)
     // both lamp states: the lamps and door lights come on and go off with the hour, and a light count is a program key
     const lamps: THREE.Light[] = [...lampLights, ...doorLights], was = lamps.map(l => l.visible)
     // on a phone the hour's own lamps only, a few things at a time: the whole street sent to the compiler twice in one breath,
@@ -4121,14 +4148,16 @@ export function createStage(o: {/** the whole street is too much for this comput
     }
     // a computer too gets them by the handful, and its loading ends when what is round him is ready: the whole town in one breath,
     // with the wait given up after six seconds, left the opening film standing on it for minutes (29.12.2026)
-    const deskHood = !onHand && !!level.hood
-    if (deskHood && gate) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 + 0.48 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS) }
-    else if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.48 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
+    const deskHood = !onHand && !!level.hood; let shapesAt = 0, wornAt = 0
+    if (firstOnly) { /* they are built */ }
+    else if (deskHood && gate) { const t = performance.now(); phase = 'programs'; await firstPrograms(k => onProgress?.(0.5 + 0.25 * k), () => restRun < 0 || !!away || performance.now() - t > DESK_COMPILE_MS) }
+    else if (deskHood) void joinLater(await spreadCompile(null, k => onProgress?.(0.5 + 0.25 * k), 12, 0, DESK_COMPILE_MS)).catch(() => undefined)
     // and what his first picture shows goes to its card in portions too, behind the loading: 246 shapes, shadows and faces used to go
     // up inside the first frame of the film, and it stood still
-    if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; detail?.scan(); aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.98 + 0.01 * k))
+    if (deskHood && first && !away) { const stop = () => restRun < 0 || !!away; phase = 'shapes'; detail?.scan(); aim(1 / 60); await nextFrame(); await lay.lay(null, stop, k => onProgress?.(0.75 + 0.15 * k)); shapesAt = performance.now()
       // (and what the people in it wear: sixteen pictures of a megapixel each went up inside that first frame)
-      if (!stop()) { meetCrowd(true); await sendWorn(stop) }
+      phase = 'worn'; if (!stop()) { meetCrowd(true); await sendWorn(stop) }
+      phase = 'first picture'; onProgress?.(0.93); wornAt = performance.now()
       if (!stop()) { warming = false; try { render(first.sim, first.view, 1 / 60) } catch { /* drawn on first use instead */ } await breathe(renderer.getContext() as WebGL2RenderingContext, nextFrame) } }
     const states = onHand || deskHood ? [] : lamps.length ? [true, false] : [true]
     for (let k = 0; k < states.length; k++) {
@@ -4142,7 +4171,7 @@ export function createStage(o: {/** the whole street is too much for this comput
     // from here a look waits for a moment nobody sees (human/swap.ts)
     troupe?.unseen(false)
     const info = renderer.info as THREE.WebGLInfo & {programs?: unknown[] | null}
-    return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
+    return {scanMs: Math.round(scanEnd - t0), uploadMs: Math.round(uploadEnd - scanEnd), compileMs: Math.round(performance.now() - uploadEnd), ...(shapesAt && wornAt ? {steps: {programs: Math.round(firstOnly ? picsAt - scanEnd : 0), pictures: Math.round(uploadEnd - picsAt), shapes: Math.round(shapesAt - uploadEnd), worn: Math.round(wornAt - shapesAt), picture: Math.round(performance.now() - wornAt)}} : {}), textures: uniq.length, programs: info.programs?.length ?? 0, ms: Math.round(performance.now() - t0)}
   }
   const footV = new THREE.Vector3()
   const peopleProbe = (r = 30): ReturnType<Stage['people']> => {

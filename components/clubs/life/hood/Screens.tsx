@@ -80,13 +80,13 @@ export function Pause({w, mark, crest, club, name, thought, captions, onCaptions
 }
 
 
-function Switch({label, on, onChange, w}: {label: string; on: boolean; onChange: (v: boolean) => void; w: W}) {
+function Switch({label, on, onChange, w, disabled}: {label: string; disabled?: boolean; on: boolean; onChange: (v: boolean) => void; w: W}) {
   const id = useId()
   return (
     <div className={css.lgRow}><span id={id}>{label}</span>
       <div className={css.lgSeg} role="radiogroup" aria-labelledby={id}>
-        <button type="button" role="radio" aria-checked={on} onClick={() => onChange(true)}>{w('hood.set.on')}</button>
-        <button type="button" role="radio" aria-checked={!on} onClick={() => onChange(false)}>{w('hood.set.off')}</button>
+        <button type="button" role="radio" aria-checked={on} disabled={disabled} onClick={() => onChange(true)}>{w('hood.set.on')}</button>
+        <button type="button" role="radio" aria-checked={!on} disabled={disabled} onClick={() => onChange(false)}>{w('hood.set.off')}</button>
       </div>
     </div>
   )
@@ -135,8 +135,9 @@ export function Settings({w, s, quality, onChange, onBack, hud, keys}: {w: W; /*
             <Switch w={w} label={w('hood.set.perf')} on={!!s.perf} onChange={v => onChange({...s, perf: v})} />
           </>}
           {tab === 'audio' && <>
-            <Switch w={w} label={w('hood.set.sound')} on={s.sound} onChange={v => onChange({...s, sound: v})} />
-            <Switch w={w} label={w('hood.set.voices')} on={s.voices !== false} onChange={v => onChange({...s, voices: v})} />
+            <div data-life="hood-set-mute"><Switch w={w} label={w('hood.set.mute')} on={!s.sound} onChange={v => onChange({...s, sound: !v})} /></div>
+            <p className={css.lgNote}>{w('hood.set.note.mute')}</p>
+            <Switch w={w} label={w('hood.set.voices')} disabled={!s.sound} on={s.voices !== false} onChange={v => onChange({...s, voices: v})} />
             <div className={css.lgRow}><span id="lg-music">{w('hood.set.music')}</span>
               <div className={css.lgSeg} role="radiogroup" aria-labelledby="lg-music">
                 {(['off', 'low', 'full'] as const).map(k => <button key={k} type="button" role="radio" aria-checked={Math.abs(s.music - MUSIC_STEPS[k]) < 0.05} disabled={!s.sound} onClick={() => onChange({...s, music: MUSIC_STEPS[k]})}>{w(`hood.set.music.${k}`)}</button>)}

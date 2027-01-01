@@ -12,7 +12,8 @@ export function ownerRoute(path: string, launch: string | null, rehearsal: boole
   const p = path.replace(/\/+$/, '')
   if (p === '/life' || p === '/qa/life-world') return true
   // a quarter of Athens on foot is a page of his own life (rule life-athens-map)
-  if (p === '/clubs/panathinaikos/life/athens') return true
+  const walk = /^\/clubs\/([^/]+)\/life\/athens$/.exec(p)?.[1]
+  if (walk) return isPilot(walk) && walk !== 'hapoel-tel-aviv'
   const club = /^\/clubs\/([^/]+)\/life$/.exec(p)?.[1] ?? /^\/life\/([^/]+)$/.exec(p)?.[1]
   return !!club && isPilot(club) && (launch === '1' || rehearsal)
 }

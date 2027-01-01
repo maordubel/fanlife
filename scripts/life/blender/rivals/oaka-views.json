@@ -1,0 +1,9 @@
+{
+ "own": {"pos": [-109.3, 7.8, 2], "yaw": 1.5708, "pitch": 0.02, "f": 0.62, "view": "ultras", "year": 2010},
+ "own-1994": {"pos": [-109.3, 7.8, 2], "yaw": 1.5708, "pitch": 0.02, "f": 0.62, "view": "ultras", "year": 1994},
+ "seat": {"pos": [2, 7.8, 67.3], "yaw": 0, "pitch": 0.04, "f": 0.62, "view": "family", "year": 2010},
+ "grass": {"pos": [40, 1.8, 10], "yaw": -1.2, "pitch": 0.14, "f": 0.62, "view": "family", "year": 2010},
+ "air": {"pos": [190, 150, 210], "yaw": -0.735, "pitch": -0.5, "f": 0.8, "view": "family", "year": 2010},
+ "air-1994": {"pos": [190, 150, 210], "yaw": -0.735, "pitch": -0.5, "f": 0.8, "view": "family", "year": 1994},
+ "away": {"pos": [109.3, 7.8, 2], "yaw": -1.5708, "pitch": 0.02, "f": 0.62, "view": "visitors", "year": 2010}
+}

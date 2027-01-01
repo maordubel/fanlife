@@ -2,7 +2,7 @@
 
 Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look here before making a model.** Code asks the same list through `lib/life/models/index.ts` (`findModels({tag, kind, year, town, club})`).
 
-414 models. 93 of them are named by no file of the game's code: the first place to look for something new.
+418 models. 95 of them are named by no file of the game's code: the first place to look for something new.
 
 ## People
 
@@ -220,7 +220,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/bookshelf` | bookshelf | any | every club | 5400 | 446 | 1.37 · 2.06 · 0.58 | venueDress, flat |
 | `props/boombox` | boombox, music, radio | 1985–2000 | every club | 2180 | 370 | 0.72 · 0.47 · 0.19 | engine, films, venueDress +3 |
 | `props/bottles` | bottles, bar, kiosk | any | every club | 3898 | 460 | 0.68 · 0.33 · 0.08 | activities, gigs, tables +15 |
-| `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory |
+| `props/bowl-wood` | bowl, wood | any | every club | 1600 | 271 | 0.13 · 0.07 · 0.12 | venueDress, homeStory, peeling |
 | `props/box` | box, carry, stock | any | every club | 2100 | 222 | 0.39 · 0.34 · 0.52 | UiQa, HoodHost, PeopleWork +55 |
 | `props/broom` | broom | any | every club | 1599 | 170 | 0.42 · 1.2 · 0.56 | venueDress, canon, hapoel-tel-aviv +1 |
 | `props/cabinet-painted` | cabinet, painted | any | every club | 966 | 220 | 1 · 2.57 · 0.73 | venueDress |
@@ -257,7 +257,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/fluorescent` | fluorescent | any | every club | 2143 | 216 | 0.91 · 0.04 · 0.65 | venueDress, panes |
 | `props/folding-stool` | folding, stool | any | every club | 1800 | 259 | 0.53 · 0.44 · 0.55 | venueDress, district |
 | `props/food-cans` | food, cans | any | every club | 1348 | 219 | 0.14 · 0.08 · 0.05 | **not named in code** |
-| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, hallArt, shop +21 |
+| `props/frame` | frame | any | every club | 2100 | 135 | 0.59 · 0.84 · 0.02 | HoodHost, clubQuarter, hallArt +22 |
 | `props/frame-fancy` | frame, fancy | any | every club | 938 | 273 | 0.6 · 0.46 · 0.02 | venueDress, home, venue |
 | `props/frame-hanging` | frame, hanging | any | every club | 1602 | 295 | 0.75 · 0.5 · 0.03 | venueDress, venue |
 | `props/frame-standing` | frame, standing | any | every club | 1600 | 224 | 0.1 · 0.27 · 0.22 | **not named in code** |
@@ -315,7 +315,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `props/stapler` | stapler | any | every club | 1634 | 252 | 0.21 · 0.1 · 0.05 | venue |
 | `props/stationery` | stationery | any | every club | 2951 | 252 | 0.3 · 0.16 · 0.08 | venueDress, venue |
 | `props/steel-shelves` | steel, shelves | any | every club | 4348 | 212 | 10.97 · 21.41 · 5.02 | venueDress |
-| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | panes, town |
+| `props/stool` | stool | any | every club | 2153 | 265 | 0.45 · 0.46 · 0.47 | table-turns, triumph, panes +2 |
 | `props/stove` | stove | any | every club | 3689 | 262 | 0.5 · 0.86 · 0.64 | fixtures, home, venueDress +5 |
 | `props/street-lamp` | street, lamp | any | every club | 3795 | 197 | 0.7 · 3.87 · 0.39 | panes |
 | `props/street-lamp-2` | street, lamp | any | every club | 3189 | 205 | 0.38 · 1.67 · 0.81 | **not named in code** |
@@ -376,6 +376,10 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `leoforos/inside-seats` | stadium, stand, seats, pitch, floodlight, matchday | 2001– | panathinaikos | 118766 | 2318 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/inside-terrace` | stadium, terrace, stand, pitch, floodlight, matchday | –2000 | panathinaikos | 45206 | 863 | 798.52 · 70.9 · 816.94 | bloomfieldAsset, bloomfieldOld |
 | `leoforos/outside` | stadium, gate, wall, matchday, approach | any | panathinaikos | 12508 | 230 | 171.27 · 31.05 · 116.33 | hta-canon, chapter1996army, chapter2000double +19 |
+| `oaka/inside-seats` | stadium, stand, seats, roof, arch, track, pitch, matchday, away | 2004– | every club | 91648 | 1834 | 3019.38 · 263.59 · 2994.5 | bloomfieldAsset, bloomfieldOld |
+| `oaka/inside-terrace` | stadium, stand, terrace, track, concrete, pitch, matchday, away | 1982–2002 | every club | 54612 | 1048 | 3019.38 · 263.59 · 2994.5 | bloomfieldAsset, bloomfieldOld |
+| `oaka/outside-seats` | stadium, outside, plaza, roof, arch, glass | 2004– | every club | 15868 | 286 | 371.02 · 74.78 · 288 | **not named in code** |
+| `oaka/outside-terrace` | stadium, outside, plaza, concrete, mast | 1982–2002 | every club | 8100 | 142 | 371.02 · 53.37 · 288 | **not named in code** |
 | `ussishkin/arena` | hall, basketball, stand, matchday | any | hapoel-tel-aviv | 9620 | 295 | 43.7 · 11.53 · 45.94 | hallAsset |
 
 ## The games
@@ -391,7 +395,7 @@ Written by `node scripts/life/models/index.mjs`; do not edit by hand. **Look her
 | `games/cab-door` | car door, taxi, door | any | every club | 94 | 9 | 0.09 · 0.95 · 0.81 | close, set |
 | `games/coach` | bus, coach, away, door, steps, hold, seats | any | every club | 3092 | 96 | 12.12 · 3.44 · 2.82 | last, set, accessories +2 |
 | `games/coach-lid` | bus, lid, hold, luggage | any | every club | 114 | 9 | 2.48 · 1.3 · 0.08 | last, set |
-| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +4 |
+| `games/corner` | yard corner, wall, school, kiosk, stickers | any | every club | 4298 | 126 | 18 · 6.62 · 12.3 | hands, last, set +5 |
 | `games/counter` | counter, board, stall, sell, matchday | any | every club | 642 | 29 | 2.74 · 2.82 · 0.79 | flight, hands, hush +9 |
 | `games/court` | yard, court, pitch, asphalt, street football, lines | any | every club | 1318 | 39 | 10.7 · 0.19 · 12.55 | arena, set, dressOutfit +1 |
 | `games/crank` | wheel, crank, printing press, hand | any | every club | 532 | 26 | 0.22 · 0.66 · 0.66 | matchday, set |

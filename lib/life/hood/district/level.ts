@@ -47,12 +47,12 @@ export function shifted<T>(o: T, dx: number, dz: number): T {
 export function centred(d: District): District {
   if (isQuarter(d.club)) return structuredClone(d)
   const g = d.rooms.find(r => r.id === 'ground')!, dx = -g.door.x
-  const moved = shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], skyline: d.skyline ?? [], trees: d.trees ?? [], groundShape: d.groundShape ?? null, bus: d.bus ?? null} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'skyline' | 'trees' | 'groundShape' | 'bus'>, dx, 0)
+  const moved = shifted({streets: d.streets, buildings: d.buildings, green: d.green, signals: d.signals, rooms: d.rooms, bounds: d.bounds, route: d.route ?? [], coast: d.coast ?? [], marks: d.marks ?? [], skyline: d.skyline ?? [], trees: d.trees ?? [], groundShape: d.groundShape ?? null, bus: d.bus ?? null, ...(d.squares ? {squares: d.squares} : {}), ...(d.sea ? {sea: d.sea} : {})} as Pick<District, 'streets' | 'buildings' | 'green' | 'signals' | 'rooms' | 'bounds' | 'route' | 'coast' | 'marks' | 'skyline' | 'trees' | 'groundShape' | 'bus'>, dx, 0)
   // (the roads' net is packed as x, z, x, z: `shifted` moves only named x and z)
   if (moved.bus?.net) moved.bus.net = {...moved.bus.net, p: moved.bus.net.p.map((v, i) => i % 2 ? v : v + dx)}
   // Door points move with the ground. Unit approach vectors must never be translated.
   for (const [i,r] of moved.rooms.entries()) r.face = {...d.rooms[i]!.face}
-  return {...moved, club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin}
+  return {...moved, club: d.club, name: d.name, licence: d.licence, fetched: d.fetched, turn: d.turn, origin: d.origin, ...(d.quarter ? {quarter: d.quarter} : {})}
 }
 
 /** the way in and the terrace behind the gate: what of the stand's plan he walks on */

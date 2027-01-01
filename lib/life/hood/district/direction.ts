@@ -1,6 +1,7 @@
 import type {Level} from '../../rush/level'
 import {inArea} from '../../rush/level'
 import {behindFront} from './footprints'
+import {hasStreet} from '../pilots'
 
 export const roomOf = (place:string) => ({
   kitchen:'home', yard:'school', court:'pitch', barrier:'ground',
@@ -8,7 +9,7 @@ export const roomOf = (place:string) => ({
 } as Record<string,string>)[place] ?? place
 
 export function cityStory(club?:string) {
-  return club==='hapoel-tel-aviv'||club==='panathinaikos'
+  return hasStreet(club)
 }
 
 // Keep story objects on the same piece of pavement. A distant indoor floor cannot

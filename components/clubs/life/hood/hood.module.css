@@ -239,14 +239,15 @@
 .lgBars i:first-child { inset-block-start: 0; transform: translateY(-101%); }
 .lgBars i:last-child { inset-block-end: 0; transform: translateY(101%); }
 .lgBars[data-on='true'] i { transform: none; }
-.lgSlate { position: absolute; inset-block-end: calc(206px + var(--lg-safe-b)); inset-inline-start: 16px; margin: 0; display: grid; gap: 3px; padding-inline: 12px 16px; border-radius: var(--r-1) var(--r-4) var(--r-4) var(--r-1); background: var(--lg-panel); border-inline-start: 3px solid var(--lg-accent); pointer-events: none; animation: lgSlateIn .6s var(--e-out) both, lgSlateOut .7s var(--e-out) 4.4s both; }
+/* (over the street behind him: held at the height of his back it was a card across him, 31.12.2026) */
+.lgSlate { position: absolute; inset-block-start: calc(212px + var(--lg-safe-t, 0px)); inset-inline-start: 16px; margin: 0; display: grid; gap: 3px; padding-inline: 12px 16px; border-radius: var(--r-1) var(--r-4) var(--r-4) var(--r-1); background: var(--lg-panel); border-inline-start: 3px solid var(--lg-accent); pointer-events: none; animation: lgSlateIn .6s var(--e-out) both, lgSlateOut .7s var(--e-out) 4.4s both; }
 .lgSlate[data-gone='true'] { animation: lgSlateIn .5s var(--e-out) both, lgSlateOut .5s var(--e-out) 2.9s both; }
 .lgSlate b { font-family: var(--lg-head); font-weight: var(--fw-head); font-size: var(--fs-8); line-height: 1; letter-spacing: var(--ls-label); text-transform: uppercase; }
 .lgSlate span { font-size: var(--fs-3); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream); }
 .lgSlate i { font-style: normal; font-family: var(--lg-head); font-size: var(--fs-2); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--lg-cream-dim); }
 @keyframes lgSlateIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 @keyframes lgSlateOut { to { opacity: 0; } }
-@media (min-width: 900px) { .lgSlate { inset-block-end: 96px; inset-inline-start: 40px; } .lgSlate b { font-size: var(--fs-10); } .lgSlate span { font-size: var(--fs-5); } .lgBars i { block-size: 9vh; } }
+@media (min-width: 900px) { .lgSlate { inset-block: auto 96px; inset-inline-start: 40px; } .lgSlate b { font-size: var(--fs-10); } .lgSlate span { font-size: var(--fs-5); } .lgBars i { block-size: 9vh; } }
 
 /* ───────── film moments (lib/life/hood/film.ts): the frame closed, the real shirt or the recorded night on the glass, one line ───────── */
 .lgFilm { position: absolute; inset: 0; z-index: 6; pointer-events: none; }

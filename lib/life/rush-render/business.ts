@@ -38,11 +38,14 @@ export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball: () => T
   // from his own body to the street: x to his left, z ahead of him
   const at = (f: THREE.Object3D, x: number, y: number, z: number, o: THREE.Vector3) => { const c = Math.cos(f.rotation.y), s = Math.sin(f.rotation.y); return o.set(f.position.x + x * c + z * s, f.position.y + y, f.position.z - x * s + z * c) }
   const foot = new THREE.Vector3(), top = new THREE.Vector3(), r = new THREE.Vector3(), l = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), home = new THREE.Vector3(), spin = new THREE.Quaternion()
-  let been = false
+  let been = false, his: THREE.Object3D | null = null
+  /** the ball he has is this one, and there is no other in his hand (human.ts) */
+  const has = (f: THREE.Object3D | null, on: boolean) => { if (kind !== 'chip') return; if (f) his = f; if (his) his.userData.hasBall = on }
   const shaftTo = (yaw: number) => { dir.copy(top).sub(foot).normalize(); g.position.copy(foot); g.quaternion.setFromUnitVectors(UP, dir).multiply(spin.setFromAxisAngle(UP, yaw)) }
   return {
     work(f, o, t, dt) {
-      if (o.d < MEET.stop || o.calls || o.d > MEET.drawn || (kind === 'chip' && (!o.child || o.rests))) { if (o.rests) g.visible = false; return false }
+      if (o.d < MEET.stop || o.calls || o.d > MEET.drawn || (kind === 'chip' && (!o.child || o.rests))) { if (o.rests) { g.visible = false; has(f, false) } return false }
+      has(f, true)
       const p: Pose = {speed: 0, mood: 'neutral'}
       if (kind === 'chip') { const c = chip(t); g.visible = true; at(f, -0.08, c.y, c.z, g.position); g.rotation.x = c.spin; been = true; p.gesture = c.kick ? 'kick' : null; p.lookDown = c.look; p.mood = c.kick ? 'neutral' : 'smile' }
       else if (kind === 'sweep') { const s = sweep(t); g.visible = true; at(f, s.x, 0.01, s.z, foot); at(f, 0.05 - s.x * 0.25, 1.3, 0.2, top); shaftTo(f.rotation.y); been = true
@@ -53,13 +56,13 @@ export function atWork(id: string, scene: THREE.Scene, keep: Keep, ball: () => T
       return true
     },
     idle(f, o) {
-      if (kind === 'count' || (kind === 'chip' && (!o.child || o.rests)) || (!been && o.away)) { g.visible = false; return null }
-      g.visible = true
+      if (kind === 'count' || (kind === 'chip' && (!o.child || o.rests)) || (!been && o.away)) { g.visible = false; has(f, false); return null }
+      g.visible = true; has(f, true)
       if (kind === 'chip') { if (o.away) g.position.copy(home); else { at(f, -0.1, 0.11, 0.3, g.position); home.copy(g.position) } return null }
       if (o.away) { foot.copy(home); top.set(home.x + 1, home.y + 0.02, home.z + 0.3); shaftTo(0); return null }
       at(f, 0.3, 0.01, 0.12, foot); at(f, 0.27, 1.3, 0.1, top); shaftTo(f.rotation.y); home.copy(foot); home.y += 0.03; been = true
       return l.copy(foot).lerp(top, 0.78)
     },
-    hide() { g.visible = false },
+    hide() { g.visible = false; has(null, false) },
   }
 }

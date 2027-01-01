@@ -6,7 +6,6 @@ import {metaEnv} from '@/lib/marketing/metaStore'
 import {runMetaSocial} from '@/lib/stories/metaSocial'
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
-export const maxDuration = 60
 const json = (d: unknown, s = 200) => NextResponse.json(d, {status: s, headers: {'Cache-Control': 'no-store'}})
 
 /**

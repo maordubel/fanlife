@@ -10,10 +10,12 @@ on:
 permissions:
   contents: read
 concurrency: {group: 'life-frames-${{ github.ref }}', cancel-in-progress: true}
+# one build, then the list is dealt out to as many machines as it needs (31.12.2026: one machine took 45 to 85 minutes for it)
 jobs:
-  frames:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
+    outputs: {shards: '${{ steps.deal.outputs.shards }}'}
     env:
       NODE_OPTIONS: --max-old-space-size=9216
       NEXT_PUBLIC_FAN_LIFE_EVALUATION: 'false'
@@ -22,23 +24,44 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22', cache: npm}
+      - id: deal
+        run: node -e "const n=require('./scripts/qa/life-frames.json').frames.length,k=Math.max(1,Math.min(8,Math.ceil(n/3)));console.log('shards='+JSON.stringify(Array.from({length:k},(_,i)=>(i+1)+'/'+k)))" >> "$GITHUB_OUTPUT"
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - run: rm -rf .next/cache && tar -cf - .next | zstd -q -T0 -o /tmp/next.tar.zst
+      - uses: actions/upload-artifact@v4
+        with: {name: life-frames-build, path: /tmp/next.tar.zst, retention-days: 1, compression-level: 0}
+  frames:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {shard: '${{ fromJSON(needs.build.outputs.shards) }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: {name: life-frames-build, path: /tmp}
+      - run: tar --zstd -xf /tmp/next.tar.zst
       - run: npx playwright install --with-deps chromium
       - name: Film
         run: node scripts/qa/life-frames.mjs
-        env: {QA_OUT: /tmp/life-frames}
+        env: {QA_OUT: /tmp/life-frames, QA_SHARD: '${{ matrix.shard }}'}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: life-frames, path: /tmp/life-frames, retention-days: 3}
+        with: {name: 'life-frames-${{ strategy.job-index }}', path: /tmp/life-frames, retention-days: 3}
   push:
-    needs: frames
-    if: always() && needs.frames.result != 'cancelled' && github.ref_name != 'main'
+    needs: [build, frames]
+    if: always() && needs.build.result == 'success' && needs.frames.result != 'cancelled' && github.ref_name != 'main'
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
       - uses: actions/download-artifact@v4
-        with: {name: life-frames, path: /tmp/life-frames}
+        with: {pattern: 'life-frames-[0-9]*', merge-multiple: true, path: /tmp/life-frames}
       - name: Push the pictures
         env: {BRANCH: '${{ github.ref_name }}', TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
         run: |

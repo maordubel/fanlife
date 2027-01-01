@@ -50,9 +50,11 @@ export async function crest(name) {
 export async function kitPng(id, k, dir) {
   const f = path.join(CACHE, `kit2-${id}-${k.id}.png`), src = path.join(dir, k.id + '.svg')
   if (existsSync(f)) return f
-  if (!existsSync(src)) return null
+  let text = existsSync(src) ? readFileSync(src, 'utf8') : null
+  // on Vercel the function travels without the 120 MB of drawings and takes the one it needs from the site (rule vercel-free-tier)
+  if (!text && process.env.VERCEL) text = await fetch(`https://fanlife.dubelteam.com/club-kits/${id}/svg/${k.id}.svg`, {signal: AbortSignal.timeout(10_000)}).then(r => (r.ok ? r.text() : null)).catch(() => null)
+  if (!text) return null
   mkdirSync(CACHE, {recursive: true})
-  const text = readFileSync(src, 'utf8')
   let png
   if (text.includes('data-worn')) {
     const last = [...text.matchAll(/<image[^>]*?href="data:image\/(?:webp|png);base64,([^"]+)"/g)].pop()?.[1]

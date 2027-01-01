@@ -24,6 +24,7 @@
  */
 import {CITY_WORDS} from '../../city/city-words'
 import {cityOf, groundAt, inYears, CITY_TODAY} from '../../city'
+import {oakaYear} from '../../rivals/ground'
 import {moneyOf} from '../feel/era'
 import {CLUB_COLOUR} from './worker'
 
@@ -137,6 +138,10 @@ const coinsOf = (club: string, country: string | null | undefined, year: number 
   return COIN_NOUN[moneyOf(1, country, year).key] ?? 'coins'
 }
 
+/** the three Athens clubs' seasons at the Olympic Stadium (rivals/ground.ts): the electric railway's Irini station was opened for it in 1982
+ *  (docs/life/oaka-reference.md), and no end of it is known to have been theirs by name */
+const AT_OAKA: Pick<LocalVars, 'ground' | 'stadium' | 'walk' | 'transport'> = {ground: 'the ground', stadium: 'the Olympic Stadium', walk: 'the walk from Irini station', transport: 'the electric'}
+
 /** the local words for a club in the hero's year (`year` null: the record's today, money neutral) */
 export function localVars(club: string, o: {country?: string | null; year?: number | null} = {}): LocalVars {
   const year = o.year ?? null
@@ -152,6 +157,7 @@ export function localVars(club: string, o: {country?: string | null; year?: numb
   }
   const tables: [LocalKey, Readonly<Record<string, Valued>>][] = [['district', DISTRICT], ['walk', WALK], ['transport', TRANSPORT], ['derby', DERBY], ['bite', BITE]]
   for (const [k, t] of tables) { const row = t[club]; if (row) out[k] = pick(row.v, year, out[k]) }
+  if (oakaYear(club, year)) Object.assign(out, AT_OAKA)
   if (CLUB_COLOUR[club]) out.colour = CLUB_COLOUR[club]!
   out.coins = coinsOf(club, o.country, year)
   return out
@@ -161,7 +167,7 @@ export function localVars(club: string, o: {country?: string | null; year?: numb
  *  names one, the stand is not there that year, or the end is only an English phrase (`say`) */
 export function endStandKey(club: string, year: number | null = null): string | null {
   const p = cityOf(club), end = END[club]
-  if (!p || !end || end.say) return null
+  if (!p || !end || end.say || oakaYear(club, year)) return null
   const st = groundAt(p, year).stands.find(s => s.id === end.stand)
   return st && (!st.years || inYears(st.years, year ?? CITY_TODAY)) ? `city.stand.${st.id}` : null
 }

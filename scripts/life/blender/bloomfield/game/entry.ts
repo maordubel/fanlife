@@ -4,7 +4,7 @@ import {standPlan} from '@/lib/life/hood/places/stand'
 import {oldBowl} from '@/lib/life/rush-render/look/bloomfieldOld'
 import {leoforosBowl} from '@/lib/life/rush-render/look/leoforosBowl'
 import {rivalBowl} from '@/lib/life/rush-render/look/rivalBowl'
-import type {RivalId} from '@/lib/life/hood/rivals/ground'
+import {RIVALS, type RivalId} from '@/lib/life/hood/rivals/ground'
 import type {OldView} from '@/lib/life/hood/bloomfield/slots'
 
 type Cam = {pos: [number, number, number]; yaw: number; pitch: number; roll: number; f: number}
@@ -25,7 +25,7 @@ async function shoot(o: Ask) {
   gl.setSize(o.w, o.h); gl.info.autoReset = false; gl.info.reset(); gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05
   const scene = new T.Scene(); scene.background = new T.Color(o.night ? '#141a28' : '#c6ccd4'); scene.add(new T.HemisphereLight('#ffffff', '#8f8a80', o.night ? 1.2 : 2.1)); const sun = new T.DirectionalLight('#fff0de', 1.6); sun.position.set(-62, 66, 42); scene.add(sun)
   const kept: {dispose(): void}[] = [], keep = <X extends {dispose(): void}>(x: X) => { kept.push(x); return x }
-  const athens = !!o.ground, bowl = o.ground && o.ground !== 'leoforos' ? rivalBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: o.ground === 'goumas' ? ['#f2b705', '#111111'] : ['#c8102e', '#ffffff']}, o.ground) : athens ? leoforosBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: ['#00703c', '#ffffff']}) : oldBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: ['#c8102e', '#ffffff']})
+  const athens = !!o.ground, bowl = o.ground && o.ground !== 'leoforos' ? rivalBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: RIVALS[o.ground].colours}, o.ground) : athens ? leoforosBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: ['#00703c', '#ffffff']}) : oldBowl({scene, plan: standPlan(-60), lite: o.lite, night: o.night, keep, colours: ['#c8102e', '#ffffff']})
   for (let i = 0; !(bowl.show as (y: number, v: string) => boolean)(o.year, o.view); i++) { if (i > 200) throw new Error('the bowl did not load'); await new Promise(r => setTimeout(r, 100)) }
   bowl.day(o.crowd); await new Promise(r => setTimeout(r, 900)); (bowl.show as (y: number, v: string) => boolean)(o.year, o.view); bowl.update(1, 0)
   const ground = scene.getObjectByName(o.ground ?? 'old-bloomfield')!.children.find(c => (c as T.Group).isGroup)! as T.Group; { const turf = new T.Group(); if (athens) turf.rotation.y = Math.PI / 2; ground.add(turf); pitch(turf) }

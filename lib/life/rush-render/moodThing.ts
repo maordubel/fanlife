@@ -11,6 +11,9 @@ import {productProp} from '@/lib/life/products'
 import {paintedParts} from './human/print'
 import {loadProp} from './look/props'
 
+/** where a SUNNY's cap begins, over its foot (public/life/products/sunny-bottle.glb) */
+const CAP_FROM = 0.2145
+
 export type MoodGrip = (side: 'l' | 'r' | 'tr' | 'm', at: THREE.Vector3, axis: THREE.Vector3) => boolean
 export type MoodThing = {/** the models a mood cut needs: true once they are here (or are not to be had) */ ready(of: MoodNow['of']): boolean
   place(now: MoodNow | null, grip: MoodGrip, eye: THREE.Vector3, /** the hero's own hands */ his?: MoodGrip): void
@@ -18,7 +21,7 @@ export type MoodThing = {/** the models a mood cut needs: true once they are her
 /** the packet's own sizes (scripts/life/products/build.py → mavro): the one that stands out of the first row, and how the model sits on its pivot */
 const PACK = {x: 0.0074, z: 0.0201, top: 0.083, rest: 0.068, tall: 0.0765}
 /** the bottle's: where its cap begins, and its height */
-const CAP_FROM = 0.2145, LEAH_TOP = 0.1785
+const LEAH_TOP = 0.1785
 const CIG = 0.084
 
 export function createMood(o: {scene: THREE.Scene; keep: <T extends {dispose(): void}>(x: T) => T; /** a red and a blue nobody wears here go into the club's one ink (rule life-own-products 7) */ ink: string | null}): MoodThing {

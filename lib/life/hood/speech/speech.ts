@@ -28,6 +28,7 @@ export type Prop = 'ticket' | 'scarf' | 'radio' | 'coin' | 'ball'
 export type Act = 'nod' | 'silent' | 'give' | 'clap' | 'walk'
 
 export const SPEECH = {/** words in one bubble */ words: 8, /** and characters: two short lines at 390 px */ chars: 46, /** words of an answer */ answer: 6, /** a held finger */ fast: 3.2, holdMs: 260,
+  /** a thing goes from hand to hand, and a scarf is laid round a neck */ gives: 2600, lays: 3200,
   base: 420, /** a breath held at “…” inside a line: what comes after it lands late */ held: 420, perWord: 225, full: 170, min: 820, max: 2900, /** the next voice comes in at this part of the line it talks over */ over: 0.5, /** a line that is cut off */ cut: 0.72, /** the lips move for this part of the beat */ lips: 0.74, /** a group of words lands after the one before */ groupMs: 95, group: 3} as const
 
 const HARD = /\*([^*]+)\*/g
@@ -84,11 +85,13 @@ export const voiceOf = (who: string, s: string): Voice => who === 'n' ? 'aside' 
 export const beatsOf = (who: string, text: string): Beat[] => splitLine(unquote(text)).map(s => ({who, text: s, as: voiceOf(who, s)}))
 
 /** how long a beat stays before the next one comes, at speaking pace */
-export function paceMs(text: string, b: Pick<Beat, 'as' | 'cut' | 'still'>): number {
+export function paceMs(text: string, b: Pick<Beat, 'as' | 'cut' | 'still' | 'gesture' | 'prop'>): number {
   if (b.still) return b.still
   const n = wordsOf(text), ms = SPEECH.base + n * SPEECH.perWord + (/[.!?…]$/.test(plain(text)) ? SPEECH.full : 0)
   const v = b.as === 'whisper' || b.as === 'thought' ? ms * 1.12 : b.as === 'chant' ? Math.max(1500, ms) : ms
-  return Math.round(Math.max(SPEECH.min, Math.min(SPEECH.max, v)) * (b.cut ? SPEECH.cut : 1))
+  // what is done with the line is seen through before the next one: a thing handed over, a scarf laid round his neck
+  const act = b.gesture === 'give' && b.prop ? SPEECH.gives : b.gesture === 'scarfOn' ? SPEECH.lays : 0
+  return Math.max(act, Math.round(Math.max(SPEECH.min, Math.min(SPEECH.max, v)) * (b.cut ? SPEECH.cut : 1)))
 }
 /** when the next beat comes in, counted from this one's start */
 export const nextIn = (text: string, b: Beat, next: Beat | undefined): number => Math.round(paceMs(text, b) * (next?.over ? SPEECH.over : 1))

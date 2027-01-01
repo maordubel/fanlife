@@ -34,12 +34,17 @@ export function Walk({on, era, step, k = 1, still = false, dir, children}: {on: 
   )
 }
 /** the loading: the lights are how far it is, one line of somebody's life under them */
-export function Boot({w, k = 0, words = true}: {w: W; k?: number; /** his language is here: no line is shown in another one first */ words?: boolean}) {
-  const pc = Math.round(Math.max(0, Math.min(1, k)) * 100), lore = useLore()
+export function Boot({w, k = 0, words = true, stuck = false, onAgain, onLeave}: {w: W; k?: number; /** it takes far longer than it should: he is given a way out, and nothing of his save is touched */ stuck?: boolean; onAgain?: () => void; onLeave?: () => void; /** his language is here: no line is shown in another one first */ words?: boolean}) {
+  // (a hundred only when he can walk: it said 100 while the first picture was still being drawn, twenty seconds of it, 31.12.2026)
+  const pc = k >= 1 ? 100 : Math.min(99, Math.floor(Math.max(0, k) * 100)), lore = useLore()
   return (
     <div className={css.boot} role="status" aria-label={w('hood.boot')} data-life="hood-boot">
       <p key={words ? lore : 0} aria-live="off">{words && w(`hood.lore.${lore}`)}</p>
       <div className={css.bar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pc} aria-label={w('hood.boot')}><i style={{transform: `scaleX(${pc / 100})`}} /></div>
+      {stuck && <div className={css.bootOut} data-life="hood-boot-stuck">
+        <button type="button" className={'min-h-tap ' + css.link} onClick={onAgain} data-life="hood-boot-again">{w('hood.boot.retry')}</button>
+        <button type="button" className={'min-h-tap ' + css.link} onClick={onLeave} data-life="hood-boot-leave">{w('hood.boot.leave')}</button>
+      </div>}
     </div>
   )
 }

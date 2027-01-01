@@ -4,7 +4,6 @@ import {cronAuthorized} from '@/lib/master/request'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 /**
  * POST /api/book/retry — every 10 minutes from GitHub Actions (Bearer CRON_SECRET): paid book orders that have not reached
  * Lulu or Printify are tried again from their Stripe session. Answers 200 with the list; the workflow goes red when an

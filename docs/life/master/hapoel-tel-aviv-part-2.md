@@ -857,7 +857,8 @@
 
 - `story.child.their-first`: “Can we come again?” At the door, not before.”
 - `story.child.their-first.stayed`: “Is that it? Can we stay?”
-- `story.entry.bridge.their-first`: “Very small shoes by the door. On the wrong feet, and in a hurry.”
+- `story.entry.bridge.their-first`: “Very small shoes at your father’s door. On the wrong feet, and in a hurry.”
+- `story.m.their-first.seat`: “Sit. It’s still your chair.”
 
 ### Age 34 (2012) · The Pitch `pitch-with-them`
 
@@ -4650,6 +4651,7 @@
 - `story.entry.bridge.the-empty-seat`: “A walking stick in Dad’s hall. “Somebody forgot it,” he says. It is exactly his height.”
 - `story.gold.the-empty-seat.give-it`: “The man you gave Dad’s seat to waves from three rows down. He kept it.”
 - `story.gold.the-empty-seat.scarf-on-it`: “The scarf you laid on his seat is round your neck today, to show Ofir where we stand.”
+- `story.m.the-empty-seat.seat`: “Sit with me a minute. You won’t be late.”
 - `story.m.the-empty-seat.skip`: “Stay in and listen with him.”
 - `story.m.the-empty-seat.skipped`: “You stay in. Two chairs, one radio, his scarf on the hook.”
 - `story.mum.the-empty-seat`: “Mum, at the door, his coat still on its hook: “Go on. He’ll listen with me.””
@@ -11973,9 +11975,10 @@ Every remaining English line the story prints on this club, by family, with its 
 - `feel.cb.gate-friends`: “That season I went in at Gate 5, behind the drum. He says he heard me from Gate 7. He didn’t. He did.”
 - `feel.cb.half-ticket`: “Half a ticket in the Box. The other half is somewhere in that crowd.”
 - `feel.cb.heard-outside`: “The first time, I only got the roar, through the wall. She gets the real thing.”
+- `feel.cb.his-scarf`: “I was six. He said it looked better on me. Now it’s my turn to say it.”
 - `feel.cb.owes`: “I still owe at the kiosk. They haven’t forgotten. Neither have I.”
 - `feel.cb.radio-next-door`: “Last time it ran on next door’s batteries. Today I hear it for real.”
-- `feel.cb.saved-seat`: “Come here. I’ve saved you a seat.” Dad’s voice. Only this time it’s mine.”
+- `feel.cb.saved-seat`: “Dad’s words, from that table. Today they came out of my mouth.”
 - `feel.cb.secret-window`: “The window. Dad still doesn’t know. I think.”
 - `feel.cb.seen`: “Last time somebody saw me running. Not today.”
 - `feel.cb.song`: “I know the song now. Every word, even the rude ones.”
