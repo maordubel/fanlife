@@ -1682,28 +1682,6 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (probe) (window as unknown as {__hoodEnd?: unknown}).__hoodEnd = (id: string) => { const m = missionById(id); if (!m) return null; let on = true; seeEnd(m, () => {}, () => { on = false }); return on ? filmRef.current?.id ?? 'wait' : null }
     if (probe) (window as unknown as {__hoodFirst?: unknown}).__hoodFirst = (what: 'packet' | GuideId) => { if (what !== 'packet') { guideDue.current = [what]; return true } const c = cardFound(club.things, yearOf(club.born, playRef.current.state.age), []); if (c) playPacket(c, () => pasteRef.current(c)); return {card: c?.name ?? null, film: filmRef.current?.id ?? null} } }, [probe, playWon, seeEnd, playPacket, club, w])
   const playBridgeRef = useRef<(b: BridgeAsk) => void>(() => {})
-  // A RENDERED CLIP (clips.ts, rule life-rendered-clips): fetched on the day it can be due, played once in a life before the film of the gate. Not here in time: the game goes on without it
-  const [clip, setClip] = useState<{id: ClipId; src: string} | null>(null), clipRef = useRef<{id: ClipId; then: () => void} | null>(null), clipHere = useRef<{id: ClipId; src: string} | null>(null), clipOver = useRef(() => {})
-  const clipDue = shell.screen === 'boot' || shell.screen === 'title' ? null : gateClip({club: club.id, age: play.state.age, matchday: play.state.day === 6, still: reducedEff, flags: play.state.flags})
-  useEffect(() => {
-    if (!clipDue) return
-    const stop = new AbortController(), c = CLIPS[clipDue]
-    fetch(window.innerWidth < window.innerHeight ? c.tall : c.wide, {signal: stop.signal}).then(r => r.ok ? r.blob() : null).then(b => { if (b && !stop.signal.aborted) clipHere.current = {id: clipDue, src: URL.createObjectURL(b)} }).catch(() => { /* no clip today */ })
-    return () => { stop.abort(); const h = clipHere.current; if (h && !clipRef.current) { URL.revokeObjectURL(h.src); clipHere.current = null } }
-  }, [clipDue])
-  const clipFirst = (then: () => void) => {
-    const h = clipHere.current; if (!h || clipRef.current || shellRef.current.screen !== 'playing') { then(); return }
-    go({t: 'film'}); if ((shellRef.current.screen as string) !== 'film') { then(); return }
-    clipRef.current = {id: h.id, then}; filmFrom.current = performance.now(); setClip(h); setCap(null); cinemaRef.current?.hush(); soundRef.current?.duck(true)
-    const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [clipSeenFlag(h.id)]: true}}}); window.setTimeout(persist, 0)
-  }
-  const clipFirstRef = useRef(clipFirst); clipFirstRef.current = clipFirst
-  clipOver.current = () => {
-    const c = clipRef.current; if (!c) return
-    clipRef.current = null; filmFrom.current = performance.now(); soundRef.current?.duck(false); go({t: 'filmDone'}); c.then()
-    // (its last picture stays until the street under it is drawn: no bare frame between the two)
-    window.setTimeout(() => { setClip(null); const h = clipHere.current; if (h) { URL.revokeObjectURL(h.src); clipHere.current = null } }, 140)
-  }
   const turnStays = useRef<{world: FilmWorld; frame: FilmFrame; /** a thing he looks at while it is told (look-rows.ts): the picture goes on, slowly, under the words */ look?: {id: TurnFilmId; t: number}} | null>(null)
   /** beside his own chair at his father's table, looking at him: where the noon of the first day finds him (behind the man, "it died! today of all days!" was said by a back, 30.12.2026) */
   const byHisChair = (): {x: number; z: number; face: number} | null => { const run = runRef.current, seat = run?.level.hood?.people.find(q => q.id === 'dad')?.seat; if (!run || !seat) return null
@@ -1738,6 +1716,28 @@ export function HoodHost({club, build = null, entry: launchChoice, rehearsal, ow
     if (was && filmRef.current) filmFrom.current = performance.now()
   }, [go, setPlay, persist, clockAt])
   const endFilmRef = useRef(endFilm); endFilmRef.current = endFilm
+  // A RENDERED CLIP (clips.ts, rule life-rendered-clips): fetched on the day it can be due, played once in a life before the film of the gate. Not here in time: the game goes on without it
+  const [clip, setClip] = useState<{id: ClipId; src: string} | null>(null), clipRef = useRef<{id: ClipId; then: () => void} | null>(null), clipHere = useRef<{id: ClipId; src: string} | null>(null), clipOver = useRef(() => {})
+  const clipDue = shell.screen === 'boot' || shell.screen === 'title' ? null : gateClip({club: club.id, age: play.state.age, matchday: play.state.day === 6, still: reducedEff, flags: play.state.flags})
+  useEffect(() => {
+    if (!clipDue) return
+    const stop = new AbortController(), c = CLIPS[clipDue]
+    fetch(window.innerWidth < window.innerHeight ? c.tall : c.wide, {signal: stop.signal}).then(r => r.ok ? r.blob() : null).then(b => { if (b && !stop.signal.aborted) clipHere.current = {id: clipDue, src: URL.createObjectURL(b)} }).catch(() => { /* no clip today */ })
+    return () => { stop.abort(); const h = clipHere.current; if (h && !clipRef.current) { URL.revokeObjectURL(h.src); clipHere.current = null } }
+  }, [clipDue])
+  const clipFirst = (then: () => void) => {
+    const h = clipHere.current; if (!h || clipRef.current || shellRef.current.screen !== 'playing') { then(); return }
+    go({t: 'film'}); if ((shellRef.current.screen as string) !== 'film') { then(); return }
+    clipRef.current = {id: h.id, then}; filmFrom.current = performance.now(); setClip(h); setCap(null); cinemaRef.current?.hush(); soundRef.current?.duck(true)
+    const p = playRef.current; setPlay({...p, state: {...p.state, flags: {...p.state.flags, [clipSeenFlag(h.id)]: true}}}); window.setTimeout(persist, 0)
+  }
+  const clipFirstRef = useRef(clipFirst); clipFirstRef.current = clipFirst
+  clipOver.current = () => {
+    const c = clipRef.current; if (!c) return
+    clipRef.current = null; filmFrom.current = performance.now(); soundRef.current?.duck(false); go({t: 'filmDone'}); c.then()
+    // (its last picture stays until the street under it is drawn: no bare frame between the two)
+    window.setTimeout(() => { setClip(null); const h = clipHere.current; if (h) { URL.revokeObjectURL(h.src); clipHere.current = null } }, 140)
+  }
   /** his skip: one tap ends one film. A film opened by the end of another does not take the tap (or the held key) that ended the first */
   const filmFrom = useRef(-1e9), skipFilm = useCallback(() => { if (performance.now() - filmFrom.current < 500) return
     if (clipRef.current) { clipOver.current(); return }
