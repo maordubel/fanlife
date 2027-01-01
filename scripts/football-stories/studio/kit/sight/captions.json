@@ -14495,6 +14495,19 @@
 ],
 "id": "beat:job-93e3cb56-36f1-4d33-8a2d-80d7653ccf8b/worker-hapoel-tel-aviv-prop-sheet-hapoel-merch-col-faf6b859348fe686"
 },
+"c9dd4cc648d85e88": {
+"caption": "A wide-angle, fish-eye view of an empty stadium featuring a running or speedway track surrounding a football pitch.",
+"people": 0,
+"faces": false,
+"action": "empty stadium",
+"place": "stadium",
+"mood": "calm",
+"avoid": [
+"modern premier league stadium",
+"packed arena on matchday"
+],
+"id": "beat:commons-job-5b1e3894-8705-44e6-bdc9-2bb74c799329/12402724"
+},
 "ca174ae1969f4e33": {
 "caption": "A red shield graphic containing two prominent white vertical shapes.",
 "people": 0,
