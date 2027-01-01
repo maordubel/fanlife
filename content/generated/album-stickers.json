@@ -6931,7 +6931,7 @@
    "status": "silhouette",
    "portrait": "painted",
    "frame": null,
-   "qid": null,
+   "qid": "Q16901172",
    "source": null,
    "traits": {
     "skin": "#D7A57E",
@@ -6952,7 +6952,7 @@
    "status": "silhouette",
    "portrait": "painted",
    "frame": null,
-   "qid": null,
+   "qid": "Q5230318",
    "source": null,
    "traits": {
     "skin": "#D7A57E",
@@ -7012,22 +7012,22 @@
    "person_id": "pl_3cddd54cf6",
    "name": "Charlie Shaw",
    "code": "CEL–06",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
-   "qid": "Q5085503",
-   "source": {
-    "file": "Shaw, Charlie.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Shaw,_Charlie.jpg",
-    "author": "Skippo10",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2019-02-16",
-    "via": "commons"
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
    },
-   "traits": null,
    "file": "/album/stickers/celtic/6.webp",
-   "rev": "022884198e"
+   "rev": "5fa4dd2981"
   },
   "celtic:7": {
    "person_id": "pl_2f95c35e41",
@@ -7538,22 +7538,22 @@
    "person_id": "pl_68d832eff1",
    "name": "Bobby Murdoch",
    "code": "CEL–18",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
-   "qid": "Q888638",
-   "source": {
-    "file": "Perfumo_racing_1967.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Perfumo_racing_1967.jpg",
-    "author": "Archivo Histórico",
-    "license": "Public domain",
-    "licenseUrl": "",
-    "date": "1967-11-01",
-    "via": "commons"
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
+   "qid": null,
+   "source": null,
+   "traits": {
+    "skin": "#D7A57E",
+    "hair": "#3B2A20",
+    "hairName": "dark",
+    "length": "short",
+    "beard": false,
+    "moustache": false,
+    "measured": false
    },
-   "traits": null,
    "file": "/album/stickers/celtic/18.webp",
-   "rev": "32872de177"
+   "rev": "55fce49689"
   },
   "celtic:19": {
    "person_id": "pl_3e7be6a231",
@@ -8143,43 +8143,27 @@
    "person_id": "pl_f55949fc7b",
    "name": "Adoram Keisi",
    "code": "HPT–11",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q2911684",
-   "source": {
-    "file": "Adoram Keisi.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Adoram_Keisi.jpg",
-    "author": "NYC2TLV",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "date": "2006-12-30",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/11.webp",
-   "rev": "4846d6ea6a"
+   "rev": "8c171876f7"
   },
   "hapoel-petah-tikva:12": {
    "person_id": "pl_b4008496c2",
    "name": "Rafi Cohen",
    "code": "HPT–12",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q7282623",
-   "source": {
-    "file": "Rafi Cohen Sriker.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Rafi_Cohen_Sriker.jpg",
-    "author": "Itai Zoref",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-09-06 16:22:14",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/hapoel-petah-tikva/12.webp",
-   "rev": "283023246b"
+   "rev": "7bd6fa6eb3"
   },
   "hapoel-petah-tikva:13": {
    "person_id": "pl_17db4112eb",
@@ -10706,22 +10690,14 @@
    "person_id": "pl_b55955ea95",
    "name": "Adoram Keise",
    "code": "MHA–06",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": null,
-   "source": {
-    "file": "Adoram Keisi.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Adoram_Keisi.jpg",
-    "author": "NYC2TLV",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "date": "2006-12-30",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/6.webp",
-   "rev": "1bf2002ea8"
+   "rev": "8a82b9c9ff"
   },
   "maccabi-haifa:7": {
    "person_id": "pl_408cd698f6",
@@ -11380,22 +11356,14 @@
    "person_id": "pl_ba63c1c1de",
    "name": "Joshua Cohen",
    "code": "MHA–26",
-   "status": "photo",
-   "portrait": null,
-   "frame": "club",
+   "status": "silhouette",
+   "portrait": "painted",
+   "frame": null,
    "qid": "Q21067416",
-   "source": {
-    "file": "Rafi Cohen Sriker.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Rafi_Cohen_Sriker.jpg",
-    "author": "Itai Zoref",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2016-09-06 16:22:14",
-    "via": "commons"
-   },
+   "source": null,
    "traits": null,
    "file": "/album/stickers/maccabi-haifa/26.webp",
-   "rev": "0a0ef2ed14"
+   "rev": "cf6308fa8c"
   },
   "maccabi-haifa:27": {
    "person_id": "pl_9cf67de908",
