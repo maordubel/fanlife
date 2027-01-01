@@ -5297,6 +5297,20 @@
 ],
 "id": "beat:olympiacos-maccabi-2024/el-kaabi-volley"
 },
+"493c5dca0013657e": {
+"caption": "A close-up black and white portrait shows a football player looking forward with a slight smile.",
+"people": 2,
+"faces": true,
+"action": "smiling for portrait",
+"place": "stadium",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"full match action",
+"crowd shot"
+],
+"id": "beat:commons-job-515ce178-105c-4b61-a813-7f2c9794f002/59308021"
+},
 "49654d2205f5d167": {
 "caption": "A vintage-style season ticket book with decorative borders and blank fields is shown with loose tickets beside it.",
 "people": 0,
@@ -7311,6 +7325,20 @@
 ],
 "id": "lib:sky-dawn-pink-n"
 },
+"6546b38326b56fee": {
+"caption": "A monochrome squad team photo shows players standing and squatting with a football on the grass.",
+"people": 17,
+"faces": true,
+"action": "team posing",
+"place": "pitch",
+"era": "1960s",
+"mood": "calm",
+"avoid": [
+"match action",
+"single player focus"
+],
+"id": "beat:commons-job-515ce178-105c-4b61-a813-7f2c9794f002/160602247"
+},
 "654b44d9761846ee": {
 "caption": "Solid yellow background with text reading AEK App Icon in the center.",
 "people": 0,
@@ -7896,6 +7924,20 @@
 "afternoon game"
 ],
 "id": "beat:job-5365ebf5-a509-45b8-b460-38ae70a1f6a6/crowd-raising-scarves-in-stadium-ad5d1e4f-f4a925c1258188f4"
+},
+"6d962584eeff39b0": {
+"caption": "A monochrome photograph shows a football player sitting on the ground tying his bootlaces in a stadium.",
+"people": 3,
+"faces": true,
+"action": "tying bootlaces",
+"place": "stadium",
+"era": "1970s",
+"mood": "calm",
+"avoid": [
+"celebration",
+"refereeing"
+],
+"id": "beat:commons-job-515ce178-105c-4b61-a813-7f2c9794f002/59307909"
 },
 "6e17538f90688570": {
 "caption": "A blue and white sports logo featuring a profile of a Native American chief in a headdress.",
@@ -11119,6 +11161,21 @@
 "text": "FCL",
 "avoid": "match event: team logo graphic only",
 "id": "beat:job-4e8a30ef-da94-4800-88af-6895c5156986/fc-lugano-43bb7702c6f14bdf"
+},
+"9dd19238ea83a175": {
+"caption": "A colorized vintage trading card features a portrait of a footballer with text labels and Mexico 70 graphics.",
+"people": 1,
+"faces": true,
+"action": "posing for portrait",
+"place": "stadium",
+"era": "1970s",
+"mood": "calm",
+"text": "ROMANIA MEXICO 70 NICOLAE DOBRIN 1970",
+"avoid": [
+"modern card release",
+"action shot"
+],
+"id": "beat:commons-job-515ce178-105c-4b61-a813-7f2c9794f002/138062172"
 },
 "9de62d08f6097885": {
 "caption": "A player slides to stretch for the ball alongside an opponent in front of the open goal post.",
@@ -15027,6 +15084,20 @@
 "player interview"
 ],
 "id": "beat:job-75cea319-6c2c-451a-80f6-47fe135e3daa/1301388-2016-3497069ebe0d4388"
+},
+"d204a82d5be4accb": {
+"caption": "A sepia-toned portrait shows a smiling football player making a victory sign with his fingers.",
+"people": 2,
+"faces": true,
+"action": "making victory sign",
+"place": "stadium",
+"era": "1970s",
+"mood": "joy",
+"avoid": [
+"defeat",
+"sadness"
+],
+"id": "beat:commons-job-515ce178-105c-4b61-a813-7f2c9794f002/59307991"
 },
 "d208ea855b07c7a5": {
 "caption": "A portrait of a young male footballer with short dark hair looking directly at the camera.",
