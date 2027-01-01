@@ -1128,10 +1128,10 @@ const LIP_Q = new THREE.Quaternion()
 function cigarette(): THREE.BufferGeometry {
   return paintedParts([[new THREE.CylinderGeometry(0.0055, 0.0055, 0.062, 7).translate(0, 0.008, 0), '#f1efe9'], [new THREE.CylinderGeometry(0.0057, 0.0057, 0.026, 7).translate(0, -0.036, 0), '#c98a55'], [new THREE.SphereGeometry(0.0062, 7, 5).translate(0, 0.04, 0), '#ff6a2a']])
 }
-/** a bottle of SUNNY (lib/life/products.ts) in the fist: brown glass, its blue label, a pale cap; the neck toward +y */
+/** a bottle of SUNNY (lib/life/products.ts) in the fist: brown glass, its blue label, and no cap: he drinks from it (owner, 31.12.2026); the neck toward +y */
 function beerBottle(): THREE.BufferGeometry {
   const v = (x: number, y: number) => new THREE.Vector2(x, y)
-  return paintedParts([[new THREE.LatheGeometry([v(0, -0.09), v(0.029, -0.09), v(0.031, -0.083), v(0.031, 0.03), v(0.026, 0.055), v(0.0135, 0.085), v(0.0125, 0.135), v(0.014, 0.137), v(0.014, 0.143), v(0, 0.143)], 12), '#4a2612'], [new THREE.CylinderGeometry(0.0316, 0.0316, 0.066, 12, 1, true).translate(0, -0.03, 0), '#2f6fb0'], [new THREE.CylinderGeometry(0.0319, 0.0319, 0.02, 12, 1, true).translate(0, -0.026, 0), '#f4efe4']])
+  return paintedParts([[new THREE.LatheGeometry([v(0, -0.09), v(0.029, -0.09), v(0.031, -0.083), v(0.031, 0.03), v(0.026, 0.055), v(0.0135, 0.085), v(0.0125, 0.133), v(0.0138, 0.135), v(0.0138, 0.139), v(0.0095, 0.139), v(0.0088, 0.122), v(0, 0.122)], 12), '#4a2612'], [new THREE.CylinderGeometry(0.0316, 0.0316, 0.066, 12, 1, true).translate(0, -0.03, 0), '#2f6fb0'], [new THREE.CylinderGeometry(0.0319, 0.0319, 0.02, 12, 1, true).translate(0, -0.026, 0), '#f4efe4']])
 }
 /** a soft round of breath */
 function puff(): THREE.CanvasTexture {
@@ -1345,7 +1345,9 @@ function poseHuman(h: Human, st: Pose, t: number, dt: number, classicPose: (f: T
   // his own way of standing (hood/streetWear.ts): only while nothing else has his body — no gesture, no line, no hand
   // somewhere, not seated, not riding, not kneeling — and only as much as he is standing still
   const talking = !!st.talk || (st.speak ?? 0) > 0.2
-  const idleK: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? st.idle ?? (st.empty ? emptyHands(h.bare ?? '', h.o.idle!) : h.bare && !(h.drum && h.o.idle === 'drum') ? emptyHands(h.bare, h.o.idle!) : h.o.idle!) : undefined
+  const idle0: IdleKind | undefined = (st.idle ?? h.o.idle) && !st.busy && !gest && !cheer && !st.wave && !st.carry && !st.ticket && !sit && !kneel && !st.reach && !st.reachL && !st.cycle && !talking ? st.idle ?? (st.empty ? emptyHands(h.bare ?? '', h.o.idle!) : h.bare && !(h.drum && h.o.idle === 'drum') ? emptyHands(h.bare, h.o.idle!) : h.o.idle!) : undefined
+  // (his ball is on the ground by him: he bounced a second one over it, 31.12.2026)
+  const idleK: IdleKind | undefined = idle0 === 'bounce' && h.root.userData.hasBall ? 'weight' : idle0
   const pace = h.o.pace ?? 1, phase0 = h.o.phase ?? (S.seed % 1)
   const tb = t * pace
   // what the arms say (the chest, arms, neck and head), over whatever the legs are doing

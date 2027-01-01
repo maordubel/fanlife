@@ -1,4 +1,4 @@
-"""LIFE_GROUND=<goumas|karaiskakis> python3 boards.py: lib/life/hood/<ground>/boards.json, the places that carried advertising
+"""LIFE_GROUND=<goumas|karaiskakis|oaka> python3 boards.py: lib/life/hood/<ground>/boards.json, the places that carried advertising
 there and what of ours hangs on each. Goumas: the panels of the Skepasti's parapet and the boards at the grass. Karaiskakis:
 the boards at the grass, the second row on the wall before the seats, the two screens."""
 import json, os, pathlib, sys
@@ -37,6 +37,15 @@ def karaiskakis(era):
     return out
 
 
+def oaka(era):
+    """between the grass and the track, where they stood on match days, and the two screens in the open corners"""
+    out = side(NEW if era == 'seats' else OLD, 56.6, 37.4, .08, 1.0, 5.9, 'where they stand on match days')
+    for (sx, sz), ad in (((-1, 1), 'roof-fan'), ((1, -1), 'roof-manager')):
+        s = .5 ** .5; c = np.array((sx * (42 + 84 * s), 17.4, sz * 84 * s)); o = g.norm(np.array((-sx, -.1, -sz), float)); u = g.norm(np.cross(g.UP, o)); v = np.cross(o, u); c = c + o * .53; q = [c - u * 8.2 - v * 4.1, c + u * 8.2 - v * 4.1, c + u * 8.2 + v * 4.1, c - u * 8.2 + v * 4.1]
+        out.append({'ad': ad, 'p': [[round(float(k), 3) for k in p] for p in q], 'zone': 'screens', 'ref': 'the open corners'})
+    return out
+
+
 if __name__ == '__main__':
-    out = {e: globals()[g.GROUND](e) for e in (('seats', 'terrace') if g.GROUND == 'goumas' else ('seats',))}
+    out = {e: globals()[g.GROUND](e) for e in (('seats', 'terrace') if g.GROUND != 'karaiskakis' else ('seats',))}
     (g.ROOT / f'lib/life/hood/{g.GROUND}/boards.json').write_text(f'{{\n "note": "written by scripts/life/blender/rivals/boards.py; corners in real metres (x along the pitch, y up, z across): bottom left, bottom right, top right, top left as read from the grass",\n' + ',\n'.join(f' "{k}": [\n  ' + ',\n  '.join(json.dumps(b) for b in v) + '\n ]' for k, v in out.items()) + '\n}\n'); print(g.GROUND, {k: len(v) for k, v in out.items()})

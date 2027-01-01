@@ -119,7 +119,7 @@ export function terraceSeason(c: StandCtx) {
   const fg=texture.getContext('2d')!
   fg.fillStyle=red;fg.fillRect(0,0,512,320);fg.fillStyle=ivory
   fg.fillRect(0,47,512,23);fg.fillRect(0,250,512,23)
-  fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
+  fg.textAlign='center';fg.font=headFont(142);fg.fillText(skin.initials || (c.pilotClub==='panathinaikos'?'ΠΑΟ':c.pilotClub==='aek-athens'?'ΑΕΚ':c.pilotClub==='olympiacos'?'ΟΣΦΠ':c.pilotClub==='hapoel-tel-aviv'?'HTA':'LIFE'),256,209,452)
   const cloth=still(keep(new T.CanvasTexture(texture)));cloth.colorSpace=T.SRGBColorSpace
   const flagMat=keep(new T.MeshStandardMaterial({map:cloth,side:T.DoubleSide,roughness:.9,emissive:red,emissiveIntensity:.07}))
   const textiles=[flagMat]
@@ -407,7 +407,7 @@ export function terraceSeason(c: StandCtx) {
   // old Bloomfield and Leoforos, measured and modelled (look/bloomfieldOld.ts, look/leoforosBowl.ts): once its bowl is up, nothing of the ground is drawn here
   // but the people, the grass and the way in; until then, and if it never arrives, the ground drawn in code stands
   const home=!READY.stand?null:c.pilotClub==='hapoel-tel-aviv'?oldBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):c.pilotClub==='panathinaikos'?leoforosBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]}):rivalGround(c.pilotClub)?rivalBowl({scene,plan:p,lite,night:c.night,keep,colours:[red,ivory]},rivalGround(c.pilotClub)!):null
-  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt):home
+  const old=home&&c.awayAt?groundTonight(home,{scene,plan:p,lite,night:c.night,keep},c.awayAt,c.pilotClub):home
   let real=false
   const athens=c.pilotClub==='panathinaikos'
   const made=READY.stand&&!!venueSigns(c.pilotClub).club

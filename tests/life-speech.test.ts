@@ -34,7 +34,7 @@ describe('LIFE · speech: a line is said, not read (rule life-speech)', () => {
   it('every beat has its words in English, Hebrew and Greek with the same names in them, and no words are left over', () => {
     // (an act with nothing said over it, `still`, has no words: handover.ts)
     // (and a line said over a picture alone, table-turns.ts, is said by the film)
-    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...TURN_SHOTS['turn-pair'].shots.map(q => q.caption!), ...Object.values(ANSWERS).map(a => a.key)])
+    const used = new Set([...beats.filter(b => !b.still).map(b => b.key!), ...(['turn-pair', 'turn-three', 'turn-give'] as const).flatMap(id => TURN_SHOTS[id].shots.map(q => q.caption!)), ...Object.values(ANSWERS).map(a => a.key)])
     expect([...used].filter(k => !(k in SPEECH_WORDS))).toEqual([]); expect(Object.keys(SPEECH_WORDS).filter(k => !used.has(k))).toEqual([])
     for (const k of Object.keys(SPEECH_WORDS)) for (const [l, t] of Object.entries(LANGS)) { expect(t[k], `${l} ${k}`).toBeTruthy(); expect(marks(t[k]!), `${l} ${k}`).toBe(marks(SPEECH_WORDS[k]!)); expect((t[k]!.match(/\*/g) ?? []).length % 2, `${l} ${k}`).toBe(0) }
   })

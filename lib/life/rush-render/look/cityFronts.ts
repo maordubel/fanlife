@@ -87,7 +87,7 @@ export const storeysOf = (h: number): number => Math.max(1, Math.round(h / STORE
 export const fitsKit = (w: {L: number; h: number}): boolean => w.L >= 0.3 && w.h >= 3
 
 /** a front composed by hand, for the places the story looks at: its columns, its ground floor, its colours */
-export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number}
+export type Composed = {plan?: string; ground?: readonly string[]; wall?: string; paint?: string; wear?: number; /** no cooling unit on it: it would hang before a sign */ bare?: true}
 
 /** a workshop's wall (the garages and stores round old Bloomfield): iron shutters and gates to the street; at the back
  *  small windows, bars, a shutter and the bare wall between them, its upper floors a row of wide windows; grey and tired plaster */
@@ -128,7 +128,7 @@ export function frontPieces(w: FrontWall, given: {town: FrontTown; year: number;
     return out
   }
   const plan = o.plan?.length === n ? o.plan : planOf(manner, n, w.id), split = Math.max(0, Math.min(0.55, (o.year - 1986) / 26))
-  const wins = ['t_open', 't_half', 't_open', 't_shut'], unit = (b: number, y: number, s: number) => { if (has(s, split)) put('d_ac', b, y, {dx: 1.12, free: true}) }
+  const wins = ['t_open', 't_half', 't_open', 't_shut'], unit = (b: number, y: number, s: number) => { if (!o.bare && has(s, split)) put('d_ac', b, y, {dx: 1.12, free: true}) }
   /** what lives on a balcony: washing, plants, a rug over the wall. `depth` its rail, `wide` its half width, `iron` a rail or a plaster wall */
   const life = (b: number, y: number, depth: number, wide: number, iron: boolean, s: number) => {
     const r = dice(w.id, s)

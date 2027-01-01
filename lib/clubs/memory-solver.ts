@@ -115,36 +115,68 @@ type Found={deck:Cand[]|null;nodes:number;budgetHit:boolean}
  * still ahead — so a pool that cannot satisfy the caps is refused at the root instead of searched.
  */
 export function searchBoard(ordered:readonly Cand[],size:number,cap:number,minRec:number,budget=SEARCH_BUDGET):Found{
- const n=ordered.length,faces=ordered.map(c=>[normFace(c.a),normFace(c.b)] as const)
- const types=[...MEMORY_PAIR_TYPES],sufType=new Map<MemoryPairType,number[]>(),sufRec=new Array<number>(n+1).fill(0)
- for(const t of types)sufType.set(t,new Array<number>(n+1).fill(0))
- for(let i=n-1;i>=0;i-=1){
-  sufRec[i]=sufRec[i+1]!+(ordered[i]!.value>=2?1:0)
-  for(const t of types)sufType.get(t)![i]=sufType.get(t)![i+1]!+(ordered[i]!.type===t?1:0)
+ const r=search(lapOf(ordered),size,cap,minRec,budget)
+ return {deck:r.picked?r.picked.map(i=>ordered[i]!):null,nodes:r.nodes,budgetHit:r.budgetHit}
+}
+
+/**
+ * The pool of one lap as numbers (31.12.2026). A lap of a 4,105-pair club is 684 boards, and every board used to read the whole
+ * rest of the pool again: 4.4 s for the start card at home and 17 s on the server, on every visit. Faces and types are numbered
+ * once, the counts of the pool are kept and only the pairs a search really reaches are counted. The walk itself — its order,
+ * its bounds, its budget — is unchanged, so every board of every seed is the one it was (tests/memory-solver-speed.test.ts).
+ */
+type Lap={order:Int32Array;n:number;fa:Int32Array;fb:Int32Array;type:Uint8Array;rec:Uint8Array;total:Int32Array;recTotal:number}
+const TYPES=[...MEMORY_PAIR_TYPES]
+function lapOf(pool:readonly Cand[]):Lap{
+ const n=pool.length,ids=new Map<string,number>(),id=(f:string)=>{const k=normFace(f);let v=ids.get(k);if(v===undefined){v=ids.size;ids.set(k,v)}return v}
+ const lap:Lap={order:new Int32Array(n),n,fa:new Int32Array(n),fb:new Int32Array(n),type:new Uint8Array(n),rec:new Uint8Array(n),total:new Int32Array(TYPES.length),recTotal:0}
+ for(let i=0;i<n;i+=1){
+  const c=pool[i]!,t=TYPES.indexOf(c.type)
+  lap.order[i]=i;lap.fa[i]=id(c.a);lap.fb[i]=id(c.b);lap.type[i]=t;lap.rec[i]=c.value>=2?1:0
+  lap.total[t]!+=1;lap.recTotal+=lap.rec[i]!
  }
- const used=new Map<MemoryPairType,number>(),seen=new Set<string>(),picked:number[]=[]
+ return lap
+}
+/** takes the found pairs out of the lap; the rest keeps its order */
+function drop(lap:Lap,picked:readonly number[]):void{
+ const out=new Set(picked);let w=0
+ for(let r=0;r<lap.n;r+=1){
+  const i=lap.order[r]!
+  if(out.has(i)){lap.total[lap.type[i]!]!-=1;lap.recTotal-=lap.rec[i]!;continue}
+  lap.order[w]=i;w+=1
+ }
+ lap.n=w
+}
+/** the search over what is left of a lap; answers with positions in the pool the lap was made of */
+function search(lap:Lap,size:number,cap:number,minRec:number,budget=SEARCH_BUDGET):{picked:number[]|null;nodes:number;budgetHit:boolean}{
+ const {order,n,fa,fb,type,rec,total}=lap,k=TYPES.length
+ // how many of each type stand before position `at`, counted only as far as the walk has come: ahead = total - before
+ const before:number[][]=[new Array<number>(k).fill(0)],recBefore:number[]=[0]
+ const count=(at:number)=>{while(before.length<=at){const j=before.length-1,i=order[j]!,row=before[j]!.slice();row[type[i]!]!+=1;before.push(row);recBefore.push(recBefore[j]!+rec[i]!)}}
+ const used=new Array<number>(k).fill(0),seen=new Set<number>(),picked:number[]=[]
  let nodes=0,budgetHit=false
- const room=(at:number)=>{let r=0;for(const t of types)r+=Math.min(cap-(used.get(t)??0),sufType.get(t)![at]!);return r}
+ const room=(at:number)=>{const row=before[at]!;let r=0;for(let t=0;t<k;t+=1)r+=Math.min(cap-used[t]!,total[t]!-row[t]!);return r}
  const go=(at:number,recog:number):boolean=>{
   if(picked.length===size)return recog>=minRec
   if(budgetHit)return false
   if(n-at<size-picked.length)return false
+  count(at)
   if(picked.length+room(at)<size)return false
-  if(recog+sufRec[at]!<minRec)return false
-  for(let i=at;i<n;i+=1){
+  if(recog+lap.recTotal-recBefore[at]!<minRec)return false
+  for(let p=at;p<n;p+=1){
    nodes+=1
    if(nodes>budget){budgetHit=true;return false}
-   const c=ordered[i]!,[fa,fb]=faces[i]!
-   if(seen.has(fa)||seen.has(fb)||(used.get(c.type)??0)>=cap)continue
-   seen.add(fa);seen.add(fb);used.set(c.type,(used.get(c.type)??0)+1);picked.push(i)
-   if(go(i+1,recog+(c.value>=2?1:0)))return true
-   picked.pop();used.set(c.type,used.get(c.type)!-1);seen.delete(fa);seen.delete(fb)
+   const i=order[p]!,a=fa[i]!,b=fb[i]!,t=type[i]!
+   if(seen.has(a)||seen.has(b)||used[t]!>=cap)continue
+   seen.add(a);seen.add(b);used[t]!+=1;picked.push(i)
+   if(go(p+1,recog+rec[i]!))return true
+   picked.pop();used[t]!-=1;seen.delete(a);seen.delete(b)
    if(budgetHit)return false
   }
   return false
  }
  const ok=go(0,0)
- return {deck:ok?picked.map(i=>ordered[i]!):null,nodes,budgetHit}
+ return {picked:ok?picked:null,nodes,budgetHit}
 }
 
 /** the pool in the order a seed gives it: shuffled, then cut into decade blocks spread across kinds (`themedOrder`) */
@@ -153,7 +185,8 @@ export function orderPool(pool:readonly Cand[],seed:number,size:number):Cand[]{
 }
 
 export type Boards={boards:Board[];budgetHit:boolean}
-const CACHE=new Map<string,Boards>()
+// a club's start card asks for every theme in three sizes: about 60 laps. With room for 32 a club never found its own again (31.12.2026).
+const CACHE=new Map<string,Boards>(),CACHE_MAX=256
 /**
  * Every board one lap of this seed yields, disjoint from each other. Board k prefers a balanced set (≤ cap of a type);
  * only when none exists in what is left does it accept a narrow one, and says so. The lap ends when no valid board is
@@ -162,20 +195,20 @@ const CACHE=new Map<string,Boards>()
 export function boardsOf(pool:readonly Cand[],size:MemSize,seed:number,key?:string):Boards{
  const ck=key?`${key}|${size}|${seed}`:null
  if(ck){const hit=CACHE.get(ck);if(hit)return hit}
- let rest=orderPool(pool,seed,size),budgetHit=false
+ const rest=orderPool(pool,seed,size),lap=lapOf(rest)
+ let budgetHit=false
  const boards:Board[]=[],minRec=minRecognisable(size)
- while(rest.length>=size){
-  let found=searchBoard(rest,size,typeCap(size),minRec),narrow=false
+ while(lap.n>=size){
+  let found=search(lap,size,typeCap(size),minRec),narrow=false
   budgetHit||=found.budgetHit
-  if(!found.deck){found=searchBoard(rest,size,size,minRec);narrow=true;budgetHit||=found.budgetHit}
-  if(!found.deck)break
-  const report=deckReport(found.deck,size)
-  boards.push({pairs:found.deck,narrow:narrow||report.narrow,label:report.label})
-  const taken=new Set(found.deck.map(c=>c.pair))
-  rest=rest.filter(c=>!taken.has(c.pair))
+  if(!found.picked){found=search(lap,size,size,minRec);narrow=true;budgetHit||=found.budgetHit}
+  if(!found.picked)break
+  const pairs=found.picked.map(i=>rest[i]!),report=deckReport(pairs,size)
+  boards.push({pairs,narrow:narrow||report.narrow,label:report.label})
+  drop(lap,found.picked)
  }
  const out={boards,budgetHit}
- if(ck){if(CACHE.size>=32)CACHE.delete(CACHE.keys().next().value as string);CACHE.set(ck,out)}
+ if(ck){if(CACHE.size>=CACHE_MAX)CACHE.delete(CACHE.keys().next().value as string);CACHE.set(ck,out)}
  return out
 }
 

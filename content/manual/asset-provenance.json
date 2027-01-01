@@ -2869,6 +2869,24 @@
       ]
     },
     {
+      "key": "life-oaka",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/oaka",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "sourceTitle": "FanLife LIFE • Athens Olympic Stadium, 1982 and 2004. Original Blender geometry from scripts/life/blender/rivals/oaka.py. Measurements from © OpenStreetMap contributors (ODbL) and Pollalis (2006). See docs/life/oaka-reference.md.",
+      "treatment": [
+        "bake",
+        "meshopt"
+      ],
+      "confidence": 2,
+      "noteHe": "האצטדיון האולימפי באתונה בשתי תקופות. נבנה בבלנדר לפי מדידות ממקורות המתועדים במאגר ונתוני OpenStreetMap ברישיון ODbL.",
+      "match": [
+        "*.glb",
+        "manifest.json"
+      ]
+    },
+    {
       "key": "life-bloomfield-old",
       "kind": "backdrop",
       "origin": "procedural",
@@ -4338,6 +4356,23 @@
       ],
       "confidence": 2,
       "noteHe": "חפצים, דמויות והדפסים מספריית האמנות של מאור, מופחתים לאפור עיתון; הצבע הוא מסכה שמתמלאת בצבע המועדון."
+    },
+    {
+      "key": "life-real-signs",
+      "kind": "backdrop",
+      "origin": "procedural",
+      "folder": "public/life/city",
+      "match": [
+        "signs/signs.webp",
+        "signs/signs-m.webp"
+      ],
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_15600_Abulafia_Bakery_in_Jaffa.JPG",
+      "sourceTitle": "Drawn by scripts/life/signs/paint.py in the house's own faces, after photographs on Wikimedia Commons and the firms' own marks, looked at and not copied (the source of each sign: lib/life/hood/district/realSigns.ts)",
+      "treatment": [
+        "encode-webp"
+      ],
+      "confidence": 2,
+      "noteHe": "שלטים אמיתיים של תל אביב ויפו, מצוירים מחדש אצלנו באישור הבעלים (31.12.2026); אף תצלום אינו בתמונה."
     },
     {
       "key": "life-hartov",

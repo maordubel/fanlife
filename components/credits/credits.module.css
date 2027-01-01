@@ -83,3 +83,4 @@ a.rowTitle, .rowTitle a { color: var(--mag-ink); text-decoration: underline; tex
   .chip, .btn { transition: none; }
 }
 .foldWrap { padding: 14px; }
+.drawer { padding-block: 4px 14px; padding-inline: 14px; }

@@ -29,7 +29,7 @@ export const FIRST: Readonly<Record<string, readonly Beat[]>> = {
 
   /* the first noise (S1E1), the middle of his first day: the radio is dead, and Dad does not go without his scarf */
   'story.m.first-noise.offer': [b('dad', 'noise.1', {as: 'shout', mood: 'worried', gesture: 'shrug', prop: 'radio'}), b('hero', 'noise.2', {}), b('dad', 'noise.3', {mood: 'worried', gesture: 'nod'}), b('hero', 'noise.4', {as: 'whisper', shot: 'close'}), b('dad', 'noise.5', {mood: 'neutral', gesture: 'point', shot: 'two'}), b('dad', 'noise.6', {mood: 'warm', gesture: 'shoulder'})],
-  'story.s.first-noise.mate': [b('mate', 'noise.mate.1', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('hero', 'noise.mate.2', {}), b('mate', 'noise.mate.3', {mood: 'smile', gesture: 'give', prop: 'scarf'}), b('mate', 'noise.mate.4', {mood: 'proud', gesture: 'scarfOn'})],
+  'story.s.first-noise.mate': [b('mate', 'noise.mate.1', {as: 'shout', mood: 'proud', gesture: 'cheer'}), b('hero', 'noise.mate.2', {}), b('mate', 'noise.mate.3', {mood: 'smile', gesture: 'give', prop: 'scarf'}), b('mate', 'noise.mate.4', {mood: 'proud', gesture: 'scarfOn', shot: 'close'})],
   // the hook: something in the kiosk's window is his size
   'story.s.first-noise.kiosk': [b('kiosk', 'noise.kiosk.1', {mood: 'neutral', gesture: 'nod'}), b('kiosk', 'noise.kiosk.2', {as: 'whisper', mood: 'warm'}), b('hero', 'noise.kiosk.3', {shot: 'close'}), b('kiosk', 'noise.kiosk.4', {mood: 'laugh', gesture: 'wave', shot: 'two'})],
   'story.s.first-noise.neighbour': [b('neighbour', 'noise.next.1', {mood: 'proud', gesture: 'nod'}), b('hero', 'noise.next.2', {}), b('neighbour', 'noise.next.3', {mood: 'smile', gesture: 'open'}), b('neighbour', 'noise.next.4', {mood: 'laugh', gesture: 'cheer'})],

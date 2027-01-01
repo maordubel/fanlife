@@ -25,6 +25,7 @@ import {wallArt} from './look/wallArt'
 import {surfaceMaterial} from './look/surfaces'
 import {oldBloomfield} from '../hood/bloomfield/era'
 import {leoforosEra} from '../hood/leoforos/era'
+import {filmOutline, rivalOutside} from './look/rivalOutside'
 import {leoforosOutsideShows} from './look/leoforosOutside'
 
 type V3 = [number, number, number]
@@ -190,6 +191,10 @@ export function createBirth(o: {facts: BirthFacts; lite?: boolean; shadows?: boo
   const theirs = async () => {
     const m = shell ? await loadOldBloomfield(shell.part, {lite, night: false, keep}).catch(() => null) : null; if (gone) return
     if (m) { const era = f.club === 'panathinaikos' ? leoforosEra(f.born) : null, old = f.club === 'panathinaikos' ? null : oldBloomfield(f.born); for (const [name, x] of m.nodes) { if (name.startsWith('rail-')) continue; if (old ? !outsideShows(name, old, lite) : era ? !leoforosOutsideShows(name, era) : false) continue; x.castShadow = x.receiveShadow = true; outside.add(x) }; return }
+    // AEK's and Olympiacos' own ground from the street, as it stood that year (look/rivalOutside.ts), its long side to the queue
+    const at = f.club === 'aek-athens' ? 'nea-filadelfeia' as const : f.club === 'olympiacos' ? 'piraeus' as const : null
+    if (at) { const r = rivalOutside(at, f.born, filmOutline(50.2), 0, h => banned(h) ? '#8a8f99' : h), g = keep(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.Float32BufferAttribute(r.pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(r.col, 3)); g.setIndex(r.idx); g.computeVertexNormals()
+      mesh(outside, g, keep(new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.92, side: THREE.DoubleSide})), [0, 0, 0]); for (const q of r.masts) mesh(outside, box(0.7, q.h, 0.7), CON, [q.x, q.h / 2, q.z]); return }
     // a club whose ground is not modelled yet: a bowl on raked piers, its gates in the club's colour
     for (let i = 0; i < 15; i++) { const z = -42 + i * 6; const s = new THREE.Shape([[0, 0], [1.5, 0], [0.4, 6.4], [3.4, 9.4], [2.4, 9.9], [-1.4, 7.2]].map(p => new THREE.Vector2(p[0], p[1]))); mesh(outside, new THREE.ExtrudeGeometry(s, {depth: 0.9, bevelEnabled: false}), CON, [46.5, 0, z]); if (i % 2) mesh(outside, box(0.12, 2.8, 2.6), RAIL, [44.7, 1.4, z + 3]) }
     mesh(outside, box(0.5, 7, 90), CON, [44.4, 3.5, 0]); const deck = mesh(outside, box(8.4, 0.5, 90), CON, [47.4, 8.6, 0]); deck.rotation.z = 0.62; mesh(outside, box(0.35, 1.5, 90), CON, [50.7, 11.4, 0])

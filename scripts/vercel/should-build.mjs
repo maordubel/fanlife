@@ -59,6 +59,18 @@ export function decide(files) {
   return { build: false, why: `all ${files.length} changed file(s) are docs, tests, build-time scripts or sources` }
 }
 
+/** Each deployment stores about 1 GB, takes a build and empties the CDN's kept pages, so the site goes up once in six hours at most
+ * (rule vercel-free-tier). A commit whose message says [deploy] goes up at once; a site that does not answer is always built. */
+export const REST_H = 6
+export function rests(version, message, now = Date.now()) {
+  if (/\[deploy\]/i.test(message)) return false
+  const age = now - Date.parse(version?.builtAt ?? '')
+  return age >= 0 && age < REST_H * 3600_000
+}
+async function live() {
+  try { return await (await fetch('https://fanlife.dubelteam.com/api/version', { signal: AbortSignal.timeout(15_000) })).json() } catch { return null }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   let verdict
   try {
@@ -66,6 +78,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } catch (error) {
     verdict = { build: true, why: `git could not answer (${String(error).split('\n')[0]}) — building` }
   }
+  if (verdict.build && rests(await live(), process.env.VERCEL_GIT_COMMIT_MESSAGE ?? '')) verdict = { build: false, why: `the live site is younger than ${REST_H} hours; the next merge after that takes this one up` }
   console.log(`should-build: ${verdict.build ? 'BUILD' : 'SKIP'} — ${verdict.why}`)
   process.exit(verdict.build ? 1 : 0)
 }

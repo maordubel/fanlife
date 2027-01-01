@@ -3,7 +3,6 @@ import {original,pictureById} from '@/lib/shop/library'
 import {pickColours,regionFor,styleFor,type ArtStyle} from '@/lib/shop/printful/plan'
 import {PF_FILE} from '@/lib/shop/printful/types'
 export const runtime='nodejs'
-export const maxDuration=60
 /**
  * A PRINT FILE FOR PRINTFUL, drawn on request: the picture's piece for one print area (lib/shop/printful/plan → regionFor),
  * filled to the area's exact pixels. Only library pictures and the shop's own stored designs, only sane sizes.

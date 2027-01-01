@@ -1,3 +1,4 @@
+import {heroRow} from '../lib/life/rush-render/human/heroLook'
 import {readFileSync} from 'node:fs'
 import * as THREE from 'three'
 import {describe, expect, it, vi} from 'vitest'
@@ -135,5 +136,24 @@ describe('LIFE · a report says who was slow', () => {
     const s = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
     expect(s.match(/upWhole\.add\(/g)).toHaveLength(1); expect(s).toMatch(/const allUp = [^\n]*upWhole\.add\(x\)[^\n]*addEventListener\('dispose', leftCard\)/)
     expect(s).toMatch(/for \(const t of wearers\.keys\(\)\) t\.removeEventListener\('dispose', leftCard\)/)
+  })
+})
+
+describe('LIFE · a weak computer opens on what he is about to see (31.12.2026)', () => {
+  const src = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
+  it('his own body is chosen in one place, by his age and the year of the street', () => {
+    const row = (id: string, age: number, decade: string) => ({id, asset: 'look-' + id, family: 'canon', club: null, role: 'hero', age, decade}) as unknown as Parameters<typeof heroRow>[0][number]
+    const rows = [row('hta-pogi-6', 6, '80s'), row('hta-pogi-12', 12, '90s'), row('hta-pogi-adult', 30, '20s')], o = {club: 'x', year: 1986}
+    expect(heroRow(rows, {...o, age: 8})?.id).toBe('hta-pogi-6'); expect(heroRow(rows, {...o, age: 26})?.id).toBe('hta-pogi-adult'); expect(heroRow([], {...o, age: 8})).toBeNull()
+    expect(src).toMatch(/troupe\.wear\(hero, heroRow\(lookRows/)
+  })
+  it('its programs come before the pictures, and the pictures are those of what has one', () => {
+    const i = src.indexOf('const firstOnly = small'), own = src.indexOf('!gate.waits(m)) texOf(m, own)', i), up = src.indexOf('upload(uniq[i]!)', i)
+    expect(i).toBeGreaterThan(0); expect(own).toBeGreaterThan(src.indexOf('await firstPrograms', i)); expect(up).toBeGreaterThan(own)
+  })
+  it('a card that was taken teaches it to hold less, as it teaches a phone', () => { expect(src).toMatch(/\(picCap \|\| small\) && !document\.hidden\) \{ const r = noteFall/); expect(src).toMatch(/phone \|\| small \? readRoom/) })
+  it('a hundred is said only when he can walk, and a loading that stands has a way out', () => {
+    const w = readFileSync('components/clubs/life/hood/Walk.tsx', 'utf8'), h = readFileSync('components/clubs/life/hood/HoodHost.tsx', 'utf8')
+    expect(w).toMatch(/k >= 1 \? 100 : Math\.min\(99/); expect(w).toMatch(/hood-boot-again/); expect(w).toMatch(/hood-boot-leave/); expect(h).toMatch(/setStuck\(true\) \}, STUCK_MS\)/)
   })
 })

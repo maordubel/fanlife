@@ -4,8 +4,8 @@ import {osm, pack, wiki} from './src'
 
 export const AEK_ATHENS: CityProfile = {
   club: 'aek-athens', city: 'athens', district: 'nea-filadelfeia',
-  // the north of Nea Filadelfeia, by the grove; from it the ground lies south, and Athens and the Acropolis beyond it
-  home: {id: 'nea-filadelfeia-north', at: [38.0450, 23.7380], basis: 'design', confidence: 2, sources: [wiki('Nea_Filadelfeia'), osm]},
+  // the refugee streets of Nea Filadelfeia east of the ground, by Lykourgou (a childhood is walked: nearHome.ts); from them the ground lies west, and Athens and the Acropolis to the south
+  home: {id: 'nea-filadelfeia-north', at: [38.03640, 23.74600], basis: 'design', confidence: 2, sources: [wiki('Nea_Filadelfeia'), osm]},
   grounds: [
     {id: 'nikos-goumas', to: 2003, at: [38.0372, 23.7416], axis: 17, shape: 'box', confidence: 3, sources: [wiki('Nikos_Goumas_Stadium')],
       stands: [{id: 'gate-21', side: null, confidence: 2, sources: [wiki('Original_21'), pack('aek-athens')]}]},

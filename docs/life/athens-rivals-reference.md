@@ -33,3 +33,21 @@ Three grades: **sourced** (a text or an engineers' drawing), **measured** (read 
 | Places and size of the two screens | two corners | seen; the size is a guess |
 
 The stand he sits in is laid by the game's own plan, so its first rows are not to the centimetre.
+
+## The two new grounds from the street (`look/rivalFronts.ts`)
+
+No ready model was free to take: the one scan of the Olympic Stadium on Sketchfab is not offered for download, and the Karaiskakis models found are sold or are prints with no licence to use here (31.12.2026). So both are drawn in code, in the ground's one mesh.
+
+| Fact | Value | Grade |
+|---|---|---|
+| Karaiskakis, concrete up to the walkway | 6.44 m, shops under it | sourced, Majowiecki and Zoulas, 2005 |
+| Karaiskakis, the cantilevers | 14, about 39 m apart, 35 m of reach, about 10 m high; the arm behind them 7.8 m wide | sourced, same |
+| Karaiskakis, twin columns and beams | every 7.8 m | sourced, same |
+| Karaiskakis, the heights of the knee, the point and the boxes' long window (west) | 26.4 m, 36.4 m, 20 to 23 m | measured on the paper's west elevation, half a metre either way |
+| Karaiskakis, stair blocks and the round ramp | not drawn | their places are not in a source we hold |
+| Agia Sophia, the outline | the map's | measured on OpenStreetMap |
+| Agia Sophia, cream walls, small square openings under the eave, white skin in cushions, four corner towers with stays, a gate between two slabs on the long side | | seen in [a picture from the air](https://www.athens24.com/guide/agia-sofia-stadium-aek-fc.html) |
+| Agia Sophia, heights: eave 14 m, towers 35 m | | measured on that one picture, three metres either way |
+| Agia Sophia, the low block at one end | the map's outline, 5.4 m high | the height is a guess |
+
+Left out on purpose: the crests, the eagle, the sponsors' names (rule life-rival-grounds). The old Karaiskakis (to 2003) from the street is still a plain bowl: no picture of its outside is in hand.

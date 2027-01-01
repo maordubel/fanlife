@@ -3,7 +3,6 @@ import {tick} from '@/lib/book/fulfil'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 /**
  * POST /api/book/tick — Broken Collective's heartbeat (pg_cron marketing:book-tick, every 5 minutes). It only does work a paid
  * order is already owed (send it to its maker, ask Lulu about its job, send the letter its step owes — each once, by state and

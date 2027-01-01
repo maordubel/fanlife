@@ -3,6 +3,7 @@
  *  through the one voice pipeline (voicePipe.ts), on the voice bus, the music ducking under it. */
 import {useCallback, useEffect, useRef} from 'react'
 import {speakable, VOICES, voiceUrl, type Who} from '@/lib/life/hood/voice'
+import {VOICE_LEVEL} from '@/lib/life/hood/soundMix'
 import {voicePlay, voiceStop} from './voicePipe'
 
 let manifest: Set<string> | null = null, loading: Promise<void> | null = null
@@ -21,7 +22,7 @@ export function useVoice(on: boolean, onSpeaking?: (speaking: boolean) => void) 
       const u = new SpeechSynthesisUtterance(speakable(text)), v = VOICES[who], list = speechSynthesis.getVoices().filter(x => x.lang.startsWith('en'))
       const pick = list.find(x => (v.female ? /female|woman|samantha|karen|victoria|moira|tessa|fiona|serena|zira|susan|hazel/i : /male|daniel|alex|fred|oliver|arthur|george|david|mark|rishi/i).test(x.name)) ?? list[0]
       if (pick) u.voice = pick
-      u.pitch = v.pitch; u.rate = v.rate; u.volume = 0.95
+      u.pitch = v.pitch; u.rate = v.rate; u.volume = VOICE_LEVEL
       return u
     }
     // the line stays on the glass whatever the pipeline decides

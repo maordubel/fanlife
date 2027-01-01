@@ -19,7 +19,6 @@ import {kitFor,SWATCH} from '@/lib/clubs/rumble-kit'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 /** is the offer on? (the shop is open and connected) */
 export async function GET(){const d=await readShop();return json({open:!!(d.settings.open&&d.settings.shopId)})}
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})

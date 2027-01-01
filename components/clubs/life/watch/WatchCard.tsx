@@ -23,6 +23,7 @@
  *   onContinue   () => void                the one way on
  *   onPlay       (moment) => void          told when a film is started (optional; for the save / the funnel)
  */
+import {browserStore, readSettings} from '@/lib/life/hood/save'
 import {useState, type CSSProperties} from 'react'
 import {embedUrl, slateDate, watchTitle, watchUrl, watchWord, type HighlightsMoment, type OurFilmMoment, type WatchSlate} from '@/lib/life/watch'
 import css from './watch.module.css'
@@ -47,7 +48,9 @@ function PlayMark() {
 export function WatchCard({highlights, more = [], ourFilm = null, ourFilmFit = 'night', slate = null, accent, onContinue, onPlay}: WatchCardProps) {
   const [playing, setPlaying] = useState<Playing | null>(null)
   const first: Playing | null = highlights ?? ourFilm
-  const src = playing ? embedUrl(playing) : null
+  const url = playing ? embedUrl(playing) : null
+  // (he silenced the whole game: a film starts silent too, and its own button is there if he wants it)
+  const src = url && !readSettings(browserStore()).sound ? url + (url.includes('?') ? '&' : '?') + 'mute=1' : url
   const start = (m: Playing) => { setPlaying(m); onPlay?.(m) }
   const style = accent ? ({'--wc-accent': accent} as CSSProperties) : undefined
   const filmHead = ourFilmFit === 'season' ? watchWord('watch.film.season') : ourFilmFit === 'club' ? watchWord('watch.film.club') : watchWord('watch.film.night')

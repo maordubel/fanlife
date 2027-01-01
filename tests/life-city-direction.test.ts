@@ -13,7 +13,10 @@ describe('LIFE city scene direction',()=>{
     expect(actionFor([{key:'later',to:null},{key:'a',to:null,effect:'story:accept:open-wall:pass'},
       {key:'b',to:null,effect:'story:accept:open-wall:watch'}])).toEqual({object:'Ball',indices:[1,2]})
     expect(actionFor([{key:'ask',to:null}])).toBeNull()
-    expect(cityStory('aek-athens')).toBe(false)
+    // every club whose street stands plays its story on it; a club without one does not
+    for(const id of ['hapoel-tel-aviv','panathinaikos','aek-athens','olympiacos']) expect(cityStory(id),id).toBe(true)
+    expect(cityStory('aris')).toBe(false)
+    expect(cityStory(undefined)).toBe(false)
     expect(attention('rachel',{'trust:rachel':1},'peel')).toBeLessThan(attention('rachel',{},'peel'))
   })
   for(const id of ['hapoel-tel-aviv','panathinaikos']) it(id+' binds each cast member and object to the correct plan',()=>{

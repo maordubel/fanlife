@@ -15,10 +15,10 @@ describe('pre-compiled club packs (performance, 11.10.2026)',()=>{
   expect(r).toMatch(/readPrecompiled\(id\)\.then\(pre=>pre\?\?compilePath\(\)\.then\(m=>m\.providers\[id\]!\(\)/)
   const pkg=JSON.parse(readFileSync('package.json','utf8')) as {scripts:Record<string,string>}
   expect(pkg.scripts.build).toBe('npm run clubs:precompile && next build')
-  expect(JSON.parse(readFileSync('vercel.json','utf8')).buildCommand).toBe('npm run build')
+  expect(JSON.parse(readFileSync('vercel.json','utf8')).buildCommand).toBe('npm run build && node scripts/vercel/slim-server.mjs && node scripts/vercel/carry-static.mjs')
   const s=readFileSync('scripts/clubs/precompile.ts','utf8')
   expect(s).toMatch(/FANLIFE_PRECOMPILED='off'/) // never copies an older file
-  expect(s.lastIndexOf('manifest.json')).toBeGreaterThan(s.lastIndexOf('`${id}.json`')) // manifest last
+  expect(s.lastIndexOf('manifest.json')).toBeGreaterThan(s.lastIndexOf('`${id}.json.gz`')) // manifest last
   expect(readFileSync('.gitignore','utf8')).toMatch(/^content\/compiled\/$/m)
  })
 })

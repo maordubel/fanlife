@@ -3,7 +3,6 @@ import {timingSafeEqual} from 'node:crypto'
 import {fileArea} from '@/lib/master/files'
 import {client as printifyClient} from '@/lib/shop/build'
 export const runtime='nodejs'
-export const maxDuration=120
 /**
  * THE DESIGN DROP (7.12.2026): a picture made in the owner's Google Flow is handed to the shop straight from the Flow page,
  * which cannot reach our signed-in desk (another site). A one-time key the desk issued for two hours lets one page send

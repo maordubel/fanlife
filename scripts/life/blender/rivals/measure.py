@@ -1,4 +1,4 @@
-"""python3 measure.py: writes lib/life/hood/{goumas,karaiskakis}/plan.json, the measures the build and the game both read.
+"""python3 measure.py: writes lib/life/hood/{goumas,karaiskakis,oaka}/plan.json, the measures the build and the game both read.
 A ground's frame: metres, y up, x along the pitch with his own end (the ultras') at -x, z across with the family stand at +z.
 Stand names are sides of that frame, never of the compass: `west` is always the end he stands in, `south` the family stand.
 What is measured, sourced or a guess: docs/life/athens-rivals-reference.md."""
@@ -61,7 +61,33 @@ def karaiskakis():
             'paint': {'GREEN': [.62, .03, .045], 'DEEP': [.30, .31, .32], 'POST': [.62, .03, .045], 'CON': [.64, .635, .62], 'OLD': [.55, .55, .54], 'strip': [.50, .17, .14]}}
 
 
+def oaka():
+    """The Olympic Stadium at Marousi: -x is the north end, +z the west side with the officials. Track and roof edges from the map;
+    the arches from the engineers' paper (Pollalis, Harvard, 2006); the bowl's own section read off that paper's drawings, two
+    metres either way. The upper tier is open at two corners across from each other, as the pictures from the air show it"""
+    L, R = 42, 54; end = lambda sx, a0, a1, d, n: arc(sx * L, 0, R + d, R + d, a0, a1, n); side = lambda sz, d, n=8: line((-L * sz, sz * (R + d)), (L * sz, sz * (R + d)), n)
+    low = lambda i, g, **k: stand(i, g(0), g(13.6), rows=17, y0=1.5, rs=.36, joined=True, **k); up = lambda i, g, voms: stand(i, g(13.4), g(41.0), rows=31, y0=9.6, rs=.475, base=8.5, voms=voms); W, U = 13.4, [8, 12]
+    S = [low('west', lambda d: end(-1, 225, 135, d, 8), voms=[[0, 1, 9, 15], [7, 8, 9, 15]]), low('sw', lambda d: end(-1, 135, 90, d, 4)), low('south', lambda d: side(1, d), voms=[[1, 2, 9, 15], [6, 7, 9, 15]]), low('se', lambda d: end(1, 90, 45, d, 4)),
+         low('east', lambda d: end(1, 45, -45, d, 8), voms=[[0, 1, 9, 15], [7, 8, 9, 15]]), low('ne', lambda d: end(1, -45, -90, d, 4)), low('north', lambda d: side(-1, d), voms=[[1, 2, 9, 15], [4, 5, 9, 15], [6, 7, 9, 15]]), low('nw', lambda d: end(-1, -90, -135, d, 4)),
+         up('upper-a', lambda d: end(-1, 124, 90, d, 3)[:-1] + side(1, d, 6) + end(1, 90, -34, d, 11)[1:], [[i, i + 1, *U] for i in (1, 4, 7, 10, 13, 16, 18)]),
+         up('upper-b', lambda d: end(1, -56, -90, d, 3)[:-1] + side(-1, d, 6) + end(-1, -90, -214, d, 11)[1:], [[i, i + 1, *U] for i in (1, 4, 7, 10, 13, 16, 18)])]
+    fam, ult = R + 13.3, L + R + 13.3                                                                # his own rows are deeper than the real ones, so they begin on the grey strip and he comes out from under the upper tier, not far beneath it
+    return {'note': 'LIFE, the Olympic Stadium of Athens (OAKA), 1982 and under its roof from 2004. Written by scripts/life/blender/rivals/measure.py; do not edit. x along the pitch with the north end at -x, z across with the west side at +z.',
+            'club': None, 'stands': S, 'cell': 7.5,
+            # which end each club's people took is not in a source we hold: the north end is the game's choice for all three
+            'own': {'half': 23.35, 'y': 6.2, 'family': {'turn': 0, 'at': [0, fam], 'stand': 'south', 'back': 11.6}, 'ultras': {'turn': 90, 'at': [-ult, 0], 'stand': 'west', 'upper': 0}, 'visitors': {'turn': 270, 'at': [ult, 0], 'stand': 'east'}},
+            'oval': {'half': L, 'r': R, 'track': [39.0, 47.2]}, 'plaza': 7.6,
+            'roof': {'mid': -5, 'inner': [[-137, .5], [-133, 11], [-127, 20], [-118, 27], [-104, 35.5], [-85, 45], [-60, 55], [-31, 62.5], [-4, 65], [18, 63], [40, 60.7], [60, 54.5], [81, 44], [96, 34], [109, 24], [117, 11.6], [122, 1]],
+                     'outer': [[-132, 80.5], [-107, 88], [-70, 96], [-36, 100.5], [0, 100.5], [41, 97], [73, 93], [102, 87], [126, 77]]},
+            'arch': {'feet': [-156, 148], 'z': 72, 'rise': 72, 'r': 1.6}, 'torsion': {'r': 1.8, 'z': [80, 73]},
+            'masts': [[-112, -92], [-112, 92], [112, 92], [112, -92]], 'mast': {'top': 58, 'lean': 15, 'wide': 6.4, 'tall': 5.0},
+            'fence': 2.2, 'railed': [], 'ways': [], 'dugouts': [[-20, 37.2], [20, 37.2]],
+            'seats': {'mix': {'west': 'BBSBBSBB', 'sw': 'BSBB', 'south': 'SSBBBBSS', 'se': 'BBSB', 'east': 'BBSBBSBB', 'ne': 'BSBB', 'north': 'BSSBBSSB', 'nw': 'BBSB', 'upper-a': 'B' * 20, 'upper-b': 'B' * 20}},
+            'tint': {'B': [.80, .73, .58], 'S': [.34, .45, .56]},
+            'paint': {'GREEN': [.60, .62, .62], 'DEEP': [.42, .45, .47], 'POST': [.62, .64, .65], 'CON': [.66, .645, .61], 'OLD': [.60, .585, .55], 'PALE': [.72, .71, .68], 'strip': [.44, .15, .11]}}
+
+
 if __name__ == '__main__':
-    for name, f in (('goumas', goumas), ('karaiskakis', karaiskakis)):
+    for name, f in (('goumas', goumas), ('karaiskakis', karaiskakis), ('oaka', oaka)):
         P = f(); out = ROOT / f'lib/life/hood/{name}/plan.json'; body = [f' {json.dumps(k)}: ' + ('[\n  ' + ',\n  '.join(json.dumps(s) for s in v) + '\n ]' if k == 'stands' else json.dumps(v)) for k, v in P.items()]
         out.write_text('{\n' + ',\n'.join(body) + '\n}\n'); print(name, len(P['stands']))

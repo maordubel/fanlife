@@ -64,7 +64,7 @@ def zone_of(S, t):
 
 def bank(M, S, era, rng):
     """one stand: treads, risers, stairs, seats, the cross aisle, mouths, the front wall and the rim"""
-    bare = era == 'terrace'; tint = lambda c, k=.05: tuple(np.clip(np.array(c) * (1 + (rng.random() * 2 - 1) * k), 0, 1)); cells = S.cells()
+    bare = era == 'terrace'; tint = lambda c, k=.05: tuple(np.clip(np.array(c) * (1 + (rng.random() * 2 - 1) * k), 0, 1)); cells = S.cells(PLAN.get('cell', 4.2))
     split = next((sorted(EDGE[w]) for w, z in ENDS.items() if z == S.id), [])
     def cutcells():
         for a, b, st, bl in cells:

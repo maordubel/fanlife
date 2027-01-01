@@ -13,7 +13,7 @@ import type {QuarterId} from '@/lib/life/hood/district/quarters'
 import type {HoodClub} from '@/lib/life/hood/level'
 import {hoodSpec} from '@/lib/life/hood/level'
 import {atMouth, facing, outOf, quarterLevel, type Mouth, type QuarterDistrict} from '@/lib/life/hood/quarter/level'
-import {linesAt, nameAt, ride, stopById, stopsIn, type Leg, type Stop} from '@/lib/life/hood/quarter/metro'
+import {linesAt, nameAt, ownStop, ride, stopById, stopsIn, type Leg, type Stop} from '@/lib/life/hood/quarter/metro'
 import {loadAthens, type AthensRaw} from '@/lib/life/hood/map/athens'
 import {bootPrefs, pickQuality} from '@/lib/life/hood/bootPrefs'
 import {boxReport, openBox, readBox, sendBox} from '@/lib/life/hood/blackbox'
@@ -90,8 +90,8 @@ function Ride({w, legs, to, k, mute}: {w: W; /** his language is still on its wa
 }
 
 /** down in the station: where to. His own street first, then every stop open that year, by the way he would ride there */
-function Choose({w, raw, year, here, onPick, onClose, onHome}: {w: W; raw: AthensRaw | null; year: number; here: Stop; onPick: (s: Stop) => void; onClose: () => void; onHome: () => void}) {
-  const list = raw ? stopsIn(raw, year).filter(s => s.id !== here.id && s.id !== 'ampelokipoi').map(s => ({s, legs: ride(raw, here, s, year)})).filter(q => q.legs.length) : []
+function Choose({w, raw, year, own, here, onPick, onClose, onHome}: {w: W; raw: AthensRaw | null; year: number; /** the station of his own street */ own: string; here: Stop; onPick: (s: Stop) => void; onClose: () => void; onHome: () => void}) {
+  const list = raw ? stopsIn(raw, year, own).filter(s => s.id !== here.id && s.quarter !== 'ampelokipoi' && s.quarter !== stopById(own)?.quarter).map(s => ({s, legs: ride(raw, here, s, year)})).filter(q => q.legs.length) : []
   const say = (legs: readonly Leg[]) => { const n = legs.reduce((a, l) => a + (l.by === 'metro' ? l.n : 0), 0), ch = legs.length > 1 ? nameAt(legs[0]!.to) : undefined
     return [n ? w(n === 1 ? 'quarter.stops.one' : 'quarter.stops', {n: String(n)}) : '', legs.some(l => l.by === 'bus') ? w('quarter.bus') : '', ch ? w('quarter.change', {stop: w(`city.stop.${ch.id}`)}) : ''].filter(Boolean).join(' · ') }
   return (
@@ -109,6 +109,7 @@ function Choose({w, raw, year, here, onPick, onClose, onHome}: {w: W; raw: Athen
 export type QuarterProps = {club: HoodClub; district: QuarterDistrict; quarter: QuarterId; to: string; from: string | null; quality?: 'lite' | 'high'; owner?: boolean; build?: string | null; /** the test stand: a year of its own, no save */ year?: number; probe?: boolean}
 
 function Walked({club, district, quarter, to, from, quality: asked, owner, build, year: asYear, probe}: QuarterProps) {
+  const own = ownStop(club.id)
   const start = useMemo(() => {
     const store: Store | null = browserStore(), p = bootPrefs({store, media: q => window.matchMedia(q).matches}), tab = tabName(sessionOf()), on = openOn(store, p.settings, p.coarse, tab)
     const s = readSave(store, club.id), age = s?.story?.state.age ?? 12, year = asYear ?? yearOf(club.born, age) ?? 1990
@@ -131,7 +132,7 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
     return q
   }, [raw, noMap, club, district, to, year])
   const spec = useMemo(() => hoodSpec(club.id, 1, 'dusk'), [club.id]), dest = built?.mouths.find(m => m.stop.id === to)?.stop ?? built?.mouths[0]?.stop ?? stopById(to) ?? stopById('omonia')!
-  const legs = useMemo(() => { const a = stopById(from) ?? stopById('ampelokipoi')!; return raw ? ride(raw, a, dest, year) : [] }, [raw, from, dest, year])
+  const legs = useMemo(() => { const a = stopById(from) ?? stopById(own)!; return raw ? ride(raw, a, dest, year) : [] }, [raw, from, own, dest, year])
 
   const goHome = useCallback(() => { setLeaving(true); markUp(store, null, start.tab); noteBack(sessionOf(), club.id, 'same'); window.location.replace(`/clubs/${encodeURIComponent(club.id)}/life?launch=1`) }, [club.id, start.tab, store])
   const goTo = useCallback((s: Stop, here: Stop) => {
@@ -260,7 +261,7 @@ function Walked({club, district, quarter, to, from, quality: asked, owner, build
           {touch && <button type="button" className={css.run + ' min-h-tap'} aria-label={w('hood.act.sprint')} onPointerDown={() => { sprint.current = true }} onPointerUp={() => { sprint.current = false }} onPointerCancel={() => { sprint.current = false }} onPointerLeave={() => { sprint.current = false }} onContextMenu={e => e.preventDefault()}><Icon n="sprint" /></button>}
         </footer>
       </>}
-      {picking && <Choose w={w} raw={raw} year={year} here={here} onPick={s => goTo(s, here)} onClose={() => setPicking(false)} onHome={goHome} />}
+      {picking && <Choose w={w} raw={raw} year={year} own={own} here={here} onPick={s => goTo(s, here)} onClose={() => setPicking(false)} onHome={goHome} />}
       {(!ready || leaving) && !sorry && <Ride w={w} mute={!said} legs={leaving ? [] : legs} to={dest} k={leaving ? 0 : k} />}
       {sorry && <Sorry w={w} why={sorry} name="" k={1} going={false} onGo={() => window.location.reload()} onLeave={goHome} />}
     </div>

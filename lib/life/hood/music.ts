@@ -38,10 +38,13 @@ export type MusicMood = 'slow' | 'rhythmic' | 'urgent' | 'talk'
  */
 export type MusicMoment = 'map' | 'drama' | 'payoff'
 
-/** the music bus at level 1 (linear gain): about -16 dB. Measured 23.12.2026 after the owner's "the soundtrack is too
+/** the player's step on the settings page as a level: 1 at full, a third of it (10 dB less) at low, nothing at none. In a straight
+ *  line low was 5 dB under full, and nobody could tell them apart (owner, 31.12.2026: "I put it on low or on none, and nothing changes") */
+export const musicGain = (v: number): number => { const k = Math.max(0, Math.min(0.8, v)) / 0.8; return k * k }
+/** the music bus at level 1 (linear gain): about -16 dB. (31.12.2026, "it is too loud": 4 dB down at full.) Measured 23.12.2026 after the owner's "the soundtrack is too
  *  strong": at 0.32 the score stood level with the street's own air (-32 against -30 LUFS) and 14 dB over a quiet room; now it is
  *  about 8 dB under the street, and 20 dB under a voice (-18 LUFS) before it ducks */
-export const MUSIC_BUS = 0.155
+export const MUSIC_BUS = 0.078
 /** a place or mission change crossfades in this many seconds (2-4 s) */
 export const FADE = {place: 3, mission: 2.4, duck: 0.6} as const
 /** re-entering the same zone within this many seconds keeps the track where it was, never restarts it */
@@ -126,7 +129,7 @@ export function pick(i: Pick<MusicIn, 'place' | 'town' | 'clock' | 'dayIx' | 'ma
 
 /** what plays and how loud: the director */
 export function direct(i: MusicIn): MusicOut {
-  const vol = Math.max(0, Math.min(1, i.volume)) * (i.quiet ? 0.7 : 1)
+  const vol = musicGain(i.volume) * (i.quiet ? 0.7 : 1)
   if (vol <= 0) return {track: null, level: 0, fade: FADE.duck}
   const track = i.act ?? pick(i)
   // a film has its own sound: the music waits underneath, silent, and comes back where it was

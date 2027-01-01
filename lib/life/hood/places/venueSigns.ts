@@ -7,21 +7,25 @@ const EN: Omit<VenueSigns, 'club'> = {cafe: ['CAFÉ', 'Coffee · Tea', 'Lemonade
 const OF: Readonly<Record<string, VenueSigns>> = {
   'hapoel-tel-aviv': {...TLV, club: 'הפועל תל אביב', gate: 'שער 5'},
   panathinaikos: {...ATH, club: 'ΠΑΝΑΘΗΝΑΪΚΟΣ'},
+  'aek-athens': {...ATH, club: 'ΑΕΚ'},
+  olympiacos: {...ATH, club: 'ΟΛΥΜΠΙΑΚΟΣ'},
 }
 export const venueSigns = (club: string | null | undefined): VenueSigns => OF[club ?? ''] ?? {...EN, club: null}
 /** the boards over the places' doors, in the town's own language (rule: city wall signage is the town's, whatever the screen's is) */
+const ATHENS_DOORS = {school: 'ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ', cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ', tattoo: 'ΤΑΤΟΥΑΖ'}
 const DOOR: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   'hapoel-tel-aviv': {school: 'בית ספר יסודי', cafe: 'הקפה של האוהדים', workshop: 'הסדנה', ticket: 'קופות', office: 'משרדי המועדון', media: 'דסק העיתונות', station: 'תחנת הנסיעות', business: 'רצפת המפעל', training: 'מגרש האימונים', park: 'הכיכר השקטה', tattoo: 'סטודיו לקעקועים'},
-  panathinaikos: {school: 'ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ', cafe: 'ΤΟ ΚΑΦΕΝΕΙΟ ΤΩΝ ΟΠΑΔΩΝ', workshop: 'ΤΟ ΕΡΓΑΣΤΗΡΙ', ticket: 'ΤΑΜΕΙΑ', office: 'ΤΑ ΓΡΑΦΕΙΑ ΤΗΣ ΠΑΕ', media: 'Ο ΤΥΠΟΣ', station: 'ΣΤΑΘΜΟΣ', business: 'ΤΟ ΕΡΓΟΣΤΑΣΙΟ', training: 'ΠΡΟΠΟΝΗΤΙΚΟ', park: 'Η ΗΣΥΧΗ ΠΛΑΤΕΙΑ', tattoo: 'ΤΑΤΟΥΑΖ'},
+  panathinaikos: ATHENS_DOORS, 'aek-athens': ATHENS_DOORS, olympiacos: ATHENS_DOORS,
 }
 /** the board over the school's gate */
 export const SCHOOL_EN = 'SCHOOL'
 /** somebody's home has a number by its door and no board; the name of his own goes up when the story comes to it (`homeSign`, hood/homesShown.ts) */
 export const HOME_PLACES: ReadonlySet<string> = new Set(['adult_home', 'flat_cheap', 'flat_average', 'flat_luxury'])
 export const doorSign = (club: string | null | undefined, place: string, fallback: string): string | null => HOME_PLACES.has(place) ? null : DOOR[club ?? '']?.[place] ?? fallback
+const ATHENS_HOMES = {adult_home: 'Το δικό σου σπίτι', flat_cheap: 'Το δωμάτιο δίπλα στο γήπεδο', flat_average: 'Το διαμέρισμα στην πλατεία', flat_luxury: 'Το διαμέρισμα στην άλλη άκρη'}
 const HOME: typeof DOOR = {
   'hapoel-tel-aviv': {adult_home: 'המקום שלך', flat_cheap: 'החדר ליד האצטדיון', flat_average: 'הדירה ליד הכיכר', flat_luxury: 'הדירה בצד השני של העיר'},
-  panathinaikos: {adult_home: 'Το δικό σου σπίτι', flat_cheap: 'Το δωμάτιο δίπλα στο γήπεδο', flat_average: 'Το διαμέρισμα στην πλατεία', flat_luxury: 'Το διαμέρισμα στην άλλη άκρη'},
+  panathinaikos: ATHENS_HOMES, 'aek-athens': ATHENS_HOMES, olympiacos: ATHENS_HOMES,
 }
 export const homeSign = (club: string | null | undefined, place: string, fallback: string): string => HOME[club ?? '']?.[place] ?? fallback
 /** a club's board with no name of its own to write */

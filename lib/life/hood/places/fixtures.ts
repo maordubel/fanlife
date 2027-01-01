@@ -39,7 +39,7 @@ export function homeAt(p: Pick<HomePlan, 'rooms' | 'things' | 'spots'>): Record<
   const {living: L, hall: H, room: B, kitchen: K} = p.rooms, mx = (r: Rect) => (r.x0 + r.x1) / 2, mz = (r: Rect) => (r.z0 + r.z1) / 2, dz = mz(H)
   const kt = T('kitchen-table'), fr = T('fridge'), st = T('stove'), tb = T('table'), sf = T('sofa'), tv = T('tv'), bd = T('bed'), dk = T('desk'), cb = T('cupboard')
   return {
-    'home.kitchen.01': p.spots.radio, 'home.kitchen.02': {x: kt.x1 + 0.5, z: mz(kt)}, 'home.kitchen.03': {x: tb.x0 - 0.45, z: mz(tb) + 0.2}, 'home.kitchen.04': {x: L.x0 + 0.5, z: K.z0 + 0.15},
+    'home.kitchen.01': p.spots.radio, 'home.kitchen.02': {x: kt.x1 + 0.5, z: kt.z0 - 0.15}, 'home.kitchen.03': {x: tb.x0 - 0.45, z: mz(tb) + 0.2}, 'home.kitchen.04': {x: L.x0 + 0.5, z: K.z0 + 0.15},
     'home.kitchen.05': {x: K.x1 - 0.6, z: fr.z0 - 0.75}, 'home.kitchen.06': {x: fr.x0 - 0.5, z: mz(fr) + 0.05}, 'home.kitchen.07': {x: st.x1 + 0.45, z: mz(K) - 0.55}, 'home.kitchen.08': {x: mx(kt) + 0.1, z: kt.z0 - 0.45},
     'home.kitchen.09': {x: kt.x0 - 0.45, z: mz(kt) + 0.1}, 'home.kitchen.10': {x: kt.x0 - 0.5, z: kt.z1 + 0.3},
     'home.child-bedroom.01': p.spots.bed, 'home.child-bedroom.02': {x: dk.x1 + 0.5, z: dk.z1 - 0.05}, 'home.child-bedroom.03': p.spots.cupboard, 'home.child-bedroom.04': {x: bd.x1 - 0.55, z: bd.z1 + 0.4},

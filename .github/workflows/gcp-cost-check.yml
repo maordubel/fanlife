@@ -2,12 +2,8 @@ name: Google Cloud · free tier check
 
 # Every morning: images no live service runs are deleted, then: is anything on Google Cloud set to bill? A branch only reads.
 # A red run is mailed by GitHub (rule cloud-free-tier).
+# Only by hand since 31.12.2026: Google blocked the billing account and the sites went back to Vercel (rule vercel-free-tier).
 on:
-  schedule:
-    - cron: '12 4 * * *' # 06:12 Athens (winter)
-  push:
-    branches: ['claude/**']
-    paths: ['scripts/cloudrun/**', '.github/workflows/gcp-cost-check.yml']
   workflow_dispatch:
 
 permissions:

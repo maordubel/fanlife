@@ -4,7 +4,6 @@ import {makeFile} from '@/lib/pay/files'
 
 export const runtime='nodejs'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const no={'Cache-Control':'no-store'}
 /**
  * GET /api/pay/order/<id>?t=<token> — where the buyer's order stands, for his order page (17.11.2026). While a print file is

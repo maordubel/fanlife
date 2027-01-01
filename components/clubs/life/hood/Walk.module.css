@@ -30,6 +30,7 @@
 /* ── the loading ── */
 .boot { position: absolute; inset-inline: 24px; inset-block-end: calc(40px + var(--lg-safe-b)); display: grid; justify-items: center; gap: 18px; }
 .boot p { max-inline-size: 30ch; min-block-size: 2.8em; display: grid; align-items: end; text-align: center; font-family: var(--lg-body); font-size: var(--fs-5); line-height: var(--lh-4); text-wrap: balance; animation: rise .6s both; }
+.bootOut { display: flex; gap: 24px; justify-content: center; }
 .bar { inline-size: min(44%, 180px); block-size: 3px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--lg-cream) 22%, transparent); overflow: hidden; }
 .bar i { display: block; block-size: 100%; background: var(--lg-cream); transform-origin: 0 50%; transition: transform var(--m-state) ease-out; }
 .walk[dir='rtl'] .bar i { transform-origin: 100% 50%; }

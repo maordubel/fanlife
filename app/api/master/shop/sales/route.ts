@@ -3,7 +3,6 @@ import {adminOrCron} from '@/lib/master/admin'
 import {sameOrigin} from '@/lib/master/request'
 import {applySales} from '@/lib/shop/saleRun'
 export const dynamic='force-dynamic'
-export const maxDuration=120
 const json=(d:unknown,s=200)=>NextResponse.json(d,{status:s,headers:{'Cache-Control':'no-store'}})
 /** Prices follow the sales: as many products as fit in ~90 seconds. The desk's "Apply now" and the hourly job call it until nothing is pending. */
 export async function POST(r:Request){

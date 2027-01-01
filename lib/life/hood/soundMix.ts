@@ -28,7 +28,9 @@ export const DUCK = {
 /** the ramps, as WebAudio time constants (seconds): duck fast, come back slowly, the master quick but never a jump */
 export const RAMP = {attack: 0.12, release: 0.6, master: 0.08, off: 0.25} as const
 /** the voice bus sits a little over unity against the -20 LUFS score, the cues at unity */
-export const BUS_BASE: Readonly<Record<Bus, number>> = {music: 1, amb: 1, sfx: 1, voice: 1.1}
+/** the recorded voices are at -16 LUFS: at 1.1 a narrator who began in a quiet street made the player jump (31.12.2026) */
+export const VOICE_LEVEL = 0.7
+export const BUS_BASE: Readonly<Record<Bus, number>> = {music: 1, amb: 1, sfx: 1, voice: VOICE_LEVEL}
 
 export type MixIn = {
   /** sound on (settings.sound): off fades the master out, then the context sleeps */
@@ -52,6 +54,26 @@ export function mix(i: MixIn): MixOut {
 }
 /** the time constant for a move from one gain to the next: down is the attack, up the release */
 export const rampFor = (from: number, to: number) => (to < from ? RAMP.attack : RAMP.release)
+
+/* ───────────── nothing startles (owner, 31.12.2026) ───────────── */
+
+/**
+ * The files are peak-normalised, so a whistle, a heart or a phone at "half" stood fifteen times over the score. Every
+ * recording is measured once when it arrives (its loudest 50 ms) and may not sound over these levels, whatever its cue asks.
+ */
+export const CEILING = {/** a cue */ cue: 0.055, /** the ground's own great moments */ crowd: 0.09, /** what runs under everything */ bed: 0.045, /** a made tone, a made hiss */ tone: 0.06, hiss: 0.09} as const
+/** the loudest 50 ms of a recording, as RMS */
+export function loudest(d: ArrayLike<number>, rate: number): number {
+  const n = Math.max(1, Math.round(rate * 0.05)); let top = 0
+  for (let i = 0; i < d.length; i += n) { let s = 0, k = 0; for (let j = i; j < Math.min(d.length, i + n); j += 3) { s += d[j]! * d[j]!; k++ } if (k * 3 > n / 2 || !i) top = Math.max(top, s / Math.max(1, k)) }
+  return Math.sqrt(top)
+}
+/** the gain a recording may have: what was asked, held under its ceiling */
+export const held = (gain: number, loud: number, ceiling: number) => (loud > 0 ? Math.min(gain, ceiling / loud) : gain)
+/** the last thing before the speaker: straight up to `KNEE`, then it bends and never passes `TOP`, however much sounds at once */
+export const KNEE = 0.5, TOP = 0.75
+export const lastStop = (x: number) => { const a = Math.abs(x), r = TOP - KNEE; return a <= KNEE ? x : Math.sign(x) * (KNEE + r * Math.tanh((a - KNEE) / r)) }
+export function lastStopCurve(n = 2049) { const c = new Float32Array(n); for (let i = 0; i < n; i++) c[i] = lastStop((i / (n - 1)) * 2 - 1); return c }
 
 /* ───────────── one voice at a time ───────────── */
 

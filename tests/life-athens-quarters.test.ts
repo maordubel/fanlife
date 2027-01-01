@@ -66,6 +66,15 @@ describe('the two grounds from the street, by the year', () => {
     expect(groundIn('nea-filadelfeia', 2010)).toBe(false); expect(top(G('nea-filadelfeia', 2010))).toBeLessThan(3); expect(top(G('nea-filadelfeia', 1995))).toBeGreaterThan(8)
     expect(top(G('piraeus', 1995))).toBeLessThan(14); expect(G('piraeus', 1995).masts).toHaveLength(4); expect(top(G('piraeus', 2010))).toBeGreaterThan(22); expect(G('piraeus', 2010).masts).toHaveLength(0)
   })
+  it('the two new ones by their measures: fourteen red cantilevers over a white roof, four towers over cream walls', () => {
+    const red = (m: {col: number[]; pos: number[]}, y: number) => { let n = 0; for (let i = 0; i < m.col.length; i += 3) if (m.col[i]! > 0.3 && m.col[i + 1]! < 0.06 && m.pos[i + 1]! > y) n++; return n }
+    const k = G('piraeus', 2010), f = groundFrame(file('piraeus').groundShape!); expect(top(k)).toBeGreaterThan(35); expect(top(k)).toBeLessThan(38)
+    // one point for each cantilever, over everything else
+    const peaks = new Set<string>(); for (let i = 0; i < k.pos.length; i += 3) if (k.pos[i + 1]! > 36) peaks.add(`${Math.round(k.pos[i]! / 6)},${Math.round(k.pos[i + 2]! / 6)}`); expect(peaks.size).toBeGreaterThanOrEqual(14); expect(red(k, 24)).toBeGreaterThan(400)
+    for (let i = 0; i < k.pos.length; i += 3) expect(Math.hypot(k.pos[i]! - f.c.x, k.pos[i + 2]! - f.c.z)).toBeLessThan(135)
+    const a = G('nea-filadelfeia', 2023), g = groundFrame(file('nea-filadelfeia').groundShape!), high: number[] = []; expect(top(a)).toBe(35); expect(a.masts).toHaveLength(0)
+    for (let i = 0; i < a.pos.length; i += 3) if (a.pos[i + 1]! > 34) high.push(Math.sign((a.pos[i]! - g.c.x) * g.u.x + (a.pos[i + 2]! - g.c.z) * g.u.z) * 2 + Math.sign(-(a.pos[i]! - g.c.x) * g.u.z + (a.pos[i + 2]! - g.c.z) * g.u.x)); expect(new Set(high).size).toBe(4)
+  })
 })
 
 describe('the city\'s own list of its squares (athens-places, City of Athens open data)', () => {

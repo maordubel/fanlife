@@ -32,7 +32,6 @@ import {researchDesk} from '@/lib/research/desk'
 import {deskApproveAll,deskDecide,deskExport,deskPromotion} from '@/lib/research/desk-actions'
 import {approveAll,approveAllPreview} from '@/lib/master/approve-all'
 export const dynamic='force-dynamic'
-export const maxDuration=60
 const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}})
 /** Audit F01: every action needs the owner's session (or, for `cron` only, the scheduler's secret). */
 const unauthorized=()=>json({error:'Sign in to the control room first.',login:'/master/login'},401)

@@ -132,7 +132,7 @@ export function dressThresholds(c: {
         const beyond = eye ? (eye.x - d.x) * d.out.x + (eye.z - d.z) * d.out.z : -9, across = eye ? Math.abs((eye.x - d.x) * d.out.z - (eye.z - d.z) * d.out.x) : 9
         const want = !locked?.has(d.id.replace('venue-', '')) && (dist < (mine && d.kind === 'steel' ? 4.2 : 2.4) || (dist < 7 && across < d.w / 2 + 1 && (mine ? d.id === 'home' && beyond > -0.35 && beyond < 4 : beyond < 0.35 && beyond > -4))) ? 1 : 0
         L.open += (want - L.open) * k; if (Math.abs(want - L.open) < 0.002) L.open = want
-        const a = ease(L.open) * 1.75  // about a hundred degrees, into the room
+        const a = ease(L.open) * 1.45  // just short of square, into the room (at a hundred degrees the leaf went through the wall, and its white casing stood out of the wood as two stripes: 31.12.2026)
         for (const lf of L.leaves) lf.pivot.rotation.y = lf.sign * a
         // the door is cut when its wall is (roomCut.ts: the lens is in it or beyond it), and only where walls are cut at all
         const cut = mine && d.id !== 'home' && beyond > -0.3

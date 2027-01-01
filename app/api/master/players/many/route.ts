@@ -1,7 +1,6 @@
 import {guard,json,fail} from '../_http'
 import {quickMany} from '@/lib/players/many'
 export const dynamic='force-dynamic'
-export const maxDuration=60
 /** POST {items:[{club,id,expectedRev}], change:{price:1..5}|{addPosition:'GK'|'DF'|'MF'|'FW'}, confirmQuota?} — admin session + same origin; a body over 64 KB is refused. */
 export async function POST(r:Request){
  const g=guard(r,true);if(g.error)return g.error

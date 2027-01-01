@@ -1,5 +1,6 @@
 import {BIRTH_TRACK} from '@/lib/life/hood/birthFilm'
 import type {MusicTrack} from '@/lib/life/hood/music'
+import {browserStore, readSettings} from '@/lib/life/hood/save'
 import {LifeSound} from './sound'
 
 /**
@@ -10,6 +11,8 @@ import {LifeSound} from './sound'
 export const OPENING_TRACK: MusicTrack = BIRTH_TRACK
 let waiting: LifeSound | null = null
 export function primeSound() {
+  // (he silenced everything: nothing is opened, not even for a moment)
+  try { if (!readSettings(browserStore()).sound) return } catch { /* no memory here: sound is on */ }
   try { waiting?.close(); waiting = new LifeSound(); waiting.prime(OPENING_TRACK) } catch { waiting = null }
 }
 /** the game takes it once */

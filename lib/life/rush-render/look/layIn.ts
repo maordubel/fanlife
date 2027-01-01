@@ -13,6 +13,8 @@ import * as THREE from 'three'
 
 /** the most one portion sends: bytes of shapes, and things drawn for the first time */
 export const PORTION = {bytes: 1_500_000, things: 20} as const
+/** a computer takes more at a time: every portion waits for the next frame, and twenty things a frame were ten seconds of its loading (31.12.2026) */
+export const DESK_PORTION = {bytes: 4_500_000, things: 60} as const
 /** a frame that needs more than this for the first time is laid in portions before it is shown (a new place, a cut) */
 export const BREATH = 2_500_000
 /** one body is nearly five million (his face has seventy moves): two that come into the picture together go up one after the other */
@@ -55,7 +57,7 @@ export async function breathe(gl: WebGL2RenderingContext, frame: () => Promise<v
 }
 
 type Drawn = THREE.Mesh
-export type LayDeps = {renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** the target the street is drawn into: portions go into a small one of its kind, for the same programs */ target: () => THREE.WebGLRenderTarget; frame: () => Promise<void>; /** the pictures a thing reads, what sending one would weigh now, and the sending, at the size it is seen: a portion's pictures go up before it is drawn. Drawn first, it took them all with it, whole: 25 MB in one frame (30.12.2026) */ pictures?: {of(m: THREE.Material): THREE.Texture[]; due(t: THREE.Texture): number; put(t: THREE.Texture): boolean}}
+export type LayDeps = {/** how much goes up at once; a phone's when it is not said */ portion?: {readonly bytes: number; readonly things: number}; renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; /** the target the street is drawn into: portions go into a small one of its kind, for the same programs */ target: () => THREE.WebGLRenderTarget; frame: () => Promise<void>; /** the pictures a thing reads, what sending one would weigh now, and the sending, at the size it is seen: a portion's pictures go up before it is drawn. Drawn first, it took them all with it, whole: 25 MB in one frame (30.12.2026) */ pictures?: {of(m: THREE.Material): THREE.Texture[]; due(t: THREE.Texture): number; put(t: THREE.Texture): boolean}}
 export type LayIn = {
   /** draws once, in portions, what this lens sees and the card does not hold yet; `near`: and what stands round him, whichever way he looks */
   lay(near: ((o: THREE.Mesh) => boolean) | null, stop: () => boolean, onK?: (k: number) => void): Promise<void>
@@ -87,7 +89,7 @@ export function layIn(d: LayDeps): LayIn {
       lens(); const list: Drawn[] = [], counted = new Set<THREE.BufferGeometry>()
       each(o => { if ((fresh(o) || !drawn.has(o)) && (seen(o) || near?.(o))) list.push(o) })
       if (!list.length) return
-      const parts = portions(list, o => { if (!fresh(o) || counted.has(o.geometry)) return 0; counted.add(o.geometry); return weigh(o.geometry) + row(o) })
+      const parts = portions(list, o => { if (!fresh(o) || counted.has(o.geometry)) return 0; counted.add(o.geometry); return weigh(o.geometry) + row(o) }, d.portion)
       const gl = d.renderer.getContext() as WebGL2RenderingContext
       // small: what has to go up is the shapes and the programs, not a full picture painted twenty times
       const pane = d.target().clone(); pane.setSize(64, 64)

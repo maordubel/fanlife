@@ -8,7 +8,6 @@ import {checkpoint, pendingAlerts, claim, complete, fail, getConfig, markSending
 import {isDayKey} from '@/lib/matchday/day'
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 60
 const json = (data: unknown, status = 200) => NextResponse.json(data, {status, headers: {'Cache-Control': 'no-store'}})
 const body = async (r: NextRequest) => { try { return (await r.json()) as Record<string, unknown> } catch { return {} } }
 const str = (v: unknown, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '')

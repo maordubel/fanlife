@@ -45,11 +45,39 @@ export const folkOut = (now: 'going' | 'gone' | null | undefined, p: {x: number;
  * `turn-pair`). A life that never sat there has the scene all the same: it needs nothing from the first one to be understood.
  */
 export const THE_PROMISE = {id: 'the-way-in', age: 8, offer: 'story.m.the-way-in.offer', seat: 'story.m.the-way-in.seat', film: 'turn-pair'} as const
+/**
+ * AND ONCE MORE, WITH THE POCKET ON THE OTHER SIDE (the same direction: "as a father he says it himself: come here, I've saved you a seat").
+ * The day he takes a child of his own for the first time his father calls him to the same chair, and the words are his to say (`turn-three`).
+ */
+export const THE_SEAT = {id: 'their-first', age: 34, offer: 'story.m.their-first.offer', seat: 'story.m.their-first.seat', film: 'turn-three'} as const
+/**
+ * AND THE LAST TIME (the same table, the chair opposite is the one that will be empty): the pocket, the hand, the lens of the first morning,
+ * and one ticket. He does not hold it up over the table: he hands it over it (`turn-give`). Said of a pair of knees and of nothing else (rule life-dad-lives).
+ */
+export const HIS_SEAT = {id: 'the-empty-seat', age: 40, offer: 'story.m.the-empty-seat.offer', seat: 'story.m.the-empty-seat.seat', film: 'turn-give'} as const
+export type TableTalk = typeof THE_PROMISE | typeof THE_SEAT | typeof HIS_SEAT
+export const TABLE_TALKS: readonly TableTalk[] = [THE_PROMISE, THE_SEAT, HIS_SEAT]
+/** which of them this chapter is, or this line opens */
+export const tableTalk = (id: string | null | undefined): TableTalk | null => TABLE_TALKS.find(p => p.id === id) ?? null
+export const tableLine = (line: string): TableTalk | null => TABLE_TALKS.find(p => line.startsWith(p.offer)) ?? null
+/** the one that waits for him today */
+export const tableToday = (s: {age: number; day: number; done: readonly string[]}): TableTalk | null => s.day === 6 ? TABLE_TALKS.find(p => p.age === s.age && !s.done.includes(p.id)) ?? null : null
 /** nobody sits on the chair across from his father: it is his today */
 export const chairKept = (s: {age: number; day: number; done: readonly string[]}, plan: string | null | undefined): boolean =>
-  nextOfFirstDay(s) !== null || !!plan?.startsWith(`${THE_PROMISE.id}/`) || (!plan && s.age === THE_PROMISE.age && s.day === 6 && !s.done.includes(THE_PROMISE.id))
+  nextOfFirstDay(s) !== null || TABLE_TALKS.some(p => plan?.startsWith(`${p.id}/`)) || (!plan && !!tableToday(s))
 /** what he is about to be told, told across the table: called to the chair first, then the thing itself */
 export function toTheChair(t: TalkScript): TalkScript | null {
-  const first = t.nodes[t.start]; if (!first?.line.startsWith(THE_PROMISE.offer)) return null
-  return {...t, start: 'seat', nodes: {...t.nodes, seat: {id: 'seat', who: t.who, line: THE_PROMISE.seat, next: t.start}}}
+  const first = t.nodes[t.start], p = first ? tableLine(first.line) : null; if (!p) return null
+  return {...t, start: 'seat', nodes: {...t.nodes, seat: {id: 'seat', who: t.who, line: p.seat, next: t.start}}}
+}
+/**
+ * HIS FATHER'S SCARF, AND WHOSE NECK IT IS ON. His friend had it, takes it off and puts it round him ("now you look like one of us"), and he
+ * wears it all the way home to his father. It is one scarf: it was still on the friend after he had given it, and the boy went back with a bare
+ * neck to be told that it looks better on him (31.12.2026). null: it is where it was.
+ */
+export const SCARF_LINE = 'story.s.first-noise.mate'
+export function dadsScarf(s: {age: number; done: readonly string[]}, plan: string | null | undefined, steps: readonly {say?: string | null}[], at: number, line?: string | null): 'given' | 'worn' | null {
+  if (plan?.startsWith('first-noise/')) { const i = steps.findIndex(q => q.say === SCARF_LINE); return line !== SCARF_LINE && i >= 0 && at > i ? 'worn' : null }
+  // (his own is round his neck by now, and his friend has none until the day is over)
+  return s.done.includes('first-noise') && nextOfFirstDay(s) !== null ? 'given' : null
 }

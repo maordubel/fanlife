@@ -30,7 +30,9 @@ import {chromium} from 'playwright'
 
 const KEY = 'qa-owner-key-1234567890', port = '3217', base = `http://localhost:${port}`
 const out = process.env.QA_OUT || '/tmp/life-frames'; mkdirSync(out, {recursive: true})
-const list = JSON.parse(readFileSync(new URL('./life-frames.json', import.meta.url), 'utf8')).frames
+// QA_SHARD=2/6: every sixth frame from the second (the workflow deals the list out to several machines)
+const [part, parts] = (process.env.QA_SHARD || '1/1').split('/').map(Number)
+const list = JSON.parse(readFileSync(new URL('./life-frames.json', import.meta.url), 'utf8')).frames.filter((_, i) => i % parts === part - 1)
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 // what a frame needs of the site's own data (the shop's public products): scripts/qa/life-frames-data, copied, never written to
 const dataDir = mkdtempSync(path.join(tmpdir(), 'fanlife-f-')), seed = new URL('./life-frames-data', import.meta.url)
@@ -150,6 +152,12 @@ try {
       if (f.free !== false && !f.play && !f.talk) for (let k = 0; k < 4 && await ev(() => !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await sleep(1500) }
       // a film that opened by itself (an arrival) is on his face, not on the place: let it end, then film
       for (let k = 0, on = 0; live && k < 90 && on < 2; k++) { on = await ev(() => window.__hoodShell?.screen === 'playing') ? on + 1 : 0; if (on < 2) { if (!on) { await page.keyboard.press('Escape'); await ev(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /skip|continue|got it|resume|later|close/i.test(b.textContent || ''))?.click()) } await sleep(on ? 2500 : 1200) } }
+      // the software renderer is seconds behind: until everything that is owed has arrived and the lens stands by him, the canvas still
+      // holds the picture from before he was set down (31.12.2026: six of eleven were of the front door). Then one picture is thrown away
+      const settled = () => ev(() => { const g = window.__hoodGl?.(), s = window.__hood.sim; return !!g && !g.warming && !['laying', 'shapes'].includes(g.phase) && Math.hypot(g.lens.x - s.x, g.lens.z - s.z) < 9 })
+      if (live) { for (let k = 0, calm = 0; k < 120 && calm < 3; k++) { calm = await settled() ? calm + 1 : 0; await sleep(2000) } await stand(); await sleep(4000); await page.screenshot({timeout: 300000}); await sleep(3000) }
+      // (whoever walks up to him while he waits there is in the lens: a picture of the place is taken with nobody talking to him)
+      if (live) for (let k = 0; k < 6 && await ev(() => window.__hoodShell.screen !== 'playing' || !!document.querySelector('[data-life="hood-talk"]')); k++) { await page.keyboard.press('Escape'); await ev(() => (document.querySelector('[data-life="hood-talk"] [data-leave]') ?? document.querySelector('[class*="lgFilmSkip"]'))?.click()); await sleep(2500); await stand(); await sleep(3500); await page.screenshot({timeout: 300000}) }
       if (f.ui === false) await page.addStyleTag({content: 'body *:not(:has(canvas)):not(canvas){visibility:hidden!important}'})
       if (f.talk) { const talk = await filmTalk(page, ev, f), state = talk.length ? undefined : await ev(() => ({screen: window.__hoodShell.screen, boxes: [...document.querySelectorAll('[role="dialog"]')].map(b => (b.dataset.life ?? '') + ' ' + (b.textContent ?? '').slice(0, 120))})); if (!talk.length) await page.screenshot({path: path.join(out, `${f.name}-stuck.png`), timeout: 300000}).catch(() => {}); rep.push({name: f.name, lang: f.lang, talk, state, errors}); return }
       if (f.open) { await ev(s => document.querySelector(s)?.click(), f.open); await sleep(8000) }
@@ -171,7 +179,7 @@ try {
   const queue = [...list]
   await Promise.all([0, 1].map(async () => { for (let f; (f = queue.shift());) await film(f) }))
 } catch (e) { rep.push({fatal: String(e).slice(0, 400)}) } finally {
-  writeFileSync(path.join(out, 'report.json'), JSON.stringify(rep, null, 1))
+  writeFileSync(path.join(out, parts > 1 ? `report-${part}.json` : 'report.json'), JSON.stringify(rep, null, 1))
   await browser?.close(); server.kill('SIGTERM')
   process.exitCode = rep.length && rep.every(r => !r.fatal) ? 0 : 1
 }

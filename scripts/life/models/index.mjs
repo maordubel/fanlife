@@ -53,7 +53,7 @@ const rows = [...fam].map(([id, t]) => {
   else if (id.startsWith('assets/jersey/')) { kind = 'person'; tags = ['shirt', 'jersey', 'kit', ...name.split('-').filter(w => !/^\d/.test(w))]; source = 'cloth simulated in Blender in this repository (scripts/kits/jersey), the shirt the kit book dresses' }
   else if (id.startsWith('assets/clips/')) { kind = 'movement'; tags = ['animation', 'clips', 'walk', 'run', 'cheer', 'sit', 'talk']; source = 'public/life/assets/manifest.json' }
   else { const c = cur.other[id]; tags = split(c?.tags); club = c?.club ?? null; town = c?.town ?? null; from = c?.from ?? null; to = c?.to ?? null; use = c?.use ?? ''
-    kind = /bloomfield|ussishkin|leoforos|goumas|karaiskakis|ground\/|games\/(terrace|crowd|gate)/.test(id) ? 'ground' : /rooms|models\/home/.test(id) ? 'room' : /pets|fauna/.test(id) ? 'animal' : dir === 'games' ? 'game' : dir === 'products' ? 'prop' : 'street'; if (c?.source) source = c.source }
+    kind = /bloomfield|ussishkin|leoforos|goumas|karaiskakis|oaka|ground\/|games\/(terrace|crowd|gate)/.test(id) ? 'ground' : /rooms|models\/home/.test(id) ? 'room' : /pets|fauna/.test(id) ? 'animal' : dir === 'games' ? 'game' : dir === 'products' ? 'prop' : 'street'; if (c?.source) source = c.source }
   // the opening film's own two (public/life/film/manifest.json)
   if (dir === 'film') { const m = read(`${ROOT}/film/manifest.json`).models.find(x => x.id === name); kind = 'prop'; source = m?.url ?? source; tags = ['opening film', 'home', name === 'baby' ? 'person' : 'furniture', name] }
   // some are never named one by one: a list chooses them (a year's cars, a decade's looks, a street's scans)

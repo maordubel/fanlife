@@ -6,7 +6,7 @@ licence and with real brands in it, so he decided: "Draw our own versions." What
 1. **Nothing of that game is in the repository**, not as a file, a trace or a copied layout. It showed which *kinds* of thing
    make a home of those years: a price board, notes on a fridge, weeklies, posters. Ours are drawn by
    `scripts/life/paperwork/sheet.mjs`.
-2. **Every name on them is invented**: no real band, film, magazine, shop, player, result or date. Our own products
+2. **Every name on them is invented** (the paper; the streets' real signs are rule life-real-signs): no real band, film, magazine, shop, player, result or date. Our own products
    (Leah, GATE 5) are the only brands (life-own-products). The jokes are the terrace's own.
 3. **One sheet a town, in its own hand and language** (`lib/life/paperwork.ts`: Hebrew, Greek, English elsewhere), no yellow,
    no rival's colour: Athens' sheet has blue and green where Tel Aviv's has red. A club that our red would insult gets

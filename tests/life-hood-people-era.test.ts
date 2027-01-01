@@ -3,6 +3,7 @@
  * not the 1980s). A 1985 street: every piece the renderer can put on anybody is of its years, and no look of a later
  * decade dresses anybody (the stage's `inDecade` guard over `lookFor`).
  */
+import {heroRow} from '@/lib/life/rush-render/human/heroLook'
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {PIECE_ITEM, WORN_ITEMS, wornIn} from '@/lib/life/rush-render/human/wornEra'
@@ -41,7 +42,9 @@ describe('a 1985 street wears 1985', () => {
       if (row) expect(DECADES.indexOf(row.decade as never), `${club} ${role} ${age} → ${row.id}`).toBeLessThanOrEqual(DECADES.indexOf(want))
     }
     const stage = readFileSync('lib/life/rush-render/stage.ts', 'utf8')
-    expect(stage).toMatch(/inDecade\(lookFor\(lookRows, \{role: 'hero'/)
+    // (his own body is chosen in human/heroLook.ts since 31.12.2026: asked itself, at the year of each age)
+    expect(stage).toMatch(/troupe\.wear\(hero, heroRow\(lookRows/)
+    for (const club of ['hapoel-tel-aviv', 'olympiacos', 'celtic']) for (const age of [6, 8, 12, 15, 18, 22]) { const y = Y + (age - 11), r = heroRow(rows as never, {club, year: Y, age}); if (r) expect(DECADES.indexOf(r.decade as never), `${club} ${age} → ${r.id}`).toBeLessThanOrEqual(DECADES.indexOf(decadeOf(y))) }
     expect(stage).toMatch(/inDecade\(lookFor\(lookRows, \{role, club/)
   })
 })

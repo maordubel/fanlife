@@ -26,6 +26,7 @@ playwright-report/
 
 # pre-compiled club packs, written by `npm run build` (lib/clubs/precompiled.ts)
 content/compiled/
+public/build-files.json
 /scripts/marketing/kit/node_modules
 /scripts/football-stories/studio/hyperframes/node_modules
 scripts/football-stories/features/weeks/
@@ -52,3 +53,4 @@ docs/life/gis/*.gpkg
 
 # a trial of the court skill (.claude/skills/court): briefs, votes and verdicts, never the repository's
 .court/
+.vercel/

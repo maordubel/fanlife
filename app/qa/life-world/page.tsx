@@ -1,4 +1,4 @@
-import {isPilot} from '@/lib/life/lock/pilots'
+import {hasStreet} from '@/lib/life/hood/pilots'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -36,7 +36,7 @@ export default async function LifeWorldQaPage({ searchParams }: { searchParams: 
   // on the live site only the owner's session reaches this stand (the middleware has already turned everyone else to Coming soon)
   if (!qaAllowed() && !isOwner()) notFound()
   const club = await loadClub(searchParams.club ?? 'hapoel-tel-aviv')
-  if (!club || !isPilot(club.data.identity.id)) notFound()
+  if (!club || !hasStreet(club.data.identity.id)) notFound()
   // the paper films alone, held at a second (scripts/life/paper/sheet.cjs): `?paper=press&t=3.2`; without `t` the film runs
   if (searchParams.paper) return <PaperQa film={searchParams.paper} t={searchParams.t} club={club.data.identity.id} still={searchParams.still === '1'} lang={searchParams.lang ?? 'en'} hold={searchParams.has ?? 'child scarf'} />
   const district = await readDistrict(club.data.identity.id)

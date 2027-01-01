@@ -98,7 +98,8 @@ export function programGate(d: GateDeps): Gate {
   return {
     look,
     async first(stop, breath, onK) {
-      look(); const list = next(0), mine = run; busy = true
+      // (what the lens shows before what stands behind him: a slow computer's loading may end in the middle of the list)
+      look(); const all = next(0), seen = new Set(all.filter(m => wait.get(m)?.some(o => shown(o) && inLens(o)))), list = [...all.filter(m => seen.has(m)), ...all.filter(m => !seen.has(m))], mine = run; busy = true
       try { for (let i = 0; i < list.length && !stop() && mine === run;) { i += Math.max(1, await lot(list.slice(i), d.many ?? 4, false)); onK?.(Math.min(1, i / list.length)); await breath() } } finally { if (mine === run) busy = false }
     },
     frame() {

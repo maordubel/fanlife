@@ -49,9 +49,9 @@ export function frameOf(p: CityProfile, year: number, district: Box, anchor: V):
   const g = groundAt(p, year), appr = approach(p, year), pad = {x0: district.x0 - 8, x1: district.x1 + 8, z0: district.z0 - 8, z1: district.z1 + 8}
   const place = (b: number, km: number): V & {rel: number} => { const rel = relBearing(b, appr), d = relDir(rel), D = exit(pad, anchor, d) + squeeze(km); return {x: anchor.x + d.x * D, z: anchor.z + d.z * D, rel} }
   const at = (ll: readonly [number, number]) => { const q = bearingKm(g.at, ll); return {...place(q.bearing, q.km), km: q.km, bearing: q.bearing} }
-  // the sea: the shore as a line across its bearing
+  // the sea: the shore as a line across its bearing, and never over a corner of the streets
   const s0 = p.water.find(w => w.kind === 'sea')
-  const sea = s0 && s0.kind === 'sea' ? (() => { const n = relDir(relBearing(s0.toward, appr)), q = place(s0.toward, s0.shore); return {id: s0.id, n, d: (q.x - anchor.x) * n.x + (q.z - anchor.z) * n.z} })() : null
+  const sea = s0 && s0.kind === 'sea' ? (() => { const n = relDir(relBearing(s0.toward, appr)), q = place(s0.toward, s0.shore); return {id: s0.id, n, d: Math.max((q.x - anchor.x) * n.x + (q.z - anchor.z) * n.z, ...[pad.x0, pad.x1].flatMap(x => [pad.z0, pad.z1].map(z => (x - anchor.x) * n.x + (z - anchor.z) * n.z + 4)))} })() : null
   const along = (v: V) => sea ? (v.x - anchor.x) * sea.n.x + (v.z - anchor.z) * sea.n.z : 0
   const toShore = (v: V, off: number): V => { if (!sea) return v; const k = sea.d + off - along(v); return {x: v.x + sea.n.x * k, z: v.z + sea.n.z * k} }
   // the rivers: a line through their point, along their course, moved clear of the district

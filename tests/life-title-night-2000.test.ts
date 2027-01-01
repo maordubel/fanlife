@@ -280,11 +280,11 @@ describe('an away night prints no gate number and no label of our own ground (ru
         for (const [id, n] of Object.entries(nights)) {
           if (!awayNight(n)) { home++; continue }
           away++
-          const g = nightGround(n) as 'away' | 'neutral'
+          const g = nightGround(n) as 'away' | 'neutral' | 'moved'
           for (const stand of ['family', 'ultras'] as const) {
             const r = standRoute(t.club, stand, {endName: 'The Home End', away: g})
             expect(r.gate, `${t.club}/${id}`).toBe(null)
-            expect([r.label, r.after].every(k => !k.endsWith('.n') && k.endsWith(`.${g}`)), `${t.club}/${id}`).toBe(true)
+            expect([r.label, r.after].every(k => !k.endsWith('.n') && k.endsWith(g === 'moved' ? `.moved.${stand}` : `.${g}`)), `${t.club}/${id}`).toBe(true)
             expect(r.callback.endsWith('.n'), `${t.club}/${id}`).toBe(false)
             expect(turnBack(t.club, stand === 'family' ? 'ultras' : 'family', {age: 11, away: true})?.gate ?? null, `${t.club}/${id}`).toBe(null)
             for (const [lang, table] of [['en', {}], ['he', he], ['el', el]] as const) {

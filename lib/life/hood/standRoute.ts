@@ -17,6 +17,7 @@
 import {CLUB_GATES, type GatePhase} from './cinema/gate'
 import {gateFor} from './district/standGates'
 import {CITY_WORDS} from './city/city-words'
+import {movedHome} from './rivals/ground'
 import {endStandKey} from './story/drama/local'
 
 export type Stand = 'family' | 'ultras'
@@ -90,10 +91,13 @@ const endCue = (club: string | null | undefined) => (club === 'hapoel-tel-aviv' 
  * has us as the away side, a neutral final included. Such a night prints no gate number and no label of our own ground,
  * and plays no gate beat of ours (HoodHost → enterRoute, the callback, the turn-back and the aftermath line).
  */
-type NightRow = {hint?: string | null; match?: {us?: string | null; note?: string | null} | null} | null | undefined
-/** whose ground a night is on: ours, theirs, or nobody's (a one-off final at a neutral ground; a two-legged final is not) */
-export function nightGround(night: NightRow): 'home' | 'away' | 'neutral' {
-  if (!night?.match || night.match.us === 'home') return 'home'
+type NightRow = {hint?: string | null; on?: string | null; match?: {us?: string | null; home?: string; note?: string | null} | null} | null | undefined
+export type Elsewhere = 'away' | 'neutral' | 'moved'
+/** whose ground a night is on: ours, theirs, nobody's (a one-off final at a neutral ground; a two-legged final is not), or
+ *  `moved`: ours to play at home, in the seasons home was the Olympic Stadium across the city (rivals/ground.ts) */
+export function nightGround(night: NightRow): 'home' | Elsewhere {
+  if (!night?.match) return 'home'
+  if (night.match.us === 'home') return movedHome(night.match.home, night.on) ? 'moved' : 'home'
   const said = `${night.hint ?? ''} ${night.match.note ?? ''}`
   return /\bfinal\b/i.test(said) && !/\b(semi|quarter|leg)\b/i.test(said) ? 'neutral' : 'away'
 }
@@ -101,7 +105,8 @@ export const awayNight = (night: NightRow): boolean => nightGround(night) !== 'h
 
 /** everything that differs between the two routes, for a club (`away`: a night away or at a neutral final, unnumbered,
  *  labelled as the away end or as our end of nobody's ground; no callback is shown on such a night) */
-export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: 'away' | 'neutral' | null} = {}): StandRoute {
+export function standRoute(club: string | null | undefined, stand: Stand, o: {endName?: string | null; away?: Elsewhere | null} = {}): StandRoute {
+  if (o.away === 'moved') return {...standRoute(null, stand), label: `hood.route.label.moved.${stand}`, after: `hood.route.after.moved.${stand}`}
   if (o.away) return {...standRoute(null, stand), label: `hood.route.label.${o.away}`, after: `hood.route.after.${o.away}`}
   const gate = (club ? CLUB_GATES[club]?.[stand] : undefined) ?? null, n = gate ? '.n' : ''
   if (stand === 'family') return {
