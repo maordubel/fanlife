@@ -12,6 +12,7 @@ Adding a rule: write `docs/rules/<next number>.md` and add one line here under i
 - [life-one-version](life-one-version.md) · LIFE — one version: the old game is frozen, work is on the new one only, grouped pull requests (22.12.2026)
 - [life-film-from-the-script](life-film-from-the-script.md) · A LIFE film starts from the screenplay's scene, passes the director and the editor, and only then the engine (owner, 23.12.2026)
 - [life-films-live](life-films-live.md) · LIFE — every film comes from the live engine, no video file ships (22.12.2026)
+- [life-rendered-clips](life-rendered-clips.md) · LIFE: a few rendered clips from a trailer, at most four a club, once in a life, never with the player in them; the rest from the live engine (31.12.2026)
 - [life-day-and-weight](life-day-and-weight.md) · The club's LIFE address is the new game; one clock set by the story, the hours in daylight.ts; instances are packed, only what is seen is drawn, the governor measures (28.11.2026)
 - [life-true-story-package](life-true-story-package.md) · "Based on a true story" said only as it is true; the documentary slate; a conversation is a scene; two marks in their places; the season's shirt and THE ALBUM's stickers chosen by the year; the street is heard (28.11.2026)
 - [life-matchday-day](life-matchday-day.md) · every match scene has something to hold up, a challenge and the match on the glass; each big night's one prep follows its story; a match night is the whole day, from the road to the archive's record (21.12.2026)

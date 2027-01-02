@@ -119,6 +119,7 @@ const EN = {
   'hood.film.skip': 'Skip', 'hood.film.go': 'Go on', 'hood.greet.shirt.mate': 'Where did you get that? Can I touch it?', 'hood.greet.shirt.kiosk': 'That’s the one. It suits the street.', 'hood.greet.shirt.neighbour': '{season}. I remember that one on the pitch.', 'hood.greet.scarf.neighbour': 'Look at you. Now you’re one of us.', 'hood.greet.scarf.kiosk': 'Colours today, then? Good lad.', 'hood.greet.scarf.mate': 'Nice. Dad’s, is it? Don’t trail it in the road.', 'hood.film.shirt': '{season} · home', 'hood.film.recorded': 'As recorded',
   'film.last-shot.1': 'The cupboard, open. His rail, your rail, the stubs.', 'film.last-shot.2': 'Another hand. Its own first shirt. This season’s.',
   'film.with-dad.1': '“Stay close. At the gate you hold my hand.”', 'film.with-dad.2': '“Now you know the way.”',
+  'film.clip.drum-ride.1': '“That is not going to fit.”', 'film.clip.drum-ride.2': '“We’ll find a way.”', 'film.clip.drum-ride.3': '“Two entrances. We go in separately. And we meet inside.”',
   'film.same-step.1': 'The same step. He sees over the coats now.', 'film.same-step.2': '“Go on. I know my way.”',
   'film.kick-off.1': 'Kick-off.', 'film.kick-off.3': 'Then the whole ground, at once.',
   'hood.bridge.age': 'Age {age} · {year} · {town}', 'hood.bridge.age.year': 'Age {age} · {year}', 'hood.bridge.age.bare': 'Age {age}',
